@@ -56,6 +56,8 @@ const INTEL_MEMORY: &str = "IntelMCHBAR";
 /// O barramento dos chips SPD, nos chipsets da Intel e da AMD.
 const INTEL_BUS: &str = "SmbusI801";
 const AMD_BUS: &str = "SmbusPIIX4";
+/// As temperaturas que uma placa da NVIDIA guarda e a biblioteca dela não conta.
+const NVIDIA_CARD: &str = "Nvidia";
 /// Os AMD de antes do Ryzen, e os Zhaoxin.
 const OLD_AMD_CPU: &str = "AMDFamily10";
 const OLDER_AMD_CPU: &str = "AMDFamily0F";
@@ -75,7 +77,7 @@ static ENABLED: AtomicBool = AtomicBool::new(true);
 static AGAIN: AtomicBool = AtomicBool::new(false);
 static READ_MODULES: AtomicBool = AtomicBool::new(false);
 static READ_DELL: AtomicBool = AtomicBool::new(false);
-static FACTS: Mutex<Facts> = Mutex::new(Facts { timings: Vec::new(), limits: Limits { base: 0, least: 0, turbo: Vec::new(), small_turbo: Vec::new(), watts: None, power: [None; 2], celsius: None }, modules: Vec::new(), modules_state: "", chips: Vec::new() });
+static FACTS: Mutex<Facts> = Mutex::new(Facts { timings: Vec::new(), limits: Limits::NONE, modules: Vec::new(), modules_state: "", chips: Vec::new() });
 /// A instalação está em andamento.
 static WORKING: AtomicBool = AtomicBool::new(false);
 static FOLDER: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -549,8 +551,50 @@ pub struct Limits {
     pub watts: Option<f32>,
     /// O limite sustentado e o de instantes, em uso agora.
     pub power: [Option<f32>; 2],
-    /// A temperatura em que se contém.
+    /// A temperatura em que se contém, já com o que o computador a baixou.
     pub celsius: Option<f32>,
+    /// Quantos graus antes do que o fabricante do processador permite.
+    pub sooner: u32,
+    /// Por quanto tempo, em segundos, cada um dos limites de consumo faz a conta.
+    pub window: [Option<f32>; 2],
+    /// A placa-mãe travou os limites: nenhum programa os muda até reiniciar.
+    pub locked: Option<bool>,
+    /// O fabricante deixa mudar o turbo e os limites de consumo.
+    pub open: Option<(bool, bool)>,
+    /// O clock do anel (ou da malha) que a placa-mãe permite: o menor e o maior.
+    pub ring: (u32, u32),
+    /// Os ampères que a placa-mãe declara aguentar.
+    pub amperes: Option<f32>,
+    /// O que o calor e o consumo fazem a cada núcleo e ao processador inteiro (o nome vazio):
+    /// agora e desde a partida.
+    pub contained: Vec<(String, Vec<&'static str>, Vec<&'static str>)>,
+    /// A nota que o fabricante deu a cada núcleo: a maior, a da frequência nominal, a da mais
+    /// econômica e a menor.
+    pub notes: Vec<(String, [u32; 4])>,
+}
+
+impl Limits {
+    const NONE: Self = Self { base: 0, least: 0, turbo: Vec::new(), small_turbo: Vec::new(), watts: None, power: [None; 2], celsius: None, window: [None; 2], locked: None, open: None, ring: (0, 0), amperes: None, sooner: 0, contained: Vec::new(), notes: Vec::new() };
+}
+
+/// O que segurou um núcleo: cada motivo tem o bit de agora e, ao lado, o de antes.
+fn intel_contained(status: u64, since: u32) -> Vec<&'static str> {
+    [
+        (0, "temperatura no limite"),
+        (2, "sinal externo de calor (PROCHOT)"),
+        (4, "calor crítico"),
+        (10, "limite de consumo"),
+        (12, "limite de corrente"),
+    ]
+    .into_iter()
+    .filter(|(bit, _)| status >> (bit + since) & 1 == 1)
+    .map(|(_, text)| text)
+    .collect()
+}
+
+/// A escala de desempenho de um núcleo dos AMD, da maior nota para a menor.
+fn amd_note(raw: u64) -> Option<[u32; 4]> {
+    Some([24, 16, 8, 0].map(|at| (raw >> at & 0xFF) as u32)).filter(|notes| notes[0] >= 50 && notes[3] > 0 && notes.is_sorted_by(|a, b| a >= b))
 }
 
 /// Como se chama nos sensores a temperatura do pente de número `index`.
@@ -608,6 +652,12 @@ fn amd_state(family: u32, raw: u64) -> Option<u32> {
     }
     let mhz = if family >= 0x1A { (raw & 0xFFF) as u32 * 5 } else { ((raw & 0xFF) as u32 * 200).checked_div((raw >> 8 & 0x3F) as u32)? };
     (200..=8000).contains(&mhz).then_some(mhz)
+}
+
+/// O menor e o maior clock do anel, em MHz.
+fn ring_range(raw: u64) -> Option<(u32, u32)> {
+    let (most, least) = ((raw & 0x7F) as u32 * 100, (raw >> 8 & 0x7F) as u32 * 100);
+    (least >= 100 && most >= least).then_some((least, most))
 }
 
 /// O turbo de cada quantidade de núcleos em uso, um por byte.
@@ -680,8 +730,9 @@ impl Bus {
             return spd::parse(&bytes);
         }
         let kind = read(2)?;
-        // DDR3: 256 bytes, sem páginas. DDR4: duas, escolhidas por um endereço próprio.
+        // DDR e DDR2: 128 bytes. DDR3: 256, sem páginas. DDR4: duas, escolhidas por um endereço próprio.
         match spd::kind(kind)? {
+            "DDR" | "DDR2" => spd::parse(&self.block(address, 0, 128)?),
             "DDR3" => spd::parse(&self.block(address, 0, 256)?),
             "DDR4" => {
                 self.choose(0x36, 0, QUICK_BYTE, 0);
@@ -732,6 +783,12 @@ pub struct Processor {
     pub held: Option<Vec<&'static str>>,
     /// O que já o conteve desde que o computador ligou.
     pub held_before: Option<Vec<&'static str>>,
+    /// Já está no turbo máximo: não é um limite que o contenha, e sim o fim da linha.
+    pub at_top: bool,
+    /// Os limites de consumo em vigor.
+    pub caps: Caps,
+    /// O menor e o maior clock que o anel pode ter, em MHz.
+    pub ring_range: Option<(u32, u32)>,
     /// O que contém o anel que liga os núcleos ao cache.
     pub ring_held: Option<Vec<&'static str>>,
     /// Quanto do tempo o limite de consumo o segurou, em %.
@@ -743,6 +800,20 @@ pub struct Processor {
     /// O que é preciso saber da medida de temperatura deste modelo.
     pub note: &'static str,
     pub chipset: Option<f32>,
+}
+
+/// Os limites de consumo de um Intel, e de corrente nos antigos.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Caps {
+    /// Watts e a janela em segundos: o longo e o curto.
+    pub long: Option<(f32, f32)>,
+    pub short: Option<(f32, f32)>,
+    /// O que nem por um instante pode passar, em watts.
+    pub peak: Option<f32>,
+    /// Em ampères.
+    pub current: Option<f32>,
+    /// O BIOS travou os dois primeiros até reiniciar; `None` = não informa.
+    pub locked: Option<bool>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -809,11 +880,12 @@ struct Cpu {
     cores: Vec<Core>,
     /// Joules de cada passo dos contadores: do processador e da memória.
     joules: (f64, f64),
+    /// Do medidor do computador inteiro, se o modelo o tem.
+    platform: Option<f64>,
     /// Watts de cada passo dos limites de consumo.
     watts: f64,
     /// Segundos de cada passo do contador do tempo contido.
     seconds: f64,
-    server: bool,
     energy: Energy,
     /// O barramento por onde os AMD informam a temperatura.
     bus: Option<Shared>,
@@ -857,9 +929,58 @@ fn intel_celsius(status: u64, limit: f32) -> Option<f32> {
     (status >> 31 & 1 == 1).then(|| limit - (status >> 16 & 0xFF) as f32)
 }
 
-/// A temperatura em que o processador se contém.
+/// A temperatura máxima do fabricante: é dela para baixo que os sensores contam.
 fn intel_limit(target: u64) -> Option<f32> {
     Some((target >> 16 & 0xFF) as f32).filter(|celsius| (50.0..=130.0).contains(celsius))
+}
+
+/// Quantos graus antes dela o processador começa a se conter: o fabricante do computador (nos
+/// notebooks, quase sempre) ou a pessoa pode ter baixado esse ponto. Os antigos não têm o campo, e
+/// a largura dele muda com a geração.
+fn intel_sooner(target: u64, model: u32) -> u32 {
+    let mask = match model {
+        // Do Core 2 ao Haswell de mesa e de notebook.
+        0x0E | 0x0F | 0x16 | 0x17 | 0x1A | 0x1C | 0x1D | 0x1E | 0x1F | 0x25 | 0x26 | 0x27 | 0x2A | 0x2C | 0x2D | 0x2E | 0x2F | 0x35 | 0x36 | 0x3A | 0x3C | 0x45 | 0x46 => 0,
+        // Os de servidor até o Skylake.
+        0x3E | 0x3F | 0x4F | 0x55 | 0x56 => 0xF,
+        0x5C | 0x5F | 0x7A => 0x7F,
+        _ => 0x3F,
+    };
+    let degrees = (target >> 24) as u32 & mask;
+    // Mais do que isso não é um ajuste: é um campo com outro sentido.
+    if degrees <= 60 { degrees } else { 0 }
+}
+
+/// Onde ele se contém de verdade.
+fn intel_throttle(target: u64, model: u32) -> Option<f32> {
+    intel_limit(target).map(|limit| limit - intel_sooner(target, model) as f32)
+}
+
+/// Joules e watts de cada passo dos contadores e dos limites. Os Atom de 22 e 14 nm contam ao
+/// contrário: potências de dois de microjoules e de miliwatts, e não frações.
+fn intel_units(raw: u64, model: u32) -> (f64, f64) {
+    let (power, energy) = ((raw & 0xF) as i32, (raw >> 8 & 0x1F) as i32);
+    match (raw, model) {
+        (0, _) => (0.0, 1.0),
+        (_, 0x37 | 0x4A | 0x4C | 0x5A) => (2f64.powi(energy) * 1e-6, 2f64.powi(power) * 1e-3),
+        _ => (0.5f64.powi(energy), 0.5f64.powi(power)),
+    }
+}
+
+/// Os que contam a memória em passos fixos de 15,3 µJ.
+fn fixed_memory_unit(model: u32) -> bool {
+    matches!(model, 0x3F | 0x4F | 0x55 | 0x56 | 0x57 | 0x6A | 0x6C | 0x85)
+}
+
+/// Joules de cada passo do consumo do computador inteiro; `None` = este modelo não o conta.
+fn platform_unit(model: u32, joules: f64) -> Option<f64> {
+    match model {
+        // Os Xeon desde o Sapphire Rapids contam joules inteiros.
+        0x8F | 0xAD | 0xAE | 0xCF => Some(1.0),
+        0xAF => None,
+        model if fixed_memory_unit(model) => None,
+        _ => Some(joules).filter(|joules| *joules > 0.0),
+    }
 }
 
 /// Os limites longo e curto de consumo, se estão ligados.
@@ -867,21 +988,78 @@ fn intel_power_limits(raw: u64, watts: f64) -> [Option<f32>; 2] {
     [raw as u32, (raw >> 32) as u32].map(|half| Some((half & 0x7FFF) as f64 * watts).filter(|w| half >> 15 & 1 == 1 && *w >= 1.0 && *w < 1000.0).map(|w| w as f32))
 }
 
-/// O que contém a frequência dos núcleos agora.
+/// Quanto dura a média de um limite de consumo, em segundos: 2^Y × (1 + Z/4) passos.
+fn intel_window(half: u32, seconds: f64) -> f32 {
+    let (y, z) = (half >> 17 & 0x1F, half >> 22 & 3);
+    (2f64.powi(y as i32) * (1.0 + z as f64 / 4.0) * seconds) as f32
+}
+
+/// O registrador dos limites de consumo por inteiro.
+fn intel_caps(raw: u64, watts: f64, seconds: f64) -> Caps {
+    let [long, short] = intel_power_limits(raw, watts);
+    Caps {
+        long: long.map(|watts| (watts, intel_window(raw as u32, seconds))),
+        short: short.map(|watts| (watts, intel_window((raw >> 32) as u32, seconds))),
+        locked: Some(raw >> 63 == 1),
+        ..Caps::default()
+    }
+}
+
+/// O mesmo registrador quer dizer a corrente máxima (em oitavos de ampère) nos Sandy e Ivy Bridge e
+/// o pico de consumo nos que têm o quarto limite. Nos outros, não se sabe.
+fn intel_peak(raw: u64, model: u32, watts: f64) -> (Option<f32>, Option<f32>) {
+    let field = (raw & 0x1FFF) as f64;
+    match model {
+        0x2A | 0x3A => (None, Some((field / 8.0) as f32).filter(|amperes| (5.0..500.0).contains(amperes))),
+        0x7E | 0x8C | 0x97 | 0x9A | 0xAA | 0xAC | 0xB5 | 0xB7 | 0xBA | 0xBE | 0xC5 | 0xCC => (Some((field * watts) as f32).filter(|watts| (5.0..1000.0).contains(watts)), None),
+        _ => (None, None),
+    }
+}
+
+fn picked(bits: &[(u32, &'static str)], reasons: u64) -> Vec<&'static str> {
+    bits.iter().filter(|(bit, _)| reasons >> bit & 1 == 1).map(|(_, text)| *text).collect()
+}
+
+/// O que contém a frequência dos núcleos (ou do anel) agora. Ficam de fora o turbo máximo (12) e a
+/// suavização das trocas de turbo (13), que são o funcionamento normal.
 fn intel_held(reasons: u64) -> Vec<&'static str> {
-    [
-        (0, "sinal externo de calor"),
-        (1, "temperatura"),
-        (5, "temperatura média"),
-        (6, "calor no regulador de tensão"),
-        (7, "corrente do regulador de tensão"),
-        (10, "limite de consumo longo"),
-        (11, "limite de consumo curto"),
-    ]
-    .into_iter()
-    .filter(|(bit, _)| reasons >> bit & 1 == 1)
-    .map(|(_, text)| text)
-    .collect()
+    picked(
+        &[
+            (0, "sinal externo de calor"),
+            (1, "temperatura"),
+            (4, "limite do tempo em alta frequência"),
+            (5, "temperatura média"),
+            (6, "calor no regulador de tensão"),
+            (7, "corrente do regulador de tensão"),
+            (8, "limite elétrico"),
+            (10, "limite de consumo longo"),
+            (11, "limite de consumo curto"),
+        ],
+        reasons,
+    )
+}
+
+/// Os Atom desde o Goldmont usam o mesmo registrador com outra ordem: só estes dois são os mesmos.
+const SAME_IN_ATOMS: u64 = 0b11;
+
+fn reasons_mask(model: u32) -> u64 {
+    if matches!(model, 0x5C | 0x5F | 0x7A | 0x86 | 0x96 | 0x9C) { SAME_IN_ATOMS | SAME_IN_ATOMS << 16 } else { u64::MAX }
+}
+
+/// Os motivos que todo Intel anota junto com a temperatura; os que já aconteceram estão um bit acima.
+fn thermal_held(status: u64) -> Vec<&'static str> {
+    picked(&[(2, "sinal externo de calor"), (0, "temperatura"), (4, "temperatura crítica"), (10, "limite de consumo"), (12, "limite elétrico")], status)
+}
+
+/// Junta as duas listas: a do registrador próprio, quando há, já diz o resto.
+fn join_held(reasons: Option<u64>, thermal: Option<u64>) -> Option<Vec<&'static str>> {
+    match (reasons.map(intel_held), thermal) {
+        (Some(mut held), thermal) => {
+            held.extend(picked(&[(4, "temperatura crítica")], thermal.unwrap_or(0)));
+            Some(held)
+        }
+        (None, thermal) => thermal.map(thermal_held),
+    }
 }
 
 /// A temperatura de controle dos AMD, já sem o acréscimo que alguns modelos
@@ -966,19 +1144,17 @@ impl Cpu {
             _ => None,
         }
         .unwrap_or(0);
-        let joules = if units == 0 { 0.0 } else { 0.5f64.powi((units >> 8 & 0x1F) as i32) };
-        // Nos de servidor a memória conta numa unidade própria.
-        let server = matches!(model, 0x3F | 0x4F | 0x55 | 0x57 | 0x6A | 0x6C | 0x85);
+        let (joules, watts) = intel_units(units, if intel { model } else { 0 });
         Ok(Some(Self {
             module,
             maker,
             model,
             name: name.to_string(),
             cores: cores(),
-            joules: (joules, if intel && server { 15.3e-6 } else { joules }),
-            watts: 0.5f64.powi((units & 0xF) as i32),
+            joules: (joules, if intel && fixed_memory_unit(model) { 15.3e-6 } else { joules }),
+            platform: if intel { platform_unit(model, joules) } else { None },
+            watts,
             seconds: 0.5f64.powi((units >> 16 & 0xF) as i32),
-            server,
             energy: Energy::default(),
             bus: if matches!(maker, Maker::Intel | Maker::Zhaoxin) { None } else { Shared::open("Access_PCI") },
         }))
@@ -989,7 +1165,10 @@ impl Cpu {
         if let Maker::Amd(family, _) = self.maker {
             // Dos estados que ele oferece ao Windows, o primeiro é a frequência base.
             let states: Vec<u32> = (0..8).filter_map(|i| amd_state(family, self.module.msr(0xC001_0064 + i)?)).collect();
-            return Limits { base: states.first().copied().unwrap_or(0), least: if states.len() > 1 { states[states.len() - 1] } else { 0 }, ..Default::default() };
+            // Só responde com o CPPC ligado no BIOS; sem ele o registrador é zero ou recusado.
+            let notes = on_each(&self.cores, |_| self.module.msr(0xC001_02B0).and_then(amd_note));
+            let notes = self.cores.iter().zip(notes).filter_map(|(core, note)| Some((core.name.clone(), note??))).collect();
+            return Limits { base: states.first().copied().unwrap_or(0), least: if states.len() > 1 { states[states.len() - 1] } else { 0 }, notes, ..Default::default() };
         }
         if self.maker != Maker::Intel {
             return Limits::default();
@@ -998,6 +1177,13 @@ impl Cpu {
         let ratio = |raw: u64, at: u32| Some((raw >> at & 0xFF) as u32).filter(|ratio| (1..=100).contains(ratio)).map_or(0, |ratio| ratio * 100);
         let platform = module.msr(0xCE).unwrap_or(0);
         let server = matches!(self.model, 0x2D | 0x3E | 0x3F | 0x4F | 0x55 | 0x56 | 0x57 | 0x6A | 0x6C | 0x85 | 0x8F | 0xAD | 0xAE | 0xAF | 0xCF);
+        let consumption = module.msr(0x610);
+        let caps = consumption.map_or(Caps::default(), |raw| intel_caps(raw, self.watts, self.seconds));
+        // O registrador do anel é outro nos de servidor de antes do Skylake: ali fica de fora.
+        let ring = module.msr(0x620).map_or((0, 0), |raw| ((raw >> 8 & 0x7F) as u32 * 100, (raw & 0x7F) as u32 * 100));
+        let states = on_each(&self.cores, |_| module.msr(0x19C));
+        let states = self.cores.iter().zip(states).filter_map(|(core, status)| Some((core.name.clone(), status??)));
+        let states = module.msr(0x1B1).map(|status| (String::new(), status)).into_iter().chain(states);
         let turbo = |register: u32| if server { Vec::new() } else { module.msr(register).map(intel_turbo).unwrap_or_default() };
         Limits {
             base: ratio(platform, 8),
@@ -1005,8 +1191,16 @@ impl Cpu {
             turbo: turbo(0x1AD),
             small_turbo: if self.cores.iter().any(|core| core.name.contains('E')) { turbo(0x650) } else { Vec::new() },
             watts: module.msr(0x614).map(|raw| ((raw & 0x7FFF) as f64 * self.watts) as f32).filter(|watts| (1.0..1000.0).contains(watts)),
-            power: module.msr(0x610).map_or([None; 2], |raw| intel_power_limits(raw, self.watts)),
-            celsius: module.msr(0x1A2).and_then(intel_limit),
+            power: [caps.long, caps.short].map(|limit| limit.map(|(watts, _)| watts)),
+            window: [caps.long, caps.short].map(|limit| limit.map(|(_, seconds)| seconds)),
+            locked: consumption.filter(|raw| *raw != 0).map(|raw| raw >> 63 == 1),
+            open: (platform != 0).then_some((platform >> 28 & 1 == 1, platform >> 29 & 1 == 1)),
+            ring: if ring.0 >= 400 && ring.0 <= ring.1 && ring.1 <= 8000 { ring } else { (0, 0) },
+            amperes: module.msr(0x601).and_then(|raw| intel_peak(raw, self.model, self.watts).1),
+            contained: states.map(|(name, status)| (name, intel_contained(status, 0), intel_contained(status, 1))).collect(),
+            notes: Vec::new(),
+            celsius: module.msr(0x1A2).and_then(|target| intel_throttle(target, self.model)),
+            sooner: module.msr(0x1A2).map_or(0, |target| intel_sooner(target, self.model)),
         }
     }
 
@@ -1026,18 +1220,30 @@ impl Cpu {
 
     fn read_intel(&mut self) -> Processor {
         let module = &self.module;
-        let limit = module.msr(0x1A2).and_then(intel_limit);
+        let target = module.msr(0x1A2);
+        let limit = target.and_then(intel_limit);
+        // Os motivos anotados por qualquer um dos núcleos.
+        let seen = std::cell::Cell::new(None::<u64>);
         // Nos híbridos cada tipo de núcleo pode ter o seu limite.
         let cores = on_each(&self.cores, |_| {
             let own = module.msr(0x1A2).and_then(intel_limit).or(limit);
+            let status = module.msr(0x19C);
+            seen.set(status.map(|status| status | seen.get().unwrap_or(0)).or(seen.get()));
             CoreReading {
-                celsius: own.and_then(|own| intel_celsius(module.msr(0x19C)?, own)),
+                celsius: own.and_then(|own| intel_celsius(status?, own)),
                 volts: module.msr(0x198).map(|raw| (raw >> 32 & 0xFFFF) as f32 / 8192.0).filter(|v| (0.2..2.5).contains(v)),
                 ..Default::default()
             }
         });
         let now = Instant::now();
-        let [long, short] = module.msr(0x610).map_or([None; 2], |raw| intel_power_limits(raw, self.watts));
+        let raw = module.msr(0x610);
+        let [long, short] = raw.map_or([None; 2], |raw| intel_power_limits(raw, self.watts));
+        // Nos Atom de 22 e 14 nm a janela é contada de outro jeito.
+        let step = if matches!(self.model, 0x37 | 0x4A | 0x4C | 0x5A) { 0.0 } else { self.seconds };
+        let mut caps = raw.map_or(Caps::default(), |raw| intel_caps(raw, self.watts, step));
+        if let Some(raw) = module.msr(0x601) {
+            (caps.peak, caps.current) = intel_peak(raw, self.model, self.watts);
+        }
         let raws = [0x611, 0x639, 0x641, 0x619].map(|register| module.msr(register).filter(|raw| *raw != 0));
         let mut powers = Vec::new();
         if self.joules.0 > 0.0 {
@@ -1054,9 +1260,9 @@ impl Cpu {
         }
         // O consumo da máquina toda só vem nas placas que ligam o medidor ao
         // processador; nas outras o contador fica parado ou sem sentido.
-        if self.joules.0 > 0.0 && !self.server {
+        if let Some(joules) = self.platform {
             let raw = module.msr(0x64D).filter(|raw| *raw != 0);
-            let watts = self.energy.watts(4, raw, self.joules.0, now);
+            let watts = self.energy.watts(4, raw, joules, now);
             let package = powers.first().filter(|(name, ..)| *name == "Processador inteiro").map(|(_, watts, ..)| *watts);
             if let (Some(watts), Some(package)) = (watts, package)
                 && watts > package
@@ -1065,14 +1271,23 @@ impl Cpu {
             }
         }
         let contained = module.msr(0x613).filter(|_| self.joules.0 > 0.0).and_then(|raw| self.energy.watts(5, Some(raw), self.seconds, now)).map(|share| (share * 100.0).min(100.0));
-        let reasons = module.msr(0x64F);
+        let reasons = module.msr(0x64F).map(|raw| raw & reasons_mask(self.model));
+        let package = module.msr(0x1B1);
+        // Do processador inteiro só estes valem: os outros bits são dos limiares de aviso.
+        let thermal = match (seen.get(), package.map(|raw| raw & 0xC3F)) {
+            (None, None) => None,
+            (cores, package) => Some(cores.unwrap_or(0) | package.unwrap_or(0)),
+        };
         Processor {
             cores: cores.into_iter().map(Option::unwrap_or_default).collect(),
-            package: limit.and_then(|limit| intel_celsius(module.msr(0x1B1)?, limit)),
-            limit,
+            package: limit.and_then(|limit| intel_celsius(package?, limit)),
+            limit: target.and_then(|target| intel_throttle(target, self.model)),
             powers,
-            held: reasons.map(intel_held),
-            held_before: reasons.map(|raw| intel_held(raw >> 16)),
+            held: join_held(reasons, thermal),
+            held_before: join_held(reasons.map(|raw| raw >> 16), thermal.map(|raw| raw >> 1)),
+            at_top: reasons.is_some_and(|raw| raw >> 12 & 1 == 1),
+            caps,
+            ring_range: module.msr(0x620).and_then(ring_range),
             ring_held: module.msr(0x6B1).map(intel_held),
             contained,
             ring: module.msr(0x621).map(|raw| (raw & 0x7F) as f32 * 100.0).filter(|mhz| *mhz > 0.0),
@@ -1267,8 +1482,9 @@ impl Controller {
 pub struct Reader {
     cpu: Option<Cpu>,
     chipset: Option<Module>,
-    /// O controlador de memória, nos Intel.
+    /// O controlador de memória, nos Intel, e o que ele tinha contado da última vez.
     memory: Option<Module>,
+    moved: Option<([u64; 2], Instant)>,
     bus: Option<Bus>,
     timed: Option<Instant>,
     boards: Vec<Board>,
@@ -1277,8 +1493,39 @@ pub struct Reader {
     /// ocupado com outro programa.
     last: Vec<(&'static str, Measures)>,
     isa: Option<Shared>,
+    /// O módulo das placas da NVIDIA: carregado quando há uma, e tentado de novo com os outros.
+    cards: Option<Module>,
+    cards_tried: bool,
     ready: bool,
     tried: Option<Instant>,
+}
+
+/// O lugar de uma placa no PCI, o ponto mais quente do chip e cada pastilha de memória (número e graus).
+type CardHeat = ([u32; 3], Option<f32>, Vec<(usize, f32)>);
+
+/// As placas da NVIDIA acordadas agora, e o que se leu delas da última vez.
+static CARDS: Mutex<Vec<[u32; 3]>> = Mutex::new(Vec::new());
+static CARD_HEAT: Mutex<Vec<(CardHeat, Instant)>> = Mutex::new(Vec::new());
+
+/// Quais placas podem ser lidas direto, por quem sabe se estão acordadas.
+pub fn watch_cards(places: Vec<[u32; 3]>) {
+    *lock(&CARDS) = places;
+}
+
+/// O que se leu direto de uma placa, enquanto valer.
+pub fn card_heat(place: [u32; 3]) -> Option<(Option<f32>, Vec<(usize, f32)>)> {
+    lock(&CARD_HEAT).iter().find(|((known, ..), at)| *known == place && at.elapsed().as_secs() < 30).map(|((_, hottest, chips), _)| (*hottest, chips.clone()))
+}
+
+/// O primeiro canal térmico é o ponto mais quente: vale com o bit 30, em 1/256 de grau.
+fn hottest_point(channels: [u64; 6]) -> Option<f32> {
+    let raw = channels[0] as u32;
+    Some((raw & 0xFFFF) as f32 / 256.0).filter(|celsius| raw != u32::MAX && raw & 1 << 30 != 0 && (1.0..150.0).contains(celsius))
+}
+
+/// Depois da disposição e da contagem, os graus de cada pastilha; as que não existem vêm no menor número que há.
+fn chip_heat(cells: &[u64; 50]) -> Vec<(usize, f32)> {
+    cells[2..].iter().enumerate().map(|(index, cell)| (index, *cell as i32 as f32)).filter(|(_, celsius)| (1.0..150.0).contains(celsius)).collect()
 }
 
 /// O que foi lido direto, desta vez.
@@ -1291,6 +1538,32 @@ pub struct Direct {
     pub controller: crate::firmware::Measures,
     /// (número do pente, graus).
     pub modules: Vec<(usize, f32)>,
+    /// O que o controlador leu e gravou na memória, em bytes por segundo.
+    pub memory: Option<[f32; 2]>,
+}
+
+/// Onde o controlador de memória de um Intel conta as linhas de 64 bytes que leu e gravou: os
+/// lugares e se o contador é de 64 bits. Só das gerações em que o lugar é conhecido.
+fn memory_counters(model: u32) -> Option<(&'static [[u64; 2]], bool)> {
+    Some(match model {
+        // Da segunda à décima geração, menos os de servidor.
+        0x2A | 0x3A | 0x3C | 0x3D | 0x45 | 0x46 | 0x47 | 0x4E | 0x5E | 0x8E | 0x9E | 0xA5 | 0xA6 => (&[[0x5050, 0x5054]], false),
+        // Dois controladores, cada um na sua página.
+        0x8C => (&[[0x5058, 0x50A0], [0x1_5058, 0x1_50A0]], true),
+        0x8D | 0x97 | 0x9A | 0xAA | 0xAC | 0xB7 | 0xBA | 0xBE | 0xBF => (&[[0xD858, 0xD8A0], [0x1_D858, 0x1_D8A0]], true),
+        _ => return None,
+    })
+}
+
+/// Bytes por segundo entre duas contagens de linhas.
+fn memory_rate(before: [u64; 2], now: [u64; 2], whole: bool, seconds: f64) -> Option<[f32; 2]> {
+    let rate = |i: usize| {
+        let lines = if whole { now[i].wrapping_sub(before[i]) } else { (now[i] as u32).wrapping_sub(before[i] as u32) as u64 };
+        lines as f64 * 64.0 / seconds
+    };
+    let rates = [rate(0), rate(1)];
+    // Acima disto nenhuma memória destas gerações chega: o contador não é o que se pensa.
+    (seconds > 0.0 && rates.iter().all(|rate| *rate < 200e9)).then(|| rates.map(|rate| rate as f32))
 }
 
 impl Reader {
@@ -1313,13 +1586,16 @@ impl Reader {
             *lock(&STATE) = self.open(processor);
         } else if stale {
             self.tried = Some(Instant::now());
+            self.cards_tried = false;
             self.find_boards(false);
         }
         if !self.ready {
             return Direct::default();
         }
-        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new(), controller: self.controller.as_mut().map(Controller::read).unwrap_or_default(), modules: self.bus.as_ref().map(Bus::temperatures).unwrap_or_default() };
+        let mut out = Direct { processor: self.cpu.as_mut().map(Cpu::read), boards: Vec::new(), controller: self.controller.as_mut().map(Controller::read).unwrap_or_default(), modules: self.bus.as_ref().map(Bus::temperatures).unwrap_or_default(), memory: None };
+        out.memory = self.memory_traffic();
         self.note();
+        self.read_cards();
         if let (Some(processor), Some(module)) = (&mut out.processor, &self.chipset) {
             processor.chipset = module.call::<2>("ioctl_read_raw", &[]).and_then(chipset_celsius);
         }
@@ -1342,6 +1618,54 @@ impl Reader {
             out.boards.clone_from(&self.last);
         }
         out
+    }
+
+    /// O calor das placas da NVIDIA acordadas. O módulo só lê, e só nos chips que conhece: nos outros recusa.
+    fn read_cards(&mut self) {
+        let places = lock(&CARDS).clone();
+        if places.is_empty() {
+            return;
+        }
+        if self.cards.is_none() && !std::mem::replace(&mut self.cards_tried, true) {
+            self.cards = lock(&FOLDER).clone().and_then(|folder| Module::load(&folder, NVIDIA_CARD).ok());
+        }
+        let Some(module) = &self.cards else { return };
+        let read: Vec<(CardHeat, Instant)> = places
+            .into_iter()
+            .filter_map(|place| {
+                let at = place.map(u64::from);
+                let hottest = module.call::<6>("ioctl_read_thermal_registers", &at).and_then(hottest_point);
+                let chips = module.call::<50>("ioctl_read_memory_temperatures", &at).map(|cells| chip_heat(&cells)).unwrap_or_default();
+                (hottest.is_some() || !chips.is_empty()).then(|| ((place, hottest, chips), Instant::now()))
+            })
+            .collect();
+        *lock(&CARD_HEAT) = read;
+    }
+
+    /// O que passou pela memória desde a leitura anterior.
+    fn memory_traffic(&mut self) -> Option<[f32; 2]> {
+        let (module, cpu) = (self.memory.as_ref()?, self.cpu.as_ref().filter(|cpu| cpu.maker == Maker::Intel)?);
+        let (places, whole) = memory_counters(cpu.model)?;
+        let count = || {
+            let mut sum = [0u64; 2];
+            for place in places {
+                for (sum, at) in sum.iter_mut().zip(place) {
+                    let [value] = module.call::<1>(if whole { "ioctl_read_qword" } else { "ioctl_read_dword" }, &[*at])?;
+                    // Um controlador que não existe responde tudo ligado.
+                    *sum = sum.wrapping_add(if value == u64::MAX { 0 } else { value });
+                }
+            }
+            Some((sum, Instant::now()))
+        };
+        // Os de 32 bits dão a volta em poucos segundos de uso pesado: sem ninguém olhando a leitura
+        // vem mais espaçada do que isso, e mede-se um pedaço curto.
+        if !whole && self.moved.is_none_or(|(_, at)| at.elapsed().as_secs_f64() > 4.0) {
+            self.moved = count();
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        let now = count()?;
+        let before = self.moved.replace(now)?;
+        memory_rate(before.0, now.0, whole, now.1.duration_since(before.1).as_secs_f64())
     }
 
     /// Os tempos da memória e o que o processador declara: mudam pouco.
@@ -1599,7 +1923,7 @@ fn complete(folder: &Path) {
 }
 
 /// Os módulos que servem a qualquer máquina.
-const USED: [&str; 12] = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP, INTEL_MEMORY, INTEL_BUS, AMD_BUS, OLD_AMD_CPU, OLDER_AMD_CPU, ZHAOXIN_CPU, crate::embedded::DELL, crate::embedded::MAC];
+const USED: [&str; 13] = [NVIDIA_CARD, INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP, INTEL_MEMORY, INTEL_BUS, AMD_BUS, OLD_AMD_CPU, OLDER_AMD_CPU, ZHAOXIN_CPU, crate::embedded::DELL, crate::embedded::MAC];
 
 /// Marca que o arquivo baixado não trazia um módulo, para não o pedir de novo.
 fn missing_mark(name: &str) -> String {
@@ -1674,6 +1998,17 @@ mod tests {
     use super::*;
 
     #[test]
+    fn calor_das_placas_da_nvidia() {
+        let valid = 1u64 << 30;
+        assert_eq!(hottest_point([valid | 0x4980, 0, 0, 0, 0, 0]), Some(73.5));
+        // Sem o bit que diz que vale, tudo ligado (a placa sumiu) ou fora do possível.
+        assert_eq!([hottest_point([0x4980, 0, 0, 0, 0, 0]), hottest_point([0xFFFF_FFFF, 0, 0, 0, 0, 0]), hottest_point([valid, 0, 0, 0, 0, 0])], [None; 3]);
+        let mut cells = [i32::MIN as i64 as u64; 50];
+        (cells[0], cells[1], cells[2], cells[5]) = (7, 48, 78, 84);
+        assert_eq!(chip_heat(&cells), [(0, 78.0), (3, 84.0)]);
+    }
+
+    #[test]
     fn pedido_ao_driver() {
         // Os códigos que o driver publica: tipo 41394, método com cópia.
         assert_eq!((LOAD, EXECUTE, VERSION), (0xA1B2_2084, 0xA1B2_2104, 0xA1B2_2184));
@@ -1686,6 +2021,16 @@ mod tests {
         // Um nome comprido demais ainda termina em zero.
         assert_eq!(request(&"x".repeat(60), &[])[3] >> 56, 0);
         assert_eq!(super::cells(&[1, 0, 0, 0, 0, 0, 0, 0, 2]), [1, 2]);
+    }
+
+    #[test]
+    fn limites_e_contencoes_intel() {
+        // 56 s e 2,44 ms, com a unidade de 1/1024 s.
+        let (unit, half) = (1.0 / 1024.0, |y: u32, z: u32| 1 << 15 | y << 17 | z << 22);
+        assert_eq!([intel_window(half(15, 3), unit), intel_window(half(1, 1), unit)], [56.0, 0.00244140625]);
+        let status = 1 << 1 | 1 << 10 | 1 << 11 | 1 << 13;
+        assert_eq!((intel_contained(status, 0), intel_contained(status, 1)), (vec!["limite de consumo"], vec!["temperatura no limite", "limite de consumo", "limite de corrente"]));
+        assert_eq!((amd_note(0xA6_78_40_10), amd_note(0), amd_note(0xA6_FF_40_10)), (Some([166, 120, 64, 16]), None, None));
     }
 
     #[test]
@@ -1703,6 +2048,49 @@ mod tests {
         assert_eq!(intel_held(1 << 1 | 1 << 10 | 1 << 12), ["temperatura", "limite de consumo longo"]);
         // O registro do que já aconteceu: os mesmos motivos, 16 bits acima.
         assert_eq!(intel_held((1 << 27 | 1) >> 16), ["limite de consumo curto"]);
+        // Um notebook que se contém 10 °C antes; no Haswell o campo não existe.
+        assert_eq!((intel_throttle(10 << 24 | 0x0064_0000, 0x8E), intel_sooner(10 << 24, 0x8E)), (Some(90.0), 10));
+        assert_eq!(intel_throttle(10 << 24 | 0x0064_0000, 0x3C), Some(100.0));
+        assert_eq!(intel_sooner(0x8A << 24, 0x3F), 10);
+    }
+
+    #[test]
+    fn limites_e_motivos_intel() {
+        // Oitavos de watt, passos de 976 µs: 28 s = 2^13 × 1,75 × 2 (Y = 14, Z = 3).
+        let raw = (65u64 * 8 | 1 << 15 | 14 << 17 | 3 << 22) | (142 * 8 | 1 << 15) << 32 | 1 << 63;
+        let caps = intel_caps(raw, 0.125, 0.5f64.powi(10));
+        assert_eq!((caps.long, caps.locked), (Some((65.0, 28.0)), Some(true)));
+        assert_eq!(caps.short.map(|(watts, _)| watts), Some(142.0));
+        // Sem registrador próprio dos motivos, valem os que vêm com a temperatura.
+        assert_eq!(join_held(None, Some(1 | 1 << 10)).unwrap(), ["temperatura", "limite de consumo"]);
+        assert_eq!(join_held(None, Some(1 << 3) .map(|raw: u64| raw >> 1)).unwrap(), ["sinal externo de calor"]);
+        assert_eq!(join_held(Some(1 << 8 | 1 << 12), Some(1 | 1 << 4)).unwrap(), ["limite elétrico", "temperatura crítica"]);
+        assert_eq!(join_held(None, None), None);
+        assert_eq!(intel_held(1 << 9 & reasons_mask(0x5C)).len(), 0);
+        assert_eq!(intel_peak(253 * 8, 0xB7, 0.125), (Some(253.0), None));
+        assert_eq!(intel_peak(112 * 8, 0x3A, 0.125), (None, Some(112.0)));
+        assert_eq!(intel_peak(112 * 8, 0x5E, 0.125), (None, None));
+        assert_eq!((ring_range(8 << 8 | 47), ring_range(47)), (Some((800, 4700)), None));
+    }
+
+    #[test]
+    fn trafego_da_memoria() {
+        // O contador de 32 bits deu a volta: 2^20 linhas de 64 bytes em meio segundo.
+        assert_eq!(memory_rate([u64::from(u32::MAX), 0], [(1 << 20) - 1, 1 << 19], false, 0.5), Some([134_217_728.0, 67_108_864.0]));
+        assert_eq!(memory_rate([0, 0], [1 << 40, 0], true, 1.0), None);
+        assert_eq!(memory_rate([0, 0], [1, 1], true, 0.0), None);
+        assert!(memory_counters(0x55).is_none() && memory_counters(0x9E).is_some_and(|(places, whole)| places.len() == 1 && !whole));
+    }
+
+    #[test]
+    fn unidades_de_energia_intel() {
+        // Um Core: 1/8 de watt e 61 µJ. Um Bay Trail: 32 mW e 32 µJ.
+        assert_eq!(intel_units(0x000A_0E03, 0x9E), (0.5f64.powi(14), 0.125));
+        let (joules, watts) = intel_units(0x505, 0x37);
+        assert!((joules - 32e-6).abs() < 1e-12 && (watts - 0.032).abs() < 1e-12);
+        assert_eq!(intel_units(0, 0x37).0, 0.0);
+        assert!(fixed_memory_unit(0x56) && !fixed_memory_unit(0x8F));
+        assert_eq!((platform_unit(0x8F, 1e-6), platform_unit(0x55, 1e-6), platform_unit(0x9E, 1e-6), platform_unit(0x9E, 0.0)), (Some(1.0), None, Some(1e-6), None));
     }
 
     #[test]

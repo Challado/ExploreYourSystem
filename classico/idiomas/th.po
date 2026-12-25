@@ -300,3 +300,849 @@ msgstr "ถอนการติดตั้ง {0} หรือไม่"
 
 msgid "de {0}; o Windows a limita a {1}"
 msgstr "จาก {0}; Windows จำกัดไว้ที่ {1}"
+
+msgid "vale para todas as placas"
+msgstr "ใช้กับการ์ดทุกใบ"
+
+msgid "{0} dos enviados"
+msgstr "{0} ของที่ส่ง"
+
+msgid "Versão que o driver diz"
+msgstr "รุ่นตามที่โปรแกรมควบคุมแจ้ง"
+
+msgid "Tempo para achar um nome"
+msgstr "เวลาในการค้นหาชื่อ"
+
+msgid "o servidor DNS respondendo quem cuida da raiz da internet"
+msgstr "เซิร์ฟเวอร์ DNS ตอบว่าใครดูแลรากของอินเทอร์เน็ต"
+
+msgid "Nome da revisão"
+msgstr "สเต็ปปิง"
+
+msgid "o nome que o fabricante dá a esta revisão"
+msgstr "ชื่อที่ผู้ผลิตให้กับรุ่นแก้ไขนี้"
+
+msgid "Cache L{0}, segundo o BIOS"
+msgstr "แคช L{0} ตาม BIOS"
+
+msgid "Sensores declarados pelo BIOS"
+msgstr "เซ็นเซอร์ที่ BIOS ประกาศ"
+
+msgid "Dispositivos ISA"
+msgstr "อุปกรณ์ ISA"
+
+msgid "Dispositivos PCMCIA"
+msgstr "อุปกรณ์ PCMCIA"
+
+msgid "O que cada dispositivo ocupa"
+msgstr "สิ่งที่อุปกรณ์แต่ละตัวใช้"
+
+msgid "repartida: todos aceitam"
+msgstr "ใช้ร่วมกัน: ทุกตัวยอมรับ"
+
+msgid "conflito: nem todos aceitam repartir"
+msgstr "ขัดแย้ง: ไม่ใช่ทุกตัวยอมใช้ร่วม"
+
+msgid "portas {0}"
+msgstr "พอร์ต {0}"
+
+msgid "memória {0}"
+msgstr "หน่วยความจำ {0}"
+
+msgid "até {0}"
+msgstr "สูงสุด {0}"
+
+msgid "intercalado com outro pente"
+msgstr "สลับทำงานกับโมดูลอื่น"
+
+msgid "Erro que o BIOS anotou"
+msgstr "ข้อผิดพลาดที่ BIOS บันทึก"
+
+msgid "Erro que não se corrigiu"
+msgstr "ข้อผิดพลาดที่แก้ไขไม่ได้"
+
+msgid "grava também na memória (write-through)"
+msgstr "เขียนลงหน่วยความจำด้วย (write-through)"
+
+msgid "grava depois na memória (write-back)"
+msgstr "เขียนลงหน่วยความจำภายหลัง (write-back)"
+
+msgid "SRAM síncrona"
+msgstr "SRAM แบบซิงโครนัส"
+
+msgid "SRAM assíncrona"
+msgstr "SRAM แบบอะซิงโครนัส"
+
+msgid "Código da última tela azul"
+msgstr "รหัสของจอฟ้าครั้งล่าสุด"
+
+msgid "sem configuração"
+msgstr "ไม่ได้กำหนดค่า"
+
+msgid "o driver está estragado, ou falta memória"
+msgstr "โปรแกรมควบคุมเสียหาย หรือหน่วยความจำไม่พอ"
+
+msgid "não sobrou interrupção, porta ou memória para ele"
+msgstr "ไม่มีอินเทอร์รัปต์ พอร์ต หรือหน่วยความจำเหลือให้"
+
+msgid "o Windows não sabe tudo o que ele ocupa"
+msgstr "Windows ไม่รู้ทรัพยากรทั้งหมดที่มันใช้"
+
+msgid "não está mais aí"
+msgstr "ไม่อยู่แล้ว"
+
+msgid "o driver não carregou"
+msgstr "โปรแกรมควบคุมไม่ได้โหลด"
+
+msgid "ele mesmo avisou que falhou"
+msgstr "อุปกรณ์แจ้งเองว่าล้มเหลว"
+
+msgid "com problema"
+msgstr "มีปัญหา"
+
+msgid "Modo mais rápido do disco"
+msgstr "โหมดเร็วที่สุดของดิสก์"
+
+msgid "Modo que o Windows usa"
+msgstr "โหมดที่ Windows ใช้"
+
+msgid "sem DMA: o processador carrega cada byte, e tudo fica lento"
+msgstr "ไม่มี DMA: ตัวประมวลผลต้องขนทุกไบต์ และทุกอย่างจะช้า"
+
+msgid "DMA na controladora"
+msgstr "DMA ที่คอนโทรลเลอร์"
+
+msgid "este disco não conta em horas, e não diz em quê"
+msgstr "ดิสก์นี้ไม่ได้นับเป็นชั่วโมง และไม่บอกว่านับเป็นอะไร"
+
+msgid "Autoteste agora"
+msgstr "กำลังทดสอบตัวเอง"
+
+msgid "falta {0}"
+msgstr "เหลือ {0}"
+
+msgid "nada escondido"
+msgstr "ไม่มีส่วนที่ซ่อน"
+
+msgid "o disco tem mais setores do que mostra"
+msgstr "ดิสก์มีเซกเตอร์มากกว่าที่แสดง"
+
+msgid "não informada"
+msgstr "ไม่ได้รายงาน"
+
+msgid "o NT 4 só conta depois do comando “diskperf -y” e de reiniciar"
+msgstr "NT 4 จะนับหลังใช้คำสั่ง “diskperf -y” และรีสตาร์ตเท่านั้น"
+
+msgid "porta {0}, barramento {1}, posição {2}, LUN {3}"
+msgstr "พอร์ต {0}, บัส {1}, ตำแหน่ง {2}, LUN {3}"
+
+msgid "Sem resposta a tempo"
+msgstr "ไม่ตอบทันเวลา"
+
+msgid "Erro da controladora"
+msgstr "ข้อผิดพลาดของคอนโทรลเลอร์"
+
+msgid "Disco não estava pronto"
+msgstr "ดิสก์ไม่พร้อม"
+
+msgid "Erro ao trocar memória com o disco"
+msgstr "ข้อผิดพลาดขณะสลับหน่วยความจำกับดิสก์"
+
+msgid "Sistema de arquivos com defeito"
+msgstr "ระบบไฟล์บกพร่อง"
+
+msgid "Erros anotados pelo Windows"
+msgstr "ข้อผิดพลาดที่ Windows บันทึก"
+
+msgid "desde {0}, pelo número do disco, que muda quando se trocam os cabos"
+msgstr "ตั้งแต่ {0} ตามหมายเลขดิสก์ ซึ่งเปลี่ยนเมื่อสลับสาย"
+
+msgid "Leitor sem nome"
+msgstr "ไดรฟ์ไม่มีชื่อ"
+
+msgid "Velocidade de leitura"
+msgstr "ความเร็วอ่าน"
+
+msgid "Velocidade de gravação"
+msgstr "ความเร็วเขียน"
+
+msgid "{0}× em CD"
+msgstr "{0}× สำหรับ CD"
+
+msgid "agora, {0}"
+msgstr "ตอนนี้ {0}"
+
+msgid "qualquer uma"
+msgstr "โซนใดก็ได้"
+
+msgid "nenhuma escolhida ainda"
+msgstr "ยังไม่ได้เลือก"
+
+msgid "trocas que restam: {0}"
+msgstr "เปลี่ยนได้อีก: {0}"
+
+msgid "Trabalha com"
+msgstr "ใช้กับ"
+
+msgid "Dentro agora"
+msgstr "ที่ใส่อยู่ตอนนี้"
+
+msgid "quantas vezes o processador passou de uma thread a outra"
+msgstr "จำนวนครั้งที่ตัวประมวลผลสลับจากเธรดหนึ่งไปอีกเธรด"
+
+msgid "Chamadas ao sistema por segundo"
+msgstr "การเรียกระบบต่อวินาที"
+
+msgid "pedidos dos programas ao Windows"
+msgstr "คำขอจากโปรแกรมถึง Windows"
+
+msgid "Interrupções por segundo"
+msgstr "อินเทอร์รัปต์ต่อวินาที"
+
+msgid "Threads à espera de um processador"
+msgstr "เธรดที่รอตัวประมวลผล"
+
+msgid "sempre acima de zero, falta processador"
+msgstr "ถ้าเกินศูนย์ตลอด แสดงว่าตัวประมวลผลไม่พอ"
+
+msgid "de {0}; o pico foi {1}"
+msgstr "จาก {0}; สูงสุดคือ {1}"
+
+msgid "o pico foi {0}"
+msgstr "สูงสุดคือ {0}"
+
+msgid "do Windows e dos drivers; pode ir para o disco"
+msgstr "ของ Windows และโปรแกรมควบคุม ย้ายไปดิสก์ได้"
+
+msgid "do Windows e dos drivers; fica sempre na RAM"
+msgstr "ของ Windows และโปรแกรมควบคุม อยู่ใน RAM เสมอ"
+
+msgid "Código do Windows na RAM"
+msgstr "โค้ดของ Windows ใน RAM"
+
+msgid "Drivers na RAM"
+msgstr "โปรแกรมควบคุมใน RAM"
+
+msgid "Cache de arquivos"
+msgstr "แคชไฟล์"
+
+msgid "Páginas lidas do disco por segundo"
+msgstr "หน้าที่อ่านจากดิสก์ต่อวินาที"
+
+msgid "Páginas gravadas no disco por segundo"
+msgstr "หน้าที่เขียนลงดิสก์ต่อวินาที"
+
+msgid "Páginas descartadas por segundo"
+msgstr "หน้าที่ทิ้งต่อวินาที"
+
+msgid "quem mais tem: {0}, {1}"
+msgstr "ตัวที่มีมากที่สุด: {0}, {1}"
+
+msgid "Recursos do sistema livres"
+msgstr "ทรัพยากรระบบที่ว่าง"
+
+msgid "Recursos de desenho (GDI) livres"
+msgstr "ทรัพยากรการวาด (GDI) ที่ว่าง"
+
+msgid "Recursos de janela (USER) livres"
+msgstr "ทรัพยากรหน้าต่าง (USER) ที่ว่าง"
+
+msgid "abaixo de 20 %, feche programas"
+msgstr "ถ้าต่ำกว่า 20 % ให้ปิดโปรแกรม"
+
+msgid "Cada disco"
+msgstr "แต่ละดิสก์"
+
+msgid "a ventoinha entra aos {0}"
+msgstr "พัดลมเริ่มทำงานที่ {0}"
+
+msgid "o processador é contido aos {0}"
+msgstr "ตัวประมวลผลถูกหน่วงที่ {0}"
+
+msgid "número de série {0}"
+msgstr "หมายเลขเครื่อง {0}"
+
+msgid "fabricada em {0}"
+msgstr "ผลิตเมื่อ {0}"
+
+msgid "a bateria avisa em {0}"
+msgstr "แบตเตอรี่เตือนที่ {0}"
+
+msgid "no fim: ligue na tomada"
+msgstr "ใกล้หมด: เสียบปลั๊ก"
+
+msgid "não recarregável"
+msgstr "ชาร์จซ้ำไม่ได้"
+
+msgid "o que saiu da bateria desde que o programa abriu"
+msgstr "พลังงานที่ออกจากแบตเตอรี่ตั้งแต่เปิดโปรแกรม"
+
+msgid "Velocidade do rádio"
+msgstr "ความเร็ววิทยุ"
+
+msgid "OpenGL e DirectX"
+msgstr "OpenGL และ DirectX"
+
+msgid "Ligada em"
+msgstr "เชื่อมต่อที่"
+
+msgid "Problema"
+msgstr "ปัญหา"
+
+msgid "Pontos por polegada"
+msgstr "จุดต่อนิ้ว"
+
+msgid "o tamanho das letras do Windows; 96 é o comum"
+msgstr "ขนาดตัวอักษรของ Windows ค่าปกติคือ 96"
+
+msgid "Tela {0}"
+msgstr "จอ {0}"
+
+msgid "Telas"
+msgstr "จอ"
+
+msgid "Placa de vídeo"
+msgstr "การ์ดแสดงผล"
+
+msgid "Modos de fábrica"
+msgstr "โหมดจากโรงงาน"
+
+msgid "espera"
+msgstr "สแตนด์บาย"
+
+msgid "suspensão"
+msgstr "พักการทำงาน"
+
+msgid "Economia de energia (DPMS)"
+msgstr "การประหยัดพลังงาน (DPMS)"
+
+msgid "o Windows não guardou"
+msgstr "Windows ไม่ได้เก็บไว้"
+
+msgid "um monitor antigo, ou um cabo sem o fio dela"
+msgstr "จอเก่า หรือสายที่ไม่มีเส้นสำหรับข้อมูลนี้"
+
+msgid "No Windows"
+msgstr "ใน Windows"
+
+msgid "Resolução máxima do driver"
+msgstr "ความละเอียดสูงสุดในโปรแกรมควบคุม"
+
+msgid "perguntando à placa…"
+msgstr "กำลังถามการ์ด…"
+
+msgid "sem resposta"
+msgstr "ไม่ตอบ"
+
+msgid "Aceleração pela placa"
+msgstr "การเร่งความเร็วด้วยการ์ด"
+
+msgid "Memória para o DirectDraw"
+msgstr "หน่วยความจำสำหรับ DirectDraw"
+
+msgid "{0} livres"
+msgstr "ว่าง {0}"
+
+msgid "a placa não acelera nada em 3D"
+msgstr "การ์ดไม่เร่งอะไรใน 3D เลย"
+
+msgid "a placa calcula também a geometria e a luz"
+msgstr "การ์ดคำนวณเรขาคณิตและแสงด้วย"
+
+msgid "a geometria fica com o processador"
+msgstr "เรขาคณิตให้ตัวประมวลผลทำ"
+
+msgid "Texturas de uma vez"
+msgstr "เท็กซ์เจอร์ต่อครั้ง"
+
+msgid "Aceleração parcial, pelo driver do Windows (MCD)"
+msgstr "เร่งบางส่วน ผ่านโปรแกรมควบคุมของ Windows (MCD)"
+
+msgid "sem aceleração: quem desenha é o processador"
+msgstr "ไม่มีการเร่ง: ตัวประมวลผลเป็นผู้วาด"
+
+msgid "Quem desenha o OpenGL"
+msgstr "ผู้วาด OpenGL"
+
+msgid "Extensões do OpenGL"
+msgstr "ส่วนขยายของ OpenGL"
+
+msgid "textura de até {0} pontos de lado; profundidade de {1} bits"
+msgstr "เท็กซ์เจอร์ได้ถึงด้านละ {0} จุด; ความลึก {1} บิต"
+
+msgid "a placa aceita até {0}"
+msgstr "การ์ดรับได้ถึง {0}"
+
+msgid "nenhuma placa AGP respondeu"
+msgstr "ไม่มีการ์ด AGP ตอบ"
+
+msgid "só com a opção de ler o chip de sensores da placa-mãe"
+msgstr "เฉพาะเมื่อเปิดตัวเลือกอ่านชิปเซ็นเซอร์ของเมนบอร์ด"
+
+msgid "Portas, modem e controle de jogo"
+msgstr "พอร์ต โมเด็ม และตัวควบคุมเกม"
+
+msgid "porta para um instrumento"
+msgstr "พอร์ตสำหรับเครื่องดนตรี"
+
+msgid "sintetizador de onda quadrada"
+msgstr "ซินธิไซเซอร์คลื่นสี่เหลี่ยม"
+
+msgid "sintetizador FM"
+msgstr "ซินธิไซเซอร์ FM"
+
+msgid "redireciona para outro"
+msgstr "เปลี่ยนเส้นทางไปอุปกรณ์อื่น"
+
+msgid "sintetizador FM (OPL)"
+msgstr "ซินธิไซเซอร์ FM (OPL)"
+
+msgid "tabela de ondas na placa"
+msgstr "เวฟเทเบิลบนการ์ด"
+
+msgid "tabela de ondas por programa"
+msgstr "เวฟเทเบิลด้วยซอฟต์แวร์"
+
+msgid "sintetizador"
+msgstr "ซินธิไซเซอร์"
+
+msgid "{0} vozes ao mesmo tempo"
+msgstr "{0} เสียงพร้อมกัน"
+
+msgid "Toca som"
+msgstr "เล่นเสียง"
+
+msgid "Grava som"
+msgstr "บันทึกเสียง"
+
+msgid "Toca MIDI"
+msgstr "เล่น MIDI"
+
+msgid "Recebe MIDI"
+msgstr "รับ MIDI"
+
+msgid "Mixer"
+msgstr "มิกเซอร์"
+
+msgid "Som"
+msgstr "เสียง"
+
+msgid "porta serial"
+msgstr "พอร์ตอนุกรม"
+
+msgid "porta paralela"
+msgstr "พอร์ตขนาน"
+
+msgid "até {0} na linha e {1} com o computador"
+msgstr "สูงสุด {0} บนสาย และ {1} กับคอมพิวเตอร์"
+
+msgid "Modem em {0}"
+msgstr "โมเด็มบน {0}"
+
+msgid "Controle"
+msgstr "ตัวควบคุมเกม"
+
+msgid "nenhum ligado"
+msgstr "ไม่มีที่เชื่อมต่อ"
+
+msgid "{0} eixos e {1} botões"
+msgstr "{0} แกน และ {1} ปุ่ม"
+
+msgid "com direcional"
+msgstr "มีปุ่มทิศทาง"
+
+msgid "sem driver"
+msgstr "ไม่มีโปรแกรมควบคุม"
+
+msgid "Pixel shader"
+msgstr "Pixel shader"
+
+msgid "Vertex shader"
+msgstr "Vertex shader"
+
+msgid "SRAM pipeline burst"
+msgstr "SRAM แบบ pipeline burst"
+
+msgid "Tela {0} (a principal)"
+msgstr "จอ {0} (จอหลัก)"
+
+msgid "copia"
+msgstr "คัดลอก"
+
+msgid "estica"
+msgstr "ยืดภาพ"
+
+msgid "sobrepõe vídeo"
+msgstr "ซ้อนวิดีโอ"
+
+msgid "cor transparente"
+msgstr "สีโปร่งใส"
+
+msgid "preenche"
+msgstr "เติมสี"
+
+msgid "Diferente do normal"
+msgstr "ต่างจากปกติ"
+
+msgid "última: {0}, código {1}"
+msgstr "ล่าสุด: {0}, รหัส {1}"
+
+msgid "dias {0}"
+msgstr "วันที่ {0}"
+
+msgid "Avisados a cada logon — Winlogon\\Notify"
+msgstr "แจ้งทุกครั้งที่เข้าสู่ระบบ — Winlogon\\Notify"
+
+msgid "Protetor de tela"
+msgstr "โปรแกรมรักษาหน้าจอ"
+
+msgid "O que abre cada tipo de programa"
+msgstr "สิ่งที่ใช้เปิดโปรแกรมแต่ละชนิด"
+
+msgid "durou {0} · código de saída {1}"
+msgstr "นาน {0} · รหัสออก {1}"
+
+msgid "Copiar"
+msgstr "คัดลอก"
+
+msgid "Modificado em"
+msgstr "แก้ไขเมื่อ"
+
+msgid "dono"
+msgstr "เจ้าของ"
+
+msgid "só para negar"
+msgstr "สำหรับปฏิเสธเท่านั้น"
+
+msgid "Grupo {0}"
+msgstr "กลุ่ม {0}"
+
+msgid "pronta, esperando a vez"
+msgstr "พร้อม กำลังรอคิว"
+
+msgid "executando"
+msgstr "กำลังทำงาน"
+
+msgid "terminada"
+msgstr "จบแล้ว"
+
+msgid "suspensa"
+msgstr "ถูกพัก"
+
+msgid "parada por um tempo marcado"
+msgstr "หยุดรอตามเวลาที่กำหนด"
+
+msgid "esperando uma fila"
+msgstr "กำลังรอคิวงาน"
+
+msgid "esperando outro processo"
+msgstr "กำลังรอกระบวนการอื่น"
+
+msgid "esperando a pessoa ou um evento"
+msgstr "กำลังรอผู้ใช้หรือเหตุการณ์"
+
+msgid "esperando"
+msgstr "กำลังรอ"
+
+msgid "voltando do disco"
+msgstr "กำลังกลับจากดิสก์"
+
+msgid "prioridade {0} (base {1})"
+msgstr "ลำดับความสำคัญ {0} (ฐาน {1})"
+
+msgid "CPU: {0}"
+msgstr "CPU: {0}"
+
+msgid "{0} trocas de contexto"
+msgstr "สลับบริบท {0} ครั้ง"
+
+msgid "desde {0}"
+msgstr "ตั้งแต่ {0}"
+
+msgid "Processos abertos por ele"
+msgstr "กระบวนการที่มันเปิด"
+
+msgid "Partida do Windows"
+msgstr "การเริ่มต้น Windows"
+
+msgid "normal"
+msgstr "ปกติ"
+
+msgid "modo seguro, com rede"
+msgstr "เซฟโหมดพร้อมเครือข่าย"
+
+msgid "modo seguro"
+msgstr "เซฟโหมด"
+
+msgid "Opções de partida"
+msgstr "ตัวเลือกการบูต"
+
+msgid "uma atualização do Windows pede"
+msgstr "การอัปเดตของ Windows ร้องขอ"
+
+msgid "{0} arquivos a trocar na próxima partida"
+msgstr "มี {0} ไฟล์ที่จะเปลี่ยนในการบูตครั้งถัดไป"
+
+msgid "{0} em uso de {1}"
+msgstr "ใช้อยู่ {0} จาก {1}"
+
+msgid "tamanho escolhido pelo Windows"
+msgstr "Windows เลือกขนาด"
+
+msgid "Arquivo de paginação configurado"
+msgstr "ไฟล์เพจที่กำหนดค่าไว้"
+
+msgid "Página de código {0}"
+msgstr "โค้ดเพจ {0}"
+
+msgid "horário de verão"
+msgstr "เวลาออมแสง"
+
+msgid "Internet temporária"
+msgstr "ไฟล์อินเทอร์เน็ตชั่วคราว"
+
+msgid "Atualizações instaladas"
+msgstr "การอัปเดตที่ติดตั้ง"
+
+msgid "Fontes e bibliotecas"
+msgstr "ฟอนต์และไลบรารี"
+
+msgid "reiniciar o serviço"
+msgstr "รีสตาร์ตบริการ"
+
+msgid "reiniciar o computador"
+msgstr "รีสตาร์ตคอมพิวเตอร์"
+
+msgid "executar {0}"
+msgstr "เรียกใช้ {0}"
+
+msgid "Parado com erro"
+msgstr "หยุดเพราะข้อผิดพลาด"
+
+msgid "{0}, do próprio serviço"
+msgstr "{0} จากตัวบริการเอง"
+
+msgid "segue sem avisar"
+msgstr "ดำเนินต่อโดยไม่เตือน"
+
+msgid "avisa e segue"
+msgstr "เตือนแล้วดำเนินต่อ"
+
+msgid "tenta a última configuração boa"
+msgstr "ลองการกำหนดค่าล่าสุดที่ใช้ได้"
+
+msgid "tenta a última configuração boa; depois, tela azul"
+msgstr "ลองการกำหนดค่าล่าสุดที่ใช้ได้ จากนั้นจอฟ้า"
+
+msgid "{0}, a última em {1}"
+msgstr "{0} ครั้งล่าสุดเมื่อ {1}"
+
+msgid "Controlando outra sessão"
+msgstr "กำลังควบคุมเซสชันอื่น"
+
+msgid "Esperando conexão"
+msgstr "กำลังรอการเชื่อมต่อ"
+
+msgid "Reiniciando"
+msgstr "กำลังรีเซ็ต"
+
+msgid "ocioso há {0}"
+msgstr "ว่างมานาน {0}"
+
+msgid "neste computador"
+msgstr "ที่คอมพิวเตอร์เครื่องนี้"
+
+msgid "pela Área de trabalho remota"
+msgstr "ผ่านเดสก์ท็อประยะไกล"
+
+msgid "Bloqueada por senhas erradas"
+msgstr "ถูกล็อกเพราะรหัสผ่านผิด"
+
+msgid "convidado"
+msgstr "ผู้เยี่ยมชม"
+
+msgid "nunca entrou"
+msgstr "ไม่เคยเข้าสู่ระบบ"
+
+msgid "não exige senha"
+msgstr "ไม่ต้องใช้รหัสผ่าน"
+
+msgid "senha trocada há {0}"
+msgstr "เปลี่ยนรหัสผ่านเมื่อ {0} ก่อน"
+
+msgid "{0} senhas erradas"
+msgstr "รหัสผ่านผิด {0} ครั้ง"
+
+msgid "sem membros"
+msgstr "ไม่มีสมาชิก"
+
+msgid "Pastas de cada usuário"
+msgstr "โฟลเดอร์ของผู้ใช้แต่ละคน"
+
+msgid "obrigatória"
+msgstr "บังคับ"
+
+msgid "temporária"
+msgstr "ชั่วคราว"
+
+msgid "usada pela última vez em {0}"
+msgstr "ใช้ครั้งล่าสุดเมื่อ {0}"
+
+msgid "Entrada e senhas"
+msgstr "การเข้าสู่ระบบและรหัสผ่าน"
+
+msgid "entra como {0}, com a senha gravada em texto no registro"
+msgstr "เข้าสู่ระบบเป็น {0} โดยเก็บรหัสผ่านเป็นข้อความในรีจิสทรี"
+
+msgid "nenhum: a senha pode ficar em branco"
+msgstr "ไม่มี: รหัสผ่านเว้นว่างได้"
+
+msgid "A senha vence em"
+msgstr "รหัสผ่านหมดอายุใน"
+
+msgid "Senhas antigas que não se repetem"
+msgstr "รหัสผ่านเก่าที่ใช้ซ้ำไม่ได้"
+
+msgid "depois de {0} senhas erradas em {1}, por {2}"
+msgstr "หลังใส่รหัสผ่านผิด {0} ครั้งภายใน {1} เป็นเวลา {2}"
+
+msgid "A conta é bloqueada"
+msgstr "บัญชีจะถูกล็อก"
+
+msgid "Usos"
+msgstr "การใช้"
+
+msgid "Código de saída"
+msgstr "รหัสออก"
+
+msgid "Dependentes"
+msgstr "ที่ขึ้นต่อกัน"
+
+msgid "Se não iniciar"
+msgstr "ถ้าเริ่มไม่ได้"
+
+msgid "Configuração mudada em"
+msgstr "เปลี่ยนการตั้งค่าเมื่อ"
+
+msgid "Tamanho e posição"
+msgstr "ขนาดและตำแหน่ง"
+
+msgid "Texto"
+msgstr "ข้อความ"
+
+msgid "maximizada"
+msgstr "ขยายใหญ่สุด"
+
+msgid "sempre à frente"
+msgstr "อยู่ด้านหน้าเสมอ"
+
+msgid "de ferramentas"
+msgstr "หน้าต่างเครื่องมือ"
+
+msgid "deixa passar os cliques"
+msgstr "ให้คลิกทะลุผ่าน"
+
+msgid "opacidade de {0}%"
+msgstr "ความทึบ {0}%"
+
+msgid "Unidade {0} conectada"
+msgstr "เชื่อมต่อไดรฟ์ {0}"
+
+msgid "Unidade {0} removida"
+msgstr "ถอดไดรฟ์ {0}"
+
+msgid "na tomada"
+msgstr "เสียบปลั๊กอยู่"
+
+msgid "na bateria"
+msgstr "ใช้แบตเตอรี่"
+
+msgid "Anotar no Histórico as conexões que abrem e fecham"
+msgstr "บันทึกการเชื่อมต่อที่เปิดและปิดลงในประวัติ"
+
+msgid "Detalhes…"
+msgstr "รายละเอียด…"
+
+msgid "Firewall"
+msgstr "ไฟร์วอลล์"
+
+msgid "nenhum informado ao Windows"
+msgstr "ไม่มีที่แจ้งต่อ Windows"
+
+msgid "Desligadas"
+msgstr "ปิดอยู่"
+
+msgid "Avisam antes de baixar"
+msgstr "แจ้งก่อนดาวน์โหลด"
+
+msgid "Baixam sozinhas e avisam antes de instalar"
+msgstr "ดาวน์โหลดเองและแจ้งก่อนติดตั้ง"
+
+msgid "Baixam e instalam sozinhas"
+msgstr "ดาวน์โหลดและติดตั้งเอง"
+
+msgid "última instalação: {0} (UTC)"
+msgstr "ติดตั้งล่าสุด: {0} (UTC)"
+
+msgid "pausada"
+msgstr "หยุดชั่วคราว"
+
+msgid "papel preso"
+msgstr "กระดาษติด"
+
+msgid "sem papel"
+msgstr "กระดาษหมด"
+
+msgid "sem conexão"
+msgstr "ออฟไลน์"
+
+msgid "imprimindo"
+msgstr "กำลังพิมพ์"
+
+msgid "saída cheia"
+msgstr "ถาดรับกระดาษเต็ม"
+
+msgid "toner no fim"
+msgstr "โทนเนอร์ใกล้หมด"
+
+msgid "sem toner"
+msgstr "โทนเนอร์หมด"
+
+msgid "pede atenção"
+msgstr "ต้องตรวจดู"
+
+msgid "tampa aberta"
+msgstr "ฝาเปิดอยู่"
+
+msgid "compartilhada como {0}"
+msgstr "แชร์ในชื่อ {0}"
+
+msgid "documentos na fila: {0}"
+msgstr "เอกสารในคิว: {0}"
+
+msgid "Programas que travaram ou caíram"
+msgstr "โปรแกรมที่ค้างหรือขัดข้อง"
+
+msgid "no módulo {0} {1}"
+msgstr "ในโมดูล {0} {1}"
+
+msgid "Partidas e desligamentos"
+msgstr "การเปิดและปิดเครื่อง"
+
+msgid "Windows iniciado"
+msgstr "Windows เริ่มทำงาน"
+
+msgid "Windows encerrado"
+msgstr "Windows ปิดตัวแล้ว"
+
+msgid "ainda respondia às {0} de {1}"
+msgstr "ยังตอบสนองอยู่เมื่อ {0} วันที่ {1}"
+
+msgid "Desligamento pedido"
+msgstr "มีการสั่งปิดเครื่อง"
+
+msgid "Erro"
+msgstr "ข้อผิดพลาด"
+
+msgid "Também lê a velocidade do AGP."
+msgstr "อ่านความเร็วของ AGP ด้วย"

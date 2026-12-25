@@ -11,7 +11,7 @@ use crate::sys::{PRIORITIES, windows};
 use crate::text::*;
 use crate::ui::*;
 use crate::win::*;
-use crate::{aw, limitbox, window};
+use crate::{aw, details, limitbox, window};
 
 /// O duplo clique, ou Enter.
 pub const MAIN: usize = 1;
@@ -41,6 +41,7 @@ const LOGOFF: usize = 23;
 const CLEAR_HISTORY: usize = 24;
 const SET_LIMIT: usize = 25;
 const ALL_LIMITS: usize = 26;
+const DETAILS: usize = 27;
 const PRIORITY: usize = 30;
 const START_TYPE: usize = 40;
 
@@ -99,6 +100,7 @@ pub fn menu(main: H, at: Point) {
             }
             menu.line();
         }
+        menu.item(DETAILS, "Detalhes…");
         if pages::folder(&row.path).is_some() {
             menu.item(FOLDER, "Explorar pasta do arquivo").item(PROPERTIES, "Propriedades do arquivo").line();
         }
@@ -129,7 +131,7 @@ pub fn act(main: H, action: usize) {
         MAIN if page == TASKS || page == pages::WINDOWS => SWITCH,
         MAIN if page == UNINSTALL => UNINSTALL_IT,
         MAIN if page == SENSORS => SET_LIMIT,
-        MAIN => PROPERTIES,
+        MAIN => DETAILS,
         DELETE_KEY => match page {
             AUTORUNS => REMOVE_ENTRY,
             UNINSTALL => UNINSTALL_IT,
@@ -146,6 +148,7 @@ pub fn act(main: H, action: usize) {
             copy(main, &text);
             return;
         }
+        DETAILS => return details::open(main, &row),
         KILL | KILL_TREE if row.pid != 0 => {
             let victims = if action == KILL { Vec::from([row.pid]) } else { family(row.pid) };
             let names = victims.iter().map(|pid| with(|app| app.sys.process_name(*pid)).unwrap_or_default()).collect::<Vec<_>>().join(", ");

@@ -67,6 +67,7 @@ use crate::lang::localized;
 use crate::icon;
 use crate::metrics::{Metrics, Proc, linger_ms};
 use crate::perf::{Perf, thousands};
+use crate::procinfo::{self, Datum};
 use crate::process;
 use crate::sections::{self, SECTIONS};
 use crate::settings::Store;
@@ -161,6 +162,10 @@ pub enum Col {
     Cycles,
     BasePriority,
     Elevated,
+    Services,
+    Starter,
+    /// O que se pergunta ao processo sob demanda (`procinfo`).
+    Fact(Datum),
 }
 
 struct ColumnDef {
@@ -180,7 +185,7 @@ const fn column(col: Col, key: &'static str, title: &'static str, width: i32, ri
 }
 
 /// Todas as colunas disponíveis, na ordem em que são exibidas.
-const COLUMNS: [ColumnDef; 77] = [
+const COLUMNS: [ColumnDef; 129] = [
     column(Col::Name, "name", "Nome da imagem", 300, false, true),
     column(Col::Pid, "pid", "PID", 64, true, true),
     column(Col::Cpu, "cpu", "CPU", 60, true, true),
@@ -258,6 +263,58 @@ const COLUMNS: [ColumnDef; 77] = [
     column(Col::Description, "description", "Descrição", 240, false, false),
     column(Col::Path, "path", "Caminho", 360, false, false),
     column(Col::Arguments, "args", "Parâmetros", 520, false, true),
+    column(Col::Services, "services", "Serviços", 260, false, false),
+    column(Col::Starter, "starter", "Iniciado por", 170, false, false),
+    column(Col::Fact(Datum::Version), "version", "Versão", 110, false, false),
+    column(Col::Fact(Datum::Product), "product", "Nome do produto", 180, false, false),
+    column(Col::Fact(Datum::FileSize), "file_size", "Tamanho do arquivo (K)", 130, true, false),
+    column(Col::Fact(Datum::FileCreated), "file_created", "Arquivo criado em", 140, false, false),
+    column(Col::Fact(Datum::FileModified), "file_modified", "Arquivo modificado em", 140, false, false),
+    column(Col::Fact(Datum::Built), "built", "Compilado em", 140, false, false),
+    column(Col::Fact(Datum::Signature), "signature", "Assinatura", 110, false, false),
+    column(Col::Fact(Datum::Signer), "signer", "Signatário", 190, false, false),
+    column(Col::Fact(Datum::Subsystem), "subsystem", "Tipo de programa", 120, false, false),
+    column(Col::Fact(Datum::FileGuards), "file_guards", "Proteções do arquivo", 200, false, false),
+    column(Col::Fact(Datum::Architecture), "architecture", "Arquitetura", 90, false, false),
+    column(Col::Fact(Datum::Package), "package", "Pacote da loja", 260, false, false),
+    column(Col::Fact(Datum::AppId), "app_id", "Identidade do aplicativo", 260, false, false),
+    column(Col::Fact(Datum::Runtime), "runtime", "Ambiente .NET", 150, false, false),
+    column(Col::Fact(Datum::Critical), "critical", "Essencial para o Windows", 150, false, false),
+    column(Col::Fact(Datum::Directory), "directory", "Pasta de trabalho", 240, false, false),
+    column(Col::Fact(Datum::PeakHandles), "peak_handles", "Pico de identificadores", 140, true, false),
+    column(Col::Fact(Datum::Sid), "sid", "SID do usuário", 260, false, false),
+    column(Col::Fact(Datum::Logon), "logon", "Sessão de logon", 110, false, false),
+    column(Col::Fact(Datum::UiAccess), "ui_access", "Acesso à interface (UIAccess)", 170, false, false),
+    column(Col::Fact(Datum::Container), "container", "SID do AppContainer", 260, false, false),
+    column(Col::Fact(Datum::CpuSets), "cpu_sets", "Conjuntos de processadores", 160, false, false),
+    column(Col::Fact(Datum::CpuGroups), "cpu_groups", "Grupos de processadores", 150, false, false),
+    column(Col::Fact(Datum::SharedWs), "shared_ws", "Mem compartilhada em uso (K)", 180, true, false),
+    column(Col::Fact(Datum::Grown), "grown", "Crescimento da memória (K)", 170, true, false),
+    column(Col::Fact(Datum::GrowthRate), "growth_rate", "Crescimento da memória por hora (K)", 210, true, false),
+    column(Col::Fact(Datum::MinWs), "min_ws", "Mínimo reservado de mem usada (K)", 200, true, false),
+    column(Col::Fact(Datum::MaxWs), "max_ws", "Limite de mem usada (K)", 150, true, false),
+    column(Col::Fact(Datum::DiskRead), "disk_read", "Leitura do disco por segundo", 170, true, false),
+    column(Col::Fact(Datum::DiskWrite), "disk_write", "Gravação no disco por segundo", 180, true, false),
+    column(Col::Fact(Datum::DiskReadBytes), "disk_read_bytes", "Lido do disco (K)", 120, true, false),
+    column(Col::Fact(Datum::DiskWriteBytes), "disk_write_bytes", "Gravado no disco (K)", 130, true, false),
+    column(Col::Fact(Datum::Dpi), "dpi", "Escala da tela", 130, false, false),
+    column(Col::Fact(Datum::PeakGdi), "peak_gdi", "Pico de objetos GDI", 130, true, false),
+    column(Col::Fact(Datum::PeakUser), "peak_user", "Pico de objetos de usuário", 160, true, false),
+    column(Col::Fact(Datum::GdiShare), "gdi_share", "Objetos GDI (% do limite)", 150, true, false),
+    column(Col::Fact(Datum::UserShare), "user_share", "Objetos de usuário (% do limite)", 180, true, false),
+    column(Col::Fact(Datum::Upscalers), "upscalers", "Ampliação de imagem (DLSS, FSR, XeSS)", 230, false, false),
+    column(Col::Fact(Datum::Guard(0)), "guard_dep", "DEP", 80, false, false),
+    column(Col::Fact(Datum::Guard(1)), "guard_aslr", "ASLR", 80, false, false),
+    column(Col::Fact(Datum::Guard(2)), "guard_cfg", "Controle de fluxo (CFG)", 191, false, false),
+    column(Col::Fact(Datum::Guard(3)), "guard_shadow_stack", "Pilha protegida pelo processador", 254, false, false),
+    column(Col::Fact(Datum::Guard(4)), "guard_dynamic_code", "Código gerado na hora proibido", 240, false, false),
+    column(Col::Fact(Datum::Guard(5)), "guard_signature", "Só módulos assinados", 170, false, false),
+    column(Col::Fact(Datum::Guard(6)), "guard_child", "Criação de processos proibida", 233, false, false),
+    column(Col::Fact(Datum::Guard(7)), "guard_win32k", "Chamadas gráficas ao kernel proibidas", 289, false, false),
+    column(Col::Fact(Datum::Guard(8)), "guard_handles", "Identificador inválido derruba o programa", 317, false, false),
+    column(Col::Fact(Datum::Guard(9)), "guard_extension", "Extensões de outros programas proibidas", 303, false, false),
+    column(Col::Fact(Datum::Guard(10)), "guard_font", "Só fontes do sistema", 170, false, false),
+    column(Col::Fact(Datum::Guard(11)), "guard_image", "Módulos da rede proibidos", 205, false, false),
 ];
 
 /// O que abre a lista das escolhas permanentes, igual em todo lugar.
@@ -311,6 +368,7 @@ const CMD_COPY: usize = 1010;
 const CMD_COPY_PATH: usize = 1013;
 const CMD_TRIM: usize = 1011;
 const CMD_THREADS: usize = 1012;
+const CMD_WAITING: usize = 1014;
 // Os "sinais" que o Windows tem e os despejos de memória.
 const CMD_SIGNAL_CLOSE: usize = 1020;
 const CMD_SIGNAL_QUIT: usize = 1021;
@@ -416,7 +474,10 @@ fn def(col: Col) -> &'static ColumnDef {
 /// programas (nomes, caminhos, títulos) fica como está.
 fn shown_text(col: Col, text: &str) -> std::borrow::Cow<'_, str> {
     match col {
-        Col::Name | Col::ParentName | Col::Title | Col::User | Col::Company | Col::Description | Col::Path | Col::Arguments => text.into(),
+        Col::Name | Col::ParentName | Col::Title | Col::User | Col::Company | Col::Description | Col::Path | Col::Arguments | Col::Services => text.into(),
+        Col::Fact(datum) if datum.raw() => text.into(),
+        // Enquanto não chega, o aviso é nosso; depois, é o nome no certificado.
+        Col::Fact(Datum::Signer) if text != crate::signature::WAITING => text.into(),
         _ => crate::lang::tr(text),
     }
 }
@@ -1286,12 +1347,21 @@ impl Window {
         matches!(self.view.page, sections::SENSORS | sections::DISKS | sections::HARDWARE) || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_sensors())
     }
 
+    pub fn wants_frames(&self) -> bool {
+        self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_frames()
+    }
+
     /// Há alguma coluna de GPU à mostra (a leitura só é feita se houver).
     pub fn wants_gpu(&self) -> bool {
         self.view.page == sections::GPU
             // A página Performance mostra quem mais usa cada placa.
             || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_gpu())
             || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared)))
+    }
+
+    /// Há alguma coluna do que chega aos discos à mostra (custa outra leitura de todos os processos).
+    pub fn wants_disk(&self) -> bool {
+        self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Fact(datum) if datum.disk()))
     }
 
     /// Minimizada, a janela não precisa de dados novos.
@@ -1334,6 +1404,8 @@ impl Window {
             self.windowed = (m.tick.max(1), process::with_windows());
         }
         let flag = |yes: bool| if yes { "1" } else { "" }.to_string();
+        let signed = self.view.visible.iter().any(|c| matches!(c, Col::Fact(Datum::Signature | Datum::Signer)))
+            || self.table.choices.get(&sections::PROCESSES).and_then(|chosen| chosen.last()).is_some_and(|choice| !choice.is_empty());
         let mut data = sections::Data::default();
         let mut pids = Vec::new();
         for p in m.procs.values() {
@@ -1351,6 +1423,10 @@ impl Window {
             cells[cell::GPU] = flag(crate::gpu::usage_text(p.gpu).is_some());
             cells[cell::NET] = flag(p.net[0] + p.net[1] > 0.0);
             cells[cell::WINDOW] = flag(self.windowed.1.contains(&p.pid));
+            // Conferir lê o executável inteiro: só com a coluna à mostra.
+            if signed {
+                cells[cell::SIGNATURE] = self.text(Col::Fact(Datum::Signature), p, m);
+            }
             data.rows.push(sections::Row { cells, ..Default::default() });
             pids.push(p.pid);
         }
@@ -1451,6 +1527,9 @@ impl Window {
         // Esquece o que era de processos que terminaram.
         self.extra.retain(|pid, e| m.procs.get(pid).is_some_and(|p| p.create == e.create));
         self.collapsed.retain(|pid| m.procs.contains_key(pid));
+        if !crate::details::any_open() {
+            procinfo::forget(m);
+        }
         let facets_changed = self.compute_hidden(m);
         let mut chips = (self.view.page == PAGE_PROCESSES && (facets_changed || self.process_facets_stale)).then(|| {
             self.process_facets_stale = false;
@@ -1615,6 +1694,13 @@ impl Window {
             Col::MemoryPriority => (self.modes_of(p, m.tick).memory.map_or(0, |v| v as u64 + 1), String::new()),
             // Pela data, não pelo texto dela.
             Col::Discovered => (crate::discovered::seen(&self.extra_mut(p).path) as u64, String::new()),
+            Col::Fact(datum) => {
+                let path = self.extra_mut(p).path.clone();
+                match procinfo::number(datum, p, &path, m.tick) {
+                    Some(value) => (ordered(value), String::new()),
+                    None => (0, shown_text(col, &self.text(col, p, m)).to_lowercase()),
+                }
+            }
             _ => (0, shown_text(col, &self.text(col, p, m)).to_lowercase()),
         }
     }
@@ -1720,6 +1806,12 @@ impl Window {
             Col::Cycles => thousands(p.cycles),
             Col::BasePriority => p.priority.to_string(),
             Col::Elevated => self.identity_of(p).elevation().to_string(),
+            Col::Services => procinfo::services_text(m, p.pid),
+            Col::Starter => procinfo::starter_text(m, p),
+            Col::Fact(datum) => {
+                let path = self.extra_mut(p).path.clone();
+                procinfo::text(datum, p, &path, m.tick)
+            }
         }
     }
 
@@ -1877,7 +1969,7 @@ impl Window {
         let mut info = SHFILEINFOW::default();
         let index = unsafe {
             SHGetFileInfoW(
-                PCWSTR(wide(path).as_ptr()),
+                PCWSTR(wide(&crate::compat::native(path)).as_ptr()),
                 FILE_FLAGS_AND_ATTRIBUTES(0),
                 Some(&mut info),
                 size_of::<SHFILEINFOW>() as u32,
@@ -2426,6 +2518,7 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
         }
     }
     plain(menu, CMD_THREADS, "Threads do processo…");
+    plain(menu, CMD_WAITING, "O que ele está esperando…");
     separator(menu);
     plain(menu, CMD_KILL, if full { "Finalizar processo\tDel" } else { "Finalizar processo" });
     plain(menu, CMD_KILL_TREE, "Finalizar árvore do processo");
@@ -2558,6 +2651,7 @@ fn dump_process(hwnd: HWND, t: &Target, full: bool) {
     // e avisa quando terminar.
     let (target, pid, create, who) = (hwnd.0 as isize, t.pid, t.create, format!("{} (PID {})", t.name, t.pid));
     std::thread::spawn(move || {
+        let _one = crate::callstack::DEBUG_HELP.lock();
         let text = match crate::actions::dump(pid, create, &path, full) {
             Ok(()) => format!("\u{1}Despejo de {who} gravado em:\n\n{path}"),
             Err(error) => format!("Não foi possível gravar o despejo de {who}.\n\n{error}"),
@@ -2576,6 +2670,8 @@ fn dump_process(hwnd: HWND, t: &Target, full: bool) {
 const KILL: &str = "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nFinalizar {0}?";
 const KILL_TREE: &str = "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nFinalizar {0} e os processos abaixo dele ({1})?";
 const RESTART: &str = "AVISO: finalizar um processo pode ter resultados indesejáveis, como perda de dados e instabilidade do sistema.\n\nFinalizar e iniciar de novo {0}?";
+const CRITICAL: &str = "AVISO: {0} é essencial para o Windows. Finalizá-lo derruba o computador na hora, com a tela azul, e o que não foi salvo se perde.\n\nFinalizar assim mesmo?";
+const CRITICAL_TREE: &str = "AVISO: entre {0} e os processos abaixo dele ({1}) há um que é essencial para o Windows. Finalizá-lo derruba o computador na hora, com a tela azul, e o que não foi salvo se perde.\n\nFinalizar assim mesmo?";
 const SEND_QUIT: &str = "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto.\n\nMandar WM_QUIT para {0}?";
 const SEND_END: &str = "ATENÇÃO: o programa não espera este sinal agora e pode fechar sem salvar o que estava aberto.\n\nAvisar {0} de que a sessão vai terminar?";
 const SEND_CONSOLE: &str = "ATENÇÃO: o sinal vale para todos os programas ligados ao mesmo console: por exemplo, o prompt que abriu este e os outros que ele abriu.\n\nMandar o sinal ao console de {0}?";
@@ -2633,6 +2729,9 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         let style = MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2;
         MessageBoxW(Some(hwnd), PCWSTR(text.as_ptr()), w!("Explore your System"), style) == IDYES
     };
+    // Dos processos sem os quais o Windows para, o aviso é outro.
+    let critical = |pid: u32| crate::procinfo::critical(pid) == Some(true);
+    let kill = |question: &str| confirm(if critical(t.pid) { CRITICAL } else { question });
     // Com a escolha permanente de um modo ligada, a regra acompanha a mudança.
     let kept = |mode: Mode, value: u32, result: Result<()>| {
         if result.is_ok() && crate::keep::mode_rule(mode, &t.name).is_some() {
@@ -2668,7 +2767,7 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             note = crate::actions::console_event(t.pid, command == CMD_SIGNAL_BREAK).err();
             Ok(())
         }
-        CMD_KILL_JOB if confirm(KILL) => crate::actions::kill_by_job(t.pid, t.create),
+        CMD_KILL_JOB if kill(KILL) => crate::actions::kill_by_job(t.pid, t.create),
         CMD_DUMP | CMD_DUMP_FULL => {
             dump_process(hwnd, &t, command == CMD_DUMP_FULL);
             return;
@@ -2726,14 +2825,14 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             }
             result
         }
-        CMD_KILL if confirm(KILL) => process::terminate(t.pid, t.create),
-        CMD_KILL_TREE if confirm(KILL_TREE) => {
+        CMD_KILL if kill(KILL) => process::terminate(t.pid, t.create),
+        CMD_KILL_TREE if confirm(if t.tree.iter().any(|(pid, _)| critical(*pid)) { CRITICAL_TREE } else { KILL_TREE }) => {
             // Dos filhos para os pais; fica com o primeiro erro, mas tenta todos.
             t.tree.iter().rev().fold(Ok(()), |result, &(pid, create)| result.and(process::terminate(pid, create)))
         }
         CMD_SUSPEND if confirm(SUSPEND) => process::suspend(t.pid, t.create, true),
         CMD_RESUME => process::suspend(t.pid, t.create, false),
-        CMD_RESTART if confirm(RESTART) => process::restart(t.pid, t.create),
+        CMD_RESTART if kill(RESTART) => process::restart(t.pid, t.create),
         CMD_FRONT => {
             if let Some(window) = process::main_window(t.pid) {
                 process::bring_to_front(window);
@@ -2772,6 +2871,12 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         }
         CMD_DETAILS => {
             crate::details::open(hwnd, t.pid, t.create, &t.name);
+            return;
+        }
+        CMD_WAITING => {
+            let (pid, title) = (t.pid, format!("O que {} (PID {}) está esperando", t.name, t.pid));
+            let note = "As threads paradas por causa de outra. Cada linha espera pela de baixo: a última é quem precisa andar para as outras seguirem.";
+            crate::sheet::open(hwnd, &title, note, &crate::callstack::CHAIN, std::sync::Arc::new(move || crate::callstack::chains(pid)));
             return;
         }
         CMD_THREADS => {
@@ -3026,6 +3131,7 @@ fn number(col: Col, p: Option<&Proc>, m: &Metrics) -> Option<f64> {
         Col::PeakThreads => p.peak_threads as f64,
         Col::Session => p.session as f64,
         Col::Uptime if p.ended.is_some() => 0.0,
+        Col::Uptime if p.create <= 0 => if p.pid == 4 { m.uptime.as_secs_f64() } else { 0.0 },
         Col::Uptime => (m.now - p.create).max(0) as f64 / 1e7,
         Col::Priority => p.priority as f64,
         Col::Start => p.create as f64,
@@ -3052,6 +3158,12 @@ fn number(col: Col, p: Option<&Proc>, m: &Metrics) -> Option<f64> {
     })
 }
 
+/// Os bits de um número, arrumados para que a ordem deles seja a dos valores.
+fn ordered(value: f64) -> u64 {
+    let bits = value.to_bits();
+    if bits >> 63 != 0 { !bits } else { bits | 1 << 63 }
+}
+
 /// A linha de comando sem o nome do programa.
 fn arguments_of(command_line: &str) -> &str {
     let s = command_line.trim_start();
@@ -3069,7 +3181,17 @@ pub fn uptime_text(p: &Proc, m: &Metrics) -> String {
     if p.ended.is_some() {
         return String::new();
     }
-    let seconds = (m.now - p.create).max(0) / 10_000_000;
+    // Alguns processos do próprio kernel não têm hora de criação; o Sistema é a partida.
+    match p.create {
+        ..=0 if p.pid == 4 => span_text(m.uptime.as_millis() as i64 * 10_000),
+        ..=0 => String::new(),
+        create => span_text(m.now - create),
+    }
+}
+
+/// Uma duração em unidades de 100 ns, como "1d 02:03:04".
+pub fn span_text(span: i64) -> String {
+    let seconds = span.max(0) / 10_000_000;
     let (days, rest) = (seconds / 86_400, seconds % 86_400);
     let clock = format!("{:02}:{:02}:{:02}", rest / 3600, rest / 60 % 60, rest % 60);
     if days > 0 { format!("{days}d {clock}") } else { clock }
@@ -3102,7 +3224,13 @@ pub fn column_keys() -> impl Iterator<Item = &'static str> {
 }
 
 pub fn average_cpu(p: &Proc, m: &Metrics) -> f64 {
-    let life = (m.now - p.create).max(1) as f64 * m.cores as f64;
+    // Sem a hora da criação não há média, a não ser a do Sistema, que é a partida.
+    let life = match p.create {
+        ..=0 if p.pid == 4 => m.uptime.as_millis() as i64 * 10_000,
+        ..=0 => return 0.0,
+        create => m.now - create,
+    };
+    let life = life.max(1) as f64 * m.cores as f64;
     p.cpu_time as f64 / life * 100.0
 }
 
@@ -3120,7 +3248,9 @@ fn signature(row: &Row, p: &Proc, m: &Metrics, visible: &[Col]) -> u64 {
         match (number(col, Some(p), m), col) {
             (Some(value), _) => mix(value.to_bits()),
             // Relidos de tempos em tempos: a linha é repintada quando vencem.
-            (None, Col::Gdi | Col::UserObjects | Col::Affinity) => mix(m.tick / LIVE_MS),
+            (None, Col::Gdi | Col::UserObjects | Col::Affinity | Col::Services | Col::Starter) => mix(m.tick / LIVE_MS),
+            (None, Col::Fact(datum)) if datum.disk() => mix(m.tick),
+            (None, Col::Fact(_)) => mix(m.tick / LIVE_MS),
             // Muda a toda hora: a linha é repintada a cada atualização.
             (None, Col::CpuNow | Col::CpusRecent) => mix(m.tick),
             (None, Col::IdealCpus | Col::IoPriority | Col::MemoryPriority | Col::Eco | Col::Boost | Col::Title | Col::Responding) => mix(m.tick / LIVE_MS),

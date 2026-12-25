@@ -9,7 +9,9 @@ use windows::core::GUID;
 use super::{Line, line, yes_no};
 use crate::sections::Key;
 
-const PROCESSOR_SETTINGS: GUID = GUID::from_u128(0x54533251_82be_4824_96c1_47b60b740d00);
+const PROCESSOR_SETTINGS: u128 = 0x54533251_82be_4824_96c1_47b60b740d00;
+const DISK: u128 = 0x0012ee47_9041_4b5d_9b77_535fba8b1442;
+const SLEEP: u128 = 0x238c9fa8_0aad_41ed_83f4_97be242c8f20;
 
 #[derive(Clone, Copy)]
 enum Shape {
@@ -18,6 +20,10 @@ enum Shape {
     Megahertz,
     /// 0 = potência, 100 = economia.
     Bias,
+    /// Zero quer dizer nunca.
+    Seconds,
+    /// Zero quer dizer nunca.
+    Milliseconds,
     Names(&'static [&'static str]),
 }
 
@@ -34,10 +40,25 @@ const SETTINGS: [(&str, u128, Shape, &str); 8] = [
     ("Resfriamento", 0x94d3a615_a899_4ac5_ae2b_e4d8f634367f, Shape::Names(&["Passivo", "Ativo"]), "ativo acelera a ventoinha antes de baixar a frequência; passivo, o contrário"),
 ];
 
+/// O que o plano manda fazer com o resto do computador: o grupo, a escolha e como se lê.
+const OTHERS: [(&str, u128, u128, Shape, &str); 9] = [
+    ("Economia no PCI Express", 0x501a4d13_42af_4429_9fd1_a8218c268e20, 0xee12f906_d277_404b_b6da_e5fa1a576df5, Shape::Names(&["Desligada", "Moderada", "Máxima"]), "a conexão das placas e dos SSDs dorme quando está parada, e demora um pouco a voltar"),
+    ("Suspensão dos aparelhos USB", 0x2a737441_1930_4402_8d77_b2bebba308a3, 0x48e6b7a6_50f5_4782_a5d4_53bb8f07e226, Shape::Names(&["Não", "Sim"]), "um aparelho USB parado pode ser desligado sozinho"),
+    ("Desligar os discos parados", DISK, 0x6738e2c4_e8a5_4a42_b16a_e040e769756e, Shape::Seconds, "os discos de pratos param de girar"),
+    ("Economia na conexão SATA", DISK, 0x0b2d69d7_a2a1_449c_9680_f91c70521c60, Shape::Names(&["Desligada", "Pedida pelo Windows", "Pedida pelo Windows ou pelo disco", "Pedida pelo disco", "Máxima"]), "o cabo dorme quando o disco está parado"),
+    ("Economia dos SSDs NVMe", DISK, 0xd639518a_e56d_4345_8af2_b9f32fb26109, Shape::Milliseconds, "quanto tempo parado até o SSD economizar"),
+    ("Apagar a tela", 0x7516b95f_f776_4464_8c53_06167f40cc99, 0x3c0bc021_c8a8_4e07_a973_6b14cbcb2b7e, Shape::Seconds, "depois desse tempo sem uso"),
+    ("Suspender o computador", SLEEP, 0x29f6c1db_86da_48c5_9fdb_f2b67b1f44da, Shape::Seconds, "depois desse tempo sem uso"),
+    ("Hibernar o computador", SLEEP, 0x9d7815a6_7ee4_497e_8888_515a05f02364, Shape::Seconds, "depois desse tempo sem uso"),
+    ("Tarefas podem acordar o computador", SLEEP, 0xbd3b718a_0680_4d9d_8ab2_e1d2b4ac806d, Shape::Names(&["Não", "Sim", "Só as importantes"]), "as que têm hora marcada"),
+];
+
 fn shown(shape: Shape, value: u32) -> Option<String> {
     match shape {
         Shape::Percent | Shape::Bias => (value <= 100).then(|| format!("{value} %")),
         Shape::Megahertz => Some(if value == 0 { "sem limite".to_string() } else { super::mhz(value) }),
+        Shape::Seconds => Some(if value == 0 { "nunca".to_string() } else { super::span(value as u64) }),
+        Shape::Milliseconds => Some(if value == 0 { "nunca".to_string() } else { format!("{} ms", crate::perf::thousands(value as u64)) }),
         Shape::Names(names) => names.get(value as usize).map(|name| name.to_string()),
     }
 }
@@ -68,16 +89,7 @@ fn scheme_name(scheme: &GUID) -> String {
 
 pub fn lines() -> Vec<Line> {
     let mut out = Vec::new();
-    let mut found: *mut GUID = std::ptr::null_mut();
-    if unsafe { PowerGetActiveScheme(None, &mut found) }.is_err() || found.is_null() {
-        return out;
-    }
-    // SAFETY: a função entregou um GUID alocado com `LocalAlloc`.
-    let scheme = unsafe {
-        let scheme = *found;
-        LocalFree(Some(HLOCAL(found.cast())));
-        scheme
-    };
+    let Some(scheme) = active() else { return out };
     let name = scheme_name(&scheme);
     if !name.is_empty() {
         out.push(line("Plano de energia", name, "escolhe-se nas Opções de Energia do Windows"));
@@ -85,15 +97,41 @@ pub fn lines() -> Vec<Line> {
     if let Some(mode) = crate::compat::power_mode().map(mode).filter(|name| !name.is_empty()) {
         out.push(line("Modo de energia", mode, "escolhe-se nas Configurações do Windows"));
     }
+    out.extend(settings(&scheme, &SETTINGS.map(|(name, id, shape, why)| (name, PROCESSOR_SETTINGS, id, shape, why))));
+    out
+}
+
+/// O que o plano manda fazer com o resto do computador.
+pub fn others() -> Vec<Line> {
+    active().map_or(Vec::new(), |scheme| settings(&scheme, &OTHERS))
+}
+
+/// O plano de energia em uso.
+fn active() -> Option<GUID> {
+    let mut found: *mut GUID = std::ptr::null_mut();
+    if unsafe { PowerGetActiveScheme(None, &mut found) }.is_err() || found.is_null() {
+        return None;
+    }
+    // SAFETY: a função entregou um GUID alocado com `LocalAlloc`.
+    unsafe {
+        let scheme = *found;
+        LocalFree(Some(HLOCAL(found.cast())));
+        Some(scheme)
+    }
+}
+
+/// As escolhas do plano, a que vale agora e a da outra fonte de energia.
+fn settings(scheme: &GUID, list: &[(&str, u128, u128, Shape, &str)]) -> Vec<Line> {
+    let mut out = Vec::new();
     let mut status = SYSTEM_POWER_STATUS::default();
     // 128 = não há bateria; 255 = não se sabe. Na tomada: 1.
     let battery = unsafe { GetSystemPowerStatus(&mut status) }.is_ok() && status.BatteryFlag & 128 == 0;
     let unplugged = battery && status.ACLineStatus == 0;
-    for (name, id, shape, why) in SETTINGS {
-        let setting = GUID::from_u128(id);
+    for (name, group, id, shape, why) in list.iter().copied() {
+        let (group, setting) = (GUID::from_u128(group), GUID::from_u128(id));
         let (mut plugged, mut portable) = (0, 0);
-        let plugged = unsafe { PowerReadACValueIndex(None, Some(&scheme), Some(&PROCESSOR_SETTINGS), Some(&setting), &mut plugged) }.is_ok().then_some(plugged);
-        let portable = (unsafe { PowerReadDCValueIndex(None, Some(&scheme), Some(&PROCESSOR_SETTINGS), Some(&setting), &mut portable) } == 0).then_some(portable);
+        let plugged = unsafe { PowerReadACValueIndex(None, Some(scheme), Some(&group), Some(&setting), &mut plugged) }.is_ok().then_some(plugged);
+        let portable = (unsafe { PowerReadDCValueIndex(None, Some(scheme), Some(&group), Some(&setting), &mut portable) } == 0).then_some(portable);
         let text = |value: Option<u32>| value.and_then(|value| shown(shape, value));
         let (now, other) = if unplugged { (text(portable), text(plugged)) } else { (text(plugged), text(portable)) };
         let Some(now) = now else { continue };
@@ -152,6 +190,7 @@ mod tests {
         assert_eq!((shown(Shape::Percent, 5), shown(Shape::Percent, 101)), (Some("5 %".into()), None));
         assert_eq!((shown(Shape::Megahertz, 0), shown(Shape::Megahertz, 3200)), (Some("sem limite".into()), Some("3.200 MHz".into())));
         assert_eq!((shown(Shape::Names(BOOST), 2), shown(Shape::Names(BOOST), 9)), (Some("Agressivo".into()), None));
+        assert_eq!((shown(Shape::Seconds, 0), shown(Shape::Seconds, 1200), shown(Shape::Milliseconds, 200)), (Some("nunca".into()), Some("20 min".into()), Some("200 ms".into())));
         assert_eq!([mode(GUID::zeroed()), mode(GUID::from_u128(1))], ["Equilibrado", ""]);
         for l in lines().into_iter().chain(sleep_lines()) {
             println!("{} = {} ({})", l.item, l.value, l.detail);

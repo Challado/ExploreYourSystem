@@ -107,12 +107,15 @@ impl Builder {
         self.out.labels.push((self.tab, made));
     }
     fn check(&mut self, key: &str, text: &str, on: bool) {
-        let at = self.row(0, 400, 17);
+        // Num idioma de palavras longas, em duas linhas.
+        let mut at = self.row(0, 400, 17);
+        let tall = crate::notice::height(self.window, self.font, at.width() - self.px(20), &tr(text));
+        at.bottom = at.bottom.max(at.top + tall + self.px(2));
         self.check_at(key, text, on, at);
-        self.y += self.px(20);
+        self.y += at.height() + self.px(3);
     }
     fn check_at(&mut self, key: &str, text: &str, on: bool, at: Rect) {
-        let made = self.add(key, Kind::Check, "BUTTON", &tr(text), 0x1_0003, at);
+        let made = self.add(key, Kind::Check, "BUTTON", &tr(text), 0x1_2003, at);
         send(made, 0xF1, on as usize, 0);
     }
     fn combo(&mut self, key: &str, text: &str, items: &[String], chosen: usize, left: i32) {
@@ -198,6 +201,7 @@ fn fields(b: &mut Builder) {
     b.check("window.topmost", "Manter a janela por cima das outras", config.on("window.topmost", false));
     b.check("window.status", "Barra de status", config.on("window.status", true));
     b.check("", "Iniciar com o Windows", starts_with_windows());
+    b.check(crate::connections::FOLLOW, "Anotar no Histórico as conexões que abrem e fecham", config.on(crate::connections::FOLLOW, false));
     b.check(crate::network::MEASURE, "Medir as respostas da rede e do roteador", config.on(crate::network::MEASURE, false));
     let at = b.row(18, 385, 50);
     b.label("Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
@@ -347,7 +351,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     id if id >= FIRST && w >> 16 == 0 => {
                         // O que pode fazer mal ao computador só se liga depois do aviso.
                         let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);
-                        if risky && send(l as H, 0xF0, 0, 0) == 1 && !confirm(window, &tr(RISK)) {
+                        if risky && send(l as H, 0xF0, 0, 0) == 1 && !confirm(window, &[tr(RISK).as_str(), tr("Também lê a velocidade do AGP.").as_str()].join(" ")) {
                             send(l as H, 0xF1, 0, 0);
                         }
                         let color = dialog(|d| d.fields.get(id - FIRST).and_then(|f| if let Kind::Color(c) = f.kind { Some(c) } else { None })).flatten();

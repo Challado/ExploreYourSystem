@@ -11,7 +11,7 @@ use std::ffi::c_void;
 use std::iter::once;
 
 use windows::Win32::Foundation::{
-    CloseHandle, ERROR_ACCESS_DENIED, ERROR_INVALID_PARAMETER, ERROR_PRIVILEGE_NOT_HELD, FILETIME, HANDLE, HGLOBAL,
+    CloseHandle, ERROR_ACCESS_DENIED, ERROR_INSUFFICIENT_BUFFER, ERROR_INVALID_PARAMETER, ERROR_PRIVILEGE_NOT_HELD, FILETIME, HANDLE, HGLOBAL, HMODULE,
     HWND, LPARAM, SYSTEMTIME, WAIT_TIMEOUT,
 };
 use windows::Win32::Security::{
@@ -29,11 +29,11 @@ use windows::Win32::System::Diagnostics::ToolHelp::{
 use windows::Win32::System::Environment::{CreateEnvironmentBlock, DestroyEnvironmentBlock};
 use windows::Win32::System::Memory::{GMEM_MOVEABLE, GlobalAlloc, GlobalLock, GlobalUnlock};
 use windows::Win32::System::RemoteDesktop::{WTS_PROCESS_INFOW, WTSEnumerateProcessesW, WTSFreeMemory};
-use windows::Win32::System::ProcessStatus::EmptyWorkingSet;
+use windows::Win32::System::ProcessStatus::{EmptyWorkingSet, K32GetModuleFileNameExW};
 use windows::Win32::System::Threading::{
     CREATE_PROCESS_LOGON_FLAGS, CREATE_UNICODE_ENVIRONMENT, CreateProcessW, CreateProcessWithTokenW,
     DeleteProcThreadAttributeList, EXTENDED_STARTUPINFO_PRESENT, GR_GDIOBJECTS, GR_USEROBJECTS, GetCurrentProcessId,
-    GetGuiResources, GetProcessAffinityMask, GetProcessTimes, InitializeProcThreadAttributeList,
+    GetExitCodeProcess, GetGuiResources, GetProcessAffinityMask, GetProcessTimes, InitializeProcThreadAttributeList,
     LPPROC_THREAD_ATTRIBUTE_LIST, OpenProcess, OpenProcessToken, PROC_THREAD_ATTRIBUTE_PARENT_PROCESS,
     PROCESS_ACCESS_RIGHTS, PROCESS_CREATE_PROCESS, PROCESS_CREATION_FLAGS, PROCESS_INFORMATION, PROCESS_NAME_WIN32,
     PROCESS_QUERY_INFORMATION, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SET_INFORMATION, PROCESS_SET_QUOTA,
@@ -58,7 +58,7 @@ fn wide(s: &str) -> Vec<u16> {
 }
 
 /// Identificador de processo que se fecha sozinho.
-struct Owned(HANDLE);
+pub struct Owned(pub HANDLE);
 
 impl Drop for Owned {
     fn drop(&mut self) {
@@ -68,8 +68,31 @@ impl Drop for Owned {
     }
 }
 
-fn open(pid: u32, access: PROCESS_ACCESS_RIGHTS) -> Result<Owned> {
+pub fn open(pid: u32, access: PROCESS_ACCESS_RIGHTS) -> Result<Owned> {
     unsafe { OpenProcess(access, false, pid).map(Owned) }
+}
+
+/// Um identificador para saber como o processo terminou, se ele ainda é o mesmo.
+pub fn hold(pid: u32, create: i64) -> Option<Owned> {
+    open_same(pid, create, PROCESS_QUERY_LIMITED_INFORMATION).ok()
+}
+
+/// O código de saída e a hora do fim (FILETIME) de um processo que já terminou.
+pub fn exit(process: &Owned) -> Option<(u32, i64)> {
+    let mut times = [FILETIME::default(); 4];
+    let mut code = 0u32;
+    unsafe {
+        GetExitCodeProcess(process.0, &mut code).ok()?;
+        GetProcessTimes(process.0, &mut times[0], &mut times[1], &mut times[2], &mut times[3]).ok()?;
+    }
+    let end = (times[1].dwHighDateTime as i64) << 32 | times[1].dwLowDateTime as i64;
+    // Sem hora de fim ele ainda não acabou de fechar, e o código não vale.
+    (end > 0).then_some((code, end))
+}
+
+/// Os códigos grandes são erros do Windows, que se procuram em hexadecimal.
+pub fn exit_text(code: u32) -> String {
+    if code < 0x1_0000 { code.to_string() } else { format!("0x{code:08X}") }
 }
 
 /// Abre para agir, conferindo que o PID ainda é do processo que estava na
@@ -95,11 +118,18 @@ pub fn image(pid: u32) -> (Option<String>, Option<String>) {
 
     let Ok(handle) = open(pid, PROCESS_QUERY_LIMITED_INFORMATION) else { return (None, None) };
     unsafe {
-        let mut buf = [0u16; 1024];
-        let mut len = buf.len() as u32;
-        let path = QueryFullProcessImageNameW(handle.0, PROCESS_NAME_WIN32, PWSTR(buf.as_mut_ptr()), &mut len)
-            .ok()
-            .map(|_| String::from_utf16_lossy(&buf[..len as usize]));
+        // Quase todo caminho cabe no primeiro; o limite do Windows é o segundo.
+        let mut path = None;
+        for size in [1024, 32_768] {
+            let mut buf = vec![0u16; size];
+            let mut len = buf.len() as u32;
+            match QueryFullProcessImageNameW(handle.0, PROCESS_NAME_WIN32, PWSTR(buf.as_mut_ptr()), &mut len) {
+                Ok(()) => path = Some(String::from_utf16_lossy(&buf[..len as usize])),
+                Err(error) if error.code() == ERROR_INSUFFICIENT_BUFFER.to_hresult() => continue,
+                Err(_) => {}
+            }
+            break;
+        }
 
         // Devolve um UNICODE_STRING seguido do próprio texto, no mesmo buffer.
         let mut raw = vec![0u64; 512];
@@ -191,13 +221,7 @@ pub fn identity(pid: u32) -> Identity {
             let count = *GetSidSubAuthorityCount(sid);
             *GetSidSubAuthority(sid, count.saturating_sub(1) as u32)
         };
-        id.integrity = match level {
-            0..0x1000 => "Não confiável",
-            0x1000..0x2000 => "Baixa",
-            0x2000..0x3000 => "Média",
-            0x3000..0x4000 => "Alta",
-            _ => "Sistema",
-        };
+        id.integrity = integrity_text(level);
     }
     if query(TokenVirtualizationEnabled, &mut buf) {
         id.virtualized = Some(flag(&buf));
@@ -211,8 +235,21 @@ pub fn identity(pid: u32) -> Identity {
     id
 }
 
+/// O nível de integridade pelo número dele (winnt.h, SECURITY_MANDATORY_*_RID).
+pub fn integrity_text(level: u32) -> &'static str {
+    match level {
+        0..0x1000 => "Não confiável",
+        0x1000..0x2000 => "Baixa",
+        0x2000..0x2100 => "Média",
+        0x2100..0x3000 => "Média mais",
+        0x3000..0x4000 => "Alta",
+        0x4000..0x5000 => "Sistema",
+        _ => "Processo protegido",
+    }
+}
+
 /// "DOMÍNIO\nome" da conta de um SID.
-fn account(sid: PSID) -> String {
+pub(crate) fn account(sid: PSID) -> String {
     // SID: revisão, nº de subautoridades, 6 bytes de autoridade e 4 por subautoridade.
     let bytes = unsafe {
         let count = *(sid.0 as *const u8).add(1) as usize;
@@ -284,7 +321,7 @@ pub fn file_info(path: &str) -> FileInfo {
     if path.is_empty() {
         return info;
     }
-    let file = wide(path);
+    let file = wide(&crate::compat::native(path));
     unsafe {
         let size = GetFileVersionInfoSizeW(PCWSTR(file.as_ptr()), None);
         if size == 0 {
@@ -294,24 +331,56 @@ pub fn file_info(path: &str) -> FileInfo {
         if GetFileVersionInfoW(PCWSTR(file.as_ptr()), None, size, data.as_mut_ptr() as *mut c_void).is_err() {
             return info;
         }
-        let value = |key: &str| -> Option<&[u16]> {
+        // O tamanho vem em bytes nos valores binários e em letras nos de texto.
+        let value = |key: &str, unit: usize| -> Option<&[u16]> {
             let (mut ptr, mut len) = (std::ptr::null_mut::<c_void>(), 0u32);
             let key = wide(key);
             let found = VerQueryValueW(data.as_ptr() as *const c_void, PCWSTR(key.as_ptr()), &mut ptr, &mut len);
-            (found.as_bool() && !ptr.is_null() && len > 0).then(|| std::slice::from_raw_parts(ptr as *const u16, len as usize))
+            (found.as_bool() && !ptr.is_null() && len > 0).then(|| std::slice::from_raw_parts(ptr as *const u16, len as usize / unit))
         };
-        // Os textos ficam sob o par (idioma, página de código) do arquivo.
-        let Some(&[language, codepage, ..]) = value("\\VarFileInfo\\Translation") else { return info };
+        let blocks = version_blocks(value("\\VarFileInfo\\Translation", 2).unwrap_or_default());
         let text = |name: &str| {
-            let key = format!("\\StringFileInfo\\{language:04x}{codepage:04x}\\{name}");
-            value(&key).map_or(String::new(), |v| String::from_utf16_lossy(v).trim_end_matches('\0').trim().to_string())
+            let read = |block: &String| {
+                let found = value(&format!("\\StringFileInfo\\{block}\\{name}"), 1)?;
+                let end = found.iter().position(|&c| c == 0).unwrap_or(found.len());
+                Some(String::from_utf16_lossy(&found[..end]).trim().to_string()).filter(|text| !text.is_empty())
+            };
+            blocks.iter().find_map(read).unwrap_or_default()
         };
         info.company = text("CompanyName");
         info.description = text("FileDescription");
         info.product = text("ProductName");
         info.version = text("FileVersion");
+        if info.version.is_empty() {
+            // Sem texto nenhum ainda resta o número da ficha fixa.
+            info.version = fixed_version(value("\\", 2).unwrap_or_default()).unwrap_or_default();
+        }
     }
     info
+}
+
+/// Onde procurar os textos de versão: os pares (idioma, página de código) que o arquivo
+/// anuncia e, como há quem anuncie um e escreva noutro, os inglês e o neutro de sempre.
+fn version_blocks(translations: &[u16]) -> Vec<String> {
+    let mut blocks: Vec<String> = Vec::new();
+    let announced = translations.chunks_exact(2).map(|pair| (pair[0], pair[1]));
+    for (language, codepage) in announced.chain([(0x0409, 0x04B0), (0x0409, 0x04E4), (0x0409, 0), (0, 0x04B0), (0, 0x04E4)]) {
+        let block = format!("{language:04x}{codepage:04x}");
+        if !blocks.contains(&block) {
+            blocks.push(block);
+        }
+    }
+    blocks
+}
+
+/// O número da versão na VS_FIXEDFILEINFO: assinatura, versão da estrutura e os dois
+/// números de 32 bits da versão do arquivo.
+fn fixed_version(words: &[u16]) -> Option<String> {
+    if words.len() < 8 || (words[0], words[1]) != (0x04BD, 0xFEEF) {
+        return None;
+    }
+    let version = [words[5], words[4], words[7], words[6]];
+    (version != [0; 4]).then(|| version.map(|part| part.to_string()).join("."))
 }
 
 /// O mesmo para muitos arquivos, repartidos entre algumas threads: quase todo
@@ -351,16 +420,23 @@ pub fn modules(pid: u32) -> Result<Vec<Module>> {
         let mut list = Vec::new();
         let mut more = Module32FirstW(snapshot.0, &mut entry).is_ok();
         while more {
-            list.push(Module {
-                name: text(&entry.szModule),
-                base: entry.modBaseAddr as usize,
-                size: entry.modBaseSize,
-                path: text(&entry.szExePath),
-            });
+            let mut path = text(&entry.szExePath);
+            // O campo tem 260 letras: caminho que o enche veio cortado.
+            if path.encode_utf16().count() + 1 >= entry.szExePath.len() {
+                path = long_module_path(pid, entry.hModule).unwrap_or(path);
+            }
+            list.push(Module { name: text(&entry.szModule), base: entry.modBaseAddr as usize, size: entry.modBaseSize, path });
             more = Module32NextW(snapshot.0, &mut entry).is_ok();
         }
         Ok(list)
     }
+}
+
+fn long_module_path(pid: u32, module: HMODULE) -> Option<String> {
+    let process = open(pid, PROCESS_QUERY_INFORMATION | PROCESS_VM_READ).ok()?;
+    let mut buf = vec![0u16; 32_768];
+    let length = unsafe { K32GetModuleFileNameExW(Some(process.0), Some(module), &mut buf) } as usize;
+    (length > 0).then(|| String::from_utf16_lossy(&buf[..length]))
 }
 
 /// Objetos GDI e de usuário (janelas, menus…) que o processo tem abertos.
@@ -428,7 +504,7 @@ pub fn set_affinity(pid: u32, create: i64, mask: usize) -> Result<()> {
 }
 
 /// ProcessBasicInformation: [status, PEB, afinidade, prioridade, PID, PID do pai].
-fn basic_information(process: HANDLE) -> Option<[usize; 6]> {
+pub fn basic_information(process: HANDLE) -> Option<[usize; 6]> {
     let mut basic = [0usize; 6];
     let status = unsafe {
         NtQueryInformationProcess(process, 0, basic.as_mut_ptr() as *mut c_void, size_of_val(&basic) as u32, std::ptr::null_mut())
@@ -448,19 +524,24 @@ struct Launch {
 
 /// O bloco de parâmetros de um processo (RTL_USER_PROCESS_PARAMETERS), na
 /// memória dele.
-struct Parameters {
+pub struct Parameters {
     process: Owned,
-    at: usize,
+    pub at: usize,
 }
 
 impl Parameters {
     // Posições na PEB e no bloco, conforme o tamanho do ponteiro.
     const IN_PEB: usize = if cfg!(target_pointer_width = "64") { 0x20 } else { 0x10 };
-    const CURRENT_DIRECTORY: usize = if cfg!(target_pointer_width = "64") { 0x38 } else { 0x24 };
+    pub const CURRENT_DIRECTORY: usize = if cfg!(target_pointer_width = "64") { 0x38 } else { 0x24 };
     const COMMAND_LINE: usize = if cfg!(target_pointer_width = "64") { 0x70 } else { 0x40 };
     const WINDOW_FLAGS: usize = if cfg!(target_pointer_width = "64") { 0xA4 } else { 0x68 };
+    /// O endereço das variáveis de ambiente e, do Windows Vista em diante, quantos bytes têm.
+    pub const ENVIRONMENT: usize = if cfg!(target_pointer_width = "64") { 0x80 } else { 0x48 };
+    pub const ENVIRONMENT_SIZE: usize = if cfg!(target_pointer_width = "64") { 0x3F0 } else { 0x290 };
+    /// "Estação\\área de trabalho" em que o programa abre as janelas.
+    pub const DESKTOP: usize = if cfg!(target_pointer_width = "64") { 0xC0 } else { 0x78 };
 
-    fn of(pid: u32) -> Option<Self> {
+    pub fn of(pid: u32) -> Option<Self> {
         let process = open(pid, PROCESS_QUERY_INFORMATION | PROCESS_VM_READ).ok()?;
         let peb = basic_information(process.0)?[1];
         let mut parameters = Self { process, at: 0 };
@@ -472,12 +553,12 @@ impl Parameters {
     }
 
     /// Números simples, lidos de um endereço do outro processo.
-    fn read<T: Copy>(&self, address: usize, out: &mut [T]) -> bool {
+    pub fn read<T: Copy>(&self, address: usize, out: &mut [T]) -> bool {
         unsafe { ReadProcessMemory(self.process.0, address as *const c_void, out.as_mut_ptr() as *mut c_void, size_of_val(out), None).is_ok() }
     }
 
     /// Um dos textos do bloco; `None` se vazio.
-    fn text(&self, field: usize) -> Option<String> {
+    pub fn text(&self, field: usize) -> Option<String> {
         // UNICODE_STRING: tamanho em bytes (16 bits), capacidade, ponteiro.
         let mut string = [0usize; 2];
         if !self.read(self.at + field, &mut string) {
@@ -486,6 +567,12 @@ impl Parameters {
         let mut text = vec![0u16; (string[0] & 0xFFFF) / 2];
         (!text.is_empty() && self.read(string[1], &mut text)).then(|| String::from_utf16_lossy(&text))
     }
+}
+
+/// O endereço do bloco do processo (PEB), na memória dele.
+pub fn peb(pid: u32) -> Option<usize> {
+    let process = open(pid, PROCESS_QUERY_LIMITED_INFORMATION).ok()?;
+    basic_information(process.0).map(|basic| basic[1]).filter(|peb| *peb != 0)
 }
 
 fn launch(pid: u32) -> Launch {
@@ -855,4 +942,35 @@ unsafe extern "system" {
     fn NtQueryInformationProcess(process: HANDLE, class: u32, buffer: *mut c_void, length: u32, return_length: *mut u32) -> i32;
     fn NtSuspendProcess(process: HANDLE) -> i32;
     fn NtResumeProcess(process: HANDLE) -> i32;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn onde_procurar_a_versao() {
+        assert_eq!(version_blocks(&[])[0], "040904b0");
+        let blocks = version_blocks(&[0x0416, 0x04E4, 0x0409, 0x04B0, 0x0407]);
+        assert_eq!(blocks[..3], ["041604e4", "040904b0", "040904e4"]);
+        assert_eq!(blocks.iter().filter(|block| *block == "040904b0").count(), 1);
+        // 10.0.19041.5 — cada metade de um número de 32 bits, a alta na segunda palavra.
+        let mut words = [0u16; 26];
+        words[..8].copy_from_slice(&[0x04BD, 0xFEEF, 0, 1, 0, 10, 5, 19041]);
+        assert_eq!(fixed_version(&words).unwrap(), "10.0.19041.5");
+        words[0] = 0;
+        assert!(fixed_version(&words).is_none() && fixed_version(&words[..4]).is_none());
+    }
+
+    #[test]
+    fn niveis_de_integridade() {
+        assert_eq!([0, 0x1000, 0x2000, 0x2100, 0x3000, 0x4000, 0x5000].map(integrity_text), ["Não confiável", "Baixa", "Média", "Média mais", "Alta", "Sistema", "Processo protegido"]);
+    }
+
+    #[test]
+    fn versoes_desta_maquina() {
+        let system = std::env::var("SystemRoot").unwrap_or_default();
+        println!("{:?}", file_info(&format!("{system}\\System32\\kernel32.dll")).version);
+        assert!(image(std::process::id()).0.is_some_and(|path| path.ends_with(".exe")));
+    }
 }

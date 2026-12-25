@@ -29,6 +29,7 @@ const TREE: usize = 20;
 struct Target {
     window: H,
     key: String,
+    unit: Unit,
     rule: Rule,
     /// As caixinhas e os campos, o de cima primeiro.
     checks: [H; 2],
@@ -87,18 +88,18 @@ pub fn open(owner: H, key: &str) {
     for (id, text, x, style) in [(OK, "OK".to_string(), 220, 0x1_0001), (CANCEL, tr("Cancelar"), 306, 0x1_0000)] {
         control("BUTTON", &text, style, area(x, 163, 82, 23), made, id, font);
     }
-    TARGET.set(Some(Target { window: made, key: reading.key.clone(), rule, checks, edits }));
+    TARGET.set(Some(Target { window: made, key: reading.key.clone(), rule, unit: reading.unit, checks, edits }));
     begin_dialog(made, owner, checks[0]);
 }
 
 fn accept() {
-    let Some((window, checks, edits, key, before)) = target(|t| (t.window, t.checks, t.edits, t.key.clone(), t.rule)) else { return };
+    let Some((window, checks, edits, key, before, unit)) = target(|t| (t.window, t.checks, t.edits, t.key.clone(), t.rule, t.unit)) else { return };
     let mut values = [None; 2];
     for i in 0..2 {
         if send(checks[i], 0xF0, 0, 0) != 1 {
             continue;
         }
-        values[i] = limits::parse(&title(edits[i]));
+        values[i] = limits::parse_in(&title(edits[i]), unit);
         if values[i].is_none() {
             tell(window, &tr("Escreva o limite só com números, como 75 ou 62,5."));
             unsafe { SetFocus(edits[i]) };

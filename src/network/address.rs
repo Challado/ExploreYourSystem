@@ -30,6 +30,8 @@ pub struct Place {
     pub name: String,
     pub gateways: Vec<IpAddr>,
     pub dns: Vec<IpAddr>,
+    /// Os endereços dela.
+    own: Vec<IpAddr>,
     pub entries: Vec<Entry>,
 }
 
@@ -53,7 +55,7 @@ unsafe fn socket(address: &SOCKET_ADDRESS) -> Option<IpAddr> {
     unsafe { ip_of(address.lpSockaddr) }
 }
 
-fn inet(address: &SOCKADDR_INET) -> Option<IpAddr> {
+pub(super) fn inet(address: &SOCKADDR_INET) -> Option<IpAddr> {
     // SAFETY: a união tem o tamanho do maior endereço, e a família diz qual é.
     unsafe { ip_of(address as *const _ as *const SOCKADDR) }
 }
@@ -206,6 +208,15 @@ fn registry_lines(guid: &str, dhcp: bool) -> (Vec<Line>, Vec<Line>) {
         let fixed = key.text("NameServer");
         let from = if !fixed.trim().is_empty() { "Fixos, digitados à mão" } else if dhcp { "DHCP" } else { "" };
         names.push(line("Origem dos servidores", from, ""));
+        // Os de IPv6 são gravados à parte, e podem ter outra origem.
+        if let Some(v6) = open(&format!(r"Tcpip6\Parameters\Interfaces\{guid}")) {
+            let from = match (v6.text("NameServer").trim().is_empty(), v6.text("Dhcpv6DNSServers").trim().is_empty()) {
+                (false, _) => "Fixos, digitados à mão",
+                (_, false) => "DHCPv6",
+                _ => "",
+            };
+            names.push(line("Origem dos servidores de IPv6", from, ""));
+        }
         names.push(line("Registra o nome desta máquina no DNS", yes_no(key.dword("RegistrationEnabled") != Some(0)), "em redes com domínio"));
         names.push(line("Domínio digitado à mão", key.text("Domain"), ""));
         names.push(line("Domínio dado pelo DHCP", key.text("DhcpDomain"), ""));
@@ -266,6 +277,16 @@ pub fn places() -> Vec<Place> {
     Vec::new()
 }
 
+/// O nome da placa de cada endereço deste computador, e o de cada número de placa.
+pub fn own_addresses() -> (HashMap<IpAddr, String>, HashMap<u32, String>) {
+    let (mut cards, mut indexes) = (HashMap::new(), HashMap::new());
+    for place in places() {
+        cards.extend(place.own.iter().map(|ip| (*ip, place.name.clone())));
+        indexes.extend([place.index, place.index_v6].into_iter().filter(|index| *index != 0).map(|index| (index, place.name.clone())));
+    }
+    (cards, indexes)
+}
+
 /// # Safety
 /// `a` vem de `GetAdaptersAddresses`, com o buffer ainda vivo.
 unsafe fn place(a: &IP_ADAPTER_ADDRESSES_LH) -> Place {
@@ -297,6 +318,7 @@ unsafe fn place(a: &IP_ADAPTER_ADDRESSES_LH) -> Place {
         let mut sheets: Vec<(String, Vec<Line>)> = Vec::new();
         chain(a.FirstUnicastAddress, |u| u.Next, |u| {
             if let Some(ip) = socket(&u.Address) {
+                out.own.push(ip);
                 sheets.push((ip.to_string(), address_lines(ip, u)));
             }
         });
@@ -368,11 +390,12 @@ fn group_name(ip: IpAddr) -> &'static str {
 fn route_origin(protocol: i32) -> &'static str {
     match protocol {
         2 => "do Windows",
-        3 => "fixada à mão ou pelo DHCP",
+        3 => "fixada à mão",
         4 => "por aviso do roteador (ICMP)",
         8 => "RIP",
         13 => "OSPF",
         14 => "BGP",
+        19 => "DHCP",
         10002..=10007 => "do Windows",
         _ => "",
     }

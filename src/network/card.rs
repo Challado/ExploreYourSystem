@@ -38,12 +38,14 @@ pub fn counters(guid: &str) -> Vec<Entry> {
 /// Como mostrar uma propriedade do WMI.
 enum How {
     Text,
+    /// Um número que pode não existir: nesse caso vem com todos os bits ligados.
+    Number,
     Flag,
     /// Um número de uma lista: o primeiro vale 0, e "" não aparece.
     Pick(&'static [&'static str]),
 }
 
-use How::{Flag, Pick, Text};
+use How::{Flag, Number, Pick, Text};
 
 /// Recurso que a placa pode não ter: nesse caso a linha não aparece.
 const POWER: &[&str] = &["", "Não", "Sim", "Inativo"];
@@ -88,6 +90,36 @@ const CLASSES: &[Class] = &[
             ("IPv4Enabled", "Corta os envios grandes em IPv4 (LSO)", "", Flag),
             ("IPv6Enabled", "Corta os envios grandes em IPv6 (LSO)", "", Flag),
             ("V1IPv4Enabled", "Corta os envios grandes, versão 1", "", Flag),
+        ],
+    ),
+    (
+        "MSFT_NetAdapterUsoSettingData",
+        "Trabalho que ela faz pelo processador",
+        &[("IPv4Enabled", "Corta os envios grandes de UDP em IPv4 (USO)", "", Flag), ("IPv6Enabled", "Corta os envios grandes de UDP em IPv6 (USO)", "", Flag)],
+    ),
+    (
+        "MSFT_NetAdapterIPsecOffloadV2SettingData",
+        "Trabalho que ela faz pelo processador",
+        &[("Enabled", "Cifra o IPsec", "", Flag)],
+    ),
+    (
+        "MSFT_NetAdapterEncapsulatedPacketTaskOffloadSettingData",
+        "Trabalho que ela faz pelo processador",
+        &[("EncapsulatedPacketTaskOffloadEnabled", "Trata pacotes dentro de outros", "das redes virtuais: VXLAN e NVGRE", Flag)],
+    ),
+    (
+        "MSFT_NetAdapterQosSettingData",
+        "Trabalho que ela faz pelo processador",
+        &[("Enabled", "Separa o tráfego por prioridade", "DCB: combinada com o comutador", Flag)],
+    ),
+    (
+        "MSFT_NetAdapterHardwareInfoSettingData",
+        "Dispositivo",
+        &[
+            ("SlotNumber", "Encaixe", "o número que a placa-mãe dá a ele", Number),
+            ("PciDeviceLabelString", "Nome dela na placa-mãe", "", Text),
+            ("NumaNode", "Nó de memória (NUMA)", "o processador mais perto dela", Number),
+            ("MsiXEnabled", "Avisa cada núcleo em separado (MSI-X)", "", Flag),
         ],
     ),
     (
@@ -149,8 +181,8 @@ fn get<'a>(object: &'a Object, name: &str) -> &'a str {
 fn show(how: &How, value: &str) -> String {
     match how {
         _ if value.is_empty() => String::new(),
-        Text => value.to_string(),
-        Flag => value.to_string(),
+        Number if ["65535", "4294967295"].contains(&value) => String::new(),
+        Text | Number | Flag => value.to_string(),
         Pick(names) => value.parse::<usize>().ok().map_or(String::new(), |at| names.get(at).map_or_else(|| format!("código {at}"), |name| name.to_string())),
     }
 }
@@ -293,7 +325,10 @@ mod tests {
         let found = object(&[("WakeOnMagicPacket", "2"), ("ArpOffload", "0"), ("SelectiveSuspend", "9")]);
         let lines = facts(CARD, "", describe(&found, CLASSES[0].2));
         assert_eq!(lines.iter().map(|(_, _, l)| l.value.as_str()).collect::<Vec<_>>(), ["Sim", "código 9"]);
-        let rsc = describe(&object(&[("IPv4OperationalState", "Não"), ("IPv4FailureReason", "2")]), CLASSES[3].2);
+        let class = |name: &str| CLASSES.iter().find(|(class, ..)| *class == name).unwrap().2;
+        let place = facts(CARD, "", describe(&object(&[("SlotNumber", "3"), ("NumaNode", "65535")]), class("MSFT_NetAdapterHardwareInfoSettingData")));
+        assert_eq!(place.iter().map(|(_, _, l)| l.item.as_str()).collect::<Vec<_>>(), ["Encaixe"]);
+        let rsc = describe(&object(&[("IPv4OperationalState", "Não"), ("IPv4FailureReason", "2")]), class("MSFT_NetAdapterRscSettingData"));
         assert_eq!((rsc[0].value.as_str(), rsc[0].detail.as_str()), ("Não", "um filtro de rede instalado não deixa"));
     }
 

@@ -24,6 +24,7 @@ pub fn set_measure(on: bool) {
 }
 
 const EVERY_MS: u32 = 5_000;
+const NAMES_MS: u32 = 15_000;
 const ROUTER_MS: u32 = 60_000;
 const PATIENCE: u32 = 1000;
 
@@ -39,13 +40,14 @@ pub struct Job<T: 'static> {
 unsafe impl<T> Sync for Job<T> {}
 
 impl<T> Job<T> {
-    const fn new(work: fn(&[u32]) -> T) -> Self {
+    pub const fn new(work: fn(&[u32]) -> T) -> Self {
         Self { state: AtomicU32::new(0), given: UnsafeCell::new(Vec::new()), answer: UnsafeCell::new(None), work }
     }
 
-    fn start(&'static self, given: Vec<u32>) {
+    /// Começa, se está parado.
+    pub fn start(&'static self, given: Vec<u32>) -> bool {
         if self.state.compare_exchange(0, 1, Ordering::Acquire, Ordering::Relaxed).is_err() {
-            return;
+            return false;
         }
         unsafe {
             *self.given.get() = given;
@@ -57,10 +59,11 @@ impl<T> Job<T> {
             } else {
                 CloseHandle(thread);
             }
+            thread != 0
         }
     }
 
-    fn take(&self) -> Option<T> {
+    pub fn take(&self) -> Option<T> {
         if self.state.load(Ordering::Acquire) != 2 {
             return None;
         }
@@ -81,6 +84,7 @@ unsafe extern "system" fn run<T: 'static>(job: usize) -> u32 {
 }
 
 static ECHOES: Job<Vec<(u32, Option<u32>)>> = Job::new(|all| all.iter().map(|ip| (*ip, echo(*ip))).collect());
+static NAMES_JOB: Job<Vec<(u32, Option<u32>)>> = Job::new(|all| all.iter().map(|ip| (*ip, router::resolve(*ip))).collect());
 static ROUTERS: Job<Vec<(u32, Vec<router::Found>)>> = Job::new(|all| all.iter().map(|ip| (*ip, router::sheet(*ip))).collect());
 
 /// Um eco (ping): em quantos décimos de milissegundo voltou.
@@ -150,6 +154,9 @@ impl Pace {
 pub struct Replies {
     paces: Vec<(u32, Pace)>,
     asked: Option<u32>,
+    /// Quanto cada servidor DNS demorou para responder a um nome.
+    names: Vec<(u32, Option<u32>)>,
+    names_asked: Option<u32>,
     routers_asked: Option<u32>,
     pub router: Vec<Entry>,
 }
@@ -158,7 +165,7 @@ impl Replies {
     /// O que já se mediu, por placa; se passou da hora, manda perguntar de novo.
     pub fn measure(&mut self, cards: &[Card]) -> Vec<(u32, Entry)> {
         // O que ficou pronto depois de desligada a opção não interessa mais.
-        let (echoes, routers) = (ECHOES.take(), ROUTERS.take());
+        let (echoes, routers, names) = (ECHOES.take(), ROUTERS.take(), NAMES_JOB.take());
         if !on() {
             *self = Self::default();
             return Vec::new();
@@ -169,6 +176,9 @@ impl Replies {
                 self.paces.len() - 1
             });
             self.paces[at].1.add(reply);
+        }
+        if let Some(names) = names {
+            self.names = names;
         }
         if let Some(routers) = routers {
             self.router = routers.into_iter().flat_map(|(ip, found)| facts(&dotted(ip), found.iter().map(router::Found::line).collect())).collect();
@@ -191,11 +201,25 @@ impl Replies {
             self.asked = Some(now);
             ECHOES.start(only(&|_| true));
         }
+        let mut servers: Vec<u32> = cards.iter().filter(|card| !card.gateways.is_empty()).flat_map(|card| card.dns.iter().copied()).collect();
+        servers.sort_unstable();
+        servers.dedup();
+        if !servers.is_empty() && due(self.names_asked, NAMES_MS) {
+            self.names_asked = Some(now);
+            NAMES_JOB.start(servers);
+        }
         if !targets.is_empty() && due(self.routers_asked, ROUTER_MS) {
             self.routers_asked = Some(now);
             ROUTERS.start(only(&|name| name == "Roteador"));
         }
-        let of = |ip: u32| self.paces.iter().find(|(known, _)| *known == ip).map_or(Vec::new(), |(_, pace)| pace.lines());
+        let of = |ip: u32| {
+            let mut out = self.paces.iter().find(|(known, _)| *known == ip).map_or(Vec::new(), |(_, pace)| pace.lines());
+            if let Some((_, took)) = self.names.iter().find(|(known, _)| *known == ip) {
+                // O roteador costuma ser também o servidor DNS: por isso, nome próprio.
+                out.push(line(REPLIES, "Tempo para achar um nome", took.map_or_else(|| tr("Sem resposta"), |took| format!("{} ms", tenths(took as u64))), tr("o servidor DNS respondendo quem cuida da raiz da internet")));
+            }
+            out
+        };
         targets.iter().flat_map(|(index, ip, name)| facts(&format!("{}: {}", tr(name), dotted(*ip)), of(*ip)).into_iter().map(|entry| (*index, entry))).collect()
     }
 }

@@ -22,6 +22,7 @@ use windows::Win32::Graphics::Gdi::{
     DISPLAY_DEVICE_ACTIVE, DISPLAY_DEVICEW, EnumDisplayDevicesW, GetDC, GetDeviceCaps, HMONITOR, LOGFONTW, LOGPIXELSX, MONITOR_DEFAULTTONEAREST,
     MonitorFromWindow, ReleaseDC,
 };
+use windows::Win32::NetworkManagement::IpHelper::{MIB_TCPSTATS2, MIB_UDPSTATS2};
 use windows::Win32::System::LibraryLoader::{
     GetProcAddress, LOAD_LIBRARY_FLAGS, LOAD_LIBRARY_SEARCH_SYSTEM32, LOAD_WITH_ALTERED_SEARCH_PATH, LoadLibraryExW,
 };
@@ -91,6 +92,24 @@ pub fn foreign() -> bool {
         })
 }
 
+/// O caminho por onde este processo lê de verdade um arquivo do `System32`: num Windows de
+/// 64 bits, o programa de 32 seria levado ao `SysWOW64`. Só para abrir; na tela, o original.
+pub fn native(path: &str) -> std::borrow::Cow<'_, str> {
+    if !foreign() {
+        return path.into();
+    }
+    through(&std::env::var("SystemRoot").unwrap_or_default(), path)
+}
+
+fn through<'a>(windows: &str, path: &'a str) -> std::borrow::Cow<'a, str> {
+    const REAL: &str = "\\system32\\";
+    let same = |from: usize, text: &str| path.get(from..from + text.len()).is_some_and(|part| part.eq_ignore_ascii_case(text));
+    if !windows.is_empty() && same(0, windows) && same(windows.len(), REAL) {
+        return format!("{windows}\\Sysnative\\{}", &path[windows.len() + REAL.len()..]).into();
+    }
+    path.into()
+}
+
 /// Os bits de um processo, pelo que o `IsWow64Process` diz dele.
 pub fn process_bits(wow: bool) -> u32 {
     if wow || !windows_64() { 32 } else { 64 }
@@ -127,6 +146,22 @@ macro_rules! optional {
         // SAFETY: a assinatura é a da documentação do Windows.
         FOUND.get_or_init(|| find($library, $name)).map(|address| unsafe { std::mem::transmute::<usize, $signature>(address) })
     }};
+}
+
+/// O que o Centro de Segurança acha de uma proteção (`WSC_SECURITY_PROVIDER`): 0 em ordem,
+/// 1 não vigiada, 2 ruim, 3 suspensa. Os servidores não têm o Centro de Segurança.
+pub fn security_health(provider: u32) -> Option<i32> {
+    let ask = optional!("wscapi.dll", c"WscGetSecurityProviderHealth", unsafe extern "system" fn(u32, *mut i32) -> HRESULT)?;
+    let mut health = 0;
+    // `S_FALSE`: o serviço está parado, e a resposta não vale.
+    (unsafe { ask(provider, &mut health) } == HRESULT(0)).then_some(health)
+}
+
+/// A camada que imita o Windows traz algumas funções sem nada dentro, e chamá-las derruba o
+/// programa: quem usa uma dessas pergunta antes.
+pub fn real_windows() -> bool {
+    static REAL: OnceLock<bool> = OnceLock::new();
+    *REAL.get_or_init(|| find("ntdll.dll", c"wine_get_version").is_none())
 }
 
 // --- Escala da tela -----------------------------------------------------------------------
@@ -334,6 +369,22 @@ pub unsafe fn D3DKMTOpenAdapterFromLuid(open: *mut D3DKMT_OPENADAPTERFROMLUID) -
 
 // --- Processador e energia ----------------------------------------------------------------------
 
+/// `NtQuerySystemInformationEx` sobre um grupo de processadores: a de sempre só responde pelo
+/// grupo da thread que pergunta, e um computador de mais de 64 processadores tem vários.
+pub fn group_information(class: u32, group: u16, buffer: *mut c_void, length: u32) -> Option<u32> {
+    type Signature = unsafe extern "system" fn(u32, *const c_void, u32, *mut c_void, u32, *mut u32) -> i32;
+    let function = optional!("ntdll.dll", c"NtQuerySystemInformationEx", Signature)?;
+    let mut written = 0;
+    (unsafe { function(class, (&raw const group).cast(), 2, buffer, length, &mut written) } >= 0).then_some(written)
+}
+
+/// O temporizador do Windows, em centenas de nanossegundos: (o mais folgado, o mais fino, o de agora).
+pub fn timer_resolution() -> Option<(u32, u32, u32)> {
+    let function = optional!("ntdll.dll", c"NtQueryTimerResolution", unsafe extern "system" fn(*mut u32, *mut u32, *mut u32) -> i32)?;
+    let (mut coarsest, mut finest, mut now) = (0, 0, 0);
+    (unsafe { function(&mut coarsest, &mut finest, &mut now) } >= 0 && now > 0 && finest <= now && now <= coarsest).then_some((coarsest, finest, now))
+}
+
 /// Um processador lógico, como o escalonador do Windows 10 o vê.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct CpuSet {
@@ -501,6 +552,28 @@ pub fn winrt_factory(class: &str, interface: &windows::core::GUID) -> Option<*mu
     (made.is_ok() && !factory.is_null()).then_some(factory)
 }
 
+/// As perguntas ao cadastro do Windows Installer. Carregadas só quando se pergunta:
+/// a biblioteca é grande, e quase nunca usada.
+pub struct Installer {
+    /// (produto, conta, contextos, índice) → produto, contexto e conta.
+    pub products: unsafe extern "system" fn(PCWSTR, PCWSTR, u32, u32, *mut u16, *mut i32, *mut u16, *mut u32) -> u32,
+    /// (produto, conta, contexto, dado) → texto.
+    pub product: unsafe extern "system" fn(PCWSTR, PCWSTR, i32, PCWSTR, *mut u16, *mut u32) -> u32,
+    /// (produto, conta, contextos, estados, índice) → atualização, produto, contexto e conta.
+    pub patches: unsafe extern "system" fn(PCWSTR, PCWSTR, u32, u32, u32, *mut u16, *mut u16, *mut i32, *mut u16, *mut u32) -> u32,
+    /// (atualização, produto, conta, contexto, dado) → texto.
+    pub patch: unsafe extern "system" fn(PCWSTR, PCWSTR, PCWSTR, i32, PCWSTR, *mut u16, *mut u32) -> u32,
+}
+
+pub fn installer() -> Option<Installer> {
+    Some(Installer {
+        products: optional!("msi.dll", c"MsiEnumProductsExW", unsafe extern "system" fn(PCWSTR, PCWSTR, u32, u32, *mut u16, *mut i32, *mut u16, *mut u32) -> u32)?,
+        product: optional!("msi.dll", c"MsiGetProductInfoExW", unsafe extern "system" fn(PCWSTR, PCWSTR, i32, PCWSTR, *mut u16, *mut u32) -> u32)?,
+        patches: optional!("msi.dll", c"MsiEnumPatchesExW", unsafe extern "system" fn(PCWSTR, PCWSTR, u32, u32, u32, *mut u16, *mut u16, *mut i32, *mut u16, *mut u32) -> u32)?,
+        patch: optional!("msi.dll", c"MsiGetPatchInfoExW", unsafe extern "system" fn(PCWSTR, PCWSTR, PCWSTR, i32, PCWSTR, *mut u16, *mut u32) -> u32)?,
+    })
+}
+
 /// A bateria do controle de jogo `index` (0 a 3): o tipo e o nível.
 pub fn gamepad_battery(index: u32) -> Option<(u8, u8)> {
     type Signature = unsafe extern "system" fn(u32, u8, *mut [u8; 2]) -> u32;
@@ -587,9 +660,241 @@ pub fn cached_names() -> Option<Vec<CachedName>> {
     Some(out)
 }
 
+// --- Filtros do sistema de arquivos ------------------------------------------------------------
+
+/// Uma volta pela lista do gerenciador de filtros: `first` começa, `next` continua e cada
+/// resposta entra como veio.
+fn filter_walk(first: impl Fn(*mut c_void, u32, *mut u32, *mut isize) -> i32, next: impl Fn(isize, *mut c_void, u32, *mut u32) -> i32, close: impl Fn(isize)) -> Option<Vec<Vec<u8>>> {
+    let mut buffer = vec![0u64; 512];
+    let size = size_of_val(&buffer[..]) as u32;
+    let (mut used, mut search, mut out) = (0, -1isize, Vec::new());
+    let mut result = first(buffer.as_mut_ptr().cast(), size, &mut used, &mut search);
+    if result < 0 && search == -1 {
+        // "Não há mais" também é resposta; o resto (sem permissão…) não é.
+        return (result as u32 == 0x8007_0103).then(Vec::new);
+    }
+    while result >= 0 && out.len() < 4096 {
+        out.push(buffer.iter().flat_map(|part| part.to_le_bytes()).take(used.min(size) as usize).collect());
+        buffer.fill(0);
+        result = next(search, buffer.as_mut_ptr().cast(), size, &mut used);
+    }
+    close(search);
+    Some(out)
+}
+
+/// Os filtros carregados, um `FILTER_AGGREGATE_STANDARD_INFORMATION` cada. `None` = o Windows não
+/// deixou (precisa de administrador).
+pub fn filters() -> Option<Vec<Vec<u8>>> {
+    const STANDARD: i32 = 2;
+    // A camada que imita o Windows traz a biblioteca, mas sem nada dentro: chamá-la derruba o programa.
+    if !real_windows() {
+        return None;
+    }
+    let first = optional!("fltlib.dll", c"FilterFindFirst", unsafe extern "system" fn(i32, *mut c_void, u32, *mut u32, *mut isize) -> i32)?;
+    let next = optional!("fltlib.dll", c"FilterFindNext", unsafe extern "system" fn(isize, i32, *mut c_void, u32, *mut u32) -> i32)?;
+    let close = optional!("fltlib.dll", c"FilterFindClose", unsafe extern "system" fn(isize) -> i32)?;
+    filter_walk(|b, s, u, h| unsafe { first(STANDARD, b, s, u, h) }, |h, b, s, u| unsafe { next(h, STANDARD, b, s, u) }, |h| { unsafe { close(h) }; })
+}
+
+/// Onde um filtro está ligado, um `INSTANCE_FULL_INFORMATION` por volume.
+pub fn filter_instances(name: &str) -> Option<Vec<Vec<u8>>> {
+    const FULL: i32 = 2;
+    if !real_windows() {
+        return None;
+    }
+    let first = optional!("fltlib.dll", c"FilterInstanceFindFirst", unsafe extern "system" fn(PCWSTR, i32, *mut c_void, u32, *mut u32, *mut isize) -> i32)?;
+    let next = optional!("fltlib.dll", c"FilterInstanceFindNext", unsafe extern "system" fn(isize, i32, *mut c_void, u32, *mut u32) -> i32)?;
+    let close = optional!("fltlib.dll", c"FilterInstanceFindClose", unsafe extern "system" fn(isize) -> i32)?;
+    let name: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
+    filter_walk(|b, s, u, h| unsafe { first(PCWSTR(name.as_ptr()), FULL, b, s, u, h) }, |h, b, s, u| unsafe { next(h, FULL, b, s, u) }, |h| { unsafe { close(h) }; })
+}
+
+/// A letra de um volume do núcleo ("\Device\HarddiskVolume3" → "C:"), se tem uma.
+pub fn filter_volume(name: &str) -> Option<String> {
+    let dos = optional!("fltlib.dll", c"FilterGetDosName", unsafe extern "system" fn(PCWSTR, *mut u16, u32) -> i32).filter(|_| real_windows())?;
+    let name: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
+    let mut found = [0u16; 260];
+    (unsafe { dos(PCWSTR(name.as_ptr()), found.as_mut_ptr(), found.len() as u32) } >= 0).then(|| String::from_utf16_lossy(&found[..found.iter().position(|c| *c == 0).unwrap_or(0)])).filter(|text| !text.is_empty())
+}
+
+// --- Assinaturas ------------------------------------------------------------------------------------
+
+/// Os catálogos de assinaturas pelo resumo SHA-256, que o Windows 7 não oferece.
+pub fn catalog_sha256() -> Option<isize> {
+    type Signature = unsafe extern "system" fn(*mut isize, *const windows::core::GUID, PCWSTR, *const c_void, u32) -> BOOL;
+    let open = optional!("wintrust.dll", c"CryptCATAdminAcquireContext2", Signature)?;
+    let mut admin = 0isize;
+    unsafe { open(&mut admin, std::ptr::null(), windows::core::w!("SHA256"), std::ptr::null(), 0) }.as_bool().then_some(admin)
+}
+
+pub unsafe fn catalog_hash(admin: isize, file: HANDLE, length: *mut u32, hash: *mut u8) -> bool {
+    type Signature = unsafe extern "system" fn(isize, HANDLE, *mut u32, *mut u8, u32) -> BOOL;
+    optional!("wintrust.dll", c"CryptCATAdminCalcHashFromFileHandle2", Signature).is_some_and(|hashing| unsafe { hashing(admin, file, length, hash, 0) }.as_bool())
+}
+
+// --- O que se sabe de um processo ----------------------------------------------------------------------
+
+/// O tipo de máquina (`IMAGE_FILE_MACHINE_*`) do processo e o do Windows. `None` onde este
+/// Windows não sabe dizer (antes do 10 de 2015).
+pub fn machines(process: HANDLE) -> Option<(u16, u16)> {
+    type Signature = unsafe extern "system" fn(HANDLE, *mut u16, *mut u16) -> BOOL;
+    let ask = optional!("kernel32.dll", c"IsWow64Process2", Signature)?;
+    let (mut guest, mut native) = (0u16, 0u16);
+    if !unsafe { ask(process, &mut guest, &mut native) }.as_bool() {
+        return None;
+    }
+    // O de 64 bits emulado num processador ARM não conta como WOW64: só esta classe o distingue
+    // (PROCESS_MACHINE_INFORMATION, do Windows 11).
+    let mut machine = [0u8; 8];
+    let known = unsafe { GetProcessInformation(process, PROCESS_INFORMATION_CLASS(9), machine.as_mut_ptr() as *mut c_void, 8) }.is_ok();
+    let exact = u16::from_le_bytes([machine[0], machine[1]]);
+    Some((if known && exact != 0 { exact } else if guest != 0 { guest } else { native }, native))
+}
+
+/// Uma das proteções contra ataques (`PROCESS_MITIGATION_POLICY`), em bits. Do Windows 8 em diante.
+pub fn mitigation(process: HANDLE, policy: i32) -> Option<u32> {
+    type Signature = unsafe extern "system" fn(HANDLE, i32, *mut c_void, usize) -> BOOL;
+    let ask = optional!("kernel32.dll", c"GetProcessMitigationPolicy", Signature)?;
+    // Todas têm quatro bytes de bits; a da execução de dados (0) leva mais um campo.
+    let mut value = [0u32; 2];
+    unsafe { ask(process, policy, value.as_mut_ptr() as *mut c_void, if policy == 0 { 8 } else { 4 }) }.as_bool().then_some(value[0])
+}
+
+fn process_name(ask: unsafe extern "system" fn(HANDLE, *mut u32, *mut u16) -> i32, process: HANDLE) -> Option<String> {
+    let mut length = 0u32;
+    unsafe {
+        // ERROR_INSUFFICIENT_BUFFER; qualquer outra coisa quer dizer que não há nome.
+        if ask(process, &mut length, std::ptr::null_mut()) != 122 || length > 4096 {
+            return None;
+        }
+        let mut text = vec![0u16; length as usize];
+        (ask(process, &mut length, text.as_mut_ptr()) == 0).then(|| String::from_utf16_lossy(&text[..(length as usize).saturating_sub(1).min(text.len())]))
+    }
+}
+
+/// O pacote da loja a que o processo pertence e a identidade do aplicativo.
+pub fn package(process: HANDLE) -> (Option<String>, Option<String>) {
+    type Signature = unsafe extern "system" fn(HANDLE, *mut u32, *mut u16) -> i32;
+    let ask = |function: Option<Signature>| function.and_then(|function| process_name(function, process));
+    (ask(optional!("kernel32.dll", c"GetPackageFullName", Signature)), ask(optional!("kernel32.dll", c"GetApplicationUserModelId", Signature)))
+}
+
+/// Como o processo lida com a escala da tela: 0 não lida, 1 com a do sistema, 2 com a de
+/// cada monitor; 3 é a segunda versão disso.
+pub fn dpi_awareness(process: HANDLE) -> Option<u32> {
+    type Context = unsafe extern "system" fn(HANDLE) -> DPI_AWARENESS_CONTEXT;
+    type Equal = unsafe extern "system" fn(DPI_AWARENESS_CONTEXT, DPI_AWARENESS_CONTEXT) -> BOOL;
+    if let (Some(of), Some(equal)) = (optional!("user32.dll", c"GetDpiAwarenessContextForProcess", Context), optional!("user32.dll", c"AreDpiAwarenessContextsEqual", Equal)) {
+        let context = unsafe { of(process) };
+        // Os contextos conhecidos são -1 a -5 (windef.h); o -5 é o sem escala com texto melhorado.
+        let known = [(-1isize, 0), (-5, 0), (-2, 1), (-3, 2), (-4, 3)];
+        return known.into_iter().find(|(id, _)| unsafe { equal(context, DPI_AWARENESS_CONTEXT(*id as *mut c_void)) }.as_bool()).map(|(_, kind)| kind);
+    }
+    type Older = unsafe extern "system" fn(HANDLE, *mut i32) -> HRESULT;
+    let mut kind = -1;
+    let ask = optional!("shcore.dll", c"GetProcessDpiAwareness", Older)?;
+    unsafe { ask(process, &mut kind) }.is_ok().then_some(())?;
+    u32::try_from(kind).ok().filter(|kind| *kind <= 2)
+}
+
+/// Os conjuntos de processadores que o processo prefere (vazio = nenhum em especial).
+pub fn default_cpu_sets(process: HANDLE) -> Option<Vec<u32>> {
+    type Signature = unsafe extern "system" fn(HANDLE, *mut u32, u32, *mut u32) -> BOOL;
+    let ask = optional!("kernel32.dll", c"GetProcessDefaultCpuSets", Signature)?;
+    let (mut ids, mut count) = (vec![0u32; 1024], 0u32);
+    if !unsafe { ask(process, ids.as_mut_ptr(), ids.len() as u32, &mut count) }.as_bool() {
+        return None;
+    }
+    ids.truncate(count as usize);
+    Some(ids)
+}
+
+/// O nome que o programa deu à thread. Do Windows 10 de 2016 em diante.
+pub fn thread_name(thread: HANDLE) -> Option<String> {
+    let ask = optional!("kernel32.dll", c"GetThreadDescription", unsafe extern "system" fn(HANDLE, *mut PWSTR) -> HRESULT)?;
+    let mut text = PWSTR::null();
+    if unsafe { ask(thread, &mut text) }.is_err() || text.is_null() {
+        return None;
+    }
+    let name = unsafe { text.to_string() }.unwrap_or_default();
+    unsafe { windows::Win32::Foundation::LocalFree(Some(windows::Win32::Foundation::HLOCAL(text.0 as *mut c_void))) };
+    Some(name)
+}
+
+/// O serviço a que uma marca de thread pertence (`I_QueryTagInformation`). `None` se a marca
+/// não é de nenhum serviço desse processo.
+pub fn service_of_tag(pid: u32, tag: u32) -> Option<String> {
+    #[repr(C)]
+    struct Query {
+        pid: u32,
+        tag: u32,
+        kind: u32,
+        name: PWSTR,
+    }
+    let ask = optional!("advapi32.dll", c"I_QueryTagInformation", unsafe extern "system" fn(*const c_void, u32, *mut Query) -> u32)?;
+    let mut query = Query { pid, tag, kind: 0, name: PWSTR::null() };
+    // 1 = o nome do serviço a partir da marca.
+    if unsafe { ask(std::ptr::null(), 1, &mut query) } != 0 || query.name.is_null() {
+        return None;
+    }
+    let name = unsafe { query.name.to_string() }.ok();
+    unsafe { windows::Win32::Foundation::LocalFree(Some(windows::Win32::Foundation::HLOCAL(query.name.0 as *mut c_void))) };
+    name.filter(|name| !name.is_empty())
+}
+
+// --- Contas da rede em 64 bits ---------------------------------------------------------------
+
+/// Os segmentos TCP recebidos e enviados nesta família (2 = IPv4, 23 = IPv6), sem dar a volta nos 32 bits.
+pub fn tcp_segments(family: u32) -> Option<(u64, u64)> {
+    type Signature = unsafe extern "system" fn(*mut MIB_TCPSTATS2, u32) -> u32;
+    let ask = optional!("iphlpapi.dll", c"GetTcpStatisticsEx2", Signature)?;
+    let mut found = MIB_TCPSTATS2::default();
+    (unsafe { ask(&mut found, family) } == 0).then_some((found.dw64InSegs, found.dw64OutSegs))
+}
+
+/// O mesmo dos datagramas UDP.
+pub fn udp_datagrams(family: u32) -> Option<(u64, u64)> {
+    type Signature = unsafe extern "system" fn(*mut MIB_UDPSTATS2, u32) -> u32;
+    let ask = optional!("iphlpapi.dll", c"GetUdpStatisticsEx2", Signature)?;
+    let mut found = MIB_UDPSTATS2::default();
+    (unsafe { ask(&mut found, family) } == 0).then_some((found.dw64InDatagrams, found.dw64OutDatagrams))
+}
+
+/// A ficha (XML) de uma rede salva. Sem pedir a senha: o Windows a devolve cifrada, e quem a lê
+/// descarta essa parte.
+pub fn wifi_profile(session: HANDLE, interface: &windows::core::GUID, name: &str) -> Option<String> {
+    type Signature = unsafe extern "system" fn(HANDLE, *const windows::core::GUID, PCWSTR, *const c_void, *mut PWSTR, *mut u32, *mut u32) -> u32;
+    let ask = optional!("wlanapi.dll", c"WlanGetProfile", Signature)?;
+    let free = optional!("wlanapi.dll", c"WlanFreeMemory", unsafe extern "system" fn(*mut c_void))?;
+    let name: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
+    let (mut xml, mut flags) = (PWSTR::null(), 0);
+    if unsafe { ask(session, interface, PCWSTR(name.as_ptr()), std::ptr::null(), &mut xml, &mut flags, std::ptr::null_mut()) } != 0 || xml.is_null() {
+        return None;
+    }
+    let text = unsafe { xml.to_string() }.ok();
+    unsafe { free(xml.0 as *mut c_void) };
+    text.map(|text| keyless(&text))
+}
+
+/// A ficha sem a parte da senha, nem cifrada.
+fn keyless(xml: &str) -> String {
+    const MARKS: [&str; 2] = ["<keyMaterial>", "</keyMaterial>"];
+    match (xml.find(MARKS[0]), xml.find(MARKS[1])) {
+        (Some(from), Some(to)) if from < to => format!("{}{}", &xml[..from], &xml[to + MARKS[1].len()..]),
+        (Some(from), _) => xml[..from].to_string(),
+        _ => xml.to_string(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_senha_fica_de_fora() {
+        assert_eq!(keyless("<a>1</a><keyMaterial>01AB</keyMaterial><b/>"), "<a>1</a><b/>");
+        assert_eq!((keyless("<a/><keyMaterial>01AB").as_str(), keyless("<a/>").as_str()), ("<a/>", "<a/>"));
+    }
 
     #[test]
     fn processadores_logicos() {
@@ -618,5 +923,12 @@ mod tests {
         assert!(find("kernel32.dll", c"NaoExisteMesmo").is_none());
         assert!(find("kernel32.dll", c"GetTickCount").is_some());
         assert!(load("nao-existe-mesmo.dll").is_none());
+    }
+
+    #[test]
+    fn sistema_de_verdade_para_o_programa_de_32_bits() {
+        assert_eq!(through("C:\\Windows", "c:\\windows\\System32\\drivers\\a.sys"), "C:\\Windows\\Sysnative\\drivers\\a.sys");
+        assert_eq!(through("C:\\Windows", "C:\\Windows\\SysWOW64\\a.dll"), "C:\\Windows\\SysWOW64\\a.dll");
+        assert_eq!(through("", "C:\\x"), "C:\\x");
     }
 }

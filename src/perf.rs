@@ -41,6 +41,7 @@ use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, Ordering as Atomic};
 
 use crate::branch::submenu;
 use crate::compat::GetDpiForWindow;
+use crate::counters;
 use crate::lang::localized;
 use crate::metrics::{HISTORY, History, Metrics, Proc};
 use crate::sensors::Kind;
@@ -345,6 +346,8 @@ enum Unit {
     Rate,
     /// Bytes por segundo.
     Bytes,
+    /// Bytes ocupados agora.
+    Size,
     /// Tráfego de rede: bytes ou bits por segundo, conforme as Opções.
     Traffic,
     Count,
@@ -372,7 +375,7 @@ const fn series_def(key: &'static str, label: &'static str, unit: Unit) -> Serie
 
 /// As séries que um gráfico personalizado pode mostrar; depois delas vem uma
 /// por processador lógico ("core1", "core2"…).
-const SERIES: [SeriesDef; 25] = [
+const SERIES: [SeriesDef; 25 + counters::SERIES] = [
     series_def("cpu", "Uso de CPU", Unit::Percent),
     series_def("ram", "RAM usada", Unit::Percent),
     series_def("swap", "Swap usada", Unit::Percent),
@@ -398,7 +401,24 @@ const SERIES: [SeriesDef; 25] = [
     series_def("diskload", "Carga do disco mais ocupado", Unit::Percent),
     series_def("diskread", "Carga do disco em leituras", Unit::Percent),
     series_def("diskwrite", "Carga do disco em gravações", Unit::Percent),
+    // Na ordem de `Counters::hist`.
+    series_def("effective", "Frequência efetiva da CPU", Unit::Mhz),
+    series_def("standby", "Memória em espera", Unit::Size),
+    series_def("modified", "Memória modificada", Unit::Size),
+    series_def("free", "Memória livre", Unit::Size),
+    series_def("compressed", "Memória comprimida", Unit::Size),
+    series_def("paged", "Pool paginado", Unit::Size),
+    series_def("nonpaged", "Pool não paginado", Unit::Size),
+    series_def("pagefile", "Arquivo de paginação em uso", Unit::Percent),
+    series_def("pagein", "Páginas lidas do disco", Unit::Rate),
+    series_def("pageout", "Páginas gravadas no disco", Unit::Rate),
+    series_def("switches", "Trocas de contexto", Unit::Rate),
+    series_def("syscalls", "Chamadas ao sistema", Unit::Rate),
+    series_def("interrupts", "Interrupções", Unit::Rate),
+    series_def("queue", "Fila do processador", Unit::Count),
 ];
+// Os números dos comandos do menu: as séries e os processadores cabem antes dos dispositivos.
+const _: () = assert!(SERIES.len() + MAX_CORE_SERIES <= DEVICE_FROM);
 
 /// Os assuntos em que o menu de um gráfico divide as séries.
 const SERIES_SUBJECTS: [&str; 7] = ["Processador", "Memória", "Discos", "Placas de vídeo", "Rede", "Sensores", "Sistema"];
@@ -406,8 +426,8 @@ const SERIES_SUBJECTS: [&str; 7] = ["Processador", "Memória", "Discos", "Placas
 /// O assunto de uma série, do conjunto ou de um dispositivo só ("disk:load:…").
 fn series_subject(key: &str) -> &'static str {
     SERIES_SUBJECTS[match key.split(':').next().unwrap_or(key) {
-        "cpu" | "dpc" | "interrupt" | "privileged" | "mhz" | "cputemp" | "cpuwatts" => 0,
-        "ram" | "swap" | "faults" => 1,
+        "cpu" | "dpc" | "interrupt" | "privileged" | "mhz" | "cputemp" | "cpuwatts" | "effective" | "switches" | "syscalls" | "interrupts" | "queue" => 0,
+        "ram" | "swap" | "faults" | "standby" | "modified" | "free" | "compressed" | "paged" | "nonpaged" | "pagefile" | "pagein" | "pageout" => 1,
         "read" | "write" | "other" | "disk" | "disktemp" | "diskload" | "diskread" | "diskwrite" => 2,
         "gpu" | "gpumem" | "gputemp" => 3,
         "down" | "up" | "net" => 4,
@@ -419,7 +439,7 @@ fn series_subject(key: &str) -> &'static str {
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
-const DEVICE_SERIES: [(&str, &str, &str, Unit); 26] = [
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 27] = [
     ("disk", "load", "carga", Unit::Percent),
     ("disk", "read", "carga em leituras", Unit::Percent),
     ("disk", "write", "carga em gravações", Unit::Percent),
@@ -447,6 +467,7 @@ const DEVICE_SERIES: [(&str, &str, &str, Unit); 26] = [
     ("sensor", "wh", "", Unit::Of(Kind::Energy)),
     ("sensor", "count", "", Unit::Count),
     ("sensor", "hpa", "", Unit::Of(Kind::Pressure)),
+    ("sensor", "fps", "", Unit::Of(Kind::Frames)),
 ];
 
 /// A família, a medida e a identificação de uma série de dispositivo.
@@ -473,6 +494,7 @@ fn probe_measure(kind: Kind) -> &'static str {
         Kind::Energy => "wh",
         Kind::Activity | Kind::Count => "count",
         Kind::Pressure => "hpa",
+        Kind::Frames => "fps",
         _ => "percent",
     }
 }
@@ -645,6 +667,8 @@ const CMD_GRAPH_STYLE: usize = 900;
 const CMD_GRAPH_REMOVE: usize = 910;
 /// Os processadores que cabem antes de `DEVICE_FROM`.
 const MAX_CORE_SERIES: usize = 256;
+// Os números dos comandos não podem se cruzar quando entrar série nova.
+const _: () = assert!(SERIES.len() + MAX_CORE_SERIES <= DEVICE_FROM);
 /// Mais o tipo de gráfico (0 a 2) das seções da página.
 const CMD_STYLE: usize = 30;
 /// O disco dos gráficos de leituras e gravações: +0 o mais ocupado, +1… um deles.
@@ -731,7 +755,7 @@ fn series_history<'a>(m: &'a Metrics, key: &str) -> Option<&'a History> {
         22..=24 => Some(&m.disks.hist[id - 22]),
         20 => Some(&m.sensors.power_hist),
         21 => Some(&m.sensors.cpu_hist),
-        _ => None,
+        _ => m.counters.series(id - 25),
     }
 }
 
@@ -740,6 +764,7 @@ fn unit_text(unit: Unit, value: f32) -> String {
         Unit::Percent => format!("{value:.0} %"),
         Unit::Rate => format!("{}/s", thousands(value as u64)),
         Unit::Bytes => format!("{}/s", bytes(value as f64)),
+        Unit::Size => bytes(value as f64),
         Unit::Traffic => traffic(value as f64),
         Unit::Count => thousands(value as u64),
         Unit::Mhz => format!("{value:.0} MHz"),
@@ -763,6 +788,11 @@ impl Layout {
     /// A seção das placas de vídeo está ligada?
     pub fn shows_gpu(&self) -> bool {
         self.sections[5]
+    }
+
+    /// Algum gráfico mostra os quadros por segundo? Contá-los só vale a pena assim.
+    pub fn shows_frames(&self) -> bool {
+        self.graphs.iter().any(|graph| graph.series.iter().any(|key| key.starts_with("sensor:fps:") || key.contains(":frames|")))
     }
 
     /// Há sensores à mostra: a seção deles ou uma série num gráfico do usuário?
@@ -2490,10 +2520,12 @@ mod tests {
 
     #[test]
     fn toda_serie_tem_assunto() {
-        // "Sistema" é de quem não é de mais ninguém: só as contagens.
+        // "Sistema" é de quem não é de mais ninguém: só as contagens do Windows inteiro.
         for def in &SERIES {
-            assert_eq!(series_subject(def.key) == "Sistema", matches!(def.unit, Unit::Count), "{}", def.key);
+            assert_eq!(series_subject(def.key) == "Sistema", matches!(def.key, "processes" | "threads" | "handles"), "{}", def.key);
         }
+        assert_eq!(SERIES[25 + counters::EFFECTIVE].key, "effective");
+        assert_eq!((SERIES[25 + counters::COMPRESSED].key, SERIES[25 + counters::QUEUE].key), ("compressed", "queue"));
         for (family, measure, ..) in DEVICE_SERIES {
             assert_ne!(series_subject(&format!("{family}:{measure}:x:y")), "Sistema", "{family}");
         }

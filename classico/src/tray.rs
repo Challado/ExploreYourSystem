@@ -181,7 +181,7 @@ fn lines(app: &App) -> Vec<Line> {
         out.push(line(LINES[7].1, format!("{} %", battery.percent), Some(battery.percent * 10)));
     }
     if on(8) {
-        out.push(line(LINES[8].1, duration(unsafe { GetTickCount() } as u64 / 1000), None));
+        out.push(line(LINES[8].1, duration(crate::sys::uptime()), None));
     }
     out
 }

@@ -30,6 +30,42 @@ pub struct Cpu {
     pub counter: Option<(u32, u32)>,
     /// Os cofres de endereços já traduzidos (TLB).
     pub tlbs: Vec<Tlb>,
+    /// O que os caches do núcleo que respondeu têm e o Windows não conta.
+    pub traits: Vec<Trait>,
+    /// A versão do AVX10; 0 = não tem.
+    pub avx10: u32,
+}
+
+/// Um cache pela própria instrução (folha 4 da Intel, 8000001Dh da AMD).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Trait {
+    pub level: u32,
+    /// Como em `Cache`.
+    pub kind: u32,
+    pub size: u32,
+    pub sets: u32,
+    /// O que está nos níveis de baixo está também nele.
+    pub inclusive: bool,
+}
+
+fn traits(number: u32, leaf: impl Fn(u32, u32) -> [u32; 4]) -> Vec<Trait> {
+    let mut out = Vec::new();
+    for sub in 0..16 {
+        let [about, shape, sets, more] = leaf(number, sub);
+        // 1 dados, 2 instruções, 3 os dois; 0 é o fim da lista.
+        let kind = match about & 0x1F {
+            1 => 2,
+            2 => 1,
+            3 => 0,
+            _ => break,
+        };
+        let part = |from: u32, bits: u32| (shape >> from & ((1 << bits) - 1)) as u64 + 1;
+        let size = (part(0, 12) * part(12, 10) * part(22, 10)).saturating_mul(sets as u64 + 1);
+        if let Ok(size) = u32::try_from(size) {
+            out.push(Trait { level: about >> 5 & 7, kind, size, sets: sets.saturating_add(1), inclusive: more & 2 != 0 });
+        }
+    }
+    out
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -296,7 +332,111 @@ pub fn read(id: Reader) -> Cpu {
         own_hypervisor,
         counter,
         tlbs: if amd || intel { tlbs(amd, leaf) } else { Vec::new() },
+        // Na AMD só com as extensões de topologia; antes delas a folha é outra coisa.
+        traits: if intel { traits(4, leaf) } else if amd && bit(ext[2], 22) { traits(0x8000_001D, leaf) } else { Vec::new() },
+        avx10: if bit(seven1[3], 19) { leaf(0x24, 0)[1] & 0xFF } else { 0 },
     }
+}
+
+/// O nome da revisão, como nas listas de correções da Intel; com mais de um, a instrução não
+/// os separa. O que não está aqui não aparece.
+pub fn revision(cpu: &Cpu) -> Option<&'static str> {
+    if (cpu.vendor.as_str(), cpu.family) != ("GenuineIntel", 6) {
+        return None;
+    }
+    Some(match (cpu.model, cpu.stepping) {
+        (0x2A, 7) => "D2 / G1 / Q0",
+        (0x2D, 6) => "C1 / M0",
+        (0x2D, 7) => "C2 / M1",
+        (0x37, 8) => "C0",
+        (0x37, 9) => "D0",
+        (0x3A, 9) => "E1 / L1",
+        (0x3C, 3) => "C0",
+        (0x3D, 4) => "E0 / F0",
+        (0x3E, 4) => "C1 / M1 / S1",
+        (0x3E, 7) => "D1",
+        (0x3F, 4) => "E0",
+        (0x45, 1) => "C0 / D0",
+        (0x46, 1) => "C0",
+        (0x47, 1) => "E0 / G0",
+        (0x4C, 3) => "C0",
+        (0x4C, 4) => "D0",
+        (0x4D, 8) => "B0 / C0",
+        (0x4E, 3) => "D0 / K1",
+        (0x4F, 1) => "B0 / M0 / R0",
+        (0x55, 3) => "B1",
+        (0x55, 4) => "H0 / M0 / U0",
+        (0x55, 5) => "A0",
+        (0x55, 6) => "B0",
+        (0x55, 7) => "B1",
+        (0x55, 0xB) => "A1",
+        (0x56, 2) => "V1",
+        (0x56, 3) => "V2 / V3",
+        (0x56, 4) => "Y0",
+        (0x56, 5) => "A1",
+        (0x5C, 9) => "D0",
+        (0x5C, 0xA) => "E0",
+        (0x5E, 3) => "N0 / R0 / S0",
+        (0x5F, 1) => "B0",
+        (0x66, 3) => "D0",
+        (0x6A, 5) => "C0",
+        (0x6A, 6) => "D0",
+        (0x6C, 1) => "B0",
+        (0x7A, 1) => "B0",
+        (0x7A, 8) => "R0",
+        (0x7E, 5) => "D1",
+        (0x86, 4) => "B0",
+        (0x86, 5) => "B1",
+        (0x8A, 1) => "B2 / B3",
+        (0x8C, 1) => "B0 / B1",
+        (0x8C, 2) => "C0",
+        (0x8D, 1) => "R0",
+        (0x8E, 9) => "H0 / J1",
+        (0x8E, 0xA) => "D0 / Y0",
+        (0x8E, 0xB) => "W0",
+        (0x8E, 0xC | 0xD) => "V0",
+        (0x8F, 4) => "E0",
+        (0x8F, 5) => "E2",
+        (0x8F, 6) => "E3",
+        (0x8F, 7) => "E4 / S2",
+        (0x8F, 8) => "E5 / S3 / B3",
+        (0x96, 1) => "B1",
+        (0x97, 2) => "C0",
+        (0x97, 5) => "H0",
+        (0x9A, 3) => "L0",
+        (0x9A, 4) => "R0",
+        (0x9C, 0) => "A0 / A1",
+        (0x9E, 9) => "B0 / H0",
+        (0x9E, 0xA) => "U0",
+        (0x9E, 0xB) => "B0",
+        (0x9E, 0xC) => "P0",
+        (0x9E, 0xD) => "R0",
+        (0xA5, 2) => "R1",
+        (0xA5, 3) => "G1",
+        (0xA5, 5) => "Q0",
+        (0xA6, 0) => "A0",
+        (0xA6, 1) => "K1",
+        (0xA7, 1) => "B0",
+        (0xAA, 4) => "C0",
+        (0xAD, 1) => "B0 / H0",
+        (0xAE, 1) => "B0 / B1",
+        (0xAF, 3) => "C0",
+        (0xB5, 0) => "A0 / A1",
+        (0xB7, 1) => "B0 / S0",
+        (0xBA, 2) => "J0",
+        (0xBA, 3) => "Q0",
+        (0xBD, 1) => "B0",
+        (0xBE, 0) => "A0 / N0",
+        (0xBF, 2) => "C0",
+        (0xBF, 5) => "H0",
+        (0xC5, 2) => "A1",
+        (0xC6, 2) => "B0",
+        (0xCC, 2) => "A0 / B0",
+        (0xCC, 3) => "A1",
+        (0xCF, 1) => "A0",
+        (0xCF, 2) => "A1",
+        _ => return None,
+    })
 }
 
 /// O nome de quem hospeda a máquina virtual, pela assinatura dele.
@@ -371,7 +511,9 @@ pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
             (0xBE, _) => ("Alder Lake-N", I7),
             (0xB7 | 0xBA | 0xBF, _) => ("Raptor Lake", I7),
             (0xAA | 0xAC, _) => ("Meteor Lake", "Intel 4"),
-            (0xB5 | 0xC5 | 0xC6, _) => ("Arrow Lake", "3 nm (TSMC)"),
+            (0xC5 | 0xC6, _) => ("Arrow Lake", "3 nm (TSMC)"),
+            // O dos notebooks finos sai das fábricas da própria Intel.
+            (0xB5, _) => ("Arrow Lake-U", "Intel 3"),
             (0xBD, _) => ("Lunar Lake", "3 nm (TSMC)"),
             (0xCC, _) => ("Panther Lake", "Intel 18A"),
             (0x1C | 0x26, _) => ("Bonnell", I45),
@@ -471,6 +613,10 @@ pub struct Layout {
     pub dies: u32,
     /// Cada processador lógico, na ordem do Windows: o número do núcleo e a classe.
     pub members: Vec<(u32, u8)>,
+    /// O cache L3 de cada processador lógico: a posição em `thirds`; vazio se há um só.
+    pub shares: Vec<Option<usize>>,
+    /// O tamanho de cada cache L3, em bytes, na ordem dos processadores que o usam.
+    pub thirds: Vec<u32>,
 }
 
 impl Layout {
@@ -483,6 +629,8 @@ impl Layout {
 pub fn layout(mut bytes: &[u8]) -> Layout {
     let mut out = Layout::default();
     let mut members = Vec::new();
+    // Cada L3: o grupo e a máscara de quem o usa, e o tamanho.
+    let mut thirds: Vec<(u8, usize, u32)> = Vec::new();
     let ones = |b: &[u8], at: usize| b.get(at..at + size_of::<usize>()).map_or(0, |mask| mask.iter().map(|byte| byte.count_ones()).sum::<u32>());
     let word = |b: &[u8], at: usize| b.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
     while bytes.len() >= 8 {
@@ -507,6 +655,11 @@ pub fn layout(mut bytes: &[u8]) -> Layout {
             }
             1 => out.nodes += 1,
             2 if size >= 20 => {
+                if b[8] == 3 && size >= 40 + size_of::<usize>() + 2 {
+                    let mut mask = [0; size_of::<usize>()];
+                    mask.copy_from_slice(&b[40..40 + size_of::<usize>()]);
+                    thirds.push((b[40 + size_of::<usize>()], usize::from_le_bytes(mask), word(b, 12)));
+                }
                 let cache = Cache { level: b[8], ways: b[9], line: u16::from_le_bytes([b[10], b[11]]), size: word(b, 12), kind: word(b, 16), count: 1, shared: ones(b, 40) };
                 match out.caches.iter_mut().find(|known| Cache { count: 1, ..(**known).clone() } == cache) {
                     Some(known) => known.count += 1,
@@ -520,6 +673,11 @@ pub fn layout(mut bytes: &[u8]) -> Layout {
         bytes = &bytes[size..];
     }
     members.sort_unstable();
+    if thirds.len() > 1 {
+        thirds.sort_by_key(|(group, mask, _)| (*group, mask.trailing_zeros()));
+        out.shares = members.iter().map(|(group, bit, ..)| thirds.iter().position(|(of, mask, _)| of == group && mask >> bit & 1 != 0)).collect();
+        out.thirds = thirds.into_iter().map(|(.., size)| size).collect();
+    }
     out.members = members.into_iter().map(|(_, _, core, class)| (core, class)).collect();
     out.classes.sort_by_key(|(class, ..)| std::cmp::Reverse(*class));
     // O de dados antes do de instruções, como todos o escrevem; os maiores na frente.
@@ -539,6 +697,8 @@ mod tests {
             (1, _) => [0x0008_06D1, 0, 1 | 1 << 5 | 1 << 19 | 1 << 25 | 1 << 28, 1 << 23 | 1 << 25 | 1 << 26],
             (6, _) => [1 << 1 | 1 << 7, 0, 0, 0],
             (7, 0) => [0, 1 << 5 | 1 << 16, 1 << 7, 0],
+            (4, 0) => [1 | 1 << 5, 11 << 22 | 63, 63, 0],
+            (4, 1) => [3 | 3 << 5, 11 << 22 | 63, 32767, 2],
             (0x15, _) => [2, 192, 24_000_000, 0],
             (0x16, _) => [2300, 4600, 100, 0],
             (0x18, 0) => [3, 0, 0, 0],
@@ -584,6 +744,9 @@ mod tests {
         assert_eq!(cpu.counter, Some((2_304_000, 24_000)));
         let tlbs: Vec<_> = cpu.tlbs.iter().map(|tlb| (tlb.level, tlb.kind, tlb.entries, tlb.pages.len())).collect();
         assert_eq!(tlbs, [(1, 2, 64, 1), (1, 1, 128, 1), (2, 0, 2048, 2)]);
+        assert_eq!(cpu.traits, [Trait { level: 1, kind: 2, size: 48 << 10, sets: 64, inclusive: false }, Trait { level: 3, kind: 0, size: 24 << 20, sets: 32768, inclusive: true }]);
+        assert_eq!((revision(&cpu), cpu.avx10), (Some("R0"), 0));
+        assert_eq!(revision(&Cpu { stepping: 9, ..cpu.clone() }), None);
         // Com o Hyper-V do próprio Windows, a virtualização some da resposta.
         let hidden = read(&|leaf, sub| match leaf {
             1 => [0x0008_06D1, 0, 1 << 31, 0],
@@ -598,6 +761,7 @@ mod tests {
     fn modelo_desconhecido_nao_vira_palpite() {
         let cpu = |vendor: &str, family, model| Cpu { vendor: vendor.into(), family, model, ..Default::default() };
         assert_eq!(design(&cpu("AuthenticAMD", 0x19, 0x61)), Some(("Zen 4 (Raphael)", "5 nm (TSMC)")));
+        assert_eq!(design(&cpu("GenuineIntel", 6, 0xB5)), Some(("Arrow Lake-U", "Intel 3")));
         assert!(design(&cpu("AuthenticAMD", 0x2F, 1)).is_none() && design(&cpu("GenuineIntel", 6, 0xFE)).is_none());
         // Um processador que só conhece a folha 0.
         let old = read(&|leaf, _| if leaf == 0 { [0, 1, 2, 3] } else { [0; 4] });
@@ -628,6 +792,17 @@ mod tests {
         let caches: Vec<_> = found.caches.iter().map(|c| (c.level, c.kind, c.size >> 10, c.count)).collect();
         assert_eq!(caches, [(1, 2, 48, 2), (1, 1, 32, 1), (3, 0, 24 << 10, 1)]);
         assert_eq!(found.members, [(0, 1), (0, 1), (1, 1), (1, 1), (2, 0)]);
+        assert!(found.shares.is_empty() && found.thirds.is_empty());
         assert_eq!(layout(&[1, 0, 0, 0, 200]), Layout::default());
+        // Dois L3 de tamanhos diferentes, o segundo dos processadores 2 a 4.
+        for (mask, size) in [(0b11100u8, 96u32 << 20), (0b11, 32 << 20)] {
+            let mut b = vec![0u8; 56];
+            (b[0], b[4], b[8], b[9], b[10], b[40]) = (2, 56, 3, 16, 64, mask);
+            b[12..16].copy_from_slice(&size.to_le_bytes());
+            bytes.extend(b);
+        }
+        let start = bytes.len() - 112;
+        let two = layout(&[&bytes[..144], &bytes[start..]].concat());
+        assert_eq!((two.shares, two.thirds), (vec![Some(0), Some(0), Some(1), Some(1), Some(1)], vec![32 << 20, 96 << 20]));
     }
 }

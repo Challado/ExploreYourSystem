@@ -8,7 +8,7 @@
 //!   (popup ou janela abertos).
 
 use crate::sensors::Kind;
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, VecDeque};
 use std::ffi::c_void;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -30,8 +30,8 @@ use windows::Win32::System::Services::{
     CloseServiceHandle, ENUM_SERVICE_STATUS_PROCESSW, EnumServicesStatusExW, OpenSCManagerW, SC_ENUM_PROCESS_INFO,
     SC_MANAGER_ENUMERATE_SERVICE, SERVICE_ACTIVE, SERVICE_WIN32,
 };
-use windows::Win32::System::SystemInformation::{GetTickCount64, GlobalMemoryStatusEx, MEMORYSTATUSEX};
-use windows::Win32::System::Threading::GetSystemTimes;
+use windows::Win32::System::SystemInformation::{GROUP_AFFINITY, GetTickCount64, GlobalMemoryStatusEx, MEMORYSTATUSEX};
+use windows::Win32::System::Threading::{GetCurrentThread, GetSystemTimes, SetThreadGroupAffinity};
 use windows::core::{PCWSTR, w};
 
 /// Amostras guardadas por série (uma por segundo): dez minutos.
@@ -56,6 +56,8 @@ pub struct Event {
     pub at: i64,
     pub kind: &'static str,
     pub text: String,
+    /// O que mais se sabe: o motivo, o que o processo gastou, o serviço.
+    pub detail: String,
     pub pid: u32,
     /// Executável do processo, quando deu para saber (ícone da linha).
     pub path: String,
@@ -113,7 +115,7 @@ pub fn filetime_now() -> i64 {
 impl Metrics {
     /// Põe um evento no histórico (e no arquivo, se a gravação está ligada) e
     /// descarta os mais antigos que passam do limite.
-    fn push_event(&mut self, at: i64, kind: &'static str, text: String, pid: u32, path: String) {
+    fn push_event(&mut self, at: i64, kind: &'static str, text: String, detail: String, pid: u32, path: String) {
         self.history_seq += 1;
         if let Ok(mut log) = EVENT_LOG.lock()
             && let Some(file) = log.as_mut()
@@ -121,11 +123,11 @@ impl Metrics {
             use std::io::Write;
             let pid_text = if pid == 0 { String::new() } else { pid.to_string() };
             // Falha de disco não derruba o programa: a gravação é desligada.
-            if writeln!(file, "{}\t{kind}\t{text}\t{pid_text}", crate::process::local_time(at)).is_err() {
+            if writeln!(file, "{}\t{kind}\t{text}\t{pid_text}\t{detail}", crate::process::local_time(at)).is_err() {
                 *log = None;
             }
         }
-        self.history.push_back(Event { seq: self.history_seq, at, kind, text, pid, path });
+        self.history.push_back(Event { seq: self.history_seq, at, kind, text, detail, pid, path });
         let limit = history_limit();
         while self.history.len() > limit {
             self.history.pop_front();
@@ -136,14 +138,47 @@ impl Metrics {
     /// esses avisos chegam a qualquer momento, até com a atualização pausada).
     pub fn note_system(&mut self, text: String) {
         if history_kinds().1 {
-            self.push_event(filetime_now(), "Sistema", text, 0, String::new());
+            self.push_event(filetime_now(), "Sistema", text, String::new(), 0, String::new());
         }
     }
 
     /// Anota um evento vindo de fora do coletor (conexões, por exemplo).
     pub fn note(&mut self, kind: &'static str, text: String, pid: u32, path: String) {
-        self.push_event(self.now, kind, text, pid, path);
+        self.note_detailed(kind, text, String::new(), pid, path);
     }
+
+    pub fn note_detailed(&mut self, kind: &'static str, text: String, detail: String, pid: u32, path: String) {
+        self.push_event(self.now, kind, text, detail, pid, path);
+    }
+
+    /// Um aparelho que chegou ou saiu: um aviso do Windows, como os do sistema.
+    pub fn note_device(&mut self, kind: &'static str, text: String, detail: String) {
+        if history_kinds().1 {
+            self.push_event(filetime_now(), kind, text, detail, 0, String::new());
+        }
+    }
+
+    /// Os processos que abriram e fecharam entre duas leituras: o rastreamento os viu.
+    fn note_briefs(&mut self) {
+        let briefs = crate::etwproc::drain(|pid, created| self.procs.get(&pid).is_some_and(|p| p.create == created));
+        for brief in briefs {
+            let name = brief.path.rsplit('\\').next().unwrap_or("").to_string();
+            let parent = self.procs.get(&brief.parent).filter(|parent| parent.create <= brief.created).map_or(String::new(), |parent| format!(" — iniciado por {} ({})", parent.name, parent.pid));
+            let lasted = crate::facts::lasted((brief.ended - brief.created).max(0) as u64 / 10_000);
+            let ended = match brief.code {
+                Some(code) => format!("{name} — durou {lasted}, código de saída {}", crate::process::exit_text(code)),
+                None => format!("{name} — durou {lasted}"),
+            };
+            self.push_event(brief.created, "Processo iniciado", format!("{name}{parent}"), String::new(), brief.pid, brief.path.clone());
+            self.push_event(brief.ended, "Processo encerrado", ended, "abriu e fechou entre duas leituras da lista".to_string(), brief.pid, brief.path);
+        }
+    }
+}
+
+/// O que um processo gastou na vida inteira, para a linha de quando ele termina.
+fn spent(p: &Proc) -> String {
+    let cpu = crate::facts::lasted((p.kernel_time + p.user_time) / 10_000);
+    crate::facts::joined([format!("{cpu} de processador"), format!("chegou a {} de memória", crate::perf::bytes(p.peak_ws as f64))])
 }
 
 pub struct History {
@@ -302,7 +337,48 @@ pub struct Proc {
     pub born: Option<u64>,
     /// Quando terminou. O processo fica na lista por `linger_ms()`, destacado.
     pub ended: Option<u64>,
+    /// O PID de quem o iniciou, mesmo que já não exista ou tenha mudado de dono.
+    pub starter: u32,
+    /// Bytes por segundo e totais lidos e gravados nos discos (`None` = ainda não
+    /// se sabe, ou este Windows não diz). Só com `want_disk`.
+    pub disk: Option<([f32; 2], [u64; 2])>,
+    pub growth: Growth,
     generation: u32,
+}
+
+/// Quanto a memória privada de um processo cresceu enquanto o programa olhava.
+#[derive(Clone, Default)]
+pub struct Growth {
+    /// Uma amostra por minuto (relógio em ms, bytes), da mais antiga para a mais nova.
+    samples: VecDeque<(u64, u64)>,
+    first: Option<(u64, u64)>,
+}
+
+impl Growth {
+    /// Quantos minutos entram na conta do ritmo: menos que isso é variação do momento.
+    const MINUTES: usize = 15;
+
+    fn push(&mut self, tick: u64, bytes: u64) {
+        self.first.get_or_insert((tick, bytes));
+        if self.samples.back().is_none_or(|(at, _)| tick.saturating_sub(*at) >= 60_000) {
+            if self.samples.len() > Self::MINUTES {
+                self.samples.pop_front();
+            }
+            self.samples.push_back((tick, bytes));
+        }
+    }
+
+    /// Quanto cresceu (ou encolheu, negativo) desde que foi visto pela primeira vez.
+    pub fn total(&self, now: u64) -> i64 {
+        self.first.map_or(0, |(_, bytes)| now as i64 - bytes as i64)
+    }
+
+    /// Bytes por hora, no ritmo dos últimos minutos; `None` antes de haver cinco deles.
+    pub fn rate(&self, tick: u64, now: u64) -> Option<f64> {
+        let (at, bytes) = *self.samples.front()?;
+        let passed = tick.saturating_sub(at);
+        (passed >= 5 * 60_000).then(|| (now as f64 - bytes as f64) * 3_600_000.0 / passed as f64)
+    }
 }
 
 /// Por quanto tempo um processo novo ou encerrado fica destacado.
@@ -345,6 +421,8 @@ pub struct Metrics {
     /// privilegiado (%), rede recebida e enviada (B/s), processos, threads,
     /// identificadores e frequência média (MHz).
     pub extra_hist: [History; 9],
+    /// A memória por estado, os pools, a paginação e o ritmo do Windows.
+    pub counters: crate::counters::Counters,
 
     // --- nível de detalhe ---
     /// Frequência média dos núcleos agora, em MHz.
@@ -388,7 +466,8 @@ pub struct Metrics {
     pub cache: u64,
     /// Relógio (ms desde a partida) da última leitura de processos.
     pub tick: u64,
-    service_pids: HashSet<u32>,
+    /// Os serviços que cada processo hospeda: nome curto e o que aparece na tela.
+    pub services: HashMap<u32, Vec<(String, String)>>,
     service_buf: Vec<u64>,
     /// Leituras de detalhe desde a última consulta de serviços.
     service_age: u8,
@@ -398,12 +477,21 @@ pub struct Metrics {
     prev_sys: Option<SysTimes>,
     last_light: Option<Instant>,
     core_buf: Vec<CoreTimes>,
+    /// Quantos processadores tem cada grupo do Windows que responde pelos seus.
+    groups: Vec<u32>,
+    /// A frequência nominal de cada processador dos outros grupos, que não muda.
+    far_nominal: Vec<u32>,
     prev_cores: Vec<(i64, i64)>,
     prev_perf: Option<([u64; 3], u32)>,
     last_detail: Option<Instant>,
     detail_sys_total: u64,
     /// Alguém quer ver o uso de GPU por processo (coluna ou detalhes).
     pub want_gpu: bool,
+    /// Alguém quer ver o que cada processo lê e grava nos discos (coluna ou detalhes).
+    pub want_disk: bool,
+    disk_reader: crate::diskio::Reader,
+    /// Os processos acompanhados até o fim: a criação e um identificador de cada um.
+    exits: HashMap<u32, (i64, crate::process::Owned)>,
     /// Uso de cada motor de cada placa, somado de todos os processos (com `want_gpu`).
     pub gpu_engines: Vec<GpuEngineLoad>,
     /// Memória em uso por placa (LUID): (dedicada, compartilhada), em bytes.
@@ -440,7 +528,9 @@ struct SysTimes {
 
 impl Metrics {
     pub fn new() -> Self {
-        let cores = std::thread::available_parallelism().map_or(1, |n| n.get() as u32);
+        let groups = answering_groups();
+        let cores = groups.iter().sum::<u32>();
+        let far_nominal = far_nominal(&groups);
         let mut m = Self {
             cpu: 0.0,
             cpu_hist: History::new(),
@@ -460,6 +550,7 @@ impl Metrics {
             io: [0.0; 3],
             io_hist: [History::new(), History::new(), History::new()],
             extra_hist: std::array::from_fn(|_| History::new()),
+            counters: crate::counters::Counters::default(),
             mhz: 0,
             mhz_max: 0,
             core_mhz: vec![0; cores as usize],
@@ -481,6 +572,7 @@ impl Metrics {
             prev_sys: None,
             last_light: None,
             core_buf: vec![CoreTimes::default(); cores as usize],
+            far_nominal,
             prev_cores: Vec::new(),
             prev_perf: None,
             live: 0,
@@ -490,13 +582,16 @@ impl Metrics {
             privileged: 0.0,
             cache: 0,
             tick: 0,
-            service_pids: HashSet::new(),
+            services: HashMap::new(),
             service_buf: vec![0; 8192],
             service_age: 0,
             prev_modes: None,
             last_detail: None,
             detail_sys_total: 0,
             want_gpu: false,
+            want_disk: false,
+            disk_reader: Default::default(),
+            exits: HashMap::new(),
             gpu_engines: Vec::new(),
             gpu_adapter_memory: HashMap::new(),
             gpu_processes: Vec::new(),
@@ -509,7 +604,8 @@ impl Metrics {
             gpu: Gpu::Idle,
             prev_net: None,
             proc_buf: Vec::new(),
-            power_buf: vec![ProcessorPowerInformation::default(); cores as usize],
+            power_buf: vec![ProcessorPowerInformation::default(); groups[0] as usize],
+            groups,
             speed: Speed::Idle,
             generation: 0,
         };
@@ -548,12 +644,14 @@ impl Metrics {
         for (hist, value) in self.extra_hist.iter_mut().zip(extra) {
             hist.push(value);
         }
+        self.counters.push();
         self.gpus.sample();
         self.disks.sample();
         // Sem o nível de detalhe a frequência fica velha: não conta.
         // Uma frequência escolhida para o ícone a pede mesmo assim.
         let detail = self.has_detail();
-        let (clocks, network) = self.sensors.wants();
+        let (clocks, network, frames) = self.sensors.wants();
+        crate::frames::keep(frames);
         if clocks && !detail {
             self.read_frequency();
         }
@@ -606,7 +704,11 @@ impl Metrics {
     }
 
     fn read_light(&mut self) {
-        if let Some(now) = sys_times() {
+        let now = Instant::now();
+        let dt = self.last_light.map(|t| now.duration_since(t).as_secs_f32()).filter(|d| *d > 0.0);
+        self.last_light = Some(now);
+        self.read_cores();
+        if let Some(now) = self.sys_times() {
             if let Some(prev) = self.prev_sys {
                 let total = now.total.saturating_sub(prev.total);
                 let idle = now.idle.saturating_sub(prev.idle);
@@ -620,12 +722,6 @@ impl Metrics {
         }
         self.uptime = Duration::from_millis(unsafe { GetTickCount64() });
 
-        let now = Instant::now();
-        let dt = self.last_light.map(|t| now.duration_since(t).as_secs_f32()).filter(|d| *d > 0.0);
-        self.last_light = Some(now);
-        self.read_cores();
-        self.read_system_counters(dt);
-
         let mut ms = MEMORYSTATUSEX { dwLength: size_of::<MEMORYSTATUSEX>() as u32, ..Default::default() };
         if unsafe { GlobalMemoryStatusEx(&mut ms) }.is_ok() {
             self.mem_total = ms.ullTotalPhys;
@@ -633,22 +729,22 @@ impl Metrics {
             self.commit_total = ms.ullTotalPageFile;
             self.commit_used = ms.ullTotalPageFile.saturating_sub(ms.ullAvailPageFile);
         }
+        self.read_system_counters(dt);
+    }
+
+    /// Com mais de um grupo de processadores, a soma deles: a chamada pronta pode ficar só com o
+    /// da thread que pergunta.
+    fn sys_times(&self) -> Option<SysTimes> {
+        if self.groups.len() < 2 {
+            return sys_times();
+        }
+        let mut cores = vec![CoreTimes::default(); self.cores as usize];
+        core_times(&self.groups, &mut cores).then(|| cores.iter().fold(SysTimes { idle: 0, total: 0 }, |sum, core| SysTimes { idle: sum.idle + core.idle as u64, total: sum.total + (core.kernel + core.user) as u64 }))
     }
 
     /// Uso de cada processador lógico, pelos tempos acumulados de cada um.
     fn read_cores(&mut self) {
-        const SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION: u32 = 8;
-        let bytes = (self.core_buf.len() * size_of::<CoreTimes>()) as u32;
-        let mut needed = 0u32;
-        let status = unsafe {
-            NtQuerySystemInformation(
-                SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION,
-                self.core_buf.as_mut_ptr() as *mut c_void,
-                bytes,
-                &mut needed,
-            )
-        };
-        if status < 0 {
+        if !core_times(&self.groups, &mut self.core_buf) {
             return;
         }
         let have_prev = self.prev_cores.len() == self.core_buf.len();
@@ -701,6 +797,9 @@ impl Metrics {
         if status < 0 {
             return;
         }
+        let words: Vec<u32> = raw.iter().flat_map(|word| [*word as u32, (*word >> 32) as u32]).take(needed as usize / 4).collect();
+        let interrupts = self.core_buf.iter().fold(0u32, |sum, core| sum.wrapping_add(core.interrupt_count));
+        self.counters.read(&words, interrupts, dt, self.mem_total);
         let io = [raw[1], raw[2], raw[3]];
         let faults = (raw[7] >> 32) as u32;
         if let (Some((prev_io, prev_faults)), Some(dt)) = (self.prev_perf, dt) {
@@ -872,7 +971,7 @@ impl Metrics {
         if !self.query_processes() {
             return;
         }
-        let sys_total = sys_times().map_or(0, |t| t.total);
+        let sys_total = self.sys_times().map_or(0, |t| t.total);
         let sys_delta = sys_total.saturating_sub(self.detail_sys_total);
         self.detail_sys_total = sys_total;
 
@@ -883,7 +982,7 @@ impl Metrics {
         self.tick = tick;
         self.generation = self.generation.wrapping_add(1);
         let generation = self.generation;
-        let (mut threads, mut handles) = (0u32, 0u32);
+        let (mut threads, mut handles, mut ready) = (0u32, 0u32, 0u32);
 
         let base = self.proc_buf.as_ptr() as *const u8;
         let mut offset = 0usize;
@@ -953,6 +1052,9 @@ impl Metrics {
                     service: false,
                     born: watching.then_some(tick),
                     ended: None,
+                    starter: 0,
+                    disk: None,
+                    growth: Growth::default(),
                     generation,
                 });
                 let delta = cpu_time.saturating_sub(proc.cpu_time);
@@ -981,12 +1083,14 @@ impl Metrics {
                 proc.cycles = entry.cycle_time;
                 proc.kernel_time = entry.kernel_time as u64;
                 proc.user_time = entry.user_time as u64;
-                proc.service = self.service_pids.contains(&pid);
+                proc.service = self.services.contains_key(&pid);
                 proc.ended = None;
                 proc.parent = entry.inherited_from_unique_process_id as u32;
+                proc.starter = proc.parent;
                 proc.working_set = entry.working_set_size as u64;
                 proc.private_ws = entry.working_set_private_size as u64;
                 proc.private_bytes = entry.private_page_count as u64;
+                proc.growth.push(tick, proc.private_bytes);
                 proc.threads = entry.number_of_threads;
                 proc.handles = entry.handle_count;
                 proc.generation = generation;
@@ -1001,7 +1105,8 @@ impl Metrics {
                     // em seguida à entrada, dentro do mesmo buffer.
                     let thread = unsafe { &*(base.add(offset + size_of::<ProcessEntry>() + i * size_of::<ThreadEntry>()) as *const ThreadEntry) };
                     switches += thread.context_switches as u64;
-                    // Estado 2 = rodando; 5 = esperando, e o motivo 5 = suspensa.
+                    // Estado 2 = rodando; 5 = esperando, e o motivo 5 = suspensa; 1 e 7 = na fila do processador.
+                    ready += u32::from(matches!(thread.state, 1 | 7));
                     running += u32::from(thread.state == 2);
                     held += u32::from(thread.state == 5 && thread.wait_reason == 5);
                 }
@@ -1018,8 +1123,12 @@ impl Metrics {
         }
         self.threads = threads;
         self.handles = handles;
+        self.counters.queue = ready;
+        self.counters.compressed = self.procs.values().find(|p| p.ended.is_none() && matches!(p.name.as_str(), "Memory Compression" | "MemCompression")).map(|p| p.working_set);
         self.read_gpu();
+        self.read_disk(dt);
         self.read_process_network(dt, watching);
+        self.watch_exits(watching);
 
         // Quem não apareceu nesta leitura terminou. Fica mais um instante na
         // lista, marcado, para que dê tempo de ver que saiu.
@@ -1042,21 +1151,31 @@ impl Metrics {
 
         // Histórico: quem nasceu e quem terminou nesta leitura.
         if watching && history_kinds().0 {
-            let mut events: Vec<(&'static str, String, u32, bool)> = Vec::new();
+            let mut events: Vec<(&'static str, String, String, u32, bool)> = Vec::new();
             for p in self.procs.values() {
                 if p.born == Some(tick) {
                     let parent = self.procs.get(&p.parent).map_or(String::new(), |parent| format!(" — iniciado por {} ({})", parent.name, parent.pid));
-                    events.push(("Processo iniciado", format!("{}{parent}", p.name), p.pid, true));
+                    events.push(("Processo iniciado", format!("{}{parent}", p.name), String::new(), p.pid, true));
                 }
                 if p.ended == Some(tick) {
-                    events.push(("Processo encerrado", p.name.clone(), p.pid, false));
+                    let text = match self.exits.get(&p.pid).filter(|(create, _)| *create == p.create).and_then(|(_, handle)| crate::process::exit(handle)) {
+                        Some((code, end)) if p.create > 0 => {
+                            format!("{} — durou {}, código de saída {}", p.name, crate::facts::lasted((end - p.create).max(0) as u64 / 10_000), crate::process::exit_text(code))
+                        }
+                        _ => p.name.clone(),
+                    };
+                    crate::etwproc::listed(p.pid, p.create);
+                    events.push(("Processo encerrado", text, spent(p), p.pid, false));
                 }
             }
-            for (kind, text, pid, alive) in events {
+            for (kind, text, detail, pid, alive) in events {
                 let path = if alive { crate::process::image(pid).0.unwrap_or_default() } else { String::new() };
-                self.push_event(self.now, kind, text, pid, path);
+                self.push_event(self.now, kind, text, detail, pid, path);
             }
+            self.note_briefs();
         }
+
+        self.exits.retain(|pid, (create, _)| self.procs.get(pid).is_some_and(|p| p.create == *create && p.ended.is_none()));
 
         // O "pai" só vale se ainda existe e nasceu antes do filho; senão o PID
         // dele foi reaproveitado por um processo sem relação nenhuma.
@@ -1079,6 +1198,36 @@ impl Metrics {
             if pos < TOP_N {
                 self.top.truncate(TOP_N - 1);
                 self.top.insert(pos, p.pid);
+            }
+        }
+    }
+
+    /// O que cada processo leu e gravou nos discos, só enquanto alguém quer ver.
+    fn read_disk(&mut self, dt: f32) {
+        if !self.want_disk {
+            return;
+        }
+        let Some(totals) = self.disk_reader.read() else { return };
+        for p in self.procs.values_mut().filter(|p| p.ended.is_none()) {
+            p.disk = totals.get(&p.pid).map(|now| {
+                let rate = |i: usize| p.disk.map_or(0.0, |(_, before)| now[i].saturating_sub(before[i]) as f32 / dt);
+                ([rate(0), rate(1)], *now)
+            });
+        }
+    }
+
+    /// Segura um identificador de cada processo: depois que ele termina é a única
+    /// maneira de saber o código de saída, que o histórico anota.
+    fn watch_exits(&mut self, watching: bool) {
+        if !history_kinds().0 {
+            self.exits.clear();
+            return;
+        }
+        for p in self.procs.values().filter(|p| p.ended.is_none() && (p.born.is_some() || !watching)) {
+            if self.exits.get(&p.pid).is_none_or(|(create, _)| *create != p.create)
+                && let Some(handle) = crate::process::hold(p.pid, p.create)
+            {
+                self.exits.insert(p.pid, (p.create, handle));
             }
         }
     }
@@ -1109,8 +1258,12 @@ impl Metrics {
                         self.service_buf.as_ptr() as *const ENUM_SERVICE_STATUS_PROCESSW,
                         count as usize,
                     );
-                    self.service_pids.clear();
-                    self.service_pids.extend(entries.iter().map(|e| e.ServiceStatusProcess.dwProcessId).filter(|pid| *pid != 0));
+                    self.services.clear();
+                    for entry in entries.iter().filter(|entry| entry.ServiceStatusProcess.dwProcessId != 0) {
+                        let names = (entry.lpServiceName.to_string().unwrap_or_default(), entry.lpDisplayName.to_string().unwrap_or_default());
+                        self.services.entry(entry.ServiceStatusProcess.dwProcessId).or_default().push(names);
+                    }
+                    self.services.values_mut().for_each(|list| list.sort());
                     break;
                 }
                 // Não coube: `needed` é o que falta para o resto da lista.
@@ -1174,7 +1327,6 @@ impl Metrics {
     }
 
     fn read_frequency(&mut self) {
-        const PROCESSOR_INFORMATION: i32 = 11;
         let bytes = (self.power_buf.len() * size_of::<ProcessorPowerInformation>()) as u32;
         let status = unsafe {
             CallNtPowerInformation(
@@ -1188,7 +1340,10 @@ impl Metrics {
         if status < 0 {
             return;
         }
-        let nominal = self.power_buf.iter().map(|c| c.max_mhz).max().unwrap_or(0);
+        // Cada processador tem a sua nominal: a dos núcleos de eficiência é menor, e o
+        // percentual do contador é sobre ela.
+        let nominals: Vec<u32> = self.power_buf.iter().map(|c| c.max_mhz).chain(self.far_nominal.iter().copied()).collect();
+        let nominal = nominals.iter().copied().max().unwrap_or(0);
 
         // Em processadores atuais o valor "atual" dessa chamada é só o nominal
         // repetido. A frequência de verdade sai do contador de desempenho de
@@ -1214,12 +1369,21 @@ impl Metrics {
         };
         self.cstates = counter.map_or([0.0; 3], |c| c.cstates);
         for (i, slot) in self.core_mhz.iter_mut().enumerate() {
-            let percent = counter.and_then(|c| c.percent.get(i));
-            *slot = match percent {
-                Some(&(_, _, percent)) => (nominal as f32 * percent / 100.0).round() as u32,
-                None => self.power_buf.get(i).map_or(nominal, |c| c.current_mhz),
+            let own = nominals.get(i).copied().filter(|mhz| *mhz > 0).unwrap_or(nominal);
+            *slot = match counter.and_then(|c| c.percent.get(i)) {
+                Some(&(_, _, percent)) => (own as f32 * percent / 100.0).round() as u32,
+                None => self.power_buf.get(i).map_or(own, |c| c.current_mhz),
             };
         }
+        // Sem o contador do Windows 8, a mesma conta: a frequência de quem está acordado vezes
+        // o tempo em que esteve.
+        self.counters.core_effective.clear();
+        for (i, mhz) in self.core_mhz.iter().enumerate() {
+            let own = nominals.get(i).copied().filter(|mhz| *mhz > 0).unwrap_or(nominal);
+            let share = counter.and_then(|c| c.utility.get(i)).map(|&(_, _, percent)| own as f32 * percent / 100.0);
+            self.counters.core_effective.push(share.unwrap_or(*mhz as f32 * self.core_usage[i] / 100.0).round() as u32);
+        }
+        self.counters.effective = self.counters.core_effective.iter().sum::<u32>() / self.core_mhz.len().max(1) as u32;
         let count = self.core_mhz.len().max(1) as u32;
         self.mhz = self.core_mhz.iter().sum::<u32>() / count;
         let peak = self.core_mhz.iter().copied().max().unwrap_or(0);
@@ -1329,6 +1493,57 @@ fn address_choices(owners: &[String], addresses: &[String], wanted: &str) -> Vec
         list.push((format!("{owner} (não encontrado agora)"), wanted.to_string(), true));
     }
     list
+}
+
+/// Os tempos de cada processador lógico, um grupo do Windows depois do outro.
+fn core_times(groups: &[u32], out: &mut [CoreTimes]) -> bool {
+    const SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION: u32 = 8;
+    if groups.len() < 2 {
+        let mut needed = 0u32;
+        return unsafe { NtQuerySystemInformation(SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION, out.as_mut_ptr() as *mut c_void, size_of_val(out) as u32, &mut needed) } >= 0;
+    }
+    let mut rest = out;
+    for (group, count) in groups.iter().enumerate() {
+        let Some((own, after)) = rest.split_at_mut_checked(*count as usize) else { return false };
+        if crate::compat::group_information(SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION, group as u16, own.as_mut_ptr() as *mut c_void, size_of_val(own) as u32).is_none() {
+            return false;
+        }
+        rest = after;
+    }
+    true
+}
+
+/// Os grupos de processadores; se o Windows não responde pelos outros, só o deste programa,
+/// que é melhor do que processadores parados que não estão.
+fn answering_groups() -> Vec<u32> {
+    let groups = crate::counters::groups().to_vec();
+    let mut cores = vec![CoreTimes::default(); groups.iter().sum::<u32>() as usize];
+    if core_times(&groups, &mut cores) { groups } else { vec![std::thread::available_parallelism().map_or(1, |n| n.get() as u32)] }
+}
+
+/// A frequência nominal dos processadores do segundo grupo em diante: a chamada só responde
+/// pelo grupo da thread, então uma passa por eles.
+fn far_nominal(groups: &[u32]) -> Vec<u32> {
+    if groups.len() < 2 {
+        return Vec::new();
+    }
+    let groups = groups.to_vec();
+    let visit = move || {
+        let mut found = Vec::new();
+        for (group, count) in groups.iter().enumerate().skip(1) {
+            let mask = if *count >= usize::BITS { usize::MAX } else { (1 << count) - 1 };
+            let affinity = GROUP_AFFINITY { Mask: mask, Group: group as u16, ..Default::default() };
+            let mut power = vec![ProcessorPowerInformation::default(); *count as usize];
+            unsafe {
+                if SetThreadGroupAffinity(GetCurrentThread(), &affinity, None).as_bool() {
+                    CallNtPowerInformation(PROCESSOR_INFORMATION, std::ptr::null(), 0, power.as_mut_ptr() as *mut c_void, size_of_val(&power[..]) as u32);
+                }
+            }
+            found.extend(power.iter().map(|c| c.max_mhz));
+        }
+        found
+    };
+    std::thread::spawn(visit).join().unwrap_or_default()
 }
 
 fn sys_times() -> Option<SysTimes> {
@@ -1445,6 +1660,61 @@ struct ThreadEntry {
     context_switches: u32,
     state: u32,
     wait_reason: u32,
+}
+
+/// O que o Windows conta de uma thread na lista de processos.
+#[derive(Clone, Copy, Default, PartialEq, Debug)]
+pub struct ThreadCount {
+    pub kernel: u64,
+    pub user: u64,
+    /// FILETIME.
+    pub created: i64,
+    pub switches: u32,
+    /// KTHREAD_STATE e KWAIT_REASON.
+    pub state: u32,
+    pub wait: u32,
+}
+
+/// As threads de um processo, pelo número de cada uma. Uma leitura da lista inteira: só com a
+/// janela de threads aberta.
+pub fn thread_counts(pid: u32) -> HashMap<u32, ThreadCount> {
+    let mut buffer: Vec<u64> = vec![0; 128 * 1024];
+    for _ in 0..5 {
+        let mut needed = 0u32;
+        let status = unsafe { NtQuerySystemInformation(5, buffer.as_mut_ptr() as *mut c_void, (buffer.len() * 8) as u32, &mut needed) };
+        // STATUS_INFO_LENGTH_MISMATCH: a lista cresceu.
+        if status == 0xC000_0004_u32 as i32 {
+            buffer.resize((needed as usize).div_ceil(8).max(buffer.len()) + 16 * 1024, 0);
+            continue;
+        }
+        return if status >= 0 { counts_of(&buffer, pid) } else { HashMap::new() };
+    }
+    HashMap::new()
+}
+
+fn counts_of(buffer: &[u64], pid: u32) -> HashMap<u32, ThreadCount> {
+    let (base, length) = (buffer.as_ptr() as *const u8, buffer.len() * 8);
+    let mut offset = 0usize;
+    while offset + size_of::<ProcessEntry>() <= length {
+        // SAFETY: a entrada cabe no espaço; as cópias dispensam o alinhamento delas.
+        let entry = unsafe { (base.add(offset) as *const ProcessEntry).read_unaligned() };
+        if entry.unique_process_id == pid as usize {
+            let first = offset + size_of::<ProcessEntry>();
+            let room = (length - first) / size_of::<ThreadEntry>();
+            return (0..(entry.number_of_threads as usize).min(room))
+                .map(|i| {
+                    let t = unsafe { (base.add(first + i * size_of::<ThreadEntry>()) as *const ThreadEntry).read_unaligned() };
+                    let count = ThreadCount { kernel: t.kernel_time as u64, user: t.user_time as u64, created: t.create_time, switches: t.context_switches, state: t.state, wait: t.wait_reason };
+                    (t.thread as u32, count)
+                })
+                .collect();
+        }
+        if entry.next_entry_offset == 0 {
+            break;
+        }
+        offset += entry.next_entry_offset as usize;
+    }
+    HashMap::new()
 }
 
 #[cfg(target_pointer_width = "64")]
@@ -1731,13 +2001,16 @@ unsafe fn instance_pid(name: *const u16) -> Option<u32> {
     (digits > 0).then_some(pid)
 }
 
-/// Consulta PDH ao contador "% Processor Performance" de cada núcleo.
+/// Consulta PDH ao contador "% Processor Performance" de cada núcleo e aos que o acompanham.
 struct SpeedCounter {
     query: PDH_HQUERY,
-    counter: PDH_HCOUNTER,
+    counter: Option<PDH_HCOUNTER>,
+    /// O percentual que conta o tempo em repouso (Windows 8 em diante).
+    busy: Option<PDH_HCOUNTER>,
     buf: Vec<u64>,
     /// (grupo, número, percentual da frequência nominal), em ordem de núcleo.
     percent: Vec<(u32, u32, f32)>,
+    utility: Vec<(u32, u32, f32)>,
     /// Contadores do tempo em C1, C2 e C3 (total da máquina), quando existem.
     idle: [Option<PDH_HCOUNTER>; 3],
     /// Percentual do tempo em cada estado ocioso na última coleta.
@@ -1752,35 +2025,27 @@ impl SpeedCounter {
                 return None;
             }
             // Nome em inglês: funciona em qualquer idioma do Windows.
-            let path = w!("\\Processor Information(*)\\% Processor Performance");
-            let mut counter = PDH_HCOUNTER::default();
-            if PdhAddEnglishCounterW(query, path, 0, &mut counter) != 0 {
+            let add = |path: PCWSTR| {
+                let mut counter = PDH_HCOUNTER::default();
+                (PdhAddEnglishCounterW(query, path, 0, &mut counter) == 0).then_some(counter)
+            };
+            // O Windows 7 não tem o primeiro, que passa de 100 com o turbo: fica o segundo.
+            let counter = add(w!("\\Processor Information(*)\\% Processor Performance")).or_else(|| add(w!("\\Processor Information(*)\\% of Maximum Frequency")));
+            let busy = add(w!("\\Processor Information(*)\\% Processor Utility"));
+            // Os estados ociosos (C1/C2/C3) entram na mesma consulta: uma coleta só.
+            let idle = [w!("\\Processor Information(_Total)\\% C1 Time"), w!("\\Processor Information(_Total)\\% C2 Time"), w!("\\Processor Information(_Total)\\% C3 Time")].map(add);
+            if counter.is_none() && idle.iter().all(Option::is_none) {
                 PdhCloseQuery(query);
                 return None;
             }
-            // Os estados ociosos (C1/C2/C3) entram na mesma consulta: uma coleta só.
-            let mut idle = [None; 3];
-            for (slot, path) in idle.iter_mut().zip([
-                w!("\\Processor Information(_Total)\\% C1 Time"),
-                w!("\\Processor Information(_Total)\\% C2 Time"),
-                w!("\\Processor Information(_Total)\\% C3 Time"),
-            ]) {
-                let mut handle = PDH_HCOUNTER::default();
-                if PdhAddEnglishCounterW(query, path, 0, &mut handle) == 0 {
-                    *slot = Some(handle);
-                }
-            }
             // O contador é uma taxa: a primeira coleta só marca o ponto de partida.
             PdhCollectQueryData(query);
-            Some(Self { query, counter, buf: Vec::new(), percent: Vec::new(), idle, cstates: [0.0; 3] })
+            Some(Self { query, counter, busy, buf: Vec::new(), percent: Vec::new(), utility: Vec::new(), idle, cstates: [0.0; 3] })
         }
     }
 
-    /// Coleta e preenche `percent`. `false` se ainda não há valor utilizável.
+    /// Coleta e preenche `percent`, `utility` e `cstates`. `false` se a coleta falhou.
     fn read(&mut self) -> bool {
-        /// Sem isto o PDH corta em 100 os valores, e o turbo sumiria.
-        const PDH_FMT_NOCAP100: u32 = 0x8000;
-        let format = PDH_FMT(PDH_FMT_DOUBLE.0 | PDH_FMT_NOCAP100);
         unsafe {
             if PdhCollectQueryData(self.query) != 0 {
                 return false;
@@ -1797,19 +2062,30 @@ impl SpeedCounter {
                     _ => 0.0,
                 };
             }
+        }
+        self.percent = self.counter.map(|counter| self.each(counter)).unwrap_or_default();
+        self.utility = self.busy.map(|counter| self.each(counter)).unwrap_or_default();
+        true
+    }
+
+    /// O valor de cada processador, em ordem; vazio se ainda não há.
+    fn each(&mut self, counter: PDH_HCOUNTER) -> Vec<(u32, u32, f32)> {
+        /// Sem isto o PDH corta em 100 os valores, e o turbo sumiria.
+        const PDH_FMT_NOCAP100: u32 = 0x8000;
+        let format = PDH_FMT(PDH_FMT_DOUBLE.0 | PDH_FMT_NOCAP100);
+        let mut found = Vec::new();
+        unsafe {
             let (mut bytes, mut count) = (0u32, 0u32);
-            if PdhGetFormattedCounterArrayW(self.counter, format, &mut bytes, &mut count, None) != PDH_MORE_DATA {
-                return false;
+            if PdhGetFormattedCounterArrayW(counter, format, &mut bytes, &mut count, None) != PDH_MORE_DATA {
+                return found;
             }
             // Os itens e os nomes das instâncias vêm juntos, no mesmo buffer.
             self.buf.resize((bytes as usize).div_ceil(8), 0);
             bytes = (self.buf.len() * 8) as u32;
             let items = self.buf.as_mut_ptr() as *mut PDH_FMT_COUNTERVALUE_ITEM_W;
-            if PdhGetFormattedCounterArrayW(self.counter, format, &mut bytes, &mut count, Some(items)) != 0 {
-                return false;
+            if PdhGetFormattedCounterArrayW(counter, format, &mut bytes, &mut count, Some(items)) != 0 {
+                return found;
             }
-
-            self.percent.clear();
             for item in std::slice::from_raw_parts(items, count as usize) {
                 let status = item.FmtValue.CStatus;
                 if status != PDH_CSTATUS_VALID_DATA && status != PDH_CSTATUS_NEW_DATA {
@@ -1817,12 +2093,12 @@ impl SpeedCounter {
                 }
                 // Instâncias são "grupo,número"; os totais ("_Total") ficam de fora.
                 if let Some((group, number)) = parse_instance(item.szName.0) {
-                    self.percent.push((group, number, item.FmtValue.Anonymous.doubleValue as f32));
+                    found.push((group, number, item.FmtValue.Anonymous.doubleValue as f32));
                 }
             }
-            self.percent.sort_unstable_by_key(|&(group, number, _)| (group, number));
-            !self.percent.is_empty()
         }
+        found.sort_unstable_by_key(|&(group, number, _)| (group, number));
+        found
     }
 }
 
@@ -1866,6 +2142,9 @@ unsafe fn parse_instance(name: *const u16) -> Option<(u32, u32)> {
     }
     (index == 1 && digits > 0).then_some((parts[0], parts[1]))
 }
+
+/// `ProcessorInformation`, para `CallNtPowerInformation`.
+const PROCESSOR_INFORMATION: i32 = 11;
 
 /// `PROCESSOR_POWER_INFORMATION`, uma por processador lógico.
 #[repr(C)]

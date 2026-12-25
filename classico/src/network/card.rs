@@ -6,7 +6,7 @@
 
 use super::*;
 use crate::reg::Key;
-use crate::sys::{u32_at, u64_at, windows};
+use crate::sys::{u16_at, u32_at, u64_at, windows};
 
 /// A placa aberta para perguntas, sem pedir acesso nenhum.
 struct Device(H);
@@ -35,10 +35,11 @@ impl Device {
         (good != 0 && got > 0).then_some(data)
     }
 
-    /// Um contador: os drivers respondem com 32 ou 64 bits.
+    /// Um contador: os drivers respondem com 32 ou 64 bits; as versões, com 16.
     fn number(&self, what: u32) -> Option<u64> {
         let data = self.ask(what, 512)?;
         match data.len() {
+            2 => Some(u16_at(&data, 0) as u64),
             4 => Some(u32_at(&data, 0) as u64),
             8 => Some(u64_at(&data, 0)),
             _ => None,
@@ -88,6 +89,12 @@ pub fn counters(id: &str) -> Vec<Entry> {
     }
     if let Some(version) = device.number(0x0001_0110) {
         out.push(line(CARD, "Versão do NDIS do driver", format!("{}.{}", version >> 8 & 0xFF, version & 0xFF), tr("a interface de rede do Windows para que ele foi escrito")));
+    }
+    if let Some(version) = device.number(0x0001_0116).filter(|version| *version > 0) {
+        out.push(line(CARD, "Versão que o driver diz", format!("{}.{}", version >> 16 & 0xFFFF, version & 0xFFFF), ""));
+    }
+    if let Some(medium) = device.number(0x0001_0202).and_then(|medium| ["", "Wi-Fi", "Modem a cabo", "Linha telefônica", "Rede elétrica", "DSL", "Fibre Channel", "FireWire", "Rede celular", "Wi-Fi", "Bluetooth"].get(medium as usize)).filter(|name| !name.is_empty()) {
+        out.push(line(LINK, "Meio físico", tr(medium), ""));
     }
     let mut missing = Vec::new();
     for (what, name) in [
@@ -188,13 +195,65 @@ fn nearby(data: &[u8]) -> Vec<Line> {
         let Some(one) = data.get(at..at + length).filter(|one| one.len() >= 104) else { break };
         let name = Some(ssid(&one[12..])).filter(|name| !name.is_empty()).unwrap_or_else(|| tr("(nome escondido)"));
         let place = channel(u32_at(one, 72)).map_or(String::new(), |(number, band)| fill("canal {0} de {1}", &[&number.to_string(), &band]));
-        let closed = tr(if u32_at(one, 48) != 0 { "protegida" } else { "Nenhuma: qualquer um entra e ouve" });
+        let closed = tr(if u32_at(one, 48) == 0 { "Nenhuma: qualquer um entra e ouve" } else { protection(one).unwrap_or("protegida") });
         let signal = u32_at(one, 52) as i32;
         found.push((signal, line(NEARBY, &name, format!("{signal} dBm"), joined(&[place, standard(u32_at(one, 56)).to_string(), closed, hex(&one[4..10])]))));
         at += length;
     }
     found.sort_by_key(|(signal, _)| core::cmp::Reverse(*signal));
     found.into_iter().map(|(_, l)| l).collect()
+}
+
+/// Como a rede se protege, pelo que ela anuncia: depois da parte fixa (12 bytes), uma lista
+/// de elementos com o tipo, o tamanho e os dados.
+fn protection(one: &[u8]) -> Option<&'static str> {
+    let length = u32_at(one, 112) as usize;
+    let mut left = one.get(116..)?.get(..length)?.get(12..)?;
+    let (mut old, mut new) = (false, false);
+    while let [kind, size, rest @ ..] = left {
+        let data = rest.get(..*size as usize)?;
+        new |= *kind == 48;
+        old |= *kind == 221 && data.starts_with(&[0, 0x50, 0xF2, 1]);
+        left = &rest[*size as usize..];
+    }
+    Some(match (new, old) {
+        (true, false) => "WPA2",
+        (true, true) => "WPA2 + WPA",
+        (false, true) => "WPA, antiga e fraca",
+        _ => "WEP, quebrada em minutos",
+    })
+}
+
+/// O que o rádio conta (`NDIS_802_11_STATISTICS`): o tamanho e números de 64 bits. Os
+/// drivers não preenchem tudo: -1 é de quem não sabe.
+fn radio_counters(d: &[u8]) -> Vec<Line> {
+    [
+        ("Quadros enviados", 8, ""),
+        ("Quadros recebidos", 80, ""),
+        ("Envios repetidos", 32, "o outro lado não confirmou da primeira vez"),
+        ("Envios repetidos várias vezes", 40, ""),
+        ("Envios que falharam", 24, "nem repetindo"),
+        ("Confirmações que não chegaram", 64, ""),
+        ("Quadros recebidos em dobro", 72, ""),
+        ("Quadros recebidos com defeito", 96, "interferência ou sinal fraco"),
+    ]
+    .into_iter()
+    .filter(|(_, at, _)| d.len() >= at + 8 && u64_at(d, *at) < 1 << 63)
+    .map(|(name, at, detail)| line(WIFI, name, thousands(u64_at(d, at)), if detail.is_empty() { String::new() } else { tr(detail) }))
+    .collect()
+}
+
+/// Para a página Sensores: a força do sinal em dBm e a velocidade do rádio em bits por
+/// segundo de cada placa sem fio ligada.
+pub fn signals(ids: &[(u32, String)]) -> Vec<(u32, i32, u64)> {
+    ids.iter()
+        .filter_map(|(index, id)| {
+            let device = Device::open(id)?;
+            device.number(0x0D01_0108)?;
+            let signal = device.number(0x0D01_0206).map(|signal| signal as u32 as i32).filter(|signal| (-120..0).contains(signal))?;
+            Some((*index, signal, device.number(0x0001_0107).unwrap_or(0) * 100))
+        })
+        .collect()
 }
 
 /// O rádio, se a placa for sem fio.
@@ -236,6 +295,9 @@ pub fn radio(id: &str) -> Vec<Entry> {
     if let Some(saves) = device.number(0x0D01_0216) {
         out.push(line(WIFI, "Economia de energia", tr(["Desligada", "Máxima", "Rápida"].get(saves as usize).copied().unwrap_or("Automático")), ""));
     }
+    if let Some(tally) = device.ask(0x0D02_0212, 256) {
+        out.extend(radio_counters(&tally));
+    }
     if let Some(list) = device.ask(0x0D01_0217, 32 << 10) {
         out.extend(nearby(&list));
     }
@@ -248,7 +310,7 @@ const CLASS: &str = "System\\CurrentControlSet\\Control\\Class\\{4D36E972-E325-1
 const CLASS_9X: &str = "System\\CurrentControlSet\\Services\\Class\\Net";
 
 /// "3-24-2003" (mês, dia, ano, como o Windows grava) vira a data da região.
-fn driver_date(raw: &str) -> String {
+pub fn driver_date(raw: &str) -> String {
     let parts: Vec<u16> = raw.trim().split(['-', '/']).filter_map(|part| part.trim().parse().ok()).collect();
     match parts[..] {
         [month, day, year] if (1..=12).contains(&month) && (1..=31).contains(&day) => date(&[if year < 100 { year + 1900 } else { year }, month, 0, day, 0, 0, 0, 0]),
@@ -395,6 +457,29 @@ mod tests {
         assert_eq!(list.iter().map(|l| (l.1.as_str(), l.2.as_str())).collect::<Vec<_>>(), [("(nome escondido)", "-40 dBm"), ("longe", "-80 dBm")]);
         assert_eq!(list[1].3, format!("canal 6 de {} GHz · 802.11g · Nenhuma: qualquer um entra e ouve · 00-00-00-00-00-00", tenths(24)));
         assert!(nearby(&[5, 0, 0, 0, 200]).is_empty() && nearby(&[]).is_empty());
+    }
+
+    #[test]
+    fn a_protecao_que_a_rede_anuncia() {
+        let of = |elements: &[u8]| {
+            let mut one = vec![0u8; 128];
+            one[112] = 12 + elements.len() as u8;
+            one.extend(elements);
+            protection(&one)
+        };
+        let (new, old) = ([48u8, 2, 1, 0], [221u8, 4, 0, 0x50, 0xF2, 1]);
+        assert_eq!([of(&new), of(&old), of(&[old.to_vec(), new.to_vec()].concat()), of(&[0, 1, b'x'])], [Some("WPA2"), Some("WPA, antiga e fraca"), Some("WPA2 + WPA"), Some("WEP, quebrada em minutos")]);
+        // Um elemento maior que a lista, ou uma lista maior que a resposta.
+        assert_eq!((of(&[48, 9, 1]), protection(&[0xFF; 120]), protection(&[0; 104])), (None, None, None));
+    }
+
+    #[test]
+    fn contadores_do_radio() {
+        let mut d = vec![0xFFu8; 104];
+        d[8..16].copy_from_slice(&1000u64.to_le_bytes());
+        d[96..104].copy_from_slice(&7u64.to_le_bytes());
+        assert_eq!(radio_counters(&d).iter().map(|l| (l.1.as_str(), l.2.clone())).collect::<Vec<_>>(), [("Quadros enviados", thousands(1000)), ("Quadros recebidos com defeito", "7".to_string())]);
+        assert!(radio_counters(&d[..12]).is_empty());
     }
 
     #[test]

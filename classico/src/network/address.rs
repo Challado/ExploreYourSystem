@@ -266,6 +266,25 @@ pub fn names() -> Vec<(u32, String)> {
     rows.map(|row| (u32_at(row, 512), from_page(&row[604..]).trim().to_string())).collect()
 }
 
+/// Os servidores DNS que valem para o computador inteiro: os que o TCP/IP diz (98, Me e NT
+/// em diante) ou, sem ele, os do registro. Depois do endereço de cada um, a máscara, que é 0.
+pub fn servers() -> Vec<u32> {
+    let mut out: Vec<u32> = table_at(|to, size| unsafe { GetNetworkParams(to, size) }).map_or(Vec::new(), |(data, base)| fixed(&data, base));
+    if out.is_empty() {
+        let services = "System\\CurrentControlSet\\Services";
+        let key = Key::open(HKLM, &if windows().nt { format!("{services}\\Tcpip\\Parameters") } else { format!("{services}\\VxD\\MSTCP") });
+        let text = |name: &str| key.as_ref().and_then(|key| key.text(name)).filter(|text| !text.trim().is_empty());
+        let given = text("NameServer").or_else(|| text("DhcpNameServer")).unwrap_or_default();
+        out = given.split([' ', ',']).map(number).filter(|ip| *ip != 0).collect();
+    }
+    out
+}
+
+/// A lista dentro de uma `FIXED_INFO`.
+fn fixed(data: &[u8], base: usize) -> Vec<u32> {
+    if data.len() >= 584 { chain(data, base, 268).into_iter().map(|(ip, _)| ip).collect() } else { Vec::new() }
+}
+
 /// O que há sob cada placa que o TCP/IP usa.
 pub fn cards() -> Vec<Card> {
     let mut cards: Vec<Card> = Vec::new();
@@ -290,6 +309,7 @@ pub fn cards() -> Vec<Card> {
     let found = table(|to, size| unsafe { GetIpForwardTable(to, size, 0) }).map_or(Vec::new(), |data| routes(&data));
     let near = table(|to, size| unsafe { GetIpNetTable(to, size, 1) }).map_or(Vec::new(), |data| neighbours(&data));
     let sixes = if windows().nt { sixes() } else { Vec::new() };
+    let general = servers();
     for card in &mut cards {
         // O DNS de cada placa: `IP_PER_ADAPTER_INFO`, do 2000 em diante.
         if let Some((data, base)) = table_at(|to, size| unsafe { GetPerAdapterInfo(card.index, to, size) }).filter(|(data, _)| data.len() >= 52) {
@@ -302,6 +322,10 @@ pub fn cards() -> Vec<Card> {
         }
         if windows().nt && !card.id.is_empty() {
             card.entries.extend(registry(card));
+        }
+        if card.dns.is_empty() {
+            // Antes do 2000 os servidores são do computador: a placa usa os mesmos.
+            card.dns = general.clone();
         }
         card.entries.extend(sixes.iter().filter(|(index, _)| *index == card.index).flat_map(|(_, entries)| entries.iter().cloned()));
         card.entries.extend(found.iter().chain(&near).filter(|(index, _)| *index == card.index).map(|(_, entry)| entry.clone()));
@@ -350,6 +374,19 @@ mod tests {
         assert_eq!([value(&card.entries, "DHCP"), value(&card.entries, "Servidor DHCP"), value(&card.entries, "Gateway")], ["Sim", "10.0.0.2", "10.0.0.1"]);
         assert!(card.entries.iter().any(|(part, _)| part == "10.0.0.8") && !value(&card.entries, "Endereço obtido em").is_empty());
         assert!(chain(&[0; 10], 0, 0).is_empty());
+    }
+
+    /// Uma `FIXED_INFO` com dois servidores: o segundo, depois dela.
+    #[test]
+    fn servidores_dns_do_computador() {
+        const BASE: usize = 0x10000;
+        let mut data = vec![0u8; 624];
+        data[268..272].copy_from_slice(&(BASE as u32 + 584).to_le_bytes());
+        data[272..280].copy_from_slice(b"10.0.0.2");
+        data[588..596].copy_from_slice(b"10.0.0.3");
+        assert_eq!(fixed(&data, BASE), [number("10.0.0.2"), number("10.0.0.3")]);
+        assert!(fixed(&data[..300], BASE).is_empty());
+        std::println!("servidores DNS: {:?}", servers().into_iter().map(dotted).collect::<Vec<_>>());
     }
 
     #[test]

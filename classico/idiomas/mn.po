@@ -300,3 +300,849 @@ msgstr "{0} устгах уу?"
 
 msgid "de {0}; o Windows a limita a {1}"
 msgstr "дээд тал нь {0}; Windows үүнийг {1} хүртэл хязгаарладаг"
+
+msgid "vale para todas as placas"
+msgstr "бүх картад хүчинтэй"
+
+msgid "{0} dos enviados"
+msgstr "илгээснээс {0}"
+
+msgid "Versão que o driver diz"
+msgstr "Драйверын хэлдэг хувилбар"
+
+msgid "Tempo para achar um nome"
+msgstr "Нэр тайлах хугацаа"
+
+msgid "o servidor DNS respondendo quem cuida da raiz da internet"
+msgstr "DNS сервер интернэтийн үндсийг хэн хариуцдагийг хариулж байна"
+
+msgid "Nome da revisão"
+msgstr "Ревизи (stepping)"
+
+msgid "o nome que o fabricante dá a esta revisão"
+msgstr "үйлдвэрлэгч энэ ревизид өгсөн нэр"
+
+msgid "Cache L{0}, segundo o BIOS"
+msgstr "L{0} кэш, BIOS-ийн дагуу"
+
+msgid "Sensores declarados pelo BIOS"
+msgstr "BIOS-ийн зарласан мэдрэгчүүд"
+
+msgid "Dispositivos ISA"
+msgstr "ISA төхөөрөмжүүд"
+
+msgid "Dispositivos PCMCIA"
+msgstr "PCMCIA төхөөрөмжүүд"
+
+msgid "O que cada dispositivo ocupa"
+msgstr "Төхөөрөмж бүрийн эзэлдэг зүйл"
+
+msgid "repartida: todos aceitam"
+msgstr "хуваалцсан: бүгд зөвшөөрдөг"
+
+msgid "conflito: nem todos aceitam repartir"
+msgstr "зөрчил: бүгд хуваалцахыг зөвшөөрдөггүй"
+
+msgid "portas {0}"
+msgstr "порт {0}"
+
+msgid "memória {0}"
+msgstr "санах ой {0}"
+
+msgid "até {0}"
+msgstr "{0} хүртэл"
+
+msgid "intercalado com outro pente"
+msgstr "өөр модультай ээлжлэн ажилладаг"
+
+msgid "Erro que o BIOS anotou"
+msgstr "BIOS-ийн тэмдэглэсэн алдаа"
+
+msgid "Erro que não se corrigiu"
+msgstr "Засагдаагүй алдаа"
+
+msgid "grava também na memória (write-through)"
+msgstr "санах ойд ч бичнэ (write-through)"
+
+msgid "grava depois na memória (write-back)"
+msgstr "санах ойд дараа бичнэ (write-back)"
+
+msgid "SRAM síncrona"
+msgstr "Синхрон SRAM"
+
+msgid "SRAM assíncrona"
+msgstr "Асинхрон SRAM"
+
+msgid "Código da última tela azul"
+msgstr "Сүүлийн цэнхэр дэлгэцийн код"
+
+msgid "sem configuração"
+msgstr "тохиргоогүй"
+
+msgid "o driver está estragado, ou falta memória"
+msgstr "драйвер эвдэрсэн эсвэл санах ой дутсан"
+
+msgid "não sobrou interrupção, porta ou memória para ele"
+msgstr "түүнд тасалдал, порт, санах ой үлдээгүй"
+
+msgid "o Windows não sabe tudo o que ele ocupa"
+msgstr "Windows түүний эзэлдэг бүх зүйлийг мэдэхгүй"
+
+msgid "não está mais aí"
+msgstr "энд байхаа больсон"
+
+msgid "o driver não carregou"
+msgstr "драйвер ачаалагдсангүй"
+
+msgid "ele mesmo avisou que falhou"
+msgstr "өөрөө гэмтсэнээ мэдэгдсэн"
+
+msgid "com problema"
+msgstr "асуудалтай"
+
+msgid "Modo mais rápido do disco"
+msgstr "Дискний хамгийн хурдан горим"
+
+msgid "Modo que o Windows usa"
+msgstr "Windows ашигладаг горим"
+
+msgid "sem DMA: o processador carrega cada byte, e tudo fica lento"
+msgstr "DMA-гүй: процессор байт бүрийг зөөж, бүх зүйл удааширна"
+
+msgid "DMA na controladora"
+msgstr "Хянагч дээрх DMA"
+
+msgid "este disco não conta em horas, e não diz em quê"
+msgstr "энэ диск цагаар тоолдоггүй, юугаар тоолдгоо ч хэлдэггүй"
+
+msgid "Autoteste agora"
+msgstr "Одоо өөрийгөө шалгаж байна"
+
+msgid "falta {0}"
+msgstr "{0} үлдсэн"
+
+msgid "nada escondido"
+msgstr "далдалсан зүйл алга"
+
+msgid "o disco tem mais setores do que mostra"
+msgstr "диск харуулдгаас илүү олон секторттой"
+
+msgid "não informada"
+msgstr "мэдээлээгүй"
+
+msgid "o NT 4 só conta depois do comando “diskperf -y” e de reiniciar"
+msgstr "NT 4 зөвхөн “diskperf -y” тушаал ба дахин эхлүүлсний дараа тоолно"
+
+msgid "porta {0}, barramento {1}, posição {2}, LUN {3}"
+msgstr "порт {0}, шин {1}, байрлал {2}, LUN {3}"
+
+msgid "Sem resposta a tempo"
+msgstr "Хугацаандаа хариу алга"
+
+msgid "Erro da controladora"
+msgstr "Хянагчийн алдаа"
+
+msgid "Disco não estava pronto"
+msgstr "Диск бэлэн биш байсан"
+
+msgid "Erro ao trocar memória com o disco"
+msgstr "Дисктэй санах ой солих үеийн алдаа"
+
+msgid "Sistema de arquivos com defeito"
+msgstr "Гэмтсэн файлын систем"
+
+msgid "Erros anotados pelo Windows"
+msgstr "Windows-ийн тэмдэглэсэн алдаа"
+
+msgid "desde {0}, pelo número do disco, que muda quando se trocam os cabos"
+msgstr "{0}-аас хойш, дискний дугаараар; кабель солиход дугаар өөрчлөгдөнө"
+
+msgid "Leitor sem nome"
+msgstr "Нэргүй хөтөч"
+
+msgid "Velocidade de leitura"
+msgstr "Унших хурд"
+
+msgid "Velocidade de gravação"
+msgstr "Бичих хурд"
+
+msgid "{0}× em CD"
+msgstr "CD дээр {0}×"
+
+msgid "agora, {0}"
+msgstr "одоо, {0}"
+
+msgid "qualquer uma"
+msgstr "аль ч бүс"
+
+msgid "nenhuma escolhida ainda"
+msgstr "хараахан сонгоогүй"
+
+msgid "trocas que restam: {0}"
+msgstr "үлдсэн солих тоо: {0}"
+
+msgid "Trabalha com"
+msgstr "Ажилладаг төрөл"
+
+msgid "Dentro agora"
+msgstr "Одоо дотор нь"
+
+msgid "quantas vezes o processador passou de uma thread a outra"
+msgstr "процессор нэг хэлхээснээс нөгөөд хэдэн удаа шилжсэн"
+
+msgid "Chamadas ao sistema por segundo"
+msgstr "Секундэд системийн дуудлага"
+
+msgid "pedidos dos programas ao Windows"
+msgstr "програмаас Windows-д хийсэн хүсэлт"
+
+msgid "Interrupções por segundo"
+msgstr "Секундэд тасалдал"
+
+msgid "Threads à espera de um processador"
+msgstr "Процессор хүлээж буй хэлхээс"
+
+msgid "sempre acima de zero, falta processador"
+msgstr "үргэлж тэгээс дээш бол процессор хүрэлцэхгүй"
+
+msgid "de {0}; o pico foi {1}"
+msgstr "{0}-аас; оргил {1} байсан"
+
+msgid "o pico foi {0}"
+msgstr "оргил {0} байсан"
+
+msgid "do Windows e dos drivers; pode ir para o disco"
+msgstr "Windows ба драйверынх; диск рүү гарч болно"
+
+msgid "do Windows e dos drivers; fica sempre na RAM"
+msgstr "Windows ба драйверынх; үргэлж RAM-д үлдэнэ"
+
+msgid "Código do Windows na RAM"
+msgstr "RAM дахь Windows-ийн код"
+
+msgid "Drivers na RAM"
+msgstr "RAM дахь драйверууд"
+
+msgid "Cache de arquivos"
+msgstr "Файлын кэш"
+
+msgid "Páginas lidas do disco por segundo"
+msgstr "Дискнээс секундэд уншсан хуудас"
+
+msgid "Páginas gravadas no disco por segundo"
+msgstr "Диск рүү секундэд бичсэн хуудас"
+
+msgid "Páginas descartadas por segundo"
+msgstr "Секундэд хаясан хуудас"
+
+msgid "quem mais tem: {0}, {1}"
+msgstr "хамгийн их нь: {0}, {1}"
+
+msgid "Recursos do sistema livres"
+msgstr "Системийн чөлөөт нөөц"
+
+msgid "Recursos de desenho (GDI) livres"
+msgstr "Зурах чөлөөт нөөц (GDI)"
+
+msgid "Recursos de janela (USER) livres"
+msgstr "Цонхны чөлөөт нөөц (USER)"
+
+msgid "abaixo de 20 %, feche programas"
+msgstr "20 %-иас доош бол програмуудыг хаа"
+
+msgid "Cada disco"
+msgstr "Диск бүр"
+
+msgid "a ventoinha entra aos {0}"
+msgstr "сэнс {0}-д асна"
+
+msgid "o processador é contido aos {0}"
+msgstr "процессор {0}-д хязгаарлагдана"
+
+msgid "número de série {0}"
+msgstr "серийн дугаар {0}"
+
+msgid "fabricada em {0}"
+msgstr "{0}-нд үйлдвэрлэсэн"
+
+msgid "a bateria avisa em {0}"
+msgstr "батарей {0}-д анхааруулна"
+
+msgid "no fim: ligue na tomada"
+msgstr "бараг дууссан: цахилгаанд залга"
+
+msgid "não recarregável"
+msgstr "дахин цэнэглэдэггүй"
+
+msgid "o que saiu da bateria desde que o programa abriu"
+msgstr "програм нээснээс хойш батарейгаас гарсан"
+
+msgid "Velocidade do rádio"
+msgstr "Радионы хурд"
+
+msgid "OpenGL e DirectX"
+msgstr "OpenGL ба DirectX"
+
+msgid "Ligada em"
+msgstr "Залгасан шин"
+
+msgid "Problema"
+msgstr "Асуудал"
+
+msgid "Pontos por polegada"
+msgstr "Инч тутмын цэг"
+
+msgid "o tamanho das letras do Windows; 96 é o comum"
+msgstr "Windows-ийн үсгийн хэмжээ; ердийн нь 96"
+
+msgid "Tela {0}"
+msgstr "Дэлгэц {0}"
+
+msgid "Telas"
+msgstr "Дэлгэцүүд"
+
+msgid "Placa de vídeo"
+msgstr "Дүрсний карт"
+
+msgid "Modos de fábrica"
+msgstr "Үйлдвэрийн горимууд"
+
+msgid "espera"
+msgstr "бэлэн байдал"
+
+msgid "suspensão"
+msgstr "түр унтуулах"
+
+msgid "Economia de energia (DPMS)"
+msgstr "Эрчим хүч хэмнэлт (DPMS)"
+
+msgid "o Windows não guardou"
+msgstr "Windows хадгалаагүй"
+
+msgid "um monitor antigo, ou um cabo sem o fio dela"
+msgstr "хуучин монитор эсвэл түүний утасгүй кабель"
+
+msgid "No Windows"
+msgstr "Windows дээр"
+
+msgid "Resolução máxima do driver"
+msgstr "Драйверын дээд нягтрал"
+
+msgid "perguntando à placa…"
+msgstr "картаас асууж байна…"
+
+msgid "sem resposta"
+msgstr "хариу алга"
+
+msgid "Aceleração pela placa"
+msgstr "Картаар хурдасгасан"
+
+msgid "Memória para o DirectDraw"
+msgstr "DirectDraw-ийн санах ой"
+
+msgid "{0} livres"
+msgstr "{0} чөлөөтэй"
+
+msgid "a placa não acelera nada em 3D"
+msgstr "карт 3D-д юуг ч хурдасгадаггүй"
+
+msgid "a placa calcula também a geometria e a luz"
+msgstr "карт геометр, гэрэлтүүлгийг ч тооцоолно"
+
+msgid "a geometria fica com o processador"
+msgstr "геометрийг процессор гүйцэтгэнэ"
+
+msgid "Texturas de uma vez"
+msgstr "Нэг дор текстур"
+
+msgid "Aceleração parcial, pelo driver do Windows (MCD)"
+msgstr "Windows-ийн драйвераар (MCD) хэсэгчлэн хурдасгасан"
+
+msgid "sem aceleração: quem desenha é o processador"
+msgstr "хурдасгалгүй: процессор зурна"
+
+msgid "Quem desenha o OpenGL"
+msgstr "OpenGL-ийг зурдаг нь"
+
+msgid "Extensões do OpenGL"
+msgstr "OpenGL өргөтгөлүүд"
+
+msgid "textura de até {0} pontos de lado; profundidade de {1} bits"
+msgstr "тал бүрдээ {0} цэг хүртэл текстур; {1} битийн гүн"
+
+msgid "a placa aceita até {0}"
+msgstr "карт {0} хүртэл хүлээн авна"
+
+msgid "nenhuma placa AGP respondeu"
+msgstr "ямар ч AGP карт хариулсангүй"
+
+msgid "só com a opção de ler o chip de sensores da placa-mãe"
+msgstr "зөвхөн эх хавтангийн мэдрэгчийн чипийг унших сонголттой үед"
+
+msgid "Portas, modem e controle de jogo"
+msgstr "Порт, модем, тоглоомын хянагч"
+
+msgid "porta para um instrumento"
+msgstr "хөгжмийн зэмсгийн порт"
+
+msgid "sintetizador de onda quadrada"
+msgstr "квадрат долгионы синтезатор"
+
+msgid "sintetizador FM"
+msgstr "FM синтезатор"
+
+msgid "redireciona para outro"
+msgstr "өөр рүү чиглүүлдэг"
+
+msgid "sintetizador FM (OPL)"
+msgstr "FM синтезатор (OPL)"
+
+msgid "tabela de ondas na placa"
+msgstr "карт дээрх долгионы хүснэгт"
+
+msgid "tabela de ondas por programa"
+msgstr "программ хангамжийн долгионы хүснэгт"
+
+msgid "sintetizador"
+msgstr "синтезатор"
+
+msgid "{0} vozes ao mesmo tempo"
+msgstr "нэгэн зэрэг {0} дуу хоолой"
+
+msgid "Toca som"
+msgstr "Дуу тоглуулна"
+
+msgid "Grava som"
+msgstr "Дуу бичнэ"
+
+msgid "Toca MIDI"
+msgstr "MIDI тоглуулна"
+
+msgid "Recebe MIDI"
+msgstr "MIDI хүлээн авна"
+
+msgid "Mixer"
+msgstr "Миксер"
+
+msgid "Som"
+msgstr "Дуу"
+
+msgid "porta serial"
+msgstr "цуваа порт"
+
+msgid "porta paralela"
+msgstr "зэрэгцээ порт"
+
+msgid "até {0} na linha e {1} com o computador"
+msgstr "шугамд {0} хүртэл, компьютертэй {1}"
+
+msgid "Modem em {0}"
+msgstr "{0} дээрх модем"
+
+msgid "Controle"
+msgstr "Хянагч"
+
+msgid "nenhum ligado"
+msgstr "залгасан зүйл алга"
+
+msgid "{0} eixos e {1} botões"
+msgstr "{0} тэнхлэг, {1} товч"
+
+msgid "com direcional"
+msgstr "чиглэлийн товчтой"
+
+msgid "sem driver"
+msgstr "драйвергүй"
+
+msgid "Pixel shader"
+msgstr "Pixel shader"
+
+msgid "Vertex shader"
+msgstr "Vertex shader"
+
+msgid "SRAM pipeline burst"
+msgstr "Pipeline burst SRAM"
+
+msgid "Tela {0} (a principal)"
+msgstr "Дэлгэц {0} (үндсэн)"
+
+msgid "copia"
+msgstr "хуулна"
+
+msgid "estica"
+msgstr "сунгана"
+
+msgid "sobrepõe vídeo"
+msgstr "видео давхарлана"
+
+msgid "cor transparente"
+msgstr "тунгалаг өнгө"
+
+msgid "preenche"
+msgstr "дүүргэнэ"
+
+msgid "Diferente do normal"
+msgstr "Ердийнхөөс өөр"
+
+msgid "última: {0}, código {1}"
+msgstr "сүүлийнх: {0}, код {1}"
+
+msgid "dias {0}"
+msgstr "өдрүүд {0}"
+
+msgid "Avisados a cada logon — Winlogon\\Notify"
+msgstr "Нэвтрэх бүрд мэдэгддэг — Winlogon\\Notify"
+
+msgid "Protetor de tela"
+msgstr "Дэлгэц амраагч"
+
+msgid "O que abre cada tipo de programa"
+msgstr "Програмын төрөл бүрийг нээдэг зүйл"
+
+msgid "durou {0} · código de saída {1}"
+msgstr "{0} үргэлжилсэн · гарах код {1}"
+
+msgid "Copiar"
+msgstr "Хуулах"
+
+msgid "Modificado em"
+msgstr "Өөрчилсөн огноо"
+
+msgid "dono"
+msgstr "эзэмшигч"
+
+msgid "só para negar"
+msgstr "зөвхөн татгалзах"
+
+msgid "Grupo {0}"
+msgstr "{0} бүлэг"
+
+msgid "pronta, esperando a vez"
+msgstr "бэлэн, ээлжээ хүлээж буй"
+
+msgid "executando"
+msgstr "ажиллаж байна"
+
+msgid "terminada"
+msgstr "дууссан"
+
+msgid "suspensa"
+msgstr "түр зогссон"
+
+msgid "parada por um tempo marcado"
+msgstr "заасан хугацаагаар унтсан"
+
+msgid "esperando uma fila"
+msgstr "дараалал хүлээж буй"
+
+msgid "esperando outro processo"
+msgstr "өөр процесс хүлээж буй"
+
+msgid "esperando a pessoa ou um evento"
+msgstr "хэрэглэгч эсвэл үйл явдал хүлээж буй"
+
+msgid "esperando"
+msgstr "хүлээж буй"
+
+msgid "voltando do disco"
+msgstr "дискнээс буцаж ирж буй"
+
+msgid "prioridade {0} (base {1})"
+msgstr "тэргүүлэлт {0} (суурь {1})"
+
+msgid "CPU: {0}"
+msgstr "CPU: {0}"
+
+msgid "{0} trocas de contexto"
+msgstr "{0} контекст шилжилт"
+
+msgid "desde {0}"
+msgstr "{0}-аас хойш"
+
+msgid "Processos abertos por ele"
+msgstr "Түүний нээсэн процессууд"
+
+msgid "Partida do Windows"
+msgstr "Windows ачаалалт"
+
+msgid "normal"
+msgstr "хэвийн"
+
+msgid "modo seguro, com rede"
+msgstr "аюулгүй горим, сүлжээтэй"
+
+msgid "modo seguro"
+msgstr "аюулгүй горим"
+
+msgid "Opções de partida"
+msgstr "Ачаалалтын сонголтууд"
+
+msgid "uma atualização do Windows pede"
+msgstr "Windows-ийн шинэчлэлт шаардаж байна"
+
+msgid "{0} arquivos a trocar na próxima partida"
+msgstr "дараагийн ачаалалтад солих {0} файл"
+
+msgid "{0} em uso de {1}"
+msgstr "{1}-аас {0} ашиглагдаж буй"
+
+msgid "tamanho escolhido pelo Windows"
+msgstr "хэмжээг Windows сонгосон"
+
+msgid "Arquivo de paginação configurado"
+msgstr "Тохируулсан хуудаслалтын файл"
+
+msgid "Página de código {0}"
+msgstr "Кодын хуудас {0}"
+
+msgid "horário de verão"
+msgstr "зуны цаг"
+
+msgid "Internet temporária"
+msgstr "Интернэтийн түр файлууд"
+
+msgid "Atualizações instaladas"
+msgstr "Суулгасан шинэчлэлтүүд"
+
+msgid "Fontes e bibliotecas"
+msgstr "Фонт ба сангууд"
+
+msgid "reiniciar o serviço"
+msgstr "үйлчилгээг дахин эхлүүлэх"
+
+msgid "reiniciar o computador"
+msgstr "компьютерийг дахин эхлүүлэх"
+
+msgid "executar {0}"
+msgstr "{0}-г ажиллуулах"
+
+msgid "Parado com erro"
+msgstr "Алдаатай зогссон"
+
+msgid "{0}, do próprio serviço"
+msgstr "{0}, үйлчилгээнээс өөрөөс нь"
+
+msgid "segue sem avisar"
+msgstr "анхааруулгагүй үргэлжилнэ"
+
+msgid "avisa e segue"
+msgstr "анхааруулаад үргэлжилнэ"
+
+msgid "tenta a última configuração boa"
+msgstr "сүүлийн сайн тохиргоог оролдоно"
+
+msgid "tenta a última configuração boa; depois, tela azul"
+msgstr "сүүлийн сайн тохиргоог оролдоно; дараа нь цэнхэр дэлгэц"
+
+msgid "{0}, a última em {1}"
+msgstr "{0}, сүүлийнх нь {1}-нд"
+
+msgid "Controlando outra sessão"
+msgstr "Өөр сессийг удирдаж буй"
+
+msgid "Esperando conexão"
+msgstr "Холболт хүлээж буй"
+
+msgid "Reiniciando"
+msgstr "Дахин тохируулж буй"
+
+msgid "ocioso há {0}"
+msgstr "{0} идэвхгүй"
+
+msgid "neste computador"
+msgstr "энэ компьютер дээр"
+
+msgid "pela Área de trabalho remota"
+msgstr "Алсын ширээний дэлгэцээр"
+
+msgid "Bloqueada por senhas erradas"
+msgstr "Буруу нууц үгээс болж түгжигдсэн"
+
+msgid "convidado"
+msgstr "зочин"
+
+msgid "nunca entrou"
+msgstr "хэзээ ч нэвтрээгүй"
+
+msgid "não exige senha"
+msgstr "нууц үг шаарддаггүй"
+
+msgid "senha trocada há {0}"
+msgstr "нууц үг {0}-ийн өмнө солигдсон"
+
+msgid "{0} senhas erradas"
+msgstr "буруу нууц үг {0}"
+
+msgid "sem membros"
+msgstr "гишүүнгүй"
+
+msgid "Pastas de cada usuário"
+msgstr "Хэрэглэгч бүрийн хавтас"
+
+msgid "obrigatória"
+msgstr "албадмал"
+
+msgid "temporária"
+msgstr "түр"
+
+msgid "usada pela última vez em {0}"
+msgstr "сүүлд {0}-нд ашигласан"
+
+msgid "Entrada e senhas"
+msgstr "Нэвтрэх ба нууц үг"
+
+msgid "entra como {0}, com a senha gravada em texto no registro"
+msgstr "регистрт ил текстээр хадгалсан нууц үгээр {0} нэрээр нэвтэрнэ"
+
+msgid "nenhum: a senha pode ficar em branco"
+msgstr "байхгүй: нууц үг хоосон байж болно"
+
+msgid "A senha vence em"
+msgstr "Нууц үгийн хугацаа дуусах"
+
+msgid "Senhas antigas que não se repetem"
+msgstr "Дахин хэрэглэж болохгүй хуучин нууц үг"
+
+msgid "depois de {0} senhas erradas em {1}, por {2}"
+msgstr "{1}-ийн дотор {0} буруу нууц үг оруулбал, {2} хугацаанд"
+
+msgid "A conta é bloqueada"
+msgstr "Бүртгэл түгжигдэнэ"
+
+msgid "Usos"
+msgstr "Хэрэглээ"
+
+msgid "Código de saída"
+msgstr "Гарах код"
+
+msgid "Dependentes"
+msgstr "Хамаарагчид"
+
+msgid "Se não iniciar"
+msgstr "Эхлэхгүй бол"
+
+msgid "Configuração mudada em"
+msgstr "Тохиргоо өөрчилсөн огноо"
+
+msgid "Tamanho e posição"
+msgstr "Хэмжээ ба байрлал"
+
+msgid "Texto"
+msgstr "Текст"
+
+msgid "maximizada"
+msgstr "дэлгэсэн"
+
+msgid "sempre à frente"
+msgstr "үргэлж дээр"
+
+msgid "de ferramentas"
+msgstr "хэрэгслийн цонх"
+
+msgid "deixa passar os cliques"
+msgstr "товшилтыг нэвтрүүлнэ"
+
+msgid "opacidade de {0}%"
+msgstr "тунгалаг бус байдал {0}%"
+
+msgid "Unidade {0} conectada"
+msgstr "{0} диск холбогдсон"
+
+msgid "Unidade {0} removida"
+msgstr "{0} диск салгагдсан"
+
+msgid "na tomada"
+msgstr "цахилгаанд залгаатай"
+
+msgid "na bateria"
+msgstr "батарейгаар"
+
+msgid "Anotar no Histórico as conexões que abrem e fecham"
+msgstr "Нээгдэж, хаагдах холболтыг Түүхэнд бичих"
+
+msgid "Detalhes…"
+msgstr "Дэлгэрэнгүй…"
+
+msgid "Firewall"
+msgstr "Галт хана"
+
+msgid "nenhum informado ao Windows"
+msgstr "Windows-д мэдээлсэн нь алга"
+
+msgid "Desligadas"
+msgstr "Унтраалттай"
+
+msgid "Avisam antes de baixar"
+msgstr "Татахаас өмнө мэдэгдэнэ"
+
+msgid "Baixam sozinhas e avisam antes de instalar"
+msgstr "Өөрөө татаж, суулгахаас өмнө мэдэгдэнэ"
+
+msgid "Baixam e instalam sozinhas"
+msgstr "Өөрөө татаж, суулгана"
+
+msgid "última instalação: {0} (UTC)"
+msgstr "сүүлийн суулгалт: {0} (UTC)"
+
+msgid "pausada"
+msgstr "түр зогссон"
+
+msgid "papel preso"
+msgstr "цаас гацсан"
+
+msgid "sem papel"
+msgstr "цаасгүй"
+
+msgid "sem conexão"
+msgstr "офлайн"
+
+msgid "imprimindo"
+msgstr "хэвлэж байна"
+
+msgid "saída cheia"
+msgstr "гаралтын тавиур дүүрсэн"
+
+msgid "toner no fim"
+msgstr "тонер дуусаж байна"
+
+msgid "sem toner"
+msgstr "тонергүй"
+
+msgid "pede atenção"
+msgstr "анхаарал шаардлагатай"
+
+msgid "tampa aberta"
+msgstr "таг онгорхой"
+
+msgid "compartilhada como {0}"
+msgstr "{0} нэрээр хуваалцсан"
+
+msgid "documentos na fila: {0}"
+msgstr "дараалал дахь баримт: {0}"
+
+msgid "Programas que travaram ou caíram"
+msgstr "Гацсан эсвэл унасан програмууд"
+
+msgid "no módulo {0} {1}"
+msgstr "{0} {1} модульд"
+
+msgid "Partidas e desligamentos"
+msgstr "Ачаалалт ба унтралт"
+
+msgid "Windows iniciado"
+msgstr "Windows эхэлсэн"
+
+msgid "Windows encerrado"
+msgstr "Windows унтарсан"
+
+msgid "ainda respondia às {0} de {1}"
+msgstr "{1}-ний {0}-д хариу өгсөөр байсан"
+
+msgid "Desligamento pedido"
+msgstr "Унтраах хүсэлт"
+
+msgid "Erro"
+msgstr "Алдаа"
+
+msgid "Também lê a velocidade do AGP."
+msgstr "AGP-ийн хурдыг мөн уншина."

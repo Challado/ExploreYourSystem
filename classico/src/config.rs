@@ -30,26 +30,34 @@ impl Config {
         config
     }
 
-    /// Os Sensores ganharam a coluna "Seu limite" antes da última: o que estava
-    /// guardado para a última segue com ela.
+    /// Os Sensores ganharam a coluna "Seu limite" antes da última e, depois, "Médio" entre
+    /// o mínimo e o máximo: o que estava guardado para as outras segue com elas.
     fn make_room(&mut self) {
         const DONE: &str = "sensors.layout";
-        if self.get(DONE).is_some() {
-            return;
+        let done = self.number(DONE, 1);
+        // A versão do desenho, o lugar da coluna nova e quantas havia antes.
+        for (version, place, count) in [(2, 4usize, 5usize), (3, 3, 6)] {
+            if done >= version {
+                continue;
+            }
+            for column in (place..count).rev() {
+                if let Some(width) = self.get(&format!("sensors.width{column}")).map(String::from) {
+                    self.set(&format!("sensors.width{}", column + 1), width);
+                    self.remove(&format!("sensors.width{column}"));
+                }
+            }
+            if let Some(columns) = self.get("sensors.columns").filter(|columns| !columns.is_empty()) {
+                let mut shown: Vec<usize> = columns.split(',').filter_map(|v| v.parse().ok()).map(|v: usize| if v >= place { v + 1 } else { v }).collect();
+                shown.push(place);
+                shown.sort_unstable();
+                self.set("sensors.columns", shown.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(","));
+            }
+            let sort = self.number("sensors.sort", 0);
+            if sort >= place as i32 {
+                self.set("sensors.sort", sort + 1);
+            }
         }
-        if let Some(width) = self.get("sensors.width4").map(String::from) {
-            self.set("sensors.width5", width);
-            self.remove("sensors.width4");
-        }
-        if let Some(columns) = self.get("sensors.columns").filter(|columns| !columns.is_empty()) {
-            // Estão em ordem: a última, se aparecia, é a do fim.
-            let last = if columns.ends_with('4') { 5 } else { 4 };
-            self.set("sensors.columns", format!("{columns},{last}"));
-        }
-        if self.number("sensors.sort", 0) == 4 {
-            self.set("sensors.sort", 5);
-        }
-        self.set(DONE, 2);
+        self.set(DONE, 3);
     }
 
     pub fn get(&self, key: &str) -> Option<&str> {
@@ -160,13 +168,20 @@ mod tests {
 
     #[test]
     fn coluna_nova_nos_sensores() {
-        for (before, after) in [("0,1,4", "0,1,4,5"), ("0,1,2", "0,1,2,4")] {
+        for (before, after) in [("0,1,4", "0,1,3,5,6"), ("0,1,2", "0,1,2,3,5")] {
             let mut config = Config { path: String::new(), entries: Vec::new() };
             config.set("sensors.columns", before);
             config.set("sensors.width4", 77);
             config.make_room();
             config.make_room();
-            assert_eq!((config.get("sensors.columns"), config.get("sensors.width4"), config.number("sensors.width5", 0)), (Some(after), None, 77));
+            assert_eq!((config.get("sensors.columns"), config.get("sensors.width4"), config.number("sensors.width6", 0)), (Some(after), None, 77));
         }
+        // Quem já tinha a do limite só ganha a do meio.
+        let mut config = Config { path: String::new(), entries: Vec::new() };
+        for (key, value) in [("sensors.layout", "2"), ("sensors.columns", "0,1,3,4"), ("sensors.width3", "60"), ("sensors.sort", "3")] {
+            config.set(key, value);
+        }
+        config.make_room();
+        assert_eq!((config.get("sensors.columns"), config.get("sensors.width4"), config.get("sensors.sort")), (Some("0,1,3,4,5"), Some("60"), Some("4")));
     }
 }

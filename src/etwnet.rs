@@ -45,17 +45,24 @@
 //!                     | connid u32                                       (60 bytes)
 //! ```
 //!
-//! Nos oito, `PID` está no deslocamento 0 e `size` no deslocamento 4, e é só isso
-//! que se lê. O processo medido é o `PID` da carga do evento, não o
+//! Nos oito, `PID` está no deslocamento 0 e `size` no deslocamento 4. `saddr`/`sport` são sempre
+//! os daqui e `daddr`/`dport` os do outro lado, no envio e no recebimento; as portas vêm em
+//! ordem de rede. O processo medido é o `PID` da carga do evento, não o
 //! `EventHeader.ProcessId`: o evento costuma ser registrado em contexto do
 //! System ou de DPC.
 //!
-//! Ficam de fora de propósito: conexão/desconexão (12, 13, 15, 16, 17, 28, 29,
-//! 31, 32, 49), retransmissão (14, 30) e "TCPCOPY" (18, 34), que repetiria bytes
-//! já contados no recebimento.
+//! Não entram nos bytes: conexão aberta (12, 15, 28, 31: a mesma dupla de portas recomeça do zero),
+//! retransmissão (14, 30: contada à parte, por conexão), desconexão (13, 16, 17, 29, 32, 49) e
+//! "TCPCOPY" (18, 34), que repetiria bytes já contados no recebimento.
+//!
+//! Na mesma sessão entra o cliente DNS do Windows, para saber que programa perguntou que nome:
+//! Microsoft-Windows-DNS-Client {1C95126E-7EEA-49A9-A3FE-A378B03DDB4D}, evento 3008 (pergunta
+//! terminada): QueryName (texto) | QueryType u32 | QueryOptions u64 | QueryStatus u32 | QueryResults
+//! (texto). Quem anota é o próprio programa: o processo é o do cabeçalho.
 
 use std::collections::HashMap;
 use std::ffi::c_void;
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 use std::thread::JoinHandle;
@@ -82,6 +89,11 @@ const PROVIDER: GUID = GUID::from_u128(0x7DD42A49_5329_4832_8DFD_43D979153A88);
 
 /// Palavras-chave do provedor: IPv4 (0x10) e IPv6 (0x20).
 const KEYWORDS: u64 = 0x10 | 0x20;
+
+/// Microsoft-Windows-DNS-Client, só o canal de operação dele.
+const NAMES_PROVIDER: GUID = GUID::from_u128(0x1C95126E_7EEA_49A9_A3FE_A378B03DDB4D);
+const NAMES_KEYWORD: u64 = 1 << 63;
+const NAME_ANSWERED: u16 = 3008;
 
 /// Tamanho de cada buffer da sessão, em KB.
 const BUFFER_KB: u32 = 64;
@@ -139,6 +151,120 @@ static EVENTS: AtomicU64 = AtomicU64::new(0);
 /// pid → (bytes recebidos, bytes enviados).
 static TOTALS: LazyLock<Mutex<HashMap<u32, (u64, u64)>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
+
+/// Um caminho de dados: o protocolo, o processo e as duas pontas (a daqui e a de lá).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct Flow {
+    pub tcp: bool,
+    pub pid: u32,
+    pub local: (IpAddr, u16),
+    pub remote: (IpAddr, u16),
+}
+
+/// O que já passou por ele; `last` ordena pelo uso mais recente.
+#[derive(Clone, Copy, PartialEq, Default, Debug)]
+pub struct Tally {
+    pub received: u64,
+    pub sent: u64,
+    /// Pacotes que tiveram de ser repetidos.
+    pub again: u64,
+    pub last: u64,
+}
+
+static FLOWS: LazyLock<Mutex<HashMap<Flow, Tally>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
+/// Um servidor ou um programa que fala com todo mundo não pode encher a memória.
+const MOST_FLOWS: usize = 8192;
+
+/// Uma pergunta de nome já respondida.
+#[derive(Clone, PartialEq, Debug)]
+pub struct Question {
+    pub pid: u32,
+    pub name: String,
+    pub kind: u32,
+    /// 0 = respondida; senão, o erro do DNS.
+    pub status: u32,
+    pub addresses: Vec<IpAddr>,
+    /// FILETIME.
+    pub at: i64,
+}
+
+static QUESTIONS: Mutex<std::collections::VecDeque<Question>> = Mutex::new(std::collections::VecDeque::new());
+const MOST_QUESTIONS: usize = 400;
+
+/// As duas pontas, na carga de um evento de rede.
+fn ends(data: &[u8], v6: bool) -> Option<[(IpAddr, u16); 2]> {
+    let port = |at: usize| Some(u16::from_be_bytes([*data.get(at)?, *data.get(at + 1)?]));
+    let address = |at: usize| -> Option<IpAddr> {
+        if v6 {
+            Some(Ipv6Addr::from(<[u8; 16]>::try_from(data.get(at..at + 16)?).ok()?).into())
+        } else {
+            Some(Ipv4Addr::from(<[u8; 4]>::try_from(data.get(at..at + 4)?).ok()?).into())
+        }
+    };
+    let (remote, local, ports) = if v6 { (8, 24, 40) } else { (8, 12, 16) };
+    Some([(address(local)?, port(ports + 2)?), (address(remote)?, port(ports)?)])
+}
+
+/// Anota um evento no caminho dele.
+fn count_flow(flows: &mut HashMap<Flow, Tally>, id: u16, pid: u32, size: u64, data: &[u8], now: u64) {
+    let v6 = matches!(id, 26..=31 | 58 | 59);
+    let Some([local, remote]) = ends(data, v6) else { return };
+    let flow = Flow { tcp: id < 42, pid, local, remote };
+    if matches!(id, 12 | 15 | 28 | 31) {
+        flows.remove(&flow);
+        return;
+    }
+    if flows.len() >= MOST_FLOWS && !flows.contains_key(&flow) {
+        // Sai a metade que está parada há mais tempo.
+        let mut used: Vec<u64> = flows.values().map(|tally| tally.last).collect();
+        let (_, middle, _) = used.select_nth_unstable(MOST_FLOWS / 2);
+        let middle = *middle;
+        flows.retain(|_, tally| tally.last > middle);
+    }
+    let tally = flows.entry(flow).or_default();
+    tally.last = now;
+    match id {
+        14 | 30 => tally.again += 1,
+        10 | 26 | 42 | 58 => tally.sent += size,
+        _ => tally.received += size,
+    }
+}
+
+/// A carga do evento 3008. O que não tem exatamente esta forma é recusado.
+fn question(data: &[u8], pid: u32, at: i64) -> Option<Question> {
+    let text = |from: usize| {
+        let units: Vec<u16> = data.get(from..)?.chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
+        let end = units.iter().position(|unit| *unit == 0)?;
+        Some((String::from_utf16_lossy(&units[..end]), from + (end + 1) * 2))
+    };
+    let number = |from: usize| Some(u32::from_le_bytes(data.get(from..from + 4)?.try_into().ok()?));
+    let (name, next) = text(0)?;
+    let (results, end) = text(next + 16)?;
+    if name.is_empty() || end != data.len() {
+        return None;
+    }
+    // "type:  5 outro.nome;::ffff:1.2.3.4;2001:db8::1;"
+    let addresses = results.split(';').filter_map(|part| part.trim().parse::<IpAddr>().ok()).map(|ip| match ip {
+        IpAddr::V6(v6) => v6.to_ipv4_mapped().map_or(ip, IpAddr::V4),
+        _ => ip,
+    });
+    Some(Question { pid, name: name.trim_end_matches('.').to_string(), kind: number(next)?, status: number(next + 12)?, addresses: addresses.collect(), at })
+}
+
+/// Tudo o que passou por cada caminho desde o `start()`.
+pub fn flows() -> Vec<(Flow, Tally)> {
+    lock(&FLOWS).iter().map(|(flow, tally)| (*flow, *tally)).collect()
+}
+
+/// As últimas perguntas de nome, da mais nova para a mais velha.
+pub fn questions() -> Vec<Question> {
+    lock(&QUESTIONS).iter().rev().cloned().collect()
+}
+
+/// Que nome levou a cada endereço, pelas perguntas vistas.
+pub fn answers() -> Vec<(IpAddr, String)> {
+    lock(&QUESTIONS).iter().flat_map(|question| question.addresses.iter().map(|ip| (*ip, question.name.clone()))).collect()
+}
 
 /// Trava um mutex mesmo que outra thread tenha morrido com ele na mão.
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -325,25 +451,35 @@ unsafe extern "system" fn on_event(record: *mut EVENT_RECORD) {
     if generation == 0 || generation != ACTIVE.load(Ordering::Relaxed) {
         return;
     }
+    let id = record.EventHeader.EventDescriptor.Id;
+    // SAFETY: a carga é do evento e vale durante o callback.
+    let data = if record.UserData.is_null() { &[] } else { unsafe { std::slice::from_raw_parts(record.UserData as *const u8, record.UserDataLength as usize) } };
+    if record.EventHeader.ProviderId == NAMES_PROVIDER {
+        if id == NAME_ANSWERED && let Some(question) = question(data, record.EventHeader.ProcessId, record.EventHeader.TimeStamp) {
+            let mut questions = lock(&QUESTIONS);
+            if questions.len() >= MOST_QUESTIONS {
+                questions.pop_front();
+            }
+            questions.push_back(question);
+        }
+        return;
+    }
     if record.EventHeader.ProviderId != PROVIDER {
         return;
     }
-    EVENTS.fetch_add(1, Ordering::Relaxed);
+    let now = EVENTS.fetch_add(1, Ordering::Relaxed);
 
-    let sent = match record.EventHeader.EventDescriptor.Id {
+    if data.len() < MIN_PAYLOAD {
+        return;
+    }
+    let (pid, size) = (u32::from_le_bytes([data[0], data[1], data[2], data[3]]), u32::from_le_bytes([data[4], data[5], data[6], data[7]]));
+    if matches!(id, 10..=12 | 14 | 15 | 26..=28 | 30 | 31 | 42 | 43 | 58 | 59) {
+        count_flow(&mut lock(&FLOWS), id, pid, size as u64, data, now + 1);
+    }
+    let sent = match id {
         10 | 26 | 42 | 58 => true,
         11 | 27 | 43 | 59 => false,
         _ => return,
-    };
-    if record.UserData.is_null() || (record.UserDataLength as usize) < MIN_PAYLOAD {
-        return;
-    }
-    let data = record.UserData as *const u8;
-    let (pid, size) = unsafe {
-        (
-            std::ptr::read_unaligned(data as *const u32),
-            std::ptr::read_unaligned(data.add(4) as *const u32),
-        )
     };
 
     let mut totals = lock(&TOTALS);
@@ -389,9 +525,13 @@ pub fn start() -> Result<(), String> {
         let _ = stop_by_handle(control);
         return Err(describe("EnableTraceEx2", enabled));
     }
+    // Um extra: sem ele, só não se sabe quem perguntou cada nome.
+    let _ = unsafe { EnableTraceEx2(control, &NAMES_PROVIDER, EVENT_CONTROL_CODE_ENABLE_PROVIDER.0, TRACE_LEVEL_INFORMATION as u8, NAMES_KEYWORD, 0, 0, None) };
 
     let generation = NEXT_GENERATION.fetch_add(1, Ordering::SeqCst);
     lock(&TOTALS).clear();
+    lock(&FLOWS).clear();
+    lock(&QUESTIONS).clear();
     EVENTS.store(0, Ordering::SeqCst);
 
     let trace = match open_trace(generation) {
@@ -494,6 +634,34 @@ mod tests {
         bytes
     }
 
+    #[test]
+    fn uma_pergunta_de_nome() {
+        let text = |text: &str| text.encode_utf16().chain([0]).flat_map(u16::to_le_bytes).collect::<Vec<u8>>();
+        let mut data = text("a.com");
+        data.extend(1u32.to_le_bytes());
+        data.extend(0x4000u64.to_le_bytes());
+        data.extend(0u32.to_le_bytes());
+        data.extend(text("type:  5 b.com;::ffff:1.2.3.4;2001:db8::1;"));
+        let found = question(&data, 9, 77).unwrap();
+        assert_eq!((found.name.as_str(), found.kind, found.status, found.pid, found.at), ("a.com", 1, 0, 9, 77));
+        assert_eq!(found.addresses, ["1.2.3.4".parse::<IpAddr>().unwrap(), "2001:db8::1".parse().unwrap()]);
+        // Sobrando ou faltando, não é o evento que se conhece.
+        assert_eq!(question(&data[..data.len() - 2], 9, 0), None);
+        data.extend([0, 0]);
+        assert_eq!(question(&data, 9, 0), None);
+    }
+
+    #[test]
+    fn os_caminhos_nao_enchem_a_memoria() {
+        let mut flows = HashMap::new();
+        let mut data = vec![0u8; 28];
+        for index in 0..MOST_FLOWS as u32 + 10 {
+            data[8..12].copy_from_slice(&index.to_be_bytes());
+            count_flow(&mut flows, 43, 1, 1, &data, index as u64 + 1);
+        }
+        assert!(flows.len() <= MOST_FLOWS / 2 + 10 && flows.values().any(|tally| tally.last == MOST_FLOWS as u64 + 10));
+    }
+
     // Um teste só: os contadores são globais.
     #[test]
     fn callback_counts_only_data_events() {
@@ -555,6 +723,20 @@ mod tests {
         // Carga com exatamente 8 bytes ainda vale; outro pid tem entrada própria.
         deliver(GENERATION, PROVIDER, 43, &mut payload(4321, u32::MAX, 8));
         assert_eq!(totals().get(&4321), Some(&(u32::MAX as u64, 0)));
+
+        // Por caminho: a ponta daqui é a de "saddr", e as repetições contam à parte.
+        lock(&FLOWS).clear();
+        let mut v4 = payload(55, 100, 28);
+        v4[8..20].copy_from_slice(&[1, 1, 1, 1, 10, 0, 0, 2, 1, 0xBB, 0x13, 0x88]);
+        for id in [11, 10, 14] {
+            deliver(GENERATION, PROVIDER, id, &mut v4);
+        }
+        let flow = Flow { tcp: true, pid: 55, local: ("10.0.0.2".parse().unwrap(), 5000), remote: ("1.1.1.1".parse().unwrap(), 443) };
+        let found = flows().into_iter().find(|(known, _)| *known == flow).unwrap().1;
+        assert_eq!((found.received, found.sent, found.again), (100, 100, 1));
+        // A mesma dupla de portas aberta de novo começa do zero.
+        deliver(GENERATION, PROVIDER, 12, &mut v4);
+        assert!(flows().is_empty());
 
         forget(1234);
         assert!(!totals().contains_key(&1234));

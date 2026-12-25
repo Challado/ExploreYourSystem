@@ -10,6 +10,7 @@ use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
 use core::mem::size_of;
+use core::sync::atomic::{AtomicU32, Ordering};
 
 use crate::aw;
 use crate::cell::Global;
@@ -31,15 +32,17 @@ pub struct Windows {
 
 /// A versão do Windows, perguntada uma vez só.
 pub fn windows() -> Windows {
-    static KNOWN: Global<Option<Windows>> = Global::new(None);
-    if let Some(known) = KNOWN.with(|k| *k) {
-        return known;
+    // Um número só, para qualquer linha de execução poder perguntar.
+    static KNOWN: AtomicU32 = AtomicU32::new(0);
+    let kept = KNOWN.load(Ordering::Relaxed);
+    if kept != 0 {
+        return Windows { nt: kept >> 28 & 1 != 0, major: kept >> 20 & 0xFF, minor: kept >> 16 & 0xF, build: kept & 0xFFFF };
     }
     let mut info: VersionInfo = unsafe { core::mem::zeroed() };
     info.size = size_of::<VersionInfo>() as u32;
     unsafe { GetVersionExA(&mut info) };
     let known = Windows { nt: info.platform == 2, major: info.major, minor: info.minor, build: info.build & 0xFFFF };
-    KNOWN.set(Some(known));
+    KNOWN.store(1 << 29 | (known.nt as u32) << 28 | (known.major & 0xFF) << 20 | (known.minor & 0xF) << 16 | known.build, Ordering::Relaxed);
     known
 }
 
@@ -91,7 +94,7 @@ pub fn u64_at(data: &[u8], at: usize) -> u64 {
 
 /// Uma resposta do `NtQuerySystemInformation`, no tamanho que ela pedir, e o
 /// endereço em que foi escrita: os textos dela apontam para lá.
-fn ask(class: u32, start: usize) -> Option<(Vec<u8>, usize)> {
+pub fn ask(class: u32, start: usize) -> Option<(Vec<u8>, usize)> {
     let mut size = start;
     while size <= 16 << 20 {
         // Em casas de 64 bits, para o começo ficar alinhado.
@@ -171,12 +174,39 @@ pub struct Process {
     pub memory_k: u32,
     pub private_k: Option<u32>,
     pub threads: u32,
+    /// Quantas estão prontas, só esperando um processador livre.
+    pub waiting: u32,
     pub handles: Option<u32>,
     pub session: Option<u32>,
     pub started: u64,
     pub read: Option<u64>,
     pub written: Option<u64>,
+    pub more: More,
+    /// A memória privada (K) quando foi visto pela primeira vez.
+    pub first_k: Option<u32>,
     pub info: Info,
+}
+
+/// O que só o Windows NT conta de cada processo.
+#[derive(Clone, Default)]
+pub struct More {
+    pub user: u64,
+    pub kernel: u64,
+    pub base: u32,
+    pub peak_k: u32,
+    pub virtual_k: u32,
+    pub peak_virtual_k: u32,
+    pub peak_private_k: u32,
+    /// Do núcleo: a parte que pode ir ao disco e a que não pode, e os picos.
+    pub paged_k: u32,
+    pub nonpaged_k: u32,
+    pub faults: u32,
+    /// Leituras, gravações e outras, e os bytes das outras; só do 2000 em diante.
+    pub calls: Option<[u64; 3]>,
+    pub other: Option<u64>,
+    pub switches: u32,
+    pub running: u32,
+    pub suspended: bool,
 }
 
 /// O que não muda durante a vida do processo: lê-se uma vez.
@@ -187,14 +217,17 @@ pub struct Info {
     pub user: String,
     pub company: String,
     pub description: String,
+    pub version: String,
 }
 
+#[derive(Default)]
 pub struct Event {
     pub when: [u16; 8],
     pub what: &'static str,
     pub name: String,
     pub pid: u32,
     pub path: String,
+    pub details: String,
 }
 
 #[derive(Clone, Default)]
@@ -257,6 +290,46 @@ impl Adapter {
     }
 }
 
+/// O que o Windows conta de si, por segundo; `None` no que ele não conta.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct Pace {
+    pub switches: Option<u32>,
+    pub calls: Option<u32>,
+    pub interrupts: Option<u32>,
+    /// Páginas lidas do disco e gravadas nele por falta de memória e, só no 95, 98 e Me,
+    /// as que foram largadas.
+    pub page_in: Option<u32>,
+    pub page_out: Option<u32>,
+    pub dropped: Option<u32>,
+}
+
+/// Como o NT reparte a memória, em KB.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct Shares {
+    pub commit: u32,
+    pub limit: u32,
+    pub peak: u32,
+    pub paged: u32,
+    pub nonpaged: u32,
+    /// O que os arquivos abertos ocupam agora, e o máximo desde a partida.
+    pub cache: u32,
+    pub cache_peak: u32,
+    /// O próprio Windows e os drivers.
+    pub code: u32,
+    pub drivers: u32,
+}
+
+/// Um disco físico, para os gráficos: só o NT os conta em separado.
+pub struct Drive {
+    pub number: u8,
+    pub name: String,
+    pub busy: Option<u32>,
+    pub now: (u64, u64),
+    pub read_history: Vec<u32>,
+    pub write_history: Vec<u32>,
+    load: crate::disks::Load,
+}
+
 #[derive(Default)]
 pub struct Sys {
     pub processors: u32,
@@ -273,12 +346,21 @@ pub struct Sys {
     pub swap_used_k: u32,
     /// Bytes por segundo lidos e gravados.
     pub disk: Option<(u64, u64)>,
+    pub drives: Vec<Drive>,
+    drives_at: Option<u32>,
+    pub pace: Pace,
+    pub shares: Option<Shares>,
     /// Bytes por segundo recebidos e enviados.
     pub net: Option<(u64, u64)>,
     pub adapters: Vec<Adapter>,
     /// Este Windows lista as placas de rede?
     pub lists_adapters: bool,
     pub processes: Vec<Process>,
+    /// Os processos em acompanhamento: número, início e o acesso, que continua valendo
+    /// depois que ele termina e diz o código de saída.
+    watched: Vec<(u32, u64, H, u32)>,
+    /// Os serviços de cada processo e quando se perguntou.
+    pub hosts: (u32, Vec<(u32, String)>),
     pub events: Vec<Event>,
     pub cpu_history: Vec<u16>,
     pub core_history: Vec<Vec<u16>>,
@@ -288,9 +370,13 @@ pub struct Sys {
     pub write_history: Vec<u32>,
     pub down_history: Vec<u32>,
     pub up_history: Vec<u32>,
+    pub fault_history: Vec<u32>,
+    /// A hora de cada leitura guardada nas outras, em ms.
+    pub times: Vec<u32>,
 
     /// As fichas da página Discos.
     pub disks: crate::disks::Disks,
+    pub gpu: crate::gpu::Gpu,
     /// A ficha da página Processador e placa-mãe.
     pub hardware: crate::hardware::Hardware,
     /// O da página "Rede".
@@ -299,8 +385,10 @@ pub struct Sys {
     last_tick: u32,
     last_cores: Vec<(u64, u64)>,
     last_parts: Option<[u64; 4]>,
-    last_faults: Option<u32>,
+    last_counts: Option<[u32; 5]>,
+    last_interrupts: Option<u32>,
     page_faults: Option<Counter>,
+    paging: [Option<Counter>; 3],
     last_disk: Option<(u64, u64)>,
     last_process_tick: u32,
     kernel: Option<Counter>,
@@ -327,6 +415,7 @@ impl Sys {
         } else {
             sys.kernel = Counter::start("KERNEL\\CPUUsage", "KERNEL\\CPUUsage");
             sys.page_faults = Counter::start("VMM\\cPageFaults", "VMM\\cPageFaults");
+            sys.paging = ["VMM\\cPageIns", "VMM\\cPageOuts", "VMM\\cDiscards"].map(|name| Counter::start(name, name));
             sys.reads = Counter::start("VFAT\\BReadsSec", "VFAT\\BReadsSec");
             sys.writes = Counter::start("VFAT\\BWritesSec", "VFAT\\BWritesSec");
             sys.dial_in = Counter::start("Dial-Up Adapter\\BytesRecvd", "Dial-Up Adapter\\BytesRecvd");
@@ -345,6 +434,7 @@ impl Sys {
         self.read_memory();
         self.read_disk(ms);
         self.read_network(ms);
+        remember(&mut self.times, now);
 
         remember(&mut self.cpu_history, self.cpu.unwrap_or(0) as u16);
         self.core_history.resize_with(self.cores.len(), Vec::new);
@@ -360,6 +450,7 @@ impl Sys {
         let (down, up) = self.net.unwrap_or_default();
         remember(&mut self.down_history, small(down));
         remember(&mut self.up_history, small(up));
+        remember(&mut self.fault_history, self.faults.unwrap_or(0));
     }
 
     fn read_cpu(&mut self, ms: u32) {
@@ -376,6 +467,8 @@ impl Sys {
             self.cpu = Some(busy(moved.iter().map(|m| m.0).sum(), moved.iter().map(|m| m.1).sum()));
         }
         self.last_cores = times;
+        let interrupts = (0..self.processors as usize).fold(0u32, |sum, i| sum.wrapping_add(u32_at(&data, 48 * i + 40)));
+        self.pace.interrupts = self.last_interrupts.replace(interrupts).map(|last| per_second(interrupts.wrapping_sub(last) as u64, ms) as u32);
         // O tempo todo; e, dele, o do núcleo sem o ocioso, o das DPC e o das interrupções.
         let sum = |at: usize| (0..self.processors as usize).map(|i| u64_at(&data, 48 * i + at)).sum::<u64>();
         let now = [sum(8) + sum(16), sum(8).saturating_sub(sum(0)), sum(24), sum(32)];
@@ -386,20 +479,7 @@ impl Sys {
     }
 
     fn read_memory(&mut self) {
-        let mut large = [0u64; 8];
-        large[0] = 64;
-        let (total, free, page_total, page_free) = if unsafe { GlobalMemoryStatusEx(large.as_mut_ptr()) } != 0 {
-            (large[1], large[2], large[3], large[4])
-        } else {
-            let mut status = [32u32, 0, 0, 0, 0, 0, 0, 0];
-            unsafe { GlobalMemoryStatus(status.as_mut_ptr()) };
-            (status[2] as u64, status[3] as u64, status[4] as u64, status[5] as u64)
-        };
-        let k = |bytes: u64| (bytes >> 10).min(u32::MAX as u64) as u32;
-        self.ram_total_k = k(total);
-        self.ram_used_k = k(total.saturating_sub(free));
-        self.swap_total_k = k(page_total);
-        self.swap_used_k = k(page_total.saturating_sub(page_free));
+        [self.ram_total_k, self.ram_used_k, self.swap_total_k, self.swap_used_k] = Machine::read().memory.map(|bytes| (bytes >> 10).min(u32::MAX as u64) as u32);
     }
 
     fn read_disk(&mut self, ms: u32) {
@@ -408,16 +488,73 @@ impl Sys {
             let read = self.reads.as_mut().and_then(|c| c.read(ms));
             let written = self.writes.as_mut().and_then(|c| c.read(ms));
             self.disk = read.or(written).map(|_| (read.unwrap_or(0) as u64, written.unwrap_or(0) as u64));
+            let [page_in, page_out, dropped] = self.paging.each_mut().map(|counter| counter.as_mut().and_then(|c| c.read(ms)));
+            self.pace = Pace { page_in, page_out, dropped, ..Pace::default() };
             return;
         }
         let Some((data, _)) = ask(2, 1024) else { return };
         let now = (u64_at(&data, 8), u64_at(&data, 16));
         self.disk = self.last_disk.map(|last| (per_second(now.0.saturating_sub(last.0), ms), per_second(now.1.saturating_sub(last.1), ms)));
         self.last_disk = Some(now);
-        if data.len() >= 64 {
-            let faults = u32_at(&data, 60);
-            self.faults = self.last_faults.replace(faults).map(|last| per_second(faults.wrapping_sub(last) as u64, ms) as u32);
+        if let Some((counts, shares)) = performance(&data) {
+            let moved = self.last_counts.replace(counts).map(|last| [0, 1, 2, 3, 4].map(|i| per_second(counts[i].wrapping_sub(last[i]) as u64, ms) as u32));
+            self.faults = moved.map(|moved| moved[0]);
+            self.pace = Pace { page_in: moved.map(|m| m[1]), page_out: moved.map(|m| m[2]), switches: moved.map(|m| m[3]), calls: moved.map(|m| m[4]), ..self.pace };
+            if data.len() < 312 {
+                self.pace = Pace { interrupts: self.pace.interrupts, ..Pace::default() };
+            }
+            let cache = ask(21, 64).map(|(data, _)| [0, 4].map(|at| u32_at(&data, at) >> 10)).unwrap_or_default();
+            self.shares = (data.len() >= 312).then_some(Shares { cache: cache[0], cache_peak: cache[1], ..shares });
         }
+        self.read_drives();
+        // A conta de cima é a dos arquivos, e inclui o que nem chega ao disco; a dos discos,
+        // quando o Windows a faz, é a verdadeira.
+        if self.drives.iter().any(|drive| drive.read_history.len() > 1) {
+            self.disk = Some(self.drives.iter().fold((0, 0), |sum, drive| (sum.0 + drive.now.0, sum.1 + drive.now.1)));
+        }
+    }
+
+    /// A carga de cada disco físico. Quais existem, só se pergunta de vez em quando.
+    fn read_drives(&mut self) {
+        let now = unsafe { GetTickCount() };
+        if self.drives_at.is_none_or(|at| now.wrapping_sub(at) >= DRIVES_MS) {
+            self.drives_at = Some(now);
+            for number in (0..16).filter(|number| !self.drives.iter().any(|drive| drive.number == *number)).collect::<Vec<u8>>() {
+                if let Some(load) = crate::disks::read_load(number) {
+                    self.drives.push(Drive { number, name: crate::disks::name_of(number), busy: None, now: (0, 0), read_history: Vec::new(), write_history: Vec::new(), load });
+                }
+            }
+            self.drives.sort_by_key(|drive| drive.number);
+        }
+        self.drives.retain_mut(|drive| {
+            let Some(load) = crate::disks::read_load(drive.number) else { return false };
+            let rates = load.since(&drive.load);
+            (drive.load, drive.busy, drive.now) = (load, rates.busy, (rates.bytes[0], rates.bytes[1]));
+            remember(&mut drive.read_history, rates.bytes[0].min(u32::MAX as u64) as u32);
+            remember(&mut drive.write_history, rates.bytes[1].min(u32::MAX as u64) as u32);
+            true
+        });
+    }
+
+    /// Os objetos de janela e de desenho em uso: o total e quem mais tem, no 2000 e no XP.
+    pub fn objects(&self) -> Option<[(u32, String, u32); 2]> {
+        let mut out = [(0, String::new(), 0), (0, String::new(), 0)];
+        for process in self.processes.iter().filter(|p| p.pid > 4) {
+            unsafe {
+                let handle = OpenProcess(0x400, 0, process.pid);
+                if handle != 0 {
+                    for (kind, (total, name, most)) in out.iter_mut().enumerate() {
+                        let count = GetGuiResources(handle, kind as u32);
+                        *total += count;
+                        if count > *most {
+                            (*name, *most) = (process.name.clone(), count);
+                        }
+                    }
+                    CloseHandle(handle);
+                }
+            }
+        }
+        (out[0].0 > 0).then_some(out)
     }
 
     fn read_network(&mut self, ms: u32) {
@@ -447,29 +584,85 @@ impl Sys {
         self.last_process_tick = now.max(1);
         let mut list = if windows().nt { nt_processes() } else { classic_processes() };
         let first = self.processes.is_empty();
+        let ended = self.ended();
+        // Quem tem o acesso aberto por alguém continua na lista depois de terminar.
+        // E o NT ainda lista os que acabaram e que outro programa acompanha: não têm threads.
+        list.retain(|p| (p.threads > 0 || p.pid == 0) && !ended.iter().any(|(pid, started, _)| *pid == p.pid && *started == p.started));
         for process in &mut list {
             let before = self.processes.iter().find(|p| p.pid == process.pid && p.started == process.started && p.name == process.name);
             match before {
                 Some(before) => {
-                    process.info = before.info.clone();
+                    (process.info, process.first_k) = (before.info.clone(), before.first_k);
                     if let (Some(now), Some(then)) = (process.time, before.time) {
                         process.cpu = Some(permille(now.saturating_sub(then), ms as u64 * 10_000 * self.processors as u64));
                     }
                 }
                 None => {
                     describe(process);
+                    process.first_k = process.private_k.or(Some(process.memory_k));
+                    // Esperar (0x100000) e perguntar o código (0x400).
+                    let handle = if process.pid > 4 { unsafe { OpenProcess(0x10_0400, 0, process.pid) } } else { 0 };
+                    if handle != 0 && unsafe { WaitForSingleObject(handle, 0) } == 0 {
+                        // Já tinha terminado: sai da lista logo abaixo.
+                        process.threads = 0;
+                        unsafe { CloseHandle(handle) };
+                        continue;
+                    }
+                    if handle != 0 {
+                        self.watched.push((process.pid, process.started, handle, now));
+                    }
+                    self.hosts.0 = 0;
                     if !first {
-                        self.events.push(Event { when: crate::text::now(), what: "Processo iniciado", name: process.name.clone(), pid: process.pid, path: process.info.path.clone() });
+                        self.note(Event { what: "Processo iniciado", name: process.name.clone(), pid: process.pid, path: process.info.path.clone(), ..Event::default() });
                     }
                 }
             }
         }
-        for gone in self.processes.iter().filter(|p| !list.iter().any(|n| n.pid == p.pid && n.started == p.started && n.name == p.name)) {
-            self.events.push(Event { when: crate::text::now(), what: "Processo encerrado", name: gone.name.clone(), pid: gone.pid, path: gone.info.path.clone() });
-        }
-        let extra = self.events.len().saturating_sub(1000);
-        self.events.drain(..extra);
+        list.retain(|p| p.threads > 0 || p.pid == 0);
+        let gone: Vec<Event> = self
+            .processes
+            .iter()
+            .filter(|p| !list.iter().any(|n| n.pid == p.pid && n.started == p.started && n.name == p.name))
+            .map(|p| Event {
+                what: "Processo encerrado",
+                name: p.name.clone(),
+                pid: p.pid,
+                path: p.info.path.clone(),
+                details: ended.iter().find(|(pid, started, _)| *pid == p.pid && *started == p.started).map_or(String::new(), |(.., text)| text.clone()),
+                ..Event::default()
+            })
+            .collect();
+        gone.into_iter().for_each(|event| self.note(event));
         self.processes = list;
+    }
+
+    /// Anota no Histórico, com a hora de agora.
+    pub fn note(&mut self, event: Event) {
+        if self.events.len() >= 1000 {
+            self.events.remove(0);
+        }
+        self.events.push(Event { when: crate::text::now(), ..event });
+    }
+
+    /// Os que terminaram desde a leitura anterior: quanto duraram e com que código saíram.
+    fn ended(&mut self) -> Vec<(u32, u64, String)> {
+        let mut out = Vec::new();
+        self.watched.retain(|&(pid, started, handle, seen)| unsafe {
+            if WaitForSingleObject(handle, 0) != 0 {
+                return true;
+            }
+            let (mut code, mut times) = (0, [0u64; 4]);
+            GetExitCodeProcess(handle, &mut code);
+            // Criação e saída. O 95 não sabe: conta-se de quando ele foi visto.
+            let [born, died] = if GetProcessTimes(handle, &mut times[0], &mut times[1], &mut times[2], &mut times[3]) != 0 { [times[0], times[1]] } else { [0; 2] };
+            let seconds = if born > 0 && died >= born { (died - born) / 10_000_000 } else { (GetTickCount().wrapping_sub(seen) / 1000) as u64 };
+            CloseHandle(handle);
+            // Os códigos de erro do Windows se leem em hexadecimal.
+            let code = if code < 0x1_0000 { code.to_string() } else { format!("0x{code:08X}") };
+            out.push((pid, started, crate::text::fill("durou {0} · código de saída {1}", &[&crate::text::duration(seconds), &code])));
+            false
+        });
+        out
     }
 
     pub fn process(&self, pid: u32) -> Option<&Process> {
@@ -478,6 +671,39 @@ impl Sys {
     pub fn process_name(&self, pid: u32) -> String {
         self.process(pid).map_or_else(String::new, |p| p.name.clone())
     }
+}
+
+/// De quanto em quanto se procura um disco novo.
+const DRIVES_MS: u32 = 30_000;
+
+/// `SYSTEM_PERFORMANCE_INFORMATION`: as faltas de página, as páginas lidas e gravadas, as
+/// trocas de contexto e as chamadas, que só crescem; e como a memória está repartida.
+fn performance(d: &[u8]) -> Option<([u32; 5], Shares)> {
+    // O começo basta para as faltas de página; o fim, que não venha, fica em zero.
+    if d.len() < 64 {
+        return None;
+    }
+    let k = |at: usize| u32_at(d, at).saturating_mul(4);
+    let counts = [u32_at(d, 60), u32_at(d, 80), u32_at(d, 96).wrapping_add(u32_at(d, 104)), u32_at(d, 296), u32_at(d, 308)];
+    Some((counts, Shares { commit: k(48), limit: k(52), peak: k(56), paged: k(112), nonpaged: k(116), code: k(140), drivers: k(172), ..Shares::default() }))
+}
+
+/// Quanto resta, em %, dos recursos do 95, 98 e Me: os do sistema, os de desenho e os de
+/// janela. A biblioteca é a do medidor de recursos do próprio Windows, quando instalado.
+pub fn resources() -> Option<[u32; 3]> {
+    if windows().nt {
+        return None;
+    }
+    let ask: unsafe extern "system" fn(u32) -> u32 = unsafe {
+        let module = LoadLibraryA(c"rsrc32.dll".as_ptr() as *const u8);
+        let address = if module == 0 { 0 } else { GetProcAddress(module, c"_MyGetFreeSystemResources32@4".as_ptr() as *const u8) };
+        if address == 0 {
+            return None;
+        }
+        core::mem::transmute(address)
+    };
+    let left = [0, 1, 2].map(|kind| unsafe { ask(kind) } & 0xFFFF);
+    left.iter().all(|percent| *percent <= 100).then_some(left)
 }
 
 fn busy(idle: u64, all: u64) -> u32 {
@@ -523,11 +749,29 @@ fn parse_nt(data: &[u8], base: usize, with_io: bool) -> Vec<Process> {
             memory_k: u32_at(entry, 0x68) >> 10,
             private_k: Some(u32_at(entry, 0x7C) >> 10),
             threads,
+            // 64 bytes por thread; o estado 1 é o das prontas. As do ocioso não contam.
+            waiting: if pid == 0 { 0 } else { (0..threads as usize).filter(|i| u32_at(entry, head + i * 64 + 0x34) == 1).count() as u32 },
             handles: Some(u32_at(entry, 0x4C)),
             session: with_io.then(|| u32_at(entry, 0x50)),
             started: u64_at(entry, 0x20),
             read: with_io.then(|| u64_at(entry, 0xA0)),
             written: with_io.then(|| u64_at(entry, 0xA8)),
+            more: More {
+                user: u64_at(entry, 0x28),
+                kernel: u64_at(entry, 0x30),
+                base: u32_at(entry, 0x40),
+                peak_k: u32_at(entry, 0x64) >> 10,
+                virtual_k: u32_at(entry, 0x5C) >> 10,
+                peak_virtual_k: u32_at(entry, 0x58) >> 10,
+                peak_private_k: u32_at(entry, 0x80) >> 10,
+                paged_k: u32_at(entry, 0x70) >> 10,
+                nonpaged_k: u32_at(entry, 0x78) >> 10,
+                faults: u32_at(entry, 0x60),
+                calls: with_io.then(|| [0x88, 0x90, 0x98].map(|at| u64_at(entry, at))),
+                other: with_io.then(|| u64_at(entry, 0xB0)),
+                ..tally(&entry[head..], threads)
+            },
+            first_k: None,
             info: Info::default(),
         });
         if next == 0 {
@@ -536,6 +780,69 @@ fn parse_nt(data: &[u8], base: usize, with_io: bool) -> Vec<Process> {
         at += next;
     }
     list
+}
+
+/// Uma thread como o Windows NT a conta.
+pub struct Thread {
+    pub id: u32,
+    pub user: u64,
+    pub kernel: u64,
+    pub started: u64,
+    pub address: u32,
+    pub priority: u32,
+    pub base: u32,
+    pub switches: u32,
+    /// 2 = executando, 5 = esperando; e o que ela espera.
+    pub state: u32,
+    pub waiting: u32,
+}
+
+/// Os registros `SYSTEM_THREAD_INFORMATION` de 32 bits, que vêm atrás de cada processo.
+fn threads_in(data: &[u8], count: u32) -> impl Iterator<Item = Thread> {
+    data.chunks_exact(64).take(count as usize).map(|t| Thread {
+        kernel: u64_at(t, 0),
+        user: u64_at(t, 8),
+        started: u64_at(t, 16),
+        address: u32_at(t, 28),
+        id: u32_at(t, 36),
+        priority: u32_at(t, 40),
+        base: u32_at(t, 44),
+        switches: u32_at(t, 48),
+        state: u32_at(t, 52),
+        waiting: u32_at(t, 56),
+    })
+}
+
+/// O que as threads somam. Suspenso é o processo em que todas esperam ser soltas.
+fn tally(data: &[u8], count: u32) -> More {
+    let mut sum = More { suspended: count > 0, ..More::default() };
+    for thread in threads_in(data, count) {
+        sum.switches = sum.switches.wrapping_add(thread.switches);
+        sum.running += (thread.state == 2) as u32;
+        sum.suspended &= thread.state == 5 && thread.waiting == 5;
+    }
+    sum
+}
+
+/// As threads de um processo do Windows NT, com os endereços e os estados de agora.
+pub fn threads(pid: u32) -> Vec<Thread> {
+    let Some((data, _)) = ask(5, 64 << 10) else { return Vec::new() };
+    threads_of(&data, pid, if windows().major >= 5 { 0xB8 } else { 0x88 })
+}
+
+fn threads_of(data: &[u8], pid: u32, head: usize) -> Vec<Thread> {
+    let mut at = 0;
+    loop {
+        let entry = data.get(at..).unwrap_or_default();
+        let next = u32_at(entry, 0) as usize;
+        if entry.len() >= head && u32_at(entry, 0x44) == pid {
+            return threads_in(&entry[head..], u32_at(entry, 4)).collect();
+        }
+        if next == 0 || entry.len() < head {
+            return Vec::new();
+        }
+        at += next;
+    }
 }
 
 /// Um instantâneo da Toolhelp, percorrido até o fim: cada entrada em bytes.
@@ -619,9 +926,8 @@ fn describe(process: &mut Process) {
             unsafe { CloseHandle(handle) };
         }
     }
-    let (company, description) = file_version(&process.info.path);
-    process.info.company = company;
-    process.info.description = description;
+    let file = version_of(&process.info.path);
+    (process.info.company, process.info.description, process.info.version) = (file.company, file.description, file.version);
 }
 
 /// Caminhos do núcleo ("\??\C:\…", "\SystemRoot\…") no formato de costume.
@@ -632,6 +938,39 @@ fn full_path(path: &str) -> String {
     match path.get(..12) {
         Some(start) if start.eq_ignore_ascii_case("\\SystemRoot\\") => format!("{}\\{}", windows_folder(), &path[12..]),
         _ => path.to_string(),
+    }
+}
+
+/// Há quantos segundos o Windows está ligado. O contador de costume volta ao zero a cada 49
+/// dias; o NT também diz a hora em que partiu.
+pub fn uptime() -> u64 {
+    let ticks = unsafe { GetTickCount() } as u64 / 1000;
+    let (Some((data, _)), true) = (ask(3, 48), windows().nt) else { return ticks };
+    let (boot, now) = (u64_at(&data, 0), u64_at(&data, 8));
+    if boot == 0 || now < boot { ticks } else { (now - boot) / 10_000_000 }
+}
+
+/// O tamanho da máquina: processadores, a página da memória, e os totais.
+pub struct Machine {
+    pub processors: u32,
+    pub page: u32,
+    /// A memória e a parte em uso; e as duas com o arquivo de paginação, em bytes.
+    pub memory: [u64; 4],
+}
+
+impl Machine {
+    pub fn read() -> Self {
+        let (mut info, mut large) = ([0u32; 9], [0u64; 8]);
+        unsafe { GetSystemInfo(info.as_mut_ptr()) };
+        large[0] = 64;
+        let (total, free, page_total, page_free) = if unsafe { GlobalMemoryStatusEx(large.as_mut_ptr()) } != 0 {
+            (large[1], large[2], large[3], large[4])
+        } else {
+            let mut status = [32u32, 0, 0, 0, 0, 0, 0, 0];
+            unsafe { GlobalMemoryStatus(status.as_mut_ptr()) };
+            (status[2] as u64, status[3] as u64, status[4] as u64, status[5] as u64)
+        };
+        Self { processors: info[5].max(1), page: info[1].max(1), memory: [total, total.saturating_sub(free), page_total, page_total.saturating_sub(page_free)] }
     }
 }
 
@@ -672,30 +1011,104 @@ fn owner(process: H) -> String {
         if ok == 0 {
             return String::new();
         }
-        let (mut name, mut domain) = ([0u16; 128], [0u16; 128]);
-        let (mut name_size, mut domain_size, mut kind) = (128, 128, 0);
-        if LookupAccountSidW(0, cells[0] as usize, name.as_mut_ptr(), &mut name_size, domain.as_mut_ptr(), &mut domain_size, &mut kind) == 0 {
-            return String::new();
-        }
-        from_wide(name.as_ptr())
+        lookup(cells[0] as usize).0
     }
 }
 
-/// O fabricante e a descrição gravados num executável.
-pub fn file_version(path: &str) -> (String, String) {
+/// O nome e o domínio de uma conta, pelo identificador dela.
+unsafe fn lookup(sid: usize) -> (String, String) {
+    let (mut name, mut domain) = ([0u16; 128], [0u16; 128]);
+    let (mut name_size, mut domain_size, mut kind) = (128, 128, 0);
+    unsafe {
+        if LookupAccountSidW(0, sid, name.as_mut_ptr(), &mut name_size, domain.as_mut_ptr(), &mut domain_size, &mut kind) == 0 {
+            return Default::default();
+        }
+        (from_wide(name.as_ptr()), from_wide(domain.as_ptr()))
+    }
+}
+
+/// Uma conta como o Windows a escreve: "PC\\maria".
+pub unsafe fn account(sid: usize) -> String {
+    let (name, domain) = unsafe { lookup(sid) };
+    if domain.is_empty() || name.is_empty() { name } else { format!("{domain}\\{name}") }
+}
+
+/// O que um arquivo diz de si, e a data e o tamanho dele.
+#[derive(Clone, Default)]
+pub struct File {
+    pub company: String,
+    pub description: String,
+    pub product: String,
+    pub version: String,
+    /// `None` = o arquivo não existe (ou não se foi olhar).
+    pub modified: Option<u64>,
+    pub size: u32,
+}
+
+/// A data da última gravação e o tamanho de um arquivo. Só nos discos fixos: um caminho de
+/// rede pode demorar, e um disquete ou CD teria de girar.
+pub fn stamp_of(path: &str) -> Option<(u64, u32)> {
+    let mut data = [0u32; 160];
+    let name = z(path);
+    let find = aw!(FindFirstFileA / FindFirstFileW(name.ptr(), data.as_mut_ptr() as *mut u8));
+    if find == INVALID {
+        return None;
+    }
+    unsafe { FindClose(find) };
+    (data[0] & 0x10 == 0).then_some((data[5] as u64 | (data[6] as u64) << 32, data[8]))
+}
+
+/// O caminho está num disco deste computador, que não precisa girar para responder?
+pub fn at_hand(path: &str) -> bool {
+    let bytes = path.as_bytes();
+    bytes.len() > 3 && bytes[1] == b':' && matches!(unsafe { GetDriveTypeA([bytes[0], b':', b'\\', 0].as_ptr()) }, 3 | 6)
+}
+
+/// A ficha de um arquivo, guardada enquanto ele não mudar: as páginas pedem centenas
+/// delas a cada leitura, e as mesmas.
+pub fn file(path: &str) -> File {
+    static KEPT: Global<Vec<(String, File)>> = Global::new(Vec::new());
+    static BUSY: AtomicU32 = AtomicU32::new(0);
+    if !at_hand(path) {
+        return File::default();
+    }
+    let Some((modified, size)) = stamp_of(path) else { return File::default() };
+    let make = || File { modified: Some(modified), size, ..version_of(path) };
+    // Outra linha de execução está com a lista: esta lê por conta própria.
+    if BUSY.swap(1, Ordering::Acquire) != 0 {
+        return make();
+    }
+    let key = path.to_uppercase();
+    let found = KEPT.with(|all| match all.binary_search_by(|(known, _)| known.cmp(&key)) {
+        Ok(at) if all[at].1.modified == Some(modified) && all[at].1.size == size => all[at].1.clone(),
+        at => {
+            let file = make();
+            match at {
+                Ok(at) => all[at].1 = file.clone(),
+                Err(at) => all.insert(at, (key, file.clone())),
+            }
+            file
+        }
+    });
+    BUSY.store(0, Ordering::Release);
+    found
+}
+
+/// O fabricante, a descrição, o produto e a versão gravados num executável.
+fn version_of(path: &str) -> File {
     if path.is_empty() {
-        return Default::default();
+        return File::default();
     }
     let name = z(path);
     let mut unused = 0;
     let size = aw!(GetFileVersionInfoSizeA / GetFileVersionInfoSizeW(name.ptr(), &mut unused));
     if size == 0 || size > 1 << 20 {
-        return Default::default();
+        return File::default();
     }
     // No 95 a tradução para a página de código usa o espaço do fim.
     let mut block = vec![0u8; size as usize * 2];
     if aw!(GetFileVersionInfoA / GetFileVersionInfoW(name.ptr(), 0, size * 2, block.as_mut_ptr())) == 0 {
-        return Default::default();
+        return File::default();
     }
     let query = |what: &str| -> Option<(*const u8, u32)> {
         let what = z(what);
@@ -718,7 +1131,10 @@ pub fn file_version(path: &str) -> (String, String) {
             .trim()
             .to_string()
     };
-    (text("CompanyName"), text("FileDescription"))
+    // A parte fixa (`VS_FIXEDFILEINFO`): os quatro números, sem o texto que alguém escreveu.
+    let numbers = query("\\").filter(|(_, size)| *size >= 52).map(|(at, _)| unsafe { [2, 3].map(|i| (at as *const u32).add(i).read_unaligned()) });
+    let version = numbers.filter(|n| *n != [0, 0]).map_or_else(|| text("FileVersion"), |[high, low]| format!("{}.{}.{}.{}", high >> 16, high & 0xFFFF, low >> 16, low & 0xFFFF));
+    File { company: text("CompanyName"), description: text("FileDescription"), product: text("ProductName"), version, modified: None, size: 0 }
 }
 
 /// Deixa um administrador ver os processos dos outros usuários.
@@ -840,6 +1256,29 @@ fn parse_adapters(data: &[u8], addresses: &[u8]) -> Vec<Adapter> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_memoria_e_o_ritmo_do_nt() {
+        let mut d = vec![0u8; 312];
+        for (at, value) in [(48usize, 100u32), (52, 200), (56, 150), (60, 7), (80, 8), (96, 2), (104, 1), (112, 30), (116, 20), (296, 9), (308, 10)] {
+            d[at..at + 4].copy_from_slice(&value.to_le_bytes());
+        }
+        let (counts, shares) = performance(&d).unwrap();
+        assert_eq!((counts, shares.commit, shares.limit, shares.peak, shares.paged, shares.nonpaged), ([7, 8, 3, 9, 10], 400, 800, 600, 120, 80));
+        assert_eq!((performance(&d[..80]).map(|(counts, _)| counts), performance(&d[..40]).is_none()), (Some([7, 0, 0, 0, 0]), true));
+    }
+
+    #[test]
+    fn ritmo_desta_maquina() {
+        let mut sys = Sys::new();
+        sys.read_processes();
+        unsafe { Sleep(600) };
+        sys.tick();
+        std::println!("{:?} {:?} {:?} {:?} {:?}", sys.pace, sys.shares, sys.disk, sys.objects(), resources());
+        for drive in &sys.drives {
+            std::println!("{} {} {:?} {:?}", drive.number, drive.name, drive.busy, drive.now);
+        }
+    }
 
     #[test]
     fn uso_do_processador() {

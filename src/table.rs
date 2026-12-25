@@ -103,14 +103,96 @@ pub enum Mark {
     Ended = 1,
 }
 
+/// Quanto vale uma unidade: bytes e bits por segundo entre si, e os tempos em segundos.
+fn unit(word: &str) -> Option<(f64, bool)> {
+    let scale = |power: i32, base: f64| Some((base.powi(power), false));
+    match word.trim_end_matches("/s") {
+        "B" | "bytes" => scale(0, 1024.0),
+        "KB" => scale(1, 1024.0),
+        "MB" => scale(2, 1024.0),
+        "GB" => scale(3, 1024.0),
+        "TB" => scale(4, 1024.0),
+        "bps" => scale(0, 1000.0),
+        "kbps" | "Kbps" => scale(1, 1000.0),
+        "Mbps" => scale(2, 1000.0),
+        "Gbps" => scale(3, 1000.0),
+        "ms" => Some((0.001, true)),
+        "s" => Some((1.0, true)),
+        "min" => Some((60.0, true)),
+        "h" => Some((3600.0, true)),
+        "dia" | "dias" => Some((86400.0, true)),
+        _ => None,
+    }
+}
+
+/// "1,5 MB/s" → 1572864; "2 dias e 3 h" → a soma, em segundos; sem unidade conhecida, nada.
+fn measure(cell: &str) -> Option<f64> {
+    let mut words = cell.split_whitespace();
+    let mut sum = None;
+    while let Some(word) = words.next() {
+        if word == "e" && sum.is_some() {
+            continue;
+        }
+        let value: f64 = word.replace('.', "").replace(',', ".").parse().ok()?;
+        let (scale, time) = unit(words.next()?)?;
+        sum = Some(sum.unwrap_or(0.0) + value * scale);
+        if !time {
+            break;
+        }
+    }
+    sum
+}
+
 /// Números das colunas alinhadas à direita: "1.234" → 1234.
 fn number(cell: &str) -> f64 {
+    if let Some(value) = measure(cell) {
+        return value;
+    }
     // De dois valores ("≥ 80 °C; ≤ 20 °C") vale o primeiro.
     let digits: String = cell.split(';').next().unwrap_or(cell).chars().filter(|c| c.is_ascii_digit() || *c == ',' || *c == '-').collect();
     digits.replace(',', ".").parse().unwrap_or(-1.0)
 }
 
+/// Uma data como número que cresce com o tempo: "24/12/2026 10:20:30", ou "≤ 24/12/2026".
+/// Como texto, o dia viria antes do ano.
+fn moment(cell: &str) -> Option<f64> {
+    let cell = cell.strip_prefix("≤ ").unwrap_or(cell);
+    let (date, time) = cell.split_once(' ').unwrap_or((cell, ""));
+    let field = |text: &str, digits: usize| (text.len() == digits && text.bytes().all(|byte| byte.is_ascii_digit())).then(|| text.parse::<f64>().ok())?;
+    let mut date = date.split('/');
+    let (day, month, year) = (field(date.next()?, 2)?, field(date.next()?, 2)?, field(date.next()?, 4)?);
+    if date.next().is_some() {
+        return None;
+    }
+    let clock = time.split(' ').next().unwrap_or("").splitn(3, ':').chain(["", "", ""]).take(3).fold(0.0, |all, part| all * 100.0 + field(part, 2).unwrap_or(0.0));
+    Some(((year * 100.0 + month) * 100.0 + day) * 1e6 + clock)
+}
+
 impl Table {
+    /// Põe em cada linha o que já se sabe da assinatura do arquivo dela, e pede o resto (a
+    /// conferência corre noutras threads). Devolve se algo mudou.
+    pub fn sign(&mut self, signed: &crate::sections::Signed) -> bool {
+        let (verdict, signer) = (signed.verdict, signed.signer);
+        let mut changed = false;
+        for row in self.data.rows.iter_mut().filter(|row| row.cells.len() > verdict.max(signer)) {
+            let file = (signed.file)(row);
+            if file.is_empty() {
+                continue;
+            }
+            if !matches!(row.cells[verdict].as_str(), "" | crate::signature::WAITING) {
+                continue;
+            }
+            let found = crate::signature::of(file);
+            let text = found.as_ref().map_or(crate::signature::WAITING, |found| found.text());
+            if row.cells[verdict] != text {
+                row.cells[verdict] = text.to_string();
+                row.cells[signer] = found.map_or(String::new(), |found| found.signer.clone());
+                changed = true;
+            }
+        }
+        changed
+    }
+
     /// Esvazia para receber outra seção.
     pub fn reset(&mut self, section: usize) {
         self.section = section;
@@ -267,7 +349,7 @@ impl Table {
                 let numeric = columns.get(column).is_some_and(|c| c.right);
                 let cell = |i: usize| rows[i].cells.get(column).map_or("", String::as_str);
                 let keys: Vec<(f64, String)> =
-                    (0..rows.len()).map(|i| if numeric { (number(cell(i)), String::new()) } else { (0.0, show(column, cell(i)).to_lowercase()) }).collect();
+                    (0..rows.len()).map(|i| if numeric { (number(cell(i)), String::new()) } else { (moment(cell(i)).unwrap_or(0.0), show(column, cell(i)).to_lowercase()) }).collect();
                 items.sort_by(|&a, &b| {
                     let by_value = keys[a].0.partial_cmp(&keys[b].0).unwrap_or(Ordering::Equal).then_with(|| keys[a].1.cmp(&keys[b].1));
                     let by_value = if descending { by_value.reverse() } else { by_value };
@@ -628,6 +710,23 @@ mod tests {
 
     fn row(key: &str, mark: Option<Mark>) -> (String, Option<Mark>) {
         (key.to_string(), mark)
+    }
+
+    #[test]
+    fn datas_na_ordem_do_tempo() {
+        let order = ["02/01/2025", "≤ 31/12/2025", "01/01/2026", "01/01/2026 09:05", "01/01/2026 09:05:01", "01/01/2026 10:00:00"];
+        assert!(order.windows(2).all(|pair| moment(pair[0]).unwrap() < moment(pair[1]).unwrap()));
+        for other in ["", "abc", "10.0.0.1", "1/2/2025", "02/01/25", "02/01/2025/1", "≤ 80 °C"] {
+            assert_eq!(moment(other), None, "{other}");
+        }
+    }
+
+    #[test]
+    fn a_ordem_conta_a_unidade() {
+        assert_eq!([number("1.234"), number("≥ 80 °C; ≤ 20 °C"), number("—"), number("-3")], [1234.0, 80.0, -1.0, -3.0]);
+        assert_eq!([number("1,5 MB/s"), number("900 KB/s"), number("0 B")], [1_572_864.0, 921_600.0, 0.0]);
+        assert_eq!([number("2 dias e 3 h"), number("3 h 35 min"), number("40 s"), number("12,5 ms")], [183_600.0, 12_900.0, 40.0, 0.0125]);
+        assert!(number("1,2 Gbps") > number("999 Mbps"));
     }
 
     #[test]

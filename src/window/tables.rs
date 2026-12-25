@@ -14,6 +14,7 @@ use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{GetWindowThreadProcessId, MB_ICONERROR, PostMessageW, WM_APP, WM_CLOSE};
 
 use super::*;
+use crate::lang::tr;
 use crate::sections::{self, Kind, NAVIGATION, SECTIONS, ServiceAction};
 use crate::table::Entry;
 
@@ -92,6 +93,8 @@ const T_SENSORS_RESET: usize = 2187;
 const T_SENSORS_OPTIONS: usize = 2188;
 /// Histórico: abrir a aba dele na caixa de Opções.
 const T_HISTORY_OPTIONS: usize = 2184;
+/// Conexões: medir a demora de cada uma.
+const T_DELAY: usize = 2189;
 /// Os limites que avisam no sensor selecionado.
 const T_SENSOR_LIMITS: usize = 2194;
 /// O driver opcional que lê os núcleos e a placa-mãe.
@@ -99,6 +102,8 @@ const T_SENSORS_KERNEL: usize = 2195;
 /// Mais o lugar (0 ou 1): o sensor vai para o ícone da bandeja.
 const T_SENSOR_ICON: usize = 2196;
 const T_SENSOR_POPUP: usize = 2198;
+/// Medir a pasta de um perfil (Usuários).
+const T_PROFILE_SIZE: usize = 2189;
 const T_TOOLS: usize = 2149;
 const T_TOOL: usize = 2150;
 pub(super) const CMD_TABLE_LAST: usize = 2199;
@@ -259,6 +264,12 @@ impl Window {
             }
             _ => {}
         }
+        // A assinatura de cada arquivo chega aos poucos, e só se alguém a quer ver.
+        if let Some(signed) = sections::SIGNED.iter().find(|signed| signed.section == self.view.page)
+            && (self.table_cols.contains(&signed.verdict) || self.table_cols.contains(&signed.signer))
+        {
+            changed |= self.table.sign(signed);
+        }
         let mut chips = None;
         if changed {
             // Os filtros rápidos: os botões saem dos dados, e as escolhas tiram linhas.
@@ -300,11 +311,16 @@ impl Window {
         if shown != total {
             status += &format!(" de {}", thousands(total as u64));
         }
+        // Traduzido parte a parte: a nota tem frases com ";" e ":" dentro do parêntese.
+        status = tr(&status).into_owned();
         if self.table.loading {
-            status += "  (carregando…)";
+            status += &format!("  ({})", tr("carregando…"));
+        }
+        if !self.table.data.note.is_empty() {
+            status += &format!("  ({})", tr(&format!("lista parcial: {}", self.table.data.note)));
         }
         status += "  ";
-        status += &status_line(m);
+        status += &tr(&status_line(m));
         Sync {
             list: self.table_list,
             status: self.status,
@@ -314,7 +330,7 @@ impl Window {
             changed: Vec::new(),
             // Vazia, a lista diz por quê; carregando, há quanto tempo.
             invalidate: changed || self.table.waiting(),
-            status_text: localized(&status),
+            status_text: crate::ui::wide(&status),
             chips,
             relayout,
         }
@@ -334,7 +350,7 @@ impl Window {
             return None;
         }
         let row = self.table.data.rows.get(i)?;
-        autorun_state(&row.key, &row.cells)
+        crate::autoruns::state(&row.key, &row.cells)
     }
 
     /// A célula vazia de "Seu limite" ou de "No popup" de um sensor que está
@@ -513,6 +529,68 @@ pub fn migrate_columns(store: &mut crate::settings::Store) {
     // Quantas colunas havia antes de cada uma chegar, e onde ela entrou.
     for (before, new) in [(10, 7), (11, crate::sensors::CELL_POPUP)] {
         add_column(store, sections::SENSORS, before, new as i32);
+    }
+    for layout in &sections::LAYOUTS {
+        adopt_columns(store, layout);
+    }
+}
+
+/// As colunas que chegaram ao fim de uma seção desde a última vez (todas, na
+/// primeira): cada uma vai para o seu lugar, ou nasce escondida, e o que a pessoa
+/// já tinha arrumado fica como estava.
+fn adopt_columns(store: &mut crate::settings::Store, layout: &sections::Layout) {
+    let key = |what: &str| format!("table.{}.{what}", layout.section);
+    let count = SECTIONS[layout.section].columns.len();
+    let mut widths = saved_numbers(store, &key("widths"));
+    let known = widths.len();
+    if known >= count {
+        return;
+    }
+    widths.resize(count, 0);
+    let mut order: Vec<i32> = saved_numbers(store, &key("order"));
+    if order.is_empty() {
+        order = (0..known as i32).collect();
+    }
+    for column in known..count {
+        // Ao lado da que combina com ela, onde quer que a pessoa a tenha posto.
+        let beside = layout.beside.iter().find(|(new, _)| *new == column).and_then(|(_, old)| order.iter().position(|shown| *shown == *old as i32));
+        order.insert(beside.map_or(order.len(), |at| at + 1), column as i32);
+    }
+    let mut hidden: Vec<i32> = saved_numbers(store, &key("hidden"));
+    hidden.extend(layout.hidden.iter().filter(|column| **column >= known).map(|column| *column as i32));
+    hidden.sort_unstable();
+    hidden.dedup();
+    for (what, list) in [("widths", widths), ("order", order), ("hidden", hidden)] {
+        store.set(&key(what), list.iter().map(i32::to_string).collect::<Vec<_>>().join(","));
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn colunas_que_chegam_ao_fim() {
+    let layout = sections::Layout { section: 2, beside: &[(3, 0)], hidden: &[2] };
+    let count = SECTIONS[2].columns.len();
+    let mut store = crate::settings::Store::default();
+    let read = |store: &crate::settings::Store, what: &str| saved_numbers(store, &format!("table.2.{what}"));
+    // Nada gravado: a de lugar marcado entra ao lado da sua, e a outra nasce escondida.
+    adopt_columns(&mut store, &layout);
+    assert_eq!(read(&store, "order")[..4], [0, 3, 1, 2]);
+    assert_eq!((read(&store, "hidden"), read(&store, "widths").len()), (vec![2], count));
+    // Mostrada pela pessoa, continua à mostra.
+    store.set("table.2.hidden", "");
+    adopt_columns(&mut store, &layout);
+    assert!(read(&store, "hidden").is_empty());
+    // De quem já tinha arrumado as três primeiras, nada muda de lugar.
+    for (what, value) in [("widths", "7,8,9"), ("order", "2,0,1"), ("hidden", "1")] {
+        store.set(&format!("table.2.{what}"), value);
+    }
+    adopt_columns(&mut store, &layout);
+    assert_eq!((read(&store, "order")[..4].to_vec(), read(&store, "hidden")), (vec![2, 0, 3, 1], vec![1]));
+    assert_eq!(read(&store, "widths")[..4], [7, 8, 9, 0]);
+    for layout in &sections::LAYOUTS {
+        let columns = SECTIONS[layout.section].columns.len();
+        assert!(layout.beside.iter().all(|(new, old)| *new < columns && old < new), "{}", SECTIONS[layout.section].title);
+        assert!(layout.hidden.iter().all(|column| *column > 0 && *column < columns));
     }
 }
 
@@ -1188,12 +1266,6 @@ pub(super) fn switch_tree() {
     });
 }
 
-/// O estado de um item de Execuções automáticas: ativo ou não; `None` se
-/// não há como ligá-lo e desligá-lo (RunOnce não tem lista de aprovação).
-fn autorun_state(key: &str, cells: &[String]) -> Option<bool> {
-    key.split('|').nth(1).is_some_and(|list| !list.is_empty()).then(|| cells.get(1).is_some_and(|c| c == "Sim"))
-}
-
 /// Inverte a caixa de seleção da linha `index` da tela: faz o mesmo que
 /// "Ativar"/"Desativar" do menu, e a lista é relida em seguida, de modo que
 /// caixa, coluna "Ativo" e menu mostram sempre o mesmo estado.
@@ -1207,12 +1279,12 @@ fn toggle_autorun(hwnd: HWND, index: usize) {
             return None;
         }
         let row = window.table.row(index)?;
-        Some((row.key.clone(), autorun_state(&row.key, &row.cells)?))
+        Some((row.key.clone(), crate::autoruns::state(&row.key, &row.cells)?))
     })
     .flatten() else {
         return;
     };
-    match sections::set_autorun(&key, !enabled) {
+    match crate::autoruns::set(&key, !enabled) {
         Ok(()) => reload(),
         Err(error) => unsafe {
             MessageBoxW(Some(hwnd), PCWSTR(localized(&error).as_ptr()), w!("Explore your System"), MB_OK | MB_ICONWARNING);
@@ -1315,7 +1387,7 @@ pub(super) fn main_action(hwnd: HWND) {
             SECTION_TASKS | SECTION_WINDOWS => T_FRONT,
             SECTION_CONNECTIONS => T_GOTO,
             sections::NETWORK if pid_of(&row) != 0 => T_GOTO,
-            SECTION_USERS => T_MESSAGE,
+            SECTION_USERS if crate::accounts::is_session(&row.key) => T_MESSAGE,
             SECTION_WMI => T_OPEN,
             SECTION_COMPARISON if row.key == "back" => T_OPEN,
             SECTION_IMAGES if crate::extras::marked_image().is_some_and(|marked| marked != row.key) => T_IMAGE_COMPARE,
@@ -1459,7 +1531,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
                 }
-                SECTION_DRIVERS => {
+                // Os dispositivos, os filtros e os pacotes não se iniciam nem param.
+                SECTION_DRIVERS if crate::devices::is_service(&row.key) => {
                     add(T_START, "Iniciar driver", true);
                     add(T_STOP, "Parar driver…", true);
                     start_types(row.cells.get(1).map_or("", String::as_str), true);
@@ -1468,7 +1541,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 SECTION_MODULES => {
                     // Um submenu de ações por processo que carrega o módulo.
                     let pids: Vec<u32> = row.cells.get(3).map(|c| c.split(',').filter_map(|pid| pid.trim().parse().ok()).collect()).unwrap_or_default();
-                    for pid in pids {
+                    // Os primeiros: com todos, o menu de uma biblioteca comum não caberia na tela.
+                    for pid in pids.into_iter().take(12) {
                         let Some(target) = super::target_of(pid) else { continue };
                         if let Ok(sub) = CreatePopupMenu() {
                             super::fill_process_menu(sub, &target, MODULE_PROCESS + module_pids.len() * 1000, false);
@@ -1485,7 +1559,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 }
                 SECTION_AUTORUNS => {
                     // RunOnce não tem lista de aprovação: fica cinza.
-                    let state = autorun_state(&row.key, &row.cells);
+                    let state = crate::autoruns::state(&row.key, &row.cells);
                     let (can, enabled) = (state.is_some(), state == Some(true));
                     let (on, off) = if row.key.starts_with("task|") {
                         ("Ativar a tarefa", "Desativar a tarefa")
@@ -1497,30 +1571,33 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     add(T_ENABLE, on, can && !enabled);
                     add(T_DISABLE, off, can && enabled);
                     separator();
-                    use crate::actions::Autorun;
-                    let kind = crate::actions::autorun_kind(&row.key);
+                    use crate::autoruns::Origin;
+                    let kind = crate::autoruns::origin(&row.key);
                     // Extensões e pontos fixos (Winlogon, LSA…) são só de leitura.
-                    let editable = !matches!(kind, Autorun::Extension | Autorun::Fixed);
-                    add(T_AUTORUN_RUN, if kind == Autorun::Task { "Executar a tarefa agora" } else { "Executar agora" }, editable);
+                    let editable = !matches!(kind, Origin::Extension | Origin::Fixed | Origin::Store);
+                    add(T_AUTORUN_RUN, if kind == Origin::Task { "Executar a tarefa agora" } else { "Executar agora" }, editable);
                     let delete = match kind {
-                        Autorun::Task => "Excluir a tarefa…",
-                        Autorun::Folder => "Excluir o atalho (vai para a Lixeira)…",
+                        Origin::Task => "Excluir a tarefa…",
+                        Origin::Folder => "Excluir o atalho (vai para a Lixeira)…",
                         _ => "Excluir a entrada…",
                     };
                     add(T_AUTORUN_DELETE, delete, editable);
-                    add(T_REGEDIT, "Abrir no Editor do Registro", matches!(kind, Autorun::Registry | Autorun::Fixed));
+                    add(T_REGEDIT, "Abrir no Editor do Registro", crate::autoruns::registry_path(&row.key).is_some());
                     separator();
                 }
                 SECTION_UNINSTALLERS => {
-                    add(T_UNINSTALL, "Desinstalar…", true);
-                    add(T_UNINSTALL_MODIFY, "Modificar ou reparar…", !crate::actions::uninstall_value(&row.key, "ModifyPath").is_empty());
+                    // O que não diz como sair (os da Loja, componentes) fica só para ver.
+                    let listed = crate::programs::registry_path(&row.key).is_some();
+                    let cell = |column: usize| row.cells.get(column).is_some_and(|text| !text.trim().is_empty());
+                    add(T_UNINSTALL, "Desinstalar…", cell(crate::programs::CELL_COMMAND));
+                    add(T_UNINSTALL_MODIFY, "Modificar ou reparar…", !crate::programs::value(&row.key, "ModifyPath").is_empty());
                     separator();
-                    add(T_UNINSTALL_FOLDER, "Abrir a pasta de instalação", !crate::actions::uninstall_value(&row.key, "InstallLocation").trim().is_empty());
-                    add(T_REGEDIT, "Abrir no Editor do Registro", true);
-                    add(T_UNINSTALL_REMOVE, "Remover a entrada da lista…", true);
+                    add(T_UNINSTALL_FOLDER, "Abrir a pasta de instalação", cell(crate::programs::CELL_FOLDER));
+                    add(T_REGEDIT, "Abrir no Editor do Registro", listed);
+                    add(T_UNINSTALL_REMOVE, "Remover a entrada da lista…", listed);
                     separator();
                 }
-                SECTION_USERS => {
+                SECTION_USERS if crate::accounts::is_session(&row.key) => {
                     let other = row.key.parse::<u32>().is_ok_and(|session| session != sections::current_session());
                     add(T_MESSAGE, "Enviar mensagem…", true);
                     // Só faz sentido para a sessão de outro usuário.
@@ -1536,6 +1613,14 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                         check(s, T_SHADOW_CONTROL, "Controlar a sessão…", false, other);
                     });
                     separator();
+                    add(T_USER_ACCOUNTS, "Contas de usuário do Windows", true);
+                    separator();
+                }
+                SECTION_USERS => {
+                    let folder = crate::accounts::profile_folder(&row.key, &row.cells);
+                    if !folder.is_empty() {
+                        add(T_PROFILE_SIZE, "Medir o tamanho da pasta", !row.file.is_empty());
+                    }
                     add(T_USER_ACCOUNTS, "Contas de usuário do Windows", true);
                     separator();
                 }
@@ -1592,6 +1677,10 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         }
         if page == SECTION_HISTORY {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
+            separator();
+        }
+        if page == SECTION_CONNECTIONS {
+            check(menu, T_DELAY, crate::connections::DELAY_LABEL, crate::connections::measures_delay(), true);
             separator();
         }
         // A placa da linha, ou a escolhida no alto da página.
@@ -1684,6 +1773,9 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             Some(SECTION_GPU) => crate::gpu::invalidate(),
             Some(crate::sections::DISKS) => crate::disks::invalidate(),
             Some(crate::sections::NETWORK) => crate::network::invalidate(),
+            Some(SECTION_USERS) => crate::accounts::invalidate(),
+            Some(crate::sections::INFORMATION) => crate::information::invalidate(),
+            Some(crate::sections::SECURITY) => crate::security::invalidate(),
             Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
             _ => {}
         }
@@ -1720,6 +1812,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     if command == T_SENSORS_KERNEL {
         return crate::kernel::setup(hwnd);
     }
+    if command == T_DELAY {
+        let on = !crate::connections::measures_delay();
+        crate::connections::set_delay(on);
+        with_app(|app| app.set_option(crate::connections::DELAY_KEY, on));
+        return reload();
+    }
     if command == T_HISTORY_OPTIONS {
         return crate::options::open_page(crate::options::PAGE_HISTORY);
     }
@@ -1738,6 +1836,15 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         return crate::extras::cancel_image();
     }
     let Some(row) = selected() else { return };
+    // Nem toda linha dos Drivers é um serviço, nem toda linha dos Usuários é uma sessão.
+    let foreign = match command {
+        T_START | T_STOP | T_START_TYPE..=T_SERVICE_DELETE => row.section == SECTION_DRIVERS && !crate::devices::is_service(&row.key),
+        T_MESSAGE | T_CONNECT | T_SHADOW_VIEW | T_SHADOW_CONTROL | T_DISCONNECT | T_LOGOFF => row.section == SECTION_USERS && !crate::accounts::is_session(&row.key),
+        _ => false,
+    };
+    if foreign {
+        return;
+    }
     let confirm = |text: &str| unsafe {
         MessageBoxW(Some(hwnd), PCWSTR(localized(text).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES
     };
@@ -1768,7 +1875,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             // SW_HIDE; SW_SHOWNA mostra sem roubar o foco.
             let hide = crate::actions::is_visible(window);
             crate::actions::show_window(window, if hide { 0 } else { 8 });
-            sections::note_hidden(window, hide);
+            crate::windowlist::note_hidden(window, hide);
             reload();
         }
         c if (T_OPACITY..T_OPACITY + OPACITIES.len()).contains(&c) && matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
@@ -1826,8 +1933,11 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 .into_iter()
                 .filter(|(pid, ..)| process::modules(*pid).is_ok_and(|list| list.iter().any(|m| m.path.to_lowercase() == row.key)))
                 .collect();
+            let critical: Vec<&str> = users.iter().filter(|(pid, ..)| crate::procinfo::critical(*pid) == Some(true)).map(|(_, _, name)| name.as_str()).collect();
             // Biblioteca que quase tudo carrega: finalizar todos derrubaria o sistema.
-            if users.len() > 16 {
+            if !critical.is_empty() {
+                warn(&format!("{module} está carregado em processos essenciais para o Windows ({}): finalizar todos derrubaria o computador.\n\nFinalize um a um, pelos submenus de processo.", critical.join(", ")));
+            } else if users.len() > 16 {
                 warn(&format!(
                     "{module} está carregado em {} processos: é uma biblioteca de uso geral, e finalizar todos derrubaria o Windows.\n\nFinalize um a um, pelos submenus de processo.",
                     users.len()
@@ -1855,6 +1965,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         }
         T_HISTORY_CLEAR if row.section == SECTION_HISTORY => {
             with_app(|app| app.metrics.history.clear());
+            crate::journal::clear();
             reload();
         }
         T_COPY_PATH if !row.file.is_empty() => {
@@ -1884,59 +1995,51 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             });
         }
         T_ENABLE | T_DISABLE if row.section == SECTION_AUTORUNS => {
-            match sections::set_autorun(&row.key, command == T_ENABLE) {
+            match crate::autoruns::set(&row.key, command == T_ENABLE) {
                 Ok(()) => reload(),
                 Err(error) => warn(&error),
             }
         }
         T_AUTORUN_RUN if row.section == SECTION_AUTORUNS => {
-            use crate::actions::Autorun;
-            let (name, command_line) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(4).cloned().unwrap_or_default());
-            let result = match crate::actions::autorun_kind(&row.key) {
-                Autorun::Task => crate::actions::task_run(row.key.splitn(4, '|').nth(3).unwrap_or("")),
-                // O atalho em si, para valerem os parâmetros e a pasta dele.
-                Autorun::Folder => crate::actions::autorun_file(&row.key).ok_or_else(|| "A pasta Inicializar não foi encontrada.".to_string()).and_then(|file| crate::actions::open_path(&file)),
-                Autorun::Registry => sections::launch(&command_line),
-                Autorun::Extension | Autorun::Fixed => return,
-            };
-            match result {
+            let (name, command_line) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(crate::autoruns::CELL_COMMAND).cloned().unwrap_or_default());
+            match crate::autoruns::run(&row.key, &command_line) {
                 Ok(()) => reload(),
                 Err(error) => warn(&format!("Não foi possível executar \"{name}\".\n\n{error}")),
             }
         }
         T_AUTORUN_DELETE if row.section == SECTION_AUTORUNS => {
-            use crate::actions::Autorun;
+            use crate::autoruns::Origin;
             let name = row.cells.first().cloned().unwrap_or_default();
-            let question = match crate::actions::autorun_kind(&row.key) {
-                Autorun::Task => format!("Excluir a tarefa agendada \"{name}\"?\n\nNão há como desfazer. Para só impedir que rode, use Desativar."),
-                Autorun::Folder => format!("Tirar \"{name}\" da pasta Inicializar?\n\nO atalho vai para a Lixeira."),
-                Autorun::Registry => format!(
+            let question = match crate::autoruns::origin(&row.key) {
+                Origin::Task => format!("Excluir a tarefa agendada \"{name}\"?\n\nNão há como desfazer. Para só impedir que rode, use Desativar."),
+                Origin::Folder => format!("Tirar \"{name}\" da pasta Inicializar?\n\nO atalho vai para a Lixeira."),
+                Origin::Registry => format!(
                     "Excluir \"{name}\" da inicialização?\n\n{}\n\nO programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar.",
-                    row.cells.get(4).map_or("", String::as_str)
+                    row.cells.get(crate::autoruns::CELL_COMMAND).map_or("", String::as_str)
                 ),
-                Autorun::Extension | Autorun::Fixed => return,
+                Origin::Extension | Origin::Fixed | Origin::Store => return,
             };
             if confirm(&question) {
-                match crate::actions::autorun_delete(&row.key) {
+                match crate::autoruns::delete(&row.key) {
                     Ok(()) => reload(),
                     Err(error) => warn(&error),
                 }
             }
         }
         T_REGEDIT if matches!(row.section, SECTION_AUTORUNS | SECTION_UNINSTALLERS) => {
-            let path = if row.section == SECTION_AUTORUNS { crate::actions::autorun_registry_path(&row.key) } else { crate::actions::uninstall_registry_path(&row.key) };
-            if let Err(error) = crate::actions::regedit_jump(&path) {
+            let path = if row.section == SECTION_AUTORUNS { crate::autoruns::registry_path(&row.key) } else { crate::programs::registry_path(&row.key) };
+            if let Some(Err(error)) = path.map(|path| crate::actions::regedit_jump(&path)) {
                 warn(&error);
             }
         }
         T_UNINSTALL_FOLDER if row.section == SECTION_UNINSTALLERS => {
-            let folder = crate::actions::uninstall_value(&row.key, "InstallLocation");
+            let folder = crate::person::expand(row.cells.get(crate::programs::CELL_FOLDER).map_or("", String::as_str));
             if let Err(error) = crate::actions::open_path(folder.trim().trim_matches('"')) {
                 warn(&error);
             }
         }
         T_UNINSTALL_MODIFY if row.section == SECTION_UNINSTALLERS => {
-            let (product, modify) = (row.cells.first().cloned().unwrap_or_default(), crate::actions::uninstall_value(&row.key, "ModifyPath"));
+            let (product, modify) = (row.cells.first().cloned().unwrap_or_default(), crate::programs::value(&row.key, "ModifyPath"));
             if !modify.is_empty() && confirm(&format!("Abrir o instalador de \"{product}\" para modificar ou reparar?\n\n{modify}")) {
                 if let Err(error) = sections::launch(&modify) {
                     warn(&error);
@@ -1949,7 +2052,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 "Remover \"{product}\" da lista de programas instalados?\n\nO programa NÃO é desinstalado: só some da lista, e sem a entrada o Windows não sabe mais desinstalá-lo. Use para o que sobrou de um programa que já não existe."
             );
             if confirm(&question) {
-                match crate::actions::uninstall_remove(&row.key) {
+                match crate::programs::remove(&row.key) {
                     Ok(()) => reload(),
                     Err(error) => warn(&error),
                 }
@@ -1985,19 +2088,26 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             let (name, path) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(3).cloned().unwrap_or_default());
             let mut parts = row.key.split(':').map(|part| part.parse::<u64>().unwrap_or(0));
             let (pid, handle) = (parts.next().unwrap_or(0) as u32, parts.next().unwrap_or(0));
-            let question = format!(
-                "Fechar este arquivo dentro de {name} (PID {pid})?\n\n{path}\n\nO programa não é avisado: ele pode falhar ou perder dados que ainda não gravou."
-            );
+            let kind = row.key.splitn(3, ':').nth(2);
+            let question = if kind.is_some() {
+                format!("Fechar este objeto dentro de {name} (PID {pid})?\n\n{path}\n\nO programa não é avisado: ele pode falhar ou parar de responder.")
+            } else {
+                format!("Fechar este arquivo dentro de {name} (PID {pid})?\n\n{path}\n\nO programa não é avisado: ele pode falhar ou perder dados que ainda não gravou.")
+            };
             if handle != 0 && confirm(&question) {
                 // Só fecha se o identificador ainda aponta para o mesmo arquivo.
-                match crate::handles::close_handle_checked(pid, handle, &path) {
+                let closed = match kind {
+                    Some(kind) => crate::objects::close(pid, handle, kind, &path),
+                    None => crate::handles::close_handle_checked(pid, handle, &path),
+                };
+                match closed {
                     Ok(()) => reload(),
                     Err(error) => warn(&error),
                 }
             }
         }
-        T_UNINSTALL if row.section == SECTION_UNINSTALLERS => {
-            let (product, uninstaller) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(3).cloned().unwrap_or_default());
+        T_UNINSTALL if row.section == SECTION_UNINSTALLERS && row.cells.get(crate::programs::CELL_COMMAND).is_some_and(|text| !text.is_empty()) => {
+            let (product, uninstaller) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(crate::programs::CELL_COMMAND).cloned().unwrap_or_default());
             if confirm(&format!("Executar o desinstalador de \"{product}\"?\n\n{uninstaller}")) {
                 if let Err(error) = sections::launch(&uninstaller) {
                     warn(&error);
@@ -2022,6 +2132,10 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                     warn(&error);
                 }
             }
+        }
+        T_PROFILE_SIZE if row.section == SECTION_USERS => {
+            crate::accounts::measure(&crate::accounts::profile_folder(&row.key, &row.cells));
+            reload();
         }
         T_LOCK if row.section == SECTION_USERS => unsafe {
             if row.key.parse::<u32>().is_ok_and(|session| session == sections::current_session()) {
@@ -2060,7 +2174,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         }
         T_EXPLORE if !row.file.is_empty() => process::explore(&row.file),
         T_PROPERTIES if !row.file.is_empty() => process::properties(hwnd, &row.file),
-        T_WEB => process::web_search(row.cells.first().map_or("", String::as_str)),
+        T_WEB => process::web_search(sections::plain(row.cells.first().map_or("", String::as_str))),
         T_COPY => {
             let _ = process::copy_text(hwnd, &row.cells.iter().zip(SECTIONS[row.section].columns).map(|(cell, c)| c.show(cell)).collect::<Vec<_>>().join("\t"));
         }

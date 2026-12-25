@@ -14,14 +14,23 @@ extern crate alloc;
 
 mod actions;
 mod app;
+mod autoruns;
 mod cell;
 mod charts;
+mod com;
 mod config;
+mod connections;
+mod details;
 mod disks;
 mod draw;
+mod fetch;
+mod gpu;
 mod hardware;
+mod info;
+mod journal;
 mod limitbox;
 mod limits;
+mod media;
 mod network;
 mod notice;
 mod options;
@@ -30,10 +39,12 @@ mod reg;
 #[cfg(not(test))]
 mod rt;
 mod sensors;
+mod services;
 mod sys;
 mod text;
 mod tray;
 mod ui;
+mod users;
 mod win;
 mod window;
 
@@ -89,6 +100,10 @@ fn split(line: &str) -> Vec<String> {
 fn run() {
     let given = arguments();
     let has = |name: &str| given.iter().any(|a| a == name);
+    // Uma cópia que só pergunta ao driver de vídeo, e sai.
+    if given.iter().any(|a| a == gpu::PROBE) {
+        return gpu::run_probe();
+    }
     let file = given.iter().position(|a| a == "--config").and_then(|at| given.get(at + 1)).cloned();
     unsafe {
         SetErrorMode(0x8001); // sem "insira um disco na unidade A:"
@@ -113,6 +128,7 @@ fn run() {
     ui::class(window::CLASS, window::call, icon, 16);
     ui::class(window::CHART_CLASS, charts::call, 0, 0);
     ui::class(options::CLASS, options::call, icon, 16);
+    ui::class(details::CLASS, details::call, icon, 16);
     ui::class(limitbox::CLASS, limitbox::call, icon, 16);
     ui::class(limitbox::LIST_CLASS, limitbox::list_call, icon, 16);
     ui::class(notice::CLASS, notice::call, 0, 0);
@@ -156,6 +172,8 @@ fn run() {
     let notice = ui::window(notice::CLASS, "", 0x8000_0000, 0x88, none, owner, 0);
     with(|app| {
         (app.owner, app.popup, app.notice) = (owner, popup, notice);
+        // Do XP em diante: logon, bloqueio e troca de usuário, de todas as sessões.
+        unsafe { WTSRegisterSessionNotification(owner, 1) };
         app.read_sensors();
     });
     start_clock();
@@ -234,6 +252,8 @@ fn tick() {
         if sys::windows().nt || listed || app.ticks % 5 == 0 {
             app.sys.read_processes();
         }
+        let follow = app.config.on(connections::FOLLOW, false);
+        connections::follow(&mut app.sys, follow);
         app.read_sensors();
     });
     limitbox::tick();
@@ -268,6 +288,7 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             }
             0x113 => tick(),
             WM_SHOW => window::open(),
+            fetch::WM_READY => window::refresh(false),
             WM_TRAY => match l as u32 {
                 0x200 => tray::hover(),
                 // Um clique abre a janela; o direito, o menu.
@@ -281,6 +302,11 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
                 }
                 _ => {}
             },
+            // O que acontece com o computador, para o Histórico: o Windows avisa sozinho.
+            0x218 | 0x219 | 0x2B1 | 0x1E | 0x7E => {
+                note_system(message, w, l);
+                return (message == 0x218 || message == 0x219) as isize;
+            }
             0x16 if w != 0 => tray::remove(),
             _ if message == returned => {
                 // O Explorer reabriu com a bandeja vazia.
@@ -294,6 +320,54 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
 }
 
 use cell::Global;
+
+/// Anota suspensão, energia, sessão, unidades, hora e tela.
+fn note_system(message: u32, w: usize, l: isize) {
+    // A última volta da suspensão, que o 2000 e o XP avisam duas vezes, e a tomada.
+    static BEFORE: Global<(u32, u32)> = Global::new((0, 255));
+    let now = unsafe { GetTickCount() }.max(1);
+    let mains = || {
+        let mut status = [0u8; 12];
+        if unsafe { GetSystemPowerStatus(status.as_mut_ptr()) } != 0 { status[0] as u32 } else { 255 }
+    };
+    let text = match (message, w) {
+        (0x218, 4) => {
+            BEFORE.with(|before| *before = (0, mains()));
+            tr("Computador entrando em suspensão")
+        }
+        (0x218, 6 | 7 | 0x12) if BEFORE.with(|before| { let last = core::mem::replace(&mut before.0, now); last == 0 || now.wrapping_sub(last) > 60_000 }) => tr("Computador retomado da suspensão"),
+        // O mesmo aviso vem a cada ponto da carga: só interessa a tomada.
+        (0x218, 0x0A) if BEFORE.with(|before| { let on = mains(); on != 255 && core::mem::replace(&mut before.1, on) != on }) => tr("Mudança na alimentação (tomada / bateria)"),
+        (0x2B1, _) => {
+            let what = match w {
+                1 => "Sessão conectada ao console",
+                2 => "Sessão desconectada do console",
+                3 => "Sessão conectada por área de trabalho remota",
+                4 => "Sessão remota desconectada",
+                5 => "Logon de usuário",
+                6 => "Logoff de usuário",
+                7 => "Estação de trabalho bloqueada",
+                8 => "Estação de trabalho desbloqueada",
+                _ => return,
+            };
+            fill("{0} (sessão {1})", &[&tr(what), &l.to_string()])
+        }
+        // Só volumes: `DEV_BROADCAST_VOLUME`, com uma letra em cada bit.
+        (0x219, 0x8000 | 0x8004) if l != 0 => {
+            let fields = unsafe { core::slice::from_raw_parts(l as *const u32, 4) };
+            if fields[0] < 16 || fields[1] != 2 {
+                return;
+            }
+            let letters = (0..26u8).filter(|bit| fields[3] >> bit & 1 == 1).map(|bit| format!("{}:", (b'A' + bit) as char)).collect::<Vec<_>>().join(" ");
+            fill(if w == 0x8000 { "Unidade {0} conectada" } else { "Unidade {0} removida" }, &[&letters])
+        }
+        (0x1E, _) => tr("Hora do sistema alterada"),
+        (0x7E, _) => fill("Resolução da tela alterada para {0} × {1}", &[&(l & 0xFFFF).to_string(), &(l >> 16 & 0xFFFF).to_string()]),
+        _ => return,
+    };
+    let details = if (message, w) == (0x218, 0x0A) { tr(if mains() == 1 { "na tomada" } else { "na bateria" }) } else { String::new() };
+    with(|app| app.sys.note(sys::Event { what: "Sistema", name: text, details, ..Default::default() }));
+}
 
 fn hide_popup() {
     let popup = with(|app| app.popup).unwrap_or(0);

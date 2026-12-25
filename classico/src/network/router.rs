@@ -83,13 +83,15 @@ fn place(ip: u32, port: u16) -> [u8; 16] {
     out
 }
 
+/// Um pacote pode se perder.
+const TWICE: u32 = 2;
+
 /// Pergunta por UDP e espera a resposta, que só vale se vier do próprio roteador.
-fn ask(router: u32, port: u16, question: &[u8], good: impl Fn(&[u8]) -> bool) -> Option<Vec<u8>> {
+fn ask(router: u32, port: u16, question: &[u8], tries: u32, good: impl Fn(&[u8]) -> bool) -> Option<Vec<u8>> {
     let socket = Socket::new(2)?;
     let to = place(router, port);
     let mut buffer = vec![0u8; 2048];
-    // Um pacote pode se perder: duas tentativas.
-    for _ in 0..2 {
+    for _ in 0..tries {
         unsafe { sendto(socket.0, question.as_ptr(), question.len() as i32, 0, to.as_ptr(), 16) };
         while socket.ready(500) {
             let (mut from, mut room) = ([0u8; 16], 16);
@@ -188,7 +190,7 @@ fn gateway(router: u32) -> Vec<Found> {
     let upnp = "Conversa com programas (UPnP)";
     let place = [1, 2].iter().find_map(|version| {
         let search = format!("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 1\r\nST: urn:schemas-upnp-org:device:InternetGatewayDevice:{version}\r\n\r\n");
-        let reply = ask(router, 1900, search.as_bytes(), |reply| reply.starts_with(b"HTTP/1.1 200"))?;
+        let reply = ask(router, 1900, search.as_bytes(), TWICE, |reply| reply.starts_with(b"HTTP/1.1 200"))?;
         let reply = String::from_utf8_lossy(&reply).to_string();
         let url = reply.lines().find_map(|l| l.split_once(':').filter(|(name, _)| name.eq_ignore_ascii_case("location")).map(|(_, url)| url.trim().to_string()))?;
         own_address(&url, router)
@@ -248,6 +250,32 @@ fn public_address(reply: &[u8]) -> Option<(u32, u32)> {
     good.then(|| (u32_at(reply, 8), u32::from_be(u32_at(reply, 4))))
 }
 
+/// A pergunta "quem cuida da raiz?" (o nome vazio, tipo NS): todo servidor DNS sabe, e
+/// nenhum nome de ninguém sai daqui.
+const ROOT: [u8; 17] = [0x45, 0x79, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1];
+
+/// É a resposta àquela pergunta, e sem recusa?
+fn resolved(reply: &[u8]) -> bool {
+    reply.len() >= 12 && reply[..2] == ROOT[..2] && reply[2] & 0x80 != 0 && reply[3] & 15 == 0
+}
+
+/// Em quantos décimos de milissegundo um servidor DNS responde a um nome. Uma pergunta só: a
+/// espera por uma que se perdeu não entra na conta.
+pub fn resolve(server: u32) -> Option<u32> {
+    let (mut about, mut from, mut to, mut second) = ([0u8; 512], 0u64, 0u64, 0u64);
+    if unsafe { WSAStartup(0x0101, about.as_mut_ptr()) } != 0 {
+        return None;
+    }
+    unsafe { QueryPerformanceCounter(&mut from) };
+    let good = ask(server, 53, &ROOT, 1, resolved).is_some();
+    unsafe {
+        QueryPerformanceCounter(&mut to);
+        QueryPerformanceFrequency(&mut second);
+        WSACleanup();
+    }
+    (good && second > 0).then(|| (to.saturating_sub(from) * 10_000 / second) as u32)
+}
+
 pub fn sheet(router: u32) -> Vec<Found> {
     let mut about = [0u8; 512];
     if unsafe { WSAStartup(0x0101, about.as_mut_ptr()) } != 0 {
@@ -256,7 +284,7 @@ pub fn sheet(router: u32) -> Vec<Found> {
     let mut out = gateway(router);
     // Quem não fala UPnP pode falar NAT-PMP, bem mais simples.
     if !out.iter().any(|l| l.name == "Endereço na Internet" && l.value != Own(String::new()))
-        && let Some((public, age)) = ask(router, 5351, &[0, 0], |reply| public_address(reply).is_some()).and_then(|reply| public_address(&reply))
+        && let Some((public, age)) = ask(router, 5351, &[0, 0], TWICE, |reply| public_address(reply).is_some()).and_then(|reply| public_address(&reply))
     {
         out.push(found("Endereço na Internet", Own(dotted(public)), range(public)));
         out.push(Found { own_note: "NAT-PMP".to_string(), ..found("Tabela de portas em pé há", Seconds(age as u64), "") });
@@ -268,6 +296,16 @@ pub fn sheet(router: u32) -> Vec<Found> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_resposta_de_um_nome() {
+        let mut reply = ROOT.to_vec();
+        assert!(!resolved(&reply));
+        reply[2] = 0x81;
+        assert!(resolved(&reply));
+        reply[3] = 0x82;
+        assert!(!resolved(&reply) && !resolved(&reply[..11]) && !resolved(&[]));
+    }
 
     #[test]
     fn so_o_proprio_roteador() {

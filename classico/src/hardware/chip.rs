@@ -117,6 +117,11 @@ pub fn read(id: Reader) -> Cpu {
     let sizes = leaf(0x8000_0008, 0);
     let threads = if bit(one[3], 28) { one[1] >> 16 & 0xFF } else { 1 };
     let cores = if signature == 0 { 0 } else if intel { (leaf(4, 0)[0] >> 26) + 1 } else { (sizes[2] & 0xFF) + 1 };
+    // Do Nehalem em diante aquelas duas contam os lugares reservados, e não os que existem:
+    // um de quatro núcleos dizia oito. A folha dos níveis conta os de verdade.
+    let (inner, outer) = (leaf(0xB, 0), leaf(0xB, 1));
+    let (siblings, all) = (inner[1] & 0xFFFF, outer[1] & 0xFFFF);
+    let (cores, threads) = if inner[2] >> 8 & 0xFF == 1 && outer[2] >> 8 & 0xFF == 2 && siblings > 0 && all >= siblings { (all / siblings, all) } else { (cores, threads) };
     Cpu {
         vendor,
         brand: letters(&[leaf(0x8000_0002, 0), leaf(0x8000_0003, 0), leaf(0x8000_0004, 0)].concat()),
@@ -342,6 +347,30 @@ pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
     })
 }
 
+/// O nome que o fabricante dá a uma revisão, nos documentos de correções dele. O mesmo
+/// número pode ser de duas (metade do cache, por exemplo). Fora da lista, nada.
+pub fn stepping(cpu: &Cpu) -> &'static str {
+    const INTEL: [(u32, &str); 62] = [
+        (0x611, "B0"), (0x612, "C0"), (0x616, "sA0"), (0x617, "sA1"), (0x619, "sB1"),
+        (0x633, "C0"), (0x634, "C1"), (0x650, "dA0"), (0x651, "dA1"), (0x652, "dB0"), (0x653, "dB1"), (0x660, "mA0"), (0x665, "mB0"),
+        (0x672, "kB0"), (0x673, "kC0"), (0x681, "cA2"), (0x683, "cB0"), (0x686, "cC0"), (0x68A, "cD0"), (0x6B1, "tA1"), (0x6B4, "tB1"),
+        (0x695, "B1"), (0x6D6, "B1"), (0x6D8, "C0"), (0x6E8, "C0"), (0x6EC, "D0"),
+        (0x6F2, "L2"), (0x6F6, "B2"), (0x6F7, "B3"), (0x6FA, "E1"), (0x6FB, "G0"), (0x6FD, "M0"), (0x1_0661, "A1"),
+        (0x1_0676, "C0 / M0"), (0x1_0677, "C1 / M1"), (0x1_067A, "E0 / R0"), (0x1_06C2, "C0"), (0xF4A, "R0"),
+        (0x1_06A4, "C0"), (0x1_06A5, "D0"), (0x1_06E5, "B1"), (0x2_0652, "C2"), (0x2_0655, "K0"), (0x2_06C2, "B1"), (0x2_06D6, "C1"), (0x2_06D7, "C2"),
+        (0xF07, "B2"), (0xF0A, "C1"), (0xF12, "D0"), (0xF13, "E0"), (0xF24, "B0"), (0xF27, "C1"), (0xF29, "D1"), (0xF25, "M0"),
+        (0xF33, "C0"), (0xF34, "D0"), (0xF41, "E0"), (0xF43, "N0"), (0xF49, "G1"), (0xF62, "B1"), (0xF64, "C1"), (0xF65, "D0"),
+    ];
+    const AMD: [(u32, &str); 4] = [(0x10_0F22, "B2"), (0x10_0F23, "B3"), (0x10_0F42, "C2"), (0x10_0F43, "C3")];
+    let list: &[(u32, &str)] = match cpu.vendor.as_str() {
+        "GenuineIntel" => &INTEL,
+        "AuthenticAMD" => &AMD,
+        _ => &[],
+    };
+    // Os bits do tipo (um OverDrive, por exemplo) não mudam a revisão.
+    list.iter().find(|(signature, _)| *signature == cpu.signature & !0x3000).map_or("", |(_, name)| name)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -384,6 +413,29 @@ mod tests {
         assert_eq!(cpu.caches.iter().map(|c| (c.level, c.size >> 10, c.ways)).collect::<Vec<_>>(), [(1, 64, 2), (1, 64, 2), (2, 512, 16)]);
         assert_eq!((cpu.address, cpu.cores), ((34, 32), 1));
         assert!(cpu.instructions.contains(&"3DNow!+"));
+    }
+
+    /// Um de quatro núcleos sem Hyper-Threading, que reserva lugar para dezesseis; e o irmão com ele.
+    #[test]
+    fn nucleos_de_verdade() {
+        for (siblings, all) in [(1, 4), (2, 8)] {
+            let cpu = read(&|leaf, sub| match (leaf, sub) {
+                (0, _) => [13, 0x756E_6547, 0x6C65_746E, 0x4965_6E69],
+                (1, _) => [0x2_06A7, 16 << 16, 0, 1 << 28],
+                (4, 0) => [0x1C00_4121, 7 << 22 | 63, 63, 0],
+                (0xB, 0) => [1, siblings, 0x100, 0],
+                (0xB, 1) => [4, all, 0x201, 0],
+                _ => [0; 4],
+            });
+            assert_eq!((cpu.cores, cpu.threads, design(&cpu).map(|d| d.0)), (4, all, Some("Sandy Bridge")));
+        }
+    }
+
+    #[test]
+    fn nomes_das_revisoes() {
+        let of = |vendor: &str, signature: u32| stepping(&Cpu { vendor: vendor.into(), signature, ..Default::default() });
+        assert_eq!([of("GenuineIntel", 0x673), of("GenuineIntel", 0x1633), of("GenuineIntel", 0xF29), of("AuthenticAMD", 0x10_0F23)], ["kC0", "C0", "D1", "B3"]);
+        assert_eq!([of("GenuineIntel", 0x480), of("CyrixInstead", 0x673), of("", 0)], [""; 3]);
     }
 
     #[test]

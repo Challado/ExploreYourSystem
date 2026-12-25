@@ -6,7 +6,7 @@
 //! oferece (`\\.\PhysicalDrive0` no NT, `\\.\SMARTVSD` no 98 e no Me): só
 //! leitura, uma vez por minuto com a página aberta e a cada cinco sem ela.
 
-mod board;
+pub mod board;
 mod power;
 
 use alloc::format;
@@ -15,7 +15,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use crate::config::{Config, open};
-use crate::disks::{Load, Rates, descriptor, read_load};
+use crate::disks::{Load, OLDEST, Rates, about, read_load};
 use crate::hardware::Clock;
 use crate::limits::{self, Alert, Guard, Limit, Unit};
 use crate::pages::{Cell, Node, Row, Target, drives, swapped};
@@ -72,13 +72,27 @@ pub struct Reading {
     pub disk_heat: bool,
 }
 
+struct Seen {
+    key: String,
+    low: i64,
+    high: i64,
+    sum: i64,
+    count: i64,
+}
+
 pub struct Sensors {
     disks: Vec<Disk>,
     read_at: Option<u32>,
     /// As medidas de agora e os limites de cada uma.
     readings: Vec<(Reading, Vec<Limit>)>,
-    /// Menor e maior valor de cada leitura.
-    range: Vec<(String, i64, i64)>,
+    /// Menor e maior valor de cada leitura, a soma de todas e quantas foram.
+    range: Vec<Seen>,
+    /// A energia que saiu de cada bateria, em miliwatts vezes milésimos de segundo, e quando
+    /// se contou.
+    spent: Vec<(String, u64, u32)>,
+    /// O sinal e a velocidade do rádio de cada placa sem fio, pelo número dela.
+    radios: Vec<(u32, i32, u64)>,
+    radio_at: Option<u32>,
     pub guard: Guard,
     /// Discos de que já se avisou que vão falhar.
     told: Vec<String>,
@@ -92,7 +106,7 @@ pub struct Sensors {
     batteries: Vec<String>,
     sought_at: Option<u32>,
     inner: Vec<Vec<power::Measure>>,
-    zones: Vec<(String, i64, Option<i64>)>,
+    zones: Vec<power::Zone>,
     /// Este Windows responde pelas zonas? Quem nunca respondeu só volta a ser
     /// perguntado de minuto em minuto.
     power_at: Option<u32>,
@@ -184,18 +198,18 @@ fn read_disks() -> Vec<Disk> {
         let identity = ask_disk(device, drive, 0xEC, 0, 1);
         let data = ask_disk(device, drive, 0xB0, 0xD0, 1);
         let thresholds = ask_disk(device, drive, 0xB0, 0xD1, 1);
-        let about = nt.then(|| descriptor(device)).flatten();
+        let about = nt.then(|| self::about(device)).flatten();
         unsafe { CloseHandle(device) };
         if let (Some(identity), Some(data)) = (identity, data) {
             let name = swapped(&identity, 27..47);
             let readings = attributes(&data);
             let worrying = readings.iter().filter(|(name, value, _)| WORRYING.contains(name) && *value > 0).map(|(name, ..)| tr(name)).collect();
             let failing = thresholds.map(|limits| passed(&data, &limits)).unwrap_or_default();
-            disks.push(Disk { drive, smart: true, key: format!("{name} {}", swapped(&identity, 10..20)).trim().to_string(), name, readings, life: life(&data), failing, worrying });
+            disks.push(Disk { drive, smart: true, key: format!("{name} {}", swapped(&identity, 10..20)).trim().to_string(), name, readings, life: if solid(&identity, &data) { life(&data) } else { None }, failing, worrying });
         } else if nt && read_load(drive).is_some() {
             // SCSI, USB e os que não respondem ao SMART: só a carga.
-            let (name, _, serial, _) = about.unwrap_or_default();
-            let name = if name.is_empty() { tr("Disco sem nome") } else { name };
+            let about = about.unwrap_or_default();
+            let (name, serial) = (if about.name.is_empty() { tr("Disco sem nome") } else { about.name }, about.serial);
             disks.push(Disk { drive, smart: false, key: format!("{name} {serial}").trim().to_string(), name, readings: Vec::new(), life: None, failing: Vec::new(), worrying: Vec::new() });
         }
     }
@@ -210,11 +224,21 @@ fn read_disks() -> Vec<Disk> {
     disks
 }
 
+/// Memória flash? Os primeiros não diziam a rotação: valem se também não contam nada de
+/// motor nem de cabeça. Nos discos de pratos, os números do desgaste são outra coisa.
+pub fn solid(identity: &[u8], data: &[u8]) -> bool {
+    match u16_at(identity, 434) {
+        1 => true,
+        0 => !entries(data).any(|a| matches!(a[0], 3 | 7 | 10)),
+        _ => false,
+    }
+}
+
 /// A nota do atributo que conta o desgaste: quanto da vida ainda resta.
-fn life(data: &[u8]) -> Option<(i64, String)> {
-    let (id, note) = [231, 233, 177].into_iter().find_map(|id| entries(data).find(|a| a[0] == id && (1..=100).contains(&a[3])).map(|a| (id, a[3])))?;
+pub fn life(data: &[u8]) -> Option<(i64, String)> {
+    let (id, note) = [231, 202, 233, 177, 169, 173].into_iter().find_map(|id| entries(data).find(|a| a[0] == id && (1..=100).contains(&a[3])).map(|a| (id, a[3])))?;
     let name = match id {
-        231 => "Vida restante",
+        231 | 202 | 169 => "Vida restante",
         233 => "Indicador de desgaste",
         _ => "Desgaste das células",
     };
@@ -246,7 +270,12 @@ fn attributes(data: &[u8]) -> Vec<(&'static str, i64, Unit)> {
             let (_, raw) = found.iter().find(|(found, _)| found == id)?;
             // Os bytes de cima da temperatura trazem a menor e a maior já vistas.
             let value = if *unit == Unit::Celsius { raw & 0xFF } else { *raw };
-            (*unit != Unit::Celsius || (1..=100).contains(&value)).then_some((*name, value, *unit))
+            let fits = match unit {
+                Unit::Celsius => (1..=100).contains(&value),
+                Unit::Hours => value as u64 <= OLDEST,
+                _ => true,
+            };
+            fits.then_some((*name, value, *unit))
         })
         .collect()
 }
@@ -271,6 +300,9 @@ impl Sensors {
             read_at: None,
             readings: Vec::new(),
             range: Vec::new(),
+            spent: Vec::new(),
+            radios: Vec::new(),
+            radio_at: None,
             guard: Guard::new(),
             told: Vec::new(),
             loads: Vec::new(),
@@ -321,7 +353,13 @@ impl Sensors {
                 if seek || !self.zones.is_empty() {
                     self.zones = power::zones();
                 }
+                self.count_energy(now);
             }
+        }
+        // Sem placa sem fio da última vez, só se procura de minuto em minuto.
+        if windows.nt && due(self.radio_at, if self.radios.is_empty() { EVERY_MS } else { POWER_MS }) {
+            self.radio_at = Some(now);
+            self.radios = crate::network::signals(&crate::network::wired());
         }
         if !windows.nt && !config.on(DIRECT, false) {
             (self.chip, self.board) = (None, board::Measures::default());
@@ -334,6 +372,23 @@ impl Sensors {
                         self.spun.push(*connector);
                     }
                 }
+            }
+        }
+    }
+
+    /// Soma o que cada bateria entregou desde a última vez.
+    fn count_energy(&mut self, now: u32) {
+        for (i, measures) in self.inner.iter().enumerate() {
+            let group = if self.inner.len() == 1 { "battery".to_string() } else { format!("battery{}", i + 1) };
+            let Some((_, power, _, flow)) = measures.iter().find(|(name, ..)| *name == "Taxa de carga ou descarga") else { continue };
+            let power = if *flow == tr("descarregando") { *power as u64 } else { 0 };
+            match self.spent.iter_mut().find(|(key, ..)| *key == group) {
+                Some((_, sum, at)) => {
+                    // Um vão longo (suspensão) não é consumo.
+                    *sum += power * now.wrapping_sub(*at).min(3 * POWER_MS) as u64;
+                    *at = now;
+                }
+                None => self.spent.push((group, 0, now)),
             }
         }
     }
@@ -361,9 +416,9 @@ impl Sensors {
         }
         self.readings = self.measure(sys, config.on("net.bits", false)).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
         for (reading, limits) in &self.readings {
-            match self.range.iter_mut().find(|(key, ..)| *key == reading.key) {
-                Some((_, low, high)) => (*low, *high) = ((*low).min(reading.value), (*high).max(reading.value)),
-                None => self.range.push((reading.key.clone(), reading.value, reading.value)),
+            match self.range.iter_mut().find(|seen| seen.key == reading.key) {
+                Some(seen) => (seen.low, seen.high, seen.sum, seen.count) = (seen.low.min(reading.value), seen.high.max(reading.value), seen.sum.saturating_add(reading.value), seen.count + 1),
+                None => self.range.push(Seen { key: reading.key.clone(), low: reading.value, high: reading.value, sum: reading.value, count: 1 }),
             }
             for limit in limits {
                 if self.guard.crossed(&reading.key, *limit, reading.unit, reading.value, now) {
@@ -398,6 +453,11 @@ impl Sensors {
         if let Some((mhz, detail)) = &self.clocked {
             add("Frequência", tr("Frequência"), *mhz as i64, Unit::Megahertz, detail.clone());
         }
+        for (name, count) in [("Trocas de contexto por segundo", sys.pace.switches), ("Chamadas ao sistema por segundo", sys.pace.calls), ("Interrupções por segundo", sys.pace.interrupts)] {
+            if let Some(count) = count {
+                add(name, tr(name), count as i64, Unit::Count, String::new());
+            }
+        }
 
         let device = root_name("memory");
         for (name, used, total) in [("RAM usada", sys.ram_used_k, sys.ram_total_k), ("Swap usada", sys.swap_used_k, sys.swap_total_k)] {
@@ -406,6 +466,16 @@ impl Sensors {
         }
         if let Some(faults) = sys.faults {
             push("memory", "memory", &device, "Páginas buscadas por segundo", tr("Páginas buscadas por segundo"), faults as i64, Unit::Count, tr("pedaços de memória que não estavam à mão, da RAM ou do disco"));
+        }
+        for (name, count) in [("Páginas lidas do disco por segundo", sys.pace.page_in), ("Páginas gravadas no disco por segundo", sys.pace.page_out), ("Páginas descartadas por segundo", sys.pace.dropped)] {
+            if let Some(count) = count {
+                push("memory", "memory", &device, name, tr(name), count as i64, Unit::Count, String::new());
+            }
+        }
+        if let Some(shares) = sys.shares {
+            for (name, amount) in [("Memória comprometida", shares.commit), ("Pool paginado", shares.paged), ("Pool não paginado", shares.nonpaged), ("Cache de arquivos", shares.cache)] {
+                push("memory", "memory", &device, name, tr(name), amount as i64, Unit::Kilobytes, String::new());
+            }
         }
 
         let device = root_name("board");
@@ -427,6 +497,9 @@ impl Sensors {
             let (group, name) = if self.inner.len() == 1 { ("battery".to_string(), device.clone()) } else { (format!("battery{number}"), fill("Bateria {0}", &[&number])) };
             for (label, value, unit, detail) in measures {
                 push("battery", &group, &name, label, tr(label), *value, *unit, detail.clone());
+            }
+            if let Some((_, sum, _)) = self.spent.iter().find(|(key, ..)| *key == group) {
+                push("battery", &group, &name, "Energia gasta", tr("Energia gasta"), (sum / 3_600_000) as i64, Unit::Energy, tr("o que saiu da bateria desde que o programa abriu"));
             }
         }
 
@@ -487,6 +560,12 @@ impl Sensors {
                 let used = (card.down_rate.max(card.up_rate) * 8000 / card.speed as u64).min(1000);
                 add("Uso da placa", used as i64, Unit::PerMille, fill("do enlace de {0}", &[&link(card.speed)]));
             }
+            if let Some((_, signal, speed)) = self.radios.iter().find(|(index, ..)| *index == card.index) {
+                add("Força do sinal", *signal as i64, Unit::Signal, tr("-50 é ótimo; abaixo de -75 começa a falhar"));
+                if *speed > 0 {
+                    add("Velocidade do rádio", *speed as i64 / 8, Unit::Traffic(true), String::new());
+                }
+            }
             add("Pacotes com erro", card.errors.iter().map(|count| *count as i64).sum(), Unit::Count, tr("desde que o Windows ligou a placa"));
             add("Pacotes descartados", card.discards.iter().map(|count| *count as i64).sum(), Unit::Count, tr("desde que o Windows ligou a placa"));
         }
@@ -503,9 +582,8 @@ impl Sensors {
     /// O que se sabe da placa-mãe: o chip dela, no 95, 98 e Me; as zonas, no 2000 e no XP.
     fn on_board(&self) -> Vec<(String, i64, Unit, String)> {
         let mut out = Vec::new();
-        for (name, celsius, critical) in &self.zones {
-            let detail = critical.map_or(String::new(), |critical| fill("a placa desliga o computador aos {0}", &[&Unit::Celsius.text(critical)]));
-            out.push((format!("Zona {name}"), *celsius, Unit::Celsius, detail));
+        for zone in &self.zones {
+            out.push((format!("Zona {}", zone.name), zone.celsius, Unit::Celsius, zone.detail()));
         }
         let chip = self.chip.flatten().map_or("", |chip| chip.name);
         for (name, celsius) in &self.board.heats {
@@ -591,13 +669,14 @@ impl Sensors {
 
     fn group(&self, group: &str, rows: &mut Vec<Row>) {
         for (reading, limits) in self.readings.iter().filter(|(reading, _)| reading.group == group) {
-            let (low, high) = self.range.iter().find(|(key, ..)| *key == reading.key).map_or((reading.value, reading.value), |(_, low, high)| (*low, *high));
+            let seen = self.range.iter().find(|seen| seen.key == reading.key);
+            let [low, middle, high] = seen.map_or([reading.value; 3], |seen| [seen.low, seen.sum / seen.count, seen.high]);
             let cell = |value: i64| Cell { text: reading.unit.text(value), number: Some(value) };
             let now = reading.unit.tenths(reading.value);
             let out = if limits.iter().any(|limit| limit.passed(now)) { tr("fora do limite") } else { String::new() };
             let detail = [out.as_str(), &reading.detail].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
             let own = Cell { text: limits_text(reading.unit, limits), number: limits.first().map(|limit| limit.tenths) };
-            let cells = vec![Cell { text: reading.label.clone(), number: None }, cell(reading.value), cell(low), cell(high), own, Cell { text: detail, number: None }];
+            let cells = vec![Cell { text: reading.label.clone(), number: None }, cell(reading.value), cell(low), cell(middle), cell(high), own, Cell { text: detail, number: None }];
             rows.push(Row { key: reading.key.clone(), parent: Some(group.to_string()), cells, target: Target::Sensor(reading.key.clone()), ..Row::default() });
         }
     }
@@ -641,7 +720,7 @@ fn number(value: u32) -> String {
 
 /// Uma linha sem números: um grupo, um estado ou o que falta.
 fn line(key: &str, parent: Option<&str>, name: String, now: String, detail: String) -> Row {
-    let cells = [name, now, String::new(), String::new(), String::new(), detail].into_iter().map(|text| Cell { text, number: None }).collect();
+    let cells = [name, now, String::new(), String::new(), String::new(), String::new(), detail].into_iter().map(|text| Cell { text, number: None }).collect();
     Row { key: key.to_string(), parent: parent.map(str::to_string), cells, ..Row::default() }
 }
 
@@ -733,8 +812,8 @@ mod tests {
         assert!(sensors.update(&sys, &config, false).is_empty());
         let rows = sensors.rows();
         let ram = rows.iter().find(|row| row.key == "memory|RAM usada").unwrap();
-        assert!(ram.cells[4].text.contains("90 MB") && ram.cells[4].text.contains("200 MB"), "{}", ram.cells[4].text);
-        assert!(ram.cells[5].text.starts_with("fora do limite"));
+        assert!(ram.cells[5].text.contains("90 MB") && ram.cells[5].text.contains("200 MB"), "{}", ram.cells[5].text);
+        assert!(ram.cells[6].text.starts_with("fora do limite"));
     }
 
     /// Tudo o que se mede, com valores inventados: chaves únicas, ramos em ordem e o
@@ -753,7 +832,7 @@ mod tests {
         let after = Load { tick: 2000, at: 20_000_000, idle: 12_500_000, read: 4 << 20, count: [50, 0], time: [2_500_000, 0], queue: 2, ..Default::default() };
         sensors.loads = vec![(200, after, Some(after.since(&before)))];
         sensors.inner = vec![vec![("Tensão", 12_140, Unit::Voltage, String::new())], vec![("Taxa de carga ou descarga", 22_250, Unit::Power, String::new())]];
-        sensors.zones = vec![("THM0".to_string(), 55, Some(100))];
+        sensors.zones = vec![power::Zone { name: "THM0".to_string(), celsius: 55, critical: Some(100), ..Default::default() }];
         sensors.board = board::Measures { heats: vec![("Entrada 2".to_string(), 45)], fans: vec![(1, 0), (2, 0)], volts: vec![("Tensão da entrada 2".to_string(), 3296, false)] };
         sensors.spun = vec![1];
         let list = sensors.measure(&sys, true);

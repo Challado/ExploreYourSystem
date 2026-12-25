@@ -39,10 +39,13 @@ const TIMER: usize = 1;
 const LEVELS: [(&str, i32); 7] =
     [("Tempo crítico", 15), ("Mais alta", 2), ("Acima do normal", 1), ("Normal", 0), ("Abaixo do normal", -1), ("Mais baixa", -2), ("Ociosa", -15)];
 
+/// Perguntas sobre a thread, só pelo menu.
+const ID_STACK: usize = 40;
+const ID_CHAIN: usize = 41;
 /// O texto com o estado do rastreamento de processadores.
 const ID_TRACE: usize = 15;
 
-const COLUMNS: [(&str, i32, bool); 8] = [
+const COLUMNS: [(&str, i32, bool); 20] = [
     ("TID", 70, true),
     ("CPU (%)", 76, true),
     ("Tempo de CPU", 96, true),
@@ -51,13 +54,72 @@ const COLUMNS: [(&str, i32, bool); 8] = [
     ("Processador ideal", 110, true),
     ("Processador atual", 130, false),
     ("Início", 230, false),
+    ("Nome", 150, false),
+    ("Estado", 90, false),
+    ("Motivo da espera", 190, false),
+    ("Trocas de contexto", 120, true),
+    ("Criada em", 140, false),
+    ("Tempo privilegiado", 110, true),
+    ("Tempo do usuário", 110, true),
+    ("Serviço", 120, false),
+    ("E/S pendente", 90, false),
+    ("Prioridade de E/S", 110, false),
+    ("Prioridade de memória", 130, false),
+    ("Essencial para o Windows", 150, false),
 ];
 
 /// Onde ficam gravadas as larguras e a ordenação.
 const KEY: &str = "threads";
 
+/// O que a thread está fazendo (KTHREAD_STATE).
+fn state_text(state: u32) -> &'static str {
+    match state {
+        0 => "Começando",
+        1 | 7 => "Pronta",
+        2 => "Executando",
+        3 => "Escolhida para rodar",
+        4 => "Encerrada",
+        5 | 8 | 9 => "Esperando",
+        6 => "Voltando à memória",
+        _ => "",
+    }
+}
+
+/// Por que ela espera (KWAIT_REASON, wdm.h). Os do 7 ao 13 são os mesmos do 0 ao 6.
+fn wait_text(state: u32, reason: u32) -> &'static str {
+    if !matches!(state, 5 | 8 | 9) {
+        return "";
+    }
+    match reason {
+        0 | 7 => "O kernel ou um driver",
+        1 | 8 => "Uma página livre de memória",
+        2 | 9 => "Uma página vinda do disco",
+        3 | 10 => "Memória do kernel",
+        4 | 11 => "O tempo de uma pausa",
+        5 | 12 => "Suspensa",
+        6 | 13 => "Um objeto ou uma mensagem",
+        15 => "Trabalho numa fila",
+        16 => "Um pedido de outro processo",
+        17 => "A resposta de outro processo",
+        18 => "Memória virtual",
+        19 => "Uma página a gravar no disco",
+        21 => "Uma trava do programa",
+        22 => "O fim dela mesma",
+        23 => "O processo voltar à memória",
+        24 => "O limite de uso do processador",
+        26 | 27 | 28 | 29 | 34 | 35 | 36 => "Uma trava do kernel",
+        30..=33 | 38 => "A vez no processador",
+        37 => "Um aviso de outra thread",
+        39 => "Uma falha de memória",
+        _ => "Outro motivo",
+    }
+}
+
+/// O que se sabe de uma thread além do que ela mesma informa.
+type Known<'a> = (&'a HashMap<u32, crate::metrics::ThreadCount>, &'a HashMap<u32, String>);
+
 /// A ordem das linhas na coluna escolhida; `used` é a CPU de agora.
-fn compare(a: &(Thread, f64), b: &(Thread, f64), column: usize, now: &dyn Fn(u32) -> Option<u32>, start: &dyn Fn(usize) -> String) -> std::cmp::Ordering {
+fn compare(a: &(Thread, f64), b: &(Thread, f64), column: usize, known: Known, now: &dyn Fn(u32) -> Option<u32>, start: &dyn Fn(usize) -> String) -> std::cmp::Ordering {
     let ((a, a_used), (b, b_used)) = (a, b);
     match column {
         0 => a.id.cmp(&b.id),
@@ -67,6 +129,24 @@ fn compare(a: &(Thread, f64), b: &(Thread, f64), column: usize, now: &dyn Fn(u32
         4 => a.base_priority.cmp(&b.base_priority),
         5 => a.ideal.cmp(&b.ideal),
         6 => now(a.id).cmp(&now(b.id)),
+        8 => a.name.cmp(&b.name),
+        9..=14 => {
+            let of = |id: u32| known.0.get(&id).copied().unwrap_or_default();
+            let (a, b) = (of(a.id), of(b.id));
+            match column {
+                9 => state_text(a.state).cmp(state_text(b.state)),
+                10 => wait_text(a.state, a.wait).cmp(wait_text(b.state, b.wait)),
+                11 => a.switches.cmp(&b.switches),
+                12 => a.created.cmp(&b.created),
+                13 => a.kernel.cmp(&b.kernel),
+                _ => a.user.cmp(&b.user),
+            }
+        }
+        15 => known.1.get(&a.id).cmp(&known.1.get(&b.id)),
+        16 => a.io_pending.cmp(&b.io_pending),
+        17 => a.io_priority.cmp(&b.io_priority),
+        18 => a.memory_priority.cmp(&b.memory_priority),
+        19 => a.critical.cmp(&b.critical),
         _ => start(a.start).to_lowercase().cmp(&start(b.start).to_lowercase()),
     }
 }
@@ -82,6 +162,8 @@ struct State {
     at: Instant,
     /// Os módulos do processo (base, tamanho, nome), para dar nome ao início.
     modules: Vec<(usize, usize, String)>,
+    /// O serviço de cada thread já perguntada ("" = nenhum).
+    services: HashMap<u32, String>,
     /// O que cada linha mostra, para só reescrever o que mudou.
     shown: Vec<[String; COLUMNS.len()]>,
     sort: ui::Sort,
@@ -129,7 +211,7 @@ pub fn open(owner: HWND, pid: u32, name: &str) {
     d.add(w!("BUTTON"), "Fechar", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_CLOSE, width - 12 - 96, y, 96, 26);
 
     let modules = crate::process::modules(pid).map(|list| list.into_iter().map(|m| (m.base, m.size as usize, m.name)).collect()).unwrap_or_default();
-    let state = Box::new(State { pid, name: name.to_string(), list, threads: Vec::new(), previous: HashMap::new(), at: Instant::now(), modules, shown: Vec::new(), sort: ui::load_sort(KEY, COLUMNS.len()), trace: String::new() });
+    let state = Box::new(State { pid, name: name.to_string(), list, threads: Vec::new(), previous: HashMap::new(), at: Instant::now(), modules, services: HashMap::new(), shown: Vec::new(), sort: ui::load_sort(KEY, COLUMNS.len()), trace: String::new() });
     unsafe {
         SetWindowLongPtrW(d.hwnd, GWLP_USERDATA, Box::into_raw(state) as crate::compat::WindowLong);
         SetTimer(Some(d.hwnd), TIMER, 1000, None);
@@ -178,11 +260,19 @@ fn update(hwnd: HWND) {
     let used = |thread: &Thread| state.previous.get(&thread.id).map_or(0.0, |before| thread.cpu.saturating_sub(*before) as f64 / 1e7 / elapsed * 100.0);
     let mut threads: Vec<(Thread, f64)> = actions::threads(state.pid).into_iter().map(|t| { let used = used(&t); (t, used) }).collect();
     threads.sort_by_key(|(t, _)| t.id);
+    let counts = crate::metrics::thread_counts(state.pid);
+    // Só um processo que hospeda serviços tem o que perguntar, e a resposta não muda.
+    if crate::with_app(|app| app.metrics.services.contains_key(&state.pid)) == Some(true) {
+        state.services.retain(|id, _| threads.iter().any(|(t, _)| t.id == *id));
+        for (thread, _) in &threads {
+            state.services.entry(thread.id).or_insert_with(|| crate::memory::thread_service(state.pid, thread.id).unwrap_or_default());
+        }
+    }
     if let Some((column, descending)) = state.sort {
         let now = |id: u32| crate::etwcpu::thread(id).map(|(cpu, _)| cpu as u32);
         let start = |address: usize| start_text(state, address);
         threads.sort_by(|a, b| {
-            let order = compare(a, b, column, &now, &start);
+            let order = compare(a, b, column, (&counts, &state.services), &now, &start);
             if descending { order.reverse() } else { order }
         });
     }
@@ -190,18 +280,21 @@ fn update(hwnd: HWND) {
     let moved = threads.len() != state.threads.len() || threads.iter().zip(&state.threads).any(|((a, _), b)| a.id != b.id);
     let list = state.list;
     let set = |row: usize, column: usize, text: &str, insert: bool| {
-        let mut text = localized(text);
+        // O nome da thread e o do serviço são de quem os deu.
+        let mut text = if matches!(column, 8 | 15) { ui::wide(text) } else { localized(text) };
         let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, iSubItem: column as i32, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
         unsafe { send(list, if insert { LVM_INSERTITEMW } else { LVM_SETITEMTEXTW }, row, &item as *const _ as isize) };
     };
     let rows: Vec<[String; COLUMNS.len()]> = threads
         .iter()
         .map(|(thread, used)| {
-            let seconds = thread.cpu / 10_000_000;
+            let clock = |time: u64| { let seconds = time / 10_000_000; format!("{:02}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60) };
+            let count = counts.get(&thread.id).copied();
+            let told = |text: &dyn Fn(&crate::metrics::ThreadCount) -> String| count.as_ref().map_or(String::new(), text);
             [
                 thread.id.to_string(),
                 if *used >= 0.05 { format!("{used:.1}").replace('.', ",") } else { String::new() },
-                format!("{:02}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60),
+                clock(thread.cpu),
                 priority_text(thread.priority),
                 thread.base_priority.to_string(),
                 thread.ideal.map_or(String::new(), |cpu| format!("CPU {cpu}")),
@@ -211,6 +304,18 @@ fn update(hwnd: HWND) {
                     None => String::new(),
                 },
                 start_text(state, thread.start),
+                thread.name.clone().unwrap_or_default(),
+                told(&|count| state_text(count.state).to_string()),
+                told(&|count| wait_text(count.state, count.wait).to_string()),
+                told(&|count| crate::perf::thousands(count.switches as u64)),
+                told(&|count| crate::process::local_time(count.created)),
+                told(&|count| clock(count.kernel)),
+                told(&|count| clock(count.user)),
+                state.services.get(&thread.id).cloned().unwrap_or_default(),
+                actions::yes_no(thread.io_pending).to_string(),
+                actions::io_text(thread.io_priority).to_string(),
+                actions::memory_text(thread.memory_priority).to_string(),
+                actions::yes_no(thread.critical).to_string(),
             ]
         })
         .collect();
@@ -256,6 +361,16 @@ fn warn(hwnd: HWND, text: &str) {
     }
 }
 
+#[cfg(test)]
+#[test]
+fn estados_e_motivos() {
+    assert_eq!((state_text(5), wait_text(5, 6), wait_text(2, 6)), ("Esperando", "Um objeto ou uma mensagem", ""));
+    // As duas séries do Windows dizem o mesmo.
+    assert!((0..7).all(|reason| wait_text(5, reason) == wait_text(5, reason + 7)));
+    let mine = crate::metrics::thread_counts(std::process::id());
+    println!("{:?}", mine.iter().take(4).collect::<Vec<_>>());
+}
+
 /// O menu de prioridades (e, com `full`, as outras ações), aberto em `at`.
 fn menu(hwnd: HWND, at: POINT, full: bool) {
     let Some(state) = state(hwnd) else { return };
@@ -277,6 +392,9 @@ fn menu(hwnd: HWND, at: POINT, full: bool) {
                 levels(sub);
                 let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Prioridade").as_ptr()));
             }
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+            let _ = AppendMenuW(menu, MF_STRING, ID_STACK, PCWSTR(localized("Pilha de chamadas (para a thread por um instante)…").as_ptr()));
+            let _ = AppendMenuW(menu, MF_STRING, ID_CHAIN, PCWSTR(localized("O que ela está esperando…").as_ptr()));
         } else {
             levels(menu);
         }
@@ -293,7 +411,7 @@ fn command(hwnd: HWND, id: usize) {
     let Some(state) = state(hwnd) else { return };
     let (pid, name) = (state.pid, state.name.clone());
     let Some(thread) = selected(state).map(|t| t.id) else {
-        if matches!(id, ID_SUSPEND | ID_RESUME | ID_TERMINATE | ID_PRIORITY) || (ID_LEVEL..ID_LEVEL + LEVELS.len()).contains(&id) {
+        if matches!(id, ID_SUSPEND | ID_RESUME | ID_TERMINATE | ID_PRIORITY | ID_STACK | ID_CHAIN) || (ID_LEVEL..ID_LEVEL + LEVELS.len()).contains(&id) {
             warn(hwnd, "Selecione uma thread na lista.");
         }
         return;
@@ -310,6 +428,16 @@ fn command(hwnd: HWND, id: usize) {
                 return;
             }
             actions::thread_terminate(pid, thread)
+        }
+        ID_STACK => {
+            let title = format!("Pilha de chamadas da thread {thread} de {name} (PID {pid})");
+            let note = "A mais recente em cima. Para ler, a thread foi parada por um instante. Os nomes são os que os módulos publicam: uma função interna aparece como outra, próxima dela.";
+            return crate::sheet::open(hwnd, &title, note, &crate::callstack::STACK, std::sync::Arc::new(move || crate::callstack::stack(pid, thread)));
+        }
+        ID_CHAIN => {
+            let title = format!("O que a thread {thread} de {name} (PID {pid}) está esperando");
+            let note = "Cada linha espera pela de baixo. A última é quem precisa andar para as outras seguirem.";
+            return crate::sheet::open(hwnd, &title, note, &crate::callstack::CHAIN, std::sync::Arc::new(move || crate::callstack::chain(thread)));
         }
         ID_PRIORITY => {
             // Abre o menu de prioridades logo abaixo do botão.
@@ -350,7 +478,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             {
                 let column = unsafe { &*(lparam.0 as *const NMLISTVIEW) }.iSubItem.clamp(0, COLUMNS.len() as i32 - 1) as usize;
                 // "Processador atual" é texto na tela e número na conta.
-                state.sort = ui::next_sort(state.sort, column, COLUMNS[column].2 || column == 6);
+                state.sort = ui::next_sort(state.sort, column, COLUMNS[column].2 || matches!(column, 6 | 12));
                 ui::save_sort(KEY, state.sort);
                 ui::sort_arrow(state.list, 0..COLUMNS.len(), state.sort);
                 update(hwnd);

@@ -58,15 +58,24 @@ pub fn battery(path: &str) -> Option<Vec<Measure>> {
     if tag != 0 {
         let query = |level: u32, room: usize| ask(device, 0x29_4044, &bytes(&[tag, level, 0]), room);
         let text = |level: u32| query(level, 256).map(|d| d.chunks_exact(2).map(|c| u16_at(c, 0)).take_while(|c| *c != 0).collect::<Vec<u16>>()).map(|c| String::from_utf16_lossy(&c).trim().to_string()).unwrap_or_default();
+        let made = query(5, 4).filter(|d| d.len() == 4).map_or(String::new(), |d| made(&d));
         let status = ask(device, 0x29_404C, &bytes(&[tag, 0, 0, 0, 0]), 16).filter(|d| d.len() == 16);
         if let Some(info) = query(0, 36).filter(|d| d.len() == 36) {
             // Quem é: vai no detalhe da capacidade.
             let who = [text(6), text(4)].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" ");
+            let serial = Some(text(8)).filter(|serial| !serial.is_empty()).map_or(String::new(), |serial| fill("número de série {0}", &[&serial]));
+            let who = [who, serial, made].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
             out = Some(measures(&info, status.as_deref(), query(2, 4).map(|d| u32_at(&d, 0)), &who));
         }
     }
     unsafe { CloseHandle(device) };
     out
+}
+
+/// `BATTERY_MANUFACTURE_DATE`: dia, mês e ano.
+fn made(d: &[u8]) -> String {
+    let (day, month, year) = (d[0] as u16, d[1] as u16, u16_at(d, 2));
+    if (1..=31).contains(&day) && (1..=12).contains(&month) && (1990..2100).contains(&year) { fill("fabricada em {0}", &[&date(&[year, month, 0, day, 0, 0, 0, 0])]) } else { String::new() }
 }
 
 /// `BATTERY_INFORMATION`, `BATTERY_STATUS` e a temperatura, em décimos de kelvin.
@@ -95,7 +104,12 @@ fn measures(info: &[u8], status: Option<&[u8]>, kelvin: Option<u32>, who: &str) 
             out.push(("Tempo até a carga cheia", left as i64 * 3600 / rate as i64, Unit::Seconds, tr("no ritmo de agora; perto do fim ela carrega mais devagar")));
         }
         if let Some(now) = known(now).filter(|_| !relative) {
-            out.push(("Energia guardada", now as i64, Unit::Energy, full.map_or(String::new(), |full| fill("de {0}", &[&energy(full)]))));
+            let alerts = [u32_at(info, 20), u32_at(info, 24)].into_iter().filter_map(known);
+            let alerts = Some(alerts.map(energy).collect::<Vec<_>>().join(", ")).filter(|list| !list.is_empty()).map(|list| fill("a bateria avisa em {0}", &[&list]));
+            // O bit 3: ela mesma se diz no fim.
+            let critical = (state & 8 != 0).then(|| tr("no fim: ligue na tomada"));
+            let detail = [critical, full.map(|full| fill("de {0}", &[&energy(full)])), alerts];
+            out.push(("Energia guardada", now as i64, Unit::Energy, detail.into_iter().flatten().collect::<Vec<_>>().join(" · ")));
         }
         let millivolts = known(u32_at(status, 8)).map(i64::from);
         out.extend(millivolts.map(|volts| ("Tensão", volts, Unit::Voltage, String::new())));
@@ -109,7 +123,8 @@ fn measures(info: &[u8], status: Option<&[u8]>, kelvin: Option<u32>, who: &str) 
     if let (Some(designed), Some(full)) = (designed, full) {
         let detail = if relative { tr("carga cheia de hoje em relação à de fábrica") } else { fill("carga cheia: {0} hoje, {1} de fábrica", &[&energy(full), &energy(designed)]) };
         let chemistry: String = info[8..12].iter().take_while(|b| b.is_ascii_graphic()).map(|b| *b as char).collect();
-        let detail = [detail, who.to_string(), chemistry].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
+        let once = if info[4] == 0 { tr("não recarregável") } else { String::new() };
+        let detail = [detail, who.to_string(), chemistry, once].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
         out.push(("Capacidade restante", full as i64 * 100 / designed as i64, Unit::Percent, detail));
     }
     out.extend(cycles.map(|cycles| ("Ciclos de carga", cycles as i64, Unit::Count, String::new())));
@@ -127,8 +142,29 @@ fn celsius(kelvin: u32) -> Option<i64> {
 /// `MSAcpi_ThermalZoneTemperature`.
 const ZONES: [u8; 16] = [0xC0, 0x18, 0xBC, 0xA1, 0xC8, 0xA7, 0xD1, 0x11, 0xBF, 0x3C, 0x00, 0xA0, 0xC9, 0x06, 0x29, 0x10];
 
-/// Cada zona: o nome dela na ACPI, os graus e os em que a placa desliga o computador.
-pub fn zones() -> Vec<(String, i64, Option<i64>)> {
+/// Uma zona térmica: o nome dela na ACPI, os graus de agora, os em que o processador é
+/// contido, os em que cada passo da ventoinha entra e os em que o computador desliga.
+#[derive(Debug, PartialEq, Default)]
+pub struct Zone {
+    pub name: String,
+    pub celsius: i64,
+    pub passive: Option<i64>,
+    pub active: Vec<i64>,
+    pub critical: Option<i64>,
+}
+
+impl Zone {
+    pub fn detail(&self) -> String {
+        let degrees = |celsius: i64| Unit::Celsius.text(celsius);
+        // O passo mais baixo é o que liga a ventoinha.
+        let fan = self.active.iter().min().map(|celsius| fill("a ventoinha entra aos {0}", &[&degrees(*celsius)]));
+        let passive = self.passive.map(|celsius| fill("o processador é contido aos {0}", &[&degrees(celsius)]));
+        let critical = self.critical.map(|celsius| fill("a placa desliga o computador aos {0}", &[&degrees(celsius)]));
+        [fan, passive, critical].into_iter().flatten().collect::<Vec<_>>().join("; ")
+    }
+}
+
+pub fn zones() -> Vec<Zone> {
     // Aberto uma vez só, enquanto o programa durar.
     static BLOCK: AtomicUsize = AtomicUsize::new(0);
     let mut data = vec![0u64; 1024];
@@ -148,9 +184,9 @@ pub fn zones() -> Vec<(String, i64, Option<i64>)> {
 }
 
 /// `WNODE_ALL_DATA`: um bloco por zona, e os nomes noutra parte.
-fn parse_zones(d: &[u8]) -> Vec<(String, i64, Option<i64>)> {
+fn parse_zones(d: &[u8]) -> Vec<Zone> {
     let word = |at: usize| d.get(at..at + 4).map(|b| u32_at(b, 0) as usize);
-    let read = || -> Option<Vec<(String, i64, Option<i64>)>> {
+    let read = || -> Option<Vec<Zone>> {
         // Do mesmo tamanho, os blocos vêm em fila; senão, há uma lista de onde e quanto.
         let (fixed, first, count, names) = (word(44)? & 0x10 != 0, word(48)?, word(52)?, word(56)?);
         let mut out = Vec::new();
@@ -165,10 +201,12 @@ fn parse_zones(d: &[u8]) -> Vec<(String, i64, Option<i64>)> {
             let short = name.rsplit('\\').next().unwrap_or("").trim_end_matches("_0");
             let short = if short.is_empty() { (i + 1).to_string() } else { short.to_string() };
             // `THERMAL_INFORMATION`: o carimbo, duas constantes, os processadores e o
-            // intervalo; depois, a de agora, a em que ela freia e a em que desliga.
+            // intervalo; depois, a de agora, a em que ela freia, a em que desliga e as dos
+            // passos da ventoinha, com quantos são.
             let degrees = |at: usize| word(at).and_then(|kelvin| celsius(kelvin as u32));
             if let Some(now) = degrees(at + 20) {
-                out.push((short, now, degrees(at + 28)));
+                let steps = word(at + 32).unwrap_or(0).min(10);
+                out.push(Zone { name: short, celsius: now, passive: degrees(at + 24), critical: degrees(at + 28), active: (0..steps).filter_map(|i| degrees(at + 36 + i * 4)).collect() });
             }
         }
         Some(out)
@@ -197,6 +235,8 @@ mod tests {
         assert_eq!([value("Taxa de carga ou descarga"), value("Corrente"), value("Tensão"), value("Energia guardada")], [Some(22_200), Some(2000), Some(11_100), Some(20_000)]);
         assert_eq!([value("Temperatura"), value("Capacidade restante"), value("Ciclos de carga"), value("Tempo até a carga cheia")], [Some(30), Some(80), Some(312), None]);
         assert!(found.iter().any(|m| m.3.ends_with("ACME B1 · LION")));
+        assert!(found.iter().any(|m| m.0 == "Energia guardada" && m.3.contains(&fill("a bateria avisa em {0}", &[&format!("{}, {}", Unit::Energy.text(2000), Unit::Energy.text(1000))]))));
+        assert!(made(&[5, 3, 0xD3, 0x07]).contains("2003") && made(&[0, 0, 0, 0]).is_empty());
         // Carregando a 10 W, faltam 20 Wh: duas horas.
         put(&mut status, 0, &[5, 20_000, 12_000, 10_000]);
         assert_eq!(measures(&info, Some(&status), None, "").iter().find(|m| m.0 == "Tempo até a carga cheia").map(|m| m.1), Some(7200));
@@ -214,7 +254,11 @@ mod tests {
         put(&mut d, 88, &[1, 2, 3, 1, 300, 3282, 3632, 3732]);
         d[176..178].copy_from_slice(&(name.len() as u16).to_le_bytes());
         d[178..178 + name.len()].copy_from_slice(&name);
-        assert_eq!(parse_zones(&d), [("THM0".to_string(), 55, Some(100))]);
+        let mut zone = Zone { name: "THM0".to_string(), celsius: 55, passive: Some(90), active: Vec::new(), critical: Some(100) };
+        assert_eq!(parse_zones(&d), [zone]);
+        put(&mut d, 120, &[2, 3432, 3282]);
+        zone = parse_zones(&d).remove(0);
+        assert_eq!((&zone.active[..], zone.detail().matches(';').count()), (&[70, 55][..], 2));
         assert!(parse_zones(&d[..60]).is_empty() && parse_zones(&[]).is_empty());
     }
 }

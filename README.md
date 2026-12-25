@@ -21,7 +21,7 @@ completa para investigar processos e o sistema.
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, borda (também nos de números), cantos e contraste
   (Opções → Aparência, junto da opacidade e das cores do popup).
-- **Processos**: árvore ou lista, mais de 70 colunas à escolha, filtros
+- **Processos**: árvore ou lista, mais de 100 colunas à escolha, filtros
   rápidos (com janela, usando CPU, GPU ou rede, tipo, usuário, empresa,
   plataforma, prioridade, integridade), opção de esconder os processos
   filho, prioridades (CPU, disco e memória), afinidade e modo de eficiência
@@ -82,10 +82,13 @@ completa para investigar processos e o sistema.
   arquivos por programa, serviços por estado e tipo de início, histórico por
   dia. Um nível só aparece quando junta mais de uma linha; recolhe e expande,
   lembra como ficou, se acha pelo filtro e vira lista corrida com Ctrl+T.
-- **Sistema**: serviços, drivers, conexões, janelas, arquivos abertos,
-  execuções automáticas, desinstaladores, usuários e sessões, segurança,
-  navegador WMI, informações do sistema, histórico de eventos e imagens do
-  sistema (fotografa arquivos e registro e compara duas imagens).
+- **Sistema**: serviços (conta, DLL, dependências, gatilhos, falhas), drivers e
+  todos os dispositivos, com os que estão com problema; conexões com o dono, o tráfego e o
+  firewall; janelas, arquivos abertos e outros objetos; execuções automáticas, da chave
+  Run às extensões do Explorer e ao WMI; desinstaladores, inclusive da loja; contas, grupos,
+  sessões e histórico de entradas; segurança (antivírus, firewall, acesso remoto, atualizações, certificados);
+  navegador WMI, informações do sistema, falhas e telas azuis, histórico de eventos, assinatura digital de
+  cada arquivo e imagens do sistema (fotografa arquivos e registro e compara duas imagens).
 
 ## Requisitos
 
@@ -110,14 +113,14 @@ completa para investigar processos e o sistema.
 
 ## Windows clássicos, do 95 ao XP
 
-`exploreyoursystem-classico.exe` é um arquivo só, de uns 3 MB, que não
+`exploreyoursystem-classico.exe` é um arquivo só, de uns 4,5 MB, que não
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 
 - ícones de CPU, memória, disco e rede na bandeja, com estilos e cores à escolha,
   e popup com as linhas que você quiser;
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
-  lateral: tarefas, processos, módulos, performance, rede, processador e placa-mãe, discos, sensores,
+  lateral: tarefas, processos, módulos, performance, rede, processador e placa-mãe, GPU e DirectX, discos, sensores,
   serviços, drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
   informações e histórico;
 - avisos de limite: cada sensor (CPU, memória, bateria, uso, espaço, temperatura e
@@ -398,7 +401,7 @@ MIT. Veja [LICENSE](LICENSE).
 Explore your System is a lightweight Windows system monitor that lives in the
 notification area, written from scratch in Rust and plain Win32 (single
 executable, no installer, no frameworks), for Windows 7 to 11, 32 and 64-bit. It features a process tree with
-over 70 optional columns and quick filters, performance and network graphs
+over 100 optional columns and quick filters, performance and network graphs
 drawn with Direct2D (optionally on the GPU), per-process network traffic,
 GPU sensors through vendor libraries (NVAPI, ADL, IGCL), disk temperature and
 health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,

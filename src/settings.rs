@@ -73,6 +73,16 @@ impl Store {
         self.changed |= self.entries.len() != before;
     }
 
+    /// Passa cada valor por `change`; `None` = fica como está.
+    pub fn rewrite(&mut self, change: impl Fn(&str) -> Option<String>) {
+        for (_, value) in &mut self.entries {
+            if let Some(new) = change(value).filter(|new| new != value) {
+                *value = new;
+                self.changed = true;
+            }
+        }
+    }
+
     /// As entradas cuja chave começa por `prefix`, já sem ele.
     pub fn with_prefix<'a>(&'a self, prefix: &'a str) -> impl Iterator<Item = (&'a str, &'a str)> {
         self.entries.iter().filter_map(move |(key, value)| Some((key.strip_prefix(prefix)?, value.as_str())))

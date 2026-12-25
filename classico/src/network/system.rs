@@ -69,9 +69,8 @@ fn identity() -> Vec<Entry> {
         let key = local(&if nt { format!("{SERVICES}\\Tcpip\\Parameters") } else { format!("{SERVICES}\\VxD\\MSTCP") });
         out.push(line(IDENTITY, "Nome na rede", or(of(&key, "HostName"), winsock().1), tr("o do TCP/IP e do DNS")));
         out.push(line(IDENTITY, "Domínio do DNS", of(&key, "Domain"), tr("completa o nome")));
-        let servers = of(&key, "NameServer");
-        out.push(line(IDENTITY, "Servidor DNS", servers.replace(',', ", "), ""));
     }
+    out.extend(super::address::servers().into_iter().map(|ip| line(IDENTITY, "Servidor DNS", dotted(ip), joined(&[tr("vale para todas as placas"), tr(range(ip))]))));
     let name = read(32, |to, n| {
         let mut n = n;
         aw!(GetComputerNameA / GetComputerNameW(to, &mut n));
@@ -229,6 +228,36 @@ fn cache() -> Vec<Entry> {
     facts("", out)
 }
 
+/// O nome de cada endereço que o Windows (2000 e XP) guardou, sem perguntar à rede.
+pub fn cached_names() -> Vec<(u32, String)> {
+    let (mut first, mut out) = (0usize, Vec::new());
+    unsafe { DnsGetCacheDataTable(&mut first) };
+    while first != 0 {
+        let [next, name, kind] = unsafe { [0, 1, 2].map(|at| *(first as *const usize).add(at)) };
+        let mut answer = 0usize;
+        if kind as u16 == 1 && unsafe { DnsQuery_W(name, 1, 0x10, 0, &mut answer, 0) } == 0 {
+            // Uma lista de registros: o próximo, o nome e o tipo; o endereço vem depois de 24 bytes.
+            let mut at = answer;
+            while at != 0 && out.len() < 1000 {
+                let own = unsafe { core::slice::from_raw_parts(at as *const u32, 7) };
+                if own[2] as u16 == 1 {
+                    out.push((own[6], unsafe { from_wide(name as *const u16) }));
+                }
+                at = own[0] as usize;
+            }
+        }
+        unsafe {
+            if answer != 0 {
+                DnsRecordListFree(answer, 1);
+            }
+            DnsFree(name, 0);
+            DnsFree(first, 0);
+        }
+        first = next;
+    }
+    out
+}
+
 /// As linhas que valem num arquivo de nomes: o endereço, cada nome e, no `lmhosts`, os
 /// avisos que vêm depois de `#`.
 fn names_in(content: &str, tagged: bool) -> Vec<Line> {
@@ -308,6 +337,7 @@ const IP: [Group; 2] = [
         ],
     ),
 ];
+const RESENT: &str = "Segmentos retransmitidos";
 const OF_TCP: [Group; 1] = [(
     ("TCP", ""),
     &[
@@ -318,7 +348,7 @@ const OF_TCP: [Group; 1] = [(
         (7, "Conexões reiniciadas"),
         (9, "Segmentos recebidos"),
         (10, "Segmentos enviados"),
-        (11, "Segmentos retransmitidos"),
+        (11, RESENT),
         (12, "Segmentos com erro"),
         (13, "Reinícios enviados (RST)"),
         (14, "Conexões na tabela"),
@@ -346,7 +376,11 @@ pub fn protocols() -> Vec<Entry> {
         if unsafe { call(data.as_mut_ptr()) } == 0 {
             for ((protocol, way), rows) in groups {
                 let title = if way.is_empty() { protocol.to_string() } else { format!("{protocol} — {}", tr(way)) };
-                out.extend(facts(&title, rows.iter().map(|(at, name)| line(PROTOCOLS, name, thousands(data[*at] as u64), "")).collect()));
+                out.extend(facts(&title, rows.iter().map(|(at, name)| {
+                    // De quantos se mandou, quantos se repetiram: é a medida de uma rede ruim.
+                    let share = if *name == RESENT && data[10] > 0 { fill("{0} dos enviados", &[&percent(crate::sys::permille(data[11] as u64, data[10] as u64 + data[11] as u64))]) } else { String::new() };
+                    line(PROTOCOLS, name, thousands(data[*at] as u64), share)
+                }).collect()));
             }
         }
     };

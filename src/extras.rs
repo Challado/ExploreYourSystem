@@ -1,9 +1,8 @@
 //! As seções que vieram depois das primeiras: Histórico de ações e
 //! Informações adicionais (as demais entram mais abaixo).
 
-use windows::Win32::Storage::FileSystem::{GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives, GetVolumeInformationW};
-use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
-use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+use windows::Win32::System::Registry::{HKEY, HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
 use windows::core::PCWSTR;
 
 use std::path::PathBuf;
@@ -13,8 +12,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use crate::metrics::Metrics;
 use crate::perf::thousands;
 use crate::process;
-use crate::sections::{Data, Keep, Key, Row, Step, expand, reg_list, reg_text};
-use crate::ui::wide;
+use crate::sections::{Data, Keep, Key, Row, Step, reg_text};
 
 // --- Histórico de ações -----------------------------------------------------------
 
@@ -30,8 +28,8 @@ pub fn history_background() -> bool {
 }
 
 static HISTORY_CONNECTIONS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-/// As conexões TCP vistas na última leitura: chave → (texto, pid, executável).
-static CONNECTIONS: Mutex<Option<std::collections::HashMap<String, (String, u32, String)>>> = Mutex::new(None);
+/// As conexões TCP vistas na última leitura: chave → (texto, pid, executável, quando se abriu).
+static CONNECTIONS: Mutex<Option<std::collections::HashMap<String, (String, u32, String, i64)>>> = Mutex::new(None);
 
 /// Liga ou desliga o registro de conexões TCP no histórico.
 pub fn set_history_connections(on: bool) {
@@ -53,47 +51,51 @@ pub fn history_connections() -> bool {
 /// referência (o que já estava aberto não é novidade).
 pub fn track_connections(m: &mut Metrics) {
     let mut now = std::collections::HashMap::new();
-    for row in crate::sections::connections(m).rows {
-        // Só TCP com os dois lados: escutas e UDP não são "conexões".
-        let cell = |i: usize| row.cells.get(i).map_or("", String::as_str);
-        if !cell(2).starts_with("TCP") || cell(5).is_empty() {
-            continue;
-        }
-        let text = format!("{}: {}:{} → {}:{} ({})", cell(0), cell(3), cell(4), cell(5), cell(6), cell(2));
-        let pid = cell(1).parse().unwrap_or(0);
-        now.insert(row.key, (text, pid, row.icon));
+    // Só TCP com os dois lados: escutas e UDP não são "conexões".
+    for socket in crate::connections::sockets().iter().filter(|socket| socket.tcp && socket.remote.is_some()) {
+        let name = if socket.pid == 0 { "System Idle Process".to_string() } else { crate::sections::name_of(m, socket.pid) };
+        let since = if socket.since > 0 { socket.since } else { m.now };
+        now.insert(socket.key(), (socket.text(&name), socket.pid, crate::sections::path_of(m, socket.pid), since));
     }
     let Ok(mut seen) = CONNECTIONS.lock() else { return };
     if let Some(before) = seen.as_ref() {
-        for (key, (text, pid, path)) in &now {
+        for (key, (text, pid, path, _)) in &now {
             if !before.contains_key(key) {
                 m.note("Conexão aberta", text.clone(), *pid, path.clone());
             }
         }
-        for (key, (text, pid, path)) in before {
+        for (key, (text, pid, path, since)) in before {
             if !now.contains_key(key) {
-                m.note("Conexão fechada", text.clone(), *pid, path.clone());
+                let lasted = crate::network::span((m.now - since).max(0) as u64 / 10_000_000);
+                m.note("Conexão fechada", format!("{text} · durou {lasted}"), *pid, path.clone());
             }
         }
     }
     *seen = Some(now);
 }
 
-/// Os eventos que o coletor anotou (processos que abriram e fecharam), do mais
-/// novo para o mais antigo.
+/// Os eventos que o coletor anotou (processos que abriram e fecharam) e os que o
+/// Windows guarda, do mais novo para o mais antigo.
 pub fn history(m: &Metrics) -> Data {
-    let rows = m
+    let told = crate::journal::entries();
+    let mut rows: Vec<(i64, Row)> = m
         .history
         .iter()
         .rev()
-        .map(|event| Row {
-            key: event.seq.to_string(),
-            cells: vec![process::local_time(event.at), event.kind.to_string(), event.text.clone(), if event.pid == 0 { String::new() } else { event.pid.to_string() }],
-            icon: event.path.clone(),
-            group: 0,
+        .filter(|event| !crate::journal::told(event.at, &event.text, &told))
+        .map(|event| {
+            let pid = if event.pid == 0 { String::new() } else { event.pid.to_string() };
+            let cells = vec![process::local_time(event.at), event.kind.to_string(), event.text.clone(), pid, event.detail.clone()];
+            (event.at, Row { key: event.seq.to_string(), cells, icon: event.path.clone(), group: 0 })
         })
         .collect();
-    Data { groups: Vec::new(), rows, ..Default::default() }
+    rows.extend(told.iter().map(|entry| {
+        let cells = vec![process::local_time(entry.at), entry.kind.to_string(), entry.text.clone(), String::new(), entry.detail.clone()];
+        (entry.at, Row { key: entry.key.clone(), cells, icon: entry.path.clone(), group: 0 })
+    }));
+    // Os da mesma hora ficam na ordem em que foram anotados.
+    rows.sort_by_key(|(at, _)| std::cmp::Reverse(*at));
+    Data { groups: Vec::new(), rows: rows.into_iter().map(|(_, row)| row).collect(), ..Default::default() }
 }
 
 // --- Arquivos abertos ---------------------------------------------------------------
@@ -101,7 +103,8 @@ pub fn history(m: &Metrics) -> Data {
 /// Arquivos e pastas de disco que cada processo mantém abertos.
 pub fn open_files(_: Vec<u32>) -> Data {
     let mut names: std::collections::HashMap<u32, String> = std::collections::HashMap::new();
-    let rows = crate::handles::open_files()
+    let (files, stats) = crate::handles::open_files_stats(None);
+    let mut rows: Vec<Row> = files
         .into_iter()
         .map(|file| {
             let name = names
@@ -110,16 +113,73 @@ pub fn open_files(_: Vec<u32>) -> Data {
                 .clone();
             Row {
                 key: format!("{}:{}", file.pid, file.handle),
-                cells: vec![name, file.pid.to_string(), if file.directory { "Pasta" } else { "Arquivo" }.to_string(), file.path.clone()],
+                cells: vec![
+                    name,
+                    file.pid.to_string(),
+                    if file.directory { "Pasta" } else { "Arquivo" }.to_string(),
+                    file.path.clone(),
+                    crate::objects::access_text(if file.directory { crate::objects::FOLDER } else { "File" }, file.access),
+                    file.size.map_or(String::new(), |size| thousands(size.div_ceil(1024))),
+                    file.position.map_or(String::new(), |at| thousands(at / 1024)),
+                    format!("0x{:X}", file.handle),
+                ],
                 icon: file.path,
                 group: 0,
             }
         })
         .collect();
-    Data { groups: Vec::new(), rows, ..Default::default() }
+    let others = crate::objects::list(None);
+    let mut note = partial(&stats);
+    match others {
+        Some(found) => {
+            if found.cut {
+                note.push("há mais objetos do que cabe mostrar".to_string());
+            }
+            rows.extend(found.objects.into_iter().map(|object| {
+                let name = names
+                    .entry(object.pid)
+                    .or_insert_with(|| process::image(object.pid).0.map_or(String::new(), |path| path.rsplit('\\').next().unwrap_or("").to_string()))
+                    .clone();
+                let access = crate::objects::access_text(&object.kind, object.access);
+                Row {
+                    // O tipo no fim da chave é o que os separa dos arquivos.
+                    key: format!("{}:{}:{}", object.pid, object.handle, object.kind),
+                    cells: vec![name, object.pid.to_string(), crate::objects::kind_text(&object.kind).to_string(), object.name, access, String::new(), String::new(), format!("0x{:X}", object.handle)],
+                    icon: String::new(),
+                    group: 0,
+                }
+            }));
+        }
+        None => note.push("este Windows não informa os identificadores abertos".to_string()),
+    }
+    Data { groups: Vec::new(), rows, note: note.join("; "), ..Default::default() }
 }
 
-// --- Informações adicionais ---------------------------------------------------------
+/// O tipo do objeto de uma linha que não é de arquivo nem de pasta.
+pub fn object_kind(row: &Row) -> Option<&str> {
+    row.key.splitn(3, ':').nth(2)
+}
+
+/// O que ficou de fora da lista de arquivos: sem isto, "ninguém o usa" poderia ser engano.
+fn partial(stats: &crate::handles::ScanStats) -> Vec<String> {
+    let mut out = Vec::new();
+    let count = |n: usize| thousands(n as u64);
+    if stats.processes_denied > 0 {
+        out.push(format!("{} processos protegidos não informam os arquivos deles", count(stats.processes_denied)));
+    }
+    if stats.truncated {
+        out.push("a leitura parou no limite de tempo".to_string());
+    }
+    let mute = stats.timeouts + stats.skipped_stuck;
+    if mute > 0 {
+        out.push(format!("{} identificadores não responderam", count(mute)));
+    }
+    out.push("os do próprio Windows não aparecem".to_string());
+    out.push("as DLLs em uso estão em Módulos".to_string());
+    out
+}
+
+// --- O que outras páginas também usam ----------------------------------------------
 
 /// O que o BIOS diz da máquina, pelo nome que o Windows dá.
 pub fn bios_value(name: &str) -> String {
@@ -139,512 +199,12 @@ pub fn reg_value(root: HKEY, path: &str, name: &str) -> String {
         .unwrap_or_default()
 }
 
-fn gigabytes(bytes: u64) -> String {
-    format!("{:.1} GB", bytes as f64 / (1u64 << 30) as f64).replace('.', ",")
-}
-
-fn environment(name: &str) -> String {
-    std::env::var(name).unwrap_or_default()
-}
-
-/// Rótulo, sistema de arquivos e espaço de uma unidade ("C:\").
-fn drive(root: &str) -> String {
-    let path = wide(root);
-    let kind = match unsafe { GetDriveTypeW(PCWSTR(path.as_ptr())) } {
-        2 => "Removível",
-        3 => "Disco local",
-        4 => "Rede",
-        5 => "CD/DVD",
-        6 => "Disco em memória",
-        _ => "Desconhecida",
-    };
-    let (mut label, mut system) = ([0u16; 64], [0u16; 32]);
-    let mut parts = vec![kind.to_string()];
-    let text = |buf: &[u16]| String::from_utf16_lossy(&buf[..buf.iter().position(|&c| c == 0).unwrap_or(buf.len())]);
-    if unsafe { GetVolumeInformationW(PCWSTR(path.as_ptr()), Some(&mut label), None, None, None, Some(&mut system)) }.is_ok() {
-        parts.extend([text(&system), text(&label)].into_iter().filter(|s| !s.is_empty()));
-    }
-    if let Some((free, total)) = free_space(root) {
-        parts.push(format!("{} livres de {}", gigabytes(free), gigabytes(total)));
-    }
-    parts.join(" — ")
-}
-
 /// O espaço livre e o total de uma unidade ("C:\\"), em bytes.
 pub fn free_space(root: &str) -> Option<(u64, u64)> {
     let path: Vec<u16> = root.encode_utf16().chain(Some(0)).collect();
     let (mut free, mut total) = (0u64, 0u64);
     unsafe { GetDiskFreeSpaceExW(PCWSTR(path.as_ptr()), None, Some(&mut total), Some(&mut free)) }.ok()?;
     (total > 0).then_some((free, total))
-}
-
-pub fn information(_: Vec<u32>) -> Data {
-    const SYSTEM: usize = 0;
-    const COMPUTER: usize = 1;
-    const BIOS: usize = 2;
-    const FORMATS: usize = 3;
-    const KEYBOARDS: usize = 4;
-    const FOLDERS: usize = 5;
-    const PERSONAL: usize = 6;
-    const SHARES: usize = 7;
-    const DRIVES: usize = 8;
-    const USER_VARIABLES: usize = 9;
-    const ENVIRONMENT: usize = 10;
-    const SESSION_VARIABLES: usize = 11;
-    const FONTS: usize = 12;
-    const CARDS: usize = 13;
-    const SOUND: usize = 14;
-    const CODECS: usize = 15;
-    const PRINTERS: usize = 16;
-    const KNOWN_DLLS: usize = 17;
-    const ODBC: usize = 18;
-    // O assunto e a parte dele, na ordem das constantes.
-    let groups = [
-        ("Sistema", "Windows"),
-        ("Sistema", "Computador"),
-        ("Sistema", "BIOS"),
-        ("Regional", "Formatos"),
-        ("Regional", "Layouts de teclado"),
-        ("Pastas", "Do sistema"),
-        ("Pastas", "Do usuário"),
-        ("Pastas", "Compartilhadas"),
-        ("Unidades", ""),
-        ("Variáveis de ambiente", "Do usuário"),
-        ("Variáveis de ambiente", "Do sistema"),
-        ("Variáveis de ambiente", "Da sessão"),
-        ("Fontes instaladas", ""),
-        ("Áudio e vídeo", "Placas de vídeo"),
-        ("Áudio e vídeo", "Dispositivos de som"),
-        ("Áudio e vídeo", "Codecs"),
-        ("Impressoras", ""),
-        ("DLLs conhecidas", ""),
-        ("Drivers ODBC", ""),
-    ];
-    let mut rows: Vec<Row> = Vec::new();
-    let mut add = |group: usize, name: &str, value: String, icon: &str| {
-        if !value.is_empty() {
-            rows.push(Row { key: format!("{group}:{name}"), cells: vec![name.to_string(), value], icon: icon.to_string(), group });
-        }
-    };
-
-    // Sistema.
-    let version = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
-    let local = |name: &str| reg_value(HKEY_LOCAL_MACHINE, version, name);
-    let build = local("CurrentBuild");
-    let mut product = local("ProductName");
-    if build.parse::<u32>().is_ok_and(|b| b >= 22000) {
-        // O registro continua dizendo "Windows 10" no Windows 11.
-        product = product.replace("Windows 10", "Windows 11");
-    }
-    add(COMPUTER, "Nome do computador", environment("COMPUTERNAME"), "");
-    add(COMPUTER, "Usuário", format!("{}\\{}", environment("USERDOMAIN"), environment("USERNAME")), "");
-    add(SYSTEM, "Sistema operacional", product, "");
-    add(SYSTEM, "Versão", local("DisplayVersion"), "");
-    add(SYSTEM, "Compilação", format!("{build}.{}", local("UBR")), "");
-    add(SYSTEM, "Edição", local("EditionID"), "");
-    // InstallDate: segundos desde 1970.
-    let filetime = |unix_seconds: u64| (unix_seconds * 10_000_000 + 116_444_736_000_000_000) as i64;
-    if let Ok(installed) = local("InstallDate").parse::<u64>()
-        && installed > 0
-    {
-        add(SYSTEM, "Instalado em", process::local_time(filetime(installed)), "");
-    }
-    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
-    let uptime = unsafe { windows::Win32::System::SystemInformation::GetTickCount64() } / 1000;
-    if now > uptime {
-        add(SYSTEM, "Ligado desde", process::local_time(filetime(now - uptime)), "");
-    }
-    add(SYSTEM, "Proprietário registrado", local("RegisteredOwner"), "");
-    add(SYSTEM, "Organização registrada", local("RegisteredOrganization"), "");
-    add(COMPUTER, "Arquitetura", environment("PROCESSOR_ARCHITECTURE"), "");
-    add(COMPUTER, "Processador", reg_value(HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString").trim().to_string(), "");
-    add(COMPUTER, "Processadores lógicos", std::thread::available_parallelism().map_or(String::new(), |n| n.to_string()), "");
-    let mut memory = MEMORYSTATUSEX { dwLength: size_of::<MEMORYSTATUSEX>() as u32, ..Default::default() };
-    if unsafe { GlobalMemoryStatusEx(&mut memory) }.is_ok() {
-        add(COMPUTER, "Memória física", gigabytes(memory.ullTotalPhys), "");
-        add(COMPUTER, "Arquivo de paginação + RAM", gigabytes(memory.ullTotalPageFile), "");
-    }
-    for (group, label, name) in [
-        (COMPUTER, "Fabricante", "SystemManufacturer"),
-        (COMPUTER, "Modelo", "SystemProductName"),
-        (COMPUTER, "Placa-mãe", "BaseBoardProduct"),
-        (BIOS, "Fabricante do BIOS", "BIOSVendor"),
-        (BIOS, "Versão do BIOS", "BIOSVersion"),
-        (BIOS, "Data do BIOS", "BIOSReleaseDate"),
-    ] {
-        add(group, label, bios_value(name), "");
-    }
-
-    // Regional.
-    let international = r"Control Panel\International";
-    for (label, name) in [
-        ("Localidade", "LocaleName"),
-        ("Idioma", "sLanguage"),
-        ("País", "sCountry"),
-        ("Data abreviada", "sShortDate"),
-        ("Data por extenso", "sLongDate"),
-        ("Hora", "sTimeFormat"),
-        ("Separador decimal", "sDecimal"),
-        ("Separador de milhar", "sThousand"),
-        ("Símbolo da moeda", "sCurrency"),
-    ] {
-        add(FORMATS, label, reg_value(HKEY_CURRENT_USER, international, name), "");
-    }
-    let measure = match reg_value(HKEY_CURRENT_USER, international, "iMeasure").as_str() {
-        "0" => "Métrico",
-        "1" => "Americano",
-        _ => "",
-    };
-    add(FORMATS, "Sistema de medidas", measure.to_string(), "");
-    add(FORMATS, "Fuso horário", reg_value(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\TimeZoneInformation", "TimeZoneKeyName"), "");
-
-    // Pastas (a linha leva o caminho, para Explorar e Propriedades).
-    let windows = environment("SystemRoot");
-    let folders = [
-        ("Windows", windows.clone()),
-        ("Sistema", format!("{windows}\\System32")),
-        ("Temporários", std::env::temp_dir().to_string_lossy().trim_end_matches('\\').to_string()),
-        ("Arquivos de Programas", environment("ProgramFiles")),
-        ("Arquivos de Programas (x86)", environment("ProgramFiles(x86)")),
-        ("Dados de programas", environment("ProgramData")),
-        ("Público", environment("PUBLIC")),
-    ];
-    let mut personal = vec![
-        ("Perfil do usuário", environment("USERPROFILE")),
-        ("Dados de aplicativos", environment("APPDATA")),
-        ("Dados de aplicativos (local)", environment("LOCALAPPDATA")),
-    ];
-    let shell = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders";
-    for (label, name) in [
-        ("Área de trabalho", "Desktop"),
-        ("Documentos", "Personal"),
-        ("Downloads", "{374DE290-123F-4565-9164-39C4925E467B}"),
-        ("Imagens", "My Pictures"),
-        ("Músicas", "My Music"),
-        ("Vídeos", "My Video"),
-        ("Menu Iniciar ▸ Programas", "Programs"),
-        ("Inicializar", "Startup"),
-    ] {
-        personal.push((label, expand(&reg_value(HKEY_CURRENT_USER, shell, name))));
-    }
-    for (group, list) in [(FOLDERS, &folders[..]), (PERSONAL, &personal)] {
-        for (label, path) in list {
-            add(group, label, path.clone(), path);
-        }
-    }
-
-    // Unidades.
-    let mask = unsafe { GetLogicalDrives() };
-    for letter in 0..26u8 {
-        if mask & (1 << letter) != 0 {
-            let root = format!("{}:\\", (b'A' + letter) as char);
-            add(DRIVES, &root, drive(&root), &root);
-        }
-    }
-
-    // Variáveis de ambiente.
-    let mut variables: Vec<(String, String)> =
-        std::env::vars_os().map(|(name, value)| (name.to_string_lossy().into_owned(), value.to_string_lossy().into_owned())).collect();
-    variables.sort_by_key(|(name, _)| name.to_lowercase());
-    // De onde vem cada uma: do usuário, do sistema ou só desta sessão.
-    let defined = |root: HKEY, path: &str| -> Vec<String> { Key::open(root, path, KEY_WOW64_64KEY).map_or(Vec::new(), |key| key.values().into_iter().map(|(name, _, _)| name.to_lowercase()).collect()) };
-    let of_user = defined(HKEY_CURRENT_USER, "Environment");
-    let of_system = defined(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment");
-    for (name, value) in variables {
-        let known = name.to_lowercase();
-        // O Path é a soma dos dois; no mais, o do usuário vale sobre o do sistema.
-        let group = match () {
-            () if of_user.contains(&known) && known != "path" => USER_VARIABLES,
-            () if of_system.contains(&known) => ENVIRONMENT,
-            () => SESSION_VARIABLES,
-        };
-        add(group, &name, value, "");
-    }
-
-    // Fontes instaladas.
-    if let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts", KEY_WOW64_64KEY) {
-        let mut fonts: Vec<(String, String)> = key.values().into_iter().map(|(name, kind, data)| (name, reg_text(kind, &data))).collect();
-        fonts.sort_by_key(|(name, _)| name.to_lowercase());
-        let folder = format!("{windows}\\Fonts\\");
-        for (name, file) in fonts {
-            let path = if file.contains('\\') { file.clone() } else { format!("{folder}{file}") };
-            add(FONTS, &name, file, &path);
-        }
-    }
-
-    // Áudio e vídeo: placas de vídeo, dispositivos de som e codecs registrados.
-    let field = |row: &[(String, String)], name: &str| row.iter().find(|(property, _)| property.eq_ignore_ascii_case(name)).map_or(String::new(), |(_, value)| value.clone());
-    if let Ok(cards) = crate::wmi::query("root\\cimv2", "SELECT Name, DriverVersion, AdapterRAM, VideoModeDescription FROM Win32_VideoController", 16) {
-        for (i, card) in cards.iter().enumerate() {
-            let mut details = vec![field(card, "Name")];
-            if !field(card, "DriverVersion").is_empty() {
-                details.push(format!("driver {}", field(card, "DriverVersion")));
-            }
-            if !field(card, "VideoModeDescription").is_empty() {
-                details.push(field(card, "VideoModeDescription"));
-            }
-            add(CARDS, &format!("Placa de vídeo {}", i + 1), details.join(" · "), "");
-        }
-    }
-    if let Ok(devices) = crate::wmi::query("root\\cimv2", "SELECT Name, Manufacturer, Status FROM Win32_SoundDevice", 32) {
-        for (i, device) in devices.iter().enumerate() {
-            let mut details = vec![field(device, "Name")];
-            for extra in [field(device, "Manufacturer"), field(device, "Status")] {
-                if !extra.is_empty() {
-                    details.push(extra);
-                }
-            }
-            add(SOUND, &format!("Dispositivo de som {}", i + 1), details.join(" · "), "");
-        }
-    }
-    if let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32", KEY_WOW64_64KEY) {
-        let mut codecs: Vec<(String, String)> = key.values().into_iter().map(|(name, kind, data)| (name, reg_text(kind, &data))).collect();
-        codecs.sort_by_key(|(name, _)| name.to_lowercase());
-        for (name, file) in codecs {
-            let path = if file.contains('\\') { file.clone() } else { format!("{windows}\\System32\\{file}") };
-            add(CODECS, &format!("Codec {name}"), file, &path);
-        }
-    }
-
-    // DLLs conhecidas: as que o Windows só carrega da pasta do sistema.
-    if let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\KnownDLLs", KEY_WOW64_64KEY) {
-        let mut dlls: Vec<(String, String)> = key.values().into_iter().map(|(name, kind, data)| (name, reg_text(kind, &data))).collect();
-        dlls.sort_by_key(|(_, file)| file.to_lowercase());
-        for (name, file) in dlls {
-            // "DllDirectory" e afins são pastas, não DLLs.
-            let path = if file.contains('\\') || file.contains('%') { String::new() } else { format!("{windows}\\System32\\{file}") };
-            add(KNOWN_DLLS, &name, file, &path);
-        }
-    }
-
-    // Impressoras instaladas, com o driver e a porta; a padrão é a do usuário.
-    let default_printer = reg_value(HKEY_CURRENT_USER, r"Software\Microsoft\Windows NT\CurrentVersion\Windows", "Device");
-    let default_printer = default_printer.split(',').next().unwrap_or("").to_string();
-    let printers = r"SYSTEM\CurrentControlSet\Control\Print\Printers";
-    if let Some(key) = Key::open(HKEY_LOCAL_MACHINE, printers, KEY_WOW64_64KEY) {
-        let mut names = key.subkeys();
-        names.sort_by_key(|name| name.to_lowercase());
-        for name in names {
-            let path = format!("{printers}\\{name}");
-            let mut details: Vec<String> = [("driver", "Printer Driver"), ("porta", "Port"), ("local", "Location")]
-                .into_iter()
-                .map(|(label, value)| (label, reg_value(HKEY_LOCAL_MACHINE, &path, value)))
-                .filter(|(_, value)| !value.is_empty())
-                .map(|(label, value)| format!("{label} {value}"))
-                .collect();
-            if !default_printer.is_empty() && name.eq_ignore_ascii_case(&default_printer) {
-                details.push("padrão".to_string());
-            }
-            // Sem nenhum dado ainda assim aparece: a impressora existe.
-            add(PRINTERS, &name, if details.is_empty() { "instalada".to_string() } else { details.join(" · ") }, "");
-        }
-    }
-
-    // Layouts de teclado do usuário, na ordem em que o Windows os carrega.
-    if let Some(key) = Key::open(HKEY_CURRENT_USER, r"Keyboard Layout\Preload", KEY_WOW64_64KEY) {
-        let mut layouts: Vec<(String, String)> = key.values().into_iter().map(|(name, kind, data)| (name, reg_text(kind, &data))).collect();
-        layouts.sort_by_key(|(order, _)| order.parse::<u32>().unwrap_or(u32::MAX));
-        for (order, id) in layouts {
-            // O usuário pode ter trocado o layout de um idioma por outro.
-            let substitute = reg_value(HKEY_CURRENT_USER, r"Keyboard Layout\Substitutes", &id);
-            let actual = if substitute.is_empty() { id.clone() } else { substitute };
-            let name = reg_value(HKEY_LOCAL_MACHINE, &format!(r"SYSTEM\CurrentControlSet\Control\Keyboard Layouts\{actual}"), "Layout Text");
-            let file = reg_value(HKEY_LOCAL_MACHINE, &format!(r"SYSTEM\CurrentControlSet\Control\Keyboard Layouts\{actual}"), "Layout File");
-            let path = if file.is_empty() { String::new() } else { format!("{windows}\\System32\\{file}") };
-            add(KEYBOARDS, &format!("Layout {order}"), if name.is_empty() { id } else { format!("{name} ({id})") }, &path);
-        }
-    }
-
-    // Drivers ODBC registrados, de 64 e de 32 bits.
-    for (view, bits) in [(KEY_WOW64_64KEY, ""), (windows::Win32::System::Registry::KEY_WOW64_32KEY, " (32 bits)")] {
-        let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SOFTWARE\ODBC\ODBCINST.INI\ODBC Drivers", view) else { continue };
-        let mut drivers: Vec<String> = key.values().into_iter().map(|(name, _, _)| name).filter(|name| !name.is_empty()).collect();
-        drivers.sort_by_key(|name| name.to_lowercase());
-        for driver in drivers {
-            let file = Key::open(HKEY_LOCAL_MACHINE, &format!(r"SOFTWARE\ODBC\ODBCINST.INI\{driver}"), view)
-                .and_then(|key| key.values().into_iter().find(|(name, _, _)| name.eq_ignore_ascii_case("Driver")))
-                .map_or(String::new(), |(_, kind, data)| expand(&reg_text(kind, &data)));
-            add(ODBC, &format!("{driver}{bits}"), if file.is_empty() { "registrado".to_string() } else { file.clone() }, &file);
-        }
-    }
-
-    // Pastas que este computador compartilha na rede (as administrativas,
-    // como C$, o Windows cria sozinho e não ficam nesta lista).
-    if let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Services\LanmanServer\Shares", KEY_WOW64_64KEY) {
-        let mut shares: Vec<(String, Vec<String>)> = key.values().into_iter().map(|(name, kind, data)| (name, reg_list(kind, &data))).collect();
-        shares.sort_by_key(|(name, _)| name.to_lowercase());
-        for (name, fields) in shares {
-            let field = |wanted: &str| fields.iter().find_map(|field| field.strip_prefix(wanted)).unwrap_or("").to_string();
-            let (path, remark) = (field("Path="), field("Remark="));
-            let value = if remark.is_empty() { path.clone() } else { format!("{path} — {remark}") };
-            add(SHARES, &name, value, &path);
-        }
-    }
-
-    let mut data = Data { rows, ..Default::default() };
-    for (subject, part) in groups {
-        if part.is_empty() {
-            data.group(subject, &[]);
-        } else {
-            data.group(format!("{subject} — {part}"), &[subject, part]);
-        }
-    }
-    data
-}
-
-/// Na árvore: as unidades pelo tipo e as fontes pela família.
-pub fn information_steps(row: &Row) -> Vec<Step> {
-    let name = row.cells.first().map_or("", String::as_str);
-    let value = row.cells.get(1).map_or("", String::as_str);
-    if name.ends_with(":\\") {
-        let kind = value.split(" — ").next().unwrap_or("");
-        return vec![Step { name: kind.to_string(), place: name.bytes().next().unwrap_or(0) as usize, keep: Keep::Several }];
-    }
-    match font_family(name) {
-        Some(family) if row.icon.to_lowercase().contains("\\fonts\\") => vec![Step { name: family, place: crate::sections::LOOSE, keep: Keep::Many }],
-        _ => Vec::new(),
-    }
-}
-
-/// A família de uma fonte do registro: "Arial Bold Italic (TrueType)" → "Arial".
-fn font_family(name: &str) -> Option<String> {
-    const STYLES: [&str; 24] = [
-        "Regular", "Bold", "Italic", "Oblique", "Light", "Semilight", "Demilight", "Semibold", "Demibold", "Medium", "Black", "Heavy", "Thin", "Extralight", "Extrabold", "Ultralight", "Ultrabold", "Condensed", "Narrow", "Semi", "Extra", "Ultra", "Demi",
-        "Book",
-    ];
-    let name = name.split(" (").next()?;
-    // Um arquivo com várias famílias: "MS Gothic & MS PGothic".
-    let mut words: Vec<&str> = name.split(" & ").next()?.split(' ').filter(|word| !word.is_empty()).collect();
-    while words.len() > 1 && words.last().is_some_and(|last| last.parse::<u32>().is_ok() || STYLES.iter().any(|style| style.eq_ignore_ascii_case(last))) {
-        words.pop();
-    }
-    (!words.is_empty()).then(|| words.join(" "))
-}
-
-
-// --- Segurança -------------------------------------------------------------------
-
-/// O estado de um produto do Centro de Segurança (`productState`).
-fn product_state(state: &str) -> String {
-    let Ok(state) = state.parse::<u32>() else { return String::new() };
-    let enabled = (state >> 12) & 0xF == 1;
-    let current = state & 0xFF == 0;
-    format!("{}, {}", if enabled { "Ativado" } else { "Desativado" }, if current { "atualizado" } else { "desatualizado" })
-}
-
-pub fn security(_: Vec<u32>) -> Data {
-    const CENTER: usize = 0;
-    const FIREWALL: usize = 1;
-    const DEFENDER: usize = 2;
-    const UAC: usize = 3;
-    const UPDATE: usize = 4;
-    const SYSTEM: usize = 5;
-    let groups = ["Centro de Segurança", "Firewall do Windows", "Microsoft Defender", "Controle de Conta de Usuário", "Windows Update", "Sistema"];
-    let mut rows: Vec<Row> = Vec::new();
-    let mut add = |group: usize, name: &str, state: String, detail: String| {
-        let icon = if detail.to_lowercase().ends_with(".exe") { detail.clone() } else { String::new() };
-        rows.push(Row { key: format!("{group}:{}:{name}", rows.len()), cells: vec![name.to_string(), state, detail], icon, group });
-    };
-    let on_off = |value: &str, on: &str| match value {
-        "" => "Não informado".to_string(),
-        v if v == on => "Ativado".to_string(),
-        _ => "Desativado".to_string(),
-    };
-    let local = |path: &str, name: &str| reg_value(HKEY_LOCAL_MACHINE, path, name);
-
-    // Centro de Segurança: o que os produtos instalados declaram ao Windows.
-    for (class, kind) in [("AntiVirusProduct", "Antivírus"), ("FirewallProduct", "Firewall"), ("AntiSpywareProduct", "Antispyware")] {
-        match crate::wmi::query(r"root\SecurityCenter2", &format!("SELECT * FROM {class}"), 32) {
-            Ok(products) if products.is_empty() && class == "FirewallProduct" => {
-                add(CENTER, kind, "Nenhum produto de terceiros".to_string(), "Vale o Firewall do Windows, abaixo.".to_string())
-            }
-            Ok(products) if products.is_empty() => add(CENTER, kind, "Nenhum produto registrado".to_string(), String::new()),
-            Ok(products) => {
-                for product in products {
-                    let get = |name: &str| product.iter().find(|(n, _)| n.eq_ignore_ascii_case(name)).map_or(String::new(), |(_, v)| v.clone());
-                    add(CENTER, &format!("{kind}: {}", get("displayName")), product_state(&get("productState")), expand(&get("pathToSignedProductExe")));
-                }
-            }
-            Err(error) => add(CENTER, kind, "Não foi possível consultar".to_string(), error),
-        }
-    }
-
-    // Firewall do Windows, por perfil de rede.
-    let policy = r"SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy";
-    for (profile, label) in [("DomainProfile", "Perfil de domínio"), ("StandardProfile", "Perfil particular"), ("PublicProfile", "Perfil público")] {
-        let path = format!("{policy}\\{profile}");
-        let inbound = match local(&path, "DefaultInboundAction").as_str() {
-            "0" => "entrada não solicitada: permitida",
-            "" | "1" => "entrada não solicitada: bloqueada",
-            _ => "",
-        };
-        add(FIREWALL, label, on_off(&local(&path, "EnableFirewall"), "1"), inbound.to_string());
-    }
-
-    // Microsoft Defender.
-    let defender = r"SOFTWARE\Microsoft\Windows Defender";
-    let realtime = match local(&format!("{defender}\\Real-Time Protection"), "DisableRealtimeMonitoring").as_str() {
-        "1" => "Desativado",
-        _ => "Ativado",
-    };
-    let passive = local(defender, "PassiveMode") == "1";
-    add(DEFENDER, "Proteção em tempo real", if passive { "Modo passivo".to_string() } else { realtime.to_string() }, if passive { "Outro antivírus está no comando.".to_string() } else { String::new() });
-    let tamper = match local(&format!("{defender}\\Features"), "TamperProtection").as_str() {
-        "5" | "1" => "Ativado",
-        "" => "Não informado",
-        _ => "Desativado",
-    };
-    add(DEFENDER, "Proteção contra adulteração", tamper.to_string(), String::new());
-    let smartscreen = local(r"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer", "SmartScreenEnabled");
-    let smartscreen = match smartscreen.to_lowercase().as_str() {
-        "off" => "Desativado",
-        "" => "Padrão do Windows (avisar)",
-        "requireadmin" => "Ativado (exige administrador)",
-        _ => "Ativado (avisar)",
-    };
-    add(DEFENDER, "SmartScreen para aplicativos", smartscreen.to_string(), String::new());
-
-    // Controle de Conta de Usuário.
-    let system = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System";
-    add(UAC, "Controle de Conta de Usuário (UAC)", on_off(&local(system, "EnableLUA"), "1"), String::new());
-    let consent = match local(system, "ConsentPromptBehaviorAdmin").as_str() {
-        "0" => "Elevar sem perguntar",
-        "1" => "Pedir credenciais na área de trabalho segura",
-        "2" => "Pedir confirmação na área de trabalho segura (sempre notificar)",
-        "3" => "Pedir credenciais",
-        "4" => "Pedir confirmação",
-        "5" => "Pedir confirmação para programas que não são do Windows (padrão)",
-        _ => "Não informado",
-    };
-    add(UAC, "Pedido de elevação para administradores", consent.to_string(), String::new());
-    add(UAC, "Área de trabalho segura no pedido", on_off(&local(system, "PromptOnSecureDesktop"), "1"), String::new());
-
-    // Windows Update.
-    let start = |service: &str| match local(&format!("SYSTEM\\CurrentControlSet\\Services\\{service}"), "Start").as_str() {
-        "2" => "Automático",
-        "3" => "Manual (inicia quando preciso)",
-        "4" => "Desativado",
-        _ => "Não informado",
-    };
-    add(UPDATE, "Serviço Windows Update (wuauserv)", start("wuauserv").to_string(), String::new());
-    add(UPDATE, "Serviço Orquestrador de Atualizações (UsoSvc)", start("UsoSvc").to_string(), String::new());
-    let policy = match local(r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "NoAutoUpdate").as_str() {
-        "1" => "Desativadas por política",
-        _ => "Ativadas",
-    };
-    add(UPDATE, "Atualizações automáticas", policy.to_string(), String::new());
-
-    // Sistema.
-    let secure_boot = local(r"SYSTEM\CurrentControlSet\Control\SecureBoot\State", "UEFISecureBootEnabled");
-    add(SYSTEM, "Inicialização Segura (Secure Boot)", on_off(&secure_boot, "1"), String::new());
-    let vbs = local(r"SYSTEM\CurrentControlSet\Control\DeviceGuard", "EnableVirtualizationBasedSecurity");
-    add(SYSTEM, "Segurança baseada em virtualização", on_off(&vbs, "1"), String::new());
-    let integrity = local(r"SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity", "Enabled");
-    add(SYSTEM, "Integridade da memória (isolamento de núcleo)", on_off(&integrity, "1"), String::new());
-    let remote = local(r"SYSTEM\CurrentControlSet\Control\Terminal Server", "fDenyTSConnections");
-    add(SYSTEM, "Área de Trabalho Remota", on_off(&remote, "0"), String::new());
-
-    Data { groups: groups.iter().map(|g| g.to_string()).collect(), rows, ..Default::default() }
 }
 
 // --- Navegador WMI -----------------------------------------------------------------
@@ -688,7 +248,11 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
         (view.namespace.clone(), view.class.clone())
     };
     let mut data = Data::default();
-    let row = |key: String, name: String, value: String, kind: &str, group: usize| Row { key, cells: vec![name, value, kind.to_string()], icon: String::new(), group };
+    let row = |key: String, name: String, value: String, kind: &str, group: usize| Row { key, cells: vec![name, value, kind.to_string(), String::new()], icon: String::new(), group };
+    let described = |mut row: Row, text: &str| {
+        row.cells[3] = text.replace(['\r', '\n'], " ");
+        row
+    };
     let Some(class) = class else {
         // A lista do espaço de nomes: os filhos dele e as classes.
         data.groups.push(format!("Espaços de nomes em {namespace}"));
@@ -708,9 +272,10 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
 
     data.groups.push("Navegação".to_string());
     data.rows.push(row("back".to_string(), format!("‹ Voltar para as classes de {namespace}"), String::new(), "", 0));
-    // Os tipos das propriedades vêm da definição da classe.
+    // O tipo, a unidade, a descrição e os nomes dos valores vêm da definição da classe.
     let info = crate::wmi::class_info(&namespace, &class);
-    let types: std::collections::HashMap<String, String> = info.as_ref().map_or_else(|_| Default::default(), |info| info.properties.iter().cloned().collect());
+    let known: std::collections::HashMap<&str, &crate::wmi::Property> = info.as_ref().map_or_else(|_| Default::default(), |info| info.properties.iter().map(|one| (one.name.as_str(), one)).collect());
+    let kind = |one: &crate::wmi::Property| if one.units.is_empty() { one.kind.clone() } else { format!("{} ({})", one.kind, one.units) };
     // As instâncias, cada uma num grupo.
     const LIMIT: usize = 200;
     match crate::wmi::query(&namespace, &format!("SELECT * FROM {class}"), LIMIT) {
@@ -729,8 +294,10 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
                 let title = format!("Instância {} de {total}{more}{caption}", index + 1);
                 let group = data.group(title.as_str(), &["Instâncias", &title]);
                 for (name, value) in instance {
-                    let kind = types.get(&name).map_or("", String::as_str);
-                    data.rows.push(row(format!("i{index}:{name}"), name.clone(), value, kind, group));
+                    let about = known.get(name.as_str());
+                    let value = about.and_then(|one| one.named(&value)).map(|text| format!("{value} ({text})")).unwrap_or(value);
+                    let line = row(format!("i{index}:{name}"), name.clone(), value, &about.map_or(String::new(), |one| kind(one)), group);
+                    data.rows.push(described(line, about.map_or("", |one| &one.description)));
                 }
             }
         }
@@ -742,12 +309,18 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
     // Por último, a definição da classe.
     let group = data.groups.len();
     data.groups.push(format!("{class}: propriedades e métodos"));
-    match info {
+    match &info {
         Ok(info) => {
-            data.rows.extend(info.properties.iter().map(|(name, kind)| row(format!("p:{name}"), name.clone(), String::new(), kind, group)));
-            data.rows.extend(info.methods.iter().map(|name| row(format!("m:{name}"), format!("{name}()"), String::new(), "Método", group)));
+            if !info.description.is_empty() {
+                data.rows.push(described(row("about".to_string(), class.clone(), String::new(), "Classe", group), &info.description));
+            }
+            data.rows.extend(info.properties.iter().map(|one| {
+                let values: Vec<String> = one.values.iter().map(|(value, name)| if value == name { name.clone() } else { format!("{value} = {name}") }).collect();
+                described(row(format!("p:{}", one.name), one.name.clone(), values.join(", "), &kind(one), group), &one.description)
+            }));
+            data.rows.extend(info.methods.iter().map(|(name, text)| described(row(format!("m:{name}"), format!("{name}()"), String::new(), "Método", group), text)));
         }
-        Err(error) => data.rows.push(row("error".to_string(), "Não foi possível ler a classe".to_string(), error, "", group)),
+        Err(error) => data.rows.push(row("error".to_string(), "Não foi possível ler a classe".to_string(), error.clone(), "", group)),
     }
     data
 }
@@ -985,23 +558,6 @@ mod tests {
 
     fn row(key: &str, cells: &[&str], icon: &str) -> Row {
         Row { key: key.to_string(), cells: cells.iter().map(|cell| cell.to_string()).collect(), icon: icon.to_string(), group: 0 }
-    }
-
-    #[test]
-    fn niveis_das_informacoes() {
-        let fonts = "C:\\Windows\\Fonts\\a.ttf";
-        for (name, family) in [
-            ("Arial (TrueType)", "Arial"),
-            ("Arial Bold Italic (TrueType)", "Arial"),
-            ("Segoe UI Semilight Italic (TrueType)", "Segoe UI"),
-            ("Bold (TrueType)", "Bold"),
-            ("MS Gothic & MS UI Gothic (TrueType)", "MS Gothic"),
-            ("Courier 10,12,15", "Courier 10,12,15"),
-        ] {
-            assert_eq!(names(information_steps(&row("", &[name, "a.ttf"], fonts))), [family]);
-        }
-        assert_eq!(names(information_steps(&row("", &["D:\\", "Rede — NTFS"], ""))), ["Rede"]);
-        assert!(information_steps(&row("", &["Versão", "24H2"], "")).is_empty());
     }
 
     #[test]

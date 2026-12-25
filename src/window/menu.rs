@@ -263,6 +263,8 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 Some(crate::sections::DISKS) => crate::disks::invalidate(),
                 Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
                 Some(crate::sections::NETWORK) => crate::network::invalidate(),
+                Some(crate::sections::INFORMATION) => crate::information::invalidate(),
+                Some(crate::sections::SECURITY) => crate::security::invalidate(),
                 _ => {}
             }
             // Vale também com a atualização pausada.

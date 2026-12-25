@@ -20,6 +20,10 @@ impl Key {
     pub fn open(root: H, path: &str) -> Option<Self> {
         Self::with(root, path, 0x20019)
     }
+    /// Uma chave de dentro desta.
+    pub fn inside(&self, name: &str) -> Option<Self> {
+        Self::with(self.0, name, 0x20019)
+    }
     /// Para mudar valores.
     pub fn edit(root: H, path: &str) -> Option<Self> {
         Self::with(root, path, 0x2001F)
@@ -54,6 +58,11 @@ impl Key {
     pub fn text(&self, name: &str) -> Option<String> {
         self.bytes(name).map(|(kind, data)| as_text(kind, &data))
     }
+    /// O valor existe? O que está nele não se lê.
+    pub fn has(&self, name: &str) -> bool {
+        let name = z(name);
+        aw!(RegQueryValueExA / RegQueryValueExW(self.0, name.ptr(), 0, core::ptr::null_mut(), core::ptr::null_mut(), core::ptr::null_mut())) == 0
+    }
     pub fn number(&self, name: &str) -> Option<u32> {
         self.bytes(name).filter(|(_, data)| data.len() >= 4).map(|(_, data)| crate::sys::u32_at(&data, 0))
     }
@@ -65,6 +74,17 @@ impl Key {
     pub fn delete(&self, name: &str) -> bool {
         let name = z(name);
         aw!(RegDeleteValueA / RegDeleteValueW(self.0, name.ptr())) == 0
+    }
+
+    /// Os textos de um valor que guarda uma lista deles.
+    pub fn list(&self, name: &str) -> Vec<String> {
+        self.bytes(name).map_or(Vec::new(), |(_, data)| texts(&data))
+    }
+    /// Quando algo nela mudou pela última vez (`FILETIME`); o 95, o 98 e o Me não anotam.
+    pub fn changed(&self) -> u64 {
+        let mut time = 0;
+        unsafe { RegQueryInfoKeyA(self.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &mut time) };
+        time
     }
 
     /// Os nomes das chaves de dentro.
@@ -94,6 +114,13 @@ impl Key {
         }
         list
     }
+}
+
+/// Uma lista de textos, cada um com o seu zero no fim.
+fn texts(data: &[u8]) -> Vec<String> {
+    let units: Vec<u16> = if crate::text::wide() { data.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect() } else { Vec::new() };
+    let list: Vec<String> = if crate::text::wide() { units.split(|c| *c == 0).map(String::from_utf16_lossy).collect() } else { data.split(|b| *b == 0).map(from_page).collect() };
+    list.into_iter().filter(|text| !text.is_empty()).collect()
 }
 
 fn as_text(kind: u32, data: &[u8]) -> String {

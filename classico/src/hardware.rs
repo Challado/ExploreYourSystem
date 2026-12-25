@@ -7,12 +7,15 @@
 //! e no 2000 ela se lê, só para leitura, pela memória física. Nada é gravado.
 
 mod chip;
+pub mod devices;
 mod smbios;
 
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
+
+use devices::{Device, Kind};
 
 use crate::disks::{Line, item, line, node, yes_no};
 use crate::pages::Row;
@@ -35,14 +38,21 @@ const BIOS: &str = "BIOS";
 const SLOTS: &str = "Slots";
 const PORTS: &str = "Conectores";
 const SOLDERED: &str = "Dispositivos na placa";
+const DECLARED: &str = "Sensores declarados pelo BIOS";
+const TROUBLED: &str = "Dispositivos com problema";
 const PCI: &str = "Dispositivos PCI";
+const ISA: &str = "Dispositivos ISA";
+const PCMCIA: &str = "Dispositivos PCMCIA";
+const USB: &str = "Dispositivos USB";
+const TAKEN: &str = "O que cada dispositivo ocupa";
+const INTERRUPTS: &str = "Interrupções (IRQ)";
 const SUMMARY: &str = "Resumo";
 const MODULES: &str = "Pentes";
 
 /// As partes e os assuntos de cada uma, na ordem em que aparecem.
 const PARTS: [(&str, &[&str]); 3] = [
     (PROCESSOR, &[NOW, IDENTITY, CORES, FEATURES, INSTRUCTIONS]),
-    (BOARD, &[NOW, PLATE, BIOS, SLOTS, SOLDERED, PORTS, PCI]),
+    (BOARD, &[NOW, TROUBLED, PLATE, BIOS, SLOTS, SOLDERED, PORTS, DECLARED, PCI, ISA, PCMCIA, USB, INTERRUPTS, TAKEN]),
     (MEMORY, &[NOW, SUMMARY, MODULES]),
 ];
 
@@ -203,23 +213,6 @@ fn registry(path: &str, name: &str) -> String {
     Key::open(HKLM, path).and_then(|key| key.text(name)).unwrap_or_default()
 }
 
-/// Um dispositivo do barramento PCI, com o nome que o driver dá.
-#[derive(PartialEq)]
-struct Pci {
-    name: String,
-    /// "VEN_8086&DEV_1234", e a revisão.
-    id: String,
-    revision: String,
-    /// Classe e subclasse: 0x0600 é a ponte do processador.
-    class: u32,
-}
-
-/// Os algarismos depois de uma marca: "…&CC_0600" → "0600".
-fn after<'a>(text: &'a str, mark: &str, digits: usize) -> Option<&'a str> {
-    let start = text.find(mark)? + mark.len();
-    text.get(start..start + digits)
-}
-
 /// O que cada classe do barramento PCI é.
 fn pci_class(class: u32) -> &'static str {
     match (class >> 8, class & 0xFF) {
@@ -241,35 +234,6 @@ fn pci_class(class: u32) -> &'static str {
         (0x0C, 5) => "SMBus",
         _ => "Outro",
     }
-}
-
-fn pci_devices() -> Vec<Pci> {
-    let nt = windows().nt;
-    let base = if nt { "System\\CurrentControlSet\\Enum\\PCI" } else { "Enum\\PCI" };
-    // No 95, 98 e Me, os que estão no computador agora.
-    let present: Vec<String> = if nt {
-        Vec::new()
-    } else {
-        let list = "Config Manager\\Enum";
-        let keys = Key::open(HKDYN, list).map(|key| key.keys()).unwrap_or_default();
-        keys.iter().filter_map(|name| Key::open(HKDYN, &format!("{list}\\{name}"))?.text("HardWareKey")).map(|id| id.to_ascii_uppercase()).collect()
-    };
-    let mut found = Vec::new();
-    for model in Key::open(HKLM, base).map(|key| key.keys()).unwrap_or_default() {
-        for copy in Key::open(HKLM, &format!("{base}\\{model}")).map(|key| key.keys()).unwrap_or_default() {
-            let path = format!("{base}\\{model}\\{copy}");
-            let Some(key) = Key::open(HKLM, &path) else { continue };
-            // Uma lista de textos, em letras de um ou de dois bytes.
-            let kinds: String = ["CompatibleIDs", "HardwareID"].iter().filter_map(|name| key.bytes(name)).flat_map(|(_, data)| data).filter(|b| *b != 0).map(char::from).collect();
-            let here = if nt { Key::open(HKLM, &format!("{path}\\Control")).is_some() } else { present.is_empty() || present.contains(&format!("PCI\\{model}\\{copy}").to_ascii_uppercase()) };
-            let name = key.text("DeviceDesc").unwrap_or_default();
-            let class = after(&kinds.to_ascii_uppercase(), "CC_", 4).and_then(|digits| u32::from_str_radix(digits, 16).ok()).unwrap_or(0xFFFF);
-            if here && !name.is_empty() {
-                found.push(Pci { name, id: model.split('&').take(2).collect::<Vec<_>>().join("&"), revision: after(&model, "REV_", 2).unwrap_or("00").to_string(), class });
-            }
-        }
-    }
-    found
 }
 
 // --- A ficha ------------------------------------------------------------------------------------------
@@ -313,6 +277,7 @@ fn processor_lines(cpu: &chip::Cpu, items: &[smbios::Item], logical: u32) -> Vec
         let detail = fill("CPUID {0}: família {1}h, modelo {2}h", &[&format!("{:08X}", cpu.signature), &format!("{:X}", cpu.family), &format!("{:X}", cpu.model)]);
         add(IDENTITY, "Família, modelo e revisão", format!("{} / {} / {}", cpu.family, cpu.model, cpu.stepping), detail);
     }
+    add(IDENTITY, "Nome da revisão", chip::stepping(cpu).to_string(), tr("o nome que o fabricante dá a esta revisão"));
     let revision = |name: &str| Key::open(HKLM, CPU_KEY).and_then(|key| key.bytes(name)).filter(|(_, data)| data.len() >= 8).map_or(0, |(_, data)| [u32_at(&data, 4), u32_at(&data, 0)].into_iter().find(|v| !matches!(*v, 0 | u32::MAX)).unwrap_or(0));
     let update = revision("Update Revision");
     if update != 0 {
@@ -352,6 +317,7 @@ fn processor_lines(cpu: &chip::Cpu, items: &[smbios::Item], logical: u32) -> Vec
         add(CORES, "Núcleos", cpu.cores.to_string(), none());
     }
     add(CORES, "Processadores lógicos", logical.to_string(), if cpu.threads > cpu.cores.max(1) { tr("cada núcleo atende duas linhas de execução (SMT, Hyper-Threading)") } else { none() });
+    let board = |level: u8| items.iter().filter(move |item| item.kind == 7 && item.word(5).unwrap_or(0) as u8 % 8 + 1 == level);
     for cache in &cpu.caches {
         let name = match cache.kind {
             1 => "Cache L{0} de instruções",
@@ -369,12 +335,19 @@ fn processor_lines(cpu: &chip::Cpu, items: &[smbios::Item], logical: u32) -> Vec
         let value = if cache.kind == 3 { fill("{0} mil micro-operações", &[&(cache.size >> 10).to_string()]) } else { whole(cache.size as u64) };
         add(CORES, &fill(name, &[&cache.level.to_string()]), value, [ways, lines].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(", "));
     }
+    // Como cada nível grava e se corrige: só o BIOS diz.
+    for level in 1..=3 {
+        if let Some(item) = board(level).next().filter(|_| cpu.caches.iter().any(|cache| cache.level == level)) {
+            let known: Vec<String> = smbios::cache(item).into_iter().map(tr).collect();
+            add(CORES, &fill("Cache L{0}, segundo o BIOS", &[&level.to_string()]), known.join(", "), none());
+        }
+    }
     // Nos antigos, o segundo cache ficava na placa-mãe: só o BIOS sabe dele.
     for item in items.iter().filter(|item| item.kind == 7) {
         let (level, size) = (item.word(5).unwrap_or(0) as u8 % 8 + 1, item.word(9).unwrap_or(0));
         let bytes = if size & 0x8000 != 0 { (size as u64 & 0x7FFF) << 16 } else { (size as u64) << 10 };
         if bytes > 0 && !cpu.caches.iter().any(|cache| cache.level == level) {
-            add(CORES, &fill("Cache L{0}", &[&level.to_string()]), whole(bytes), tr("segundo o BIOS"));
+            add(CORES, &fill("Cache L{0}", &[&level.to_string()]), whole(bytes), [tr("segundo o BIOS")].into_iter().chain(smbios::cache(item).into_iter().map(tr)).chain(item.byte(0x0F).filter(|time| *time > 0).map(|time| format!("{time} ns"))).collect::<Vec<_>>().join(", "));
         }
     }
     for (level, kind, entries, pages) in &cpu.tlbs {
@@ -405,12 +378,28 @@ fn processor_lines(cpu: &chip::Cpu, items: &[smbios::Item], logical: u32) -> Vec
 }
 
 /// Os segundos desde 1970 (UTC), no formato da região.
-fn stamp(seconds: u32) -> String {
+pub fn stamp(seconds: u32) -> String {
     crate::text::moment((seconds as u64 + 11_644_473_600) * 10_000_000)
 }
 
-/// Os registros de um pedaço do registro de eventos do NT: a hora, o número e quem anotou.
-fn events(mut data: &[u8]) -> Vec<(u32, u32, &[u8])> {
+/// Um registro do diário do NT: a hora, o número, quem anotou e os textos.
+#[derive(PartialEq, Debug)]
+pub struct Event<'a> {
+    pub time: u32,
+    pub id: u32,
+    pub source: &'a [u8],
+    texts: &'a [u8],
+}
+
+impl Event<'_> {
+    /// Os textos que entram na frase do evento, em ordem.
+    pub fn texts(&self) -> Vec<String> {
+        self.texts.split(|b| *b == 0).map(from_page).collect()
+    }
+}
+
+/// Os registros de um pedaço do diário.
+fn events(mut data: &[u8]) -> Vec<Event<'_>> {
     let mut out = Vec::new();
     while data.len() >= 56 {
         let dword = |at: usize| u32::from_le_bytes([data[at], data[at + 1], data[at + 2], data[at + 3]]);
@@ -419,16 +408,35 @@ fn events(mut data: &[u8]) -> Vec<(u32, u32, &[u8])> {
             break;
         }
         let name = &data[56..size];
-        out.push((dword(12), dword(20) & 0xFFFF, &name[..name.iter().position(|b| *b == 0).unwrap_or(name.len())]));
+        let source = &name[..name.iter().position(|b| *b == 0).unwrap_or(name.len())];
+        // Quantos textos, e onde começam: vão até os dados do evento.
+        let texts = if dword(24) >> 16 > 0 { data[..size].get(dword(36) as usize..size - 4) } else { None };
+        out.push(Event { time: dword(12), id: dword(20) & 0xFFFF, source, texts: texts.unwrap_or(&[]) });
         data = &data[size..];
     }
     out
 }
 
 /// Quantos eventos de cada tipo o registro do sistema tem e quando foi o último, e desde
-/// quando o Windows anota. O 95, o 98 e o Me não têm esse registro.
+/// quando o Windows anota.
 pub fn count_events(wanted: &[(&[u8], &[u32])]) -> Option<(u32, Vec<(u32, u32)>)> {
-    let (mut since, mut found) = (None, vec![(0, 0); wanted.len()]);
+    let mut found = vec![(0, 0); wanted.len()];
+    let since = each_event(|event| {
+        if let Some(kind) = wanted.iter().position(|(name, ids)| *name == event.source && ids.contains(&event.id)) {
+            let (total, last) = &mut found[kind];
+            if *total == 0 {
+                *last = event.time;
+            }
+            *total += 1;
+        }
+    })?;
+    Some((since, found))
+}
+
+/// Passa por todos os do sistema, do mais novo para o mais velho, e diz a hora do mais
+/// velho. O 95, o 98 e o Me não têm esse registro.
+pub fn each_event(mut each: impl FnMut(&Event)) -> Option<u32> {
+    let mut since = None;
     unsafe {
         let log = OpenEventLogA(0, c"System".as_ptr() as *const u8);
         if log == 0 {
@@ -438,27 +446,69 @@ pub fn count_events(wanted: &[(&[u8], &[u32])]) -> Option<(u32, Vec<(u32, u32)>)
         let (mut read, mut needed) = (0, 0);
         // Em ordem, do mais novo para o mais velho.
         while ReadEventLogA(log, 1 | 8, 0, data.as_mut_ptr(), data.len() as u32, &mut read, &mut needed) != 0 && read > 0 {
-            for (time, id, source) in events(&data[..(read as usize).min(data.len())]) {
-                since = Some(time);
-                let Some(kind) = wanted.iter().position(|(name, ids)| *name == source && ids.contains(&id)) else { continue };
-                let (total, last) = &mut found[kind];
-                if *total == 0 {
-                    *last = time;
-                }
-                *total += 1;
+            for event in events(&data[..(read as usize).min(data.len())]) {
+                since = Some(event.time);
+                each(&event);
             }
         }
         CloseEventLog(log);
     }
-    Some((since?, found))
+    since
 }
 
-/// Telas azuis e desligamentos no susto.
-fn faults() -> Option<(u32, Vec<(u32, u32)>)> {
-    count_events(&[(b"Save Dump", &[1001]), (b"EventLog", &[6008])])
+/// Telas azuis e desligamentos no susto: quantos, o último e, das primeiras, o código.
+fn faults() -> Option<(u32, [(u32, u32); 2], String)> {
+    let (mut found, mut code) = ([(0, 0); 2], String::new());
+    let since = each_event(|event| {
+        let kind = match (event.source, event.id) {
+            (b"Save Dump", 1001) => 0,
+            (b"EventLog", 6008) => 1,
+            _ => return,
+        };
+        if found[kind].0 == 0 {
+            found[kind].1 = event.time;
+            if kind == 0 {
+                code = event.texts().into_iter().next().unwrap_or_default();
+            }
+        }
+        found[kind].0 += 1;
+    })?;
+    Some((since, found, code))
 }
 
-fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Line> {
+/// "0x0000000a (0x…, …)": o código e o nome que a Microsoft lhe dá.
+fn crash(text: &str) -> Option<(String, &'static str)> {
+    let digits = text.trim().strip_prefix("0x")?.split(|c: char| !c.is_ascii_hexdigit()).next()?;
+    let code = u32::from_str_radix(digits, 16).ok()?;
+    let name = match code & 0x0FFF_FFFF {
+        0x0A => "IRQL_NOT_LESS_OR_EQUAL",
+        0x19 => "BAD_POOL_HEADER",
+        0x1A => "MEMORY_MANAGEMENT",
+        0x1E => "KMODE_EXCEPTION_NOT_HANDLED",
+        0x23 => "FAT_FILE_SYSTEM",
+        0x24 => "NTFS_FILE_SYSTEM",
+        0x2E => "DATA_BUS_ERROR",
+        0x3F => "NO_MORE_SYSTEM_PTES",
+        0x4E => "PFN_LIST_CORRUPT",
+        0x50 => "PAGE_FAULT_IN_NONPAGED_AREA",
+        0x77 => "KERNEL_STACK_INPAGE_ERROR",
+        0x7A => "KERNEL_DATA_INPAGE_ERROR",
+        0x7B => "INACCESSIBLE_BOOT_DEVICE",
+        0x7E => "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+        0x7F => "UNEXPECTED_KERNEL_MODE_TRAP",
+        0x8E => "KERNEL_MODE_EXCEPTION_NOT_HANDLED",
+        0x9C => "MACHINE_CHECK_EXCEPTION",
+        0x9F => "DRIVER_POWER_STATE_FAILURE",
+        0xC2 => "BAD_POOL_CALLER",
+        0xD1 => "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+        0xEA => "THREAD_STUCK_IN_DEVICE_DRIVER",
+        0xF4 => "CRITICAL_OBJECT_TERMINATION",
+        _ => "",
+    };
+    Some((format!("0x{code:08X}"), name))
+}
+
+fn board_lines(version: &str, items: &[smbios::Item], devices: &[Device]) -> Vec<Line> {
     let first = |kind: u8| items.iter().find(|item| item.kind == kind);
     let mut out: Vec<Line> = Vec::new();
     let mut add = |subject, name: &str, value: String, detail: String| {
@@ -469,6 +519,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Li
         }
     };
     let none = String::new;
+    let or = |value: String, other: String| if value.is_empty() { other } else { value };
     let text = |item: Option<&smbios::Item>, at: usize| item.map_or(none(), |item| item.text(at));
     for (name, at) in [("Fabricante da placa-mãe", 4), ("Placa-mãe", 5), ("Versão da placa-mãe", 6), ("Número de série da placa-mãe", 7), ("Patrimônio da placa-mãe", 8), ("Lugar da placa-mãe", 0x0A)] {
         add(PLATE, &tr(name), text(first(2), at), none());
@@ -488,10 +539,11 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Li
     if let Some((supply, watts)) = items.iter().filter(|item| item.kind == 39).find_map(|item| Some((item, item.word(0x0C).filter(|watts| *watts > 0 && *watts < 0x8000)?))) {
         add(PLATE, &tr("Fonte de alimentação"), format!("{} W", thousands(watts as u64)), [supply.text(7), supply.text(5)].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" "));
     }
-    let revised = |pci: &Pci| format!("{}; {}", pci.id, fill("revisão {0}", &[&pci.revision]));
+    let joined = |parts: &[String]| parts.iter().filter(|part| !part.is_empty()).cloned().collect::<Vec<_>>().join("; ");
+    let revised = |pci: &Device| joined(&[pci.id.clone(), fill("revisão {0}", &[&pci.revision]), pci.driver.clone()]);
     for (class, name) in [(0x0600, "Ponte do processador"), (0x0601, "Chipset")] {
-        let mut bridges: Vec<&Pci> = devices.iter().filter(|pci| pci.class == class).collect();
-        bridges.dedup();
+        let mut bridges: Vec<&Device> = devices.iter().filter(|pci| pci.class == class).collect();
+        bridges.dedup_by(|one, other| one.name == other.name && one.id == other.id && one.revision == other.revision);
         for pci in bridges.into_iter().take(4) {
             add(PLATE, &tr(name), pci.name.clone(), revised(pci));
         }
@@ -500,7 +552,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Li
     for (index, text) in texts.filter(|text| !text.is_empty()).enumerate() {
         add(PLATE, &fill("Texto do fabricante {0}", &[&(index + 1).to_string()]), text, none());
     }
-    if let Some((since, faults)) = faults() {
+    if let Some((since, faults, code)) = faults() {
         let since = stamp(since);
         for ((name, none), (total, last)) in [("Telas azuis", "Nenhuma"), ("Desligamentos inesperados", "Nenhum")].into_iter().zip(faults) {
             if total == 0 {
@@ -509,15 +561,47 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Li
                 add(PLATE, &tr(name), thousands(total as u64), fill("o último em {0}; o registro do Windows vem desde {1}", &[&stamp(last), &since]));
             }
         }
+        if let Some((code, name)) = crash(&code) {
+            add(PLATE, &tr("Código da última tela azul"), code, name.to_string());
+        }
     }
-    for pci in devices {
-        add(PCI, &pci.name, tr(pci_class(pci.class)), revised(pci));
+    for device in devices {
+        match device.bus.as_str() {
+            "PCI" => add(PCI, &device.name, tr(pci_class(device.class)), revised(device)),
+            "ISAPNP" | "ISA" | "EISA" | "MCA" => add(ISA, &device.name, or(device.driver.clone(), "—".to_string()), device.path.clone()),
+            "PCMCIA" => add(PCMCIA, &device.name, or(device.driver.clone(), "—".to_string()), device.path.clone()),
+            "USB" | "USBSTOR" => add(USB, &device.name, or(device.driver.clone(), "—".to_string()), device.path.clone()),
+            _ => {}
+        }
+    }
+    for device in devices.iter().filter(|device| device.problem.unwrap_or(0) != 0) {
+        let code = device.problem.unwrap_or(0).to_string();
+        add(TROUBLED, &device.name, tr(devices::problem(device.problem.unwrap_or(0))), joined(&[fill("código {0}", &[&code]), device.path.clone()]));
+    }
+    // "Nenhum" só vale se o Windows respondeu de alguém.
+    if devices.iter().any(|device| device.problem.is_some()) && devices.iter().all(|device| device.problem.unwrap_or(0) == 0) {
+        add(TROUBLED, &tr(TROUBLED), tr("Nenhum"), none());
+    }
+    for (number, users, fine) in devices::interrupts(devices) {
+        let detail = if users.len() > 1 { if fine { tr("repartida: todos aceitam") } else { tr("conflito: nem todos aceitam repartir") } } else { none() };
+        add(INTERRUPTS, &format!("IRQ {number}"), users.join(", "), detail);
+    }
+    for device in devices.iter().filter(|device| !device.resources.is_empty()) {
+        let own = |kind| devices::written(&device.resources, kind).join(", ");
+        let named = |text: &str, kind| Some(own(kind)).filter(|list| !list.is_empty()).map_or(none(), |list| fill(text, &[&list]));
+        let mut parts: Vec<String> = [(Kind::Irq, "IRQ"), (Kind::Dma, "DMA")].map(|(kind, name)| Some(own(kind)).filter(|list| !list.is_empty()).map_or(none(), |list| format!("{name} {list}"))).into_iter().chain([named("portas {0}", Kind::Ports), named("memória {0}", Kind::Memory)]).filter(|part| !part.is_empty()).collect();
+        if !parts.is_empty() {
+            let first = parts.remove(0);
+            add(TAKEN, &device.name, first, parts.join("; "));
+        }
+    }
+    if devices.iter().all(|device| device.resources.is_empty()) {
+        add(TAKEN, &tr(TAKEN), tr("este Windows não informa"), none());
     }
 
     // Sem a tabela, o que o Windows anotou.
     let nt = windows().nt;
     let (system, pnp) = ("Hardware\\Description\\System", "Enum\\Root\\*PNP0C01\\0000");
-    let or = |value: String, other: String| if value.is_empty() { other } else { value };
     add(BIOS, &tr("Fabricante do BIOS"), or(text(first(0), 4), registry(pnp, "BIOSName")), none());
     add(BIOS, &tr("Versão do BIOS"), or(text(first(0), 5), if nt { registry(system, "SystemBiosVersion") } else { registry(pnp, "BIOSVersion") }), none());
     add(BIOS, &tr("Data do BIOS"), day_first(&or(text(first(0), 8), if nt { registry(system, "SystemBiosDate") } else { registry(pnp, "BIOSDate") })), none());
@@ -582,6 +666,27 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci]) -> Vec<Li
         let kind = tr(Some(smbios::onboard(code)).filter(|kind| !kind.is_empty()).unwrap_or("Outro"));
         add(SOLDERED, &or(name, kind.clone()), kind, tr(if code & 0x80 != 0 { "ligado" } else { "desligado no BIOS" }));
     }
+    for probe in smbios::probes(items) {
+        let unit = |value: i32| match probe.kind {
+            27 => format!("{} RPM", thousands(value.max(0) as u64)),
+            28 => format!("{}{} °C", if value < 0 { "-" } else { "" }, tenths(value.unsigned_abs() as u64)),
+            kind => format!("{}{} {}", if value < 0 { "-" } else { "" }, thousands(value.unsigned_abs() as u64), if kind == 26 { "mV" } else { "mA" }),
+        };
+        let kind = tr(match probe.kind {
+            26 => "Tensão",
+            27 => "Ventoinha",
+            28 => "Temperatura",
+            _ => "Corrente",
+        });
+        let limits = match (probe.least, probe.most) {
+            (Some(least), Some(most)) => fill("de {0} a {1}", &[&unit(least), &unit(most)]),
+            (None, Some(most)) => fill("até {0}", &[&unit(most)]),
+            _ => none(),
+        };
+        let (value, detail) = probe.nominal.map_or((limits.clone(), none()), |value| (unit(value), limits));
+        let name = if probe.name.is_empty() { kind.clone() } else { format!("{kind}: {}", probe.name) };
+        add(DECLARED, &name, value, detail);
+    }
     for port in items.iter().filter(|item| item.kind == 8) {
         let name = or(port.text(6), port.text(4));
         if !name.is_empty() {
@@ -632,8 +737,10 @@ fn memory_lines(items: &[smbios::Item]) -> (Vec<Line>, Vec<(String, Vec<Line>)>)
         add("Velocidade", speed(slowest, slowest.speed), String::new());
     }
     add("Encaixes ocupados", fill("{0} de {1}", &[&present.len().to_string(), &modules.len().to_string()]), String::new());
-    if let Some(board) = items.iter().find(|item| item.kind == 16 && item.byte(5) == Some(3)) {
-        let limit = board.dword(7).filter(|kilobytes| *kilobytes != 0x8000_0000).map_or(0, |kilobytes| (kilobytes as u64) << 10);
+    // Uma placa de dois processadores tem um conjunto de encaixes para cada um.
+    let boards: Vec<&smbios::Item> = items.iter().filter(|item| item.kind == 16 && item.byte(5) == Some(3)).collect();
+    if let Some(board) = boards.first() {
+        let limit = boards.iter().filter_map(|board| board.dword(7)).filter(|kilobytes| *kilobytes != 0x8000_0000).map(|kilobytes| (kilobytes as u64) << 10).sum::<u64>();
         if limit >= total {
             add("Máximo que a placa-mãe aceita", whole(limit), tr("segundo o fabricante"));
         }
@@ -650,7 +757,15 @@ fn memory_lines(items: &[smbios::Item]) -> (Vec<Line>, Vec<(String, Vec<Line>)>)
     for (index, module) in modules.iter().enumerate() {
         let name = if module.place.is_empty() { fill("Encaixe {0}", &[&(index + 1).to_string()]) } else { module.place.clone() };
         let twins = sheets.iter().filter(|(other, _)| *other == name || other.starts_with(&format!("{name} ("))).count();
-        sheets.push((if twins > 0 { format!("{name} ({})", twins + 1) } else { name }, module_lines(module)));
+        let mut lines = module_lines(module);
+        if let Some((first, last, shared)) = smbios::mapped(items, module).filter(|_| module.size > 0) {
+            lines.push(line(MODULES, "Endereços", fill("de {0} a {1}", &[&whole(first), &whole(last)]), if shared { tr("intercalado com outro pente") } else { String::new() }));
+        }
+        let fault = smbios::fault(items, module);
+        if !fault.is_empty() {
+            lines.push(line(MODULES, "Erro que o BIOS anotou", tr(fault), ""));
+        }
+        sheets.push((if twins > 0 { format!("{name} ({})", twins + 1) } else { name }, lines));
     }
     (out, sheets)
 }
@@ -691,7 +806,7 @@ fn gather(logical: u32) -> Sheet {
     let (version, items) = read_smbios();
     let mut sheet = Sheet::default();
     sheet.lines.extend(processor_lines(&cpu, &items, logical).into_iter().map(|l| (PROCESSOR, l)));
-    sheet.lines.extend(board_lines(&version, &items, &pci_devices()).into_iter().map(|l| (BOARD, l)));
+    sheet.lines.extend(board_lines(&version, &items, &devices::all()).into_iter().map(|l| (BOARD, l)));
     let (summary, modules) = memory_lines(&items);
     sheet.lines.extend(summary.into_iter().map(|l| (MEMORY, l)));
     sheet.modules = modules;
@@ -713,6 +828,12 @@ pub struct Load<'a> {
     pub logical: u32,
     /// O que os sensores da placa-mãe dizem agora: nome, valor e detalhe.
     pub board: &'a [(String, String, String)],
+    pub pace: crate::sys::Pace,
+    pub shares: Option<crate::sys::Shares>,
+    /// Threads prontas, à espera de um processador.
+    pub waiting: u32,
+    /// Os objetos de desenho e de janela, e quem mais tem.
+    pub objects: Option<[(u32, String, u32); 2]>,
 }
 
 impl Hardware {
@@ -746,6 +867,11 @@ impl Hardware {
                 now.push((PROCESSOR, (NOW, fill("Processador lógico {0}", &[&(index + 1).to_string()]), percent(*used), String::new())));
             }
         }
+        let mut rate = |part, name: &str, count: Option<u32>, detail: &str| now.extend(count.map(|count| (part, line(NOW, name, thousands(count as u64), tr(detail)))));
+        rate(PROCESSOR, "Trocas de contexto por segundo", load.pace.switches, "quantas vezes o processador passou de uma thread a outra");
+        rate(PROCESSOR, "Chamadas ao sistema por segundo", load.pace.calls, "pedidos dos programas ao Windows");
+        rate(PROCESSOR, "Interrupções por segundo", load.pace.interrupts, "o hardware pedindo atenção");
+        rate(PROCESSOR, "Threads à espera de um processador", load.pace.switches.map(|_| load.waiting), "sempre acima de zero, falta processador");
         if load.total > 0 {
             let bytes = |kilobytes: u32| size((kilobytes as u64) << 10);
             now.push((MEMORY, line(NOW, "Memória em uso", bytes(load.used), percent((load.used as u64 * 1000 / load.total as u64) as u32))));
@@ -754,6 +880,26 @@ impl Hardware {
             if sheet.installed > load.total && sheet.installed - load.total < sheet.installed / 2 {
                 now.push((MEMORY, line(NOW, "Reservada para o hardware", bytes(sheet.installed - load.total), tr("o vídeo integrado e a placa-mãe ficam com ela"))));
             }
+            if let Some(shares) = load.shares {
+                now.push((MEMORY, line(NOW, "Memória comprometida", bytes(shares.commit), fill("de {0}; o pico foi {1}", &[&bytes(shares.limit), &bytes(shares.peak)]))));
+                for (name, amount, detail) in [("Pool paginado", shares.paged, "do Windows e dos drivers; pode ir para o disco"), ("Pool não paginado", shares.nonpaged, "do Windows e dos drivers; fica sempre na RAM"), ("Código do Windows na RAM", shares.code, ""), ("Drivers na RAM", shares.drivers, "")] {
+                    if amount > 0 {
+                        now.push((MEMORY, line(NOW, name, bytes(amount), if detail.is_empty() { String::new() } else { tr(detail) })));
+                    }
+                }
+                if shares.cache > 0 {
+                    now.push((MEMORY, line(NOW, "Cache de arquivos", bytes(shares.cache), fill("o pico foi {0}", &[&bytes(shares.cache_peak)]))));
+                }
+            }
+        }
+        for (name, count) in [("Páginas lidas do disco por segundo", load.pace.page_in), ("Páginas gravadas no disco por segundo", load.pace.page_out), ("Páginas descartadas por segundo", load.pace.dropped)] {
+            now.extend(count.map(|count| (MEMORY, line(NOW, name, thousands(count as u64), ""))));
+        }
+        for (name, (total, most, count)) in ["Objetos GDI", "Objetos de usuário"].into_iter().zip(load.objects.unwrap_or_default()).filter(|(_, (total, ..))| *total > 0) {
+            now.push((MEMORY, line(NOW, name, thousands(total as u64), fill("quem mais tem: {0}, {1}", &[&most, &thousands(count as u64)]))));
+        }
+        for (name, left) in ["Recursos do sistema livres", "Recursos de desenho (GDI) livres", "Recursos de janela (USER) livres"].into_iter().zip(crate::sys::resources().into_iter().flatten()) {
+            now.push((MEMORY, line(NOW, name, format!("{left} %"), tr("abaixo de 20 %, feche programas"))));
         }
         arrange(&now, sheet)
     }
@@ -799,7 +945,17 @@ mod tests {
         data[20..24].copy_from_slice(&(0x8000_0000u32 | 6008).to_le_bytes());
         data[56..64].copy_from_slice(b"EventLog");
         let two = [data.clone(), data.clone(), vec![72, 0, 0]].concat();
-        assert_eq!(events(&two), [(9, 6008, &b"EventLog"[..]); 2]);
+        assert_eq!(events(&two).iter().map(|event| (event.time, event.id, event.source, event.texts().len())).collect::<Vec<_>>(), [(9, 6008, &b"EventLog"[..], 1); 2]);
+        // Com dois textos, entre o nome de quem anotou e o tamanho repetido do fim.
+        let mut full = data.clone();
+        full.truncate(68);
+        full.extend(b"0x0000000a (0x1)\0C:\\MEMORY.DMP\0");
+        full.extend([0; 5]);
+        let size = full.len() as u32;
+        full[..4].copy_from_slice(&size.to_le_bytes());
+        (full[26], full[36]) = (2, 68);
+        assert_eq!(events(&full)[0].texts()[..2], ["0x0000000a (0x1)", "C:\\MEMORY.DMP"]);
+        assert_eq!((crash("0x0000000a (0x1)"), crash("x")), (Some(("0x0000000A".into(), "IRQL_NOT_LESS_OR_EQUAL")), None));
         data[0] = 20;
         assert!(events(&data).is_empty());
     }
@@ -822,7 +978,7 @@ mod tests {
     fn ficha_de_um_computador() {
         let items = smbios::parse(&smbios::tests::computer());
         let cpu = chip::Cpu { vendor: "GenuineIntel".into(), signature: 0x673, family: 6, model: 7, stepping: 3, caches: vec![chip::Cache { level: 1, kind: 2, size: 16 << 10, ways: 4, line: 32 }], cores: 1, ..Default::default() };
-        let devices = [("Placa de rede", 0x0200), ("Ponte", 0x0600)].map(|(name, class)| Pci { name: name.into(), id: "VEN_1&DEV_2".into(), revision: "0A".into(), class });
+        let devices = [("Placa de rede", 0x0200), ("Ponte", 0x0600)].map(|(name, class)| Device { bus: "PCI".into(), name: name.into(), id: "VEN_1&DEV_2".into(), revision: "0A".into(), class, ..Default::default() });
         let (summary, modules) = memory_lines(&items);
         let mut sheet = Sheet { modules, ..Default::default() };
         sheet.lines.extend(processor_lines(&cpu, &items, 1).into_iter().map(|l| (PROCESSOR, l)));

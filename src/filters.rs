@@ -21,6 +21,9 @@ pub enum Source {
     Key(fn(&Row) -> String),
     /// Liga e desliga: ligado, só ficam as linhas para as quais a função diz sim.
     Toggle(&'static str, fn(&Row) -> bool),
+    /// O que só aparece a pedido: desligado, as linhas para as quais a função diz
+    /// sim ficam de fora.
+    Include(&'static str, fn(&Row) -> bool),
 }
 
 pub struct Facet {
@@ -105,7 +108,8 @@ pub mod process {
     pub const GPU: usize = 7;
     pub const NET: usize = 8;
     pub const WINDOW: usize = 9;
-    pub const COUNT: usize = 10;
+    pub const SIGNATURE: usize = 10;
+    pub const COUNT: usize = 11;
 }
 
 fn flag(row: &Row, cell: usize) -> bool {
@@ -123,23 +127,42 @@ const PROCESS_FACETS: &[Facet] = &[
     facet("Plataforma:", Source::Column(process::BITS)),
     facet("Prioridade:", Source::Column(process::PRIORITY)),
     facet("Integridade:", Source::Column(process::INTEGRITY)),
+    facet("Assinatura:", Source::Column(process::SIGNATURE)),
 ];
 
 const SERVICE_FACETS: &[Facet] = &[
-    facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(7)))),
+    facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::services::CELL_COMPANY)))),
     facet("Estado:", Source::Group(whole)),
     facet("Início:", Source::Column(1)),
     facet("Tipo:", Source::Column(3)),
-    facet("Empresa:", Source::Column(7)),
+    facet("Empresa:", Source::Column(crate::services::CELL_COMPANY)),
+    facet("Conta:", Source::Column(crate::services::CELL_ACCOUNT)),
+    facet("Assinatura:", Source::Column(33)),
+    facet("Problemas:", Source::Toggle("Automáticos parados", crate::services::idle_automatic)),
+    facet("", Source::Toggle("Parados com erro", crate::services::stopped_with_error)),
+    facet("", Source::Toggle("Com falhas registradas", |row| filled(row, crate::services::CELL_FAULTS))),
+    facet("", Source::Toggle("Arquivo ausente", |row| says(row, crate::services::CELL_NOTES, crate::services::MISSING))),
 ];
+
+fn filled(row: &Row, cell: usize) -> bool {
+    row.cells.get(cell).is_some_and(|text| !text.is_empty())
+}
+
+fn says(row: &Row, cell: usize, what: &str) -> bool {
+    row.cells.get(cell).is_some_and(|text| text.contains(what))
+}
 
 /// Os drivers não têm a coluna do PID: a da empresa vem uma antes.
 const DRIVER_FACETS: &[Facet] = &[
-    facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(6)))),
-    facet("Estado:", Source::Group(whole)),
+    facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::devices::CELL_COMPANY)))),
+    facet("", Source::Include("Com os desconectados", crate::devices::absent)),
+    facet("Estado:", Source::Key(crate::devices::state)),
     facet("Início:", Source::Column(1)),
-    facet("Tipo:", Source::Column(3)),
-    facet("Empresa:", Source::Column(6)),
+    facet("Tipo:", Source::Column(crate::devices::CELL_KIND)),
+    facet("Empresa:", Source::Column(crate::devices::CELL_COMPANY)),
+    facet("Assunto:", Source::Key(crate::devices::subject)),
+    facet("Assinatura:", Source::Column(28)),
+    facet("Problemas:", Source::Toggle("Arquivo ausente", |row| says(row, crate::devices::CELL_NOTES, crate::services::MISSING))),
 ];
 
 /// As facetas de uma seção (pelo número dela em `sections::SECTIONS`).
@@ -148,9 +171,9 @@ pub fn facets(section: usize) -> &'static [Facet] {
     match section {
         crate::sections::PROCESSES => PROCESS_FACETS,
         // Tarefas
-        2 => const { &[facet("Estado:", Source::Column(1))] },
+        2 => const { &[facet("Estado:", Source::Column(1)), facet("Situação:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::SITUATION))] },
         // Módulos
-        3 => const { &[facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(2)))), facet("Empresa:", Source::Column(2))] },
+        3 => const { &[facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(2)))), facet("Empresa:", Source::Column(2)), facet("Assinatura:", Source::Column(13))] },
         // Serviços e drivers
         4 => SERVICE_FACETS,
         5 => DRIVER_FACETS,
@@ -160,33 +183,50 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("Protocolo:", Source::Key(protocol)),
             facet("Versão:", Source::Key(ip_version)),
             facet("Estado:", Source::Column(7)),
+            facet("Firewall:", Source::Column(crate::connections::CELL_FIREWALL)),
+            facet("Serviço:", Source::Column(crate::connections::CELL_SERVICE)),
             facet("Processo:", Source::Column(0)),
         ] },
         // Janelas
         7 => const { &[
             facet("Mostrar:", Source::Toggle("Só com título", |row| row.cells.get(2).is_some_and(|title| !title.is_empty()))),
+            facet("", Source::Include("Com as ocultas", crate::windowlist::hidden)),
+            facet("", Source::Toggle("Sempre no topo", crate::windowlist::topmost)),
+            facet("", Source::Toggle("Protegidas de captura", crate::windowlist::protected)),
             facet("Processo:", Source::Column(0)),
+            facet("Situação:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::SITUATION)),
         ] },
         // Execuções automáticas
         8 => const { &[
-            facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(3)))),
-            facet("Ativo:", Source::Column(1)),
+            facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::autoruns::CELL_COMPANY)))),
+            facet("", Source::Toggle("Só com o arquivo faltando", crate::autoruns::lost)),
+            facet("", Source::Toggle("Só as que falharam", crate::autoruns::failed)),
+            facet("Ativo:", Source::Column(crate::autoruns::CELL_ACTIVE)),
+            facet("Estado:", Source::Column(crate::autoruns::CELL_STATE)),
             facet("Onde:", Source::Group(autorun_place)),
-            facet("Empresa:", Source::Column(3)),
+            facet("Conta:", Source::Column(crate::autoruns::CELL_ACCOUNT)),
+            facet("Empresa:", Source::Column(crate::autoruns::CELL_COMPANY)),
+            facet("Assinatura:", Source::Column(20)),
         ] },
         // Desinstaladores
         9 => const { &[
             facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(1)))),
+            facet("", Source::Toggle("Dos últimos 30 dias", crate::programs::recent)),
+            facet("", Source::Include("Com os ocultos pelo Windows", crate::programs::internal)),
+            facet("Tipo:", Source::Column(crate::programs::CELL_KIND)),
+            facet("Para quem:", Source::Column(crate::programs::CELL_OWNER)),
+            facet("Bits:", Source::Column(crate::programs::CELL_BITS)),
             facet("Empresa:", Source::Column(1)),
+            facet("Assinatura:", Source::Column(18)),
         ] },
         // Usuários
-        10 => const { &[facet("Estado:", Source::Column(2))] },
+        10 => const { &[facet("Estado:", Source::Column(crate::accounts::CELL_STATE)), facet("Assunto:", Source::Group(subject))] },
         // Histórico
         12 => const { &[facet("Tipo:", Source::Column(1))] },
         // Informações adicionais e Segurança
-        13 | 15 => const { &[facet("Assunto:", Source::Group(subject))] },
+        13 | 15 => const { &[facet("Mostrar:", Source::Toggle("Só o que pede atenção", crate::facts::alerts)), facet("Assunto:", Source::Group(subject))] },
         // Arquivos abertos
-        14 => const { &[facet("Tipo:", Source::Column(2)), facet("Processo:", Source::Column(0))] },
+        14 => const { &[facet("Mostrar:", Source::Include("Com os outros objetos", |row| crate::extras::object_kind(row).is_some())), facet("Tipo:", Source::Column(2)), facet("Processo:", Source::Column(0))] },
         COMPARISON => const { &[facet("Mudança:", Source::Column(0)), facet("Tipo:", Source::Column(1))] },
         GPU => const { &[facet("Placa:", Source::Group(before_dash)), facet("Assunto:", Source::Group(after_dash))] },
         DISKS => const { &[facet("Disco:", Source::Group(crate::disks::disk_of)), facet("Assunto:", Source::Group(crate::disks::subject_of))] },
@@ -237,7 +277,7 @@ fn key(def: &Facet, groups: &[String], row: &Row) -> String {
         Source::Group(_) => groups.get(row.group).cloned().unwrap_or_default(),
         Source::Column(column) => row.cells.get(*column).cloned().unwrap_or_default(),
         Source::Key(f) => f(row),
-        Source::Toggle(_, f) => return if f(row) { "1".to_string() } else { String::new() },
+        Source::Toggle(_, f) | Source::Include(_, f) => return if f(row) { "1".to_string() } else { String::new() },
     };
     if text.trim().is_empty() { EMPTY.to_string() } else { text }
 }
@@ -256,7 +296,10 @@ pub fn compute(defs: &[Facet], chosen: &[String], data: &Data) -> (Vec<View>, Ve
         })
         .collect();
     let choice = |f: usize| chosen.get(f).map_or("", String::as_str);
-    let passes = |f: usize, i: usize| choice(f).is_empty() || keys[f][i] == choice(f);
+    let passes = |f: usize, i: usize| match defs[f].source {
+        Source::Include(..) => choice(f) == "1" || keys[f][i].is_empty(),
+        _ => choice(f).is_empty() || keys[f][i] == choice(f),
+    };
     let keep: Vec<bool> = (0..rows).map(|i| (0..defs.len()).all(|f| passes(f, i))).collect();
 
     let mut views = Vec::new();
@@ -268,11 +311,13 @@ pub fn compute(defs: &[Facet], chosen: &[String], data: &Data) -> (Vec<View>, Ve
         // As linhas que passam pelas outras facetas: a contagem de cada botão.
         let others: Vec<usize> = (0..rows).filter(|&i| (0..defs.len()).all(|g| g == f || passes(g, i))).collect();
         let selected = choice(f);
-        if let Source::Toggle(label, _) = def.source {
+        if let Source::Toggle(label, _) | Source::Include(label, _) = def.source {
             // Fica sempre, mesmo sem linhas agora: não some e volta a cada leitura.
             let count = others.iter().filter(|&&i| keys[f][i] == "1").count();
             let chip = Chip { label: label.to_string(), value: "1".to_string(), count, selected: selected == "1" };
-            views.push(View { facet: f, title: def.title.to_string(), chips: vec![chip], toggle: true, counted: true, filter: true });
+            // Trazer o que estava de fora é um jeito de exibir, não um filtro.
+            let filter = matches!(def.source, Source::Toggle(..));
+            views.push(View { facet: f, title: def.title.to_string(), chips: vec![chip], toggle: true, counted: true, filter });
             continue;
         }
         // Os valores na ordem em que aparecem, com o total de cada um.
@@ -329,8 +374,13 @@ pub fn clicked(view: &View, chip: usize) -> Option<String> {
 fn store_key(section: usize, facet: usize) -> String {
     // O número gravado de cada faceta não muda quando uma nova entra antes dela.
     let facet = match (section, facet) {
-        (4 | 5, 0) => 3,
-        (4 | 5, 1..=3) => facet - 1,
+        (4, 0) => 3,
+        (4, 1..=3) => facet - 1,
+        (5, _) => [3, 7, 0, 1, 2, 4, 5, 6, 8][facet],
+        (7, _) => [0, 2, 3, 4, 1, 5][facet],
+        (8, _) => [0, 4, 5, 1, 6, 2, 7, 3, 8][facet],
+        (9, _) => [0, 3, 2, 4, 5, 6, 1, 7][facet],
+        (14, _) => [2, 0, 1][facet],
         _ => facet,
     };
     format!("filters.{section}.{facet}")
@@ -433,6 +483,16 @@ mod tests {
         assert!(compute(PROCESS_FACETS, &[], &Data::default()).0.is_empty());
     }
 
+    /// O que só aparece a pedido fica de fora até alguém pedir, e o botão diz quanto é.
+    #[test]
+    fn so_a_pedido() {
+        let data = Data { rows: vec![row(0, &["a", "Oculta"]), row(0, &["b", ""])], ..Default::default() };
+        let defs = &[facet("Mostrar:", Source::Include("Com as ocultas", |row| row.cells[1] == "Oculta"))];
+        let (views, keep) = compute(defs, &[], &data);
+        assert_eq!((keep, views[0].chips[0].count, views[0].filter), (vec![false, true], 1, false));
+        assert_eq!(compute(defs, &["1".to_string()], &data).1, vec![true, true]);
+    }
+
     #[test]
     fn nomes_dos_grupos() {
         assert_eq!(before_dash("NVIDIA RTX — agora"), "NVIDIA RTX");
@@ -448,8 +508,18 @@ mod tests {
     #[test]
     fn numeros_gravados() {
         let keys: Vec<String> = (0..SERVICE_FACETS.len()).map(|facet| store_key(4, facet)).collect();
-        assert_eq!(keys, ["filters.4.3", "filters.4.0", "filters.4.1", "filters.4.2", "filters.4.4"]);
+        assert_eq!(keys[..5], ["filters.4.3", "filters.4.0", "filters.4.1", "filters.4.2", "filters.4.4"]);
+        // Nenhum número serve a duas facetas.
+        assert!((0..keys.len()).all(|i| !keys[i + 1..].contains(&keys[i])));
         assert_eq!(store_key(6, 2), "filters.6.2");
+        // "Onde" e "Empresa" continuam com o número de antes das novas.
+        assert_eq!((store_key(8, 5), store_key(8, 7), store_key(9, 6)), ("filters.8.2".to_string(), "filters.8.3".to_string(), "filters.9.1".to_string()));
+        for section in [5, 7, 8, 9, 14] {
+            let mut keys: Vec<String> = (0..facets(section).len()).map(|facet| store_key(section, facet)).collect();
+            keys.sort_unstable();
+            keys.dedup();
+            assert_eq!(keys.len(), facets(section).len());
+        }
     }
 
     /// Toda seção com facetas aponta para colunas que ela tem.

@@ -67,9 +67,14 @@ pub struct OpenFile {
     /// Caminho DOS (`C:\dir\arquivo.txt`), sem o prefixo `\\?\`. Em volume sem
     /// letra de unidade vem o caminho do dispositivo (`\Device\...`).
     pub path: String,
+    /// A máscara de acesso com que foi aberto.
+    pub access: u32,
+    /// Tamanho do arquivo agora e onde o programa está nele; pasta não tem.
+    pub size: Option<u64>,
+    pub position: Option<u64>,
 }
 
-/// Números da última varredura, para diagnóstico.
+/// Números da última varredura: dizem se a lista ficou incompleta.
 #[allow(dead_code)]
 #[derive(Clone, Debug, Default)]
 pub struct ScanStats {
@@ -94,15 +99,22 @@ pub struct ScanStats {
 #[allow(dead_code)]
 #[repr(C)]
 #[derive(Clone, Copy)]
-struct Entrada {
-    object: usize,
-    pid: usize,
-    handle: usize,
-    access: u32,
+pub(crate) struct Entrada {
+    pub(crate) object: usize,
+    pub(crate) pid: usize,
+    pub(crate) handle: usize,
+    pub(crate) access: u32,
     backtrace: u16,
-    type_index: u16,
+    pub(crate) type_index: u16,
     attributes: u32,
     reserved: u32,
+}
+
+impl Entrada {
+    /// Uma linha à mão, para consultar um identificador já conhecido.
+    pub(crate) fn of(pid: u32, handle: u64) -> Self {
+        Self { object: 0, pid: pid as usize, handle: handle as usize, access: 0, backtrace: 0, type_index: 0, attributes: 0, reserved: 0 }
+    }
 }
 
 /// Fecha o identificador ao sair de escopo.
@@ -128,6 +140,7 @@ impl Drop for Dono {
 struct Tarefa {
     pid: u32,
     handle: u64,
+    access: u32,
     /// Identificador do processo dono (vive em `Comum::processos`).
     processo: usize,
 }
@@ -183,16 +196,16 @@ fn presos() -> MutexGuard<'static, Presos> {
 /// Todos os arquivos e diretórios de disco abertos nos processos que
 /// conseguimos abrir, em ordem de (pid, caminho). Nunca bloqueia por muito
 /// tempo, mas leva décimos de segundo: chame fora da thread da janela.
-pub fn open_files() -> Vec<OpenFile> {
-    open_files_stats().0
+/// Com `only`, só os desse processo.
+pub fn open_files(only: Option<u32>) -> Vec<OpenFile> {
+    open_files_stats(only).0
 }
 
 /// O mesmo que [`open_files`], com os números da varredura.
-#[allow(dead_code)]
-pub fn open_files_stats() -> (Vec<OpenFile>, ScanStats) {
+pub fn open_files_stats(only: Option<u32>) -> (Vec<OpenFile>, ScanStats) {
     let inicio = Instant::now();
     let mut st = ScanStats::default();
-    let mut linhas = varrer(inicio, &mut st).unwrap_or_default();
+    let mut linhas = varrer(inicio, only, &mut st).unwrap_or_default();
     linhas.sort_by(|a, b| a.pid.cmp(&b.pid).then_with(|| a.path.cmp(&b.path)));
     st.elapsed_ms = inicio.elapsed().as_millis() as u64;
     (linhas, st)
@@ -231,6 +244,7 @@ pub fn close_handle_checked(pid: u32, handle: u64, path: &str) -> Result<(), Str
     let tarefa = Tarefa {
         pid,
         handle,
+        access: 0,
         processo: processo.0,
     };
     // Consulta numa thread à parte: se travar, ela fica para trás sozinha.
@@ -282,7 +296,7 @@ fn texto(e: &windows::core::Error) -> String {
 }
 
 /// Lê a tabela de identificadores do sistema. O buffer cresce até caber.
-fn tabela() -> Option<Vec<u64>> {
+pub(crate) fn tabela() -> Option<Vec<u64>> {
     let mut bytes: usize = 4 << 20;
     for _ in 0..10 {
         let mut buf = vec![0u64; bytes / 8];
@@ -309,7 +323,7 @@ fn tabela() -> Option<Vec<u64>> {
 }
 
 /// As linhas dentro do buffer devolvido por [`tabela`].
-fn entradas(buf: &[u64]) -> &[Entrada] {
+pub(crate) fn entradas(buf: &[u64]) -> &[Entrada] {
     // Cabeçalho: NumberOfHandles e Reserved, do tamanho de um ponteiro cada;
     // depois as linhas.
     const CABECALHO: usize = 2 * size_of::<usize>();
@@ -341,7 +355,7 @@ fn acesso_de_risco(access: u32) -> bool {
     )
 }
 
-fn varrer(inicio: Instant, st: &mut ScanStats) -> Option<Vec<OpenFile>> {
+fn varrer(inicio: Instant, only: Option<u32>, st: &mut ScanStats) -> Option<Vec<OpenFile>> {
     let eu = unsafe { GetCurrentProcessId() };
 
     // Um identificador nosso de tipo conhecido revela o índice do tipo "File".
@@ -363,10 +377,10 @@ fn varrer(inicio: Instant, st: &mut ScanStats) -> Option<Vec<OpenFile>> {
         let mut presos = presos();
         let mut vistos: Vec<(u32, u64)> = Vec::new();
         for e in todas {
-            if e.type_index != tipo_file {
+            let pid = e.pid as u32;
+            if e.type_index != tipo_file || only.is_some_and(|only| only != pid) {
                 continue;
             }
-            let pid = e.pid as u32;
             // 0 e 4 são do núcleo; a sonda já foi fechada.
             if pid == 0 || pid == 4 || (pid == eu && e.handle == valor_sonda) {
                 continue;
@@ -396,11 +410,12 @@ fn varrer(inicio: Instant, st: &mut ScanStats) -> Option<Vec<OpenFile>> {
             tarefas.push(Tarefa {
                 pid,
                 handle: e.handle as u64,
+                access: e.access,
                 processo,
             });
         }
         // Identificador que já foi fechado sai do histórico.
-        presos.retain(|chave, m| m.preso || vistos.contains(chave));
+        presos.retain(|chave, m| m.preso || vistos.contains(chave) || only.is_some_and(|only| only != chave.0));
     }
     drop(buf);
     st.file_handles = tarefas.len();
@@ -588,6 +603,7 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
     }
     let path = caminho(h)?;
     let mut info = FILE_STANDARD_INFO::default();
+    let mut size = None;
     let directory = match unsafe {
         GetFileInformationByHandleEx(
             h,
@@ -596,7 +612,10 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
             size_of::<FILE_STANDARD_INFO>() as u32,
         )
     } {
-        Ok(()) => info.Directory != 0,
+        Ok(()) => {
+            size = (info.Directory == 0).then_some(info.EndOfFile as u64);
+            info.Directory != 0
+        }
         Err(_) => atributo_diretorio(&path),
     };
     Some(OpenFile {
@@ -604,7 +623,22 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
         handle: t.handle,
         directory,
         path,
+        access: t.access,
+        size,
+        position: if directory { None } else { posicao(h) },
     })
+}
+
+/// Onde o programa está lendo ou gravando. Perguntar assim (`FilePositionInformation`) não mexe
+/// na posição, que é a mesma do identificador original.
+fn posicao(h: HANDLE) -> Option<u64> {
+    #[link(name = "ntdll")]
+    unsafe extern "system" {
+        fn NtQueryInformationFile(file: HANDLE, status: *mut [usize; 2], buffer: *mut c_void, length: u32, class: u32) -> i32;
+    }
+    let (mut status, mut at) = ([0usize; 2], 0i64);
+    let done = unsafe { NtQueryInformationFile(h, &mut status, (&raw mut at).cast(), 8, 14) };
+    (done >= 0).then_some(at).and_then(|at| u64::try_from(at).ok())
 }
 
 /// Reserva: pergunta pelo caminho quando o identificador não responde.

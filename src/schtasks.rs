@@ -1,62 +1,75 @@
 //! Tarefas agendadas do Windows, lidas pela API COM do Agendador de Tarefas 2.0
 //! (`ITaskService`).
 //!
-//! O módulo é autocontido: inicializa o COM por conta própria em cada chamada e
-//! não depende de mais nada do programa. Nenhuma função daqui entra em pânico
+//! O módulo inicializa o COM por conta própria em cada chamada. Nenhuma função daqui entra em pânico
 //! com dados vindos do sistema — tudo o que falha vira campo vazio ou `Err`.
 
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
 
 use windows::Win32::Foundation::{
-    RPC_E_CHANGED_MODE, SYSTEMTIME, VARIANT_BOOL, VARIANT_FALSE, VARIANT_TRUE,
+    FILETIME, RPC_E_CHANGED_MODE, SYSTEMTIME, VARIANT_BOOL, VARIANT_FALSE, VARIANT_TRUE,
 };
+use windows::Win32::Globalization::GetLocaleInfoEx;
 use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize,
 };
-use windows::Win32::System::Environment::ExpandEnvironmentStringsW;
 use windows::Win32::System::TaskScheduler::{
-    IAction, IComHandlerAction, IExecAction, IRegisteredTask, ISessionStateChangeTrigger,
-    ITaskDefinition, ITaskFolder, ITaskService, ITrigger, TASK_ACTION_COM_HANDLER,
+    IAction, IBootTrigger, IComHandlerAction, IDailyTrigger, IEmailAction, IEventTrigger,
+    IExecAction, ILogonTrigger, IMonthlyTrigger, IRegisteredTask, IRegistrationTrigger,
+    ISessionStateChangeTrigger, IShowMessageAction, ITaskDefinition, ITaskFolder, ITaskService,
+    ITaskSettings, ITaskSettings3, ITimeTrigger, ITrigger, IWeeklyTrigger, TASK_ACTION_COM_HANDLER,
     TASK_ACTION_EXEC, TASK_ACTION_SEND_EMAIL, TASK_ACTION_SHOW_MESSAGE, TASK_ACTION_TYPE,
-    TASK_CONSOLE_CONNECT, TASK_CONSOLE_DISCONNECT, TASK_ENUM_HIDDEN, TASK_REMOTE_CONNECT,
-    TASK_REMOTE_DISCONNECT, TASK_SESSION_LOCK, TASK_SESSION_STATE_CHANGE_TYPE,
-    TASK_SESSION_UNLOCK, TASK_STATE, TASK_STATE_DISABLED, TASK_STATE_QUEUED, TASK_STATE_READY,
-    TASK_STATE_RUNNING, TASK_STATE_UNKNOWN, TASK_TRIGGER_BOOT, TASK_TRIGGER_CUSTOM_TRIGGER_01,
-    TASK_TRIGGER_DAILY, TASK_TRIGGER_EVENT, TASK_TRIGGER_IDLE, TASK_TRIGGER_LOGON,
-    TASK_TRIGGER_MONTHLY, TASK_TRIGGER_MONTHLYDOW, TASK_TRIGGER_REGISTRATION,
-    TASK_TRIGGER_SESSION_STATE_CHANGE, TASK_TRIGGER_TIME, TASK_TRIGGER_TYPE2,
-    TASK_TRIGGER_WEEKLY, TaskScheduler,
+    TASK_CONSOLE_CONNECT, TASK_CONSOLE_DISCONNECT, TASK_ENUM_HIDDEN, TASK_INSTANCES_POLICY,
+    TASK_REMOTE_CONNECT, TASK_REMOTE_DISCONNECT, TASK_RUNLEVEL_HIGHEST, TASK_RUNLEVEL_TYPE,
+    TASK_SESSION_LOCK, TASK_SESSION_STATE_CHANGE_TYPE, TASK_SESSION_UNLOCK, TASK_STATE,
+    TASK_STATE_DISABLED, TASK_STATE_QUEUED, TASK_STATE_READY, TASK_STATE_RUNNING,
+    TASK_STATE_UNKNOWN, TASK_TRIGGER_BOOT, TASK_TRIGGER_CUSTOM_TRIGGER_01, TASK_TRIGGER_DAILY,
+    TASK_TRIGGER_EVENT, TASK_TRIGGER_IDLE, TASK_TRIGGER_LOGON, TASK_TRIGGER_MONTHLY,
+    TASK_TRIGGER_MONTHLYDOW, TASK_TRIGGER_REGISTRATION, TASK_TRIGGER_SESSION_STATE_CHANGE,
+    TASK_TRIGGER_TIME, TASK_TRIGGER_TYPE2, TASK_TRIGGER_WEEKLY, TaskScheduler,
 };
+use windows::Win32::System::Time::SystemTimeToFileTime;
 use windows::Win32::System::Variant::{VARIANT, VT_I4, VariantTimeToSystemTime};
 use windows::Win32::UI::Shell::SHLoadIndirectString;
-use windows::core::{BSTR, Error, Interface, PCWSTR};
+use windows::core::{BSTR, Error, HRESULT, Interface, PCWSTR};
+
+/// O que uma tarefa faz.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Action {
+    /// Roda um programa: o caminho, os argumentos e a pasta em que começa, como escritos.
+    Run { path: String, arguments: String, folder: String },
+    /// Chama uma classe COM: o CLSID, com chaves, e o dado passado a ela.
+    Class { id: String, data: String },
+    /// Manda um e-mail (para quem) ou mostra uma mensagem (qual): só até o Windows 7.
+    Mail(String),
+    Message(String),
+}
 
 /// Uma tarefa agendada, já com os textos prontos para exibição.
 #[derive(Clone, Debug, Default)]
-#[allow(dead_code)] // nem todo campo é mostrado
 pub struct Task {
     /// Caminho completo, por exemplo `\Microsoft\Windows\Defrag\ScheduledDefrag`.
     pub path: String,
-    /// Último componente do caminho.
-    pub name: String,
     pub enabled: bool,
     /// "Pronta", "Em execução", "Desativada", "Na fila" ou "Desconhecido".
     pub state: String,
-    /// Primeira ação de execução (caminho e argumentos, como estão na tarefa);
-    /// "Manipulador COM {clsid}" para ação de manipulador COM; vazio se não houver.
-    pub command: String,
-    /// Executável da primeira ação de execução, com as variáveis de ambiente
-    /// expandidas e sem aspas (serve para buscar o ícone); vazio se não houver.
-    pub exe: String,
+    /// Tudo o que ela faz, na ordem.
+    pub actions: Vec<Action>,
     pub author: String,
-    /// Resumo dos tipos de gatilho, separados por "; "; vazio se não houver.
+    /// O que o autor escreveu sobre ela.
+    pub description: String,
+    /// Os gatilhos, separados por "; "; vazio se não houver.
     pub triggers: String,
     /// "dd/mm/aaaa hh:mm:ss" no horário local; vazio se a tarefa nunca rodou.
     pub last_run: String,
     /// Mesmo formato; vazio se não há próxima execução.
     pub next_run: String,
-    pub hidden: bool,
+    /// Como terminou a última vez.
+    pub result: String,
+    /// A conta em nome de quem roda.
+    pub account: String,
+    /// As condições e o resto da ficha, uma por item.
+    pub details: Vec<String>,
 }
 
 /// Todas as tarefas de todas as pastas, recursivamente, incluindo as ocultas.
@@ -189,8 +202,9 @@ const MAX_PARTS: i32 = 256;
 fn list_all() -> Result<Vec<Task>, String> {
     let service = connect()?;
     let root = root_folder(&service)?;
-    let mut context = Context::new();
+    let mut context = Context::default();
     let mut tasks = Vec::new();
+    let running = running(&service);
 
     // Percurso em profundidade sem recursão: a pilha guarda as pastas a visitar.
     let mut pending = vec![root];
@@ -204,7 +218,10 @@ fn list_all() -> Result<Vec<Task>, String> {
                 let count = collection.Count().unwrap_or(0).clamp(0, MAX_ITEMS);
                 for index in 1..=count {
                     if let Ok(task) = collection.get_Item(&variant_i32(index)) {
-                        let task = read_task(&task, &folder_path, &mut context);
+                        let mut task = read_task(&task, &folder_path, &mut context);
+                        if let Some((pid, action)) = running.get(&task.path) {
+                            task.details.insert(0, if action.is_empty() { format!("em execução no processo {pid}") } else { format!("em execução no processo {pid}: {action}") });
+                        }
                         if !task.path.is_empty() {
                             tasks.push(task);
                         }
@@ -228,19 +245,34 @@ fn list_all() -> Result<Vec<Task>, String> {
     Ok(tasks)
 }
 
+/// As tarefas que estão rodando agora: o processo que as roda e a ação da vez.
+fn running(service: &ITaskService) -> HashMap<String, (u32, String)> {
+    let mut out = HashMap::new();
+    // SAFETY: chamadas COM em objetos válidos; cada falha é tratada.
+    unsafe {
+        let Ok(collection) = service.GetRunningTasks(TASK_ENUM_HIDDEN.0) else { return out };
+        for index in 1..=collection.Count().unwrap_or(0).clamp(0, MAX_ITEMS) {
+            let Ok(task) = collection.get_Item(&variant_i32(index)) else { continue };
+            let (Ok(path), Ok(pid)) = (task.Path(), task.EnginePID()) else { continue };
+            if pid != 0 {
+                out.insert(bstr_to_string(&path), (pid, task.CurrentAction().map(|action| bstr_to_string(&action)).unwrap_or_default()));
+            }
+        }
+    }
+    out
+}
+
 /// Monta uma `Task` a partir da tarefa registrada. Nunca falha: o que não puder
 /// ser lido (definição com acesso negado, XML malformado) fica vazio.
 fn read_task(task: &IRegisteredTask, folder_path: &str, context: &mut Context) -> Task {
     let mut out = Task::default();
     // SAFETY: chamadas COM em objeto válido; todo erro é tratado.
     unsafe {
-        out.name = task.Name().map(|v| bstr_to_string(&v)).unwrap_or_default();
         out.path = task.Path().map(|v| bstr_to_string(&v)).unwrap_or_default();
-        if out.path.is_empty() && !out.name.is_empty() {
-            out.path = format!("{}\\{}", folder_path.trim_end_matches('\\'), out.name);
-        }
-        if out.name.is_empty() {
-            out.name = out.path.rsplit('\\').next().unwrap_or_default().to_string();
+        if out.path.is_empty()
+            && let Some(name) = task.Name().ok().map(|v| bstr_to_string(&v)).filter(|name| !name.is_empty())
+        {
+            out.path = format!("{}\\{name}", folder_path.trim_end_matches('\\'));
         }
 
         let state = task.State().unwrap_or(TASK_STATE_UNKNOWN);
@@ -251,6 +283,12 @@ fn read_task(task: &IRegisteredTask, folder_path: &str, context: &mut Context) -
         };
         out.last_run = task.LastRunTime().map(format_date).unwrap_or_default();
         out.next_run = task.NextRunTime().map(format_date).unwrap_or_default();
+        out.result = task.LastTaskResult().map(|code| result_text(code as u32)).unwrap_or_default();
+        match task.NumberOfMissedRuns().unwrap_or(0) {
+            ..1 => {}
+            1 => out.details.push("perdeu 1 execução".to_string()),
+            missed => out.details.push(format!("perdeu {missed} execuções")),
+        }
 
         if let Ok(definition) = task.Definition() {
             read_definition(&definition, &mut out, context);
@@ -263,22 +301,36 @@ fn read_task(task: &IRegisteredTask, folder_path: &str, context: &mut Context) -
 fn read_definition(definition: &ITaskDefinition, out: &mut Task, context: &mut Context) {
     // SAFETY: chamadas COM em objeto válido; todo erro é tratado.
     unsafe {
+        if let Ok(principal) = definition.Principal() {
+            let (user, group) = (out_string(|p| principal.UserId(p)), out_string(|p| principal.GroupId(p)));
+            let whose = if user.is_empty() { group } else { user };
+            out.account = if whose.starts_with("S-1-") { crate::person::account(&whose) } else { whose };
+            let mut level = TASK_RUNLEVEL_TYPE::default();
+            if principal.RunLevel(&mut level).is_ok() && level == TASK_RUNLEVEL_HIGHEST {
+                out.details.push("com privilégios máximos".to_string());
+            }
+        }
+        if let Ok(settings) = definition.Settings() {
+            read_settings(&settings, out);
+        }
         if let Ok(info) = definition.RegistrationInfo() {
             let author = out_string(|p| info.Author(p));
             out.author = context.resolve_indirect(&author);
-        }
-
-        if let Ok(settings) = definition.Settings() {
-            let mut hidden = VARIANT_BOOL::default();
-            if settings.Hidden(&mut hidden).is_ok() {
-                out.hidden = hidden != VARIANT_FALSE;
+            let description = out_string(|p| info.Description(p));
+            out.description = context.resolve_indirect(&description).split_whitespace().collect::<Vec<_>>().join(" ");
+            if let Some((day, time)) = moment(&out_string(|p| info.Date(p))) {
+                out.details.push(format!("criada em {day} {time}"));
+            }
+            let source = context.resolve_indirect(&out_string(|p| info.Source(p)));
+            if !source.is_empty() {
+                out.details.push(format!("origem: {source}"));
             }
         }
 
         if let Ok(triggers) = definition.Triggers() {
             let mut count = 0;
+            let mut names: Vec<String> = Vec::new();
             if triggers.Count(&mut count).is_ok() {
-                let mut names: Vec<&'static str> = Vec::new();
                 for index in 1..=count.clamp(0, MAX_PARTS) {
                     if let Ok(trigger) = triggers.get_Item(index) {
                         let name = trigger_text(&trigger);
@@ -287,90 +339,241 @@ fn read_definition(definition: &ITaskDefinition, out: &mut Task, context: &mut C
                         }
                     }
                 }
-                out.triggers = names.join("; ");
             }
+            if let Some(maintenance) = maintenance(definition) {
+                names.push(maintenance);
+            }
+            out.triggers = names.join("; ");
         }
 
         if let Ok(actions) = definition.Actions() {
             let mut count = 0;
             if actions.Count(&mut count).is_ok() {
-                // A primeira ação de execução tem preferência; sem nenhuma,
-                // vale a descrição da primeira ação de outro tipo.
-                let mut fallback = String::new();
                 for index in 1..=count.clamp(0, MAX_PARTS) {
-                    let Ok(action) = actions.get_Item(index) else {
-                        continue;
-                    };
-                    let mut kind = TASK_ACTION_TYPE::default();
-                    if action.Type(&mut kind).is_err() {
-                        continue;
-                    }
-                    if kind == TASK_ACTION_EXEC {
-                        if let Some((command, exe)) = exec_action(&action, context) {
-                            out.command = command;
-                            out.exe = exe;
-                            break;
-                        }
-                    } else if fallback.is_empty() {
-                        fallback = other_action_text(&action, kind);
-                    }
-                }
-                if out.command.is_empty() {
-                    out.command = fallback;
+                    out.actions.extend(actions.get_Item(index).ok().and_then(|action| read_action(&action)));
                 }
             }
         }
     }
 }
 
-/// Comando (como está escrito na tarefa) e executável resolvido de uma ação de execução.
-fn exec_action(action: &IAction, context: &Context) -> Option<(String, String)> {
-    let exec = action.cast::<IExecAction>().ok()?;
-    // SAFETY: chamadas COM em objeto válido.
-    let (path, arguments) = unsafe {
-        (
-            out_string(|p| exec.Path(p)),
-            out_string(|p| exec.Arguments(p)),
-        )
-    };
-    let path = path.trim();
-    let arguments = arguments.trim();
-    if path.is_empty() && arguments.is_empty() {
-        return None;
-    }
-    let command = if arguments.is_empty() {
-        path.to_string()
-    } else if path.is_empty() {
-        arguments.to_string()
-    } else {
-        format!("{path} {arguments}")
-    };
-    Some((command, context.resolve_exe(path)))
+/// Lê um sim ou não que a API devolve por parâmetro de saída.
+fn flag(read: impl FnOnce(*mut VARIANT_BOOL) -> windows::core::Result<()>) -> bool {
+    let mut value = VARIANT_FALSE;
+    read(&mut value).is_ok() && value != VARIANT_FALSE
 }
 
-/// Descrição de uma ação que não é de execução.
-fn other_action_text(action: &IAction, kind: TASK_ACTION_TYPE) -> String {
-    if kind == TASK_ACTION_COM_HANDLER {
-        let class_id = action
-            .cast::<IComHandlerAction>()
-            .map(|handler| {
-                // SAFETY: chamada COM em objeto válido.
-                unsafe { out_string(|p| handler.ClassId(p)) }
-            })
-            .unwrap_or_default();
-        let class_id = class_id.trim().trim_start_matches('{').trim_end_matches('}');
-        if class_id.is_empty() {
-            "Manipulador COM".to_string()
-        } else {
-            format!("Manipulador COM {{{class_id}}}")
+/// As condições em que a tarefa roda, e o que o Agendador faz com ela.
+fn read_settings(settings: &ITaskSettings, out: &mut Task) {
+    let details = &mut out.details;
+    let span_of = |read: &dyn Fn(*mut BSTR) -> windows::core::Result<()>| span(&out_string(read));
+    // SAFETY: chamadas COM em objeto válido; todo erro é tratado.
+    unsafe {
+        let mut conditions = [
+            (flag(|p| settings.Hidden(p)), "oculta"),
+            (flag(|p| settings.DisallowStartIfOnBatteries(p)), "só na tomada"),
+            (flag(|p| settings.StopIfGoingOnBatteries(p)), "para ao passar para a bateria"),
+            (flag(|p| settings.WakeToRun(p)), "acorda o computador"),
+            (flag(|p| settings.RunOnlyIfIdle(p)), "só com o computador ocioso"),
+            (flag(|p| settings.RunOnlyIfNetworkAvailable(p)), "só com rede"),
+            (flag(|p| settings.StartWhenAvailable(p)), "se perder a hora, roda assim que der"),
+        ]
+        .into_iter()
+        .filter_map(|(on, text)| on.then(|| text.to_string()))
+        .collect::<Vec<_>>();
+        if let Some(limit) = span_of(&|p| settings.ExecutionTimeLimit(p)) {
+            conditions.push(format!("para depois de {limit}"));
         }
-    } else if kind == TASK_ACTION_SEND_EMAIL {
-        "Enviar e-mail".to_string()
-    } else if kind == TASK_ACTION_SHOW_MESSAGE {
-        "Exibir mensagem".to_string()
-    } else {
-        String::new()
+        let mut retries = 0;
+        if settings.RestartCount(&mut retries).is_ok() && retries > 0 {
+            let every = span_of(&|p| settings.RestartInterval(p)).unwrap_or_default();
+            conditions.push(format!("se falhar, tenta de novo a cada {every}, até {retries}×"));
+        }
+        if let Some(expired) = span_of(&|p| settings.DeleteExpiredTaskAfter(p)) {
+            conditions.push(format!("vencida, é apagada depois de {expired}"));
+        }
+        let mut several = TASK_INSTANCES_POLICY::default();
+        if settings.MultipleInstances(&mut several).is_ok() {
+            // Ignorar a nova é o de costume: não se diz.
+            conditions.extend(match several.0 {
+                0 => Some("pode rodar várias ao mesmo tempo".to_string()),
+                1 => Some("outra ao mesmo tempo espera a vez".to_string()),
+                3 => Some("outra ao mesmo tempo encerra a anterior".to_string()),
+                _ => None,
+            });
+        }
+        let mut priority = 7;
+        // 7 é a de costume, abaixo da normal; 0 é a de tempo real.
+        if settings.Priority(&mut priority).is_ok() && priority != 7 {
+            conditions.push(format!("prioridade {priority} (de 0, a maior, a 10)"));
+        }
+        let mut by_hand = VARIANT_TRUE;
+        if settings.AllowDemandStart(&mut by_hand).is_ok() && by_hand == VARIANT_FALSE {
+            conditions.push("não pode ser iniciada à mão".to_string());
+        }
+        details.append(&mut conditions);
     }
+}
+
+/// As tarefas da manutenção automática (Windows 8 em diante) não têm gatilho.
+fn maintenance(definition: &ITaskDefinition) -> Option<String> {
+    // SAFETY: chamadas COM em objetos válidos.
+    unsafe {
+        let settings = definition.Settings().ok()?.cast::<ITaskSettings3>().ok()?.MaintenanceSettings().ok()?;
+        let period = span(&out_string(|p| settings.Period(p)))?;
+        Some(format!("Na manutenção automática · a cada {period}"))
+    }
+}
+
+fn read_action(action: &IAction) -> Option<Action> {
+    let mut kind = TASK_ACTION_TYPE::default();
+    // SAFETY: chamadas COM em objeto válido.
+    unsafe {
+        action.Type(&mut kind).ok()?;
+        let read = |text: String| text.trim().to_string();
+        match kind {
+            TASK_ACTION_EXEC => {
+                let exec = action.cast::<IExecAction>().ok()?;
+                let (path, arguments) = (read(out_string(|p| exec.Path(p))), read(out_string(|p| exec.Arguments(p))));
+                let folder = read(out_string(|p| exec.WorkingDirectory(p)));
+                (!path.is_empty() || !arguments.is_empty()).then_some(Action::Run { path, arguments, folder })
+            }
+            TASK_ACTION_COM_HANDLER => {
+                let handler = action.cast::<IComHandlerAction>().ok()?;
+                let id = read(out_string(|p| handler.ClassId(p)));
+                let id = format!("{{{}}}", id.trim_start_matches('{').trim_end_matches('}'));
+                Some(Action::Class { id, data: read(out_string(|p| handler.Data(p))) })
+            }
+            TASK_ACTION_SEND_EMAIL => Some(Action::Mail(action.cast::<IEmailAction>().map_or(String::new(), |mail| read(out_string(|p| mail.To(p)))))),
+            TASK_ACTION_SHOW_MESSAGE => Some(Action::Message(action.cast::<IShowMessageAction>().map_or(String::new(), |message| read(out_string(|p| message.Title(p)))))),
+            _ => None,
+        }
+    }
+}
+
+/// Como terminou a última vez: os códigos do próprio Agendador, os do Windows e, dos
+/// pequenos, o código de saída do programa (o que ele quer dizer, só o programa sabe).
+fn result_text(code: u32) -> String {
+    let known = match code {
+        0 => "Concluída",
+        0x0004_1300 => "Pronta",
+        0x0004_1301 => "Em execução",
+        0x0004_1302 => "Desativada",
+        0x0004_1303 => "Nunca rodou",
+        0x0004_1304 => "Sem mais execuções",
+        0x0004_1305 => "Sem gatilho válido",
+        0x0004_1306 => "Encerrada por um usuário",
+        0x0004_1307 => "Sem gatilho",
+        0x8004_131F => "Já estava em execução",
+        // STATUS_CONTROL_C_EXIT: o programa foi fechado de fora.
+        0xC000_013A => "Interrompida",
+        1..=0xFFFF => return format!("Código de saída {code}"),
+        _ => {
+            let message = if code >= 0x8000_0000 { Error::from_hresult(HRESULT(code as i32)).message() } else { String::new() };
+            let message = message.trim().trim_end_matches('.');
+            return if message.is_empty() { format!("0x{code:08X}") } else { format!("0x{code:08X}: {message}") };
+        }
+    };
+    known.to_string()
+}
+
+/// O texto diz que a última vez deu errado? (O código de saída de um programa pode ser
+/// um aviso, mas diferente de zero é o que o Windows também mostra.)
+pub fn failed(result: &str) -> bool {
+    result.starts_with("0x") || result.starts_with("Código ") || result == "Interrompida"
+}
+
+/// Um período como o Agendador escreve ("P1DT2H30M"), por extenso. `None` se for zero
+/// ("sem limite") ou não for um período.
+fn span(text: &str) -> Option<String> {
+    let mut rest = text.trim().strip_prefix('P')?;
+    let mut out: Vec<String> = Vec::new();
+    let mut clock = false;
+    while !rest.is_empty() {
+        if let Some(after) = rest.strip_prefix('T') {
+            (clock, rest) = (true, after);
+            continue;
+        }
+        let end = rest.find(|c: char| !c.is_ascii_digit()).filter(|end| *end > 0)?;
+        let amount: u64 = rest[..end].parse().ok()?;
+        let unit = rest[end..].chars().next()?;
+        rest = &rest[end + 1..];
+        let text = match (clock, unit) {
+            (false, 'Y') if amount == 1 => "1 ano".to_string(),
+            (false, 'Y') => format!("{amount} anos"),
+            (false, 'M') if amount == 1 => "1 mês".to_string(),
+            (false, 'M') => format!("{amount} meses"),
+            (false, 'W') => format!("{} dias", amount * 7),
+            (false, 'D') if amount == 1 => "1 dia".to_string(),
+            (false, 'D') => format!("{amount} dias"),
+            (true, 'H') => format!("{amount} h"),
+            (true, 'M') => format!("{amount} min"),
+            (true, 'S') => format!("{amount} s"),
+            _ => return None,
+        };
+        if amount > 0 {
+            out.push(text);
+        }
+    }
+    (!out.is_empty()).then(|| out.join(", "))
+}
+
+/// "2025-02-03T03:00:00" em ("03/02/2025", "03:00:00"). Com "Z" no fim está na hora
+/// universal, e vira a daqui.
+fn moment(text: &str) -> Option<(String, String)> {
+    let text = text.trim();
+    let part = |from: usize, len: usize| text.get(from..from + len)?.parse::<u16>().ok();
+    let marks = [(4, b'-'), (7, b'-'), (10, b'T'), (13, b':'), (16, b':')];
+    if !marks.iter().all(|&(at, mark)| text.as_bytes().get(at) == Some(&mark)) {
+        return None;
+    }
+    let time = SYSTEMTIME { wYear: part(0, 4)?, wMonth: part(5, 2)?, wDay: part(8, 2)?, wHour: part(11, 2)?, wMinute: part(14, 2)?, wSecond: part(17, 2)?, ..Default::default() };
+    if !(1..=12).contains(&time.wMonth) || !(1..=31).contains(&time.wDay) || time.wYear < 1980 {
+        return None;
+    }
+    if text.ends_with('Z') {
+        let mut utc = FILETIME::default();
+        // SAFETY: entrada conferida acima, saída válida.
+        unsafe { SystemTimeToFileTime(&time, &mut utc) }.ok()?;
+        let local = crate::process::local_time((utc.dwHighDateTime as i64) << 32 | utc.dwLowDateTime as i64);
+        return local.split_once(' ').map(|(day, time)| (day.to_string(), time.to_string()));
+    }
+    Some((format!("{:02}/{:02}/{:04}", time.wDay, time.wMonth, time.wYear), format!("{:02}:{:02}:{:02}", time.wHour, time.wMinute, time.wSecond)))
+}
+
+/// Os dias da semana de uma máscara (1 = domingo, 2 = segunda…), no idioma do programa.
+fn weekdays(mask: i16) -> String {
+    let language = to_wide(crate::lang::current());
+    let name = |day: u32| {
+        // LOCALE_SABBREVDAYNAME1 é a segunda-feira; o 7, o domingo.
+        let mut buffer = [0u16; 32];
+        // SAFETY: nome terminado em zero, saída com o tamanho dela.
+        let len = unsafe { GetLocaleInfoEx(PCWSTR(language.as_ptr()), 0x31 + (day + 6) % 7, Some(&mut buffer)) };
+        (len > 1).then(|| String::from_utf16_lossy(&buffer[..len as usize - 1]))
+    };
+    (0..7).filter(|day| mask & 1 << day != 0).filter_map(name).collect::<Vec<_>>().join(", ")
+}
+
+/// Os dias do mês de uma máscara (o bit 0 é o dia 1).
+fn month_days(mask: u32) -> String {
+    (0..31).filter(|day| mask & 1 << day != 0).map(|day| (day + 1).to_string()).collect::<Vec<_>>().join(", ")
+}
+
+/// O registro e os números dos eventos que uma consulta espera ("System 1, 42").
+fn awaited(query: &str) -> String {
+    let Some(at) = query.find("Path=") else { return String::new() };
+    let mut channel = query[at + 5..].chars();
+    let quote = channel.next().unwrap_or('"');
+    let channel: String = channel.take_while(|c| *c != quote).collect();
+    let mut ids: Vec<&str> = Vec::new();
+    for rest in query.split("EventID").skip(1) {
+        let rest = rest.trim_start_matches([' ', '=']);
+        let id = &rest[..rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len())];
+        if !id.is_empty() && !ids.contains(&id) {
+            ids.push(id);
+        }
+    }
+    if ids.is_empty() { channel } else { format!("{channel} {}", ids.join(", ")) }
 }
 
 fn state_text(state: TASK_STATE) -> &'static str {
@@ -387,12 +590,109 @@ fn state_text(state: TASK_STATE) -> &'static str {
     }
 }
 
-fn trigger_text(trigger: &ITrigger) -> &'static str {
+/// Um gatilho por extenso: o tipo, a hora, a repetição, a espera e de quem.
+fn trigger_text(trigger: &ITrigger) -> String {
     let mut kind = TASK_TRIGGER_TYPE2::default();
     // SAFETY: chamada COM em objeto válido.
     if unsafe { trigger.Type(&mut kind) }.is_err() {
-        return "Desconhecido";
+        return "Desconhecido".to_string();
     }
+    let mut out = vec![trigger_kind(trigger, kind).to_string()];
+    // SAFETY: chamadas COM em objeto válido; todo erro é tratado.
+    unsafe {
+        let start = moment(&out_string(|p| trigger.StartBoundary(p)));
+        let mut wait = String::new();
+        let mut whose = String::new();
+        match kind {
+            TASK_TRIGGER_TIME => {
+                out.extend(start.map(|(day, time)| format!("em {day} {time}")));
+                wait = trigger.cast::<ITimeTrigger>().map_or(wait, |t| out_string(|p| t.RandomDelay(p)));
+            }
+            TASK_TRIGGER_DAILY => {
+                let mut days = 0;
+                if let Ok(daily) = trigger.cast::<IDailyTrigger>() {
+                    if daily.DaysInterval(&mut days).is_ok() && days > 1 {
+                        out.push(format!("a cada {days} dias"));
+                    }
+                    wait = out_string(|p| daily.RandomDelay(p));
+                }
+                out.extend(start.map(|(_, time)| format!("às {time}")));
+            }
+            TASK_TRIGGER_WEEKLY => {
+                if let Ok(weekly) = trigger.cast::<IWeeklyTrigger>() {
+                    let (mut days, mut weeks) = (0, 0);
+                    if weekly.WeeksInterval(&mut weeks).is_ok() && weeks > 1 {
+                        out.push(format!("a cada {weeks} semanas"));
+                    }
+                    if weekly.DaysOfWeek(&mut days).is_ok() {
+                        out.push(weekdays(days));
+                    }
+                    wait = out_string(|p| weekly.RandomDelay(p));
+                }
+                out.extend(start.map(|(_, time)| format!("às {time}")));
+            }
+            TASK_TRIGGER_MONTHLY | TASK_TRIGGER_MONTHLYDOW => {
+                if let Ok(monthly) = trigger.cast::<IMonthlyTrigger>() {
+                    let mut days = 0;
+                    if monthly.DaysOfMonth(&mut days).is_ok() && days != 0 {
+                        out.push(format!("nos dias {}", month_days(days as u32)));
+                    }
+                    if flag(|p| monthly.RunOnLastDayOfMonth(p)) {
+                        out.push("no último dia do mês".to_string());
+                    }
+                    wait = out_string(|p| monthly.RandomDelay(p));
+                } else if let Ok(monthly) = trigger.cast::<windows::Win32::System::TaskScheduler::IMonthlyDOWTrigger>() {
+                    let mut days = 0;
+                    if monthly.DaysOfWeek(&mut days).is_ok() {
+                        out.push(weekdays(days));
+                    }
+                    wait = out_string(|p| monthly.RandomDelay(p));
+                }
+                out.extend(start.map(|(_, time)| format!("às {time}")));
+            }
+            TASK_TRIGGER_EVENT => {
+                if let Ok(event) = trigger.cast::<IEventTrigger>() {
+                    out.push(awaited(&out_string(|p| event.Subscription(p))));
+                    wait = out_string(|p| event.Delay(p));
+                }
+            }
+            TASK_TRIGGER_BOOT => wait = trigger.cast::<IBootTrigger>().map_or(wait, |t| out_string(|p| t.Delay(p))),
+            TASK_TRIGGER_REGISTRATION => wait = trigger.cast::<IRegistrationTrigger>().map_or(wait, |t| out_string(|p| t.Delay(p))),
+            TASK_TRIGGER_LOGON => {
+                if let Ok(logon) = trigger.cast::<ILogonTrigger>() {
+                    (wait, whose) = (out_string(|p| logon.Delay(p)), out_string(|p| logon.UserId(p)));
+                }
+            }
+            TASK_TRIGGER_SESSION_STATE_CHANGE => {
+                if let Ok(session) = trigger.cast::<ISessionStateChangeTrigger>() {
+                    (wait, whose) = (out_string(|p| session.Delay(p)), out_string(|p| session.UserId(p)));
+                }
+            }
+            _ => {}
+        }
+        if !whose.is_empty() {
+            out.push(format!("só a conta {}", if whose.starts_with("S-1-") { crate::person::account(&whose) } else { whose }));
+        }
+        out.extend(span(&wait).map(|wait| if matches!(kind, TASK_TRIGGER_TIME | TASK_TRIGGER_DAILY | TASK_TRIGGER_WEEKLY | TASK_TRIGGER_MONTHLY | TASK_TRIGGER_MONTHLYDOW) { format!("com atraso ao acaso de até {wait}") } else { format!("espera {wait}") }));
+        if let Ok(again) = trigger.Repetition()
+            && let Some(every) = span(&out_string(|p| again.Interval(p)))
+        {
+            out.push(match span(&out_string(|p| again.Duration(p))) {
+                Some(during) => format!("repete a cada {every}, por {during}"),
+                None => format!("repete a cada {every}"),
+            });
+        }
+        out.extend(moment(&out_string(|p| trigger.EndBoundary(p))).map(|(day, time)| format!("até {day} {time}")));
+        let mut on = VARIANT_TRUE;
+        if trigger.Enabled(&mut on).is_ok() && on == VARIANT_FALSE {
+            out.push("gatilho desligado".to_string());
+        }
+    }
+    out.retain(|part| !part.is_empty());
+    out.join(" · ")
+}
+
+fn trigger_kind(trigger: &ITrigger, kind: TASK_TRIGGER_TYPE2) -> &'static str {
     if kind == TASK_TRIGGER_EVENT {
         "Em um evento"
     } else if kind == TASK_TRIGGER_TIME {
@@ -465,41 +765,17 @@ fn format_date(date: f64) -> String {
 }
 
 // ---------------------------------------------------------------------------
-// Textos indiretos e localização do executável
+// Textos indiretos
 // ---------------------------------------------------------------------------
 
 /// Dados reaproveitados entre as tarefas de uma mesma listagem.
+#[derive(Default)]
 struct Context {
-    /// Pastas onde procurar executáveis escritos sem caminho.
-    search_dirs: Vec<PathBuf>,
     /// Textos indiretos ("$(@arquivo.dll,-101)") já resolvidos.
     indirect: HashMap<String, String>,
 }
 
 impl Context {
-    fn new() -> Self {
-        // Mesma ordem prática do sistema: System32, pasta do Windows e o PATH.
-        let mut search_dirs = Vec::new();
-        if let Some(root) = std::env::var_os("SystemRoot") {
-            let root = PathBuf::from(root);
-            search_dirs.push(root.join("System32"));
-            search_dirs.push(root);
-        }
-        if let Some(path) = std::env::var_os("PATH") {
-            for dir in std::env::split_paths(&path) {
-                // Só pastas locais e absolutas: nada de rede nem de pasta atual.
-                let usable = dir.is_absolute() && !is_network_path(&dir.to_string_lossy());
-                if usable && !search_dirs.contains(&dir) {
-                    search_dirs.push(dir);
-                }
-            }
-        }
-        Self {
-            search_dirs,
-            indirect: HashMap::new(),
-        }
-    }
-
     /// Resolve textos no formato "$(@%SystemRoot%\system32\x.dll,-101)", usados
     /// pelas tarefas do Windows no autor. Outros textos voltam como vieram.
     fn resolve_indirect(&mut self, text: &str) -> String {
@@ -515,7 +791,7 @@ impl Context {
             return known.clone();
         }
         let wide = to_wide(source);
-        let mut buffer = [0u16; 512];
+        let mut buffer = [0u16; 2048];
         // SAFETY: origem terminada em zero e buffer de saída com tamanho correto.
         let loaded = unsafe { SHLoadIndirectString(PCWSTR(wide.as_ptr()), &mut buffer, None) };
         let resolved = match loaded {
@@ -533,93 +809,6 @@ impl Context {
         self.indirect.insert(text.to_string(), resolved.clone());
         resolved
     }
-
-    /// Executável de uma ação: expande variáveis de ambiente, tira as aspas e,
-    /// quando o arquivo é encontrado, devolve o caminho completo dele. Se não
-    /// for encontrado, devolve o texto expandido e sem aspas mesmo assim.
-    fn resolve_exe(&self, raw: &str) -> String {
-        let expanded = expand_environment(raw.trim());
-        let text = expanded.trim();
-        if text.is_empty() {
-            return String::new();
-        }
-        let quoted = text.starts_with('"');
-        let candidate = match text.strip_prefix('"') {
-            Some(rest) => rest.split('"').next().unwrap_or(rest),
-            None => text,
-        }
-        .trim();
-        if candidate.is_empty() {
-            return String::new();
-        }
-        if is_network_path(candidate) {
-            // Não consulta a rede só para conferir um caminho: pode travar por
-            // muito tempo se o servidor não responder.
-            return candidate.to_string();
-        }
-        if let Some(found) = self.locate(candidate) {
-            return found;
-        }
-        if !quoted {
-            // Caminho sem aspas com argumentos colados ("C:\a b\x.exe /y"):
-            // testa os prefixos terminados em espaço, como faz o CreateProcess.
-            for (index, _) in candidate.match_indices(' ') {
-                let prefix = candidate[..index].trim_end();
-                if !prefix.is_empty()
-                    && let Some(found) = self.locate(prefix)
-                {
-                    return found;
-                }
-            }
-        }
-        candidate.to_string()
-    }
-
-    /// Procura o arquivo: caminho absoluto direto, relativo nas pastas de busca.
-    fn locate(&self, candidate: &str) -> Option<String> {
-        let path = Path::new(candidate);
-        if path.is_absolute() {
-            return existing_file(path);
-        }
-        // Caminhos com unidade mas sem raiz ("C:x.exe") ou só com raiz ("\x.exe")
-        // dependem da pasta atual; não vale a pena adivinhar.
-        if path.has_root() || candidate.contains(':') {
-            return None;
-        }
-        self.search_dirs
-            .iter()
-            .find_map(|dir| existing_file(&dir.join(path)))
-    }
-}
-
-/// Caminho UNC (`\\servidor\pasta` ou `\\?\UNC\...`), que exigiria acesso à rede.
-fn is_network_path(path: &str) -> bool {
-    let path = path.replace('/', "\\");
-    if !path.starts_with("\\\\") {
-        return false;
-    }
-    let upper = path.to_uppercase();
-    // `\\?\C:\...` e `\\.\...` são locais; `\\?\UNC\...` é rede.
-    if upper.starts_with("\\\\?\\") || upper.starts_with("\\\\.\\") {
-        return upper.starts_with("\\\\?\\UNC\\");
-    }
-    true
-}
-
-/// O arquivo como está ou com ".exe" quando veio sem extensão.
-fn existing_file(path: &Path) -> Option<String> {
-    if path.is_file() {
-        return Some(path.to_string_lossy().into_owned());
-    }
-    if path.extension().is_none() {
-        let mut with_extension = path.as_os_str().to_os_string();
-        with_extension.push(".exe");
-        let with_extension = PathBuf::from(with_extension);
-        if with_extension.is_file() {
-            return Some(with_extension.to_string_lossy().into_owned());
-        }
-    }
-    None
 }
 
 fn to_wide(text: &str) -> Vec<u16> {
@@ -627,30 +816,6 @@ fn to_wide(text: &str) -> Vec<u16> {
         .take_while(|&c| c != 0)
         .chain(std::iter::once(0))
         .collect()
-}
-
-/// Expande "%VARIAVEL%" com o ambiente deste processo.
-fn expand_environment(text: &str) -> String {
-    if !text.contains('%') {
-        return text.to_string();
-    }
-    let source = to_wide(text);
-    let mut buffer = vec![0u16; 520];
-    for _ in 0..2 {
-        // SAFETY: origem terminada em zero; o tamanho do buffer vai junto com ele.
-        let needed =
-            unsafe { ExpandEnvironmentStringsW(PCWSTR(source.as_ptr()), Some(&mut buffer)) }
-                as usize;
-        if needed == 0 {
-            break;
-        }
-        if needed <= buffer.len() {
-            let end = buffer.iter().position(|&c| c == 0).unwrap_or(buffer.len());
-            return String::from_utf16_lossy(&buffer[..end]);
-        }
-        buffer = vec![0u16; needed + 1];
-    }
-    text.to_string()
 }
 
 // ---------------------------------------------------------------------------
@@ -670,5 +835,54 @@ fn set_enabled_inner(path: &str, enabled: bool) -> Result<(), String> {
             let action = if enabled { "ativar" } else { "desativar" };
             describe(&format!("Não foi possível {action} a tarefa \"{path}\""), &e)
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn periodos_por_extenso() {
+        for (from, to) in [("PT1H30M", Some("1 h, 30 min")), ("P1D", Some("1 dia")), ("P3DT0H", Some("3 dias")), ("P2W", Some("14 dias")), ("P1M", Some("1 mês")), ("PT45S", Some("45 s")), ("PT0S", None), ("", None), ("P", None), ("PXD", None), ("P1", None), ("1D", None)] {
+            assert_eq!(span(from).as_deref(), to, "{from}");
+        }
+    }
+
+    #[test]
+    fn datas_do_agendador() {
+        assert_eq!(moment("2025-02-03T03:00:00"), Some(("03/02/2025".into(), "03:00:00".into())));
+        assert_eq!(moment("2025-02-03T03:00:00.1234567"), Some(("03/02/2025".into(), "03:00:00".into())));
+        assert!(moment("2025-02-03T03:00:00Z").is_some_and(|(day, _)| day.ends_with("/02/2025")));
+        for wrong in ["", "2025-02-03", "2025-13-03T03:00:00", "abcd-ef-ghTij:kl:mn", "é25-02-03T03:00:00"] {
+            assert_eq!(moment(wrong), None, "{wrong}");
+        }
+    }
+
+    #[test]
+    fn dias_e_eventos() {
+        assert_eq!(month_days(1 | 1 << 14 | 1 << 30), "1, 15, 31");
+        assert_eq!(weekdays(0), "");
+        assert_eq!(weekdays(0b10_0010).split(", ").count(), 2);
+        let query = r#"<QueryList><Query Id="0" Path="System"><Select Path="System">*[System[Provider[@Name='X'] and (EventID=1 or EventID = 42 or EventID=1)]]</Select></Query></QueryList>"#;
+        assert_eq!(awaited(query), "System 1, 42");
+        assert_eq!(awaited("<Select Path='Application'>*</Select>"), "Application");
+        assert_eq!(awaited(""), "");
+    }
+
+    #[test]
+    fn como_terminou() {
+        assert_eq!(result_text(0), "Concluída");
+        assert_eq!(result_text(0x41303), "Nunca rodou");
+        assert_eq!(result_text(2), "Código de saída 2");
+        assert!(result_text(0x8007_0002).starts_with("0x80070002"));
+        assert!(failed(&result_text(0x8007_0002)) && failed("Código de saída 1") && !failed("Concluída") && !failed("Em execução"));
+    }
+
+    #[test]
+    fn tarefas_desta_maquina() {
+        for task in list().unwrap_or_default().iter().take(40) {
+            println!("{task:?}");
+        }
     }
 }

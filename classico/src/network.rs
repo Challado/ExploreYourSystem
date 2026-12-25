@@ -24,7 +24,9 @@ use crate::sys::{Adapter, Counter, Sys};
 use crate::text::*;
 use crate::win::*;
 
-pub use replies::{MEASURE, set_measure};
+pub use card::{driver_date, signals};
+pub use replies::{Job, MEASURE, on as asks, set_measure};
+pub use system::cached_names;
 
 /// Uma linha e a parte do assunto em que ela fica ("" = o próprio assunto).
 type Entry = (String, Line);
@@ -110,6 +112,11 @@ pub struct Network {
     tally: Option<Vec<(String, String, Counter)>>,
     tally_at: u32,
     replies: replies::Replies,
+}
+
+/// As interfaces e a identificação de cada uma, para perguntar à placa pelo rádio.
+pub fn wired() -> Vec<(u32, String)> {
+    address::cards().into_iter().map(|card| (card.index, card.id)).collect()
 }
 
 const NEAR_MS: u32 = 5_000;

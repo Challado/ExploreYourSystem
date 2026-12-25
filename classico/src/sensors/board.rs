@@ -53,8 +53,9 @@ fn output(port: u16, value: u32) {
 enum Kind {
     Plain,
     /// Várias páginas de registradores: quantas ventoinhas e temperaturas, e se tem as
-    /// duas tensões da quinta página e o terceiro bit dos divisores.
-    Paged { fans: usize, heats: usize, late: bool },
+    /// duas tensões da quinta página e o terceiro bit dos divisores. Os dois mais novos não
+    /// têm as entradas 4 e 5 e podem medir o núcleo noutra escala.
+    Paged { fans: usize, heats: usize, late: bool, newer: bool },
     Ite,
     Via,
     /// Quantas entradas de tensão, e em que registrador está a temperatura.
@@ -141,9 +142,12 @@ impl Chip {
                 (2, Kind::Paged { .. }) => "3VCC",
                 _ => "",
             };
+            let newer = matches!(self.kind, Kind::Paged { newer: true, .. });
             // O modelo menor não tem a segunda.
-            if !(i == 1 && matches!(self.kind, Kind::Paged { heats: 2, .. })) {
-                out.volts.push(voltage(i, line, self.get(bus, 0x20 + i) as i64 * 16));
+            if !(i == 1 && matches!(self.kind, Kind::Paged { heats: 2, .. })) && !(newer && matches!(i, 4 | 5)) {
+                let raw = self.get(bus, 0x20 + i) as i64;
+                let fine = i == 0 && newer && self.get(bus, 0x18) & 1 != 0;
+                out.volts.push(voltage(i, line, if fine { (raw * 488 + 70_050) / 100 } else { raw * 16 }));
             }
         }
         if let Some(register) = place {
@@ -156,7 +160,7 @@ impl Chip {
         let first = self.get(bus, 0x47);
         (dividers[0], dividers[1]) = (first as u32 >> 4 & 3, first as u32 >> 6);
         let mut fans = if matches!(self.kind, Kind::Sis { .. }) { 2 } else { 3 };
-        if let Kind::Paged { fans: own, heats, late } = self.kind {
+        if let Kind::Paged { fans: own, heats, late, .. } = self.kind {
             fans = own;
             dividers[2] = self.get(bus, 0x4B) as u32 >> 6;
             if late {
@@ -298,18 +302,20 @@ fn identify(bus: &mut dyn Bus) -> Option<Chip> {
     if any.get(bus, 0x40) & 0x81 != 1 {
         return None;
     }
-    let maker = any.get(bus, 0x58);
-    if maker == 0x90 {
-        return Some(chip("ITE IT87xx", Kind::Ite));
-    }
     if matches!(any.get(bus, 0x4F), 0xA3 | 0x5C) && any.paged(bus, 0x80, 0x4F) == 0x5C && any.paged(bus, 0, 0x4F) == 0xA3 {
         return match any.paged(bus, 0, 0x58) & 0xFE {
-            0x10 => Some(chip("Winbond W83781D", Kind::Paged { fans: 3, heats: 3, late: false })),
-            0x20 => Some(chip("Winbond W83627HF", Kind::Paged { fans: 3, heats: 3, late: true })),
-            0x30 => Some(chip("Winbond W83782D", Kind::Paged { fans: 3, heats: 3, late: true })),
-            0x60 => Some(chip("Winbond W83697HF", Kind::Paged { fans: 2, heats: 2, late: true })),
+            0x10 => Some(chip("Winbond W83781D", Kind::Paged { fans: 3, heats: 3, late: false, newer: false })),
+            0x20 => Some(chip("Winbond W83627HF", Kind::Paged { fans: 3, heats: 3, late: true, newer: false })),
+            0x30 => Some(chip("Winbond W83782D", Kind::Paged { fans: 3, heats: 3, late: true, newer: false })),
+            0x80 => Some(chip("Winbond W83637HF", Kind::Paged { fans: 3, heats: 3, late: true, newer: true })),
+            0x90 => Some(chip("Winbond W83627THF", Kind::Paged { fans: 3, heats: 3, late: true, newer: true })),
+            0x60 => Some(chip("Winbond W83697HF", Kind::Paged { fans: 2, heats: 2, late: true, newer: false })),
             _ => None,
         };
+    }
+    // O mesmo número de um dos de cima: por isso só depois deles.
+    if any.get(bus, 0x58) == 0x90 {
+        return Some(chip("ITE IT87xx", Kind::Ite));
     }
     if !(0x03..=0x77).contains(&any.get(bus, 0x48)) {
         return None;
@@ -399,6 +405,14 @@ mod tests {
         assert_eq!(found.fans, [(1, 2812), (2, 6750), (3, 5625)]);
         assert_eq!((&found.volts[2], found.volts.last().unwrap()), (&("3VCC".to_string(), 3296, true), &(VBAT.to_string(), 3040, true)));
         assert_eq!((bus.page, bus.written), (3, 0), "a página volta a ser a de antes");
+    }
+
+    #[test]
+    fn chip_de_varias_paginas_dos_novos() {
+        let mut bus = fake(&[(0x80, 0x4F, 0), (0, 0x58, 0x90), (0, 0x18, 1), (0, 0x20, 150), (0, 0x24, 99), (0, 0x26, 100)]);
+        let chip = find(&mut bus).unwrap();
+        let volts = chip.read(&mut bus).volts;
+        assert_eq!((chip.name, volts.len(), volts[0].1, volts[4].1), ("Winbond W83627THF", 7, 1432, 1600));
     }
 
     #[test]

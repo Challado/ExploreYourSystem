@@ -3,16 +3,18 @@
 //! avisos vão para uma fila curta que o programa esvazia a cada leitura.
 
 use std::ffi::c_void;
-use std::sync::Mutex;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
 
-use windows::Win32::Foundation::{CloseHandle, HANDLE};
+use windows::Win32::Foundation::{CloseHandle, HANDLE, HWND};
 use windows::Win32::Storage::FileSystem::{
     CreateFileW, FILE_FLAG_BACKUP_SEMANTICS, FILE_NOTIFY_CHANGE_DIR_NAME, FILE_NOTIFY_CHANGE_FILE_NAME, FILE_SHARE_DELETE, FILE_SHARE_READ,
     FILE_SHARE_WRITE, GetDriveTypeW, GetLogicalDrives, OPEN_EXISTING, ReadDirectoryChangesW,
 };
 use windows::Win32::System::IO::CancelIoEx;
+use windows::Win32::UI::WindowsAndMessaging::{DEV_BROADCAST_HANDLE, HDEVNOTIFY, REGISTER_NOTIFICATION_FLAGS, RegisterDeviceNotificationW, UnregisterDeviceNotification};
 use windows::core::PCWSTR;
 
 /// O que aconteceu e com qual caminho.
@@ -44,11 +46,18 @@ const NOISE: [&str; 14] = [
 ];
 
 struct Watcher {
+    /// "D:\\".
+    root: String,
     /// O identificador da pasta raiz, como número (HANDLE não é `Send`).
     handle: isize,
+    /// O pedido para o Windows avisar antes de retirar o disco (0 = não aceitou).
+    notice: isize,
+    stop: Arc<AtomicBool>,
     thread: JoinHandle<()>,
 }
 
+/// Quem recebe os avisos de disco que vai sair (a janela escondida do programa).
+static WINDOW: AtomicIsize = AtomicIsize::new(0);
 static ENABLED: AtomicBool = AtomicBool::new(false);
 static WATCHERS: Mutex<Vec<Watcher>> = Mutex::new(Vec::new());
 static CHANGES: Mutex<Vec<Change>> = Mutex::new(Vec::new());
@@ -59,49 +68,86 @@ pub fn enabled() -> bool {
     ENABLED.load(Ordering::Relaxed)
 }
 
+/// A janela que recebe os avisos do Windows. Chamar antes de ligar.
+pub fn attach(hwnd: HWND) {
+    WINDOW.store(hwnd.0 as isize, Ordering::Relaxed);
+}
+
 /// Liga ou desliga o acompanhamento dos discos fixos.
 pub fn set_enabled(on: bool) {
-    let Ok(mut watchers) = WATCHERS.lock() else { return };
-    if on == ENABLED.load(Ordering::Relaxed) {
+    if ENABLED.swap(on, Ordering::Relaxed) == on {
         return;
     }
-    ENABLED.store(on, Ordering::Relaxed);
-    if on {
-        for root in fixed_drives() {
-            let wide: Vec<u16> = root.encode_utf16().chain(Some(0)).collect();
-            const FILE_LIST_DIRECTORY: u32 = 1;
-            let share = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
-            // FILE_FLAG_BACKUP_SEMANTICS é o que permite abrir uma pasta.
-            let Ok(handle) = (unsafe { CreateFileW(PCWSTR(wide.as_ptr()), FILE_LIST_DIRECTORY, share, None, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, None) })
-            else {
-                continue;
-            };
-            let number = handle.0 as isize;
-            let spawned = std::thread::Builder::new().name("filewatch".into()).spawn(move || watch(number, root));
-            match spawned {
-                Ok(thread) => watchers.push(Watcher { handle: number, thread }),
-                Err(_) => unsafe {
-                    let _ = CloseHandle(handle);
-                },
-            }
-        }
-    } else {
-        // Cancela a espera de cada thread, aguarda todas e só então fecha.
-        for watcher in watchers.iter() {
-            unsafe {
-                let _ = CancelIoEx(HANDLE(watcher.handle as *mut c_void), None);
-            }
-        }
-        for watcher in watchers.drain(..) {
-            let _ = watcher.thread.join();
-            unsafe {
-                let _ = CloseHandle(HANDLE(watcher.handle as *mut c_void));
-            }
-        }
+    refresh();
+    if !on {
         if let Ok(mut changes) = CHANGES.lock() {
             changes.clear();
         }
         DROPPED.store(0, Ordering::Relaxed);
+    }
+}
+
+/// Acerta quem é acompanhado com os discos de agora: um pode ter chegado depois, outro
+/// pode ter saído.
+pub fn refresh() {
+    let Ok(mut watchers) = WATCHERS.lock() else { return };
+    let roots = if enabled() { fixed_drives() } else { Vec::new() };
+    let (stay, gone): (Vec<Watcher>, Vec<Watcher>) = watchers.drain(..).partition(|watcher| !watcher.thread.is_finished() && roots.contains(&watcher.root));
+    release(gone);
+    *watchers = stay;
+    for root in roots {
+        if !watchers.iter().any(|watcher| watcher.root == root) {
+            watchers.extend(start(root));
+        }
+    }
+}
+
+/// O Windows vai retirar o disco deste identificador: solta-o já, senão a retirada segura
+/// falharia por culpa nossa.
+pub fn leave(handle: isize) {
+    let Ok(mut watchers) = WATCHERS.lock() else { return };
+    let (gone, stay): (Vec<Watcher>, Vec<Watcher>) = watchers.drain(..).partition(|watcher| watcher.handle == handle);
+    *watchers = stay;
+    release(gone);
+}
+
+fn start(root: String) -> Option<Watcher> {
+    let wide: Vec<u16> = root.encode_utf16().chain(Some(0)).collect();
+    const FILE_LIST_DIRECTORY: u32 = 1;
+    let share = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
+    // FILE_FLAG_BACKUP_SEMANTICS é o que permite abrir uma pasta.
+    let handle = unsafe { CreateFileW(PCWSTR(wide.as_ptr()), FILE_LIST_DIRECTORY, share, None, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, None) }.ok()?;
+    let number = handle.0 as isize;
+    let stop = Arc::new(AtomicBool::new(false));
+    let (flag, name) = (stop.clone(), root.clone());
+    let Ok(thread) = std::thread::Builder::new().name("filewatch".into()).spawn(move || watch(number, name, &flag)) else {
+        let _ = unsafe { CloseHandle(handle) };
+        return None;
+    };
+    let window = WINDOW.load(Ordering::Relaxed);
+    let request = DEV_BROADCAST_HANDLE { dbch_size: size_of::<DEV_BROADCAST_HANDLE>() as u32, dbch_devicetype: 6, dbch_handle: handle, ..Default::default() };
+    let asked = if window == 0 { None } else { unsafe { RegisterDeviceNotificationW(HANDLE(window as *mut c_void), (&request as *const DEV_BROADCAST_HANDLE).cast(), REGISTER_NOTIFICATION_FLAGS(0)) }.ok() };
+    Some(Watcher { root, handle: number, notice: asked.map_or(0, |notice| notice.0 as isize), stop, thread })
+}
+
+/// Cancela a espera de cada thread, aguarda todas e só então fecha.
+fn release(watchers: Vec<Watcher>) {
+    let limit = Instant::now() + Duration::from_secs(2);
+    watchers.iter().for_each(|watcher| watcher.stop.store(true, Ordering::Relaxed));
+    for watcher in watchers {
+        // Cancelar não alcança uma espera que ainda vai começar: repete até a thread sair.
+        while !watcher.thread.is_finished() && Instant::now() < limit {
+            let _ = unsafe { CancelIoEx(HANDLE(watcher.handle as *mut c_void), None) };
+            std::thread::sleep(Duration::from_millis(2));
+        }
+        if watcher.notice != 0 {
+            let _ = unsafe { UnregisterDeviceNotification(HDEVNOTIFY(watcher.notice as *mut c_void)) };
+        }
+        // Se um disco com defeito a prendeu, o identificador fica com ela.
+        if watcher.thread.is_finished() {
+            let _ = watcher.thread.join();
+            let _ = unsafe { CloseHandle(HANDLE(watcher.handle as *mut c_void)) };
+        }
     }
 }
 
@@ -126,12 +172,12 @@ fn fixed_drives() -> Vec<String> {
 }
 
 /// A thread de um disco: espera mudanças e enfileira as que interessam.
-fn watch(handle: isize, root: String) {
+fn watch(handle: isize, root: String, stop: &AtomicBool) {
     let handle = HANDLE(handle as *mut c_void);
     // Alinhado em 4 bytes, como a estrutura dos avisos pede.
     let mut buffer = vec![0u32; 16 * 1024];
     let mut renamed_from = String::new();
-    while ENABLED.load(Ordering::Relaxed) {
+    while !stop.load(Ordering::Relaxed) {
         let mut bytes = 0u32;
         let read = unsafe {
             ReadDirectoryChangesW(

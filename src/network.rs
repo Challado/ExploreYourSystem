@@ -4,12 +4,31 @@
 //! perguntado em threads próprias, e só com a página aberta: numa, o que custa pouco
 //! (endereços, rotas, vizinhos, Wi-Fi), de poucos em poucos segundos; noutra, o que
 //! demora (WMI, registro de eventos, compartilhamentos), ao abrir, de vez em quando e
-//! no F5. Nada aqui manda pacotes, a não ser as "Respostas", desligadas de fábrica.
+//! no F5. Pacotes na rede só mandam as "Respostas", desligadas de fábrica; a procura por
+//! redes sem fio, que o Windows faz a pedido, chama os pontos de acesso por perto.
+
+/// Espera uma pergunta ao Windows, por até cinco segundos.
+macro_rules! wait {
+    ($asked:expr) => {
+        $asked.ok().and_then(|pending| {
+            for _ in 0..250 {
+                // 0 = ainda perguntando; 1 = respondeu.
+                match pending.Status().ok()?.0 {
+                    0 => std::thread::sleep(std::time::Duration::from_millis(20)),
+                    1 => return pending.GetResults().ok(),
+                    _ => return None,
+                }
+            }
+            None
+        })
+    };
+}
 
 mod address;
 mod card;
 mod mobile;
 mod replies;
+mod services;
 mod system;
 mod usage;
 mod wifi;
@@ -80,6 +99,7 @@ const INTERNET: &str = "Internet";
 const ROUTER: &str = "Roteador";
 const PROXY: &str = "Proxy";
 const PROGRAMS: &str = "Rede por processo";
+const QUESTIONS: &str = "Nomes perguntados (DNS)";
 const KNOWN: &str = "Redes conhecidas";
 const CACHE: &str = "Nomes guardados (DNS)";
 const HOSTS: &str = "Arquivo hosts";
@@ -92,11 +112,26 @@ const LIBRARY: &str = "Biblioteca de rede (Winsock)";
 const SHARES: &str = "Compartilhamentos";
 const REMOTE: &str = "VPN e discagem";
 const FAULTS: &str = "Falhas registradas";
+const NEARBY_NAMES: &str = "Nomes na rede local";
+const IP: &str = "Ajustes do IP";
+const PATHS: &str = "Caminhos medidos";
+const NAT: &str = "Endereços repartidos (NAT)";
+const SWITCHES: &str = "Equipes e comutadores virtuais";
+const LIMITS: &str = "Limites de velocidade (QoS)";
+const HTTP: &str = "Endereços HTTP reservados";
+const BITS: &str = "Transferências em segundo plano";
 
 /// Os do computador inteiro.
-const SYSTEM_SUBJECTS: [&str; 18] = [IDENTITY, INTERNET, ROUTER, PROXY, PROGRAMS, USAGE, KNOWN, CACHE, HOSTS, CIPHERED, RULES, PORTS, PROTOCOLS, TCP, LIBRARY, SHARES, REMOTE, FAULTS];
+const SYSTEM_SUBJECTS: [&str; 27] = [
+    IDENTITY, INTERNET, ROUTER, PROXY, PROGRAMS, QUESTIONS, USAGE, BITS, PATHS, KNOWN, CACHE, HOSTS, CIPHERED, RULES, NEARBY_NAMES, PORTS, NAT, HTTP, LIMITS, PROTOCOLS, IP, TCP, LIBRARY, SHARES, SWITCHES, REMOTE, FAULTS,
+];
 /// O nó do que não é de placa nenhuma.
 pub const COMPUTER: &str = "Este computador";
+
+pub use address::{own_addresses, span};
+pub use mobile::strongest;
+pub use system::cached_addresses;
+pub use wifi::links;
 
 /// O que uma thread trouxe: de cada placa, pelo identificador dela, e do computador.
 #[derive(Default)]
@@ -219,6 +254,7 @@ fn quick() -> Sheet {
     sheet.system.extend(facts(INTERNET, "", wifi::hosted()));
     sheet.system.extend(system::identity());
     sheet.system.extend(system::proxy());
+    sheet.system.extend(services::paths());
     sheet.system.extend(system::remote());
     sheet
 }
@@ -231,11 +267,14 @@ fn slow() -> Sheet {
     sheet.add(card::details());
     sheet.add(system::sharing());
     sheet.add(usage::cards());
+    sheet.add(wifi::slow_cards());
+    sheet.add(mobile::antennas());
     sheet.system.extend(system::names());
     sheet.system.extend(system::rules());
     sheet.system.extend(system::tcp());
     sheet.system.extend(system::library());
     sheet.system.extend(system::shares());
+    sheet.system.extend(services::gather());
     sheet.system.extend(system::faults());
     sheet
 }
@@ -282,15 +321,14 @@ fn live(m: &Metrics, a: &Adapter) -> Vec<Entry> {
     };
     let seconds = a.since.elapsed().as_secs().max(1);
     let (speed, detail) = speeds(a.link.1, a.link.0);
-    let mut now = vec![line("Estado", state, oper)];
+    let mut now = vec![line("Estado", state, oper), line("O que a interface assinala", a.states().join(", "), "")];
     if a.connected {
         now.push(line("Velocidade", speed, detail));
     }
     now.push(rate("Recebendo", a.down));
     now.push(rate("Enviando", a.up));
-    if a.connected && a.speed > 0 {
-        let share = |rate: f64, of: u64| if of > 0 { crate::perf::percent_text(rate * 800.0 / of as f64) } else { String::new() };
-        now.push(line("Uso do enlace", share(a.down.max(a.up), a.speed), "o sentido que está mais cheio"));
+    if let Some((share, receiving)) = a.busiest() {
+        now.push(line("Uso do enlace", crate::perf::percent_text(share), if receiving { "no recebimento, o sentido mais cheio" } else { "no envio, o sentido mais cheio" }));
     }
     now.push(line("Fila de saída", format!("{} pacotes", thousands(a.out_queue)), "esperando a vez de sair"));
     // Centésimos de segundo desde a partida do sistema.
@@ -308,6 +346,17 @@ fn live(m: &Metrics, a: &Adapter) -> Vec<Entry> {
             line("Dispositivo", &a.description, ""),
             line("Tipo", a.kind, format!("número {} na lista da IANA", a.kind_code)),
             line("Placa física", yes_no(a.hardware), if a.hardware { "" } else { "virtual: feita por um programa" }),
+            line("Túnel", a.tunnel_name(), "leva os pacotes por dentro de outra rede"),
+            line(
+                "Como se liga",
+                match a.connection {
+                    1 => "Sempre ligada",
+                    2 => "Quando o outro lado chama",
+                    3 => "Quando alguém precisa dela",
+                    _ => "",
+                },
+                "",
+            ),
             line("Endereço físico (MAC)", &a.mac, mac_note(&a.mac)),
             line("Maior pacote (MTU)", format!("{} bytes", thousands(a.mtu as u64)), ""),
             line("Índice", a.index, "o número dela nos comandos do Windows"),
@@ -370,18 +419,41 @@ fn live_system(m: &Metrics) -> Vec<Entry> {
             out.extend(facts(PROGRAMS, "", vec![line("Nenhum processo", "—", "ninguém trafegou desde que a medição foi ligada")]));
         }
         let pace = |rate: f32| both(rate as f64).0;
+        let mut again: HashMap<u32, u64> = HashMap::new();
+        for (flow, tally) in crate::etwnet::flows() {
+            *again.entry(flow.pid).or_default() += tally.again;
+        }
         for p in procs {
-            let total = format!("recebeu {} e enviou {}", bytes(p.net_total[0] as f64), bytes(p.net_total[1] as f64));
+            let mut total = format!("recebeu {} e enviou {}", bytes(p.net_total[0] as f64), bytes(p.net_total[1] as f64));
+            if let Some(again) = again.get(&p.pid).filter(|again| **again > 0) {
+                total = format!("{total} · pacotes repetidos: {}", thousands(*again));
+            }
             out.push((PROGRAMS, String::new(), line(format!("{} (PID {})", p.name, p.pid), format!("↓ {}   ↑ {}", pace(p.net[0]), pace(p.net[1])), total)));
         }
+        let asked = crate::etwnet::questions();
+        if asked.is_empty() {
+            out.extend(facts(QUESTIONS, "", vec![line("Nenhum nome", "—", "ninguém perguntou desde que a medição foi ligada")]));
+        }
+        for question in asked {
+            let name = m.procs.get(&question.pid).map_or(String::new(), |p| p.name.clone());
+            out.push((QUESTIONS, String::new(), system::asked(&question, &name)));
+        }
     } else {
-        out.extend(facts(PROGRAMS, "", vec![line("Rede por processo", "não medida", "liga-se em Opções, aba Geral")]));
+        let off = |item: &str| vec![line(item, "não medida", "liga-se em Opções, aba Geral")];
+        out.extend(facts(PROGRAMS, "", off("Rede por processo")));
+        out.extend(facts(QUESTIONS, "", off("Nomes que cada programa pergunta")));
     }
     for (title, rows) in &m.net.protocols {
         let two = |v4: u64, v6: u64| (thousands(v4), format!("IPv4 · IPv6: {}", thousands(v6)));
         for (item, v4, v6) in rows {
             let (value, detail) = two(*v4, *v6);
             out.push((PROTOCOLS, title.to_string(), line(*item, value, detail)));
+        }
+        let find = |label: &str| rows.iter().find(|(item, ..)| *item == label).map(|(_, v4, v6)| (*v4, *v6));
+        if let (Some(sent), Some(again)) = (find(crate::netinfo::SENT_SEGMENTS), find(crate::netinfo::REPEATED_SEGMENTS)) {
+            let share = |again: u64, sent: u64| if sent > 0 { crate::perf::percent_text(again as f64 * 100.0 / sent as f64) } else { "—".to_string() };
+            let detail = format!("IPv4 · IPv6: {}; desde que o computador ligou", share(again.1, sent.1));
+            out.push((PROTOCOLS, title.to_string(), line("Parte dos segmentos que se repetiu", share(again.0, sent.0), detail)));
         }
     }
     if !measures() {
@@ -416,6 +488,11 @@ fn arrange(data: &mut Data, part: &str, subjects: &[&'static str], sources: &[&[
             }
         }
     }
+}
+
+/// As pastas que este computador oferece: nome, caminho e detalhe.
+pub fn shared_folders() -> Vec<(String, String, String)> {
+    system::offered().into_iter().map(|l| (l.item, l.value, l.detail)).collect()
 }
 
 /// "Placa — assunto": o assunto.

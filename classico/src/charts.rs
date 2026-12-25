@@ -12,12 +12,14 @@ use crate::text::*;
 use crate::win::*;
 
 /// As seções da página, na ordem: a chave gravada e o nome.
-pub const SECTIONS: [(&str, &str); 5] = [
+pub const SECTIONS: [(&str, &str); 7] = [
     ("charts.cpu", "Uso de CPU"),
     ("charts.cores", "Processadores lógicos"),
     ("charts.memory", "RAM / swap usadas"),
     ("charts.disk", "Disco"),
     ("charts.net", "Uso de rede"),
+    ("charts.faults", "Páginas buscadas por segundo"),
+    ("charts.drives", "Cada disco"),
 ];
 
 const GRID: u32 = 0xDDE7F1;
@@ -33,6 +35,9 @@ struct Chart {
     /// Quantas colunas da página ocupa (de 12).
     span: i32,
 }
+
+/// De quantas em quantas leituras vai um traço do tempo.
+const MARK: i32 = 60;
 
 fn charts(app: &App) -> Vec<Chart> {
     let (sys, mut out) = (&app.sys, Vec::new());
@@ -57,7 +62,11 @@ fn charts(app: &App) -> Vec<Chart> {
     if on(2) {
         let (ram, swap) = (permille(sys.ram_used_k as u64, sys.ram_total_k as u64), permille(sys.swap_used_k as u64, sys.swap_total_k as u64));
         let now = format!("RAM: {} ({})   ·   Swap: {}", percent(ram), size((sys.ram_used_k as u64) << 10), percent(swap));
-        out.push(Chart { title: tr(SECTIONS[2].1), now, series: Vec::from([(small(&sys.ram_history), BLUE, true), (small(&sys.swap_history), OLIVE, false)]), top: 1000, span: 12 });
+        out.push(Chart { title: tr(SECTIONS[2].1), now, series: Vec::from([(small(&sys.ram_history), BLUE, true), (small(&sys.swap_history), OLIVE, false)]), top: 1000, span: if on(5) && sys.faults.is_some() { 7 } else { 12 } });
+    }
+    if let Some(faults) = sys.faults.filter(|_| on(5)) {
+        let top = sys.fault_history.iter().copied().max().unwrap_or(0).max(100);
+        out.push(Chart { title: tr(SECTIONS[5].1), now: thousands(faults as u64), series: Vec::from([(sys.fault_history.clone(), OLIVE, true)]), top, span: if on(2) { 5 } else { 12 } });
     }
     let bits = app.config.on("net.bits", false);
     let pairs = [
@@ -69,6 +78,15 @@ fn charts(app: &App) -> Vec<Chart> {
             let top = a.iter().chain(b).copied().max().unwrap_or(0).max(10_240);
             let text = now.map_or(tr("indisponível"), |(x, y)| format!("{}: {}   ·   {}: {}", tr(names[0]), rate(x, bits), tr(names[1]), rate(y, bits)));
             out.push(Chart { title: tr(SECTIONS[section].1), now: text, series: Vec::from([(a.clone(), colors[0], true), (b.clone(), colors[1], false)]), top, span: 6 });
+        }
+    }
+    // Com um disco só, o de cima já é ele.
+    if on(6) && sys.drives.len() > 1 {
+        for drive in &sys.drives {
+            let top = drive.read_history.iter().chain(&drive.write_history).copied().max().unwrap_or(0).max(10_240);
+            let busy = drive.busy.map_or(String::new(), |busy| format!("{}   ·   ", percent(busy)));
+            let name = fill("disco {0}", &[&format!("{}", drive.number)]);
+            out.push(Chart { title: if drive.name.is_empty() { name } else { format!("{name}: {}", drive.name) }, now: format!("{busy}{} / {}", rate(drive.now.0, false), rate(drive.now.1, false)), series: Vec::from([(drive.read_history.clone(), GREEN, true), (drive.write_history.clone(), RED, false)]), top, span: if sys.drives.len() == 2 { 6 } else { 4 } });
         }
     }
     out
@@ -121,12 +139,19 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
     }
 }
 
+/// "1:30": minutos e segundos entre a última leitura e a que veio `back` antes dela.
+fn ago(times: &[u32], back: usize) -> Option<String> {
+    let then = times.get(times.len().checked_sub(back + 1)?)?;
+    let seconds = (times.last()?.wrapping_sub(*then) + 500) / 1000;
+    Some(format!("{}:{:02}", seconds / 60, seconds % 60))
+}
+
 fn paint(app: &App, dc: H, all: Rect) {
     let frame = Frame::new(dc, all, 0xFFFFFF);
     let charts = charts(app);
     let spans: Vec<i32> = charts.iter().map(|c| c.span).collect();
     let line = app.px(16);
-    for (chart, area) in charts.iter().zip(arrange(&spans, all, app.px(8))) {
+    for (order, (chart, area)) in charts.iter().zip(arrange(&spans, all, app.px(8))).enumerate() {
         frame.text(app.bold, Rect { bottom: area.top + line, ..area }, &chart.title, TEXT, 0);
         // Largo, o valor cabe ao lado do nome; estreito, vai na linha de baixo.
         let two = chart.span < 12;
@@ -140,8 +165,21 @@ fn paint(app: &App, dc: H, all: Rect) {
             let y = plot.top + plot.height() * part / 4;
             frame.fill(Rect::new(plot.left, y, plot.right, y + 1), GRID);
         }
+        // Da direita, que é agora, para trás: uma leitura por ponto da tela.
+        for mark in (MARK..plot.width()).step_by(MARK as usize) {
+            frame.fill(Rect::new(plot.right - 1 - mark, plot.top, plot.right - mark, plot.bottom), GRID);
+        }
         for (values, color, area) in &chart.series {
             frame.series(plot, values.iter().copied(), chart.top, *color, area.then(|| blend(0xFFFFFF, *color, 60)));
+        }
+        // Há quanto tempo foi, só no primeiro, que os outros andam juntos.
+        if order == 0 && plot.height() > 2 * line {
+            for mark in (MARK..plot.width() - MARK / 2).step_by(MARK as usize) {
+                let x = plot.right - 1 - mark;
+                if let Some(text) = ago(&app.sys.times, mark as usize) {
+                    frame.text(app.font, Rect { left: x - MARK / 2, right: x + MARK / 2, top: plot.top + 1, bottom: plot.top + line }, &text, DIM, 1);
+                }
+            }
         }
         frame.frame(plot, BLUE);
     }
@@ -151,6 +189,12 @@ fn paint(app: &App, dc: H, all: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ha_quanto_tempo() {
+        let times: Vec<u32> = (0..100u32).map(|i| (u32::MAX - 20_000).wrapping_add(i * 1003)).collect();
+        assert_eq!((ago(&times, 60).as_deref(), ago(&times, 99).as_deref(), ago(&times, 100), ago(&[], 0)), (Some("1:00"), Some("1:39"), None, None));
+    }
 
     #[test]
     fn graficos_sem_sobreposicao() {

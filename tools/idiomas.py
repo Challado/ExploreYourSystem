@@ -30,7 +30,7 @@ FORMATO = re.compile(r"(?:format|write|writeln|println)!\(\s*(?:[^\",()]+,\s*)?$
 A_PARTE = re.compile(
     r"Não foi possível abrir( o serviço| o gerenciador para)?$|Não foi possível (parar|iniciar) o serviço$|O Windows recusou a mudança em$"
     r"|Não foi possível \{0\} |\{0\} a sessão de|(Interrupção|Memória total|Disponível): |Preferências do|nada mudou|o mesmo valor|o arquivo provisório|Extensão: $|Extensão:$"
-    r"|<\?xml |Content-Type: |Connection: close|Wake on LAN$|full duplex$|prl hyperv|lrpepyh vr|to be filled |default string|not (?:specified|available|applicable)|(?:system|chassis) |no dimm|Geode by |Plug and Play|(?:Maxwell|Phoenix|Slot|Intel) \d$|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Repouso em C$|(?:in|out) (?:al|eax|dx), |Ray |Render |Mesh |Sampler |Work |Rasterizer |Tier |Vulkan |Linux |\{0\} × \{1\} × ")
+    r"|<\?xml |Content-Type: |Connection: close|Wake on LAN$|full duplex$|prl hyperv|lrpepyh vr|to be filled |default string|not (?:specified|available|applicable)|(?:system|chassis) |no dimm|Geode by |Plug and Play|(?:Maxwell|Phoenix|Slot|Intel) \d$|netsh |control\.exe|\\|\{0\}\\|Explore your System$|SDR \(|Repouso em C$|(?:in|out) (?:al|eax|dx), |Ray |Render |Mesh |Sampler |Work |Rasterizer |Tier |Vulkan |Linux |\{0\} × \{1\} × |Chip de memória$|Default string$|\{0\}(?: \{1\})? × \{\d\},? (?:\{2\} )?k?Hz$")
 
 
 def sem_escapes(texto):

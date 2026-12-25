@@ -269,7 +269,7 @@ pub(super) fn update(hwnd: HWND) {
         if !file.product.is_empty() {
             second.push(file.product.clone());
         }
-        if let Ok(meta) = std::fs::metadata(&path) {
+        if let Ok(meta) = std::fs::metadata(&*crate::compat::native(&path)) {
             if meta.is_file() {
                 second.push(format!("{} KB", thousands(meta.len().div_ceil(1024))));
             }
@@ -278,7 +278,7 @@ pub(super) fn update(hwnd: HWND) {
         lines[2] = path.clone();
         unsafe {
             let mut shell = SHFILEINFOW::default();
-            let found = SHGetFileInfoW(PCWSTR(wide(&path).as_ptr()), Default::default(), Some(&mut shell), size_of::<SHFILEINFOW>() as u32, SHGFI_ICON | SHGFI_LARGEICON);
+            let found = SHGetFileInfoW(PCWSTR(wide(&crate::compat::native(&path)).as_ptr()), Default::default(), Some(&mut shell), size_of::<SHFILEINFOW>() as u32, SHGFI_ICON | SHGFI_LARGEICON);
             if found != 0 {
                 icon = shell.hIcon;
             }

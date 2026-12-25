@@ -300,3 +300,849 @@ msgstr "是否卸载 {0}？"
 
 msgid "de {0}; o Windows a limita a {1}"
 msgstr "最高 {0}；Windows 将其限制为 {1}"
+
+msgid "vale para todas as placas"
+msgstr "适用于所有适配器"
+
+msgid "{0} dos enviados"
+msgstr "占发送量的 {0}"
+
+msgid "Versão que o driver diz"
+msgstr "驱动程序报告的版本"
+
+msgid "Tempo para achar um nome"
+msgstr "名称解析时间"
+
+msgid "o servidor DNS respondendo quem cuida da raiz da internet"
+msgstr "DNS 服务器回答谁负责互联网根域所用时间"
+
+msgid "Nome da revisão"
+msgstr "步进"
+
+msgid "o nome que o fabricante dá a esta revisão"
+msgstr "制造商给此步进的名称"
+
+msgid "Cache L{0}, segundo o BIOS"
+msgstr "L{0} 缓存（据 BIOS）"
+
+msgid "Sensores declarados pelo BIOS"
+msgstr "BIOS 声明的传感器"
+
+msgid "Dispositivos ISA"
+msgstr "ISA 设备"
+
+msgid "Dispositivos PCMCIA"
+msgstr "PCMCIA 设备"
+
+msgid "O que cada dispositivo ocupa"
+msgstr "各设备占用的资源"
+
+msgid "repartida: todos aceitam"
+msgstr "共享：全部接受"
+
+msgid "conflito: nem todos aceitam repartir"
+msgstr "冲突：并非全部接受共享"
+
+msgid "portas {0}"
+msgstr "端口 {0}"
+
+msgid "memória {0}"
+msgstr "内存 {0}"
+
+msgid "até {0}"
+msgstr "最高 {0}"
+
+msgid "intercalado com outro pente"
+msgstr "与另一根内存条交错"
+
+msgid "Erro que o BIOS anotou"
+msgstr "BIOS 记录的错误"
+
+msgid "Erro que não se corrigiu"
+msgstr "未纠正的错误"
+
+msgid "grava também na memória (write-through)"
+msgstr "同时写入内存（直写）"
+
+msgid "grava depois na memória (write-back)"
+msgstr "稍后写入内存（回写）"
+
+msgid "SRAM síncrona"
+msgstr "同步 SRAM"
+
+msgid "SRAM assíncrona"
+msgstr "异步 SRAM"
+
+msgid "Código da última tela azul"
+msgstr "上次蓝屏代码"
+
+msgid "sem configuração"
+msgstr "未配置"
+
+msgid "o driver está estragado, ou falta memória"
+msgstr "驱动程序损坏，或内存不足"
+
+msgid "não sobrou interrupção, porta ou memória para ele"
+msgstr "没有剩余的中断、端口或内存可分给它"
+
+msgid "o Windows não sabe tudo o que ele ocupa"
+msgstr "Windows 不清楚它占用的全部资源"
+
+msgid "não está mais aí"
+msgstr "已不存在"
+
+msgid "o driver não carregou"
+msgstr "驱动程序未加载"
+
+msgid "ele mesmo avisou que falhou"
+msgstr "它自己报告了故障"
+
+msgid "com problema"
+msgstr "有问题"
+
+msgid "Modo mais rápido do disco"
+msgstr "磁盘最快模式"
+
+msgid "Modo que o Windows usa"
+msgstr "Windows 使用的模式"
+
+msgid "sem DMA: o processador carrega cada byte, e tudo fica lento"
+msgstr "无 DMA：处理器搬运每个字节，一切变慢"
+
+msgid "DMA na controladora"
+msgstr "控制器上的 DMA"
+
+msgid "este disco não conta em horas, e não diz em quê"
+msgstr "此磁盘不按小时计数，也未说明单位"
+
+msgid "Autoteste agora"
+msgstr "正在自检"
+
+msgid "falta {0}"
+msgstr "剩余 {0}"
+
+msgid "nada escondido"
+msgstr "没有隐藏区域"
+
+msgid "o disco tem mais setores do que mostra"
+msgstr "磁盘扇区数多于它显示的"
+
+msgid "não informada"
+msgstr "未提供"
+
+msgid "o NT 4 só conta depois do comando “diskperf -y” e de reiniciar"
+msgstr "NT 4 只有在执行“diskperf -y”并重新启动后才计数"
+
+msgid "porta {0}, barramento {1}, posição {2}, LUN {3}"
+msgstr "端口 {0}，总线 {1}，目标 {2}，LUN {3}"
+
+msgid "Sem resposta a tempo"
+msgstr "未及时回应"
+
+msgid "Erro da controladora"
+msgstr "控制器错误"
+
+msgid "Disco não estava pronto"
+msgstr "磁盘未就绪"
+
+msgid "Erro ao trocar memória com o disco"
+msgstr "与磁盘交换内存出错"
+
+msgid "Sistema de arquivos com defeito"
+msgstr "文件系统有缺陷"
+
+msgid "Erros anotados pelo Windows"
+msgstr "Windows 记录的错误"
+
+msgid "desde {0}, pelo número do disco, que muda quando se trocam os cabos"
+msgstr "自 {0} 起，按磁盘编号（换线缆后会变化）"
+
+msgid "Leitor sem nome"
+msgstr "无名称驱动器"
+
+msgid "Velocidade de leitura"
+msgstr "读取速度"
+
+msgid "Velocidade de gravação"
+msgstr "写入速度"
+
+msgid "{0}× em CD"
+msgstr "CD {0}×"
+
+msgid "agora, {0}"
+msgstr "当前 {0}"
+
+msgid "qualquer uma"
+msgstr "任意"
+
+msgid "nenhuma escolhida ainda"
+msgstr "尚未选择"
+
+msgid "trocas que restam: {0}"
+msgstr "剩余更改次数：{0}"
+
+msgid "Trabalha com"
+msgstr "支持的光盘"
+
+msgid "Dentro agora"
+msgstr "当前盘内"
+
+msgid "quantas vezes o processador passou de uma thread a outra"
+msgstr "处理器在线程间切换的次数"
+
+msgid "Chamadas ao sistema por segundo"
+msgstr "每秒系统调用"
+
+msgid "pedidos dos programas ao Windows"
+msgstr "程序向 Windows 发出的请求"
+
+msgid "Interrupções por segundo"
+msgstr "每秒中断"
+
+msgid "Threads à espera de um processador"
+msgstr "等待处理器的线程"
+
+msgid "sempre acima de zero, falta processador"
+msgstr "始终大于零说明处理器不够"
+
+msgid "de {0}; o pico foi {1}"
+msgstr "共 {0}；峰值 {1}"
+
+msgid "o pico foi {0}"
+msgstr "峰值 {0}"
+
+msgid "do Windows e dos drivers; pode ir para o disco"
+msgstr "Windows 和驱动程序的；可换出到磁盘"
+
+msgid "do Windows e dos drivers; fica sempre na RAM"
+msgstr "Windows 和驱动程序的；始终留在 RAM"
+
+msgid "Código do Windows na RAM"
+msgstr "RAM 中的 Windows 代码"
+
+msgid "Drivers na RAM"
+msgstr "RAM 中的驱动程序"
+
+msgid "Cache de arquivos"
+msgstr "文件缓存"
+
+msgid "Páginas lidas do disco por segundo"
+msgstr "每秒从磁盘读取的页"
+
+msgid "Páginas gravadas no disco por segundo"
+msgstr "每秒写入磁盘的页"
+
+msgid "Páginas descartadas por segundo"
+msgstr "每秒丢弃的页"
+
+msgid "quem mais tem: {0}, {1}"
+msgstr "占用最多：{0}，{1}"
+
+msgid "Recursos do sistema livres"
+msgstr "可用系统资源"
+
+msgid "Recursos de desenho (GDI) livres"
+msgstr "可用绘图资源 (GDI)"
+
+msgid "Recursos de janela (USER) livres"
+msgstr "可用窗口资源 (USER)"
+
+msgid "abaixo de 20 %, feche programas"
+msgstr "低于 20 % 时请关闭程序"
+
+msgid "Cada disco"
+msgstr "每个磁盘"
+
+msgid "a ventoinha entra aos {0}"
+msgstr "风扇在 {0} 启动"
+
+msgid "o processador é contido aos {0}"
+msgstr "处理器在 {0} 受限"
+
+msgid "número de série {0}"
+msgstr "序列号 {0}"
+
+msgid "fabricada em {0}"
+msgstr "生产日期 {0}"
+
+msgid "a bateria avisa em {0}"
+msgstr "电池在 {0} 时提醒"
+
+msgid "no fim: ligue na tomada"
+msgstr "即将耗尽：请接通电源"
+
+msgid "não recarregável"
+msgstr "不可充电"
+
+msgid "o que saiu da bateria desde que o programa abriu"
+msgstr "程序打开以来从电池消耗的量"
+
+msgid "Velocidade do rádio"
+msgstr "无线速率"
+
+msgid "OpenGL e DirectX"
+msgstr "OpenGL 和 DirectX"
+
+msgid "Ligada em"
+msgstr "连接于"
+
+msgid "Problema"
+msgstr "问题"
+
+msgid "Pontos por polegada"
+msgstr "每英寸点数"
+
+msgid "o tamanho das letras do Windows; 96 é o comum"
+msgstr "Windows 文字大小；通常为 96"
+
+msgid "Tela {0}"
+msgstr "屏幕 {0}"
+
+msgid "Telas"
+msgstr "屏幕"
+
+msgid "Placa de vídeo"
+msgstr "显卡"
+
+msgid "Modos de fábrica"
+msgstr "出厂模式"
+
+msgid "espera"
+msgstr "待机"
+
+msgid "suspensão"
+msgstr "挂起"
+
+msgid "Economia de energia (DPMS)"
+msgstr "节能 (DPMS)"
+
+msgid "o Windows não guardou"
+msgstr "Windows 未保存"
+
+msgid "um monitor antigo, ou um cabo sem o fio dela"
+msgstr "老式显示器，或缺少相应导线的线缆"
+
+msgid "No Windows"
+msgstr "在 Windows 中"
+
+msgid "Resolução máxima do driver"
+msgstr "驱动程序最大分辨率"
+
+msgid "perguntando à placa…"
+msgstr "正在询问显卡…"
+
+msgid "sem resposta"
+msgstr "没有回应"
+
+msgid "Aceleração pela placa"
+msgstr "由显卡加速"
+
+msgid "Memória para o DirectDraw"
+msgstr "DirectDraw 可用内存"
+
+msgid "{0} livres"
+msgstr "可用 {0}"
+
+msgid "a placa não acelera nada em 3D"
+msgstr "显卡不加速任何 3D"
+
+msgid "a placa calcula também a geometria e a luz"
+msgstr "显卡还计算几何和光照"
+
+msgid "a geometria fica com o processador"
+msgstr "几何由处理器处理"
+
+msgid "Texturas de uma vez"
+msgstr "一次可用纹理数"
+
+msgid "Aceleração parcial, pelo driver do Windows (MCD)"
+msgstr "通过 Windows 驱动程序 (MCD) 部分加速"
+
+msgid "sem aceleração: quem desenha é o processador"
+msgstr "无加速：由处理器绘图"
+
+msgid "Quem desenha o OpenGL"
+msgstr "OpenGL 渲染器"
+
+msgid "Extensões do OpenGL"
+msgstr "OpenGL 扩展"
+
+msgid "textura de até {0} pontos de lado; profundidade de {1} bits"
+msgstr "纹理每边最多 {0} 像素；深度 {1} 位"
+
+msgid "a placa aceita até {0}"
+msgstr "显卡最高支持 {0}"
+
+msgid "nenhuma placa AGP respondeu"
+msgstr "没有 AGP 显卡回应"
+
+msgid "só com a opção de ler o chip de sensores da placa-mãe"
+msgstr "仅在启用读取主板传感器芯片的选项时"
+
+msgid "Portas, modem e controle de jogo"
+msgstr "端口、调制解调器和游戏控制器"
+
+msgid "porta para um instrumento"
+msgstr "乐器端口"
+
+msgid "sintetizador de onda quadrada"
+msgstr "方波合成器"
+
+msgid "sintetizador FM"
+msgstr "FM 合成器"
+
+msgid "redireciona para outro"
+msgstr "转发到其他设备"
+
+msgid "sintetizador FM (OPL)"
+msgstr "FM 合成器 (OPL)"
+
+msgid "tabela de ondas na placa"
+msgstr "板载波表"
+
+msgid "tabela de ondas por programa"
+msgstr "软件波表"
+
+msgid "sintetizador"
+msgstr "合成器"
+
+msgid "{0} vozes ao mesmo tempo"
+msgstr "同时 {0} 个声部"
+
+msgid "Toca som"
+msgstr "播放声音"
+
+msgid "Grava som"
+msgstr "录制声音"
+
+msgid "Toca MIDI"
+msgstr "播放 MIDI"
+
+msgid "Recebe MIDI"
+msgstr "接收 MIDI"
+
+msgid "Mixer"
+msgstr "混音器"
+
+msgid "Som"
+msgstr "声音"
+
+msgid "porta serial"
+msgstr "串行端口"
+
+msgid "porta paralela"
+msgstr "并行端口"
+
+msgid "até {0} na linha e {1} com o computador"
+msgstr "线路上最高 {0}，与计算机间 {1}"
+
+msgid "Modem em {0}"
+msgstr "{0} 上的调制解调器"
+
+msgid "Controle"
+msgstr "控制器"
+
+msgid "nenhum ligado"
+msgstr "未连接"
+
+msgid "{0} eixos e {1} botões"
+msgstr "{0} 个轴和 {1} 个按钮"
+
+msgid "com direcional"
+msgstr "带方向键"
+
+msgid "sem driver"
+msgstr "无驱动程序"
+
+msgid "Pixel shader"
+msgstr "像素着色器"
+
+msgid "Vertex shader"
+msgstr "顶点着色器"
+
+msgid "SRAM pipeline burst"
+msgstr "流水线突发 SRAM"
+
+msgid "Tela {0} (a principal)"
+msgstr "屏幕 {0}（主屏幕）"
+
+msgid "copia"
+msgstr "复制"
+
+msgid "estica"
+msgstr "拉伸"
+
+msgid "sobrepõe vídeo"
+msgstr "视频叠加"
+
+msgid "cor transparente"
+msgstr "透明色"
+
+msgid "preenche"
+msgstr "填充"
+
+msgid "Diferente do normal"
+msgstr "与常规不同"
+
+msgid "última: {0}, código {1}"
+msgstr "上次：{0}，代码 {1}"
+
+msgid "dias {0}"
+msgstr "{0} 日"
+
+msgid "Avisados a cada logon — Winlogon\\Notify"
+msgstr "每次登录时通知 — Winlogon\\Notify"
+
+msgid "Protetor de tela"
+msgstr "屏幕保护程序"
+
+msgid "O que abre cada tipo de programa"
+msgstr "各类程序的打开方式"
+
+msgid "durou {0} · código de saída {1}"
+msgstr "持续 {0} · 退出代码 {1}"
+
+msgid "Copiar"
+msgstr "复制"
+
+msgid "Modificado em"
+msgstr "修改时间"
+
+msgid "dono"
+msgstr "所有者"
+
+msgid "só para negar"
+msgstr "仅用于拒绝"
+
+msgid "Grupo {0}"
+msgstr "组 {0}"
+
+msgid "pronta, esperando a vez"
+msgstr "就绪，等待轮到它"
+
+msgid "executando"
+msgstr "运行中"
+
+msgid "terminada"
+msgstr "已结束"
+
+msgid "suspensa"
+msgstr "已挂起"
+
+msgid "parada por um tempo marcado"
+msgstr "定时暂停中"
+
+msgid "esperando uma fila"
+msgstr "等待队列"
+
+msgid "esperando outro processo"
+msgstr "等待另一进程"
+
+msgid "esperando a pessoa ou um evento"
+msgstr "等待用户或事件"
+
+msgid "esperando"
+msgstr "等待中"
+
+msgid "voltando do disco"
+msgstr "正从磁盘换回"
+
+msgid "prioridade {0} (base {1})"
+msgstr "优先级 {0}（基本 {1}）"
+
+msgid "CPU: {0}"
+msgstr "CPU：{0}"
+
+msgid "{0} trocas de contexto"
+msgstr "{0} 次上下文切换"
+
+msgid "desde {0}"
+msgstr "自 {0} 起"
+
+msgid "Processos abertos por ele"
+msgstr "它启动的进程"
+
+msgid "Partida do Windows"
+msgstr "Windows 启动"
+
+msgid "normal"
+msgstr "正常"
+
+msgid "modo seguro, com rede"
+msgstr "带网络的安全模式"
+
+msgid "modo seguro"
+msgstr "安全模式"
+
+msgid "Opções de partida"
+msgstr "启动选项"
+
+msgid "uma atualização do Windows pede"
+msgstr "Windows 更新要求"
+
+msgid "{0} arquivos a trocar na próxima partida"
+msgstr "下次启动时要替换 {0} 个文件"
+
+msgid "{0} em uso de {1}"
+msgstr "已用 {0}，共 {1}"
+
+msgid "tamanho escolhido pelo Windows"
+msgstr "大小由 Windows 选择"
+
+msgid "Arquivo de paginação configurado"
+msgstr "配置的页面文件"
+
+msgid "Página de código {0}"
+msgstr "代码页 {0}"
+
+msgid "horário de verão"
+msgstr "夏令时"
+
+msgid "Internet temporária"
+msgstr "Internet 临时文件"
+
+msgid "Atualizações instaladas"
+msgstr "已安装的更新"
+
+msgid "Fontes e bibliotecas"
+msgstr "字体和库"
+
+msgid "reiniciar o serviço"
+msgstr "重新启动服务"
+
+msgid "reiniciar o computador"
+msgstr "重新启动计算机"
+
+msgid "executar {0}"
+msgstr "运行 {0}"
+
+msgid "Parado com erro"
+msgstr "因错误停止"
+
+msgid "{0}, do próprio serviço"
+msgstr "{0}，服务自身的代码"
+
+msgid "segue sem avisar"
+msgstr "不提示继续"
+
+msgid "avisa e segue"
+msgstr "提示后继续"
+
+msgid "tenta a última configuração boa"
+msgstr "尝试最后一次正确的配置"
+
+msgid "tenta a última configuração boa; depois, tela azul"
+msgstr "尝试最后一次正确的配置；之后蓝屏"
+
+msgid "{0}, a última em {1}"
+msgstr "{0}，最近一次 {1}"
+
+msgid "Controlando outra sessão"
+msgstr "正在控制另一会话"
+
+msgid "Esperando conexão"
+msgstr "等待连接"
+
+msgid "Reiniciando"
+msgstr "正在重置"
+
+msgid "ocioso há {0}"
+msgstr "已空闲 {0}"
+
+msgid "neste computador"
+msgstr "本机"
+
+msgid "pela Área de trabalho remota"
+msgstr "通过远程桌面"
+
+msgid "Bloqueada por senhas erradas"
+msgstr "已锁定"
+
+msgid "convidado"
+msgstr "来宾"
+
+msgid "nunca entrou"
+msgstr "从未登录"
+
+msgid "não exige senha"
+msgstr "无需密码"
+
+msgid "senha trocada há {0}"
+msgstr "{0} 前更改过密码"
+
+msgid "{0} senhas erradas"
+msgstr "{0} 次密码错误"
+
+msgid "sem membros"
+msgstr "无成员"
+
+msgid "Pastas de cada usuário"
+msgstr "各用户的文件夹"
+
+msgid "obrigatória"
+msgstr "强制"
+
+msgid "temporária"
+msgstr "临时"
+
+msgid "usada pela última vez em {0}"
+msgstr "上次使用于 {0}"
+
+msgid "Entrada e senhas"
+msgstr "登录和密码"
+
+msgid "entra como {0}, com a senha gravada em texto no registro"
+msgstr "以 {0} 身份登录，密码以文本保存在注册表中"
+
+msgid "nenhum: a senha pode ficar em branco"
+msgstr "无：密码可以为空"
+
+msgid "A senha vence em"
+msgstr "密码过期时间"
+
+msgid "Senhas antigas que não se repetem"
+msgstr "不可重复使用的旧密码"
+
+msgid "depois de {0} senhas erradas em {1}, por {2}"
+msgstr "在 {1} 内输错密码 {0} 次后，持续 {2}"
+
+msgid "A conta é bloqueada"
+msgstr "帐户被锁定"
+
+msgid "Usos"
+msgstr "使用数"
+
+msgid "Código de saída"
+msgstr "退出代码"
+
+msgid "Dependentes"
+msgstr "依赖项"
+
+msgid "Se não iniciar"
+msgstr "若未启动"
+
+msgid "Configuração mudada em"
+msgstr "配置更改时间"
+
+msgid "Tamanho e posição"
+msgstr "大小和位置"
+
+msgid "Texto"
+msgstr "文本"
+
+msgid "maximizada"
+msgstr "已最大化"
+
+msgid "sempre à frente"
+msgstr "总在最前"
+
+msgid "de ferramentas"
+msgstr "工具窗口"
+
+msgid "deixa passar os cliques"
+msgstr "点击穿透"
+
+msgid "opacidade de {0}%"
+msgstr "不透明度 {0}%"
+
+msgid "Unidade {0} conectada"
+msgstr "驱动器 {0} 已连接"
+
+msgid "Unidade {0} removida"
+msgstr "驱动器 {0} 已移除"
+
+msgid "na tomada"
+msgstr "接通电源"
+
+msgid "na bateria"
+msgstr "使用电池"
+
+msgid "Anotar no Histórico as conexões que abrem e fecham"
+msgstr "将打开和关闭的连接记录到历史记录"
+
+msgid "Detalhes…"
+msgstr "详细信息…"
+
+msgid "Firewall"
+msgstr "防火墙"
+
+msgid "nenhum informado ao Windows"
+msgstr "没有向 Windows 登记的"
+
+msgid "Desligadas"
+msgstr "已关闭"
+
+msgid "Avisam antes de baixar"
+msgstr "下载前通知"
+
+msgid "Baixam sozinhas e avisam antes de instalar"
+msgstr "自动下载，安装前通知"
+
+msgid "Baixam e instalam sozinhas"
+msgstr "自动下载并安装"
+
+msgid "última instalação: {0} (UTC)"
+msgstr "上次安装：{0} (UTC)"
+
+msgid "pausada"
+msgstr "已暂停"
+
+msgid "papel preso"
+msgstr "卡纸"
+
+msgid "sem papel"
+msgstr "缺纸"
+
+msgid "sem conexão"
+msgstr "脱机"
+
+msgid "imprimindo"
+msgstr "正在打印"
+
+msgid "saída cheia"
+msgstr "出纸盒已满"
+
+msgid "toner no fim"
+msgstr "墨粉不足"
+
+msgid "sem toner"
+msgstr "墨粉用尽"
+
+msgid "pede atenção"
+msgstr "需要注意"
+
+msgid "tampa aberta"
+msgstr "机盖打开"
+
+msgid "compartilhada como {0}"
+msgstr "以 {0} 共享"
+
+msgid "documentos na fila: {0}"
+msgstr "队列中的文档：{0}"
+
+msgid "Programas que travaram ou caíram"
+msgstr "卡死或崩溃的程序"
+
+msgid "no módulo {0} {1}"
+msgstr "在模块 {0} {1} 中"
+
+msgid "Partidas e desligamentos"
+msgstr "启动和关机"
+
+msgid "Windows iniciado"
+msgstr "Windows 已启动"
+
+msgid "Windows encerrado"
+msgstr "Windows 已关闭"
+
+msgid "ainda respondia às {0} de {1}"
+msgstr "在 {1} {0} 时仍有响应"
+
+msgid "Desligamento pedido"
+msgstr "已请求关机"
+
+msgid "Erro"
+msgstr "错误"
+
+msgid "Também lê a velocidade do AGP."
+msgstr "还会读取 AGP 的速度。"

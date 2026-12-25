@@ -110,6 +110,7 @@ fn nuvoton(id: u16) -> Option<(&'static str, Family, bool)> {
         0xD420 => ("Nuvoton NCT6796D", &NCT6779, 7, true),
         0xD450 => ("Nuvoton NCT6797D", &NCT6779, 7, true),
         0xD428 => ("Nuvoton NCT6798D", &NCT6798, 7, true),
+        0xD800 if id & 7 == 6 => ("Nuvoton NCT6701D", &NCT6799, 7, true),
         0xD800 => ("Nuvoton NCT6799D", &NCT6799, 7, true),
         0xC730 => return Some(("Nuvoton NCT6683D", Family::Controller, false)),
         0xD440 => return Some(("Nuvoton NCT6686D", Family::Controller, false)),

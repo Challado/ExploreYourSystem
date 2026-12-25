@@ -68,6 +68,47 @@ impl Ata {
         (self.bit(87, 8) && self.word(108) >> 12 == 5).then(|| line("Identificador único (WWN)", (108..112).map(|i| format!("{:04X}", self.word(i))).collect::<String>(), ""))
     }
 
+    /// O setor que o disco usa nas contas dele, em bytes.
+    pub fn sector(&self) -> u64 {
+        let own = (self.word(117) as u64 | (self.word(118) as u64) << 16) * 2;
+        if self.word(106) >> 14 == 1 && self.bit(106, 12) && own >= 512 { own } else { 512 }
+    }
+
+    /// Guarda os registros que se leem pelo comando novo?
+    pub fn keeps_logs(&self) -> bool {
+        self.word(84) >> 14 == 1 && self.bit(84, 5)
+    }
+
+    /// Como perguntar o último setor de verdade, com a área oculta e tudo. `None` se o disco
+    /// não sabe esconder setores.
+    pub fn asks_native(&self) -> Option<crate::sensors::Command> {
+        let wide = self.bit(83, 10);
+        match () {
+            () if self.bit(119, 8) => Some([0, 0, 0, 0, 0, 0x40, 0x78]),
+            () if !self.bit(82, 10) => None,
+            () if wide => Some([0, 0, 0, 0, 0, 0x40, 0x27]),
+            () => Some([0, 0, 0, 0, 0, 0x40, 0xF8]),
+        }
+    }
+
+    /// Os setores que o disco mostra ao computador.
+    fn shown(&self) -> u64 {
+        let long = (0..4).fold(0, |sum, i| sum | (self.word(100 + i) as u64) << (16 * i));
+        let short = self.word(60) as u64 | (self.word(61) as u64) << 16;
+        if self.bit(83, 10) && long > 0 { long } else { short }
+    }
+
+    /// O que fica fora da vista do computador. `last`: o último setor de verdade.
+    pub fn hidden(&self, last: u64) -> Option<Line> {
+        let (all, shown) = (last.checked_add(1)?, self.shown());
+        // Resposta que não combina com o tamanho do disco não vale.
+        if shown == 0 || all < shown || all / 4 > shown {
+            return None;
+        }
+        let size = (all - shown) * self.sector();
+        Some(line("Setores escondidos (HPA)", if size == 0 { "nenhum".to_string() } else { amount(size as f64) }, if size == 0 { "" } else { "o disco mostra ao computador menos do que tem: recuperação do fabricante ou sobra de outra ferramenta" }))
+    }
+
     /// Responde ao SCT, que guarda as temperaturas extremas?
     pub fn tracks_heat(&self) -> bool {
         self.bit(206, 0)
@@ -75,19 +116,7 @@ impl Ata {
 
     /// O tamanho físico: 3,5 polegadas, M.2…
     fn form(&self) -> &'static str {
-        match self.word(168) & 0xF {
-            _ if !self.valid(168) => "",
-            1 => "5,25 polegadas",
-            2 => "3,5 polegadas",
-            3 => "2,5 polegadas",
-            4 => "1,8 polegada",
-            5 => "menor que 1,8 polegada",
-            6 => "mSATA",
-            7 => "M.2",
-            8 => "MicroSSD",
-            9 => "CFast",
-            _ => "",
-        }
+        if self.valid(168) { form(self.word(168) as u8) } else { "" }
     }
 
     pub fn body(&self) -> Vec<Line> {
@@ -185,6 +214,21 @@ impl Ata {
                 () => "Sem senha",
             };
             out.push(line("Senha do disco", value, detail.join(" · ")));
+            if self.bit(128, 0) {
+                // O número da senha mestra, não a senha: FFFE é o que sai da fábrica.
+                if self.valid(92) {
+                    let level = if self.bit(128, 8) { "nível máximo: sem a senha, só apagando tudo" } else { "nível alto: a mestra também abre" };
+                    out.push(line("Senha mestra", if self.word(92) == 0xFFFE { "A da fábrica" } else { "Trocada" }, level));
+                }
+                for (name, word) in [("Duração do apagamento seguro", 89), ("Duração do apagamento reforçado", 90)] {
+                    // Em pares de minutos; o bit de cima diz qual dos dois formatos é.
+                    let raw = self.word(word);
+                    let pairs = if raw & 0x8000 != 0 { raw & 0x7FFF } else { raw & 0xFF };
+                    if self.valid(word) && pairs > 0 && (word == 89 || self.bit(128, 5)) {
+                        out.push(line(name, minutes(pairs as u64 * 2), "estimativa do próprio disco"));
+                    }
+                }
+            }
         }
         if self.bit(119, 7) {
             out.push(line("Estados de energia (EPC)", if self.word(120) & 0x80 != 0 { "Ligado" } else { "Desligado" }, "o disco para por partes: cabeças, rotação, motor"));
@@ -208,21 +252,56 @@ impl Ata {
             out.push(self.switch("Proteção contra queda", (119, 5), 120, ""));
         }
         if self.valid(69) && self.word(69) & 3 != 0 {
-            out.push(line("Gravação em faixas (SMR)", "Sim", "trilhas sobrepostas: gravar por cima do que já existe é mais lento"));
+            let who = if self.word(69) & 3 == 1 { "trilhas sobrepostas, em zonas que o sistema pode administrar" } else { "trilhas sobrepostas: gravar por cima do que já existe é mais lento" };
+            out.push(line("Gravação em faixas (SMR)", "Sim", who));
         }
         out
     }
 }
 
-/// As estatísticas que a norma ATA padroniza (registro 4): oito páginas.
-pub fn ata_statistics(log: &[u8]) -> Vec<Line> {
-    let value = |page: usize, at: usize, size: u32| {
-        let page_at = page * 512;
-        let known = log.get(page_at + 2) == Some(&(page as u8)) && u16_at(log, page_at) == 1;
-        let raw = u64_at(log, page_at + at);
-        // No byte de cima: existe (bit 7) e vale (bit 6).
-        (known && raw >> 62 == 3).then_some(raw & (u64::MAX >> (64 - size)))
-    };
+/// O tamanho físico, pelo número que as normas ATA e SCSI dão a cada um.
+fn form(code: u8) -> &'static str {
+    match code & 0xF {
+        1 => "5,25 polegadas",
+        2 => "3,5 polegadas",
+        3 => "2,5 polegadas",
+        4 => "1,8 polegada",
+        5 => "menor que 1,8 polegada",
+        6 => "mSATA",
+        7 => "M.2",
+        8 => "MicroSSD",
+        9 => "CFast",
+        _ => "",
+    }
+}
+
+/// A rotação e o tamanho físico de um SAS (página B1), que já conferiu ser ela.
+pub fn scsi_body(d: &[u8]) -> Vec<Line> {
+    let rpm = d.get(4..6).map_or(0, |b| u16::from_be_bytes([b[0], b[1]]));
+    let mut out = Vec::new();
+    if (0x0401..0xFFFF).contains(&rpm) {
+        out.push(line("Rotação", format!("{} rpm", thousands(rpm as u64)), ""));
+    }
+    // Só os cinco primeiros são da norma SCSI.
+    if let Some(code) = d.get(7).map(|b| b & 0xF).filter(|code| (1..=5).contains(code)) {
+        out.push(line("Formato físico", form(code), ""));
+    }
+    out
+}
+
+/// Um número das estatísticas, se o disco diz que ele existe e vale.
+fn statistic(log: &[u8], page: usize, at: usize, size: u32) -> Option<u64> {
+    let page_at = page * 512;
+    let known = log.get(page_at + 2) == Some(&(page as u8)) && u16_at(log, page_at) == 1;
+    let raw = u64_at(log, page_at + at);
+    // No byte de cima: existe (bit 7) e vale (bit 6).
+    (known && raw >> 62 == 3).then_some(raw & (u64::MAX >> (64 - size)))
+}
+
+/// As estatísticas que a norma ATA padroniza (registro 4): oito páginas. `sector`: o
+/// tamanho dos setores em que o disco conta.
+pub fn ata_statistics(log: &[u8], sector: u64) -> Vec<Line> {
+    let value = |page: usize, at: usize, size: u32| statistic(log, page, at, size);
     let mut out = Vec::new();
     let mut add = |name: &str, found: Option<String>, detail: &str| out.extend(found.map(|text| line(name, text, detail)));
     let count = |page, at, size| value(page, at, size).map(thousands);
@@ -230,25 +309,40 @@ pub fn ata_statistics(log: &[u8]) -> Vec<Line> {
     add("Vida útil usada", value(7, 8, 8).map(|used| format!("{used} %")), "estimativa do fabricante; pode passar de 100 %");
     add("Tempo ligado", value(1, 16, 32).map(hours), "");
     add("Vezes ligado", count(1, 8, 32), "");
-    // Em setores lógicos, que quase sempre são de 512 bytes: por isso a contagem.
-    add("Setores gravados", count(1, 24, 48), "");
-    add("Setores lidos", count(1, 40, 48), "");
+    let total = |at| value(1, at, 48).map(|sectors| amount(sectors as f64 * sector as f64));
+    add("Total gravado", total(24), "");
+    add("Total lido", total(40), "");
     add("Comandos de gravação", count(1, 32, 48), "");
     add("Comandos de leitura", count(1, 48, 48), "");
+    add("Setores com erro pendente", count(1, 64, 32), "o disco tenta de novo ou os troca na próxima gravação");
+    add("Esforço comparado ao previsto", value(1, 72, 16).map(|used| format!("{used} %")), "100 % é o uso para o qual o fabricante o projetou");
+    add("Quedas livres percebidas", count(2, 8, 32), "");
+    add("Impactos acima do limite", count(2, 16, 32), "");
     add("Tempo girando", value(3, 8, 32).map(hours), "");
     add("Horas de cabeça em uso", value(3, 16, 32).map(hours), "");
     add("Recolhimentos da cabeça", count(3, 24, 32), "");
     add("Setores realocados", count(3, 32, 32), "");
     add("Novas tentativas de leitura", count(3, 40, 32), "");
     add("Falhas ao começar a girar", count(3, 48, 32), "");
+    add("Setores candidatos a realocação", count(3, 56, 32), "");
+    add("Recolhimentos de emergência", count(3, 64, 32), "a cabeça saiu às pressas: queda ou falta de energia");
     add("Erros não corrigíveis", count(4, 8, 32), "");
+    add("Reinícios no meio de um comando", count(4, 16, 32), "");
+    add("Temperatura média, curto prazo", heat(16), "");
+    add("Temperatura média, longo prazo", heat(24), "");
     add("Temperatura mais alta", heat(32), "desde novo");
     add("Temperatura mais baixa", heat(40), "desde novo");
     add("Máxima de operação", heat(88), "o que o fabricante especifica");
     add("Mínima de operação", heat(104), "o que o fabricante especifica");
+    add("Maior média de curto prazo", heat(48), "desde novo");
+    add("Menor média de curto prazo", heat(56), "desde novo");
+    add("Maior média de longo prazo", heat(64), "desde novo");
+    add("Menor média de longo prazo", heat(72), "desde novo");
     add("Tempo acima do especificado", value(5, 80, 32).map(minutes), "");
+    add("Tempo abaixo do especificado", value(5, 96, 32).map(minutes), "");
     add("Erros no cabo (CRC)", count(6, 24, 32), "");
     add("Reinícios da conexão", count(6, 8, 32), "");
+    add("Quedas da conexão percebidas", count(6, 16, 32), "cabo solto, energia ou a economia da conexão");
     out
 }
 
@@ -298,12 +392,17 @@ pub fn ata_errors(page: &[u8]) -> Vec<Line> {
 
 /// Quanto dura cada autoteste, na página de valores do SMART.
 pub fn ata_test_times(page: &[u8]) -> Vec<Line> {
-    if !smart_page_valid(page) || page[367] & 0x10 == 0 {
+    if !smart_page_valid(page) {
         return Vec::new();
+    }
+    // Um correndo agora: quanto falta, em dezenas por cento.
+    let running = (page[363] >> 4 == 0xF).then(|| line("Autoteste", "Em andamento", format!("faltam {} %", (page[363] & 0xF) as u32 * 10)));
+    if page[367] & 0x10 == 0 {
+        return running.into_iter().collect();
     }
     let long = if page[373] == 0xFF { u16_at(page, 375) } else { page[373] as u16 };
     let list = [("Duração do autoteste curto", page[372] as u16), ("Duração do autoteste completo", long), ("Duração do autoteste de transporte", page[374] as u16)];
-    list.into_iter().filter(|(_, m)| !matches!(m, 0 | 0xFFFF)).map(|(name, m)| line(name, minutes(m as u64), "")).collect()
+    running.into_iter().chain(list.into_iter().filter(|(_, m)| !matches!(m, 0 | 0xFFFF)).map(|(name, m)| line(name, minutes(m as u64), ""))).collect()
 }
 
 const PASSED: &str = "Sem erros";
@@ -455,7 +554,19 @@ impl Nvme {
             if u32_at(d, 4) != 0 || u32_at(d, 8) != 0 {
                 detail.push(format!("entra em {} µs, sai em {} µs", micros(4), micros(8)));
             }
-            let text = if watts == 0.0 { "consumo não informado".to_string() } else { format!("até {} W", if watts < 1.0 { format!("{watts:.3}") } else { format!("{watts:.2}") }.replace('.', ",")) };
+            let plain = |watts: f64| if watts < 1.0 { format!("{watts:.3}") } else { format!("{watts:.2}") }.replace('.', ",");
+            // O consumo medido parado e sob carga; a escala de cada um vem no byte de cima.
+            let measured = |at: usize| {
+                let scale = match d[at + 2] >> 6 {
+                    1 => 1e-4,
+                    2 => 1e-2,
+                    _ => return None,
+                };
+                Some(u16_at(d, at) as f64 * scale).filter(|watts| *watts > 0.0).map(plain)
+            };
+            detail.extend(measured(16).map(|watts| format!("parado, {watts} W")));
+            detail.extend(measured(20).map(|watts| format!("sob carga, {watts} W")));
+            let text = if watts == 0.0 { "consumo não informado".to_string() } else { format!("até {} W", plain(watts)) };
             out.push(line(format!("Estado de energia {state}"), text, detail.join(" · ")));
         }
         out
@@ -584,7 +695,17 @@ pub fn nvme_selftests(page: &[u8]) -> Vec<Line> {
             1..=4 | 8 | 9 => "Interrompido",
             _ => "Sem resultado",
         };
-        out.push(line(format!("Autoteste {}: {kind}", order + 1), result, format!("com {} h de uso", thousands(u64_at(entry, 4)))));
+        let mut detail = vec![format!("com {} h de uso", thousands(u64_at(entry, 4)))];
+        if matches!(entry[0] & 0xF, 5..=7) {
+            if entry[1] != 0 {
+                detail.push(format!("na etapa {}", entry[1]));
+            }
+            // Só vale o que o próprio registro marca como preenchido.
+            if entry[2] & 2 != 0 {
+                detail.push(format!("setor {}", thousands(u64_at(entry, 16))));
+            }
+        }
+        out.push(line(format!("Autoteste {}: {kind}", order + 1), result, detail.join(" · ")));
     }
     if out.is_empty() {
         out.push(line("Autotestes", "nenhum até agora", ""));
@@ -600,6 +721,8 @@ pub struct Partition {
     pub start: u64,
     pub length: u64,
     pub kind: String,
+    /// O identificador dela na GPT; "" na MBR.
+    pub id: String,
     /// O nome gravado na tabela, os atributos, o código do tipo.
     pub notes: Vec<String>,
 }
@@ -701,7 +824,8 @@ pub fn layout(d: &[u8]) -> Layout {
                 mbr_kind(p[32])
             };
             notes.retain(|note| !note.is_empty());
-            Partition { number: u32_at(p, 24), start: u64_at(p, 8), length: u64_at(p, 16), kind: kind.to_string(), notes }
+            let id = if u32_at(p, 0) == 1 { format!("{:?}", guid_at(p, 48)) } else { String::new() };
+            Partition { id, number: u32_at(p, 24), start: u64_at(p, 8), length: u64_at(p, 16), kind: kind.to_string(), notes }
         })
         .collect::<Vec<_>>();
     Layout { style, id, partitions }
@@ -760,6 +884,28 @@ mod tests {
     }
 
     #[test]
+    fn corpo_de_um_sas() {
+        let lines = scsi_body(&[0, 0xB1, 0, 0x3C, 0x2A, 0x30, 0, 3]);
+        assert_eq!([value(&lines, "Rotação"), value(&lines, "Formato físico")], ["10.800 rpm", "2,5 polegadas"]);
+        assert!(scsi_body(&[]).is_empty() && scsi_body(&[0, 0xB1, 0, 0x3C, 0, 1, 0, 0]).is_empty());
+    }
+
+    #[test]
+    fn area_oculta_e_senha() {
+        // 48 bits, 2.000.000 setores à vista; a senha existe e a mestra é a da fábrica.
+        let ata = Ata::new(words(&[(0, 0x40), (82, 0x0400), (83, 0x4400), (89, 60), (90, 0x8000 | 90), (92, 0xFFFE), (100, 0x8480), (101, 0x1E), (128, 0x21)])).unwrap();
+        assert_eq!(ata.asks_native().unwrap()[6], 0x27);
+        assert_eq!([ata.hidden(1_999_999).unwrap().value, ata.hidden(2_999_999).unwrap().value], ["nenhum", "512 MB"]);
+        // Menos do que mostra, ou um absurdo: não vale.
+        assert!(ata.hidden(99).is_none() && ata.hidden(u64::MAX).is_none() && ata.hidden(1 << 40).is_none());
+        let features = ata.features();
+        assert_eq!([value(&features, "Senha mestra"), value(&features, "Duração do apagamento seguro"), value(&features, "Duração do apagamento reforçado")], ["A da fábrica", "2 h", "3 h"]);
+        let old = Ata::new(words(&[(0, 0x40), (60, 1000), (106, 0x5000), (117, 2048), (119, 0x4000)])).unwrap();
+        assert!(old.asks_native().is_none() && old.sector() == 4096 && ata.sector() == 512);
+        assert_eq!(Ata::new(words(&[(0, 0x40), (119, 0x4100)])).unwrap().asks_native().unwrap()[6], 0x78);
+    }
+
+    #[test]
     fn registros_de_erros_e_calor() {
         let seal = |mut page: Vec<u8>| {
             page[511] = 0;
@@ -790,7 +936,9 @@ mod tests {
         let mut page = vec![0u8; 512];
         (page[367], page[372], page[373]) = (0x10, 2, 0xFF);
         put(&mut page, 375, &600u16.to_le_bytes());
+        page[363] = 0xF3;
         let times = ata_test_times(&seal(page));
+        assert_eq!((times[0].item.as_str(), times[0].detail.as_str()), ("Autoteste", "faltam 30 %"));
         assert_eq!([value(&times, "Duração do autoteste curto"), value(&times, "Duração do autoteste completo"), value(&times, "Duração do autoteste de transporte")], ["2 min", "10 h", "(nada)"]);
 
         let mut log = vec![0u8; 256];
@@ -829,6 +977,9 @@ mod tests {
         page[2083] = 3;
         page[2084..2088].copy_from_slice(&2000u32.to_le_bytes());
         page[2088..2092].copy_from_slice(&1200u32.to_le_bytes());
+        // Medidos: 45 centésimos de watt parado e 6 W trabalhando.
+        page[2064..2067].copy_from_slice(&[45, 0, 0x80]);
+        page[2068..2071].copy_from_slice(&[0x58, 2, 0x80]);
         page[4..13].copy_from_slice(b"S6B0NL0W1");
         let nvme = Nvme::new(page).unwrap();
         assert_eq!(nvme.serial(), "S6B0NL0W1");
@@ -838,6 +989,7 @@ mod tests {
         let power = nvme.power();
         assert_eq!([value(&power, "Temperatura de alerta"), value(&power, "Temperatura crítica")], ["82 °C", "(nada)"]);
         assert_eq!([value(&power, "Estado de energia 0"), value(&power, "Estado de energia 1")], ["até 8,25 W", "até 0,005 W"]);
+        assert!(power[power.len() - 2].detail.ends_with("parado, 0,450 W · sob carga, 6,00 W"), "{power:?}");
         assert!(power.last().unwrap().detail.ends_with("entra em 2.000 µs, sai em 1.200 µs"));
         assert!(Nvme::new(vec![0; 4096]).is_none());
     }
@@ -877,6 +1029,10 @@ mod tests {
         log[4] = 0x20;
         log[8] = 100;
         assert_eq!((nvme_selftests(&log)[0].item.as_str(), nvme_selftests(&log)[0].detail.as_str()), ("Autoteste 1: Completo", "com 100 h de uso"));
+        // O que falhou diz onde, quando sabe.
+        (log[4], log[5], log[6]) = (0x27, 3, 2);
+        log[20..24].copy_from_slice(&5000u32.to_le_bytes());
+        assert_eq!(nvme_selftests(&log)[0].detail, "com 100 h de uso · na etapa 3 · setor 5.000");
     }
 
     #[test]
@@ -891,9 +1047,14 @@ mod tests {
         put(5, 40, 0xC0 << 56 | 0xFB);
         // Existe mas ainda não vale.
         put(1, 16, 0x80 << 56 | 99);
-        let lines = ata_statistics(&log);
+        put(1, 24, 0xC0 << 56 | 2_000_000_000);
+        put(1, 72, 0xC0 << 56 | 40);
+        put(3, 64, 0xC0 << 56 | 2);
+        assert_eq!([value(&ata_statistics(&log, 512), "Total gravado"), value(&ata_statistics(&log, 4096), "Total gravado")], ["1,02 TB", "8,19 TB"]);
+        let lines = ata_statistics(&log, 512);
+        assert_eq!([value(&lines, "Esforço comparado ao previsto"), value(&lines, "Recolhimentos de emergência")], ["40 %", "2"]);
         assert_eq!([value(&lines, "Vida útil usada"), value(&lines, "Temperatura mais baixa"), value(&lines, "Tempo ligado")], ["12 %", "-5 °C", "(nada)"]);
-        assert!(ata_statistics(&[]).is_empty());
+        assert!(ata_statistics(&[], 512).is_empty());
     }
 
     #[test]

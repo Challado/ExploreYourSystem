@@ -60,12 +60,15 @@ const ID_HISTORY_PROCESSES: usize = 116;
 const ID_HISTORY_SYSTEM: usize = 117;
 const ID_HISTORY_LIMIT: usize = 118;
 const ID_HISTORY_LOG: usize = 119;
+const ID_HISTORY_WINDOWS: usize = 106;
+const ID_HISTORY_SERVICES: usize = 115;
 /// Mais 0, 1 ou 2: escolher a cor do destaque (novo, encerrado, serviço).
 const ID_COLOR: usize = 120;
 const ID_COLOR_RESET: usize = 123;
 const ID_GPU_VENDOR: usize = 124;
 const ID_NET_UNIT: usize = 125;
 const ID_NET_REPLIES: usize = 324;
+const ID_NET_DELAY: usize = 326;
 const ID_ALERT_FAILURE: usize = 126;
 const ID_ALERT_DISK: usize = 127;
 const ID_ALERT_GPU: usize = 128;
@@ -124,6 +127,7 @@ const ID_FIRMWARE: usize = 143;
 const ID_RISKY: usize = 140;
 const ID_MODULES: usize = 322;
 const ID_DELL: usize = 323;
+const ID_MONITORS: usize = 328;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -339,12 +343,14 @@ pub fn open() {
     column_label(0, x, &format!("Agora: {}", crate::net_per_process_state()), 248, 68);
     column_heading(0, x, "Respostas da rede", 326);
     let replies_box = on(0, d.add(w!("BUTTON"), crate::network::REPLIES_LABEL, check | WS_GROUP.0, none, ID_NET_REPLIES, x, 348, TRAY_WIDTH, 20));
-    column_label(0, x, "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", 372, 52);
-    column_heading(0, x, "Escolhas permanentes", 436);
-    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 458, 36);
-    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 496, 220, 26));
-    column_heading(0, x, "Ferramentas", 538);
-    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 560, 220, 26));
+    column_label(0, x, "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino.", 372, 66);
+    let delay_box = on(0, d.add(w!("BUTTON"), crate::connections::DELAY_LABEL, check | WS_GROUP.0, none, ID_NET_DELAY, x, 442, TRAY_WIDTH, 20));
+    column_label(0, x, "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede.", 464, 36);
+    column_heading(0, x, "Escolhas permanentes", 508);
+    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 528, 34);
+    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 564, 220, 26));
+    column_heading(0, x, "Ferramentas", 602);
+    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 624, 220, 26));
 
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
@@ -566,20 +572,25 @@ pub fn open() {
     let connections_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Conexões TCP abertas e fechadas", check, none, ID_HISTORY_CONNECTIONS, 24, 110, body, 20));
     let files_box =
         on(PAGE_HISTORY, d.add(w!("BUTTON"), "Arquivos criados, excluídos e renomeados nos discos fixos", check, none, ID_HISTORY_FILES, 24, 132, body, 20));
-    heading(PAGE_HISTORY, "Quando registrar", 162);
+    let services_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Serviços iniciados e parados", check, none, ID_HISTORY_SERVICES, 24, 154, body, 20));
+    let windows_box = on(
+        PAGE_HISTORY,
+        d.add(w!("BUTTON"), "O que o Windows anotou (partidas, suspensões, telas azuis e falhas, de 30 dias)", check, none, ID_HISTORY_WINDOWS, 24, 176, body, 20),
+    );
+    heading(PAGE_HISTORY, "Quando registrar", 206);
     let history_box = on(
         PAGE_HISTORY,
-        d.add(w!("BUTTON"), "Registrar mesmo com a janela fechada (lê os processos o tempo todo)", check | WS_GROUP.0, none, ID_HISTORY, 24, 184, body, 20),
+        d.add(w!("BUTTON"), "Registrar mesmo com a janela fechada (lê os processos o tempo todo)", check | WS_GROUP.0, none, ID_HISTORY, 24, 228, body, 20),
     );
-    heading(PAGE_HISTORY, "Quanto guardar", 214);
-    label(PAGE_HISTORY, "Manter na lista os últimos:", 236, 18);
-    combo(PAGE_HISTORY, ID_HISTORY_LIMIT, LEFT, 258, &LIMITS, crate::metrics::history_limit() as u32);
-    let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 292, body, 20));
+    heading(PAGE_HISTORY, "Quanto guardar", 258);
+    label(PAGE_HISTORY, "Manter na lista os últimos:", 280, 18);
+    combo(PAGE_HISTORY, ID_HISTORY_LIMIT, LEFT, 302, &LIMITS, crate::metrics::history_limit() as u32);
+    let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 336, body, 20));
     let log_note = match crate::history_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
     };
-    label(PAGE_HISTORY, &log_note, 314, 52);
+    label(PAGE_HISTORY, &log_note, 358, 52);
 
     // --- Sensores --------------------------------------------------------------------
     let page = PAGE_SENSORS;
@@ -617,6 +628,7 @@ pub fn open() {
     let vendor_box = on(page, d.add(w!("BUTTON"), "Ler os sensores pelas bibliotecas do fabricante", check | WS_GROUP.0, none, ID_GPU_VENDOR, LEFT, 492, TRAY_WIDTH, 20));
     let note = "Clocks, consumo em watts, tensão, temperaturas e ventoinha pela NVAPI (NVIDIA), ADL (AMD) e IGCL (Intel), que vêm com o driver. Só a do fabricante de cada placa é aberta, e só da pasta do Windows.";
     column_label(page, LEFT, note, 514, 68);
+    let monitors_box = on(page, d.add(w!("BUTTON"), "Perguntar aos próprios monitores (DDC/CI)", check, none, ID_MONITORS, LEFT, 584, TRAY_WIDTH, 20));
     let x = TRAY_RIGHT;
     column_heading(page, x, "Gravar as leituras", 352);
     let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, x, 374, TRAY_WIDTH, 20));
@@ -677,9 +689,13 @@ pub fn open() {
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
         send(net_box, BM_SETCHECK, net_process as usize, 0);
         send(replies_box, BM_SETCHECK, crate::network::measures() as usize, 0);
+        send(services_box, BM_SETCHECK, crate::journal::services() as usize, 0);
+        send(windows_box, BM_SETCHECK, crate::journal::enabled() as usize, 0);
+        send(delay_box, BM_SETCHECK, crate::connections::measures_delay() as usize, 0);
         send(files_box, BM_SETCHECK, crate::filewatch::enabled() as usize, 0);
         send(gpu_box, BM_SETCHECK, crate::perf::gpu_wanted() as usize, 0);
         send(vendor_box, BM_SETCHECK, crate::gpu::vendor_sensors() as usize, 0);
+        send(monitors_box, BM_SETCHECK, crate::gpu::ask_monitors() as usize, 0);
         for (index, control) in &extra_boxes {
             send(*control, BM_SETCHECK, extras[*index] as usize, 0);
         }
@@ -1121,9 +1137,21 @@ fn apply_general(dialog: HWND) {
         with_app(|app| app.set_option(crate::network::REPLIES_KEY, replies));
         crate::network::set_measure(replies);
     }
+    let delay = checked(dialog, ID_NET_DELAY);
+    if delay != crate::connections::measures_delay() {
+        with_app(|app| app.set_option(crate::connections::DELAY_KEY, delay));
+        crate::connections::set_delay(delay);
+    }
     let files = checked(dialog, ID_HISTORY_FILES);
     with_app(|app| app.set_option("history.files", files));
     crate::filewatch::set_enabled(files);
+    let (services, windows) = (checked(dialog, ID_HISTORY_SERVICES), checked(dialog, ID_HISTORY_WINDOWS));
+    with_app(|app| {
+        app.set_option(crate::journal::SERVICES_KEY, services);
+        app.set_option(crate::journal::KEY, windows);
+    });
+    crate::journal::set_services(services);
+    crate::journal::set_enabled(windows);
     let connections = checked(dialog, ID_HISTORY_CONNECTIONS);
     with_app(|app| app.set_option("history.connections", connections));
     crate::extras::set_history_connections(connections);
@@ -1191,6 +1219,9 @@ fn apply_general(dialog: HWND) {
     let vendor = checked(dialog, ID_GPU_VENDOR);
     with_app(|app| app.set_option(crate::gpu::VENDOR_KEY, vendor));
     crate::gpu::set_vendor_sensors(vendor);
+    let monitors = checked(dialog, ID_MONITORS);
+    with_app(|app| app.set_option(crate::gpu::MONITORS_KEY, monitors));
+    crate::gpu::set_ask_monitors(monitors);
 
     if let Some(places) = chosen(dialog, ID_GPU_DECIMALS, &DECIMAL_CHOICES) {
         with_app(|app| {
@@ -1327,6 +1358,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         && let Ok(dell) = crate::ui::item(hwnd, ID_DELL)
                     {
                         unsafe { send(dell, BM_SETCHECK, 0, 0) };
+                    }
+                }
+                ID_MONITORS if code == BN_CLICKED => {
+                    if checked(hwnd, ID_MONITORS)
+                        && !crate::monitors::accept(hwnd)
+                        && let Ok(monitors) = crate::ui::item(hwnd, ID_MONITORS)
+                    {
+                        unsafe { send(monitors, BM_SETCHECK, 0, 0) };
                     }
                 }
                 ID_MODULES if code == BN_CLICKED => {

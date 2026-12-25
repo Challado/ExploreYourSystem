@@ -248,6 +248,70 @@ pub struct Module {
     pub width: u32,
     pub total_width: u32,
     pub registered: bool,
+    /// O número dele na tabela, por que as outras estruturas o citam, e o do último erro.
+    pub handle: u16,
+    pub error: u16,
+}
+
+/// De onde a onde vão os endereços de um pente, em bytes, e se ele se reveza com outro.
+pub fn mapped(items: &[Item], module: &Module) -> Option<(u64, u64, bool)> {
+    let one = items.iter().find(|item| item.kind == 20 && module.handle != 0 && item.word(0x0C) == Some(module.handle))?;
+    let (first, last) = (one.dword(4)?, one.dword(8)?);
+    // FFFFFFFF aponta para outro campo, só dos BIOS de muito depois.
+    (first != u32::MAX && last >= first).then(|| ((first as u64) << 10, (last as u64 + 1) << 10, one.byte(0x11).is_some_and(|place| !matches!(place, 0 | 0xFF))))
+}
+
+/// O erro que o BIOS anotou para um pente (tipo 18).
+pub fn fault(items: &[Item], module: &Module) -> &'static str {
+    let one = items.iter().find(|item| item.kind == 18 && module.error < 0xFFFE && item.word(2) == Some(module.error));
+    match one.and_then(|item| item.byte(4)).unwrap_or(0) {
+        4 | 7 | 8 | 9 | 0x0A | 0x0B | 0x0E => "Erro que não se corrigiu",
+        5 => "Erro de paridade",
+        6 | 0x0C | 0x0D => "Erro corrigido",
+        _ => "",
+    }
+}
+
+/// O que o BIOS diz de um cache: como grava, o tipo da memória, a velocidade e a proteção.
+pub fn cache(item: &Item) -> Vec<&'static str> {
+    let mode = match item.word(5).unwrap_or(0) >> 8 & 3 {
+        0 => "grava também na memória (write-through)",
+        1 => "grava depois na memória (write-back)",
+        _ => "",
+    };
+    // O tipo em uso é um bit; o "outro" e o "não sei" não dizem nada.
+    let kind = ["SRAM", "SRAM burst", "SRAM pipeline burst", "SRAM síncrona", "SRAM assíncrona"].into_iter().enumerate().find(|(i, _)| item.word(0x0D).unwrap_or(0) >> (i + 2) & 1 != 0).map_or("", |(_, name)| name);
+    let guard = match item.byte(0x10) {
+        Some(4) => "Paridade",
+        Some(5) => "Corrige um bit (ECC)",
+        Some(6) => "Corrige vários bits (ECC)",
+        _ => "",
+    };
+    [mode, kind, guard].into_iter().filter(|text| !text.is_empty()).collect()
+}
+
+/// Uma peça que o BIOS declara (tipos 26 a 29): o nome dela, a unidade, o valor nominal e os
+/// extremos. São números de projeto, e não medidas.
+pub struct Probe {
+    pub name: String,
+    pub kind: u8,
+    pub nominal: Option<i32>,
+    pub least: Option<i32>,
+    pub most: Option<i32>,
+}
+
+pub fn probes(items: &[Item]) -> Vec<Probe> {
+    let known = |raw: Option<u16>| raw.filter(|raw| *raw != 0x8000).map(|raw| raw as i16 as i32);
+    items
+        .iter()
+        .filter(|item| (26..=29).contains(&item.kind))
+        .map(|item| match item.kind {
+            // A da ventoinha não tem extremos, e a rotação não tem sinal.
+            27 => Probe { name: item.text(0x0E), kind: 27, nominal: item.word(0x0C).filter(|rpm| !matches!(rpm, 0 | 0x8000)).map(i32::from), least: None, most: None },
+            kind => Probe { name: item.text(4), kind, nominal: known(item.word(0x14)).filter(|value| *value != 0), least: known(item.word(8)), most: known(item.word(6)).filter(|value| *value != 0) },
+        })
+        .filter(|probe| probe.nominal.is_some() || probe.most.is_some())
+        .collect()
 }
 
 /// Os pentes: um por encaixe ou, nos BIOS mais velhos, a lista antiga.
@@ -302,6 +366,8 @@ fn module(item: &Item) -> Module {
         width: width(0x0A),
         total_width: width(0x08),
         registered: details & 1 << 13 != 0,
+        handle: item.word(2).unwrap_or(0),
+        error: item.word(6).unwrap_or(0xFFFF),
     }
 }
 
@@ -375,6 +441,25 @@ pub mod tests {
         for end in 0..table.len() {
             modules(&parse(&table[..end]));
         }
+    }
+
+    #[test]
+    fn o_que_mais_o_bios_diz() {
+        let table = [
+            build(17, 0x1B, &[(2, &[9, 0]), (6, &[5, 0]), (0x0C, &[128, 0])], &[]),
+            build(18, 0x17, &[(2, &[5, 0]), (4, &[8])], &[]),
+            build(20, 0x13, &[(8, &0x1FFFFu32.to_le_bytes()), (0x0C, &[9, 0]), (0x11, &[1])], &[]),
+            build(7, 0x13, &[(5, &[0, 1]), (0x0D, &[0x20, 0]), (0x10, &[4])], &[]),
+            build(26, 0x16, &[(4, &[1]), (6, &3600u16.to_le_bytes()), (8, &3000u16.to_le_bytes()), (0x14, &3300u16.to_le_bytes())], &["3,3 V"]),
+            build(27, 0x0F, &[(0x0C, &2500u16.to_le_bytes()), (0x0E, &[1])], &["CPU"]),
+            build(28, 0x16, &[(4, &[1]), (6, &[0, 0x80]), (0x14, &[0, 0x80])], &["Sem nada"]),
+        ]
+        .concat();
+        let items = parse(&table);
+        let one = &modules(&items)[0];
+        assert_eq!((mapped(&items, one), fault(&items, one)), (Some((0, 128 << 20, true)), "Erro que não se corrigiu"));
+        assert_eq!(cache(&items[3]), ["grava depois na memória (write-back)", "SRAM síncrona", "Paridade"]);
+        assert_eq!(probes(&items).iter().map(|p| (p.name.as_str(), p.nominal, p.least, p.most)).collect::<Vec<_>>(), [("3,3 V", Some(3300), Some(3000), Some(3600)), ("CPU", Some(2500), None, None)]);
     }
 
     #[test]

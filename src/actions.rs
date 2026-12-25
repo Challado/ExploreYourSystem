@@ -490,6 +490,14 @@ pub struct Thread {
     pub start: usize,
     /// Processador em que o agendador prefere rodá-la.
     pub ideal: Option<u32>,
+    /// O nome que o programa lhe deu.
+    pub name: Option<String>,
+    /// Há leitura ou gravação que ela pediu e ainda não terminou.
+    pub io_pending: Option<bool>,
+    pub io_priority: Option<u32>,
+    pub memory_priority: Option<u32>,
+    /// O Windows para se ela terminar.
+    pub critical: Option<bool>,
 }
 
 /// As threads do processo, com o que o Windows deixar ler de cada uma.
@@ -519,6 +527,17 @@ pub fn threads(pid: u32) -> Vec<Thread> {
                     if NtQueryInformationThread(handle.0, 9, &mut start as *mut _ as *mut c_void, size_of::<usize>() as u32, std::ptr::null_mut()) >= 0 {
                         thread.start = start;
                     }
+                    let ask = |class: u32| {
+                        let mut value = 0u32;
+                        let status = NtQueryInformationThread(handle.0, class, &mut value as *mut _ as *mut c_void, 4, std::ptr::null_mut());
+                        (status >= 0).then_some(value)
+                    };
+                    // ThreadIsIoPending, ThreadBreakOnTermination, ThreadIoPriority e ThreadPagePriority.
+                    thread.io_pending = ask(16).map(|value| value != 0);
+                    thread.critical = ask(18).map(|value| value != 0);
+                    thread.io_priority = ask(22).filter(|value| *value <= 4);
+                    thread.memory_priority = ask(24).filter(|value| *value <= 7);
+                    thread.name = crate::compat::thread_name(handle.0);
                 }
                 list.push(thread);
             }
@@ -749,12 +768,9 @@ pub fn window_state(hwnd: HWND) -> (String, bool) {
     (String::from_utf16_lossy(&buf[..len.min(buf.len())]), unsafe { IsHungAppWindow(hwnd).as_bool() })
 }
 
-// --- Execuções automáticas e desinstaladores ----------------------------------------
+// --- Lixeira, tarefas e Editor do Registro ----------------------------------------
 
-use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_ENUMERATE_SUB_KEYS, KEY_QUERY_VALUE, KEY_SET_VALUE, KEY_WOW64_32KEY, KEY_WOW64_64KEY,
-    REG_ROUTINE_FLAGS, REG_SAM_FLAGS, REG_SZ, RegCloseKey, RegDeleteTreeW, RegDeleteValueW, RegGetValueW, RegOpenKeyExW, RegSetValueExW,
-};
+use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, KEY_SET_VALUE, REG_SAM_FLAGS, REG_SZ, RegCloseKey, RegOpenKeyExW, RegSetValueExW};
 
 const CURRENT_VERSION: &str = "Software\\Microsoft\\Windows\\CurrentVersion";
 
@@ -783,80 +799,6 @@ fn reg_open(root: HKEY, path: &str, access: REG_SAM_FLAGS) -> std::result::Resul
     if status.is_err() { Err(reg_error(status.0)) } else { Ok(RegKey(key)) }
 }
 
-/// Um texto do registro ("" quando não existe ou não é texto).
-fn reg_string(key: &RegKey, name: &str) -> String {
-    let mut buf = [0u16; 1024];
-    let mut size = (buf.len() * 2) as u32;
-    // REG_SZ e REG_EXPAND_SZ (este já expandido).
-    let flags = REG_ROUTINE_FLAGS(2 | 4);
-    let status = unsafe { RegGetValueW(key.0, PCWSTR::null(), PCWSTR(wide(name).as_ptr()), flags, None, Some(buf.as_mut_ptr() as *mut c_void), Some(&mut size)) };
-    if status.is_err() {
-        return String::new();
-    }
-    let len = (size as usize / 2).min(buf.len());
-    String::from_utf16_lossy(&buf[..len]).trim_end_matches('\0').to_string()
-}
-
-/// As partes da chave de uma linha de Execuções automáticas:
-/// "raiz|lista de aprovação|origem|nome".
-fn autorun_parts(key: &str) -> (&str, &str, &str, &str) {
-    let mut parts = key.splitn(4, '|');
-    (parts.next().unwrap_or(""), parts.next().unwrap_or(""), parts.next().unwrap_or(""), parts.next().unwrap_or(""))
-}
-
-/// De onde vem o item.
-#[derive(PartialEq, Clone, Copy, Debug)]
-pub enum Autorun {
-    /// Atalho ou arquivo numa pasta "Inicializar".
-    Folder,
-    /// Valor numa chave Run ou RunOnce.
-    Registry,
-    /// Tarefa agendada.
-    Task,
-    /// Extensão do shell.
-    Extension,
-    /// Ponto de partida só de leitura (Winlogon, Internet Explorer, LSA…):
-    /// a origem da chave é o caminho do registro.
-    Fixed,
-}
-
-pub fn autorun_kind(key: &str) -> Autorun {
-    match autorun_parts(key) {
-        ("task", ..) => Autorun::Task,
-        ("shellext", ..) => Autorun::Extension,
-        ("fixo", ..) => Autorun::Fixed,
-        (_, _, "pasta", _) => Autorun::Folder,
-        _ => Autorun::Registry,
-    }
-}
-
-/// O arquivo de um item das pastas "Inicializar".
-pub fn autorun_file(key: &str) -> Option<String> {
-    use windows::Win32::UI::Shell::SHGetFolderPathW;
-    let (root, _, _, name) = autorun_parts(key);
-    // CSIDL_COMMON_STARTUP e CSIDL_STARTUP
-    let folder = if root == "HKLM" { 0x18 } else { 7 };
-    let mut path = [0u16; 260];
-    unsafe { SHGetFolderPathW(None, folder, None, 0, &mut path).ok()? };
-    let len = path.iter().position(|c| *c == 0).unwrap_or(path.len());
-    Some(format!("{}\\{name}", String::from_utf16_lossy(&path[..len])))
-}
-
-/// O caminho da chave do registro em que o item mora, como o Editor do
-/// Registro o escreve.
-pub fn autorun_registry_path(key: &str) -> String {
-    let (root, _, source, _) = autorun_parts(key);
-    if root == "fixo" {
-        return source.to_string();
-    }
-    let root = if root == "HKLM" { "HKEY_LOCAL_MACHINE" } else { "HKEY_CURRENT_USER" };
-    let (node, name) = match source.strip_prefix("Wow6432Node\\") {
-        Some(name) => ("Wow6432Node\\", name),
-        None => ("", source),
-    };
-    format!("{root}\\Software\\{node}Microsoft\\Windows\\CurrentVersion\\{name}")
-}
-
 /// Manda um arquivo para a Lixeira (dá para restaurar).
 pub fn recycle(file: &str) -> std::result::Result<(), String> {
     use windows::Win32::UI::Shell::{SHFILEOPSTRUCTW, SHFileOperationW};
@@ -869,42 +811,6 @@ pub fn recycle(file: &str) -> std::result::Result<(), String> {
         return Err(format!("Não foi possível mandar \"{file}\" para a Lixeira (erro {status})."));
     }
     Ok(())
-}
-
-/// Tira um item da inicialização de vez: apaga o valor do registro, manda o
-/// atalho para a Lixeira ou exclui a tarefa agendada.
-pub fn autorun_delete(key: &str) -> std::result::Result<(), String> {
-    let (root, list, source, name) = autorun_parts(key);
-    match autorun_kind(key) {
-        Autorun::Extension => Err("Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou.".to_string()),
-        Autorun::Fixed => Err("Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro.".to_string()),
-        Autorun::Task => match run_hidden(&format!("schtasks.exe /delete /tn \"{name}\" /f"), 20)? {
-            0 => Ok(()),
-            _ => Err("O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais.".to_string()),
-        },
-        Autorun::Folder => recycle(&autorun_file(key).ok_or("A pasta Inicializar não foi encontrada.")?),
-        Autorun::Registry => {
-            let hive = if root == "HKLM" { HKEY_LOCAL_MACHINE } else { HKEY_CURRENT_USER };
-            let (view, key_name) = match source.strip_prefix("Wow6432Node\\") {
-                Some(key_name) => (KEY_WOW64_32KEY, key_name),
-                None => (KEY_WOW64_64KEY, source),
-            };
-            let run = reg_open(hive, &format!("{CURRENT_VERSION}\\{key_name}"), KEY_SET_VALUE | view)?;
-            let status = unsafe { RegDeleteValueW(run.0, PCWSTR(wide(name).as_ptr())) };
-            if status.is_err() {
-                return Err(reg_error(status.0));
-            }
-            // A marca de ligado/desligado que sobraria sem dono.
-            if !list.is_empty() {
-                if let Ok(approved) = reg_open(hive, &format!("{CURRENT_VERSION}\\Explorer\\StartupApproved\\{list}"), KEY_SET_VALUE | KEY_WOW64_64KEY) {
-                    unsafe {
-                        let _ = RegDeleteValueW(approved.0, PCWSTR(wide(name).as_ptr()));
-                    }
-                }
-            }
-            Ok(())
-        }
-    }
 }
 
 /// Dispara uma tarefa agendada agora.
@@ -938,46 +844,4 @@ pub fn regedit_jump(path: &str) -> std::result::Result<(), String> {
     // /m: abre outra janela mesmo com o editor já aberto (a que está aberta não muda de chave).
     let instance = unsafe { ShellExecuteW(None, windows::core::w!("open"), windows::core::w!("regedit.exe"), windows::core::w!("/m"), PCWSTR::null(), SW_SHOWNORMAL) };
     if instance.0 as usize > 32 { Ok(()) } else { Err("O Windows não abriu o Editor do Registro.".to_string()) }
-}
-
-/// As partes da chave de uma linha de Desinstaladores ("HKLM32\\nome"): raiz,
-/// visão do registro e o nome da subchave.
-fn uninstall_parts(key: &str) -> (HKEY, REG_SAM_FLAGS, &str, &'static str) {
-    let (label, subkey) = key.split_once('\\').unwrap_or((key, ""));
-    match label {
-        "HKLM" => (HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, subkey, "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft"),
-        "HKLM32" => (HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY, subkey, "HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft"),
-        _ => (HKEY_CURRENT_USER, REG_SAM_FLAGS(0), subkey, "HKEY_CURRENT_USER\\Software\\Microsoft"),
-    }
-}
-
-/// O caminho da entrada do desinstalador, como o Editor do Registro o escreve.
-pub fn uninstall_registry_path(key: &str) -> String {
-    let (_, _, subkey, prefix) = uninstall_parts(key);
-    format!("{prefix}\\Windows\\CurrentVersion\\Uninstall\\{subkey}")
-}
-
-/// Um dado da entrada do desinstalador (InstallLocation, ModifyPath…).
-pub fn uninstall_value(key: &str, name: &str) -> String {
-    let (root, view, subkey, _) = uninstall_parts(key);
-    match reg_open(root, &format!("{CURRENT_VERSION}\\Uninstall\\{subkey}"), KEY_QUERY_VALUE | view) {
-        Ok(entry) => reg_string(&entry, name),
-        Err(_) => String::new(),
-    }
-}
-
-/// Tira a entrada da lista de programas instalados. O programa em si não é
-/// desinstalado: serve para as entradas que sobraram de um programa que já
-/// não existe.
-pub fn uninstall_remove(key: &str) -> std::result::Result<(), String> {
-    let (root, view, subkey, _) = uninstall_parts(key);
-    // Sem nome, apagaria a lista inteira.
-    if subkey.is_empty() {
-        return Err("Entrada sem nome.".to_string());
-    }
-    // DELETE (0x10000) para apagar a subchave.
-    let access = REG_SAM_FLAGS(0x0001_0000) | KEY_ENUMERATE_SUB_KEYS | KEY_QUERY_VALUE | KEY_SET_VALUE | view;
-    let list = reg_open(root, &format!("{CURRENT_VERSION}\\Uninstall"), access)?;
-    let status = unsafe { RegDeleteTreeW(list.0, PCWSTR(wide(subkey).as_ptr())) };
-    if status.is_err() { Err(reg_error(status.0)) } else { Ok(()) }
 }

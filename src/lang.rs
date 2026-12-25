@@ -463,6 +463,13 @@ impl Catalog {
             .map(|index| &self.templates[*index])
             .filter_map(|template| Some((template, template.slots(text)?)))
             .max_by_key(|(template, _)| template.letters)?;
+        // "Núcleo mais quente (69 °C)" é um nome inteiro com a medida, não um "Núcleo {0}".
+        if !template.pieces.iter().any(|piece| piece.contains('('))
+            && text.ends_with(')')
+            && text.split_once(" (").is_some_and(|(name, _)| self.exact.contains_key(name))
+        {
+            return self.pieces(text, " (", depth);
+        }
         Some(
             template
                 .target
@@ -522,6 +529,8 @@ mod tests {
             ("notepad.exe", "notepad.exe"),
             ("C:\\Rede\\Sim", "C:\\Rede\\Sim"),
             ("Núcleo 3", "Core 3"),
+            ("Núcleo 3 (69 °C)", "Core 3 (69 °C)"),
+            ("Núcleo mais quente (69 °C)", "Hottest core (69 °C)"),
             ("Disco sem nome — disco 0, C:", "Unnamed disk — disk 0, C:"),
         ] {
             assert_eq!(tr(from), to);

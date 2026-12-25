@@ -80,7 +80,7 @@ impl App {
         let watched = crate::limitbox::choosing() || self.main != 0 && self.page == crate::pages::SENSORS;
         for alert in self.sensors.update(&self.sys, &self.config, watched) {
             let name = alert.text.replace("\r\n", " — ");
-            self.sys.events.push(Event { when: crate::text::now(), what: alert.title, name, pid: 0, path: String::new() });
+            self.sys.note(Event { what: alert.title, name, ..Event::default() });
             self.alerts.push(alert);
         }
     }

@@ -209,41 +209,45 @@ fn link(device: &Device) -> Block {
     Block { title: "Enlace negociado", rows, missing: Vec::new() }
 }
 
+/// NDIS_STATISTICS_INFO: cabeçalho (4), quais valem (4) e dezoito contadores de 64 bits.
+/// (bit em SupportedStatistics, posição do contador, rótulo). Os bits pulam do 10 para o 15:
+/// os quatro do meio são de outra coisa.
+const STATISTICS: [(u32, usize, &str); 18] = [
+    (0x0000_0001, 3, "Quadros dirigidos recebidos"),
+    (0x0000_0002, 4, "Quadros de multidifusão recebidos"),
+    (0x0000_0004, 5, "Quadros de difusão recebidos"),
+    (0x0000_0008, 2, "Bytes recebidos"),
+    (0x0000_0010, 0, "Recebidos e descartados"),
+    (0x0000_0020, 1, "Recebidos com erro"),
+    (0x0000_0040, 7, "Quadros dirigidos enviados"),
+    (0x0000_0080, 8, "Quadros de multidifusão enviados"),
+    (0x0000_0100, 9, "Quadros de difusão enviados"),
+    (0x0000_0200, 6, "Bytes enviados"),
+    (0x0000_0400, 10, "Erros de envio"),
+    (0x0000_8000, 11, "Envios descartados"),
+    (0x0001_0000, 12, "Bytes dirigidos recebidos"),
+    (0x0002_0000, 13, "Bytes de multidifusão recebidos"),
+    (0x0004_0000, 14, "Bytes de difusão recebidos"),
+    (0x0008_0000, 15, "Bytes dirigidos enviados"),
+    (0x0010_0000, 16, "Bytes de multidifusão enviados"),
+    (0x0020_0000, 17, "Bytes de difusão enviados"),
+];
+
+/// O que a placa conta, e o que ela diz não contar.
+fn statistics(info: &[u8]) -> (Vec<(String, u64)>, Vec<&'static str>) {
+    let supported = u32_at(info, 4);
+    let (counted, missing): (Vec<_>, Vec<_>) = STATISTICS.into_iter().partition(|(bit, ..)| supported & bit != 0);
+    (counted.into_iter().map(|(_, slot, label)| (label.to_string(), u64_at(info, 8 + slot * 8))).collect(), missing.into_iter().map(|(.., label)| label).collect())
+}
+
 /// Os contadores que a placa mantém.
 fn counters(device: &Device) -> Block {
     let mut rows = Vec::new();
     let mut missing = Vec::new();
-    // NDIS_STATISTICS_INFO: cabeçalho (4), quais valem (4) e dezoito contadores de 64 bits.
     if let Some(info) = device.query(OID_GEN_STATISTICS).filter(|d| d.len() >= 152) {
-        let supported = u32_at(&info, 4);
-        // (bit em SupportedStatistics, posição do contador, rótulo)
-        let fields = [
-            (0x0000_0001, 3, "Quadros dirigidos recebidos"),
-            (0x0000_0002, 4, "Quadros de multidifusão recebidos"),
-            (0x0000_0004, 5, "Quadros de difusão recebidos"),
-            (0x0000_0008, 2, "Bytes recebidos"),
-            (0x0000_0010, 0, "Recebidos e descartados"),
-            (0x0000_0020, 1, "Recebidos com erro"),
-            (0x0000_0040, 7, "Quadros dirigidos enviados"),
-            (0x0000_0080, 8, "Quadros de multidifusão enviados"),
-            (0x0000_0100, 9, "Quadros de difusão enviados"),
-            (0x0000_0200, 6, "Bytes enviados"),
-            (0x0000_0400, 10, "Erros de envio"),
-            (0x0000_0800, 11, "Envios descartados"),
-            (0x0000_1000, 12, "Bytes dirigidos recebidos"),
-            (0x0000_2000, 13, "Bytes de multidifusão recebidos"),
-            (0x0000_4000, 14, "Bytes de difusão recebidos"),
-            (0x0000_8000, 15, "Bytes dirigidos enviados"),
-            (0x0001_0000, 16, "Bytes de multidifusão enviados"),
-            (0x0002_0000, 17, "Bytes de difusão enviados"),
-        ];
-        for (bit, slot, label) in fields {
-            if supported & bit != 0 {
-                rows.push((label.to_string(), thousands(u64_at(&info, 8 + slot * 8))));
-            } else {
-                missing.push(label);
-            }
-        }
+        let (counted, absent) = statistics(&info);
+        rows.extend(counted.into_iter().map(|(label, value)| (label, thousands(value))));
+        missing = absent;
     } else {
         for (oid, label) in [
             (OID_GEN_RCV_OK, "Quadros recebidos sem erro"),
@@ -473,4 +477,29 @@ impl Nic {
 pub fn guids() -> Vec<String> {
     let Some(class) = Key::open(HKEY_LOCAL_MACHINE, CLASS) else { return Vec::new() };
     class.subkeys().iter().filter_map(|name| Key::open(class.0, name)?.value("NetCfgInstanceId")).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn contadores_que_o_driver_informa() {
+        // O cabeçalho, os sinais e 18 contadores de 64 bits.
+        let fake = |flags: u32| {
+            let mut info = vec![0u8; 8 + 18 * 8];
+            info[4..8].copy_from_slice(&flags.to_le_bytes());
+            for slot in 0..18u64 {
+                info[8 + slot as usize * 8..][..8].copy_from_slice(&(100 + slot).to_le_bytes());
+            }
+            info
+        };
+        let all = STATISTICS.iter().fold(0, |sum, (bit, ..)| sum | bit);
+        let (known, missing) = statistics(&fake(all));
+        assert_eq!((known.len(), missing.len()), (18, 0));
+        for (bit, slot, name) in STATISTICS {
+            let (known, missing) = statistics(&fake(bit));
+            assert_eq!((known, missing.len()), (vec![(name.to_string(), 100 + slot as u64)], 17));
+        }
+    }
 }

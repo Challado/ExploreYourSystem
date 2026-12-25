@@ -13,7 +13,10 @@
 //!   ventoinhas e tensões vêm de `kernel`.
 //! - **Bateria**: o driver de cada bateria.
 //! - **Sinal** do Wi-Fi e da rede celular (`radio`), **sensores do Windows** (luz, clima
-//!   e movimento, `ambient`) e **bateria do que está sem fio** (`accessories`).
+//!   e movimento, `ambient`), **bateria do que está sem fio** (`accessories`) e o que um
+//!   **no-break** conta pelo USB (`ups`).
+//! - **Nota de saúde** dos discos (`grade`), que é conta nossa, e os **erros de hardware** que o
+//!   Windows anotou desde que ligou (`errors`).
 //! - **GPU**: o que `gpu` e `gpuvendor` já leem.
 //!
 //! Discos e baterias podem demorar a responder: tudo o que não é GPU é lido
@@ -67,6 +70,9 @@ pub mod live;
 mod radio;
 pub use radio::{generation, mobiles, wifi_cards};
 mod scsi;
+mod errors;
+mod grade;
+mod ups;
 
 // --- O que é um sensor ----------------------------------------------------------------
 
@@ -101,6 +107,8 @@ pub enum Kind {
     Life,
     /// Erros, ciclos: só cresce, e devagar.
     Count,
+    /// Imagens por segundo.
+    Frames,
     /// O que não é uma grandeza só: a posição, o movimento.
     Motion,
     /// Horas de uso, estados: não oscila, não tem mínimo nem máximo.
@@ -133,6 +141,7 @@ impl Kind {
             Kind::Pressure => "Pressão",
             Kind::Life => "Vida útil",
             Kind::Count => "Contagem",
+            Kind::Frames => "Quadros",
             Kind::Motion => "Movimento",
             Kind::Health => "Saúde",
             Kind::Smart => "SMART",
@@ -156,6 +165,7 @@ impl Kind {
             Kind::Span => "min",
             Kind::Energy => "Wh",
             Kind::Activity | Kind::Count => "",
+            Kind::Frames => "fps",
             Kind::Pressure => "hPa",
             _ => "%",
         }
@@ -192,6 +202,7 @@ impl Kind {
             Kind::Energy => format!("{} Wh", number(1)),
             Kind::Activity | Kind::Count => thousands(value.max(0.0).round() as u64),
             Kind::Pressure => format!("{} hPa", number(0)),
+            Kind::Frames => format!("{} fps", number(0)),
             Kind::Percent => crate::perf::percent_text(value as f64),
             _ => format!("{} %", number(0)),
         }
@@ -207,7 +218,7 @@ impl Kind {
             Kind::Voltage => format!("{value:.1}"),
             Kind::Current if value < 9.95 => format!("{value:.1}A"),
             Kind::Current => format!("{value:.0}A"),
-            Kind::Pressure => format!("{value:.0}"),
+            Kind::Pressure | Kind::Frames => format!("{value:.0}"),
             Kind::Fan | Kind::Clock | Kind::Light | Kind::Activity | Kind::Count => compact(value, 1000.0, ["", "k", "M", "G"]),
             Kind::Traffic if crate::perf::net_bits() => compact(value * 8.0, 1000.0, ["b", "k", "M", "G"]),
             Kind::Rate | Kind::Traffic => compact(value, 1024.0, ["B", "K", "M", "G"]),
@@ -299,6 +310,7 @@ pub enum Class {
     Processor,
     Memory,
     Gpu,
+    Screen,
     Disk,
     Network,
     Board,
@@ -411,8 +423,7 @@ struct Reader {
     disks: Vec<Disk>,
     meters: Vec<EnergyMeter>,
     zones: Option<Zones>,
-    /// As zonas térmicas e o desempenho permitido ao processador, em %.
-    surroundings: (Vec<Zone>, Option<f32>),
+    surroundings: Surroundings,
     zones_tried: Option<Instant>,
     /// Os contadores já deram alguma zona?
     surroundings_seen: Option<bool>,
@@ -420,6 +431,8 @@ struct Reader {
     ambient: ambient::Ambient,
     radios: radio::Radios,
     accessories: accessories::Accessories,
+    supplies: ups::Supplies,
+    errors: errors::Errors,
     critical_tried: Option<Instant>,
     enumerated: Option<Instant>,
     disks_read: Option<Instant>,
@@ -486,16 +499,27 @@ impl Reader {
             complete(battery, std::mem::take(&mut own.battery));
         }
         batteries.iter_mut().for_each(add_current);
+        // Depois da conta da corrente: a tensão da tomada não é a da bateria.
+        self.supplies.join(&mut batteries);
         // O termômetro dos pentes, se a pessoa deixou ler: 85 °C é o que a norma aceita.
         let modules: Vec<Reading> = direct.modules.iter().map(|(index, celsius)| number(crate::kernel::module_name(*index), Kind::Temperature, *celsius, "do termômetro do próprio pente").limited(Some(85.0), Alarm::Maker)).collect();
         let mut modules = modules;
         if let Some(speed) = crate::kernel::facts().timings.iter().map(|timings| timings.speed).find(|speed| *speed > 0) {
             modules.push(number("Pentes", Kind::Clock, speed as f32 / 2.0, format!("{speed} MT/s: cada ciclo vale por duas transferências")));
         }
+        if let Some([read, written]) = direct.memory {
+            let detail = "contado pelo controlador de memória do processador";
+            modules.push(number("Leitura da memória", Kind::Rate, read, detail));
+            modules.push(number("Gravação na memória", Kind::Rate, written, detail));
+        }
         if !modules.is_empty() {
             devices.push(Device::plain(MEMORY, "Memória", "Memória", Class::Memory, modules));
         }
-        devices.push(self.board_device(&direct.boards, chipset, (state, own), !batteries.is_empty()));
+        // Um no-break não faz de um computador de mesa um notebook.
+        let notebook = batteries.iter().any(|battery| !battery.title.starts_with("No-break"));
+        let mut board = self.board_device(&direct.boards, chipset, (state, own), notebook);
+        board.readings.extend(self.errors.read());
+        devices.push(board);
         batteries.extend(self.accessories.read());
         devices.extend(batteries);
         let radios = self.radios.read();
@@ -558,6 +582,18 @@ impl Reader {
             }
         }
         let direct = direct.unwrap_or_default();
+        // O mesmo medidor pelos contadores, onde o Windows não deixa abrir o dispositivo.
+        self.surroundings = self.zones.as_mut().map(Zones::read).unwrap_or_default();
+        if self.meters.is_empty() {
+            for (channel, watts) in &self.surroundings.channels {
+                let (name, detail, is_whole) = channel_name(channel);
+                if !readings.iter().any(|known: &Reading| known.name == name) {
+                    whole += if is_whole { *watts } else { 0.0 };
+                    any |= is_whole;
+                    readings.push(number(name, Kind::Power, *watts, detail));
+                }
+            }
+        }
         // O medidor do Windows vale mais: já vem com a energia acumulada.
         for (name, watts, limit, detail) in &direct.powers {
             if let Some(known) = readings.iter_mut().find(|r: &&mut Reading| r.name == *name) {
@@ -574,15 +610,15 @@ impl Reader {
             readings.push(words("Consumo", Kind::Power, NOT_REPORTED, "esta máquina não expõe ao Windows o medidor de energia do processador"));
         }
         // O mesmo número que o Windows usa: 100 % = nada contém o processador.
-        self.surroundings = self.zones.as_mut().map(Zones::read).unwrap_or_default();
-        if let Some(limit) = self.surroundings.1 {
+        if let Some(limit) = self.surroundings.allowed {
             let detail = if limit >= 99.5 { "100 % = nada o contém" } else { "contido por temperatura, consumo ou plano de energia" };
             readings.push(number("Desempenho permitido", Kind::Percent, limit, detail));
         }
         let state = crate::kernel::state();
         if let Some(held) = &direct.held {
             let text = if held.is_empty() { "nada".to_string() } else { held.join(", ") };
-            readings.push(words("Contido agora por", Kind::Health, text, "o que segura a frequência dos núcleos neste instante"));
+            let why = if direct.at_top && held.is_empty() { "já está no turbo máximo" } else { "o que segura a frequência dos núcleos neste instante" };
+            readings.push(words("Contido agora por", Kind::Health, text, why));
         }
         let listed = |held: &Vec<&'static str>| if held.is_empty() { "nada".to_string() } else { held.join(", ") };
         if let Some(held) = &direct.held_before {
@@ -595,8 +631,10 @@ impl Reader {
             readings.push(number("Tempo contido pelo consumo", Kind::Percent, share, "quanto do tempo o limite de consumo segurou os núcleos"));
         }
         if let Some(mhz) = direct.ring {
-            readings.push(number("Anel dos núcleos", Kind::Clock, mhz, "a ligação entre os núcleos e o cache L3"));
+            let detail = direct.ring_range.map_or("a ligação entre os núcleos e o cache L3".to_string(), |(least, most)| format!("a ligação entre os núcleos e o cache L3; pode ir de {} a {} MHz", thousands(least as u64), thousands(most as u64)));
+            readings.push(number("Anel dos núcleos", Kind::Clock, mhz, detail));
         }
+        readings.extend(cap_readings(&direct.caps));
         for (name, volts) in &direct.volts {
             readings.push(number(*name, Kind::Voltage, *volts, ""));
         }
@@ -634,6 +672,10 @@ impl Reader {
         for core in &direct.cores {
             readings.extend(core.volts.map(|volts| number(core.name.clone(), Kind::Voltage, volts, "a tensão que o núcleo pede")));
         }
+        for (index, (name, revision)) in self.meters.iter().map(|meter| &meter.maker).enumerate().filter(|(_, (name, _))| !name.is_empty()) {
+            let title = if self.meters.len() > 1 { format!("Medidor de energia {}", index + 1) } else { "Medidor de energia".to_string() };
+            readings.push(words(title, Kind::Device, name.clone(), if *revision > 0 { format!("revisão {revision}") } else { String::new() }));
+        }
         let (now, why) = state.text();
         readings.push(words("Leitura direta", Kind::Device, now, why));
         let hottest = direct.cores.iter().filter_map(|core| core.celsius).reduce(f32::max);
@@ -652,7 +694,7 @@ impl Reader {
 
     fn board_device(&mut self, chips: &[(&'static str, crate::superio::Measures)], chipset: Option<f32>, (firmware, own): (crate::firmware::State, crate::firmware::Measures), notebook: bool) -> Device {
         let mut readings = Vec::new();
-        let mut zones = std::mem::take(&mut self.surroundings.0);
+        let mut zones = std::mem::take(&mut self.surroundings.zones);
         let mut hottest = None;
         let acpi = lock(&ACPI).clone();
         self.surroundings_seen = Some(!zones.is_empty());
@@ -665,13 +707,20 @@ impl Reader {
             if let Some(limit) = zone.passive_limit.filter(|limit| *limit < 99.5) {
                 detail = format!("a placa está limitando o desempenho a {limit:.0} % para esfriar");
             }
-            let limit = acpi.iter().find(|known| known.id == zone_id(&zone.instance)).and_then(|known| known.critical);
+            let known = acpi.iter().find(|known| known.id == zone_id(&zone.instance));
+            let limit = known.and_then(|known| known.critical);
+            let detail = std::iter::once(detail).chain(known.map(AcpiZone::trips).unwrap_or_default()).collect::<Vec<_>>().join(" · ");
             readings.push(number(zone.name, Kind::Temperature, zone.celsius, detail).limited(limit, Alarm::Maker));
         }
         if readings.is_empty() {
             readings.push(words("Zonas térmicas", Kind::Temperature, NOT_REPORTED, "o firmware desta placa não as informa ao Windows"));
         }
         readings.extend(chipset.map(|celsius| number("Chipset", Kind::Temperature, celsius, "")));
+        let several = self.surroundings.machine.len() > 1;
+        for (index, (watts, budget)) in self.surroundings.machine.iter().enumerate() {
+            let name = if several { format!("Medidor do computador {}", index + 1) } else { "Medidor do computador".to_string() };
+            readings.push(number(name, Kind::Power, *watts, "o que o firmware mede na fonte ou na placa e conta ao Windows").limited(*budget, Alarm::Quiet));
+        }
         let taken: Vec<String> = readings.iter().map(|known| known.name.clone()).collect();
         for (name, celsius, detail) in own.temperatures.iter().filter(|(name, ..)| !taken.contains(name)) {
             readings.push(number(name.clone(), Kind::Temperature, *celsius, detail.clone()).limited(own.limit(name), Alarm::Quiet));
@@ -820,6 +869,19 @@ struct AcpiZone {
     id: String,
     celsius: Option<f32>,
     critical: Option<f32>,
+    /// Onde a placa passa a conter o processador, e onde liga (ou acelera) as ventoinhas.
+    passive: Option<f32>,
+    active: Vec<f32>,
+}
+
+impl AcpiZone {
+    /// O que se diz dos pontos dela, ao lado da temperatura.
+    fn trips(&self) -> Vec<String> {
+        let text = |celsius: &f32| Kind::Temperature.text(celsius.round());
+        let passive = self.passive.as_ref().map(|celsius| format!("contém o desempenho aos {}", text(celsius)));
+        let active = (!self.active.is_empty()).then(|| format!("mexe nas ventoinhas aos {}", self.active.iter().map(text).collect::<Vec<_>>().join(", ")));
+        passive.into_iter().chain(active).collect()
+    }
 }
 
 static ACPI: Mutex<Vec<AcpiZone>> = Mutex::new(Vec::new());
@@ -831,7 +893,7 @@ fn ask_zones() {
         return;
     }
     std::thread::spawn(|| {
-        let rows = crate::wmi::query("root\\wmi", "SELECT InstanceName, CurrentTemperature, CriticalTripPoint FROM MSAcpi_ThermalZoneTemperature", 32);
+        let rows = crate::wmi::query("root\\wmi", "SELECT InstanceName, CurrentTemperature, CriticalTripPoint, PassiveTripPoint, ActiveTripPoint, ActiveTripPointCount FROM MSAcpi_ThermalZoneTemperature", 32);
         // Uma falha passageira não apaga o que já se sabia.
         if let Ok(rows) = rows {
             *lock(&ACPI) = rows.iter().map(|row| acpi_zone(row)).collect();
@@ -842,8 +904,13 @@ fn ask_zones() {
 
 fn acpi_zone(row: &[(String, String)]) -> AcpiZone {
     let field = |name: &str| row.iter().find(|(key, _)| key.eq_ignore_ascii_case(name)).map(|(_, value)| value.as_str());
-    let celsius = |name: &str| Some(field(name)?.parse::<f32>().ok()? / 10.0 - 273.15);
+    let kelvin = |text: &str| Some(text.trim().parse::<f32>().ok()? / 10.0 - 273.15);
+    let celsius = |name: &str| kelvin(field(name)?);
+    let trip = |celsius: &f32| (20.0..=150.0).contains(celsius);
+    let count = field("ActiveTripPointCount").and_then(|count| count.parse().ok()).unwrap_or(0);
     AcpiZone {
+        passive: celsius("PassiveTripPoint").filter(trip),
+        active: field("ActiveTripPoint").unwrap_or_default().split(',').take(count).filter_map(kelvin).filter(trip).collect(),
         id: zone_id(field("InstanceName").unwrap_or_default()),
         celsius: celsius("CurrentTemperature").filter(|celsius| plausible(*celsius)),
         // Placas sem ponto crítico põem um número qualquer.
@@ -868,6 +935,10 @@ pub struct Handle(HANDLE);
 unsafe impl Send for Handle {}
 
 impl Handle {
+    fn raw(&self) -> HANDLE {
+        self.0
+    }
+
     /// `access`: 0 basta para as consultas que não leem o conteúdo.
     pub fn open(path: &str, access: u32) -> Option<Self> {
         let path = wide(path);
@@ -1052,6 +1123,28 @@ pub struct Disk {
     by_driver: Option<bool>,
     health: Vec<Reading>,
     health_read: Option<Instant>,
+    /// Quantos bytes tem um setor (o disco conta neles o que gravou).
+    sector: u32,
+    /// As estatísticas de um SATA: quando foram pedidas, quantas vezes não vieram e o que disseram.
+    statistics: (Option<Instant>, u8, Statistics),
+}
+
+/// O que se aproveita do registro de estatísticas de um SATA.
+#[derive(Clone, Copy, Default, Debug, PartialEq)]
+struct Statistics {
+    used: Option<f32>,
+    hours: Option<u64>,
+    sectors: Option<u64>,
+}
+
+/// O registro 4 do SMART, em oito páginas; cada campo diz se existe e se vale.
+fn parse_statistics(log: &[u8]) -> Statistics {
+    let value = |page: usize, at: usize, bits: u32| {
+        let start = page * 512;
+        let raw = u64_at(log, start + at);
+        (log.get(start + 2) == Some(&(page as u8)) && u16_at(log, start) == 1 && raw >> 62 == 3).then_some(raw & (u64::MAX >> (64 - bits)))
+    };
+    Statistics { used: value(7, 8, 8).map(|used| used as f32), hours: value(1, 16, 32), sectors: value(1, 24, 48) }
 }
 
 /// As unidades com letra e o disco em que cada uma está.
@@ -1164,7 +1257,7 @@ fn through(handle: &Handle, command: Command, room: usize, long: bool) -> Option
 }
 
 /// Manda um comando SCSI que só recebe: o estado, o diagnóstico e os dados.
-fn scsi_command(handle: &Handle, cdb: &[u8], room: usize) -> Option<(u8, Vec<u8>, Vec<u8>)> {
+pub(crate) fn scsi_command(handle: &Handle, cdb: &[u8], room: usize) -> Option<(u8, Vec<u8>, Vec<u8>)> {
     const SENSE: usize = 32;
     let header = size_of::<SCSI_PASS_THROUGH>();
     // Os dados começam num múltiplo de 16.
@@ -1222,6 +1315,17 @@ fn ata(handle: &Handle, command: Command, room: usize) -> Option<(Registers, Vec
     Some((Registers { count: r[1], mid: r[3], high: r[4], status: r[6] }, reply[header..].to_vec()))
 }
 
+/// O endereço nos registradores que voltam: os oito de antes e os oito de agora.
+fn native_sector(registers: &[u8], long: bool) -> Option<u64> {
+    let (high, low) = (registers.get(..8)?, registers.get(8..16)?);
+    // Os bits 0 e 5 do estado são erro e defeito; o 6, pronto.
+    if low[6] & 0x61 != 0x40 {
+        return None;
+    }
+    let part = |r: &[u8]| r[2] as u64 | (r[3] as u64) << 8 | (r[4] as u64) << 16;
+    Some(if long { part(low) | part(high) << 24 } else { part(low) | ((low[5] & 0xF) as u64) << 24 }).filter(|last| *last > 0)
+}
+
 /// Quanto esperar por um disco, em segundos.
 const COMMAND_SECONDS: u32 = 3;
 
@@ -1262,7 +1366,8 @@ impl Disk {
         }
         // Propriedade 7: perde tempo buscando a trilha? Então tem pratos.
         self.rotational = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(7), 16).is_some_and(|d| d.get(8).is_some_and(|yes| *yes != 0));
-        self.bytes = handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).map_or(0, |d| u64_at(&d, 24));
+        let geometry = handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).unwrap_or_default();
+        (self.sector, self.bytes) = (u32_at(&geometry, 20), u64_at(&geometry, 24));
     }
 
     fn forget_temperature(&mut self) {
@@ -1329,6 +1434,37 @@ impl Disk {
         forms.iter().find_map(|long| through(&handle, command, room, *long)).map(|(_, data)| data)
     }
 
+    /// O último setor do disco, pelo comando sem dados `command`; os endereços de 48 bits
+    /// voltam em duas metades. Só nos SATA ligados direto.
+    pub fn last_sector(&self, command: Command) -> Option<u64> {
+        if !matches!(self.bus, BUS_ATA | BUS_SATA) {
+            return None;
+        }
+        let long = command[6] != 0xF8;
+        let header = size_of::<ATA_PASS_THROUGH_EX>();
+        let mut request = ATA_PASS_THROUGH_EX {
+            Length: header as u16,
+            // 1 = espera o disco ficar pronto; 8 = comando de 48 bits.
+            AtaFlags: if long { 9 } else { 1 },
+            TimeOutValue: COMMAND_SECONDS,
+            DataBufferOffset: header,
+            ..Default::default()
+        };
+        request.CurrentTaskFile[..7].copy_from_slice(&command);
+        // SAFETY: a estrutura é só números; lida como bytes até o tamanho dela.
+        let bytes = unsafe { std::slice::from_raw_parts(&request as *const _ as *const u8, header) };
+        let reply = self.writable()?.ask(IOCTL_ATA_PASS_THROUGH, bytes, header)?;
+        native_sector(reply.get(header - 16..header)?, long)
+    }
+
+    /// Uma página de identificação da norma SCSI (VPD), de um SAS ou SCSI.
+    pub fn vital(&self, page: u8) -> Option<Vec<u8>> {
+        if !matches!(self.bus, 1 | 6 | BUS_SAS) {
+            return None;
+        }
+        scsi_command(&self.writable()?, &[0x12, 1, page, 0, 64, 0], 64).filter(|(status, _, d)| *status == 0 && d[1] == page).map(|(.., d)| d)
+    }
+
     /// Uma página do protocolo NVMe: `kind` 1 = identificação, 2 = registro.
     pub fn nvme_page(&self, handle: &Handle, kind: u32, value: u32, sub: u32, room: usize) -> Option<Vec<u8>> {
         // Propriedade 50, protocolo NVMe (3); os dados vêm logo depois do pedido.
@@ -1376,7 +1512,7 @@ impl Disk {
 
     /// As páginas de registro de um SAS ou SCSI. Um SATA atrás de um controlador
     /// SAS já respondeu ao SMART, que diz mais.
-    fn scsi_logs(&mut self) -> Option<(Option<f32>, Option<f32>, Vec<Reading>)> {
+    fn scsi_logs(&mut self) -> Option<scsi::Answer> {
         if !matches!(self.bus, 1 | 6 | BUS_SAS) || self.removable || self.logs == Some(false) {
             return None;
         }
@@ -1440,7 +1576,25 @@ impl Disk {
         self.refusals[way] >= 3
     }
 
+    /// A saúde e, por cima dela, a nota.
     fn read_health(&mut self, handle: &Handle) {
+        let record = self.ask_health(handle);
+        grade::judge(&mut self.health, record);
+    }
+
+    /// As estatísticas que um SATA guarda à parte do SMART. Mudam devagar, e quem as recusa três
+    /// vezes só volta a ser perguntado com o disco ligado de novo.
+    fn read_statistics(&mut self) -> Statistics {
+        if matches!(self.bus, BUS_ATA | BUS_SATA) && !self.removable && self.statistics.1 < 3 && due(self.statistics.0, CHECK_EVERY) {
+            match self.ata_pages([0xD5, 8, 4, 0x4F, 0xC2, 0xA0, 0xB0], 4096) {
+                Some(log) => self.statistics = (Some(Instant::now()), 0, parse_statistics(&log)),
+                None => self.statistics.1 += 1,
+            }
+        }
+        self.statistics.2
+    }
+
+    fn ask_health(&mut self, handle: &Handle) -> grade::Record {
         if self.bus == BUS_NVME || (self.bus == BUS_RAID && self.nvme_behind != Some(false)) {
             // O registro 2 é o de saúde.
             let page = self.nvme_page(handle, 2, 2, 0, 512);
@@ -1454,7 +1608,8 @@ impl Disk {
                 self.health = health;
                 self.spots = nvme_spots(&page);
                 self.temperature_from_health(celsius);
-                return;
+                // As unidades são de mil setores de 512 bytes.
+                return grade::Record { hours: Some(u64_at(&page, 128)), written: Some(u64_at(&page, 48) as f64 * 512_000.0) };
             }
         }
         // SMART: direto do disco nos SATA; por trás do adaptador nos USB, RAID
@@ -1463,15 +1618,15 @@ impl Disk {
             let attributes = parse_smart(&values, limits.as_deref().unwrap_or_default());
             self.health = smart_health(&attributes, verdict);
             self.temperature_from_health(smart_temperature(&attributes));
-            return;
+            return smart_record(&attributes);
         }
-        if let Some((celsius, limit, health)) = self.scsi_logs() {
+        if let Some((celsius, limit, record, health)) = self.scsi_logs() {
             self.health = health;
             self.temperature_from_health(celsius);
             if let Some(main) = self.temperatures.first_mut() {
                 main.limit = main.limit.or(limit);
             }
-            return;
+            return record;
         }
         let predicted = handle.ask(IOCTL_STORAGE_PREDICT_FAILURE, &[], 516);
         let (values, limits) = if matches!(self.bus, BUS_ATA | BUS_SATA) {
@@ -1485,13 +1640,35 @@ impl Disk {
         let attributes = values.map(|page| parse_smart(&page, limits.as_deref().unwrap_or_default())).unwrap_or_default();
         let failing = predicted.as_ref().map(|d| u32_at(d, 0) != 0);
         self.health = smart_health(&attributes, failing);
+        let mut record = smart_record(&attributes);
+        if !attributes.is_empty() {
+            let statistics = self.read_statistics();
+            if let Some(used) = statistics.used.filter(|_| !self.health.iter().any(|known| known.kind == Kind::Life)) {
+                self.health.push(number("Vida útil usada", Kind::Life, used, LIFE_USED));
+            }
+            // Alguns contam o tempo em minutos; as estatísticas da norma são sempre em horas.
+            if let Some(hours_on) = statistics.hours.filter(|hours| *hours > 0 && record.hours.is_none_or(|own| own / 40 >= *hours)) {
+                if record.hours.is_some() && let Some(known) = self.health.iter_mut().find(|known| known.name == "Tempo ligado") {
+                    *known = words("Tempo ligado", Kind::Health, hours(hours_on), "das estatísticas do disco: o atributo 009 dele conta em minutos");
+                }
+                record.hours = Some(hours_on);
+            }
+            if record.written.is_none() && let Some(sectors) = statistics.sectors.filter(|sectors| *sectors > 0 && self.sector >= 512) {
+                let written = sectors as f64 * self.sector as f64;
+                record.written = Some(written);
+                self.health.push(words("Total gravado", Kind::Health, amount(written), "das estatísticas do disco"));
+            }
+        }
         // O que o Windows sabe do desgaste de um que não tem SMART (UFS, cartões).
         if !self.health.iter().any(|known| known.kind == Kind::Life)
-            && let Some(used) = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(62), 56).and_then(|d| endurance(&d))
+            && let Some(d) = handle.ask(IOCTL_STORAGE_QUERY_PROPERTY, &property(62), 56)
         {
-            self.health.push(used);
+            let (list, written) = endurance(&d);
+            self.health.extend(list);
+            record.written = record.written.or(written);
         }
         self.temperature_from_health(smart_temperature(&attributes));
+        record
     }
 
     /// A temperatura que veio junto com a saúde, quando o driver não a informa.
@@ -1631,8 +1808,15 @@ fn parse_temperatures(d: &[u8]) -> Vec<Reading> {
             if index == 0 && warning.is_some_and(|w| raw >= w) {
                 detail = format!("acima do limite: {detail}");
             }
-            // O alerta; sem ele, o ponto crítico.
-            let limit = warning.or(critical).filter(|_| index == 0).map(f32::from);
+            // A faixa em que este ponto deve ficar: acima ou abaixo dela o disco avisa o Windows.
+            let (over, under) = (u16_at(d, at + 4) as i16, u16_at(d, at + 6) as i16);
+            let range = Some((under, over)).filter(|(under, over)| *over > 0 && *over < 150 && *under > -100 && over > under);
+            if let Some((under, over)) = range {
+                let text = format!("o fabricante quer entre {under} e {over} °C");
+                detail = if detail.is_empty() { text } else { format!("{detail} · {text}") };
+            }
+            // O alerta; sem ele, o ponto crítico e, por último, o alto da faixa.
+            let limit = warning.or(critical).filter(|_| index == 0).or(range.map(|(_, over)| over)).map(f32::from);
             Some(number(name, Kind::Temperature, raw as f32, detail).limited(limit, if index == 0 { Alarm::Main } else { Alarm::Quiet }))
         })
         .collect()
@@ -1703,9 +1887,17 @@ fn nvme_spots(page: &[u8]) -> Vec<Reading> {
         .collect()
 }
 
-/// `STORAGE_HW_ENDURANCE_DATA_DESCRIPTOR`: o bit 2 diz que o percentual vale.
-fn endurance(d: &[u8]) -> Option<Reading> {
-    (u32_at(d, 8) & 4 != 0 && d.len() >= 24).then(|| number("Vida útil usada", Kind::Life, u32_at(d, 20) as f32, LIFE_USED))
+/// `STORAGE_HW_ENDURANCE_DATA_DESCRIPTOR`: cada bit do campo em 8 diz se um dos outros vale: o 2 é
+/// o do percentual, o 3 o dos bytes lidos e o 4 o dos gravados. Volta também o total gravado.
+fn endurance(d: &[u8]) -> (Vec<Reading>, Option<f64>) {
+    let valid = |bit: u32, end: usize| u32_at(d, 8) & (1 << bit) != 0 && d.len() >= end;
+    let mut out: Vec<Reading> = valid(2, 24).then(|| number("Vida útil usada", Kind::Life, u32_at(d, 20) as f32, LIFE_USED)).into_iter().collect();
+    let total = |bit: u32, at: usize| valid(bit, at + 16).then(|| u64_at(d, at) as f64).filter(|total| *total > 0.0);
+    let (read, written) = (total(3, 24), total(4, 40));
+    for (name, total) in [("Total gravado", written), ("Total lido", read)] {
+        out.extend(total.map(|total| words(name, Kind::Health, amount(total), "")));
+    }
+    (out, written)
 }
 
 /// Horas como "1.234 h (51 dias)".
@@ -1762,20 +1954,39 @@ fn parse_smart(values: &[u8], limits: &[u8]) -> Vec<Attribute> {
 fn smart_name(id: u8) -> &'static str {
     match id {
         1 => "Taxa de erros de leitura",
+        2 => "Desempenho geral",
         3 => "Tempo até girar",
         4 => "Partidas do motor",
         5 => "Setores realocados",
         7 => "Taxa de erros de posicionamento",
+        8 => "Desempenho do posicionamento",
         9 => "Horas ligado",
         10 => "Novas tentativas de girar",
         11 => "Novas tentativas de calibrar",
         12 => "Vezes ligado",
+        13 => "Erros de leitura corrigidos por software",
+        22 => "Nível de hélio",
+        168 => "Erros na conexão SATA",
+        169 => "Blocos defeituosos",
+        201 => "Erros de leitura por software",
+        202 => "Erros de endereço",
+        206 => "Altura da cabeça",
+        210 => "Vibração ao gravar",
+        220 => "Desvio dos pratos",
+        222 => "Horas de cabeça em uso",
+        223 => "Novas tentativas de carga da cabeça",
+        224 => "Atrito da cabeça",
+        225 => "Recolhimentos da cabeça",
+        226 => "Tempo de carga da cabeça",
+        230 => "Amplitude da cabeça",
+        250 => "Novas tentativas de leitura",
+        254 => "Quedas",
         170 | 180 | 232 => "Reserva de blocos",
         171 | 181 => "Falhas de gravação",
-        172 | 182 => "Falhas de apagamento",
+        172 | 176 | 182 => "Falhas de apagamento",
         173 | 177 => "Desgaste das células",
         174 => "Quedas de energia inesperadas",
-        179 => "Blocos de reserva usados",
+        178 | 179 => "Blocos de reserva usados",
         183 => "Reduções de velocidade do SATA",
         184 => "Erros de ponta a ponta",
         187 => "Erros não corrigíveis",
@@ -1801,6 +2012,29 @@ fn smart_name(id: u8) -> &'static str {
     }
 }
 
+/// Os SSD da Micron e da Crucial usam números próprios: estes, juntos, só eles têm.
+fn micron(attributes: &[Attribute]) -> bool {
+    [173, 202, 246, 247, 248].iter().all(|id| attributes.iter().any(|a| a.id == *id))
+}
+
+/// O nome de um atributo, levando em conta os outros: o mesmo número muda de sentido de uma
+/// família para outra.
+fn named(id: u8, attributes: &[Attribute]) -> String {
+    let own = match id {
+        _ if !micron(attributes) => "",
+        180 => "Blocos de reserva sem uso",
+        210 => "Erros corrigidos pela redundância interna",
+        _ => "",
+    };
+    if own.is_empty() { attribute_name(id, mechanical(attributes)) } else { own.to_string() }
+}
+
+/// O que serve à nota: as horas e, onde a unidade é conhecida, os bytes gravados.
+fn smart_record(attributes: &[Attribute]) -> grade::Record {
+    let raw = |id: u8| attributes.iter().find(|a| a.id == id).map(|a| a.raw);
+    grade::Record { hours: raw(9).map(|raw| raw & 0xFFFF_FFFF), written: raw(246).filter(|_| micron(attributes)).map(|sectors| sectors as f64 * 512.0) }
+}
+
 /// Quanto de uma unidade já está ocupado; é o que permite avisar que ela vai encher.
 fn space(letter: &str) -> Option<Reading> {
     let (free, total) = crate::extras::free_space(&format!("{letter}\\"))?;
@@ -1819,8 +2053,9 @@ fn smart_health(attributes: &[Attribute], failing: Option<bool>) -> Vec<Reading>
         return Vec::new();
     }
     let raw = |id: u8| attributes.iter().find(|a| a.id == id).map(|a| a.raw & 0xFFFF_FFFF);
-    let below: Vec<String> = attributes.iter().filter(|a| a.critical && a.limit > 0 && a.current <= a.limit).map(|a| attribute_name(a.id)).collect();
-    let bad: Vec<String> = [5, 197, 198, 187].into_iter().filter(|id| raw(*id).is_some_and(|count| count > 0)).map(attribute_name).collect();
+    // O hélio que vaza não volta: vale o limite mesmo sem a marca de crítico.
+    let below: Vec<String> = attributes.iter().filter(|a| (a.critical || a.id == 22) && a.limit > 0 && a.current <= a.limit).map(|a| named(a.id, attributes)).collect();
+    let bad: Vec<String> = [5, 197, 198, 187].into_iter().filter(|id| raw(*id).is_some_and(|count| count > 0)).map(|id| named(id, attributes)).collect();
     let state = if failing == Some(true) || !below.is_empty() {
         let why = if below.is_empty() { "o próprio disco avisa: faça uma cópia do que importa".to_string() } else { format!("no limite: {}; faça uma cópia do que importa", below.join(", ")) };
         words("Estado", Kind::Health, FAILING, why)
@@ -1836,9 +2071,13 @@ fn smart_health(attributes: &[Attribute], failing: Option<bool>) -> Vec<Reading>
     if let Some(total) = raw(12) {
         out.push(counted("Vezes ligado", total, ""));
     }
-    // A nota destes, de 0 a 100, é quanto da vida ainda resta.
-    if let Some(left) = [231, 233, 177].into_iter().find_map(|id| attributes.iter().find(|a| a.id == id && (1..=100).contains(&a.current))) {
-        out.push(number("Vida restante", Kind::Life, left.current as f32, format!("a nota do atributo {}, {}", left.id, attribute_name(left.id))));
+    // A nota destes, de 0 a 100, é quanto da vida ainda resta; num disco de pratos eles são outra coisa.
+    let wear: &[u8] = if mechanical(attributes) { &[] } else { &[231, 202, 233, 177, 173] };
+    if let Some(left) = wear.iter().find_map(|id| attributes.iter().find(|a| a.id == *id && (1..=100).contains(&a.current))) {
+        out.push(number("Vida restante", Kind::Life, left.current as f32, format!("a nota do atributo {}, {}", left.id, named(left.id, attributes))));
+    }
+    if let Some(written) = smart_record(attributes).written.filter(|bytes| *bytes > 0.0) {
+        out.push(words("Total gravado", Kind::Health, amount(written), "o atributo SMART 246"));
     }
     // Os que dizem que algo vai mal, como números: aceitam limite e vão para o gráfico.
     for id in [5, 197, 198, 187, 199] {
@@ -1847,13 +2086,37 @@ fn smart_health(attributes: &[Attribute], failing: Option<bool>) -> Vec<Reading>
     out.extend(attributes.iter().map(|a| {
         let limit = if a.limit > 0 { a.limit.to_string() } else { "nenhum".to_string() };
         let note = if a.critical { " · atributo crítico" } else { "" };
-        words(format!("{:03} {}", a.id, attribute_name(a.id)), Kind::Smart, thousands(a.raw), format!("nota {} (pior {}, limite {limit}){note}", a.current, a.worst))
+        words(format!("{:03} {}", a.id, named(a.id, attributes)), Kind::Smart, thousands(a.raw), format!("nota {} (pior {}, limite {limit}){note}", a.current, a.worst))
     }));
     out
 }
 
-fn attribute_name(id: u8) -> String {
-    match smart_name(id) {
+/// Os números que querem dizer outra coisa num SSD: os HDs os usavam antes para a parte
+/// mecânica, e ali o 231 era uma temperatura.
+fn solid_name(id: u8) -> &'static str {
+    match id {
+        202 | 231 => "Vida restante",
+        206 => "Taxa de erros de gravação",
+        201 => "Erros não corrigíveis por software",
+        230 => "Situação da vida útil",
+        233 => "Indicador de desgaste",
+        235 => "Quedas de energia recuperadas",
+        246 => "Setores gravados",
+        247 => "Páginas gravadas pelo computador",
+        248 => "Páginas gravadas pelo próprio SSD",
+        249 => "Gravado nas células, em GiB",
+        _ => "",
+    }
+}
+
+/// O disco é de pratos? Alguns SSDs trazem os atributos da mecânica, mas sempre em zero.
+fn mechanical(attributes: &[Attribute]) -> bool {
+    attributes.iter().any(|a| a.raw != 0 && matches!(a.id, 3 | 7 | 8 | 22 | 193 | 220 | 222..=226 | 240))
+}
+
+fn attribute_name(id: u8, mechanical: bool) -> String {
+    let own = if mechanical { "" } else { solid_name(id) };
+    match if own.is_empty() && !(mechanical && matches!(id, 231 | 233)) { smart_name(id) } else { own } {
         "" => "Do fabricante".to_string(),
         name => name.to_string(),
     }
@@ -1865,6 +2128,8 @@ struct EnergyMeter {
     path: String,
     handle: Handle,
     channels: Vec<String>,
+    /// Quem fez o medidor, o modelo e a revisão, como o driver os diz.
+    maker: (String, u16),
     /// Energia (picowatt-hora) e instante (100 ns) da leitura anterior de cada canal.
     previous: Vec<(u64, u64)>,
 }
@@ -1874,11 +2139,12 @@ impl EnergyMeter {
         let handle = Handle::open(&path, GENERIC_READ.0)?;
         let version = u16_at(&handle.ask(IOCTL_EMI_GET_VERSION, &[], 2)?, 0);
         let size = u32_at(&handle.ask(IOCTL_EMI_GET_METADATA_SIZE, &[], 4)?, 0) as usize;
-        let channels = parse_meter(version, &handle.ask(IOCTL_EMI_GET_METADATA, &[], size.clamp(8, 1 << 16))?);
+        let sheet = handle.ask(IOCTL_EMI_GET_METADATA, &[], size.clamp(8, 1 << 16))?;
+        let channels = parse_meter(version, &sheet);
         if channels.is_empty() {
             return None;
         }
-        let mut meter = Self { path, handle, channels, previous: Vec::new() };
+        let mut meter = Self { path, handle, channels, maker: meter_maker(version, &sheet), previous: Vec::new() };
         meter.previous = meter.measure().unwrap_or_default();
         Some(meter)
     }
@@ -1894,6 +2160,14 @@ impl EnergyMeter {
         let before = std::mem::replace(&mut self.previous, now.clone());
         self.channels.iter().zip(before.iter().zip(&now)).filter_map(|(name, (before, now))| Some((name.clone(), watts(*before, *now)?))).collect()
     }
+}
+
+/// O fabricante, o modelo (16 letras cada um) e a revisão. A versão 1 tem a unidade antes deles.
+fn meter_maker(version: u16, d: &[u8]) -> (String, u16) {
+    let at = if version == 1 { 4 } else { 0 };
+    let part = |at: usize| d.get(at..at + 32).map(utf16).unwrap_or_default().trim().to_string();
+    let name: Vec<String> = [part(at), part(at + 32)].into_iter().filter(|part| !part.is_empty()).collect();
+    (name.join(" "), u16_at(d, at + 64))
 }
 
 /// O consumo entre duas leituras (energia em picowatt-hora, instante em 100 ns).
@@ -1955,12 +2229,32 @@ struct Zone {
     passive_limit: Option<f32>,
 }
 
+/// O que os contadores do Windows dizem de cada vez.
+#[derive(Default)]
+struct Surroundings {
+    zones: Vec<Zone>,
+    /// O desempenho permitido ao processador, em %.
+    allowed: Option<f32>,
+    /// Os medidores do computador inteiro que o firmware mostra: watts e o teto dado a cada um.
+    machine: Vec<(f32, Option<f32>)>,
+    /// Os canais do medidor do processador, em watts.
+    channels: Vec<(String, f32)>,
+}
+
 /// Os contadores "Thermal Zone Information" do Windows.
 struct Zones {
     query: PDH_HQUERY,
-    /// Temperatura em décimos de kelvin, em kelvin, o limite passivo e o
-    /// desempenho permitido ao processador.
-    counters: [Option<PDH_HCOUNTER>; 4],
+    /// Temperatura em décimos de kelvin, em kelvin, o limite passivo, o
+    /// desempenho permitido ao processador, o consumo e o teto dos medidores do
+    /// computador e o consumo dos canais do processador (os três em miliwatts).
+    counters: [Option<PDH_HCOUNTER>; 7],
+}
+
+/// Os medidores de verdade, na ordem do nome: "_Total" soma os outros, e um parado em zero não mede.
+fn meter_values(power: &HashMap<String, f64>) -> Vec<(String, f32)> {
+    let mut out: Vec<(String, f32)> = power.iter().filter(|(name, milliwatts)| !name.eq_ignore_ascii_case("_Total") && **milliwatts > 0.0 && **milliwatts < 1e8).map(|(name, milliwatts)| (name.clone(), (*milliwatts / 1000.0) as f32)).collect();
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out
 }
 
 impl Zones {
@@ -1977,6 +2271,9 @@ impl Zones {
                     w!("\\Thermal Zone Information(*)\\Temperature"),
                     w!("\\Thermal Zone Information(*)\\% Passive Limit"),
                     w!("\\Processor Information(*)\\% Performance Limit"),
+                    w!("\\Power Meter(*)\\Power"),
+                    w!("\\Power Meter(*)\\Power Budget"),
+                    w!("\\Energy Meter(*)\\Power"),
                 ]
                 .map(|path| {
                     let mut counter = PDH_HCOUNTER::default();
@@ -1988,11 +2285,11 @@ impl Zones {
         }
     }
 
-    fn read(&mut self) -> (Vec<Zone>, Option<f32>) {
+    fn read(&mut self) -> Surroundings {
         if unsafe { PdhCollectQueryData(self.query) } != 0 {
             return Default::default();
         }
-        let [precise, whole, limit, allowed] = self.counters.map(|counter| counter.map(instances).unwrap_or_default());
+        let [precise, whole, limit, allowed, power, budget, channels] = self.counters.map(|counter| counter.map(instances).unwrap_or_default());
         // De cada processador lógico, o mais contido.
         let allowed = allowed.values().map(|v| *v as f32).filter(|v| *v > 0.0).reduce(f32::min);
         let zones = whole
@@ -2006,7 +2303,8 @@ impl Zones {
                 (kelvin > 0.0 && plausible(celsius)).then(|| Zone { name: zone_name(name), instance: name.clone(), celsius, passive_limit: limit.get(name).map(|v| *v as f32) })
             })
             .collect();
-        (zones, allowed)
+        let machine = meter_values(&power).into_iter().map(|(name, watts)| (watts, budget.get(&name).filter(|budget| **budget > 0.0 && **budget < 1e8).map(|budget| (*budget / 1000.0) as f32))).collect();
+        Surroundings { zones, allowed, machine, channels: meter_values(&channels) }
     }
 }
 
@@ -2051,7 +2349,28 @@ fn instances(counter: PDH_HCOUNTER) -> HashMap<String, f64> {
 fn batteries() -> Vec<Device> {
     let paths = interfaces(&GUID_DEVICE_BATTERY);
     let several = paths.len() > 1;
-    paths.iter().enumerate().filter_map(|(index, path)| battery(path, index, several)).collect()
+    let mut out: Vec<Device> = Vec::new();
+    for mut device in paths.iter().enumerate().filter_map(|(index, path)| battery(path, index, several)) {
+        // Duas iguais que não dizem o número de série.
+        let same = out.iter().filter(|known| known.key.strip_prefix(device.key.as_str()).is_some_and(|rest| rest.is_empty() || rest.starts_with('#'))).count();
+        if same > 0 {
+            device.key = format!("{}#{}", device.key, same + 1);
+        }
+        out.push(device);
+    }
+    out
+}
+
+/// A chave de uma bateria: o que a identifica, e não a ordem em que o Windows a deu. A
+/// ordem só vale para a que não diz nada de si.
+fn battery_key(unique: &str, serial: &str, model: &str, index: usize) -> String {
+    let clean = |text: &str| text.split(|c: char| c == '|' || c.is_whitespace() || c.is_control()).filter(|part| !part.is_empty()).collect::<Vec<_>>().join("-");
+    let own = match (clean(unique), clean(serial)) {
+        (unique, _) if !unique.is_empty() => unique,
+        (_, serial) if !serial.is_empty() => [clean(model), serial].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join("-"),
+        _ => return format!("battery{index}"),
+    };
+    format!("battery:{own}")
 }
 
 fn battery(path: &str, index: usize, several: bool) -> Option<Device> {
@@ -2066,6 +2385,8 @@ fn battery(path: &str, index: usize, several: bool) -> Option<Device> {
     let info = query(0, 36)?;
     let status = handle.ask(IOCTL_BATTERY_QUERY_STATUS, &[tag, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>(), 16);
     // A temperatura vem em décimos de kelvin; poucas baterias a informam.
+    let (serial, model, maker) = (text(8), text(4), text(6));
+    let key = battery_key(&text(7), &serial, &model, index);
     let celsius = query(2, 4).map(|d| u32_at(&d, 0) as f32 / 10.0 - 273.15).filter(|c| plausible(*c));
     let mut readings = battery_readings(&info, status.as_deref(), celsius);
     if let Some(time) = battery_time(query(3, 4).map(|d| u32_at(&d, 0)), status.as_deref()) {
@@ -2074,7 +2395,7 @@ fn battery(path: &str, index: usize, several: bool) -> Option<Device> {
     if let Some(made) = query(5, 4).and_then(|d| made_in(&d)) {
         readings.push(words("Fabricada em", Kind::Device, made, ""));
     }
-    for (name, value) in [("Fabricante", text(6)), ("Modelo", text(4)), ("Número de série", text(8))] {
+    for (name, value) in [("Fabricante", maker), ("Modelo", model), ("Número de série", serial)] {
         if !value.is_empty() {
             readings.push(words(name, Kind::Device, value, ""));
         }
@@ -2087,7 +2408,7 @@ fn battery(path: &str, index: usize, several: bool) -> Option<Device> {
         (false, false) => "Bateria".to_string(),
     };
     Some(Device {
-        key: format!("battery{index}"),
+        key,
         title: title.clone(),
         short: title,
         class: Class::Battery,
@@ -2111,6 +2432,27 @@ fn battery_time(seconds: Option<u32>, status: Option<&[u8]>) -> Option<Reading> 
     })
 }
 
+/// Os limites de consumo (e de corrente) que valem agora: o BIOS e o fabricante do computador os
+/// mudam com ele ligado, e por isso são medidas como as outras.
+fn cap_readings(caps: &crate::kernel::Caps) -> Vec<Reading> {
+    let window = |seconds: f32| if seconds >= 1.0 { format!("{} s", format!("{seconds:.1}").trim_end_matches(".0").replace('.', ",")) } else { Kind::Time.text(seconds * 1000.0) };
+    let mut out = Vec::new();
+    if let Some((watts, seconds)) = caps.long {
+        let detail = if seconds > 0.0 { format!("o que ele pode gastar sem parar, na média de {}", window(seconds)) } else { "o que ele pode gastar sem parar".to_string() };
+        out.push(number("Limite de consumo longo", Kind::Power, watts, detail));
+    }
+    if let Some((watts, seconds)) = caps.short {
+        let detail = if seconds > 0.0 { format!("o que ele pode gastar por instantes, na média de {}", window(seconds)) } else { "o que ele pode gastar por instantes".to_string() };
+        out.push(number("Limite de consumo curto", Kind::Power, watts, detail));
+    }
+    out.extend(caps.peak.map(|watts| number("Limite de consumo de pico", Kind::Power, watts, "o que nem por um instante ele pode passar")));
+    out.extend(caps.current.map(|amperes| number("Limite de corrente", Kind::Current, amperes, "a corrente máxima dos núcleos")));
+    if let Some(locked) = caps.locked.filter(|_| caps.long.is_some() || caps.short.is_some()) {
+        out.push(words("Limites de consumo", Kind::Health, if locked { "Travados" } else { "Abertos" }, if locked { "o BIOS não deixa mudar até reiniciar" } else { "um programa pode mudá-los" }));
+    }
+    out
+}
+
 /// `BATTERY_MANUFACTURE_DATE`: dia, mês e ano.
 fn made_in(d: &[u8]) -> Option<String> {
     let (day, month, year) = (*d.first()?, *d.get(1)?, u16_at(d, 2));
@@ -2130,6 +2472,8 @@ fn battery_readings(info: &[u8], status: Option<&[u8]>, celsius: Option<f32>) ->
         let state = u32_at(status, 0);
         let flow = match state {
             s if s & 4 != 0 => "carregando",
+            // O bit 3 é da própria bateria: não dá mais para sustentar o computador.
+            s if s & 10 == 10 => "descarregando, em nível crítico",
             s if s & 2 != 0 => "descarregando",
             s if s & 1 != 0 => "na tomada, sem carregar",
             _ => "",
@@ -2167,6 +2511,16 @@ fn battery_readings(info: &[u8], status: Option<&[u8]>, celsius: Option<f32>) ->
     }
     if let Some(cycles) = cycles {
         out.push(number("Ciclos de carga", Kind::Count, cycles as f32, ""));
+    }
+    if !relative {
+        let share = |mwh: u32| full.map_or(String::new(), |full| format!("{:.0} % da carga cheia", mwh as f32 * 100.0 / full as f32));
+        for (name, at) in [("Carga em que convém avisar", 24), ("Carga em que ela mesma se diz no fim", 20)] {
+            out.extend(known(u32_at(info, at)).filter(|mwh| full.is_none_or(|full| *mwh < full)).map(|mwh| words(name, Kind::Device, energy(mwh), share(mwh))));
+        }
+        out.extend(known(u32_at(info, 28)).map(|mwh| words("Reserva escondida", Kind::Device, energy(mwh), "o que ela ainda guarda quando já mostra 0 %")));
+    }
+    if info.len() >= 8 {
+        out.push(words("Recarregável", Kind::Device, if info[4] == 1 { "Sim" } else { "Não" }, ""));
     }
     let chemistry = ascii_at(info.get(8..12).unwrap_or_default(), 0);
     if !chemistry.is_empty() {
@@ -2212,7 +2566,7 @@ fn day(at: i64) -> u32 {
 }
 
 /// A posição de cada uma vai para o arquivo dos sensores conhecidos: as novas, no fim.
-const CLASSES: [Class; 7] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network];
+const CLASSES: [Class; 8] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen];
 
 impl Probe {
     /// A linha dele no arquivo dos sensores conhecidos.
@@ -2283,6 +2637,11 @@ fn is_clock(key: &str) -> bool {
 /// O mesmo, para o que vem das placas de rede.
 fn is_network(key: &str) -> bool {
     key.starts_with(NETWORK)
+}
+
+/// E o que vem de contar os quadros dos programas, que só se liga quando alguém os quer.
+fn is_frames(key: &str) -> bool {
+    key.starts_with(live::SCREEN)
 }
 
 /// Os dispositivos com um sensor no ícone da bandeja: um disco destes é lido
@@ -2498,6 +2857,7 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
                 Unit::Ampere => Kind::Current,
                 Unit::Percent => Kind::Percent,
                 Unit::Rpm => Kind::Fan,
+                Unit::Celsius => Kind::Temperature,
             };
             out.push(number(name.clone(), kind, *value, source));
         }
@@ -2551,12 +2911,12 @@ pub fn record(tracks: &mut Vec<Track>, now: Vec<(String, String, f32)>) {
 
 impl Board {
     /// O que alguém quer a toda hora, mesmo sem nada aberto: a frequência dos
-    /// processadores e as taxas das placas de rede.
-    pub fn wants(&self) -> (bool, bool) {
+    /// processadores, as taxas das placas de rede e os quadros por segundo.
+    pub fn wants(&self) -> (bool, bool, bool) {
         let logging = logging();
         let ruled: Vec<u64> = lock(&RULES).iter().map(|(id, _)| *id).collect();
         let wanted = |of: fn(&str) -> bool| logging || lock(&PICKED).iter().any(|key| of(key)) || (!ruled.is_empty() && self.probes.iter().any(|probe| of(&probe.key) && ruled.contains(&probe.id)));
-        (wanted(is_clock), wanted(is_network))
+        (wanted(is_clock), wanted(is_network), wanted(is_frames))
     }
 
     /// Uma passada do coletor: `live` e as placas de vídeo a cada tique; o resto,
@@ -2955,6 +3315,75 @@ fn row_id<'a>(parts: impl IntoIterator<Item = &'a str>) -> u64 {
     parts.into_iter().flat_map(str::bytes).fold(0xCBF2_9CE4_8422_2325, |hash, byte| (hash ^ byte as u64).wrapping_mul(0x0000_0100_0000_01B3))
 }
 
+/// O arquivo dos sensores conhecidos, ao lado das configurações.
+pub const KNOWN_FILE: &str = "sensors.txt";
+
+/// As placas de rede já foram gravadas pelo nome, que a pessoa troca, e as baterias pelo número
+/// de ordem: passa o que foi escolhido (ícone, popup, gráficos, limites) para o que não muda.
+pub fn migrate(store: &mut crate::settings::Store) {
+    let file = store.dir().map(|dir| dir.join(KNOWN_FILE));
+    let known = file.as_ref().and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default();
+    let old = |text: &str, prefix: &str, other: fn(char) -> bool| text.match_indices(prefix).any(|(at, _)| text[at + prefix.len()..].starts_with(other));
+    let any = |prefix: &str, other: fn(char) -> bool| old(&known, prefix, other) || store.with_prefix("").any(|(_, value)| old(value, prefix, other));
+    let mut renames = Vec::new();
+    if any(NETWORK, |c| c != '{') {
+        renames.extend(crate::netinfo::names().into_iter().map(|(name, guid)| (format!("{NETWORK}{name}"), format!("{NETWORK}{guid}"))));
+    }
+    if any("battery", |c| c.is_ascii_digit()) {
+        renames.extend(batteries().into_iter().enumerate().map(|(index, device)| (format!("battery{index}"), device.key)));
+    }
+    renames.retain(|(old, new)| old != new);
+    if renames.is_empty() {
+        return;
+    }
+    store.rewrite(|value| renamed(value, &renames));
+    let (known, moved) = renamed_known(&known, &renames);
+    for (old, new) in moved {
+        let (old, new) = (format!("{RULE_PREFIX}{old:016x}"), format!("{RULE_PREFIX}{new:016x}"));
+        if let Some(rule) = store.get(&old).map(str::to_string) {
+            store.remove(&old);
+            store.set(&new, rule);
+        }
+    }
+    if let Some(file) = file.filter(|_| !known.is_empty()) {
+        let _ = std::fs::write(file, known);
+    }
+    store.save();
+}
+
+/// Troca as chaves dos dispositivos num valor gravado: a de um sensor segue com "|", e a do
+/// próprio dispositivo vem depois de `DEVICE_PREFIX`.
+fn renamed(value: &str, renames: &[(String, String)]) -> Option<String> {
+    let mut out = value.to_string();
+    for (old, new) in renames {
+        out = out.replace(&format!("{old}|"), &format!("{new}|"));
+        let whole = format!("{DEVICE_PREFIX}{old}");
+        if out == whole {
+            out = format!("{DEVICE_PREFIX}{new}");
+        }
+    }
+    (out != value).then_some(out)
+}
+
+/// O arquivo dos sensores conhecidos com os dispositivos novos, e o número que cada sensor
+/// tinha e passa a ter: é por ele que o limite de cada um foi gravado.
+fn renamed_known(text: &str, renames: &[(String, String)]) -> (String, Vec<(u64, u64)>) {
+    let mut moved = Vec::new();
+    let mut lines: Vec<String> = Vec::new();
+    for line in text.lines() {
+        let found = Probe::parse(line).and_then(|probe| Some((renames.iter().find(|(old, _)| *old == probe.device)?.1.clone(), probe)));
+        let Some((new, mut probe)) = found else {
+            lines.push(line.to_string());
+            continue;
+        };
+        let id = rule_id(&new, probe.kind, &probe.name);
+        moved.push((probe.id, id));
+        probe.device = new;
+        lines.push(probe.line());
+    }
+    (lines.iter().map(|line| format!("{line}\n")).collect(), moved)
+}
+
 /// Lê as regras gravadas.
 pub fn load_rules(store: &crate::settings::Store) {
     let mut rules: Vec<(u64, Rule)> = store.with_prefix(RULE_PREFIX).filter_map(|(id, text)| Some((u64::from_str_radix(id, 16).ok()?, Rule::read(text)?))).collect();
@@ -3330,7 +3759,8 @@ pub fn measures(cells: &[String]) -> bool {
 }
 
 /// Os tipos de medida, na ordem em que aparecem na árvore, e o nome de cada ramo.
-const BRANCHES: [(Kind, &str); 23] = [
+const BRANCHES: [(Kind, &str); 24] = [
+    (Kind::Frames, "Quadros"),
     (Kind::Temperature, "Temperaturas"),
     (Kind::Fan, "Ventoinhas"),
     (Kind::Power, "Consumo"),
@@ -3395,7 +3825,8 @@ pub fn whole(row: &Row) -> Vec<String> {
     let (Some(name), Some(label), Some(device)) = (parts.next(), parts.next(), parts.next()) else { return Vec::new() };
     let Some((kind, _)) = BRANCHES.iter().find(|(kind, _)| kind.label() == label) else { return Vec::new() };
     if device == CORES {
-        return vec![format!("cpu|{label}|{}", if *kind == Kind::Clock { CPU_CLOCK } else { CPU_USE })];
+        let above = if *kind != Kind::Clock { CPU_USE } else if name.ends_with(live::EACH_EFFECTIVE) { live::EFFECTIVE } else { CPU_CLOCK };
+        return vec![format!("cpu|{label}|{above}")];
     }
     // "Núcleos (2)" é do segundo processador.
     let (base, which) = name.find(" (").map_or((name, ""), |at| name.split_at(at));
@@ -3431,6 +3862,7 @@ fn card_names(gpus: &crate::gpu::Meter) -> Vec<String> {
 
 pub fn section(m: &Metrics) -> Data {
     watch();
+    crate::frames::show();
     let mut data = Data::default();
     let today = crate::process::local_time(crate::metrics::filetime_now());
     if snapshot().is_none() {
@@ -3550,6 +3982,65 @@ mod tests {
         assert!(parse_temperatures(&[]).is_empty());
     }
 
+    #[test]
+    fn a_faixa_de_cada_ponto() {
+        let mut d = vec![0u8; 24 + 16 * 2];
+        put(&mut d, 12, &2u16.to_le_bytes());
+        put(&mut d, 24, &[0, 0, 40, 0, 70, 0, 0, 0]);
+        put(&mut d, 40, &[1, 0, 45, 0, 0, 0, 0, 0]);
+        let list = parse_temperatures(&d);
+        assert_eq!((list[0].detail.as_str(), list[0].limit), ("o fabricante quer entre 0 e 70 °C", Some(70.0)));
+        assert_eq!((list[1].detail.as_str(), list[1].limit), ("", None));
+    }
+
+    #[test]
+    fn desgaste_pelo_windows() {
+        let mut d = vec![0u8; 56];
+        put(&mut d, 8, &0b11100u32.to_le_bytes());
+        put(&mut d, 20, &7u32.to_le_bytes());
+        put(&mut d, 24, &2_000_000_000u64.to_le_bytes());
+        put(&mut d, 40, &3_000_000_000u64.to_le_bytes());
+        let (list, written) = endurance(&d);
+        assert_eq!((shown(&list, "Vida útil usada"), text_of(&list, "Total gravado"), text_of(&list, "Total lido"), written), ("7 %".to_string(), "3,00 GB", "2,00 GB", Some(3e9)));
+        // Só o percentual vale; e uma resposta cortada não vale nada.
+        put(&mut d, 8, &4u32.to_le_bytes());
+        assert_eq!(endurance(&d).0.len(), 1);
+        assert_eq!(endurance(&d[..20]), (Vec::new(), None));
+    }
+
+    #[test]
+    fn estatisticas_do_sata() {
+        let mut log = vec![0u8; 4096];
+        let mut set = |page: usize, at: usize, value: u64| {
+            put(&mut log, page * 512, &[1, 0, page as u8]);
+            put(&mut log, page * 512 + at, &(value | 3 << 62).to_le_bytes());
+        };
+        set(1, 16, 5000);
+        set(1, 24, 1 << 33);
+        set(7, 8, 12);
+        assert_eq!(parse_statistics(&log), Statistics { used: Some(12.0), hours: Some(5000), sectors: Some(1 << 33) });
+        // Um campo que o disco não preenche.
+        put(&mut log, 7 * 512 + 8, &12u64.to_le_bytes());
+        assert_eq!(parse_statistics(&log).used, None);
+        assert_eq!(parse_statistics(&[]), Statistics::default());
+    }
+
+    #[test]
+    fn familias_do_smart() {
+        // O 202 de um SSD desta família é a vida que resta, e o 246 conta setores.
+        let list = parse_smart(&smart_page(&[(9, 0, 100, 2000), (171, 0, 100, 0), (172, 0, 100, 0), (173, 0, 91, 140), (202, 0, 91, 9), (246, 0, 100, 2_000_000_000), (247, 0, 100, 5), (248, 0, 100, 6)]), &[]);
+        let health = smart_health(&list, Some(false));
+        assert_eq!(shown(&health, "Vida restante"), "91 %");
+        assert_eq!(text_of(&health, "Total gravado"), "1,02 TB");
+        assert_eq!(text_of(&health, "248 Páginas gravadas pelo próprio SSD"), "6");
+        assert_eq!(smart_record(&list), grade::Record { hours: Some(2000), written: Some(1.024e12) });
+        // Num disco de pratos o 202 não é vida nenhuma.
+        let list = parse_smart(&smart_page(&[(3, 0, 95, 4000), (9, 0, 100, 10), (202, 0, 91, 9), (246, 0, 100, 7)]), &[]);
+        let health = smart_health(&list, None);
+        assert!(!health.iter().any(|r| r.name == "Vida restante" || r.name == "Total gravado"));
+        assert_eq!(text_of(&health, "202 Erros de endereço"), "9");
+    }
+
     fn smart_page(entries: &[(u8, u8, u8, u64)]) -> Vec<u8> {
         let mut page = vec![0u8; 512];
         for (i, (id, flags, current, raw)) in entries.iter().enumerate() {
@@ -3557,6 +4048,30 @@ mod tests {
             put(&mut page, 7 + i * 12, &raw.to_le_bytes()[..6]);
         }
         page
+    }
+
+    #[test]
+    fn numeros_do_smart_mudam_de_sentido_num_ssd() {
+        let health = |entries: &[(u8, u8, u8, u64)]| smart_health(&parse_smart(&smart_page(entries), &[]), None);
+        let ssd = health(&[(5, 1, 100, 0), (9, 0, 90, 1000), (202, 0, 88, 12)]);
+        assert_eq!((text_of(&ssd, "202 Vida restante"), ssd.iter().find(|r| r.name == "Vida restante").map(|r| r.value.clone())), ("12".into(), Some(Value::Number(88.0))));
+        // Num HD o 231 já foi temperatura: não vira vida.
+        let hd = health(&[(3, 1, 90, 4000), (22, 1, 100, 100), (231, 0, 60, 40)]);
+        assert!(!hd.iter().any(|r| r.kind == Kind::Life));
+        assert_eq!(text_of(&hd, "231 Do fabricante"), "40");
+        // O hélio no limite é falha, mesmo sem a marca de crítico.
+        let mut limits = vec![0u8; 512];
+        put(&mut limits, 2, &[22, 25]);
+        assert_eq!(text_of(&smart_health(&parse_smart(&smart_page(&[(3, 0, 90, 4000), (22, 0, 20, 20)]), &limits), None), "Estado"), FAILING);
+    }
+
+    #[test]
+    fn ultimo_setor_do_disco() {
+        let mut r = [0u8; 16];
+        (r[2], r[10], r[11], r[12], r[14]) = (1, 0xAF, 0x6D, 0x70, 0x50);
+        assert_eq!([native_sector(&r, true), native_sector(&r, false)], [Some(0x0170_6DAF), Some(0x0070_6DAF)]);
+        r[14] = 0x51;
+        assert!(native_sector(&r, true).is_none() && native_sector(&r[..8], true).is_none());
     }
 
     #[test]
@@ -3591,6 +4106,15 @@ mod tests {
             d.extend(text);
         }
         assert_eq!(parse_meter(2, &d), ["RAPL_Package0_PKG", "RAPL_Package0_PP0"]);
+        assert_eq!(meter_maker(2, &d), (String::new(), 0));
+        for (at, text) in [(0, "ACME"), (32, "M1")] {
+            put(&mut d, at, &text.encode_utf16().flat_map(u16::to_le_bytes).collect::<Vec<u8>>());
+        }
+        put(&mut d, 64, &3u16.to_le_bytes());
+        assert_eq!(meter_maker(2, &d), ("ACME M1".into(), 3));
+        d.splice(0..0, [0; 4]);
+        assert_eq!(meter_maker(1, &d), ("ACME M1".into(), 3));
+        d.drain(..4);
         // Cortado no meio: melhor nenhum canal do que os errados.
         assert!(parse_meter(2, &d[..90]).is_empty());
         assert_eq!(channel_name("RAPL_Package0_PKG").0, "Processador inteiro");
@@ -3606,6 +4130,9 @@ mod tests {
     fn bateria() {
         let mut info = vec![0u8; 36];
         put(&mut info, 8, b"LiP");
+        put(&mut info, 4, &[1]);
+        put(&mut info, 20, &2_250u32.to_le_bytes());
+        put(&mut info, 24, &4_500u32.to_le_bytes());
         put(&mut info, 12, &50_000u32.to_le_bytes());
         put(&mut info, 16, &45_000u32.to_le_bytes());
         put(&mut info, 32, &321u32.to_le_bytes());
@@ -3618,6 +4145,11 @@ mod tests {
         assert_eq!(shown(&list, "Capacidade restante"), "90 %");
         assert_eq!(shown(&list, "Ciclos de carga"), "321");
         assert_eq!(text_of(&list, "Química"), "LiP");
+        assert_eq!([text_of(&list, "Carga em que convém avisar"), text_of(&list, "Carga em que ela mesma se diz no fim"), text_of(&list, "Recarregável")], ["4,5 Wh", "2,2 Wh", "Sim"]);
+        assert!(!list.iter().any(|r| r.name == "Reserva escondida"));
+        let status: Vec<u8> = [10u32, 500, 9_900, -9_000i32 as u32].iter().flat_map(|v| v.to_le_bytes()).collect();
+        let list = battery_readings(&info, Some(&status), None);
+        assert_eq!(list.iter().find(|r| r.kind == Kind::Power).unwrap().detail, "descarregando, em nível crítico");
     }
 
     #[test]
@@ -3693,6 +4225,22 @@ mod tests {
         assert!(Probe::parse("x").is_none() && Probe::parse("1\t9\tTemperatura\t0\ta\tb\tc\td").is_none());
     }
 
+    /// O que foi escolhido quando a placa era conhecida pelo nome, e a bateria pela ordem.
+    #[test]
+    fn dispositivos_que_mudaram_de_chave() {
+        let renames = [("net|Ethernet".to_string(), "net|{A}".to_string()), ("battery0".to_string(), battery_key(" 12 Dell|X ", "", "", 0))];
+        assert_eq!(renames[1].1, "battery:12-Dell-X");
+        assert_eq!(renamed("a|b|c\tnet|Ethernet|Tráfego|Enviando\tnet|Ethernet 2|Tráfego|Enviando", &renames).as_deref(), Some("a|b|c\tnet|{A}|Tráfego|Enviando\tnet|Ethernet 2|Tráfego|Enviando"));
+        assert_eq!(renamed("main:battery0", &renames).as_deref(), Some("main:battery:12-Dell-X"));
+        assert_eq!(renamed("main:battery01", &renames), None);
+        let label = Kind::Traffic.label();
+        let line = format!("150000\t6\t{label}\t0\tnet|Ethernet\tEnviando\tEthernet\tEthernet");
+        let (text, moved) = renamed_known(&format!("{line}\noutra\n"), &renames);
+        assert_eq!(text, format!("{}\noutra\n", line.replace("net|Ethernet", "net|{A}")));
+        assert_eq!(moved, [(rule_id("net|Ethernet", Kind::Traffic, "Enviando"), rule_id("net|{A}", Kind::Traffic, "Enviando"))]);
+        assert_eq!([battery_key("", " 77 ", "DELL X", 1), battery_key(" ", "", "DELL X", 1)], ["battery:DELL-X-77", "battery1"]);
+    }
+
     #[test]
     fn avisos_de_calor() {
         let mut guard = Guard::default();
@@ -3758,6 +4306,10 @@ mod tests {
         assert_eq!(zone_id("\\_TZ.TZ00"), "TZ00");
         assert_eq!(zone_id("\\_TZ.THM_"), "THM");
         assert_eq!(row("2732").critical, None);
+        let trips = [("InstanceName", "ACPI\\ThermalZone\\TZ00_0"), ("PassiveTripPoint", "3682"), ("ActiveTripPointCount", "2"), ("ActiveTripPoint", "3432, 3282, 0, 0")];
+        let zone = acpi_zone(&trips.map(|(name, value)| (name.to_string(), value.to_string())));
+        assert_eq!(zone.trips(), ["contém o desempenho aos 95 °C", "mexe nas ventoinhas aos 70 °C, 55 °C"]);
+        assert!(row("3782").trips().is_empty());
     }
 
     #[test]
@@ -3847,6 +4399,12 @@ mod tests {
         assert!(!state(0x80, 0x50) && !state(0xFF, 0x50));
         // Com erro, ou sem resposta de verdade, não se conclui nada.
         assert!(!state(0x00, 0x51) && !state(0x00, 0x00));
+    }
+
+    #[test]
+    fn medidores_do_computador() {
+        let power = HashMap::from([("_Total".to_string(), 90_000.0), ("Power Meter (1)".to_string(), 0.0), ("Power Meter (0)".to_string(), 90_500.0)]);
+        assert_eq!(meter_values(&power), [("Power Meter (0)".to_string(), 90.5)]);
     }
 
     #[test]

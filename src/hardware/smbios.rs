@@ -86,11 +86,11 @@ pub fn chassis(code: u8) -> &'static str {
 }
 
 pub fn socket(code: u8) -> &'static str {
-    const NAMES: [&str; 73] = [
+    const NAMES: [&str; 80] = [
         "Slot 1", "Slot 2", "Soquete 370", "Slot A", "Slot M", "Soquete 423", "Soquete A (462)", "Soquete 478", "Soquete 754", "Soquete 940", "Soquete 939", "mPGA604", "LGA771", "LGA775", "S1", "AM2", "F (LGA1207)", "LGA1366", "G34", "AM3",
         "C32", "LGA1156", "LGA1567", "PGA988A", "BGA1288", "rPGA988B", "BGA1023", "BGA1224", "LGA1155", "LGA1356", "LGA2011", "FS1", "FS2", "FM1", "FM2", "LGA2011-3", "LGA1356-3", "LGA1150", "BGA1168", "BGA1234", "BGA1364", "AM4", "LGA1151", "BGA1356",
         "BGA1440", "BGA1515", "LGA3647-1", "SP3", "SP3r2 (TR4)", "LGA2066", "BGA1392", "BGA1510", "BGA1528", "LGA4189", "LGA1200", "LGA4677", "LGA1700", "BGA1744", "BGA1781", "BGA1211", "BGA2422", "LGA1211", "LGA2422", "LGA5773", "BGA5773", "AM5", "SP5",
-        "SP6", "BGA883", "BGA1190", "BGA4129", "LGA4710", "LGA7529",
+        "SP6", "BGA883", "BGA1190", "BGA4129", "LGA4710", "LGA7529", "BGA1964", "BGA1792", "BGA2049", "BGA2551", "LGA1851", "BGA2114", "BGA2833",
     ];
     code.checked_sub(8).and_then(|i| NAMES.get(i as usize)).copied().unwrap_or("")
 }
@@ -140,16 +140,27 @@ pub fn slot(code: u8) -> String {
     };
     match code {
         3 => "ISA".to_string(),
+        4 => "MCA".to_string(),
+        5 => "EISA".to_string(),
         6 => "PCI".to_string(),
+        7 => "PCMCIA".to_string(),
+        8 => "VL-Bus".to_string(),
+        0x0E => "PCI de 66 MHz".to_string(),
         0x0F => "AGP".to_string(),
-        0x10..=0x13 => "AGP".to_string(),
+        0x10 => "AGP 2x".to_string(),
+        0x11 => "AGP 4x".to_string(),
+        0x12 => "PCI-X".to_string(),
+        0x13 => "AGP 8x".to_string(),
         0x14 => "M.2 (1-DP)".to_string(),
         0x15 => "M.2 (1-SD)".to_string(),
         0x16 => "M.2 (soquete 2)".to_string(),
         0x17 => "M.2 (soquete 3)".to_string(),
-        0x18..=0x1A => "MXM".to_string(),
-        0x1F..=0x20 | 0x24 => "U.2 (SFF-8639)".to_string(),
+        0x18..=0x1E => "MXM".to_string(),
+        0x1F..=0x20 | 0x24 | 0x25 => "U.2 (SFF-8639)".to_string(),
         0x21..=0x23 => "PCI Express Mini".to_string(),
+        0x26 | 0x27 => "OCP NIC 3.0".to_string(),
+        0x28 => "OCP NIC".to_string(),
+        0x30 => "CXL".to_string(),
         0xA5 => "PCI Express".to_string(),
         0xA6..=0xAA => format!("PCI Express x{}", 1u32 << (code - 0xA6)),
         0xAB..=0xB0 => express(2, 0xAB),
@@ -157,6 +168,8 @@ pub fn slot(code: u8) -> String {
         0xB8..=0xBD => express(4, 0xB8),
         0xBE..=0xC3 => express(5, 0xBE),
         0xC4 => "PCI Express 6.0".to_string(),
+        0xC5 => "EDSFF E1".to_string(),
+        0xC6 => "EDSFF E3".to_string(),
         _ => String::new(),
     }
 }
@@ -250,21 +263,204 @@ pub fn uuid(item: &Item) -> String {
 
 pub fn port(code: u8) -> &'static str {
     match code {
-        0x08 => "Serial",
-        0x09 => "Serial",
+        0x01..=0x05 => "Paralela",
+        0x06..=0x09 | 0xA0 | 0xA1 => "Serial",
+        0x0A | 0x0F | 0x17 | 0x18 => "SCSI",
+        0x0B => "MIDI",
+        0x0C => "Controle de jogo",
         0x0D => "Teclado",
         0x0E => "Mouse",
-        0x05 => "Paralela",
         0x10 => "USB",
         0x11 => "FireWire",
-        0x1C => "Vídeo",
+        0x12..=0x15 => "PCMCIA",
+        0x1C | 0x22 => "Vídeo",
         0x1D => "Áudio",
+        0x1E => "Modem",
         0x1F => "Rede",
         0x20 => "SATA",
         0x21 => "SAS",
         0x23 => "Thunderbolt",
         _ => "",
     }
+}
+
+/// O formato de um conector, por dentro ou por fora do gabinete.
+pub fn connector(code: u8) -> &'static str {
+    match code {
+        0x01 | 0x02 | 0x1D | 0x1E => "Centronics",
+        0x04 | 0x05 => "DB-25",
+        0x06 | 0x07 => "DB-15",
+        0x08 | 0x09 => "DB-9",
+        0x0A => "RJ-11",
+        0x0B => "RJ-45",
+        0x0C => "mini-SCSI",
+        0x0D => "mini-DIN",
+        0x0E => "micro-DIN",
+        0x0F => "PS/2",
+        0x10 => "infravermelho",
+        0x12 => "USB",
+        0x14 | 0x15 => "DIN-8",
+        0x16 => "IDE na placa",
+        0x17 => "disquete na placa",
+        0x18 => "pinos na placa (9)",
+        0x19 => "pinos na placa (25)",
+        0x1A => "pinos na placa (50)",
+        0x1B => "pinos na placa (68)",
+        0x1C => "entrada de som do CD",
+        0x1F => "mini-jack (P2)",
+        0x20 => "BNC",
+        0x21 => "FireWire",
+        0x22 => "SAS/SATA",
+        0x23 => "USB tipo C",
+        _ => "",
+    }
+}
+
+/// O que a placa é (tipo 2).
+pub fn board(code: u8) -> &'static str {
+    match code {
+        3 => "Lâmina de servidor",
+        4 => "Comutador de conexões",
+        5 => "Módulo de gerência",
+        6 => "Módulo de processador",
+        7 => "Módulo de entrada e saída",
+        8 => "Módulo de memória",
+        9 => "Placa filha",
+        10 => "Placa principal",
+        11 => "Módulo de processador e memória",
+        12 => "Módulo de processador e entrada e saída",
+        13 => "Placa de interligação",
+        _ => "",
+    }
+}
+
+/// A tranca do gabinete contra o uso das portas de fora.
+pub fn security(code: u8) -> &'static str {
+    match code {
+        3 => "Nenhuma",
+        4 => "Portas de fora trancadas",
+        5 => "Portas de fora liberadas",
+        _ => "",
+    }
+}
+
+/// Como o fabricante classificou o computador para o Windows (tabela FACP do ACPI).
+pub fn profile(code: u8) -> &'static str {
+    match code {
+        1 => "Computador de mesa",
+        2 => "Notebook",
+        3 => "Estação de trabalho",
+        4 => "Servidor de empresa",
+        5 => "Servidor pequeno",
+        6 => "Aparelho de uso dedicado",
+        7 => "Servidor de desempenho",
+        8 => "Tablet",
+        _ => "",
+    }
+}
+
+/// Um slot além do tipo: o que o byte de recursos e os campos novos dizem.
+#[derive(Debug, Default, PartialEq)]
+pub struct SlotExtra {
+    pub hot_plug: bool,
+    pub bifurcation: bool,
+    pub surprise: bool,
+    /// A versão do CXL que ele aceita; 0 = nenhuma.
+    pub cxl: u8,
+    /// A geração do PCI Express, quando o tipo não a diz.
+    pub generation: u8,
+    /// Largura física, em código (`slot_width`).
+    pub width: u8,
+    pub low: bool,
+}
+
+pub fn slot_extra(item: &Item) -> SlotExtra {
+    let flags = item.byte(0x0C).unwrap_or(0);
+    // Os aparelhos que dividem o slot vêm no meio, cinco bytes cada, e empurram o resto.
+    let after = 0x13 + 5 * item.byte(0x12).unwrap_or(0) as usize;
+    let new = |at: usize| item.byte(after + at).filter(|_| item.byte(0x12).is_some()).unwrap_or(0);
+    SlotExtra {
+        hot_plug: flags & 2 != 0,
+        bifurcation: flags & 8 != 0,
+        surprise: flags & 0x10 != 0,
+        cxl: if flags & 0x80 != 0 { 3 } else if flags & 0x40 != 0 { 2 } else { u8::from(flags & 0x20 != 0) },
+        generation: new(0),
+        width: new(1),
+        low: new(4) == 4,
+    }
+}
+
+/// O que todos os bancos de encaixes da memória principal aceitam: quantos são, a soma do
+/// tamanho em bytes (0 = um deles não diz) e o código da correção de erros do primeiro.
+pub fn arrays(items: &[Item]) -> (usize, u64, u8) {
+    let mut found = (0, 0u64, 0);
+    let mut silent = false;
+    for item in items.iter().filter(|item| item.kind == 16 && item.byte(5) == Some(3)) {
+        let limit = match item.dword(7) {
+            Some(0x8000_0000) => item.qword(0x0F).unwrap_or(0),
+            kilobytes => (kilobytes.unwrap_or(0) as u64) << 10,
+        };
+        silent |= limit == 0;
+        if found.0 == 0 {
+            found.2 = item.byte(6).unwrap_or(0);
+        }
+        (found.0, found.1) = (found.0 + 1, found.1.saturating_add(limit));
+    }
+    if silent { (found.0, 0, found.2) } else { found }
+}
+
+/// O começo e o fim (inclusive) de uma faixa de memória, em bytes (tipos 19 e 20); `long` é
+/// onde ficam os campos novos, usados quando a faixa não cabe nos antigos.
+pub fn range(item: &Item, long: usize) -> Option<(u64, u64)> {
+    let (start, end) = match (item.dword(4)?, item.dword(8)?) {
+        (u32::MAX, u32::MAX) => (item.qword(long)?, item.qword(long + 8)?),
+        (start, end) => ((start as u64) << 10, ((end as u64) << 10) + 1023),
+    };
+    // Menos que 1 MB é uma faixa que ninguém preencheu.
+    (end > start + (1 << 20)).then_some((start, end))
+}
+
+/// O que a AMD chama de AGESA, que vem num recado (tipo 40) do firmware.
+pub fn agesa(items: &[Item]) -> Option<String> {
+    for item in items.iter().filter(|item| item.kind == 40) {
+        let mut at = 5;
+        for _ in 0..item.byte(4)? {
+            let length = item.byte(at)? as usize;
+            if length < 5 {
+                break;
+            }
+            let text = item.text(at + 4);
+            if let Some(found) = text.find("AGESA") {
+                // "AGESA!V9 ComboAm5PI 1.2.0.3": o "V9" é a marca do formato.
+                let rest = text[found + 5..].trim_start_matches("!V").trim_start_matches(|c: char| c.is_ascii_digit() || matches!(c, ' ' | ':' | '-' | '!'));
+                return Some(rest.to_string()).filter(|version| !version.is_empty());
+            }
+            at += length;
+        }
+    }
+    None
+}
+
+/// As partes do firmware da Intel (tipo 221, do fabricante): nome e versão. Só com o tamanho
+/// que a conta de entradas pede, porque não é uma estrutura da norma.
+pub fn intel_parts(items: &[Item]) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    for item in items.iter().filter(|item| item.kind == 221) {
+        let count = item.byte(4).unwrap_or(0) as usize;
+        if count == 0 || item.data.len() != 5 + 7 * count {
+            continue;
+        }
+        for at in (0..count).map(|index| 5 + 7 * index) {
+            let (name, text) = (item.text(at), item.text(at + 1));
+            let numbers = (item.byte(at + 2).unwrap_or(0xFF), item.byte(at + 3).unwrap_or(0xFF), item.byte(at + 4).unwrap_or(0xFF), item.word(at + 5).unwrap_or(0xFFFF));
+            // Com tudo cheio, a versão está no texto; sem texto, não há a peça.
+            let version = if !text.is_empty() { text } else if numbers == (0xFF, 0xFF, 0xFF, 0xFFFF) || numbers == (0, 0, 0, 0) { continue } else { format!("{}.{}.{}.{}", numbers.0, numbers.1, numbers.2, numbers.3) };
+            if !name.is_empty() && !out.contains(&(name.clone(), version.clone())) {
+                out.push((name, version));
+            }
+        }
+    }
+    out
 }
 
 // --- Os pentes de memória ----------------------------------------------------------------------
@@ -399,10 +595,10 @@ pub fn virtual_machine(items: &[Item]) -> bool {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
 
-    fn build(kind: u8, fields: &[(usize, &[u8])], length: u8, strings: &[&str]) -> Vec<u8> {
+    pub fn build(kind: u8, fields: &[(usize, &[u8])], length: u8, strings: &[&str]) -> Vec<u8> {
         let mut d = vec![0u8; length as usize];
         (d[0], d[1]) = (kind, length);
         for (at, bytes) in fields {
@@ -460,13 +656,48 @@ mod tests {
         assert_eq!([channels(&[named("DIMM1")]), channels(&[named("DIMM 0"), named("DIMM_A1")])], [0, 0]);
     }
 
+    #[test]
+    fn varios_bancos_de_encaixes() {
+        let array = |bytes: &[u8]| build(16, &[(4, &[3, 3, 5]), (7, bytes)], 0x17, &[]);
+        // 64 GB em KB e 2 TB no campo novo.
+        let mut large = array(&0x8000_0000u32.to_le_bytes());
+        large[0x0F..0x17].copy_from_slice(&(2u64 << 40).to_le_bytes());
+        let two = [array(&(64u32 << 20).to_le_bytes()), large].concat();
+        assert_eq!(arrays(&parse(&two)), (2, (64 << 30) + (2 << 40), 5));
+        assert_eq!(arrays(&parse(&[two, array(&[0; 4])].concat())).1, 0);
+        // A memória de vídeo tem um banco só dela, que não conta.
+        assert_eq!(arrays(&parse(&build(16, &[(4, &[3, 4])], 0x17, &[]))), (0, 0, 0));
+    }
+
+    #[test]
+    fn slots_faixas_e_recados() {
+        // Um slot dividido em dois: um aparelho a mais no meio, e só depois a geração 6, x16, baixo.
+        let slot = build(9, &[(0x0C, &[0x2A]), (0x12, &[1, 0, 0, 1, 0, 10, 6, 13, 0, 0, 4])], 0x1D, &["PCIEX16"]);
+        let found = slot_extra(&parse(&slot)[0]);
+        assert_eq!(found, SlotExtra { hot_plug: true, bifurcation: true, surprise: false, cxl: 1, generation: 6, width: 13, low: true });
+        assert_eq!(slot_extra(&parse(&build(9, &[(0x0C, &[2])], 0x0D, &[]))[0]), SlotExtra { hot_plug: true, ..Default::default() });
+        let short = parse(&build(20, &[(8, &[0xFF, 0xFF, 0x3F, 0])], 0x13, &[]));
+        assert_eq!(range(&short[0], 0x13), Some((0, (4 << 30) - 1)));
+        let long = parse(&build(19, &[(4, &[0xFF; 8]), (0x0F, &[0, 0, 0, 0, 1, 0, 0, 0]), (0x17, &[0xFF, 0xFF, 0xFF, 0xFF, 4])], 0x1F, &[]));
+        assert_eq!(range(&long[0], 0x0F), Some((1 << 32, (5 << 32) - 1)));
+        assert_eq!(range(&parse(&build(20, &[], 0x13, &[]))[0], 0x13), None);
+        // O AGESA na segunda entrada; a primeira é de outro assunto.
+        let notes = build(40, &[(4, &[2, 7, 1, 0, 5, 1, 9, 9, 6, 2, 0, 5, 2, 0])], 18, &["CPU", "AGESA!V9 ComboAm5PI 1.2.0.3"]);
+        assert_eq!(agesa(&parse(&notes)).as_deref(), Some("ComboAm5PI 1.2.0.3"));
+        assert_eq!(agesa(&parse(&build(40, &[(4, &[3, 0])], 11, &["AGESA"]))), None);
+        let parts = build(221, &[(4, &[2, 1, 0, 1, 2, 3, 4, 0, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF])], 19, &["Reference Code", "ME"]);
+        assert_eq!(intel_parts(&parse(&parts)), [("Reference Code".to_string(), "1.2.3.4".to_string())]);
+        assert!(intel_parts(&parse(&build(221, &[(4, &[2, 1])], 12, &["X"]))).is_empty());
+    }
+
     /// Uma tabela cortada em qualquer ponto não derruba o programa.
     #[test]
     fn tabela_cortada() {
         let table = build(17, &[(0x0C, &[0, 0x40]), (0x10, &[1, 2])], 0x28, &["A", "B"]);
         for end in 0..table.len() {
             for item in parse(&table[..end]) {
-                let _ = module(&item);
+                let _ = (module(&item), slot_extra(&item), range(&item, 0x13));
+                (agesa(std::slice::from_ref(&item)), intel_parts(std::slice::from_ref(&item)));
             }
         }
         assert!(parse(&[17, 3, 0, 0, 0, 0]).is_empty());
@@ -474,7 +705,9 @@ mod tests {
 
     #[test]
     fn codigos() {
-        assert_eq!([socket(0x08), socket(0x15), socket(0x24), socket(0x31), socket(0x3C), socket(0x40), socket(0x49), socket(0x50), socket(0x51), socket(6)], ["Slot 1", "LGA775", "LGA1155", "AM4", "BGA1528", "LGA1700", "AM5", "LGA7529", "", ""]);
+        assert_eq!([socket(0x08), socket(0x15), socket(0x24), socket(0x31), socket(0x3C), socket(0x40), socket(0x49), socket(0x50), socket(0x55), socket(0x58), socket(6)], ["Slot 1", "LGA775", "LGA1155", "AM4", "BGA1528", "LGA1700", "AM5", "LGA7529", "LGA1851", "", ""]);
+        assert_eq!([slot(0x0F), slot(0x10), slot(0x11), slot(0x12), slot(0x13), slot(5), slot(0xC5)], ["AGP", "AGP 2x", "AGP 4x", "PCI-X", "AGP 8x", "EISA", "EDSFF E1"]);
+        assert_eq!([port(0x0A), port(0x01), connector(0x0B), connector(0xFF), board(10), profile(2)], ["SCSI", "Paralela", "RJ-45", "", "Placa principal", "Notebook"]);
         assert_eq!([slot(0xBD), slot(0xB1), slot(0xA6), slot(0xC1), slot(0x17), slot(2)], ["PCI Express 4.0 x16", "PCI Express 3.0", "PCI Express x1", "PCI Express 5.0 x4", "M.2 (soquete 3)", ""]);
         assert_eq!((maker_name("80AD000080AD"), maker_name("Kingston"), maker_name("802C")), (Some("SK hynix"), None, Some("Micron")));
     }

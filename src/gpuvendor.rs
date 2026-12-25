@@ -38,6 +38,7 @@ pub enum Unit {
     Ampere,
     Percent,
     Rpm,
+    Celsius,
 }
 
 /// Um dado fixo da placa: se é do chip (ou da placa e do driver), o nome, o
@@ -87,7 +88,24 @@ pub struct Sensors {
     pub sheet: Arc<Vec<Fact>>,
 }
 
+/// O ponto mais quente do chip, que cada fabricante mede de um jeito.
+const HOTTEST: &str = "Ponto mais quente";
+
 impl Sensors {
+    /// Junta o que foi lido direto da placa, no lugar do que se tinha lido antes.
+    pub fn add_heat(&mut self, hottest: Option<f32>, chips: &[(usize, f32)]) {
+        if let Some(celsius) = hottest {
+            match self.temperatures.iter_mut().find(|(name, _)| *name == HOTTEST) {
+                Some(known) => known.1 = celsius,
+                None => self.temperatures.push((HOTTEST, celsius)),
+            }
+        }
+        if !chips.is_empty() {
+            self.more.retain(|(_, name, _)| !name.starts_with("Chip de memória "));
+            self.more.extend(chips.iter().map(|(index, celsius)| (Unit::Celsius, format!("Chip de memória {}", index + 1), *celsius)));
+        }
+    }
+
     /// A temperatura principal: a do núcleo, ou a primeira informada.
     pub fn core_temperature(&self) -> Option<f32> {
         self.temperatures.iter().find(|(name, _)| name.starts_with("Núcleo")).or(self.temperatures.first()).map(|(_, value)| *value)
@@ -145,6 +163,7 @@ impl Sensors {
                 Unit::Ampere => (1, "A"),
                 Unit::Percent => (0, "%"),
                 Unit::Rpm => (0, "RPM"),
+                Unit::Celsius => (0, "°C"),
             };
             out.push((name.clone(), format!("{} {symbol}", number(*value, places))));
         }
@@ -307,6 +326,7 @@ mod nv {
     const GET_VBIOS_VERSION: u32 = 0xA561_FD7D;
     const GET_CORE_COUNT: u32 = 0xC702_6A87;
     const GET_RAM_BUS_WIDTH: u32 = 0x7975_C581;
+    const GET_HDCP_SUPPORT: u32 = 0xF089_EEF5;
 
     /// Todos os sensores de temperatura de uma vez (`NVAPI_THERMAL_TARGET_ALL`).
     const THERMAL_ALL: u32 = 15;
@@ -365,6 +385,27 @@ mod nv {
         utilization: [Utilization; 8],
     }
 
+    /// `NV_GPU_GET_HDCP_SUPPORT_STATUS`: se o chip aceita, onde estão as chaves e se há.
+    #[repr(C)]
+    pub(super) struct HdcpSupport {
+        version: u32,
+        fuse: u32,
+        source: u32,
+        keys: u32,
+    }
+
+    /// Só o que as três respostas juntas afirmam. Não liga a proteção para descobrir.
+    pub(super) fn hdcp(fuse: u32, source: u32, keys: u32) -> Option<Fact> {
+        let (value, detail) = match (fuse, source, keys) {
+            (2, 2..=5, 2) => ("Sim", "a placa tem as chaves; a tela também precisa aceitar"),
+            (2, _, 1) | (2, 1, _) => ("Não", "o chip aceita, mas a placa não tem as chaves"),
+            (1, ..) => ("Não", "desligada no chip"),
+            _ => return None,
+        };
+        Some(fact(false, "Proteção de conteúdo na saída (HDCP)", value, detail))
+    }
+
+    type GetHdcp = unsafe extern "C" fn(*mut c_void, *mut HdcpSupport) -> i32;
     type QueryInterface = unsafe extern "C" fn(u32) -> *mut c_void;
     type Initialize = unsafe extern "C" fn() -> i32;
     type EnumPhysicalGpus = unsafe extern "C" fn(*mut *mut c_void, *mut u32) -> i32;
@@ -385,6 +426,7 @@ mod nv {
         bus_width: u32,
         bios: String,
         chip: Option<&'static crate::gpuchips::Chip>,
+        hdcp: Option<Fact>,
         sheet: RefCell<Arc<Vec<Fact>>>,
         /// O que a NVML disse por último.
         extra: RefCell<Sensors>,
@@ -446,6 +488,8 @@ mod nv {
                             Some(f) if f(handle, bios.as_mut_ptr()) == 0 => ctext(&bios),
                             _ => String::new(),
                         };
+                        let mut support = HdcpSupport { version: version::<HdcpSupport>(1), ..zeroed() };
+                        let hdcp = function(GET_HDCP_SUPPORT).map(|f| std::mem::transmute::<*mut c_void, GetHdcp>(f)).filter(|f| f(handle, &mut support) == 0).and_then(|_| hdcp(support.fuse, support.source, support.keys));
                         let mut ids = [0u32; 4];
                         let [device, subsystem, revision, external] = &mut ids;
                         let chip = function(GET_PCI_IDENTIFIERS)
@@ -460,6 +504,7 @@ mod nv {
                             bus_width: number(GET_RAM_BUS_WIDTH).unwrap_or(0),
                             bios,
                             chip,
+                            hdcp,
                             sheet: Default::default(),
                             extra: Default::default(),
                         }
@@ -554,6 +599,7 @@ mod nv {
             if !gpu.bios.is_empty() && !out.iter().any(|known| known.item == VIDEO_BIOS) {
                 out.push(fact(false, VIDEO_BIOS, &gpu.bios, ""));
             }
+            out.extend(gpu.hdcp.clone());
             // Vazia, seria lida de novo a cada vez.
             if out.is_empty() {
                 out.push(fact(false, "Biblioteca do fabricante", "NVAPI", ""));
@@ -636,7 +682,7 @@ mod nvml {
 
     use windows::Win32::Foundation::HMODULE;
 
-    use super::{Fact, LINK_NOW, POWER_LIMIT, Sensors, Unit, VIDEO_BIOS, ctext, fact, link, load, megabytes, symbol, zeroed};
+    use super::{Fact, HOTTEST, LINK_NOW, POWER_LIMIT, Sensors, Unit, VIDEO_BIOS, ctext, fact, link, load, megabytes, symbol, zeroed};
 
     /// `nvmlPciInfo_t`.
     #[repr(C)]
@@ -662,10 +708,54 @@ mod nvml {
         value: u64,
     }
 
+    /// `nvmlTemperature_t`, `nvmlMarginTemperature_t`, `nvmlFanSpeedInfo_t` e `nvmlClockOffset_t`: a
+    /// versão, que leva o tamanho, e números de 32 bits. O que não se usa fica em zero.
+    pub(super) const fn numbered(count: usize) -> u32 {
+        (count * 4) as u32 | 1 << 24
+    }
+
+    /// Os motivos cujo tempo a biblioteca soma (`nvmlPerfPolicyType_t`): o número, o nome da parte do
+    /// tempo de agora e o do total.
+    const HELD: [(u32, &str, &str); 5] = [
+        (0, "Tempo contida pelo consumo", "Contida pelo consumo desde que o driver carregou"),
+        (1, "Tempo contida pela temperatura", "Contida pela temperatura desde que o driver carregou"),
+        (3, "Tempo contida pelo limite da placa", "Contida pelo limite da placa desde que o driver carregou"),
+        (5, "Tempo contida pela tensão", "Contida pela tensão desde que o driver carregou"),
+        (2, "Tempo contida pela outra placa", "Contida pela outra placa desde que o driver carregou"),
+    ];
+
+    /// O tempo segurado, em nanossegundos, e o relógio dele, em microssegundos.
+    type Held = [u64; 2];
+
+    /// Quanto do tempo entre duas leituras a placa passou contida, em %.
+    pub(super) fn held_share([clock, held]: Held, [clock_before, held_before]: Held) -> Option<f32> {
+        let (span, held) = (clock.checked_sub(clock_before)?, held.checked_sub(held_before)?);
+        (span > 0).then(|| (held as f64 / 10.0 / span as f64).min(100.0) as f32)
+    }
+
+    /// Um tempo curto por extenso: "12 min 40 s".
+    pub(super) fn span(seconds: u64) -> String {
+        match (seconds / 3600, seconds / 60 % 60, seconds % 60) {
+            (0, 0, seconds) => format!("{seconds} s"),
+            (0, minutes, seconds) => format!("{minutes} min {seconds:02} s"),
+            (hours, minutes, _) => format!("{hours} h {minutes:02} min"),
+        }
+    }
+
     /// `NVML_FI_DEV_MEMORY_TEMP`.
     const MEMORY_TEMPERATURE: u32 = 82;
 
+    /// Os erros do PCI Express, por gravidade: os que a conexão corrigiu sozinha, os que
+    /// ela não corrigiu e os que a derrubaram.
+    const LINK_ERRORS: [(u32, &str); 3] = [(173, "corrigidos"), (179, "não corrigidos"), (180, "fatais")];
+    /// `NVML_FI_DEV_POWER_AVERAGE` e `NVML_FI_DEV_POWER_INSTANT`, em miliwatts.
+    const POWERS: [(u32, &str); 2] = [(185, "Consumo médio, no último segundo"), (186, "Consumo instantâneo")];
+
     type Device = *mut c_void;
+    type Ecc = unsafe extern "C" fn(Device, u32, u32, *mut u64) -> i32;
+    type Pages = unsafe extern "C" fn(Device, u32, *mut u32, *mut u64) -> i32;
+    type Rows = unsafe extern "C" fn(Device, *mut u32, *mut u32, *mut u32, *mut u32) -> i32;
+    type Firmware = unsafe extern "C" fn(Device, *mut u8) -> i32;
     type Plain = unsafe extern "C" fn() -> i32;
     type Count = unsafe extern "C" fn(*mut u32) -> i32;
     type ByIndex = unsafe extern "C" fn(u32, *mut Device) -> i32;
@@ -683,6 +773,8 @@ mod nvml {
         module: HMODULE,
         /// (barramento, placa).
         devices: Vec<(u32, usize)>,
+        /// O tempo contido que cada placa tinha somado na leitura anterior, por motivo.
+        held: std::cell::RefCell<std::collections::HashMap<(usize, u32), Held>>,
     }
 
     impl Nvml {
@@ -693,7 +785,7 @@ mod nvml {
                     return None;
                 }
                 // Daqui em diante, sair de cena fecha a biblioteca.
-                let mut library = Self { module, devices: Vec::new() };
+                let mut library = Self { module, devices: Vec::new(), held: Default::default() };
                 let mut count = 0;
                 if symbol::<Count>(module, "nvmlDeviceGetCount_v2")?(&mut count) != 0 {
                     return None;
@@ -746,6 +838,102 @@ mod nvml {
             (unsafe { f(device as Device, buffer.as_mut_ptr(), 96) } == 0).then(|| ctext(&buffer)).filter(|text| !text.is_empty())
         }
 
+        /// Um dos campos numerados, se a placa o tem.
+        fn field(&self, device: usize, number: u32) -> Option<u64> {
+            let f: Fields = unsafe { symbol(self.module, "nvmlDeviceGetFieldValues") }?;
+            let mut field = FieldValue { field: number, ..zeroed() };
+            let known = unsafe { f(device as Device, 1, &mut field) } == 0 && field.status == 0;
+            // 1 = de 32 bits; 2 e 3 = de 64 (no Windows, o "long" tem 32).
+            match field.kind {
+                1 | 2 if known => Some(field.value & 0xFFFF_FFFF),
+                3 if known => Some(field.value),
+                _ => None,
+            }
+        }
+
+        /// O que muda e só interessa como linha: o tráfego, os erros da conexão, as capturas.
+        fn notes(&self, device: usize) -> Vec<(&'static str, String)> {
+            let mut out = Vec::new();
+            let traffic = [0, 1].map(|way| self.which(device, "nvmlDeviceGetPcieThroughput", way));
+            if let [Some(sent), Some(received)] = traffic {
+                let text = |kilobytes: u32| crate::perf::bytes(kilobytes as f64 * 1024.0);
+                out.push(("Tráfego no PCI Express", format!("envia {}/s, recebe {}/s", text(sent), text(received))));
+            }
+            let errors: Vec<String> = LINK_ERRORS.iter().filter_map(|(field, name)| Some(format!("{name}: {}", self.field(device, *field)?))).collect();
+            if !errors.is_empty() {
+                out.push(("Erros no PCI Express", errors.join(", ")));
+            }
+            let mut capture = [0u32; 3];
+            if let Some(f) = unsafe { symbol::<One>(self.module, "nvmlDeviceGetFBCStats") }
+                && unsafe { f(device as Device, capture.as_mut_ptr()) } == 0
+            {
+                out.push(("Capturas diretas da tela agora", if capture[0] == 0 { "0".to_string() } else { format!("{}, a {} quadros por segundo", capture[0], capture[1]) }));
+            }
+            out
+        }
+
+        /// A memória que falha: erros corrigidos ou não, e o que a placa já aposentou. Só as
+        /// profissionais respondem.
+        fn wear(&self, device: usize) -> Vec<(&'static str, String)> {
+            let mut out = Vec::new();
+            if let Some(f) = unsafe { symbol::<Ecc>(self.module, "nvmlDeviceGetTotalEccErrors") } {
+                let count = |kind: u32| {
+                    let mut value = 0;
+                    // 1 = desde nova, e não só desta vez.
+                    (unsafe { f(device as Device, kind, 1, &mut value) } == 0).then_some(value)
+                };
+                if let (Some(corrected), Some(lost)) = (count(0), count(1)) {
+                    out.push(("Erros da memória de vídeo, desde nova", format!("corrigidos: {corrected}, não corrigidos: {lost}")));
+                }
+            }
+            if let Some(f) = unsafe { symbol::<Pages>(self.module, "nvmlDeviceGetRetiredPages") } {
+                // Sem lugar para os endereços, a resposta 7 (não coube) traz a contagem.
+                let count = |cause: u32| {
+                    let mut value = 0;
+                    matches!(unsafe { f(device as Device, cause, &mut value, std::ptr::null_mut()) }, 0 | 7).then_some(value)
+                };
+                if let (Some(repeated), Some(double)) = (count(0), count(1)) {
+                    out.push(("Páginas de memória aposentadas", format!("{}", repeated + double)));
+                }
+            }
+            if let Some(f) = unsafe { symbol::<Rows>(self.module, "nvmlDeviceGetRemappedRows") } {
+                let mut rows = [0u32; 4];
+                let [corrected, lost, pending, failed] = &mut rows;
+                if unsafe { f(device as Device, corrected, lost, pending, failed) } == 0 {
+                    let note = if rows[3] != 0 { " (a troca falhou)" } else if rows[2] != 0 { " (falta reiniciar)" } else { "" };
+                    out.push(("Linhas de memória trocadas pela reserva", format!("{}{note}", rows[0] + rows[1])));
+                }
+            }
+            out
+        }
+
+        /// Uma estrutura de números com a versão na frente: vai com o que se pergunta e volta inteira.
+        fn sheet_of<const N: usize>(&self, device: usize, name: &str, ask: [u32; N]) -> Option<[u32; N]> {
+            let mut data = ask;
+            data[0] = numbered(N);
+            let f: One = unsafe { symbol(self.module, name) }?;
+            // SAFETY: `N` é o número de campos da estrutura, e a biblioteca recusa outra versão ou tamanho.
+            (unsafe { f(device as Device, data.as_mut_ptr()) } == 0).then_some(data)
+        }
+
+        /// Quanto a placa ficou contida, e por quê: a parte do tempo desde a leitura anterior e o total.
+        fn held(&self, device: usize, s: &mut Sensors) {
+            let Some(f) = (unsafe { symbol::<unsafe extern "C" fn(Device, u32, *mut Held) -> i32>(self.module, "nvmlDeviceGetViolationStatus") }) else { return };
+            for (policy, now_name, total_name) in HELD {
+                let mut now: Held = [0; 2];
+                if unsafe { f(device as Device, policy, &mut now) } != 0 || now[0] == 0 {
+                    continue;
+                }
+                let before = self.held.borrow_mut().insert((device, policy), now);
+                // A outra placa só segura quem trabalha em par com ela.
+                if policy == 2 && now[1] == 0 {
+                    continue;
+                }
+                s.loads.extend(before.and_then(|before| held_share(now, before)).map(|share| (now_name, share)));
+                s.words.push((total_name, span(now[1] / 1_000_000_000)));
+            }
+        }
+
         /// O clock máximo de um domínio (0 gráfico, 2 memória, 3 vídeo), em MHz.
         pub fn clock_limit(&self, device: usize, domain: u32) -> Option<u32> {
             self.which(device, "nvmlDeviceGetMaxClockInfo", domain).filter(|mhz| *mhz > 0)
@@ -773,8 +961,39 @@ mod nvml {
                     s.temperatures.push(("Memória", field.value as u32 as f32));
                 }
             }
+            let plausible = |raw: u32| Some(raw as i32 as f32).filter(|celsius| (1.0..150.0).contains(celsius));
+            // O sensor 1 é o ponto mais quente do chip; só os drivers novos o contam.
+            s.temperatures.extend(self.sheet_of(device, "nvmlDeviceGetTemperatureV", [0, 1, 0]).and_then(|[.., celsius]| plausible(celsius)).map(|celsius| (HOTTEST, celsius)));
+            if let Some([_, margin]) = self.sheet_of(device, "nvmlDeviceGetMarginTemperature", [0; 2]).filter(|[_, margin]| (-50..150).contains(&(*margin as i32))) {
+                s.more.push((Unit::Celsius, "Folga até conter o clock".to_string(), margin as i32 as f32));
+            }
+            if let Some(source) = self.number(device, "nvmlDeviceGetPowerSource") {
+                s.words.push(("Alimentação da placa", match source { 0 => "Tomada", 1 => "Bateria", 2 => "Fonte fraca para ela", _ => "Desconhecida" }.to_string()));
+            }
+            // O que a pessoa (ou um programa) somou ao clock de fábrica, no estado mais rápido.
+            for (domain, name) in [(0, "Ajuste do clock do núcleo"), (2, "Ajuste do clock da memória")] {
+                if let Some([_, _, _, offset, least, most]) = self.sheet_of(device, "nvmlDeviceGetClockOffsets", [0, domain, 0, 0, 0, 0]) {
+                    s.words.push((name, format!("{:+} MHz ({:+} a {:+} MHz)", offset as i32, least as i32, most as i32)));
+                }
+            }
+            self.held(device, &mut s);
+            for (field, name) in POWERS {
+                if let Some(milliwatts) = self.field(device, field).filter(|mw| (1..5_000_000).contains(mw)) {
+                    s.more.push((Unit::Watt, name.to_string(), milliwatts as f32 / 1000.0));
+                }
+            }
             let fans = self.number(device, "nvmlDeviceGetNumFans").unwrap_or(0).min(8);
             for fan in 0..fans {
+                if let Some(target) = self.which(device, "nvmlDeviceGetTargetFanSpeed", fan) {
+                    s.more.push((Unit::Percent, if fan == 0 { "Ventoinha (força pedida)".to_string() } else { format!("Ventoinha {} (força pedida)", fan + 1) }, target as f32));
+                }
+                if let Some([.., rpm]) = self.sheet_of(device, "nvmlDeviceGetFanSpeedRPM", [0, fan, 0]).filter(|[.., rpm]| *rpm < 20_000) {
+                    if fan == 0 {
+                        s.fan_rpm = Some(rpm as f32);
+                    } else {
+                        s.more.push((Unit::Rpm, format!("Ventoinha {}", fan + 1), rpm as f32));
+                    }
+                }
                 let Some(percent) = self.which(device, "nvmlDeviceGetFanSpeed_v2", fan) else { continue };
                 if fan == 0 {
                     s.fan_percent = Some(percent as f32);
@@ -801,6 +1020,8 @@ mod nvml {
             if let Some(replays) = self.number(device, "nvmlDeviceGetPcieReplayCounter") {
                 s.words.push(("Repetições no PCI Express", replays.to_string()));
             }
+            s.words.extend(self.notes(device));
+            s.words.extend(self.wear(device));
             s
         }
 
@@ -813,6 +1034,20 @@ mod nvml {
                 notes.extend(self.number(device, "nvmlDeviceGetPowerManagementDefaultLimit").map(|mw| format!("padrão {}", watts(mw))));
                 notes.extend(self.pair(device, "nvmlDeviceGetPowerManagementLimitConstraints").map(|(min, max)| format!("{} – {}", watts(min), watts(max))));
                 out.push(fact(false, POWER_LIMIT, watts(limit), notes.join(", ")));
+            }
+            if let Some(name) = self.number(device, "nvmlDeviceGetArchitecture").map(architecture).filter(|name| !name.is_empty()) {
+                out.push(fact(true, "Arquitetura, pelo driver", name, ""));
+            }
+            if let Some((now, next)) = self.pair(device, "nvmlDeviceGetDriverModel_v2").or_else(|| self.pair(device, "nvmlDeviceGetDriverModel")) {
+                let name = |model: u32| ["WDDM", "TCC", "MCDM"].get(model as usize).copied().unwrap_or("");
+                if !name(now).is_empty() {
+                    out.push(fact(false, "Modo do driver", name(now), if now != next && !name(next).is_empty() { format!("na próxima partida, {}", name(next)) } else if now == 0 { "o das placas que ligam uma tela".to_string() } else { "só cálculo, sem tela".to_string() }));
+                }
+            }
+            if let Some((on, _)) = self.pair(device, "nvmlDeviceGetGspFirmwareMode") {
+                let mut version = [0u8; 128];
+                let known = unsafe { symbol::<Firmware>(self.module, "nvmlDeviceGetGspFirmwareVersion").is_some_and(|f| f(device as Device, version.as_mut_ptr()) == 0) };
+                out.push(fact(false, "Processador auxiliar da placa (GSP)", if on != 0 { "Ligado" } else { "Desligado" }, if on != 0 && known { format!("firmware {}", ctext(&version)) } else { "cuida de tarefas que eram do driver, no processador".to_string() }));
             }
             for (kind, item, detail) in [
                 (3, "Temperatura em que segura o clock", "o alvo do controle da placa"),
@@ -883,11 +1118,27 @@ mod nvml {
         out
     }
 
+    pub(super) fn architecture(number: u32) -> &'static str {
+        match number {
+            2 => "Kepler",
+            3 => "Maxwell",
+            4 => "Pascal",
+            5 => "Volta",
+            6 => "Turing",
+            7 => "Ampere",
+            8 => "Ada Lovelace",
+            9 => "Hopper",
+            10 => "Blackwell",
+            _ => "",
+        }
+    }
+
     /// Junta ao que a NVAPI disse o que só a NVML diz.
     pub(super) fn merge(s: &mut Sensors, extra: &Sensors) {
         s.power = s.power.or(extra.power);
         s.video_clock = s.video_clock.or(extra.video_clock);
         s.fan_percent = s.fan_percent.or(extra.fan_percent);
+        s.fan_rpm = s.fan_rpm.or(extra.fan_rpm);
         for temperature in &extra.temperatures {
             if !s.temperatures.iter().any(|(name, _)| *name == temperature.0) {
                 s.temperatures.push(*temperature);
@@ -913,7 +1164,7 @@ mod adl {
 
     use windows::Win32::Foundation::HMODULE;
 
-    use super::{BANDWIDTH, BUS_WIDTH, Fact, RASTER, Reading, Sensors, TEXTURES, Unit, VIDEO_BIOS, ctext, decimal, fact, load, megabytes, symbol, zeroed};
+    use super::{BANDWIDTH, BUS_WIDTH, Fact, LINK_NOW, RASTER, Reading, Sensors, TEXTURES, Unit, VIDEO_BIOS, ctext, decimal, fact, link, load, megabytes, symbol, zeroed};
 
     /// `AdapterInfo` do ADL (Windows).
     #[repr(C)]
@@ -953,7 +1204,13 @@ mod adl {
         uvd_clock: i32,
         vce_clock: i32,
         activity: i32,
-        rest: [i32; 25],
+        levels: [i32; 6],
+        bus_speed: i32,
+        lanes: i32,
+        lanes_most: i32,
+        /// Em milivolts.
+        voltage: i32,
+        rest: [i32; 15],
     }
 
     /// `ADLMemoryInfo2`; a X4 é ela com três números a mais.
@@ -1003,9 +1260,9 @@ mod adl {
     const GFX_CLOCK: usize = 1;
     const MEMORY_CLOCK: usize = 2;
     const VCN_CLOCK: usize = 7;
-    const TEMPERATURES: [(usize, &str); 16] = [
+    const TEMPERATURES: [(usize, &str); 18] = [
         (8, "Núcleo (borda)"),
-        (27, "Ponto mais quente"),
+        (27, super::HOTTEST),
         (9, "Memória"),
         (10, "Regulador do núcleo"),
         (11, "Regulador da memória"),
@@ -1020,9 +1277,15 @@ mod adl {
         (50, "Ponto mais quente do chip principal"),
         (51, "Ponto mais quente dos chips de memória"),
         (74, "Entrada de ar"),
+        (13, "Ponte PCI Express"),
+        (32, "Processador"),
     ];
     /// O resto: o sensor, a medida, o divisor e o nome.
-    const MORE: [(usize, Unit, f32, &str); 11] = [
+    const MORE: [(usize, Unit, f32, &str); 15] = [
+        (33, Unit::Watt, 1.0, "Consumo do processador"),
+        (47, Unit::Watt, 1.0, "Limite de consumo do conjunto"),
+        (48, Unit::Watt, 1.0, "Limite de consumo do processador"),
+        (49, Unit::Watt, 1.0, "Limite de consumo da placa"),
         (3, Unit::Mhz, 1.0, "Clock do SoC"),
         (6, Unit::Mhz, 1.0, "Clock do codificador de vídeo"),
         (44, Unit::Mhz, 1.0, "Clock da Infinity Fabric"),
@@ -1036,6 +1299,8 @@ mod adl {
         (18, Unit::Ampere, 1.0, "Corrente do SoC"),
     ];
     const THROTTLER: usize = 35;
+    const BUS_SPEED: usize = 40;
+    const BUS_LANES: usize = 41;
     const FAN_RPM: usize = 14;
     const FAN_PERCENT: usize = 15;
     const ACTIVITY_GFX: usize = 19;
@@ -1048,6 +1313,60 @@ mod adl {
     type Count = unsafe extern "C" fn(*mut c_void, *mut i32) -> i32;
     type Info = unsafe extern "C" fn(*mut c_void, *mut AdapterInfo, i32) -> i32;
     type QueryPmLog = unsafe extern "C" fn(*mut c_void, i32, *mut PmLog) -> i32;
+    /// `ADLPMActivity` (Overdrive 5) e `ADLOD6CurrentStatus` (Overdrive 6), que só diferem no
+    /// tamanho na frente e na tensão.
+    #[repr(C)]
+    pub(super) struct Activity5 {
+        size: i32,
+        /// Em dezenas de kHz.
+        core_clock: i32,
+        memory_clock: i32,
+        /// Em milivolts.
+        voltage: i32,
+        activity: i32,
+        level: i32,
+        bus_speed: i32,
+        lanes: i32,
+        lanes_most: i32,
+        reserved: i32,
+    }
+
+    #[repr(C)]
+    pub(super) struct Activity6 {
+        core_clock: i32,
+        memory_clock: i32,
+        activity: i32,
+        level: i32,
+        bus_speed: i32,
+        lanes: i32,
+        lanes_most: i32,
+        extension: [i32; 2],
+    }
+
+    type Temperature5 = unsafe extern "C" fn(*mut c_void, i32, i32, *mut [i32; 2]) -> i32;
+    type Fan5 = unsafe extern "C" fn(*mut c_void, i32, i32, *mut [i32; 4]) -> i32;
+    type Power6 = unsafe extern "C" fn(*mut c_void, i32, i32, *mut i32) -> i32;
+
+    /// Os sensores do Overdrive N, pelo número de cada um.
+    const ODN_TEMPERATURES: [(i32, &str); 7] = [(1, "Núcleo"), (7, "Ponto mais quente"), (2, "Memória"), (3, "Regulador do núcleo"), (4, "Regulador da memória"), (5, "Líquido"), (6, "Ponte PCI Express")];
+
+    /// Uns vêm em graus e outros em milésimos; nenhum chip trabalha acima de 150 °C.
+    pub(super) fn degrees(raw: i32) -> Option<f32> {
+        let celsius = if raw >= 1000 { raw as f32 / 1000.0 } else { raw as f32 };
+        (1.0..=150.0).contains(&celsius).then_some(celsius)
+    }
+
+    /// A geração do PCI Express pela velocidade, que cada geração do driver conta numa
+    /// unidade; outra coisa não é uma velocidade.
+    pub(super) fn generation(speed: i32) -> Option<u32> {
+        [(1, [25, 250, 2500]), (2, [50, 500, 5000]), (3, [80, 800, 8000]), (4, [160, 1600, 16000]), (5, [320, 3200, 32000])].into_iter().find(|(_, speeds)| speeds.contains(&speed)).map(|(generation, _)| generation)
+    }
+
+    fn bus(speed: i32, lanes: i32) -> Option<(&'static str, String)> {
+        let lanes = u32::try_from(lanes).ok().filter(|lanes| matches!(lanes, 1 | 2 | 4 | 8 | 12 | 16 | 32))?;
+        Some((LINK_NOW, link(generation(speed)?, lanes)?))
+    }
+
     type OdnTemperature = unsafe extern "C" fn(*mut c_void, i32, i32, *mut i32) -> i32;
     type OdnStatus = unsafe extern "C" fn(*mut c_void, i32, *mut OdnPerformance) -> i32;
 
@@ -1135,7 +1454,19 @@ mod adl {
         out
     }
 
+    /// As funções das placas de antes das RX 5000.
+    struct Older {
+        power: Option<Power6>,
+        temperature6: Option<GetInfo<i32>>,
+        fan6: Option<GetInfo<[i32; 5]>>,
+        status6: Option<GetInfo<Activity6>>,
+        temperature5: Option<Temperature5>,
+        fan5: Option<Fan5>,
+        status5: Option<GetInfo<Activity5>>,
+    }
+
     pub struct Adl {
+        old: Older,
         context: usize,
         gpus: Vec<Gpu>,
         pmlog: Option<QueryPmLog>,
@@ -1174,6 +1505,15 @@ mod adl {
                     return None;
                 }
                 Some(Self {
+                    old: Older {
+                        power: symbol(module, "ADL2_Overdrive6_CurrentPower_Get"),
+                        temperature6: symbol(module, "ADL2_Overdrive6_Temperature_Get"),
+                        fan6: symbol(module, "ADL2_Overdrive6_FanSpeed_Get"),
+                        status6: symbol(module, "ADL2_Overdrive6_CurrentStatus_Get"),
+                        temperature5: symbol(module, "ADL2_Overdrive5_Temperature_Get"),
+                        fan5: symbol(module, "ADL2_Overdrive5_FanSpeed_Get"),
+                        status5: symbol(module, "ADL2_Overdrive5_CurrentActivity_Get"),
+                    },
                     context: context as usize,
                     gpus,
                     pmlog: symbol(module, "ADL2_New_QueryPMLogData_Get"),
@@ -1220,6 +1560,7 @@ mod adl {
                                 s.more.push((unit, name.to_string(), value / divisor));
                             }
                         }
+                        s.words.extend(value(BUS_SPEED).zip(value(BUS_LANES)).and_then(|(speed, lanes)| bus(speed as i32, lanes as i32)));
                         let held = value(THROTTLER).unwrap_or(0.0) as u32;
                         for (bit, reason) in [(1, "limite de energia"), (2, "temperatura"), (4, "limite de corrente")] {
                             if held & bit != 0 {
@@ -1231,9 +1572,11 @@ mod adl {
                 }
                 // Overdrive N (as placas um pouco mais antigas).
                 if let Some(f) = self.odn_temperature {
-                    let mut millidegrees = 0;
-                    if f(context, gpu.index, 1, &mut millidegrees) == 0 && millidegrees > 0 {
-                        s.temperatures.push(("Núcleo", millidegrees as f32 / 1000.0));
+                    for (sensor, name) in ODN_TEMPERATURES {
+                        let mut raw = 0;
+                        if f(context, gpu.index, sensor, &mut raw) == 0 {
+                            s.temperatures.extend(degrees(raw).map(|celsius| (name, celsius)));
+                        }
                     }
                 }
                 if let Some(f) = self.odn_status {
@@ -1243,10 +1586,61 @@ mod adl {
                         let clock = |value: i32| (value > 0).then_some(value as f32 / 100.0);
                         (s.core_clock, s.memory_clock) = (clock(status.gfx_clock).or(clock(status.core_clock)), clock(status.memory_clock));
                         s.loads.push(("Núcleo gráfico", status.activity.clamp(0, 100) as f32));
+                        s.voltage = Some(status.voltage).filter(|mv| (300..=2000).contains(mv)).map(|mv| mv as f32 / 1000.0);
+                        s.words.extend(bus(status.bus_speed, status.lanes));
                     }
                 }
+                self.older(gpu, &mut s);
             }
             s
+        }
+
+        /// Os drivers e as placas de antes: o que ainda falta, pelas funções do Overdrive 6 e,
+        /// por último, do 5. As que a placa não tem respondem com erro.
+        unsafe fn older(&self, gpu: &Gpu, s: &mut Sensors) {
+            let context = self.context as *mut c_void;
+            let clock = |value: i32| (value > 0).then_some(value as f32 / 100.0);
+            unsafe {
+                let old = &self.old;
+                // O tipo 0 é o consumo do chip, com oito bits de fração.
+                let mut raw = 0;
+                if old.power.is_some_and(|f| f(context, gpu.index, 0, &mut raw) == 0) {
+                    s.power = Some(raw as f32 / 256.0).filter(|watts| (0.5..1000.0).contains(watts));
+                }
+                if s.temperatures.is_empty() && old.temperature6.is_some_and(|f| f(context, gpu.index, &mut raw) == 0) {
+                    s.temperatures.extend(degrees(raw).map(|celsius| ("Núcleo", celsius)));
+                }
+                // O que vale (1 = força, 2 = rotação), a força e a rotação.
+                let mut fan = [0i32; 5];
+                if old.fan6.is_some_and(|f| f(context, gpu.index, &mut fan) == 0) {
+                    s.fan_percent = Some(fan[1] as f32).filter(|percent| fan[0] & 1 != 0 && (0.0..=100.0).contains(percent));
+                    s.fan_rpm = Some(fan[2] as f32).filter(|rpm| fan[0] & 2 != 0 && (0.0..20_000.0).contains(rpm));
+                }
+                let mut now: Activity6 = zeroed();
+                if s.core_clock.is_none() && old.status6.is_some_and(|f| f(context, gpu.index, &mut now) == 0) {
+                    (s.core_clock, s.memory_clock) = (clock(now.core_clock), clock(now.memory_clock));
+                    s.loads.push(("Núcleo gráfico", now.activity.clamp(0, 100) as f32));
+                    s.words.extend(bus(now.bus_speed, now.lanes));
+                }
+                // O tamanho na frente; o controlador 0 é o do chip.
+                let mut heat = [size_of::<[i32; 2]>() as i32, 0];
+                if s.temperatures.is_empty() && old.temperature5.is_some_and(|f| f(context, gpu.index, 0, &mut heat) == 0) {
+                    s.temperatures.extend(degrees(heat[1]).map(|celsius| ("Núcleo", celsius)));
+                }
+                for (kind, slot, most) in [(1, &mut s.fan_percent, 100), (2, &mut s.fan_rpm, 20_000)] {
+                    let mut speed = [size_of::<[i32; 4]>() as i32, kind, 0, 0];
+                    if slot.is_none() && old.fan5.is_some_and(|f| f(context, gpu.index, 0, &mut speed) == 0) {
+                        *slot = Some(speed[2]).filter(|value| speed[1] == kind && (0..=most).contains(value)).map(|value| value as f32);
+                    }
+                }
+                let mut now = Activity5 { size: size_of::<Activity5>() as i32, ..zeroed() };
+                if s.core_clock.is_none() && old.status5.is_some_and(|f| f(context, gpu.index, &mut now) == 0) {
+                    (s.core_clock, s.memory_clock) = (clock(now.core_clock), clock(now.memory_clock));
+                    s.voltage = s.voltage.or(Some(now.voltage).filter(|mv| (300..=2000).contains(mv)).map(|mv| mv as f32 / 1000.0));
+                    s.loads.push(("Núcleo gráfico", now.activity.clamp(0, 100) as f32));
+                    s.words.extend(bus(now.bus_speed, now.lanes));
+                }
+            }
         }
     }
 }
@@ -1531,7 +1925,8 @@ mod igcl {
                 }
             }
             if s.limits.is_empty() {
-                let reasons = ["limite de energia", "temperatura", "limite de corrente", "limite de tensão", "falta de uso"];
+                // O quinto é a falta de uso: placa ociosa não está sendo segurada por nada.
+                let reasons = ["limite de energia", "temperatura", "limite de corrente", "limite de tensão"];
                 s.limits.extend(reasons.into_iter().enumerate().filter(|(i, _)| self.0[200 + i] != 0).map(|(_, reason)| reason));
             }
         }
@@ -1925,6 +2320,38 @@ mod tests {
         }
     }
 
+    /// As Radeon de antes contam em unidades diferentes; o que não é temperatura nem
+    /// velocidade fica de fora.
+    #[test]
+    fn unidades_das_radeon_antigas() {
+        assert_eq!([adl::degrees(54_000), adl::degrees(71), adl::degrees(0), adl::degrees(-256), adl::degrees(900)], [Some(54.0), Some(71.0), None, None, None]);
+        assert_eq!([adl::generation(8000), adl::generation(160), adl::generation(250), adl::generation(7)], [Some(3), Some(4), Some(1), None]);
+    }
+
+    #[test]
+    fn textos_da_segunda_biblioteca() {
+        assert_eq!([nvml::architecture(10), nvml::architecture(99)], ["Blackwell", ""]);
+        let hdcp = |fuse, source, keys| nv::hdcp(fuse, source, keys).map(|fact| fact.value);
+        assert_eq!([hdcp(2, 5, 2), hdcp(2, 1, 1), hdcp(1, 0, 0), hdcp(0, 0, 0), hdcp(2, 0, 0)], [Some("Sim".into()), Some("Não".into()), Some("Não".into()), None, None]);
+    }
+
+    #[test]
+    fn tempo_contida_e_calor_lido_direto() {
+        // Um segundo entre as leituras (em microssegundos), 250 ms contida (em nanossegundos).
+        assert_eq!(nvml::held_share([2_000_000, 500_000_000], [1_000_000, 250_000_000]), Some(25.0));
+        assert_eq!((nvml::held_share([1, 5], [1, 0]), nvml::held_share([2, 0], [1, 5])), (None, None));
+        assert_eq!([nvml::span(12), nvml::span(760), nvml::span(7260)], ["12 s", "12 min 40 s", "2 h 01 min"]);
+        assert_eq!(nvml::numbered(3), 0x0100_000C);
+        let mut s = Sensors { temperatures: vec![("Núcleo", 60.0)], ..Default::default() };
+        s.add_heat(Some(71.5), &[(0, 80.0), (3, 82.0)]);
+        s.add_heat(Some(72.0), &[(0, 81.0)]);
+        assert_eq!(s.temperatures, [("Núcleo", 60.0), (HOTTEST, 72.0)]);
+        assert_eq!(s.more, [(Unit::Celsius, "Chip de memória 1".to_string(), 81.0)]);
+        // Uma leitura que não veio não apaga a que se tinha.
+        s.add_heat(None, &[]);
+        assert_eq!((s.temperatures.len(), s.more.len()), (2, 1));
+    }
+
     /// As estruturas têm o tamanho dos cabeçalhos de cada fabricante.
     #[test]
     fn tamanhos_das_estruturas() {
@@ -1932,10 +2359,12 @@ mod tests {
         assert_eq!(size_of::<nv::ClockFrequencies>(), 264);
         assert_eq!(size_of::<nv::DynamicPstates>(), 72);
         assert_eq!((size_of::<nvml::PciInfo>(), size_of::<nvml::FieldValue>()), (68, 40));
+        assert_eq!(size_of::<nv::HdcpSupport>(), 16);
         assert_eq!((size_of::<adl::MemoryInfo>(), size_of::<adl::BiosInfo>(), size_of::<adl::Versions>()), (8 + 256 + 7 * 8, 768, 1024));
         assert_eq!((size_of::<igcl::PciSpeed>(), size_of::<igcl::PciProperties>(), size_of::<igcl::PciState>()), (24, 64, 32));
         assert_eq!((size_of::<igcl::MemoryProperties>(), size_of::<igcl::MemoryBandwidth>(), size_of::<igcl::PowerProperties>()), (32, 40, 20));
         assert_eq!(size_of::<adl::AdapterInfo>(), 1572);
+        assert_eq!((size_of::<adl::Activity5>(), size_of::<adl::Activity6>()), (40, 36));
         assert_eq!(size_of::<adl::PmLog>(), 4 + 256 * 8);
         assert_eq!(size_of::<igcl::InitArgs>(), 36);
         // Leva um ponteiro: encurta em 32 bits.

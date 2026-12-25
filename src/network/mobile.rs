@@ -4,7 +4,9 @@ use windows::Win32::NetworkManagement::MobileBroadband::{IMbnInterface, IMbnRadi
 use windows::Win32::System::Ole::{SafeArrayDestroy, SafeArrayGetElement, SafeArrayGetUBound};
 use windows::core::{BSTR, Interface};
 
-use super::{Entry, MOBILE, facts, line};
+use windows::Networking::NetworkOperators::{IMobileBroadbandModemStatics, MobileBroadbandModem};
+
+use super::{Entry, Line, MOBILE, facts, line};
 
 /// As tecnologias de dados de uma soma de sinais, da mais nova para a mais antiga.
 pub fn technologies(class: u32) -> String {
@@ -37,7 +39,7 @@ fn ready(state: i32) -> (&'static str, &'static str) {
         4 => ("Falhou", ""),
         5 => ("Chip sem linha ativada", ""),
         6 => ("Bloqueado", "pede o PIN do chip"),
-        7 => ("Modem bloqueado", "preso a uma operadora"),
+        7 => ("Bloqueado", "o PIN foi errado demais: pede o código de desbloqueio (PUK)"),
         8 => ("Sem perfil no eSIM", ""),
         _ => ("", ""),
     }
@@ -150,9 +152,118 @@ pub fn cards() -> Vec<(String, Vec<Entry>)> {
     modems.iter().filter_map(|mobile| Some((String::from_utf16_lossy(&unsafe { mobile.InterfaceID() }.ok()?), modem(mobile)))).collect()
 }
 
+// --- As antenas -------------------------------------------------------------------------
+
+/// Uma antena que o modem ouve.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Cell {
+    /// 5G ou 4G.
+    kind: &'static str,
+    /// É por ela que o aparelho fala.
+    serving: bool,
+    /// Força e qualidade do sinal de referência (RSRP e RSRQ), e a folga sobre o ruído.
+    power: Option<f64>,
+    quality: Option<f64>,
+    noise: Option<f64>,
+    id: Option<i32>,
+    channel: Option<i32>,
+}
+
+impl Cell {
+    /// Os números que fazem sentido: um modem que não sabe manda qualquer coisa.
+    fn power(&self) -> Option<f64> {
+        self.power.filter(|dbm| (-157.0..=-30.0).contains(dbm))
+    }
+
+    fn detail(&self) -> String {
+        let decibels = |value: f64| format!("{value:.0} dB");
+        [
+            self.kind.to_string(),
+            self.quality.filter(|db| (-43.0..=20.0).contains(db)).map_or(String::new(), |db| format!("qualidade {}", decibels(db))),
+            self.noise.filter(|db| (-23.0..=40.0).contains(db)).map_or(String::new(), |db| format!("folga sobre o ruído {}", decibels(db))),
+            self.channel.filter(|channel| *channel > 0).map_or(String::new(), |channel| format!("canal {channel}")),
+        ]
+        .into_iter()
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join(" · ")
+    }
+
+    fn line(&self) -> Option<Line> {
+        let power = format!("{:.0} dBm", self.power()?);
+        let name = if self.serving { "Sinal da antena em uso (RSRP)".to_string() } else { self.id.map_or("Antena vizinha".to_string(), |id| format!("Antena vizinha {id}")) };
+        Some(line(name, power, self.detail()))
+    }
+}
+
+/// O modem do Windows e as antenas que ele ouve (do Windows 10 em diante). Demora: só em
+/// thread própria.
+pub fn cells() -> Option<(String, Vec<Cell>)> {
+    let factory = crate::compat::winrt_factory("Windows.Networking.NetworkOperators.MobileBroadbandModem", &IMobileBroadbandModemStatics::IID)?;
+    // SAFETY: a fábrica veio com a interface pedida; a tabela dela é a do tipo.
+    let modem = unsafe {
+        let factory = IMobileBroadbandModemStatics::from_raw(factory);
+        let mut modem = std::ptr::null_mut();
+        if (Interface::vtable(&factory).GetDefault)(Interface::as_raw(&factory), &mut modem).is_err() || modem.is_null() {
+            return None;
+        }
+        MobileBroadbandModem::from_raw(modem)
+    };
+    let network = modem.CurrentNetwork().ok()?;
+    let card = network.NetworkAdapter().and_then(|adapter| adapter.NetworkAdapterId()).ok()?;
+    let found = wait!(network.GetCellsInfoAsync())?;
+    let mut out = Vec::new();
+    macro_rules! hear {
+        ($list:expr, $kind:literal, $serving:literal, $noise:expr) => {
+            if let Ok(list) = $list {
+                for cell in (0..list.Size().unwrap_or(0).min(64)).filter_map(|index| list.GetAt(index).ok()) {
+                    out.push(Cell {
+                        kind: $kind,
+                        serving: $serving,
+                        power: cell.ReferenceSignalReceivedPowerInDBm().and_then(|value| value.Value()).ok(),
+                        quality: cell.ReferenceSignalReceivedQualityInDBm().and_then(|value| value.Value()).ok(),
+                        noise: $noise(&cell),
+                        id: cell.PhysicalCellId().and_then(|value| value.Value()).ok(),
+                        channel: cell.ChannelNumber().and_then(|value| value.Value()).ok(),
+                    });
+                }
+            }
+        };
+    }
+    use windows::Networking::NetworkOperators::{MobileBroadbandCellLte, MobileBroadbandCellNR};
+    let clean = |cell: &MobileBroadbandCellNR| cell.SignalToNoiseRatioInDB().and_then(|value| value.Value()).ok();
+    let unknown = |_: &MobileBroadbandCellLte| None;
+    hear!(found.ServingCellsNR(), "5G", true, clean);
+    hear!(found.ServingCellsLte(), "4G (LTE)", true, unknown);
+    hear!(found.NeighboringCellsNR(), "5G", false, clean);
+    hear!(found.NeighboringCellsLte(), "4G (LTE)", false, unknown);
+    Some((format!("{{{card:?}}}"), out))
+}
+
+/// A antena em uso mais forte: a placa, a força em dBm e o resto em palavras.
+pub fn strongest() -> Option<(String, f64, String)> {
+    let (card, cells) = cells()?;
+    let (power, cell) = cells.iter().filter(|cell| cell.serving).filter_map(|cell| Some((cell.power()?, cell))).max_by(|a, b| a.0.total_cmp(&b.0))?;
+    Some((card, power, cell.detail()))
+}
+
+/// As antenas, na placa do modem.
+pub fn antennas() -> Vec<(String, Vec<Entry>)> {
+    cells().map_or_else(Vec::new, |(card, cells)| vec![(card, facts(MOBILE, "Antenas", cells.iter().filter_map(Cell::line).collect()))])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn as_antenas() {
+        let cell = Cell { kind: "4G (LTE)", serving: true, power: Some(-98.0), quality: Some(-11.0), id: Some(212), channel: Some(1300), ..Default::default() };
+        assert_eq!(cell.line(), Some(line("Sinal da antena em uso (RSRP)", "-98 dBm", "4G (LTE) · qualidade -11 dB · canal 1300")));
+        assert_eq!(Cell { serving: false, ..cell.clone() }.line().unwrap().item, "Antena vizinha 212");
+        // O que o modem não sabe vem fora da escala.
+        assert_eq!(Cell { power: Some(0.0), ..cell }.line(), None);
+    }
 
     #[test]
     fn tecnologias_e_erros() {

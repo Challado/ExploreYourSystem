@@ -25,9 +25,63 @@ O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma v
 - Respostas da rede: tempo, variação e perda até o roteador e os servidores de nomes, e o que o
   roteador diz da Internet (endereço público, velocidade, portas abertas). Vem desligado,
   porque manda pacotes: Opções, aba Geral, ou o botão direito na página Rede
-- Windows clássicos: a mesma página, no que cada um informa, do 95 ao XP
+- Conexões: serviço ou módulo dono, desde quando está aberta, tráfego e pacotes repetidos de cada uma,
+  o que a porta costuma ser e se o firewall a deixa ser alcançada de fora. O nome do destino vem com
+  as respostas da rede; a demora de cada conexão TCP, com uma opção própria (Opções, aba Geral)
+- Processos: assinatura digital e quem assinou, serviços que hospeda, versão, pacote da loja, doze
+  proteções, arquitetura, leitura e gravação reais no disco, picos e limites de identificadores,
+  "Essencial para o Windows" (com outra pergunta antes de finalizar) e mais: tudo coluna à escolha.
+  Nos Detalhes, abas de Segurança, Memória, Identificadores e Variáveis de ambiente; nas threads, nome,
+  estado, o que cada uma espera e a pilha de chamadas
+- Módulos e Arquivos abertos: versão, arquitetura, proteções, motivo e hora da carga, os já
+  descarregados; acesso, tamanho e posição de cada arquivo, e os outros objetos por trás de um botão
+- Serviços: conta, DLL, dependências nos dois sentidos, gatilhos, ação em caso de falha, último código
+  de saída em palavras, falhas registradas e quem mais pode alterá-lo
+- Drivers: todos os dispositivos do computador por tipo, os que estão com problema e por quê, filtros
+  de disco e de classe, pacotes de driver e drivers carregados sem serviço
+- Janelas e Tarefas: situação, tamanho, monitor, área de trabalho virtual, opacidade, proteção contra
+  captura, dona e filhas; as ocultas, por trás de um botão
+- Usuários: contas, grupos e membros, perfis, logons, histórico de entradas e tentativas que falharam,
+  regras de senha e direitos
+- Execuções automáticas: mais de trinta lugares novos (extensões do Explorer, aplicativos da loja, WMI,
+  provedores de credencial, monitores de impressão, Office…), arquivo que falta, última e próxima
+  execução das tarefas e o resultado em palavras
+- Desinstaladores: data, tamanho, pasta, para quem, origem, aplicativos da loja e componentes ocultos
+- Segurança: Centro de Segurança, Defender, regras do firewall, acesso remoto, scripts, auditoria,
+  Windows Update e certificados raiz acrescentados, com o filtro "Só o que pede atenção"
+- Informações adicionais: ativação, relógio, arquivos de paginação, partida, falhas de programas,
+  telas azuis, pontos de restauração, som, impressoras, componentes, programas padrão e máquinas virtuais
+- Histórico: o que o Windows registrou em 30 dias (partidas, desligamentos, suspensões, telas azuis,
+  falhas), serviços, aparelhos USB, e até o programa que abre e fecha num instante
+- Discos: nota de saúde com o motivo, vida estimada, gravado por dia, erros que o Windows anotou,
+  unidades ópticas, espaços de armazenamento, BitLocker por dentro, área escondida (HPA) e cópias de sombra
+- GPU: quadros por segundo do programa na frente e o quadro mais lento; ponto mais quente e memória das
+  NVIDIA, Radeon antigas, chips da GeForce 7 em diante e da Radeon HD 2000 em diante, tempo contido por motivo, planos de sobreposição e
+  a ficha completa de cada monitor. Horas e firmware do monitor, com uma opção (Opções, aba Sensores)
+- Processador e placa-mãe: frequência efetiva, limites de consumo com o tempo de cada um, o que contém
+  cada núcleo, tempos secundários da memória, pentes DDR e DDR2, dispositivos USB em árvore, recursos
+  reservados, início e energia, UEFI, falhas registradas e mais proteções
+- Sensores: nobreak por USB, medidor de consumo da máquina, erros de hardware, mais de uma dúzia de contadores
+  de memória e do sistema, todos com limite, aviso, popup, bandeja, gráfico e CSV
+- Comparação de imagens: diz de que valor para que valor o registro mudou
+- Windows clássicos: a mesma página Rede, no que cada um informa, do 95 ao XP; uma página nova, "GPU e
+  DirectX"; "Detalhes…" em todas as páginas; mais colunas em processos, serviços, drivers, conexões, janelas e
+  módulos; sessões, contas, impressoras, falhas, som e portas; modo de transferência, SMART e erros dos
+  discos; conflitos entre dispositivos e o valor médio de cada sensor
 
 **Corrigido**
+- Serviços hospedados pelo `svchost` apareciam todos como sendo da Microsoft
+- Defender, integridade da memória e firewall podiam aparecer ligados sem estar
+- HDR aparecia ligado em monitor comum com gerenciamento automático de cores
+- Computadores com mais de 64 processadores lógicos: só o primeiro grupo era contado
+- Programa de 32 bits num Windows de 64: ficha e ícone vinham do arquivo errado do sistema
+- Tamanhos, tempos e datas de todas as listas ordenam pelo valor, não pelo texto
+- Tarefas agendadas com várias ações mostravam só a primeira
+- Tarefas de outra área de trabalho virtual não apareciam
+- Bloquear uma extensão do Explorer valia só para os programas de 64 bits
+- Horas de uso dos discos que contam em minutos
+- Windows clássicos: tempo ligado depois de 49 dias, número de núcleos dos processadores mais novos e
+  o gráfico de disco, que somava as cópias pela rede
 - Outros idiomas: algumas palavras soltas (nas páginas Discos e GPU, nos sensores e na pergunta
   de desinstalar dos Windows clássicos) apareciam em português
 

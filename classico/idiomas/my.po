@@ -300,3 +300,849 @@ msgstr "{0} ကို ဖြုတ်မလား။"
 
 msgid "de {0}; o Windows a limita a {1}"
 msgstr "{0} အနက်၊ Windows က {1} သို့ ကန့်သတ်ထားသည်"
+
+msgid "vale para todas as placas"
+msgstr "adapter အားလုံးအတွက် အကျုံးဝင်"
+
+msgid "{0} dos enviados"
+msgstr "ပို့ထားသည်မှ {0}"
+
+msgid "Versão que o driver diz"
+msgstr "ဒရိုက်ဗာ ဖော်ပြသော ဗားရှင်း"
+
+msgid "Tempo para achar um nome"
+msgstr "အမည်ဖြေရှင်းချိန်"
+
+msgid "o servidor DNS respondendo quem cuida da raiz da internet"
+msgstr "အင်တာနက် root ကို တာဝန်ယူသူ ဖြေသော DNS ဆာဗာ"
+
+msgid "Nome da revisão"
+msgstr "Stepping"
+
+msgid "o nome que o fabricante dá a esta revisão"
+msgstr "ဤ stepping ကို ထုတ်လုပ်သူ ပေးသော အမည်"
+
+msgid "Cache L{0}, segundo o BIOS"
+msgstr "BIOS အရ L{0} cache"
+
+msgid "Sensores declarados pelo BIOS"
+msgstr "BIOS ကြေညာသော ဆင်ဆာများ"
+
+msgid "Dispositivos ISA"
+msgstr "ISA ကိရိယာများ"
+
+msgid "Dispositivos PCMCIA"
+msgstr "PCMCIA ကိရိယာများ"
+
+msgid "O que cada dispositivo ocupa"
+msgstr "ကိရိယာတစ်ခုစီ သုံးသည်များ"
+
+msgid "repartida: todos aceitam"
+msgstr "မျှဝေ- အားလုံး လက်ခံ"
+
+msgid "conflito: nem todos aceitam repartir"
+msgstr "ပဋိပက္ခ- အားလုံးက မျှဝေခြင်း မလက်ခံ"
+
+msgid "portas {0}"
+msgstr "port {0}"
+
+msgid "memória {0}"
+msgstr "မန်မိုရီ {0}"
+
+msgid "até {0}"
+msgstr "{0} အထိ"
+
+msgid "intercalado com outro pente"
+msgstr "အခြား module နှင့် အလှည့်ကျ"
+
+msgid "Erro que o BIOS anotou"
+msgstr "BIOS မှတ်ထားသော အမှား"
+
+msgid "Erro que não se corrigiu"
+msgstr "မပြင်နိုင်သော အမှား"
+
+msgid "grava também na memória (write-through)"
+msgstr "မန်မိုရီသို့လည်း ရေးသည် (write-through)"
+
+msgid "grava depois na memória (write-back)"
+msgstr "နောက်မှ မန်မိုရီသို့ ရေးသည် (write-back)"
+
+msgid "SRAM síncrona"
+msgstr "Synchronous SRAM"
+
+msgid "SRAM assíncrona"
+msgstr "Asynchronous SRAM"
+
+msgid "Código da última tela azul"
+msgstr "နောက်ဆုံး မျက်နှာပြင်ပြာ၏ ကုဒ်"
+
+msgid "sem configuração"
+msgstr "မပြင်ဆင်ရသေး"
+
+msgid "o driver está estragado, ou falta memória"
+msgstr "ဒရိုက်ဗာ ပျက်နေ သို့မဟုတ် မန်မိုရီနည်း"
+
+msgid "não sobrou interrupção, porta ou memória para ele"
+msgstr "၎င်းအတွက် interrupt၊ port သို့မဟုတ် မန်မိုရီ မကျန်"
+
+msgid "o Windows não sabe tudo o que ele ocupa"
+msgstr "၎င်းသုံးသော အရင်းအမြစ်အားလုံးကို Windows မသိ"
+
+msgid "não está mais aí"
+msgstr "မရှိတော့"
+
+msgid "o driver não carregou"
+msgstr "ဒရိုက်ဗာ မဖွင့်တင်နိုင်"
+
+msgid "ele mesmo avisou que falhou"
+msgstr "၎င်းကိုယ်တိုင် ချို့ယွင်းမှု ဖော်ပြ"
+
+msgid "com problema"
+msgstr "ပြဿနာရှိ"
+
+msgid "Modo mais rápido do disco"
+msgstr "ဒစ်၏ အမြန်ဆုံး mode"
+
+msgid "Modo que o Windows usa"
+msgstr "Windows သုံးသော mode"
+
+msgid "sem DMA: o processador carrega cada byte, e tudo fica lento"
+msgstr "DMA မရှိ- ပရိုဆက်ဆာက byte တိုင်း သယ်ရ၍ အားလုံး နှေးသည်"
+
+msgid "DMA na controladora"
+msgstr "ထိန်းချုပ်ကိရိယာပေါ်ရှိ DMA"
+
+msgid "este disco não conta em horas, e não diz em quê"
+msgstr "ဤဒစ်သည် နာရီဖြင့် မရေတွက်ဘဲ မည်သည့်ယူနစ်ဟုလည်း မပြော"
+
+msgid "Autoteste agora"
+msgstr "ယခု ကိုယ်တိုင်စစ်ဆေးမှု"
+
+msgid "falta {0}"
+msgstr "{0} ကျန်"
+
+msgid "nada escondido"
+msgstr "ဘာမျှ မဝှက်"
+
+msgid "o disco tem mais setores do que mostra"
+msgstr "ဒစ်တွင် ပြသည်ထက် sector ပိုရှိ"
+
+msgid "não informada"
+msgstr "မဖော်ပြပါ"
+
+msgid "o NT 4 só conta depois do comando “diskperf -y” e de reiniciar"
+msgstr "NT 4 သည် “diskperf -y” command နှင့် ပြန်စပြီးမှသာ ရေတွက်သည်"
+
+msgid "porta {0}, barramento {1}, posição {2}, LUN {3}"
+msgstr "port {0}၊ bus {1}၊ target {2}၊ LUN {3}"
+
+msgid "Sem resposta a tempo"
+msgstr "အချိန်မီ အဖြေမရှိ"
+
+msgid "Erro da controladora"
+msgstr "ထိန်းချုပ်ကိရိယာ အမှား"
+
+msgid "Disco não estava pronto"
+msgstr "ဒစ် အဆင်သင့်မဖြစ်"
+
+msgid "Erro ao trocar memória com o disco"
+msgstr "မန်မိုရီကို ဒစ်သို့ paging လုပ်စဉ် အမှား"
+
+msgid "Sistema de arquivos com defeito"
+msgstr "ပျက်စီးနေသော ဖိုင်စနစ်"
+
+msgid "Erros anotados pelo Windows"
+msgstr "Windows မှတ်ထားသော အမှားများ"
+
+msgid "desde {0}, pelo número do disco, que muda quando se trocam os cabos"
+msgstr "{0} မှစ၍ ဒစ်နံပါတ်အရ၊ ကြိုးများ ဖလှယ်လျှင် ပြောင်းသည်"
+
+msgid "Leitor sem nome"
+msgstr "အမည်မဲ့ drive"
+
+msgid "Velocidade de leitura"
+msgstr "ဖတ်နှုန်း"
+
+msgid "Velocidade de gravação"
+msgstr "ရေးနှုန်း"
+
+msgid "{0}× em CD"
+msgstr "CD တွင် {0}×"
+
+msgid "agora, {0}"
+msgstr "ယခု {0}"
+
+msgid "qualquer uma"
+msgstr "မည်သည့်"
+
+msgid "nenhuma escolhida ainda"
+msgstr "မရွေးရသေး"
+
+msgid "trocas que restam: {0}"
+msgstr "ကျန် ပြောင်းခွင့်- {0}"
+
+msgid "Trabalha com"
+msgstr "အလုပ်လုပ်သည့်အမျိုး"
+
+msgid "Dentro agora"
+msgstr "ယခု အထဲရှိ"
+
+msgid "quantas vezes o processador passou de uma thread a outra"
+msgstr "ပရိုဆက်ဆာ thread တစ်ခုမှ တစ်ခုသို့ ပြောင်းသော အကြိမ်"
+
+msgid "Chamadas ao sistema por segundo"
+msgstr "တစ်စက္ကန့်လျှင် system call များ"
+
+msgid "pedidos dos programas ao Windows"
+msgstr "ပရိုဂရမ်များမှ Windows သို့ တောင်းဆိုချက်များ"
+
+msgid "Interrupções por segundo"
+msgstr "တစ်စက္ကန့်လျှင် interrupt များ"
+
+msgid "Threads à espera de um processador"
+msgstr "ပရိုဆက်ဆာ စောင့်နေသော thread များ"
+
+msgid "sempre acima de zero, falta processador"
+msgstr "အမြဲ သုညထက်များလျှင် ပရိုဆက်ဆာ မလုံလောက်"
+
+msgid "de {0}; o pico foi {1}"
+msgstr "{0} အနက်; အထွတ်အထိပ် {1}"
+
+msgid "o pico foi {0}"
+msgstr "အထွတ်အထိပ် {0}"
+
+msgid "do Windows e dos drivers; pode ir para o disco"
+msgstr "Windows နှင့် ဒရိုက်ဗာများ၏; ဒစ်သို့ သွားနိုင်"
+
+msgid "do Windows e dos drivers; fica sempre na RAM"
+msgstr "Windows နှင့် ဒရိုက်ဗာများ၏; RAM တွင် အမြဲနေ"
+
+msgid "Código do Windows na RAM"
+msgstr "RAM ရှိ Windows ကုဒ်"
+
+msgid "Drivers na RAM"
+msgstr "RAM ရှိ ဒရိုက်ဗာများ"
+
+msgid "Cache de arquivos"
+msgstr "ဖိုင် cache"
+
+msgid "Páginas lidas do disco por segundo"
+msgstr "တစ်စက္ကန့်လျှင် ဒစ်မှ ဖတ်သော page များ"
+
+msgid "Páginas gravadas no disco por segundo"
+msgstr "တစ်စက္ကန့်လျှင် ဒစ်သို့ ရေးသော page များ"
+
+msgid "Páginas descartadas por segundo"
+msgstr "တစ်စက္ကန့်လျှင် ပစ်သော page များ"
+
+msgid "quem mais tem: {0}, {1}"
+msgstr "အများဆုံးရှိသူ- {0}, {1}"
+
+msgid "Recursos do sistema livres"
+msgstr "လွတ်နေသော စနစ်အရင်းအမြစ်"
+
+msgid "Recursos de desenho (GDI) livres"
+msgstr "လွတ်နေသော GDI အရင်းအမြစ်"
+
+msgid "Recursos de janela (USER) livres"
+msgstr "လွတ်နေသော USER အရင်းအမြစ်"
+
+msgid "abaixo de 20 %, feche programas"
+msgstr "20 % အောက်ဆိုလျှင် ပရိုဂရမ်များ ပိတ်ပါ"
+
+msgid "Cada disco"
+msgstr "ဒစ်တစ်ခုစီ"
+
+msgid "a ventoinha entra aos {0}"
+msgstr "ပန်ကာ {0} တွင် စလည်"
+
+msgid "o processador é contido aos {0}"
+msgstr "ပရိုဆက်ဆာ {0} တွင် တားခံရ"
+
+msgid "número de série {0}"
+msgstr "အမှတ်စဉ် {0}"
+
+msgid "fabricada em {0}"
+msgstr "{0} တွင် ထုတ်လုပ်"
+
+msgid "a bateria avisa em {0}"
+msgstr "ဘက်ထရီက {0} တွင် သတိပေး"
+
+msgid "no fim: ligue na tomada"
+msgstr "ကုန်တော့မည်- ပလပ်ထိုးပါ"
+
+msgid "não recarregável"
+msgstr "ပြန်အားမသွင်းနိုင်"
+
+msgid "o que saiu da bateria desde que o programa abriu"
+msgstr "ပရိုဂရမ်ဖွင့်ကတည်းက ဘက်ထရီမှ ထွက်သွားသည်"
+
+msgid "Velocidade do rádio"
+msgstr "ရေဒီယို အမြန်နှုန်း"
+
+msgid "OpenGL e DirectX"
+msgstr "OpenGL နှင့် DirectX"
+
+msgid "Ligada em"
+msgstr "ချိတ်ဆက်ထားသည့်နေရာ"
+
+msgid "Problema"
+msgstr "ပြဿနာ"
+
+msgid "Pontos por polegada"
+msgstr "တစ်လက်မရှိ အစက်"
+
+msgid "o tamanho das letras do Windows; 96 é o comum"
+msgstr "Windows စာသားအရွယ်; 96 သည် ပုံမှန်တန်ဖိုး"
+
+msgid "Tela {0}"
+msgstr "မျက်နှာပြင် {0}"
+
+msgid "Telas"
+msgstr "မျက်နှာပြင်များ"
+
+msgid "Placa de vídeo"
+msgstr "ဗီဒီယို ကတ်"
+
+msgid "Modos de fábrica"
+msgstr "စက်ရုံ mode များ"
+
+msgid "espera"
+msgstr "အသင့်စောင့်"
+
+msgid "suspensão"
+msgstr "ဆိုင်းငံ့"
+
+msgid "Economia de energia (DPMS)"
+msgstr "ပါဝါချွေတာမှု (DPMS)"
+
+msgid "o Windows não guardou"
+msgstr "Windows မသိမ်းခဲ့"
+
+msgid "um monitor antigo, ou um cabo sem o fio dela"
+msgstr "မော်နီတာဟောင်း သို့မဟုတ် ၎င်းအတွက် ဝါယာမပါသော ကြိုး"
+
+msgid "No Windows"
+msgstr "Windows တွင်"
+
+msgid "Resolução máxima do driver"
+msgstr "ဒရိုက်ဗာရှိ အမြင့်ဆုံး ကြည်လင်ပြတ်သားမှု"
+
+msgid "perguntando à placa…"
+msgstr "ကတ်ကို မေးနေ…"
+
+msgid "sem resposta"
+msgstr "အဖြေမရှိ"
+
+msgid "Aceleração pela placa"
+msgstr "ကတ်က အရှိန်မြှင့်"
+
+msgid "Memória para o DirectDraw"
+msgstr "DirectDraw အတွက် မန်မိုရီ"
+
+msgid "{0} livres"
+msgstr "{0} လွတ်"
+
+msgid "a placa não acelera nada em 3D"
+msgstr "ကတ်က 3D တွင် ဘာမျှ အရှိန်မမြှင့်"
+
+msgid "a placa calcula também a geometria e a luz"
+msgstr "ကတ်က geometry နှင့် အလင်းကိုပါ တွက်သည်"
+
+msgid "a geometria fica com o processador"
+msgstr "geometry ကို ပရိုဆက်ဆာထံ ချန်ထား"
+
+msgid "Texturas de uma vez"
+msgstr "တစ်ပြိုင်နက် texture များ"
+
+msgid "Aceleração parcial, pelo driver do Windows (MCD)"
+msgstr "Windows ဒရိုက်ဗာမှ တစ်စိတ်တစ်ပိုင်း အရှိန်မြှင့် (MCD)"
+
+msgid "sem aceleração: quem desenha é o processador"
+msgstr "အရှိန်မြှင့်မှုမရှိ- ပရိုဆက်ဆာက ဆွဲသည်"
+
+msgid "Quem desenha o OpenGL"
+msgstr "OpenGL renderer"
+
+msgid "Extensões do OpenGL"
+msgstr "OpenGL extension များ"
+
+msgid "textura de até {0} pontos de lado; profundidade de {1} bits"
+msgstr "တစ်ဖက်လျှင် pixel {0} အထိ texture; {1}-bit အနက်"
+
+msgid "a placa aceita até {0}"
+msgstr "ကတ်က {0} အထိ လက်ခံ"
+
+msgid "nenhuma placa AGP respondeu"
+msgstr "AGP ကတ် မဖြေ"
+
+msgid "só com a opção de ler o chip de sensores da placa-mãe"
+msgstr "မားသားဘုတ် ဆင်ဆာ chip ဖတ်ရန် ရွေးချယ်မှုဖြင့်သာ"
+
+msgid "Portas, modem e controle de jogo"
+msgstr "Port၊ modem နှင့် ဂိမ်းထိန်းကိရိယာ"
+
+msgid "porta para um instrumento"
+msgstr "တူရိယာအတွက် port"
+
+msgid "sintetizador de onda quadrada"
+msgstr "square wave synthesizer"
+
+msgid "sintetizador FM"
+msgstr "FM synthesizer"
+
+msgid "redireciona para outro"
+msgstr "အခြားတစ်ခုသို့ လွှဲ"
+
+msgid "sintetizador FM (OPL)"
+msgstr "FM synthesizer (OPL)"
+
+msgid "tabela de ondas na placa"
+msgstr "ကတ်ပေါ်ရှိ wavetable"
+
+msgid "tabela de ondas por programa"
+msgstr "software wavetable"
+
+msgid "sintetizador"
+msgstr "synthesizer"
+
+msgid "{0} vozes ao mesmo tempo"
+msgstr "တစ်ပြိုင်နက် အသံ {0} ခု"
+
+msgid "Toca som"
+msgstr "အသံ ဖွင့်သည်"
+
+msgid "Grava som"
+msgstr "အသံ သွင်းသည်"
+
+msgid "Toca MIDI"
+msgstr "MIDI ဖွင့်သည်"
+
+msgid "Recebe MIDI"
+msgstr "MIDI လက်ခံသည်"
+
+msgid "Mixer"
+msgstr "Mixer"
+
+msgid "Som"
+msgstr "အသံ"
+
+msgid "porta serial"
+msgstr "serial port"
+
+msgid "porta paralela"
+msgstr "parallel port"
+
+msgid "até {0} na linha e {1} com o computador"
+msgstr "လိုင်းပေါ် {0} အထိ၊ ကွန်ပျူတာနှင့် {1}"
+
+msgid "Modem em {0}"
+msgstr "{0} ပေါ်ရှိ modem"
+
+msgid "Controle"
+msgstr "ထိန်းကိရိယာ"
+
+msgid "nenhum ligado"
+msgstr "မချိတ်ဆက်ထား"
+
+msgid "{0} eixos e {1} botões"
+msgstr "ဝင်ရိုး {0} နှင့် ခလုတ် {1}"
+
+msgid "com direcional"
+msgstr "directional pad ပါ"
+
+msgid "sem driver"
+msgstr "ဒရိုက်ဗာမရှိ"
+
+msgid "Pixel shader"
+msgstr "Pixel shader"
+
+msgid "Vertex shader"
+msgstr "Vertex shader"
+
+msgid "SRAM pipeline burst"
+msgstr "Pipeline burst SRAM"
+
+msgid "Tela {0} (a principal)"
+msgstr "မျက်နှာပြင် {0} (ပင်မ)"
+
+msgid "copia"
+msgstr "ကူးသည်"
+
+msgid "estica"
+msgstr "ဆန့်သည်"
+
+msgid "sobrepõe vídeo"
+msgstr "ဗီဒီယို ထပ်တင်သည်"
+
+msgid "cor transparente"
+msgstr "ဖောက်ထွင်းမြင်ရသော အရောင်"
+
+msgid "preenche"
+msgstr "ဖြည့်သည်"
+
+msgid "Diferente do normal"
+msgstr "ပုံမှန်မဟုတ်"
+
+msgid "última: {0}, código {1}"
+msgstr "နောက်ဆုံး- {0}၊ ကုဒ် {1}"
+
+msgid "dias {0}"
+msgstr "ရက် {0}"
+
+msgid "Avisados a cada logon — Winlogon\\Notify"
+msgstr "ဝင်ရောက်တိုင်း အသိပေးခံ — Winlogon\\Notify"
+
+msgid "Protetor de tela"
+msgstr "Screen saver"
+
+msgid "O que abre cada tipo de programa"
+msgstr "ပရိုဂရမ်အမျိုးအစားတစ်ခုစီကို ဖွင့်သည့်အရာ"
+
+msgid "durou {0} · código de saída {1}"
+msgstr "{0} ကြာ · ထွက်ကုဒ် {1}"
+
+msgid "Copiar"
+msgstr "ကူးယူ"
+
+msgid "Modificado em"
+msgstr "ပြင်ဆင်သည့်ရက်"
+
+msgid "dono"
+msgstr "ပိုင်ရှင်"
+
+msgid "só para negar"
+msgstr "ငြင်းရန်သာ"
+
+msgid "Grupo {0}"
+msgstr "အဖွဲ့ {0}"
+
+msgid "pronta, esperando a vez"
+msgstr "အဆင်သင့်၊ အလှည့်စောင့်နေ"
+
+msgid "executando"
+msgstr "လည်ပတ်နေ"
+
+msgid "terminada"
+msgstr "ပြီးဆုံး"
+
+msgid "suspensa"
+msgstr "ဆိုင်းငံ့ထား"
+
+msgid "parada por um tempo marcado"
+msgstr "သတ်မှတ်ချိန်ကြာ အိပ်နေ"
+
+msgid "esperando uma fila"
+msgstr "တန်းစီတွင် စောင့်နေ"
+
+msgid "esperando outro processo"
+msgstr "အခြားလုပ်ငန်းစဉ်ကို စောင့်နေ"
+
+msgid "esperando a pessoa ou um evento"
+msgstr "အသုံးပြုသူ သို့မဟုတ် ဖြစ်ရပ်ကို စောင့်နေ"
+
+msgid "esperando"
+msgstr "စောင့်နေ"
+
+msgid "voltando do disco"
+msgstr "ဒစ်မှ ပြန်လာနေ"
+
+msgid "prioridade {0} (base {1})"
+msgstr "ဦးစားပေး {0} (အခြေခံ {1})"
+
+msgid "CPU: {0}"
+msgstr "CPU: {0}"
+
+msgid "{0} trocas de contexto"
+msgstr "context switch {0} ကြိမ်"
+
+msgid "desde {0}"
+msgstr "{0} မှစ၍"
+
+msgid "Processos abertos por ele"
+msgstr "၎င်းစတင်ခဲ့သော လုပ်ငန်းစဉ်များ"
+
+msgid "Partida do Windows"
+msgstr "Windows စတင်မှု"
+
+msgid "normal"
+msgstr "ပုံမှန်"
+
+msgid "modo seguro, com rede"
+msgstr "ဘေးကင်း mode၊ ကွန်ရက်ပါ"
+
+msgid "modo seguro"
+msgstr "ဘေးကင်း mode"
+
+msgid "Opções de partida"
+msgstr "boot ရွေးချယ်မှုများ"
+
+msgid "uma atualização do Windows pede"
+msgstr "Windows update က တောင်းဆိုသည်"
+
+msgid "{0} arquivos a trocar na próxima partida"
+msgstr "နောက်စတင်ချိန် အစားထိုးရမည့် ဖိုင် {0} ခု"
+
+msgid "{0} em uso de {1}"
+msgstr "{1} အနက် {0} သုံးနေ"
+
+msgid "tamanho escolhido pelo Windows"
+msgstr "Windows ရွေးသော အရွယ်"
+
+msgid "Arquivo de paginação configurado"
+msgstr "သတ်မှတ်ထားသော paging ဖိုင်"
+
+msgid "Página de código {0}"
+msgstr "Code page {0}"
+
+msgid "horário de verão"
+msgstr "နွေရာသီအချိန်"
+
+msgid "Internet temporária"
+msgstr "ယာယီ အင်တာနက် ဖိုင်များ"
+
+msgid "Atualizações instaladas"
+msgstr "ထည့်သွင်းပြီး update များ"
+
+msgid "Fontes e bibliotecas"
+msgstr "ဖောင့်နှင့် library များ"
+
+msgid "reiniciar o serviço"
+msgstr "ဝန်ဆောင်မှု ပြန်စသည်"
+
+msgid "reiniciar o computador"
+msgstr "ကွန်ပျူတာ ပြန်စသည်"
+
+msgid "executar {0}"
+msgstr "{0} ကို run သည်"
+
+msgid "Parado com erro"
+msgstr "အမှားဖြင့် ရပ်"
+
+msgid "{0}, do próprio serviço"
+msgstr "ဝန်ဆောင်မှုကိုယ်တိုင်မှ {0}"
+
+msgid "segue sem avisar"
+msgstr "သတိမပေးဘဲ ဆက်သွား"
+
+msgid "avisa e segue"
+msgstr "သတိပေးပြီး ဆက်သွား"
+
+msgid "tenta a última configuração boa"
+msgstr "နောက်ဆုံး ကောင်းမှန်းသိသော configuration ကို စမ်း"
+
+msgid "tenta a última configuração boa; depois, tela azul"
+msgstr "နောက်ဆုံး ကောင်းမှန်းသိသော configuration ကို စမ်း; ထို့နောက် မျက်နှာပြင်ပြာ"
+
+msgid "{0}, a última em {1}"
+msgstr "{0}၊ နောက်ဆုံးတစ်ခု {1} တွင်"
+
+msgid "Controlando outra sessão"
+msgstr "အခြား session ကို ထိန်းချုပ်နေ"
+
+msgid "Esperando conexão"
+msgstr "ချိတ်ဆက်မှု စောင့်နေ"
+
+msgid "Reiniciando"
+msgstr "ပြန်သတ်မှတ်နေ"
+
+msgid "ocioso há {0}"
+msgstr "{0} ကြာ အလုပ်မရှိ"
+
+msgid "neste computador"
+msgstr "ဤကွန်ပျူတာတွင်"
+
+msgid "pela Área de trabalho remota"
+msgstr "Remote Desktop မှ"
+
+msgid "Bloqueada por senhas erradas"
+msgstr "သော့ပိတ်ခံထား"
+
+msgid "convidado"
+msgstr "ဧည့်သည်"
+
+msgid "nunca entrou"
+msgstr "တစ်ခါမျှ မဝင်ဖူး"
+
+msgid "não exige senha"
+msgstr "စကားဝှက် မလို"
+
+msgid "senha trocada há {0}"
+msgstr "စကားဝှက်ကို {0} အကြာက ပြောင်းခဲ့"
+
+msgid "{0} senhas erradas"
+msgstr "စကားဝှက်မှား {0} ကြိမ်"
+
+msgid "sem membros"
+msgstr "အဖွဲ့ဝင်မရှိ"
+
+msgid "Pastas de cada usuário"
+msgstr "အသုံးပြုသူတစ်ဦးစီ၏ ဖိုဒါများ"
+
+msgid "obrigatória"
+msgstr "မဖြစ်မနေ"
+
+msgid "temporária"
+msgstr "ယာယီ"
+
+msgid "usada pela última vez em {0}"
+msgstr "နောက်ဆုံး {0} တွင် သုံးခဲ့"
+
+msgid "Entrada e senhas"
+msgstr "ဝင်ရောက်မှုနှင့် စကားဝှက်များ"
+
+msgid "entra como {0}, com a senha gravada em texto no registro"
+msgstr "Registry တွင် ရိုးရိုးစာသားအဖြစ် သိမ်းထားသော စကားဝှက်ဖြင့် {0} အဖြစ် ဝင်သည်"
+
+msgid "nenhum: a senha pode ficar em branco"
+msgstr "မရှိ- စကားဝှက် အလွတ်ဖြစ်နိုင်"
+
+msgid "A senha vence em"
+msgstr "စကားဝှက် သက်တမ်းကုန်ရန်"
+
+msgid "Senhas antigas que não se repetem"
+msgstr "ပြန်သုံး၍မရသော စကားဝှက်ဟောင်းများ"
+
+msgid "depois de {0} senhas erradas em {1}, por {2}"
+msgstr "{1} အတွင်း စကားဝှက်မှား {0} ကြိမ်ပြီးနောက်၊ {2} ကြာ"
+
+msgid "A conta é bloqueada"
+msgstr "အကောင့် သော့ပိတ်ခံရ"
+
+msgid "Usos"
+msgstr "သုံးသည်"
+
+msgid "Código de saída"
+msgstr "ထွက်ကုဒ်"
+
+msgid "Dependentes"
+msgstr "မှီခိုသူများ"
+
+msgid "Se não iniciar"
+msgstr "မစတင်နိုင်လျှင်"
+
+msgid "Configuração mudada em"
+msgstr "ဆက်တင်ပြောင်းသည့်ရက်"
+
+msgid "Tamanho e posição"
+msgstr "အရွယ်နှင့် နေရာ"
+
+msgid "Texto"
+msgstr "စာသား"
+
+msgid "maximizada"
+msgstr "အပြည့်ချဲ့"
+
+msgid "sempre à frente"
+msgstr "အမြဲ အပေါ်ဆုံး"
+
+msgid "de ferramentas"
+msgstr "tool ဝင်းဒိုး"
+
+msgid "deixa passar os cliques"
+msgstr "click ဖြတ်ခွင့်ပြု"
+
+msgid "opacidade de {0}%"
+msgstr "{0}% မဖောက်ထွင်းမြင်ရမှု"
+
+msgid "Unidade {0} conectada"
+msgstr "Drive {0} ချိတ်ဆက်"
+
+msgid "Unidade {0} removida"
+msgstr "Drive {0} ဖြုတ်"
+
+msgid "na tomada"
+msgstr "ပလပ်ထိုးထား"
+
+msgid "na bateria"
+msgstr "ဘက်ထရီဖြင့်"
+
+msgid "Anotar no Histórico as conexões que abrem e fecham"
+msgstr "ဖွင့်ပိတ်သော ချိတ်ဆက်မှုများကို သမိုင်းတွင် မှတ်ပါ"
+
+msgid "Detalhes…"
+msgstr "အသေးစိတ်…"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "nenhum informado ao Windows"
+msgstr "Windows သို့ မဖော်ပြထား"
+
+msgid "Desligadas"
+msgstr "ပိတ်"
+
+msgid "Avisam antes de baixar"
+msgstr "ဒေါင်းလုဒ်မလုပ်မီ အသိပေး"
+
+msgid "Baixam sozinhas e avisam antes de instalar"
+msgstr "ကိုယ်တိုင် ဒေါင်းလုဒ်ပြီး မထည့်သွင်းမီ အသိပေး"
+
+msgid "Baixam e instalam sozinhas"
+msgstr "ကိုယ်တိုင် ဒေါင်းလုဒ်နှင့် ထည့်သွင်း"
+
+msgid "última instalação: {0} (UTC)"
+msgstr "နောက်ဆုံး ထည့်သွင်းမှု- {0} (UTC)"
+
+msgid "pausada"
+msgstr "ခေတ္တရပ်"
+
+msgid "papel preso"
+msgstr "စက္ကူညပ်"
+
+msgid "sem papel"
+msgstr "စက္ကူကုန်"
+
+msgid "sem conexão"
+msgstr "အော့ဖ်လိုင်း"
+
+msgid "imprimindo"
+msgstr "ပုံနှိပ်နေ"
+
+msgid "saída cheia"
+msgstr "အထွက်ခွက် ပြည့်"
+
+msgid "toner no fim"
+msgstr "toner နည်း"
+
+msgid "sem toner"
+msgstr "toner ကုန်"
+
+msgid "pede atenção"
+msgstr "ဂရုစိုက်ရန် လို"
+
+msgid "tampa aberta"
+msgstr "တံခါးဖွင့်"
+
+msgid "compartilhada como {0}"
+msgstr "{0} အဖြစ် မျှဝေ"
+
+msgid "documentos na fila: {0}"
+msgstr "တန်းစီရှိ စာရွက်များ- {0}"
+
+msgid "Programas que travaram ou caíram"
+msgstr "ဟန်း သို့မဟုတ် ပျက်ကျသော ပရိုဂရမ်များ"
+
+msgid "no módulo {0} {1}"
+msgstr "module {0} {1} တွင်"
+
+msgid "Partidas e desligamentos"
+msgstr "စတင်မှုနှင့် ပိတ်မှုများ"
+
+msgid "Windows iniciado"
+msgstr "Windows စတင်"
+
+msgid "Windows encerrado"
+msgstr "Windows ပိတ်"
+
+msgid "ainda respondia às {0} de {1}"
+msgstr "{1} ရက် {0} တွင် တုံ့ပြန်နေဆဲ"
+
+msgid "Desligamento pedido"
+msgstr "စက်ပိတ်ရန် တောင်းဆို"
+
+msgid "Erro"
+msgstr "အမှား"
+
+msgid "Também lê a velocidade do AGP."
+msgstr "AGP ၏ အမြန်နှုန်းကိုလည်း ဖတ်သည်။"

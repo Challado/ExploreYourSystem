@@ -74,6 +74,11 @@ pub fn owner() -> Option<String> {
         .clone()
 }
 
+/// O SID de quem usa o computador, seja ou não a conta deste processo.
+pub fn person_sid() -> String {
+    owner().or_else(|| process_sid(None)).unwrap_or_default()
+}
+
 /// O nome de quem usa o computador, sem o domínio.
 pub fn owner_name() -> String {
     let full = match (owner(), shell_process()) {
@@ -148,6 +153,11 @@ fn sid_text(sid: &[u8]) -> String {
 /// Liga o privilégio de depuração, que permite abrir processos de qualquer
 /// usuário. Só administradores o têm; devolve se deu certo.
 pub fn enable_debug_privilege() -> bool {
+    enable_privilege(SE_DEBUG_NAME)
+}
+
+/// Liga um privilégio que a conta já tem, mas que o Windows entrega desligado.
+pub fn enable_privilege(name: PCWSTR) -> bool {
     unsafe {
         let mut token = HANDLE::default();
         if OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, &mut token).is_err() {
@@ -155,7 +165,7 @@ pub fn enable_debug_privilege() -> bool {
         }
         let mut luid = LUID::default();
         let mut enabled = false;
-        if LookupPrivilegeValueW(PCWSTR::null(), SE_DEBUG_NAME, &mut luid).is_ok() {
+        if LookupPrivilegeValueW(PCWSTR::null(), name, &mut luid).is_ok() {
             let state = TOKEN_PRIVILEGES {
                 PrivilegeCount: 1,
                 Privileges: [LUID_AND_ATTRIBUTES { Luid: luid, Attributes: SE_PRIVILEGE_ENABLED }],

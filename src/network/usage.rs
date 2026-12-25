@@ -9,23 +9,6 @@ use crate::perf::bytes;
 
 const DAY: i64 = 24 * 3600 * 10_000_000;
 
-/// Espera uma pergunta ao Windows, por até cinco segundos.
-macro_rules! wait {
-    ($asked:expr) => {
-        $asked.ok().and_then(|pending| {
-            for _ in 0..250 {
-                // 0 = ainda perguntando; 1 = respondeu.
-                match pending.Status().ok()?.0 {
-                    0 => std::thread::sleep(std::time::Duration::from_millis(20)),
-                    1 => return pending.GetResults().ok(),
-                    _ => return None,
-                }
-            }
-            None
-        })
-    };
-}
-
 fn spent(item: impl Into<String>, down: u64, up: u64) -> Line {
     line(item, bytes((down + up) as f64), format!("{} recebidos e {} enviados", bytes(down as f64), bytes(up as f64)))
 }

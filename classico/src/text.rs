@@ -10,12 +10,13 @@
 //! neste código. No 95, 98 e Me só entram na lista os idiomas que a página de
 //! código da região consegue escrever.
 
+use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
+use core::sync::atomic::{AtomicPtr, Ordering};
 
-use crate::cell::Global;
 use crate::win::*;
 
 include!(concat!(env!("OUT_DIR"), "/idiomas.rs"));
@@ -152,6 +153,30 @@ pub unsafe fn from_wide(at: *const u16) -> String {
     String::from_utf16_lossy(unsafe { core::slice::from_raw_parts(at, n) })
 }
 
+/// Troca "%SystemRoot%" e as outras variáveis pelo que valem.
+pub fn expand(text: &str) -> String {
+    if !text.contains('%') {
+        return text.to_string();
+    }
+    let from = z(text);
+    read(1024, |to, n| {
+        aw!(ExpandEnvironmentStringsA / ExpandEnvironmentStringsW(from.ptr(), to, n));
+    })
+}
+
+/// O que um número de erro do Windows quer dizer, nas palavras dele.
+pub fn explain(code: u32) -> String {
+    let text = read(512, |to, n| {
+        aw!(FormatMessageA / FormatMessageW(0x1200, 0, code, 0, to, n, 0));
+    });
+    text.split_whitespace().collect::<Vec<_>>().join(" ").trim_end_matches('.').to_string()
+}
+
+/// Os segundos desde 1970 (UTC), como o `FILETIME`.
+pub fn since_1970(seconds: u32) -> u64 {
+    (seconds as u64 + 11_644_473_600) * 10_000_000
+}
+
 /// Lê um texto por uma função que recebe o espaço e o tamanho.
 pub fn read(size: usize, call: impl FnOnce(*mut u16, u32)) -> String {
     let mut buffer = vec![0u16; size + 1];
@@ -162,7 +187,10 @@ pub fn read(size: usize, call: impl FnOnce(*mut u16, u32)) -> String {
 // --- Idiomas -----------------------------------------------------------------
 
 /// O idioma em uso, pela posição em `LANGUAGES` (0 = português, o original).
-static LANGUAGE: Global<Vec<&'static str>> = Global::new(Vec::new());
+///
+/// Um ponteiro, e não um `Global`: as páginas demoradas são lidas noutra linha de execução.
+/// A lista do idioma de antes fica: alguém pode estar com ela, e trocar de idioma é raro.
+static LANGUAGE: AtomicPtr<Vec<&'static str>> = AtomicPtr::new(core::ptr::null_mut());
 
 /// O código do idioma principal de cada região do Windows (`PRIMARYLANGID`).
 const REGIONS: &[(u16, &str)] = &[
@@ -212,14 +240,15 @@ pub fn code(position: usize) -> &'static str {
 pub fn set_language(choice: &str) {
     let find = |code: &str| LANGUAGES.iter().find(|(c, ..)| *c == code).filter(|(_, _, texts)| fits(texts));
     let texts = find(choice).or_else(|| find(code_of(unsafe { GetUserDefaultLangID() }))).or_else(|| LANGUAGES.iter().find(|(c, ..)| *c == "en")).map_or("", |l| l.2);
-    LANGUAGE.set(if texts.is_empty() { Vec::new() } else { texts.split('\0').collect() });
+    let list = if texts.is_empty() { core::ptr::null_mut() } else { Box::into_raw(Box::new(texts.split('\0').collect())) };
+    LANGUAGE.store(list, Ordering::Release);
 }
 
 /// O texto no idioma escolhido. O `&` do atalho dos menus não conta.
 pub fn tr(text: &str) -> String {
     let translated = |text: &str| {
         let at = KEYS.binary_search(&text).ok()?;
-        LANGUAGE.with(|texts| texts.get(at).map(|t| t.to_string()))
+        unsafe { LANGUAGE.load(Ordering::Acquire).as_ref() }.and_then(|texts| texts.get(at)).map(|t| t.to_string())
     };
     if let Some(found) = translated(text) {
         return found;
@@ -317,6 +346,23 @@ pub fn moment(time: u64) -> String {
         FileTimeToSystemTime(&local, parts.as_mut_ptr());
     }
     format!("{} {}", date(&parts), clock(&parts))
+}
+
+/// A hora de agora, como `FILETIME` (UTC).
+pub fn present() -> u64 {
+    let mut time = 0;
+    unsafe {
+        SystemTimeToFileTime(now().as_ptr(), &mut time);
+        LocalFileTimeToFileTime(&time, &mut time);
+    }
+    time
+}
+
+/// Uma data e hora em partes como um número só, para ordenar.
+pub fn file_time(parts: &[u16; 8]) -> u64 {
+    let mut time = 0;
+    unsafe { SystemTimeToFileTime(parts.as_ptr(), &mut time) };
+    time
 }
 
 pub fn now() -> [u16; 8] {

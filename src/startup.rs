@@ -6,7 +6,7 @@
 use std::ffi::c_void;
 
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_PATH_NOT_FOUND, WIN32_ERROR};
-use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_USERS, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW};
+use windows::Win32::System::Registry::{HKEY, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW};
 use windows::core::{PCWSTR, w};
 
 use crate::ui::wide;
@@ -71,13 +71,10 @@ pub fn set(on: bool) -> Result<(), String> {
     remove(APPROVED)
 }
 
-/// Uma chave do registro de quem está usando o computador, que não é a deste
-/// processo quando outra conta emprestou os privilégios.
+/// Uma chave do registro de quem está usando o computador.
 fn place(key: &str) -> (HKEY, Vec<u16>) {
-    match crate::elevate::owner() {
-        Some(sid) => (HKEY_USERS, wide(&format!("{sid}\\{key}"))),
-        None => (HKEY_CURRENT_USER, wide(key)),
-    }
+    let (root, path) = crate::person::hive(key);
+    (root, wide(&path))
 }
 
 /// Na partida: corrige o caminho, se o programa mudou de pasta, ou tira o

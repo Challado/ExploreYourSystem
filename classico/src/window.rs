@@ -321,7 +321,7 @@ fn build_columns(list: H) {
         send_text(list, 0x101B, 0x1061, at, item.as_ptr() as isize);
     }
     // Ícones só onde as linhas são arquivos.
-    let with_icons = !matches!(page, pages::NETWORK | pages::SENSORS | pages::HARDWARE | pages::DISKS | pages::INFO | pages::USERS);
+    let with_icons = !matches!(page, pages::NETWORK | pages::SENSORS | pages::HARDWARE | pages::DISKS | pages::GPU | pages::INFO | pages::USERS);
     let images = if with_icons { file_icon("").0 } else { 0 };
     send(list, 0x1003, 1, images as isize);
     send(list, 0x000B, 1, 0);
@@ -355,6 +355,18 @@ pub fn refresh(now: bool) {
         let page = app.page;
         let passed = unsafe { GetTickCount() }.wrapping_sub(app.loaded_at);
         let every = PAGES[page].every * 1000;
+        if pages::apart(page) {
+            let Some(rows) = crate::fetch::poll(app.owner, page, now, || app.sys.processes.iter().map(|p| p.pid).collect()) else {
+                // Na primeira vez, até chegar a resposta.
+                let waiting = now && app.loaded.is_empty();
+                if waiting {
+                    app.loaded = pages::message("Lendo…", PAGES[page].columns.len());
+                }
+                return waiting;
+            };
+            (app.loaded, app.loaded_at) = (rows, unsafe { GetTickCount() });
+            return true;
+        }
         if page == CHARTS || !(now || every > 0 && passed + 100 >= every) {
             return false;
         }
@@ -368,6 +380,10 @@ pub fn refresh(now: bool) {
         crate::network::set_measure(app.config.on(crate::network::MEASURE, false));
         if page == pages::NETWORK && now {
             app.sys.network.forget();
+        }
+        app.sys.gpu.direct = app.config.on(crate::sensors::DIRECT, false);
+        if page == pages::GPU && now {
+            app.sys.gpu.forget();
         }
         if page == pages::HARDWARE && now {
             app.sys.hardware.forget();

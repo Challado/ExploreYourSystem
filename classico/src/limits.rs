@@ -33,10 +33,15 @@ pub enum Unit {
     Megahertz,
     /// Décimos de milésimo de segundo.
     Wait,
+    /// dBm: a força de um rádio, sempre negativa.
+    Signal,
 }
 
 impl Unit {
     pub fn text(self, value: i64) -> String {
+        if self == Unit::Signal {
+            return format!("{value} dBm");
+        }
         let value = value.max(0) as u64;
         match self {
             Unit::PerMille => percent(value as u32),
@@ -71,6 +76,7 @@ impl Unit {
             Unit::Rpm => "RPM",
             Unit::Megahertz => "MHz",
             Unit::Wait => "ms",
+            Unit::Signal => "dBm",
         }
     }
 
@@ -188,13 +194,24 @@ pub fn in_force(config: &Config, reading: &Reading) -> Vec<Limit> {
 
 /// Um valor em décimos, sem a casa decimal quando ela é zero.
 pub fn number(value: i64) -> String {
-    let value = value.max(0) as u64;
+    if value < 0 {
+        return format!("-{}", number(-value));
+    }
+    let value = value as u64;
     if value % 10 == 0 { thousands(value / 10) } else { tenths(value) }
 }
 
 /// O que a pessoa escreveu, em décimos.
 pub fn parse(text: &str) -> Option<i64> {
     parse_as(text, &region(0xE, ","), &region(0xF, "."))
+}
+
+/// Na unidade do sensor: só o sinal de um rádio fica abaixo de zero.
+pub fn parse_in(text: &str, unit: Unit) -> Option<i64> {
+    match text.trim().strip_prefix(['-', '−']) {
+        Some(rest) if unit == Unit::Signal => parse(rest).map(|value| -value),
+        _ => parse(text),
+    }
 }
 
 /// `decimal` e `thousand` são os sinais da região. Quem escreve com o outro
@@ -313,6 +330,13 @@ impl Alert {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn um_sinal_abaixo_de_zero() {
+        assert_eq!((parse_in("-75", Unit::Signal), parse_in("-75", Unit::Celsius), number(-750), Unit::Signal.text(-60), Unit::Signal.tenths(-60)), (Some(-750), None, "-75".to_string(), "-60 dBm".to_string(), -600));
+        let limit = Limit { tenths: -750, below: true, own: true };
+        assert!(limit.passed(Unit::Signal.tenths(-80)) && !limit.passed(Unit::Signal.tenths(-60)));
+    }
 
     #[test]
     fn numeros_da_pessoa() {

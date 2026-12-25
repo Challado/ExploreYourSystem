@@ -1,5 +1,5 @@
-//! Janela "Detalhes do processo": abas Detalhes, Módulos
-//! e Uso de CPU. Pode haver uma aberta por processo; os números se atualizam
+//! Janela "Detalhes do processo": abas Detalhes, Módulos, Uso de CPU, Segurança,
+//! Memória, Identificadores e Ambiente (as que são uma lista, lidas por `procsheets.rs`). Pode haver uma aberta por processo; os números se atualizam
 //! a cada tique enquanto ela existir.
 
 use std::cell::{Cell, RefCell};
@@ -10,10 +10,10 @@ use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::InvalidateRect;
 use windows::Win32::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES;
 use windows::Win32::UI::Controls::{
-    LVCF_FMT, LVCF_TEXT, LVCF_WIDTH, LVCFMT_LEFT, LVCFMT_RIGHT, LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_DELETEALLITEMS,
+    LVCF_TEXT, LVCF_WIDTH, LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_DELETEALLITEMS,
     LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMTEXTW, LVS_EX_DOUBLEBUFFER,
     LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, NMHDR, SetWindowTheme, TCIF_TEXT, TCITEMW,
-    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, LVN_COLUMNCLICK, NM_CUSTOMDRAW, NMLISTVIEW, WC_LISTVIEWW, WC_TABCONTROLW,
+    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, NM_CUSTOMDRAW, WC_LISTVIEWW, WC_TABCONTROLW,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_LARGEICON, SHGetFileInfoW};
@@ -31,6 +31,8 @@ use crate::branch::{self, Line};
 use crate::metrics::{Metrics, Proc};
 use crate::perf::thousands;
 use crate::process;
+use crate::procinfo::Datum;
+use crate::{procsheets, sheet};
 use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
@@ -43,18 +45,26 @@ const SS_PATHELLIPSIS: u32 = 0x8000;
 
 const ID_CLOSE: usize = 2;
 const ID_TABS: usize = 10;
-const ID_MODULES: usize = 11;
+/// Mais o número da aba.
+const ID_SHEET: usize = 100;
 /// Mais o índice do gráfico.
 const ID_GRAPH: usize = 300;
 
-const WIDTH: i32 = 506;
+const WIDTH: i32 = 640;
 const HEIGHT: i32 = 490;
 
-/// Onde ficam gravadas as larguras (e a ordenação) das duas listas.
-const MODULES_KEY: &str = "details.modules";
+/// Onde ficam gravadas as larguras da lista de campos.
 const FIELDS_KEY: &str = "details.fields";
-/// As colunas da aba Módulos: título, largura e se é de números.
-const MODULE_COLUMNS: [(&str, i32, bool); 4] = [("Nome do módulo", 130, false), ("Base", 118, false), ("Tamanho", 76, true), ("Caminho", 420, false)];
+/// As abas, na ordem da tela. As que têm folha são só uma lista, lida quando aparece.
+const TABS: [(&str, Option<&sheet::Shape>); 7] = [
+    ("Detalhes", None),
+    ("Módulos", Some(&procsheets::MODULES)),
+    ("Uso de CPU", None),
+    ("Segurança", Some(&procsheets::SECURITY)),
+    ("Memória", Some(&procsheets::MEMORY)),
+    ("Identificadores", Some(&procsheets::OBJECTS)),
+    ("Variáveis de ambiente", Some(&procsheets::ENVIRONMENT)),
+];
 
 const ID_FIELDS: usize = 12;
 /// Comandos da lista de campos, também aceitos como mensagem: 1000 + número
@@ -72,6 +82,16 @@ struct Context<'a> {
     /// O uso médio desde que o processo abriu, e há quanto tempo foi.
     average_cpu: f64,
     uptime: String,
+    path: &'a str,
+    services: &'a str,
+    starter: &'a str,
+    tick: u64,
+}
+
+impl Context<'_> {
+    fn fact(&self, datum: Datum) -> String {
+        crate::procinfo::text(datum, self.p, self.path, self.tick)
+    }
 }
 
 /// O que não muda durante a vida do processo, lido ao abrir a janela.
@@ -111,7 +131,7 @@ fn percent(value: f32) -> String {
 
 /// Todos os campos que a aba Detalhes sabe mostrar; o usuário escolhe quais
 /// pelo botão direito.
-const FIELDS: [Field; 70] = [
+const FIELDS: [Field; 122] = [
     field("parent", "Processo pai", true, |c| c.parent.to_string()),
     field("user", "Usuário", true, |c| c.fixed.user.clone()),
     field("elevation", "Elevado", true, |c| c.fixed.elevation.clone()),
@@ -194,6 +214,58 @@ const FIELDS: [Field; 70] = [
     field("read_ops", "Leituras E/S", false, |c| thousands(c.p.io_ops[0])),
     field("write_ops", "Gravações E/S", false, |c| thousands(c.p.io_ops[1])),
     field("other_ops", "Outros E/S", false, |c| thousands(c.p.io_ops[2])),
+    field("services", "Serviços", false, |c| c.services.to_string()),
+    field("starter", "Iniciado por", false, |c| c.starter.to_string()),
+    field("version", "Versão", false, |c| c.fact(Datum::Version)),
+    field("product", "Nome do produto", false, |c| c.fact(Datum::Product)),
+    field("file_size", "Tamanho do arquivo (K)", false, |c| c.fact(Datum::FileSize)),
+    field("file_created", "Arquivo criado em", false, |c| c.fact(Datum::FileCreated)),
+    field("file_modified", "Arquivo modificado em", false, |c| c.fact(Datum::FileModified)),
+    field("built", "Compilado em", false, |c| c.fact(Datum::Built)),
+    field("signature", "Assinatura", true, |c| c.fact(Datum::Signature)),
+    field("signer", "Signatário", true, |c| c.fact(Datum::Signer)),
+    field("subsystem", "Tipo de programa", false, |c| c.fact(Datum::Subsystem)),
+    field("file_guards", "Proteções do arquivo", false, |c| c.fact(Datum::FileGuards)),
+    field("architecture", "Arquitetura", true, |c| c.fact(Datum::Architecture)),
+    field("package", "Pacote da loja", false, |c| c.fact(Datum::Package)),
+    field("app_id", "Identidade do aplicativo", false, |c| c.fact(Datum::AppId)),
+    field("runtime", "Ambiente .NET", false, |c| c.fact(Datum::Runtime)),
+    field("critical", "Essencial para o Windows", false, |c| c.fact(Datum::Critical)),
+    field("directory", "Pasta de trabalho", false, |c| c.fact(Datum::Directory)),
+    field("peak_handles", "Pico de identificadores", false, |c| c.fact(Datum::PeakHandles)),
+    field("sid", "SID do usuário", false, |c| c.fact(Datum::Sid)),
+    field("logon", "Sessão de logon", false, |c| c.fact(Datum::Logon)),
+    field("ui_access", "Acesso à interface (UIAccess)", false, |c| c.fact(Datum::UiAccess)),
+    field("container", "SID do AppContainer", false, |c| c.fact(Datum::Container)),
+    field("cpu_sets", "Conjuntos de processadores", false, |c| c.fact(Datum::CpuSets)),
+    field("cpu_groups", "Grupos de processadores", false, |c| c.fact(Datum::CpuGroups)),
+    field("shared_ws", "Mem compartilhada em uso (K)", false, |c| c.fact(Datum::SharedWs)),
+    field("grown", "Crescimento da memória (K)", false, |c| c.fact(Datum::Grown)),
+    field("growth_rate", "Crescimento da memória por hora (K)", false, |c| c.fact(Datum::GrowthRate)),
+    field("min_ws", "Mínimo reservado de mem usada (K)", false, |c| c.fact(Datum::MinWs)),
+    field("max_ws", "Limite de mem usada (K)", false, |c| c.fact(Datum::MaxWs)),
+    field("disk_read", "Leitura do disco por segundo", false, |c| c.fact(Datum::DiskRead)),
+    field("disk_write", "Gravação no disco por segundo", false, |c| c.fact(Datum::DiskWrite)),
+    field("disk_read_bytes", "Lido do disco (K)", false, |c| c.fact(Datum::DiskReadBytes)),
+    field("disk_write_bytes", "Gravado no disco (K)", false, |c| c.fact(Datum::DiskWriteBytes)),
+    field("dpi", "Escala da tela", false, |c| c.fact(Datum::Dpi)),
+    field("peak_gdi", "Pico de objetos GDI", false, |c| c.fact(Datum::PeakGdi)),
+    field("peak_user", "Pico de objetos de usuário", false, |c| c.fact(Datum::PeakUser)),
+    field("gdi_share", "Objetos GDI (% do limite)", false, |c| c.fact(Datum::GdiShare)),
+    field("user_share", "Objetos de usuário (% do limite)", false, |c| c.fact(Datum::UserShare)),
+    field("upscalers", "Ampliação de imagem (DLSS, FSR, XeSS)", false, |c| c.fact(Datum::Upscalers)),
+    field("guard_dep", "DEP", false, |c| c.fact(Datum::Guard(0))),
+    field("guard_aslr", "ASLR", false, |c| c.fact(Datum::Guard(1))),
+    field("guard_cfg", "Controle de fluxo (CFG)", false, |c| c.fact(Datum::Guard(2))),
+    field("guard_shadow_stack", "Pilha protegida pelo processador", false, |c| c.fact(Datum::Guard(3))),
+    field("guard_dynamic_code", "Código gerado na hora proibido", false, |c| c.fact(Datum::Guard(4))),
+    field("guard_signature", "Só módulos assinados", false, |c| c.fact(Datum::Guard(5))),
+    field("guard_child", "Criação de processos proibida", false, |c| c.fact(Datum::Guard(6))),
+    field("guard_win32k", "Chamadas gráficas ao kernel proibidas", false, |c| c.fact(Datum::Guard(7))),
+    field("guard_handles", "Identificador inválido derruba o programa", false, |c| c.fact(Datum::Guard(8))),
+    field("guard_extension", "Extensões de outros programas proibidas", false, |c| c.fact(Datum::Guard(9))),
+    field("guard_font", "Só fontes do sistema", false, |c| c.fact(Datum::Guard(10))),
+    field("guard_image", "Módulos da rede proibidos", false, |c| c.fact(Datum::Guard(11))),
 ];
 
 thread_local! {
@@ -285,9 +357,12 @@ struct State {
     pid: u32,
     create: i64,
     name: String,
+    path: String,
     tabs: HWND,
     /// Os controles de cada aba, para mostrar e esconder.
-    pages: [Vec<HWND>; 3],
+    pages: [Vec<HWND>; TABS.len()],
+    /// A folha de cada aba que tem uma.
+    sheets: [Option<HWND>; TABS.len()],
     /// A lista de campos escolhíveis, a escolha com que foi montada, as linhas e
     /// o último texto de cada uma, para só repintar o que mudou.
     fields: HWND,
@@ -295,8 +370,6 @@ struct State {
     lines: Vec<Line<usize>>,
     shown: Vec<String>,
     fixed: Fixed,
-    modules: HWND,
-    module_lines: Vec<Line<process::Module>>,
     /// O último tipo de gráfico lido (`Live::style`).
     style: u8,
     graphs: [HWND; 3],
@@ -314,6 +387,9 @@ struct Live {
     p: Proc,
     average_cpu: f64,
     uptime: String,
+    services: String,
+    starter: String,
+    tick: u64,
     /// O tipo de gráfico escolhido na página Performance.
     style: u8,
 }
@@ -326,7 +402,7 @@ impl Live {
             Some(parent) if p.parent != 0 => format!("{} ({})", parent.name, parent.pid),
             _ => String::new(),
         };
-        Some(Self { parent, p: p.clone(), average_cpu: crate::window::average_cpu(p, m), uptime: crate::window::uptime_text(p, m), style })
+        Some(Self { parent, p: p.clone(), average_cpu: crate::window::average_cpu(p, m), uptime: crate::window::uptime_text(p, m), services: crate::procinfo::services_text(m, pid), starter: crate::procinfo::starter_text(m, p), tick: m.tick, style })
     }
 }
 
@@ -342,6 +418,16 @@ pub fn close_all() {
             let _ = DestroyWindow(HWND(hwnd as *mut c_void));
         }
     }
+}
+
+/// Alguma janela aberta mostra o que o processo lê e grava nos discos?
+pub fn wants_disk() -> bool {
+    any_open() && chosen_disk()
+}
+
+fn chosen_disk() -> bool {
+    // Aqui o estado do programa está emprestado: antes de a escolha ser lida, não há o que ver.
+    CHOSEN.with_borrow(|chosen| chosen.as_ref().is_some_and(|list| list.iter().any(|&i| FIELDS[i].key.starts_with("disk_"))))
 }
 
 /// Há alguma janela de detalhes aberta? (O coletor precisa ler os processos.)
@@ -390,11 +476,12 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         return;
     };
     let none = WINDOW_EX_STYLE(0);
-    let mut pages: [Vec<HWND>; 3] = Default::default();
+    let mut pages: [Vec<HWND>; TABS.len()] = Default::default();
+    let mut sheets: [Option<HWND>; TABS.len()] = Default::default();
 
-    // Faixa de abas e botão de fechar, comuns às três páginas.
+    // Faixa de abas e botão de fechar, comuns a todas as páginas.
     let tabs = d.add(WC_TABCONTROLW, "", TCS_FOCUSNEVER, none, ID_TABS, 8, 8, WIDTH - 16, 24);
-    for (i, label) in ["Detalhes", "Módulos", "Uso de CPU"].into_iter().enumerate() {
+    for (i, (label, _)) in TABS.into_iter().enumerate() {
         let mut text = localized(label);
         let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
         unsafe { send(tabs, TCM_INSERTITEMW, i, &item as *const _ as isize) };
@@ -409,16 +496,16 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         control
     };
     let heading = [file.product.as_str(), file.description.as_str(), name].into_iter().find(|s| !s.is_empty()).unwrap_or("");
-    let product = label(heading, 118, 44, 372, text_style);
+    let product = label(heading, 118, 44, WIDTH - 134, text_style);
     unsafe { send(product, WM_SETFONT, ui::font(d.dpi, true).0 as usize, 1) };
-    label(&file.company, 118, 64, 372, text_style);
+    label(&file.company, 118, 64, WIDTH - 134, text_style);
     label("Versão:", 16, 84, 100, 0);
-    label(&file.version, 118, 84, 372, text_style);
+    label(&file.version, 118, 84, WIDTH - 134, text_style);
     label("Linha de comando:", 16, 114, 300, 0);
 
     let mut field = |caption: &str, value: &str, y: i32, style: u32| {
         label(caption, 16, y, 150, 0);
-        label(value, 170, y, 320, style)
+        label(value, 170, y, WIDTH - 186, style)
     };
     field("Processo:", &path, 164, SS_NOPREFIX | SS_PATHELLIPSIS);
     let fixed = Fixed {
@@ -435,7 +522,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     unsafe {
         send(fields, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
         let _ = SetWindowTheme(fields, w!("Explorer"), None);
-        for (i, (title, width)) in [("Campo (botão direito para escolher)", 220), ("Valor", 244)].into_iter().enumerate() {
+        for (i, (title, width)) in [("Campo (botão direito para escolher)", 260), ("Valor", 338)].into_iter().enumerate() {
             let mut text = localized(title);
             let column = LVCOLUMNW { mask: LVCF_TEXT | LVCF_WIDTH, cx: ui::column_width(title, width, d.dpi).max(d.px(width)), pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             send(fields, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
@@ -444,7 +531,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     pages[0].push(fields);
 
     let edit_style = WS_TABSTOP.0 | (ES_AUTOHSCROLL | ES_READONLY) as u32;
-    let command = d.add(w!("EDIT"), command_line.as_deref().unwrap_or(""), edit_style, WS_EX_CLIENTEDGE, 0, 16, 132, 474, 22);
+    let command = d.add(w!("EDIT"), command_line.as_deref().unwrap_or(""), edit_style, WS_EX_CLIENTEDGE, 0, 16, 132, WIDTH - 32, 22);
     pages[0].push(command);
 
     // O ícone grande do executável, no canto.
@@ -455,7 +542,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         let mut info = SHFILEINFOW::default();
         unsafe {
             SHGetFileInfoW(
-                PCWSTR(wide(&path).as_ptr()),
+                PCWSTR(wide(&crate::compat::native(&path)).as_ptr()),
                 FILE_FLAGS_AND_ATTRIBUTES(0),
                 Some(&mut info),
                 size_of::<SHFILEINFOW>() as u32,
@@ -468,27 +555,21 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         }
     }
 
-    // --- Aba Módulos ---
-    let list_style = WS_TABSTOP.0 | WS_BORDER.0 | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS;
-    let modules = d.add(WC_LISTVIEWW, "", list_style, none, ID_MODULES, 8, 40, WIDTH - 16, HEIGHT - 40 - 46);
-    unsafe {
-        send(modules, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
-        let _ = SetWindowTheme(modules, w!("Explorer"), None);
-        for (i, (title, width, right)) in MODULE_COLUMNS.into_iter().enumerate() {
-            let mut text = localized(title);
-            let column = LVCOLUMNW {
-                mask: LVCF_TEXT | LVCF_WIDTH | LVCF_FMT,
-                fmt: if right { LVCFMT_RIGHT } else { LVCFMT_LEFT },
-                cx: ui::column_width(title, width, d.dpi).max(d.px(width)),
-                pszText: PWSTR(text.as_mut_ptr()),
-                ..Default::default()
-            };
-            send(modules, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
-        }
+    // --- As abas que são uma folha ---
+    for (i, (_, shape)) in TABS.into_iter().enumerate() {
+        let Some(shape) = shape else { continue };
+        let read: sheet::Read = match i {
+            1 => std::sync::Arc::new(move || procsheets::modules(pid, create)),
+            3 => std::sync::Arc::new(move || procsheets::security(pid)),
+            4 => std::sync::Arc::new(move || procsheets::memory(pid)),
+            5 => std::sync::Arc::new(move || procsheets::objects(pid)),
+            _ => std::sync::Arc::new(move || procsheets::environment(pid)),
+        };
+        let list = sheet::add(&d, ID_SHEET + i, 8, 40, WIDTH - 16, HEIGHT - 40 - 46, shape, read);
+        pages[i].push(list);
+        sheets[i] = Some(list);
     }
-    ui::restore_widths(modules, MODULES_KEY);
     ui::restore_widths(fields, FIELDS_KEY);
-    pages[1].push(modules);
 
     // --- Aba Uso de CPU ---
     register_graph_class();
@@ -504,15 +585,15 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         pid,
         create,
         name: name.to_string(),
+        path: path.clone(),
         tabs,
         pages,
+        sheets,
         fields,
         choice: 0,
         lines: Vec::new(),
         shown: Vec::new(),
         fixed,
-        modules,
-        module_lines: Vec::new(),
         style: 0,
         graphs,
         series: Default::default(),
@@ -534,9 +615,9 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
 /// Mostra os controles da aba escolhida e esconde os das outras.
 fn show_page(hwnd: HWND, page: usize) {
     let Some(state) = state(hwnd) else { return };
-    let (pages, tabs) = {
+    let (pages, tabs, sheet, ended) = {
         let Ok(s) = state.try_borrow() else { return };
-        (s.pages.clone(), s.tabs)
+        (s.pages.clone(), s.tabs, s.sheets.get(page).copied().flatten(), s.ended)
     };
     unsafe {
         send(tabs, TCM_SETCURSEL, page, 0);
@@ -547,75 +628,9 @@ fn show_page(hwnd: HWND, page: usize) {
         }
     }
     crate::fit::page(hwnd);
-    if page == 1 {
-        load_modules(hwnd);
-    }
-}
-
-/// Relê a lista de módulos do processo.
-fn load_modules(hwnd: HWND) {
-    let Some(state) = state(hwnd) else { return };
-    let Ok((pid, list, ended)) = state.try_borrow().map(|s| (s.pid, s.modules, s.ended)) else { return };
-    if ended {
-        return;
-    }
-    let mut modules = process::modules(pid);
-    let sort = ui::load_sort(MODULES_KEY, MODULE_COLUMNS.len());
-    if let (Ok(modules), Some((column, descending))) = (&mut modules, sort) {
-        modules.sort_by(|a, b| {
-            let order = match column {
-                0 => a.name.to_lowercase().cmp(&b.name.to_lowercase()),
-                1 => a.base.cmp(&b.base),
-                2 => a.size.cmp(&b.size),
-                _ => a.path.to_lowercase().cmp(&b.path.to_lowercase()),
-            };
-            if descending { order.reverse() } else { order }
-        });
-    }
-    ui::sort_arrow(list, 0..MODULE_COLUMNS.len(), sort);
-    unsafe {
-        send(list, LVM_DELETEALLITEMS, 0, 0);
-        let set = |row: usize, column: i32, text: &str| {
-            let mut text = localized(text);
-            let item = LVITEMW { mask: LVIF_TEXT, iItem: row as i32, iSubItem: column, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
-            let message = if column == 0 { LVM_INSERTITEMW } else { LVM_SETITEMTEXTW };
-            send(list, message, row, &item as *const _ as isize);
-        };
-        match modules {
-            Ok(modules) => {
-                // Os de cada pasta juntos: vê-se logo o que não é do Windows.
-                // O Windows escreve a mesma pasta ora com maiúsculas, ora sem: vale a
-                // primeira forma.
-                let folder = |module: &process::Module| std::path::Path::new(&module.path).parent().map_or(String::new(), |up| up.display().to_string());
-                let mut forms: HashMap<String, String> = HashMap::new();
-                for module in &modules {
-                    let folder = folder(module);
-                    forms.entry(folder.to_lowercase()).or_insert(folder);
-                }
-                let lines = branch::arrange(modules, |module| forms[&folder(module).to_lowercase()].clone(), &branch::closed(MODULES_KEY));
-                for (row, line) in lines.iter().enumerate() {
-                    match line {
-                        Line::Head { id, .. } => set(row, 0, id),
-                        Line::Item { item: module, inside } => {
-                            set(row, 0, &format!("{}{}", if *inside { branch::INDENT } else { "" }, module.name));
-                            set(row, 1, &format!("0x{:012X}", module.base));
-                            set(row, 2, &format!("{} K", thousands(module.size as u64 / 1024)));
-                            set(row, 3, &module.path);
-                        }
-                    }
-                }
-                if let Ok(mut s) = state.try_borrow_mut() {
-                    s.module_lines = lines;
-                }
-            }
-            Err(error) => {
-                if let Ok(mut s) = state.try_borrow_mut() {
-                    s.module_lines.clear();
-                }
-                set(0, 0, "(indisponível)");
-                set(0, 3, &error.message());
-            }
-        }
+    // De quem já terminou fica o que se leu.
+    if let Some(list) = sheet.filter(|_| !ended) {
+        sheet::load(list);
     }
 }
 
@@ -627,18 +642,20 @@ pub fn refresh() {
     }
 }
 
-/// Anota as larguras das duas listas, para a próxima janela abrir com elas.
+/// Anota as larguras da lista de campos, para a próxima janela abrir com elas.
 fn remember_widths(hwnd: HWND) {
-    let Some(Ok((modules, fields))) = state(hwnd).map(|s| s.try_borrow().map(|s| (s.modules, s.fields))) else { return };
-    ui::remember_widths(modules, MODULES_KEY, MODULE_COLUMNS.len());
+    let Some(Ok(fields)) = state(hwnd).map(|s| s.try_borrow().map(|s| s.fields)) else { return };
     ui::remember_widths(fields, FIELDS_KEY, 2);
 }
 
 fn update(hwnd: HWND) {
     let Some(state) = state(hwnd) else { return };
-    let Ok((pid, create, ended)) = state.try_borrow().map(|s| (s.pid, s.create, s.ended)) else { return };
+    let Ok((pid, create, ended, sheets)) = state.try_borrow().map(|s| (s.pid, s.create, s.ended, s.sheets)) else { return };
     if ended {
         return;
+    }
+    for list in sheets.into_iter().flatten() {
+        sheet::tick(list);
     }
     // `None` de fora: o estado do programa está ocupado; fica para o próximo tique.
     let Some(live) = with_app(|app| Live::read(&app.metrics, pid, create, crate::perf::style(&app.store))) else { return };
@@ -664,7 +681,7 @@ fn update(hwnd: HWND) {
     let (rebuild, changed, fields, graphs) = {
         let Ok(mut s) = state.try_borrow_mut() else { return };
         let s = &mut *s;
-        let context = Context { p: &live.p, parent: &live.parent, fixed: &s.fixed, objects, affinity, average_cpu: live.average_cpu, uptime: live.uptime.clone() };
+        let context = Context { p: &live.p, parent: &live.parent, fixed: &s.fixed, objects, affinity, average_cpu: live.average_cpu, uptime: live.uptime.clone(), path: &s.path, services: &live.services, starter: &live.starter, tick: live.tick };
         let value = |line: &Line<usize>| match line {
             Line::Head { .. } => String::new(),
             Line::Item { item, .. } => (FIELDS[*item].value)(&context),
@@ -751,39 +768,31 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         }
         WM_NOTIFY => {
             let header = unsafe { &*(lparam.0 as *const NMHDR) };
+            if let Some(answer) = sheet::notify(header, lparam) {
+                return answer;
+            }
             if header.idFrom == ID_TABS && header.code == TCN_SELCHANGE {
                 let page = unsafe { send(header.hwndFrom, TCM_GETCURSEL, 0, 0) }.max(0) as usize;
                 show_page(hwnd, page);
-            } else if header.idFrom == ID_MODULES && header.code == LVN_COLUMNCLICK {
-                // SAFETY: em LVN_COLUMNCLICK, lparam aponta para um NMLISTVIEW.
-                let column = unsafe { &*(lparam.0 as *const NMLISTVIEW) }.iSubItem.clamp(0, MODULE_COLUMNS.len() as i32 - 1) as usize;
-                let sort = ui::next_sort(ui::load_sort(MODULES_KEY, MODULE_COLUMNS.len()), column, MODULE_COLUMNS[column].2);
-                ui::save_sort(MODULES_KEY, sort);
-                load_modules(hwnd);
-            } else if matches!(header.idFrom, ID_FIELDS | ID_MODULES) {
-                let fields = header.idFrom == ID_FIELDS;
+            } else if header.idFrom == ID_FIELDS {
                 let head = |row: usize| {
                     let state = state(hwnd)?.try_borrow().ok()?;
-                    let (id, count, open) = if fields { state.lines.get(row)?.head()? } else { state.module_lines.get(row)?.head()? };
+                    let (id, count, open) = state.lines.get(row)?.head()?;
                     Some((id.to_string(), count, open))
                 };
                 if header.code == NM_CUSTOMDRAW {
-                    // SAFETY: header e lparam são deste mesmo aviso. Pasta não se traduz.
-                    let text = |(id, count, open): (String, usize, bool)| (if fields { branch::title(&id, count) } else { format!("{id} ({count})") }, open);
+                    // SAFETY: header e lparam são deste mesmo aviso.
+                    let text = |(id, count, open): (String, usize, bool)| (branch::title(&id, count), open);
                     return unsafe { branch::draw(header, lparam, |row| head(row).map(text)) };
                 }
                 // SAFETY: idem.
                 if let Some((row, want)) = unsafe { branch::asked(header, lparam) }
                     && let Some((id, _, open)) = head(row)
-                    && branch::toggle(if fields { FIELDS_KEY } else { MODULES_KEY }, &id, open, want)
+                    && branch::toggle(FIELDS_KEY, &id, open, want)
                 {
-                    if fields {
-                        // Todas as janelas abertas seguem o mesmo.
-                        CHOICE.set(CHOICE.get().wrapping_add(1));
-                        refresh();
-                    } else {
-                        load_modules(hwnd);
-                    }
+                    // Todas as janelas abertas seguem o mesmo.
+                    CHOICE.set(CHOICE.get().wrapping_add(1));
+                    refresh();
                     branch::focus(header.hwndFrom, row);
                 }
             }
@@ -798,6 +807,9 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         WM_DESTROY => {
             ui::forget(hwnd);
             remember_widths(hwnd);
+            for list in state(hwnd).and_then(|s| s.try_borrow().ok().map(|s| s.sheets)).into_iter().flatten().flatten() {
+                sheet::forget(list);
+            }
             OPEN.with_borrow_mut(|list| list.retain(|h| *h != hwnd.0 as isize));
             unsafe {
                 let state = SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0) as *mut RefCell<State>;

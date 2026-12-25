@@ -77,6 +77,16 @@ unsafe fn write(dc: H, font: H, mut area: Rect, text: &str, only_measure: bool) 
     area.height()
 }
 
+/// A altura que um texto pede, nesta largura.
+pub fn height(window: H, font: H, width: i32, text: &str) -> i32 {
+    unsafe {
+        let dc = GetDC(window);
+        let tall = write(dc, font, Rect::new(0, 0, width, 0), text, true);
+        ReleaseDC(window, dc);
+        tall
+    }
+}
+
 fn cross(unit: i32, width: i32) -> Rect {
     let s = |v: i32| v * unit / 13;
     Rect::new(width - s(CROSS + 5), s(5), width - s(5), s(CROSS + 5))

@@ -25,6 +25,15 @@ pub struct Timings {
     /// Quantas vezes o clock da memória passa o do controlador.
     pub gear: u32,
     pub geardown: Option<bool>,
+    /// Entre abrir linhas de grupos de bancos diferentes e do mesmo grupo.
+    pub rrd: u32,
+    pub rrd_same: u32,
+    /// A janela em que cabem quatro aberturas.
+    pub faw: u32,
+    pub wr: u32,
+    pub wtr: u32,
+    pub wtr_same: u32,
+    pub rtp: u32,
 }
 
 impl Timings {
@@ -36,7 +45,22 @@ impl Timings {
             && (8..=300).contains(&self.ras)
             && self.ras >= self.rcd
             && (self.rfc == 0 || self.rfc >= 30);
-        fits.then_some(Self { speed: if (400..=20_000).contains(&self.speed) { self.speed } else { 0 }, ..self })
+        // Dos secundários, o que não faria sentido some sozinho, sem levar o resto.
+        let within = |value: u32, least: u32, most: u32| if (least..=most).contains(&value) { value } else { 0 };
+        let (rrd, faw) = (within(self.rrd, 2, 40), within(self.faw, 8, 200));
+        fits.then_some(Self {
+            speed: if (400..=20_000).contains(&self.speed) { self.speed } else { 0 },
+            rrd,
+            rrd_same: within(self.rrd_same, rrd.max(2), 40),
+            // Quatro aberturas não cabem em menos que três intervalos.
+            faw: if faw >= rrd * 3 { faw } else { 0 },
+            wr: within(self.wr, 4, 200),
+            wtr: within(self.wtr, 1, 64),
+            wtr_same: within(self.wtr_same, self.wtr.max(2), 100),
+            rtp: within(self.rtp, 3, 64),
+            refi: within(self.refi, 500, 262_143),
+            ..self
+        })
     }
 }
 
@@ -112,13 +136,17 @@ pub fn intel(model: u32, read: impl Fn(u32) -> Option<u32>) -> Vec<Timings> {
         match generation {
             Sandy => {
                 (t.rcd, t.rp, t.cl, t.cwl, t.ras) = (bits(first, 0, 3), bits(first, 4, 7), bits(first, 8, 11), bits(first, 12, 15), bits(first, 16, 23));
-                t.command = command(bits(narrow(base + 4)?, 30, 31), true);
+                let more = narrow(base + 4)?;
+                t.command = command(bits(more, 30, 31), true);
+                (t.rrd, t.rtp, t.wtr, t.faw, t.wr) = (bits(more, 0, 3), bits(more, 4, 7), bits(more, 12, 15), bits(more, 16, 23), bits(more, 24, 28));
                 let refresh = narrow(base + 0x298)?;
                 (t.refi, t.rfc) = (bits(refresh, 0, 15), bits(refresh, 16, 24));
             }
             Haswell => {
                 (t.rcd, t.rp, t.ras) = (bits(first, 0, 4), bits(first, 5, 9), bits(first, 10, 15));
-                t.command = command(bits(narrow(base + 4)?, 30, 31), true);
+                let more = narrow(base + 4)?;
+                t.command = command(bits(more, 30, 31), true);
+                (t.rtp, t.rrd, t.faw) = (bits(first, 16, 19), bits(first, 26, 29), bits(more, 4, 11));
                 let ranks = narrow(base + 0x14)?;
                 (t.cl, t.cwl) = (bits(ranks, 0, 4), bits(ranks, 5, 9));
                 let refresh = narrow(base + 0x298)?;
@@ -127,7 +155,9 @@ pub fn intel(model: u32, read: impl Fn(u32) -> Option<u32>) -> Vec<Timings> {
             Skylake => {
                 // O tRCD de leitura é sempre igual ao tRP.
                 (t.rp, t.rcd, t.ras) = (bits(first, 0, 5), bits(first, 0, 5), bits(first, 8, 14));
-                t.rcd_write = bits(narrow(base + 4)?, 21, 26);
+                let act = narrow(base + 4)?;
+                (t.rcd_write, t.rtp) = (bits(act, 21, 26), bits(first, 16, 19));
+                (t.faw, t.rrd_same, t.rrd) = (bits(act, 0, 6), bits(act, 8, 12), bits(act, 13, 17));
                 let odt = narrow(base + 0x70)?;
                 (t.cl, t.cwl) = (bits(odt, 16, 20), bits(odt, 21, 25));
                 t.command = command(bits(narrow(base + 0x1C)?, 2, 3), false);
@@ -135,7 +165,9 @@ pub fn intel(model: u32, read: impl Fn(u32) -> Option<u32>) -> Vec<Timings> {
                 (t.refi, t.rfc) = (bits(refresh, 0, 15), bits(refresh, 16, 25));
             }
             Rocket => {
-                (t.rp, t.rcd, t.ras) = (bits(first, 0, 5), bits(first, 0, 5), bits(first, 9, 15));
+                (t.rp, t.rcd, t.ras, t.rtp) = (bits(first, 0, 5), bits(first, 0, 5), bits(first, 9, 15), bits(first, 16, 20));
+                let act = narrow(base + 4)?;
+                (t.faw, t.rrd_same, t.rrd) = (bits(act, 0, 6), bits(act, 8, 12), bits(act, 13, 17));
                 let odt = narrow(base + 0x70)?;
                 (t.cl, t.cwl) = (bits(odt, 16, 21), bits(odt, 22, 27));
                 let schedule = narrow(base + 0x88)?;
@@ -154,6 +186,9 @@ pub fn intel(model: u32, read: impl Fn(u32) -> Option<u32>) -> Vec<Timings> {
             }
             Alder => {
                 (t.rp, t.rcd_write, t.ras, t.rcd) = (bits(first, 0, 7), bits(first, 24, 31), bits(first, 42, 50), bits(first, 51, 58));
+                t.rtp = bits(first, 13, 19);
+                let act = narrow(base + 8)?;
+                (t.faw, t.rrd_same, t.rrd) = (bits(act, 0, 8), bits(act, 9, 14), bits(act, 15, 21));
                 let odt = narrow(base + 0x70)?;
                 (t.cl, t.cwl) = (bits(odt, 16, 22), bits(odt, 24, 31));
                 let schedule = narrow(base + 0x88)?;
@@ -210,6 +245,10 @@ pub fn amd(family: u32, model: u32, read: impl Fn(u32) -> Option<u32>) -> Vec<Ti
                 cwl: at(0x214).map_or(0, |raw| bits(raw, 0, 5)),
                 ..Default::default()
             };
+            let field = |register: u32, low: u32, high: u32| at(register).map_or(0, |raw| bits(raw, low, high));
+            (t.rrd, t.rrd_same, t.rtp) = (field(0x20C, 0, 4), field(0x20C, 8, 12), field(0x20C, 24, 28));
+            (t.faw, t.wtr, t.wtr_same) = (field(0x210, 0, 7), field(0x214, 8, 12), field(0x214, 16, 22));
+            (t.wr, t.refi) = (field(0x218, 0, 7), field(0x230, 0, 15));
             // Cada pente do canal tem o seu; vale o primeiro preenchido.
             let refresh = [0x260, 0x264].into_iter().find_map(|register| at(register).filter(|raw| *raw != 0)).unwrap_or(0);
             let stretch = |code: u32| [1, 0, 2, 0][code as usize];
@@ -274,6 +313,7 @@ mod tests {
                 0x5918 => 18 << 2,
                 0xE000 => first as u32,
                 0xE004 => (first >> 32) as u32,
+                0xE008 => 32 | 12 << 9 | 8 << 15,
                 0xE070 => 40 << 16 | 38 << 24,
                 0xE088 => 1 << 3 | 1 << 31,
                 0xE43C => 9360 | 708 << 18,
@@ -282,6 +322,7 @@ mod tests {
         };
         let t = intel(0x97, alder)[0];
         assert_eq!((t.speed, t.cl, t.rcd, t.rcd_write, t.rp, t.ras, t.cwl, t.rfc, t.command, t.gear), (4800, 40, 39, 39, 39, 77, 38, 708, 2, 2));
+        assert_eq!((t.faw, t.rrd, t.rrd_same, t.rtp), (32, 8, 12, 0));
     }
 
     #[test]
@@ -293,7 +334,11 @@ mod tests {
                 (0 | 1, 0x200) => 54 | 1 << 11,
                 (0 | 1, 0x204) => 16 | 36 << 8 | 19 << 16 | 16 << 24,
                 (0 | 1, 0x208) => 56 | 16 << 16,
-                (0 | 1, 0x214) => 16,
+                (0 | 1, 0x20C) => 4 | 6 << 8 | 8 << 24,
+                (0 | 1, 0x210) => 16,
+                (0 | 1, 0x214) => 16 | 4 << 8 | 12 << 16,
+                (0 | 1, 0x218) => 12,
+                (0 | 1, 0x230) => 14029,
                 (0 | 1, 0x260) => 630 | 468 << 11,
                 _ => 0,
             })
@@ -302,6 +347,10 @@ mod tests {
         assert_eq!(found.len(), 2);
         let t = found[0];
         assert_eq!((t.speed, t.cl, t.rcd, t.rcd_write, t.rp, t.ras, t.rc, t.cwl, t.rfc, t.command, t.geardown), (3600, 16, 19, 16, 16, 36, 56, 16, 630, 1, Some(true)));
+        assert_eq!((t.rrd, t.rrd_same, t.faw, t.wr, t.wtr, t.wtr_same, t.rtp, t.refi), (4, 6, 16, 12, 4, 12, 8, 14029));
+        // Um secundário que não cabe some; os outros ficam.
+        let odd = Timings { faw: 3, wr: 250, refi: 2, ..t }.sane().unwrap();
+        assert_eq!((odd.faw, odd.wr, odd.refi, odd.rrd, odd.cl), (0, 0, 0, 4, 16));
         // Zen 4 com DDR5-6000 CL30.
         let zen4 = |at: u32| {
             Some(match (at >> 20, at & 0xFFF) {

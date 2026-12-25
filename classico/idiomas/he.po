@@ -300,3 +300,849 @@ msgstr "להסיר את ההתקנה של {0}?"
 
 msgid "de {0}; o Windows a limita a {1}"
 msgstr "מתוך {0}; Windows מגביל ל-{1}"
+
+msgid "vale para todas as placas"
+msgstr "תקף לכל הכרטיסים"
+
+msgid "{0} dos enviados"
+msgstr "{0} מהנשלחים"
+
+msgid "Versão que o driver diz"
+msgstr "הגרסה שמנהל ההתקן מדווח"
+
+msgid "Tempo para achar um nome"
+msgstr "זמן לאיתור שם"
+
+msgid "o servidor DNS respondendo quem cuida da raiz da internet"
+msgstr "שרת ה-DNS עונה מי אחראי על שורש האינטרנט"
+
+msgid "Nome da revisão"
+msgstr "שם המהדורה"
+
+msgid "o nome que o fabricante dá a esta revisão"
+msgstr "השם שהיצרן נותן למהדורה זו"
+
+msgid "Cache L{0}, segundo o BIOS"
+msgstr "מטמון L{0}, לפי ה-BIOS"
+
+msgid "Sensores declarados pelo BIOS"
+msgstr "חיישנים שה-BIOS מצהיר עליהם"
+
+msgid "Dispositivos ISA"
+msgstr "התקני ISA"
+
+msgid "Dispositivos PCMCIA"
+msgstr "התקני PCMCIA"
+
+msgid "O que cada dispositivo ocupa"
+msgstr "מה כל התקן תופס"
+
+msgid "repartida: todos aceitam"
+msgstr "משותפת: כולם מקבלים"
+
+msgid "conflito: nem todos aceitam repartir"
+msgstr "התנגשות: לא כולם מקבלים שיתוף"
+
+msgid "portas {0}"
+msgstr "יציאות {0}"
+
+msgid "memória {0}"
+msgstr "זיכרון {0}"
+
+msgid "até {0}"
+msgstr "עד {0}"
+
+msgid "intercalado com outro pente"
+msgstr "משולב לסירוגין עם מודול אחר"
+
+msgid "Erro que o BIOS anotou"
+msgstr "שגיאה שה-BIOS רשם"
+
+msgid "Erro que não se corrigiu"
+msgstr "שגיאה שלא תוקנה"
+
+msgid "grava também na memória (write-through)"
+msgstr "כותב גם לזיכרון (write-through)"
+
+msgid "grava depois na memória (write-back)"
+msgstr "כותב לזיכרון מאוחר יותר (write-back)"
+
+msgid "SRAM síncrona"
+msgstr "SRAM סינכרוני"
+
+msgid "SRAM assíncrona"
+msgstr "SRAM אסינכרוני"
+
+msgid "Código da última tela azul"
+msgstr "קוד המסך הכחול האחרון"
+
+msgid "sem configuração"
+msgstr "ללא תצורה"
+
+msgid "o driver está estragado, ou falta memória"
+msgstr "מנהל ההתקן פגום, או שאין די זיכרון"
+
+msgid "não sobrou interrupção, porta ou memória para ele"
+msgstr "לא נותרו פסיקה, יציאה או זיכרון עבורו"
+
+msgid "o Windows não sabe tudo o que ele ocupa"
+msgstr "Windows לא יודע את כל המשאבים שהוא תופס"
+
+msgid "não está mais aí"
+msgstr "כבר אינו שם"
+
+msgid "o driver não carregou"
+msgstr "מנהל ההתקן לא נטען"
+
+msgid "ele mesmo avisou que falhou"
+msgstr "הוא עצמו הודיע שנכשל"
+
+msgid "com problema"
+msgstr "עם בעיה"
+
+msgid "Modo mais rápido do disco"
+msgstr "המצב המהיר ביותר של הדיסק"
+
+msgid "Modo que o Windows usa"
+msgstr "המצב שבו Windows משתמש"
+
+msgid "sem DMA: o processador carrega cada byte, e tudo fica lento"
+msgstr "ללא DMA: המעבד מעביר כל בית, והכול נעשה איטי"
+
+msgid "DMA na controladora"
+msgstr "DMA בבקר"
+
+msgid "este disco não conta em horas, e não diz em quê"
+msgstr "דיסק זה אינו סופר בשעות, ואינו אומר במה"
+
+msgid "Autoteste agora"
+msgstr "בדיקה עצמית כעת"
+
+msgid "falta {0}"
+msgstr "נותרו {0}"
+
+msgid "nada escondido"
+msgstr "אין דבר מוסתר"
+
+msgid "o disco tem mais setores do que mostra"
+msgstr "לדיסק יש יותר סקטורים ממה שהוא מציג"
+
+msgid "não informada"
+msgstr "לא דווח"
+
+msgid "o NT 4 só conta depois do comando “diskperf -y” e de reiniciar"
+msgstr "NT 4 סופר רק אחרי הפקודה “diskperf -y” והפעלה מחדש"
+
+msgid "porta {0}, barramento {1}, posição {2}, LUN {3}"
+msgstr "יציאה {0}, אפיק {1}, מיקום {2}, LUN ‏{3}"
+
+msgid "Sem resposta a tempo"
+msgstr "אין תשובה בזמן"
+
+msgid "Erro da controladora"
+msgstr "שגיאת בקר"
+
+msgid "Disco não estava pronto"
+msgstr "הדיסק לא היה מוכן"
+
+msgid "Erro ao trocar memória com o disco"
+msgstr "שגיאה בהחלפת זיכרון עם הדיסק"
+
+msgid "Sistema de arquivos com defeito"
+msgstr "מערכת קבצים פגומה"
+
+msgid "Erros anotados pelo Windows"
+msgstr "שגיאות ש-Windows רשם"
+
+msgid "desde {0}, pelo número do disco, que muda quando se trocam os cabos"
+msgstr "מאז {0}, לפי מספר הדיסק, שמשתנה כשמחליפים כבלים"
+
+msgid "Leitor sem nome"
+msgstr "כונן ללא שם"
+
+msgid "Velocidade de leitura"
+msgstr "מהירות קריאה"
+
+msgid "Velocidade de gravação"
+msgstr "מהירות צריבה"
+
+msgid "{0}× em CD"
+msgstr "{0}× ב-CD"
+
+msgid "agora, {0}"
+msgstr "כעת, {0}"
+
+msgid "qualquer uma"
+msgstr "כל אזור"
+
+msgid "nenhuma escolhida ainda"
+msgstr "עדיין לא נבחר"
+
+msgid "trocas que restam: {0}"
+msgstr "החלפות שנותרו: {0}"
+
+msgid "Trabalha com"
+msgstr "עובד עם"
+
+msgid "Dentro agora"
+msgstr "בפנים כעת"
+
+msgid "quantas vezes o processador passou de uma thread a outra"
+msgstr "כמה פעמים המעבד עבר מהליך משנה אחד לאחר"
+
+msgid "Chamadas ao sistema por segundo"
+msgstr "קריאות מערכת לשנייה"
+
+msgid "pedidos dos programas ao Windows"
+msgstr "בקשות של תוכניות מ-Windows"
+
+msgid "Interrupções por segundo"
+msgstr "פסיקות לשנייה"
+
+msgid "Threads à espera de um processador"
+msgstr "הליכי משנה הממתינים למעבד"
+
+msgid "sempre acima de zero, falta processador"
+msgstr "תמיד מעל אפס: המעבד אינו מספיק"
+
+msgid "de {0}; o pico foi {1}"
+msgstr "מתוך {0}; השיא היה {1}"
+
+msgid "o pico foi {0}"
+msgstr "השיא היה {0}"
+
+msgid "do Windows e dos drivers; pode ir para o disco"
+msgstr "של Windows ומנהלי ההתקן; יכול לעבור לדיסק"
+
+msgid "do Windows e dos drivers; fica sempre na RAM"
+msgstr "של Windows ומנהלי ההתקן; נשאר תמיד ב-RAM"
+
+msgid "Código do Windows na RAM"
+msgstr "קוד Windows ב-RAM"
+
+msgid "Drivers na RAM"
+msgstr "מנהלי התקן ב-RAM"
+
+msgid "Cache de arquivos"
+msgstr "מטמון קבצים"
+
+msgid "Páginas lidas do disco por segundo"
+msgstr "דפים שנקראו מהדיסק בשנייה"
+
+msgid "Páginas gravadas no disco por segundo"
+msgstr "דפים שנכתבו לדיסק בשנייה"
+
+msgid "Páginas descartadas por segundo"
+msgstr "דפים שנזרקו בשנייה"
+
+msgid "quem mais tem: {0}, {1}"
+msgstr "בעל המספר הגדול ביותר: {0}, {1}"
+
+msgid "Recursos do sistema livres"
+msgstr "משאבי מערכת פנויים"
+
+msgid "Recursos de desenho (GDI) livres"
+msgstr "משאבי ציור (GDI) פנויים"
+
+msgid "Recursos de janela (USER) livres"
+msgstr "משאבי חלונות (USER) פנויים"
+
+msgid "abaixo de 20 %, feche programas"
+msgstr "מתחת ל-20 %, כדאי לסגור תוכניות"
+
+msgid "Cada disco"
+msgstr "כל דיסק"
+
+msgid "a ventoinha entra aos {0}"
+msgstr "המאוורר מתחיל לפעול ב-{0}"
+
+msgid "o processador é contido aos {0}"
+msgstr "המעבד נבלם ב-{0}"
+
+msgid "número de série {0}"
+msgstr "מספר סידורי {0}"
+
+msgid "fabricada em {0}"
+msgstr "יוצרה ב-{0}"
+
+msgid "a bateria avisa em {0}"
+msgstr "הסוללה מתריעה ב-{0}"
+
+msgid "no fim: ligue na tomada"
+msgstr "כמעט ריקה: יש לחבר לחשמל"
+
+msgid "não recarregável"
+msgstr "לא נטענת"
+
+msgid "o que saiu da bateria desde que o programa abriu"
+msgstr "מה שיצא מהסוללה מאז שהתוכנית נפתחה"
+
+msgid "Velocidade do rádio"
+msgstr "מהירות הרדיו"
+
+msgid "OpenGL e DirectX"
+msgstr "OpenGL ו-DirectX"
+
+msgid "Ligada em"
+msgstr "מחובר דרך"
+
+msgid "Problema"
+msgstr "בעיה"
+
+msgid "Pontos por polegada"
+msgstr "נקודות לאינץ'"
+
+msgid "o tamanho das letras do Windows; 96 é o comum"
+msgstr "גודל האותיות של Windows; 96 הוא המקובל"
+
+msgid "Tela {0}"
+msgstr "מסך {0}"
+
+msgid "Telas"
+msgstr "מסכים"
+
+msgid "Placa de vídeo"
+msgstr "כרטיס מסך"
+
+msgid "Modos de fábrica"
+msgstr "מצבי יצרן"
+
+msgid "espera"
+msgstr "המתנה"
+
+msgid "suspensão"
+msgstr "השהיה"
+
+msgid "Economia de energia (DPMS)"
+msgstr "חיסכון בחשמל (DPMS)"
+
+msgid "o Windows não guardou"
+msgstr "Windows לא שמר"
+
+msgid "um monitor antigo, ou um cabo sem o fio dela"
+msgstr "צג ישן, או כבל ללא החוט המיועד לכך"
+
+msgid "No Windows"
+msgstr "ב-Windows"
+
+msgid "Resolução máxima do driver"
+msgstr "הרזולוציה המרבית במנהל ההתקן"
+
+msgid "perguntando à placa…"
+msgstr "שואל את הכרטיס…"
+
+msgid "sem resposta"
+msgstr "אין תשובה"
+
+msgid "Aceleração pela placa"
+msgstr "האצה על ידי הכרטיס"
+
+msgid "Memória para o DirectDraw"
+msgstr "זיכרון ל-DirectDraw"
+
+msgid "{0} livres"
+msgstr "{0} פנויים"
+
+msgid "a placa não acelera nada em 3D"
+msgstr "הכרטיס אינו מאיץ דבר ב-3D"
+
+msgid "a placa calcula também a geometria e a luz"
+msgstr "הכרטיס מחשב גם את הגאומטריה והתאורה"
+
+msgid "a geometria fica com o processador"
+msgstr "הגאומטריה נשארת למעבד"
+
+msgid "Texturas de uma vez"
+msgstr "מרקמים בבת אחת"
+
+msgid "Aceleração parcial, pelo driver do Windows (MCD)"
+msgstr "האצה חלקית, דרך מנהל ההתקן של Windows ‏(MCD)"
+
+msgid "sem aceleração: quem desenha é o processador"
+msgstr "ללא האצה: המעבד הוא שמצייר"
+
+msgid "Quem desenha o OpenGL"
+msgstr "מי מצייר את OpenGL"
+
+msgid "Extensões do OpenGL"
+msgstr "הרחבות OpenGL"
+
+msgid "textura de até {0} pontos de lado; profundidade de {1} bits"
+msgstr "מרקם של עד {0} נקודות לצלע; עומק של {1} סיביות"
+
+msgid "a placa aceita até {0}"
+msgstr "הכרטיס מקבל עד {0}"
+
+msgid "nenhuma placa AGP respondeu"
+msgstr "אף כרטיס AGP לא ענה"
+
+msgid "só com a opção de ler o chip de sensores da placa-mãe"
+msgstr "רק עם האפשרות לקרוא את שבב החיישנים של לוח האם"
+
+msgid "Portas, modem e controle de jogo"
+msgstr "יציאות, מודם ובקר משחק"
+
+msgid "porta para um instrumento"
+msgstr "יציאה לכלי נגינה"
+
+msgid "sintetizador de onda quadrada"
+msgstr "סינתיסייזר גל ריבועי"
+
+msgid "sintetizador FM"
+msgstr "סינתיסייזר FM"
+
+msgid "redireciona para outro"
+msgstr "מפנה לאחר"
+
+msgid "sintetizador FM (OPL)"
+msgstr "סינתיסייזר FM ‏(OPL)"
+
+msgid "tabela de ondas na placa"
+msgstr "טבלת גלים בכרטיס"
+
+msgid "tabela de ondas por programa"
+msgstr "טבלת גלים בתוכנה"
+
+msgid "sintetizador"
+msgstr "סינתיסייזר"
+
+msgid "{0} vozes ao mesmo tempo"
+msgstr "{0} קולות בו-זמנית"
+
+msgid "Toca som"
+msgstr "מנגן צליל"
+
+msgid "Grava som"
+msgstr "מקליט צליל"
+
+msgid "Toca MIDI"
+msgstr "מנגן MIDI"
+
+msgid "Recebe MIDI"
+msgstr "מקבל MIDI"
+
+msgid "Mixer"
+msgstr "מערבל"
+
+msgid "Som"
+msgstr "צליל"
+
+msgid "porta serial"
+msgstr "יציאה טורית"
+
+msgid "porta paralela"
+msgstr "יציאה מקבילית"
+
+msgid "até {0} na linha e {1} com o computador"
+msgstr "עד {0} בקו ו-{1} עם המחשב"
+
+msgid "Modem em {0}"
+msgstr "מודם ב-{0}"
+
+msgid "Controle"
+msgstr "בקר"
+
+msgid "nenhum ligado"
+msgstr "אין בקר מחובר"
+
+msgid "{0} eixos e {1} botões"
+msgstr "{0} צירים ו-{1} לחצנים"
+
+msgid "com direcional"
+msgstr "עם משטח כיוונים"
+
+msgid "sem driver"
+msgstr "ללא מנהל התקן"
+
+msgid "Pixel shader"
+msgstr "Pixel shader"
+
+msgid "Vertex shader"
+msgstr "Vertex shader"
+
+msgid "SRAM pipeline burst"
+msgstr "SRAM מסוג pipeline burst"
+
+msgid "Tela {0} (a principal)"
+msgstr "מסך {0} (הראשי)"
+
+msgid "copia"
+msgstr "מעתיק"
+
+msgid "estica"
+msgstr "מותח"
+
+msgid "sobrepõe vídeo"
+msgstr "מלביש וידאו"
+
+msgid "cor transparente"
+msgstr "צבע שקוף"
+
+msgid "preenche"
+msgstr "ממלא"
+
+msgid "Diferente do normal"
+msgstr "שונה מהרגיל"
+
+msgid "última: {0}, código {1}"
+msgstr "אחרונה: {0}, קוד {1}"
+
+msgid "dias {0}"
+msgstr "ימים {0}"
+
+msgid "Avisados a cada logon — Winlogon\\Notify"
+msgstr "מקבלים הודעה בכל כניסה — Winlogon\\Notify"
+
+msgid "Protetor de tela"
+msgstr "שומר מסך"
+
+msgid "O que abre cada tipo de programa"
+msgstr "מה פותח כל סוג של תוכנית"
+
+msgid "durou {0} · código de saída {1}"
+msgstr "נמשך {0} · קוד יציאה {1}"
+
+msgid "Copiar"
+msgstr "העתקה"
+
+msgid "Modificado em"
+msgstr "שונה בתאריך"
+
+msgid "dono"
+msgstr "בעלים"
+
+msgid "só para negar"
+msgstr "לשלילה בלבד"
+
+msgid "Grupo {0}"
+msgstr "קבוצה {0}"
+
+msgid "pronta, esperando a vez"
+msgstr "מוכן, ממתין לתורו"
+
+msgid "executando"
+msgstr "רץ"
+
+msgid "terminada"
+msgstr "הסתיים"
+
+msgid "suspensa"
+msgstr "מושעה"
+
+msgid "parada por um tempo marcado"
+msgstr "ישן לזמן קצוב"
+
+msgid "esperando uma fila"
+msgstr "ממתין לתור"
+
+msgid "esperando outro processo"
+msgstr "ממתין לתהליך אחר"
+
+msgid "esperando a pessoa ou um evento"
+msgstr "ממתין למשתמש או לאירוע"
+
+msgid "esperando"
+msgstr "ממתין"
+
+msgid "voltando do disco"
+msgstr "חוזר מהדיסק"
+
+msgid "prioridade {0} (base {1})"
+msgstr "עדיפות {0} (בסיס {1})"
+
+msgid "CPU: {0}"
+msgstr "CPU: ‏{0}"
+
+msgid "{0} trocas de contexto"
+msgstr "{0} החלפות הקשר"
+
+msgid "desde {0}"
+msgstr "מאז {0}"
+
+msgid "Processos abertos por ele"
+msgstr "תהליכים שהוא פתח"
+
+msgid "Partida do Windows"
+msgstr "אתחול Windows"
+
+msgid "normal"
+msgstr "רגיל"
+
+msgid "modo seguro, com rede"
+msgstr "מצב בטוח, עם רשת"
+
+msgid "modo seguro"
+msgstr "מצב בטוח"
+
+msgid "Opções de partida"
+msgstr "אפשרויות אתחול"
+
+msgid "uma atualização do Windows pede"
+msgstr "עדכון של Windows דורש זאת"
+
+msgid "{0} arquivos a trocar na próxima partida"
+msgstr "{0} קבצים להחלפה באתחול הבא"
+
+msgid "{0} em uso de {1}"
+msgstr "{0} בשימוש מתוך {1}"
+
+msgid "tamanho escolhido pelo Windows"
+msgstr "הגודל נבחר על ידי Windows"
+
+msgid "Arquivo de paginação configurado"
+msgstr "קובץ ההחלפה המוגדר"
+
+msgid "Página de código {0}"
+msgstr "דף קוד {0}"
+
+msgid "horário de verão"
+msgstr "שעון קיץ"
+
+msgid "Internet temporária"
+msgstr "קבצי אינטרנט זמניים"
+
+msgid "Atualizações instaladas"
+msgstr "עדכונים מותקנים"
+
+msgid "Fontes e bibliotecas"
+msgstr "גופנים וספריות"
+
+msgid "reiniciar o serviço"
+msgstr "הפעלה מחדש של השירות"
+
+msgid "reiniciar o computador"
+msgstr "הפעלה מחדש של המחשב"
+
+msgid "executar {0}"
+msgstr "הפעלת {0}"
+
+msgid "Parado com erro"
+msgstr "נעצר עם שגיאה"
+
+msgid "{0}, do próprio serviço"
+msgstr "{0}, של השירות עצמו"
+
+msgid "segue sem avisar"
+msgstr "ממשיך בלי להודיע"
+
+msgid "avisa e segue"
+msgstr "מודיע וממשיך"
+
+msgid "tenta a última configuração boa"
+msgstr "מנסה את התצורה התקינה האחרונה"
+
+msgid "tenta a última configuração boa; depois, tela azul"
+msgstr "מנסה את התצורה התקינה האחרונה; אחר כך מסך כחול"
+
+msgid "{0}, a última em {1}"
+msgstr "{0}, האחרון ב-{1}"
+
+msgid "Controlando outra sessão"
+msgstr "שולט בהפעלה אחרת"
+
+msgid "Esperando conexão"
+msgstr "ממתין לחיבור"
+
+msgid "Reiniciando"
+msgstr "מתאפס"
+
+msgid "ocioso há {0}"
+msgstr "לא פעיל כבר {0}"
+
+msgid "neste computador"
+msgstr "במחשב זה"
+
+msgid "pela Área de trabalho remota"
+msgstr "דרך שולחן עבודה מרוחק"
+
+msgid "Bloqueada por senhas erradas"
+msgstr "נעול בגלל סיסמאות שגויות"
+
+msgid "convidado"
+msgstr "אורח"
+
+msgid "nunca entrou"
+msgstr "מעולם לא נכנס"
+
+msgid "não exige senha"
+msgstr "לא דורש סיסמה"
+
+msgid "senha trocada há {0}"
+msgstr "הסיסמה הוחלפה לפני {0}"
+
+msgid "{0} senhas erradas"
+msgstr "{0} סיסמאות שגויות"
+
+msgid "sem membros"
+msgstr "אין חברים"
+
+msgid "Pastas de cada usuário"
+msgstr "תיקיות של כל משתמש"
+
+msgid "obrigatória"
+msgstr "חובה"
+
+msgid "temporária"
+msgstr "זמני"
+
+msgid "usada pela última vez em {0}"
+msgstr "בשימוש לאחרונה ב-{0}"
+
+msgid "Entrada e senhas"
+msgstr "כניסה וסיסמאות"
+
+msgid "entra como {0}, com a senha gravada em texto no registro"
+msgstr "נכנס כ-{0}, כשהסיסמה שמורה כטקסט ברישום"
+
+msgid "nenhum: a senha pode ficar em branco"
+msgstr "אין: הסיסמה יכולה להיות ריקה"
+
+msgid "A senha vence em"
+msgstr "הסיסמה פוקעת בעוד"
+
+msgid "Senhas antigas que não se repetem"
+msgstr "סיסמאות ישנות שלא חוזרות"
+
+msgid "depois de {0} senhas erradas em {1}, por {2}"
+msgstr "אחרי {0} סיסמאות שגויות בתוך {1}, למשך {2}"
+
+msgid "A conta é bloqueada"
+msgstr "החשבון ננעל"
+
+msgid "Usos"
+msgstr "שימושים"
+
+msgid "Código de saída"
+msgstr "קוד יציאה"
+
+msgid "Dependentes"
+msgstr "תלויים"
+
+msgid "Se não iniciar"
+msgstr "אם לא מופעל"
+
+msgid "Configuração mudada em"
+msgstr "ההגדרות שונו בתאריך"
+
+msgid "Tamanho e posição"
+msgstr "גודל ומיקום"
+
+msgid "Texto"
+msgstr "טקסט"
+
+msgid "maximizada"
+msgstr "מוגדל"
+
+msgid "sempre à frente"
+msgstr "תמיד עליון"
+
+msgid "de ferramentas"
+msgstr "חלון כלים"
+
+msgid "deixa passar os cliques"
+msgstr "מעביר לחיצות"
+
+msgid "opacidade de {0}%"
+msgstr "אטימות {0}%"
+
+msgid "Unidade {0} conectada"
+msgstr "כונן {0} חובר"
+
+msgid "Unidade {0} removida"
+msgstr "כונן {0} הוסר"
+
+msgid "na tomada"
+msgstr "מחובר לחשמל"
+
+msgid "na bateria"
+msgstr "על סוללה"
+
+msgid "Anotar no Histórico as conexões que abrem e fecham"
+msgstr "לרשום בהיסטוריה את החיבורים שנפתחים ונסגרים"
+
+msgid "Detalhes…"
+msgstr "פרטים…"
+
+msgid "Firewall"
+msgstr "חומת אש"
+
+msgid "nenhum informado ao Windows"
+msgstr "לא דווח ל-Windows"
+
+msgid "Desligadas"
+msgstr "כבויים"
+
+msgid "Avisam antes de baixar"
+msgstr "מודיעים לפני ההורדה"
+
+msgid "Baixam sozinhas e avisam antes de instalar"
+msgstr "יורדים לבד ומודיעים לפני ההתקנה"
+
+msgid "Baixam e instalam sozinhas"
+msgstr "יורדים ומותקנים לבד"
+
+msgid "última instalação: {0} (UTC)"
+msgstr "ההתקנה האחרונה: {0} (UTC)"
+
+msgid "pausada"
+msgstr "מושהית"
+
+msgid "papel preso"
+msgstr "נייר תקוע"
+
+msgid "sem papel"
+msgstr "אין נייר"
+
+msgid "sem conexão"
+msgstr "לא מקוונת"
+
+msgid "imprimindo"
+msgstr "מדפיסה"
+
+msgid "saída cheia"
+msgstr "מגש הפלט מלא"
+
+msgid "toner no fim"
+msgstr "הטונר אוזל"
+
+msgid "sem toner"
+msgstr "אין טונר"
+
+msgid "pede atenção"
+msgstr "דורשת תשומת לב"
+
+msgid "tampa aberta"
+msgstr "המכסה פתוח"
+
+msgid "compartilhada como {0}"
+msgstr "משותפת בשם {0}"
+
+msgid "documentos na fila: {0}"
+msgstr "מסמכים בתור: {0}"
+
+msgid "Programas que travaram ou caíram"
+msgstr "תוכניות שנתקעו או קרסו"
+
+msgid "no módulo {0} {1}"
+msgstr "במודול {0} {1}"
+
+msgid "Partidas e desligamentos"
+msgstr "אתחולים וכיבויים"
+
+msgid "Windows iniciado"
+msgstr "Windows הופעל"
+
+msgid "Windows encerrado"
+msgstr "Windows כובה"
+
+msgid "ainda respondia às {0} de {1}"
+msgstr "עדיין הגיב ב-{0} בתאריך {1}"
+
+msgid "Desligamento pedido"
+msgstr "התבקש כיבוי"
+
+msgid "Erro"
+msgstr "שגיאה"
+
+msgid "Também lê a velocidade do AGP."
+msgstr "קורא גם את מהירות ה-AGP."

@@ -10,20 +10,23 @@
 //! D \t <caminho completo da pasta>
 //! F \t <nome> \t <tamanho> \t <última gravação (FILETIME)>      (arquivo da última pasta "D")
 //! K \t <caminho completo da chave>
-//! V \t <nome> \t <tipo> \t <tamanho> \t <hash FNV-1a dos dados>  (valor da última chave "K")
+//! V \t <nome> \t <tipo> \t <tamanho> \t <hash FNV-1a dos dados> [\t <dados em texto>]  (valor da última chave "K")
 //! E \t <total de registros>                                       (fim; sem ela o arquivo está truncado)
 //! ```
 //!
 //! As contagens do cabeçalho têm largura fixa (12 dígitos) e são regravadas no
 //! final, então `list` só precisa ler a primeira linha.
 //!
+//! Os dados só vão com os valores pequenos, e nunca com os que têm nome de senha. O campo é
+//! opcional: as imagens de antes dele continuam abrindo, e quem não o conhece o ignora.
+//!
 //! Ordem: a varredura já percorre tudo ordenado (em cada pasta/chave: primeiro
 //! os arquivos/valores, depois as subpastas/subchaves, por nome), de modo que
 //! `compare` é uma única fusão sequencial dos dois arquivos, sem carregá-los.
 //!
 //! A criação usa várias threads (ver "Gravação"); o arquivo gerado é idêntico
-//! ao da varredura sequencial. Só depende de `std` e da crate `windows`
-//! (features Win32_Foundation, Win32_System_Registry e Win32_System_Time).
+//! ao da varredura sequencial. Do resto do programa, só o que diz de quem é o
+//! registro e por onde se lê o `System32` (`person` e `compat`).
 
 use std::cmp::Ordering;
 use std::collections::{BinaryHeap, VecDeque};
@@ -37,7 +40,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use windows::Win32::Foundation::{ERROR_MORE_DATA, ERROR_SUCCESS, FILETIME, SYSTEMTIME};
 use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_ENUMERATE_SUB_KEYS, KEY_QUERY_VALUE,
+    HKEY, HKEY_LOCAL_MACHINE, KEY_ENUMERATE_SUB_KEYS, KEY_QUERY_VALUE,
     KEY_WOW64_64KEY, REG_SAM_FLAGS, RegCloseKey, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
     RegQueryInfoKeyW,
 };
@@ -242,16 +245,18 @@ fn default_folders() -> Vec<FolderRoot> {
     let env = |n: &str| std::env::var(n).ok().filter(|v| !v.trim().is_empty());
     let mut v = Vec::new();
     let mut add = |path: String, recursive: bool| v.push(FolderRoot { path, recursive });
-    if let Some(p) = env("ProgramFiles") {
+    // Um programa de 32 bits recebe a pasta dos 32 pelos dois primeiros nomes.
+    let programs = env("ProgramW6432").or_else(|| env("ProgramFiles"));
+    if let Some(p) = programs.clone() {
         add(p, true);
     }
-    if let Some(p) = env("ProgramFiles(x86)") {
+    if let Some(p) = env("ProgramFiles(x86)").filter(|p| Some(p) != programs.as_ref()) {
         add(p, true);
     }
     if let Some(p) = env("ProgramData") {
         add(format!("{p}\\Microsoft\\Windows\\Start Menu"), true);
     }
-    if let Some(p) = env("APPDATA") {
+    if let Some(p) = crate::person::folder("AppData").map(|p| p.to_string_lossy().into_owned()).or_else(|| env("APPDATA")) {
         add(format!("{p}\\Microsoft\\Windows\\Start Menu"), true);
     }
     if let Some(w) = env("WINDIR").or_else(|| env("SystemRoot")) {
@@ -728,10 +733,10 @@ impl<'a, 's> Worker<'a, 's> {
         Ok(())
     }
 
-    fn value(&mut self, name: &str, ty: u32, len: u32, hash: u64) -> Result<(), Stop> {
+    fn value(&mut self, (name, ty, len, hash, data): &ValueRec) -> Result<(), Stop> {
         self.tick()?;
         self.values += 1;
-        let _ = writeln!(self.cur, "V\t{}\t{ty}\t{len}\t{hash:016x}", escape(name));
+        let _ = writeln!(self.cur, "V\t{}\t{ty}\t{len}\t{hash:016x}{}", escape(name), data.as_ref().map_or(String::new(), |data| format!("\t{}", escape(data))));
         Ok(())
     }
 
@@ -829,7 +834,7 @@ fn create_impl(
 ) -> Result<Info, String> {
     if has_registry(scope) {
         for k in keys {
-            if hive_handle(&k.hive).is_none() {
+            if hive_handle(&k.hive, "").is_none() {
                 return Err(format!("Raiz do registro inválida: {} (use HKLM ou HKCU)", k.hive));
             }
         }
@@ -1027,9 +1032,15 @@ fn group_size(sh: &Shared, len: usize) -> usize {
 
 // ───────────────────────────── Pastas ─────────────────────────────
 
-/// Caminho para a API: "C:" precisa virar "C:\".
+/// Caminho para a API: "C:" precisa virar "C:\", e o `System32` ser o de verdade.
 fn os_path(path: &str) -> PathBuf {
-    if path.ends_with(':') { PathBuf::from(format!("{path}\\")) } else { PathBuf::from(path) }
+    if path.ends_with(':') {
+        return PathBuf::from(format!("{path}\\"));
+    }
+    match crate::compat::native(&format!("{path}\\")) {
+        std::borrow::Cow::Owned(real) if crate::compat::foreign() => PathBuf::from(real.trim_end_matches('\\')),
+        _ => PathBuf::from(path),
+    }
 }
 
 fn visit_dir_node<'a>(w: &mut Worker<'a, '_>, node: &'a Node, path: &str, emitted: bool) -> Result<(), Stop> {
@@ -1166,11 +1177,12 @@ struct RegBufs {
     wide: Vec<u16>,
 }
 
-fn hive_handle(hive: &str) -> Option<HKEY> {
+/// A raiz e o caminho nela. "HKCU" é o de quem usa o computador, não o da conta elevada.
+fn hive_handle(hive: &str, sub: &str) -> Option<(HKEY, String)> {
     if hive.eq_ignore_ascii_case("HKLM") {
-        Some(HKEY_LOCAL_MACHINE)
+        Some((HKEY_LOCAL_MACHINE, sub.to_string()))
     } else if hive.eq_ignore_ascii_case("HKCU") {
-        Some(HKEY_CURRENT_USER)
+        Some(crate::person::hive(sub))
     } else {
         None
     }
@@ -1187,8 +1199,9 @@ fn open_key(parent: HKEY, sub: &[u16]) -> Option<Key> {
 
 fn open_path(path: &str) -> Option<Key> {
     let (hive, sub) = path.split_once('\\').unwrap_or((path, ""));
+    let (root, sub) = hive_handle(hive, sub)?;
     let wide: Vec<u16> = sub.encode_utf16().chain(std::iter::once(0)).collect();
-    open_key(hive_handle(hive)?, &wide)
+    open_key(root, &wide)
 }
 
 fn visit_key_node<'a>(w: &mut Worker<'a, '_>, node: &'a Node, path: &str) -> Result<(), Stop> {
@@ -1207,8 +1220,36 @@ fn visit_key_node<'a>(w: &mut Worker<'a, '_>, node: &'a Node, path: &str) -> Res
     Ok(())
 }
 
-/// Valor lido: nome, tipo, tamanho e hash dos dados.
-type ValueRec = (String, u32, u32, u64);
+/// Valor lido: nome, tipo, tamanho, hash dos dados e os dados em texto, se couberem.
+type ValueRec = (String, u32, u32, u64, Option<String>);
+
+/// Até este tamanho os dados vão para a imagem, para a comparação dizer de quanto para quanto.
+const KEPT_DATA: usize = 64;
+
+/// Senhas e chaves de acesso nunca vão para um arquivo: o nome já as denuncia.
+fn secret(name: &str) -> bool {
+    let name = name.to_lowercase();
+    ["pass", "pwd", "senha", "secret", "token", "credential", "apikey", "privatekey", "cookie", "auth", "serial", "productkey", "license"].iter().any(|word| name.contains(word))
+}
+
+/// Os dados de um valor em texto; `None` = grandes demais ou secretos.
+fn shown_data(name: &str, ty: u32, data: &[u8]) -> Option<String> {
+    if data.len() > KEPT_DATA || secret(name) {
+        return None;
+    }
+    let units = || data.chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]]));
+    let number = |bytes: &[u8]| bytes.iter().rev().fold(0u64, |total, &byte| total << 8 | u64::from(byte));
+    Some(match (ty, data.len()) {
+        (1 | 2 | 6, _) => String::from_utf16_lossy(&units().take_while(|&c| c != 0).collect::<Vec<_>>()),
+        (7, _) => String::from_utf16_lossy(&units().collect::<Vec<_>>()).split('\0').filter(|part| !part.is_empty()).collect::<Vec<_>>().join("; "),
+        (4, 4) | (11, 8) => match number(data) {
+            small @ 0..=9 => small.to_string(),
+            large => format!("{large} (0x{large:X})"),
+        },
+        (5, 4) => data.iter().fold(0u32, |total, &byte| total << 8 | u32::from(byte)).to_string(),
+        _ => data.iter().map(|byte| format!("{byte:02X}")).collect::<Vec<_>>().join(" "),
+    })
+}
 
 /// Lê os valores e os nomes das subchaves de uma chave aberta, já em ordem.
 /// Fica fora da função recursiva para não pesar na pilha.
@@ -1285,7 +1326,8 @@ fn read_key(key: &Key, bufs: &mut RegBufs, cancel: &AtomicBool) -> (Vec<ValueRec
         }
         let name = String::from_utf16_lossy(&bufs.name[..(name_len as usize).min(bufs.name.len())]);
         let data = &bufs.data[..(data_len as usize).min(bufs.data.len())];
-        values.push((name, ty, data_len, fnv1a(data)));
+        let shown = shown_data(&name, ty, data);
+        values.push((name, ty, data_len, fnv1a(data), shown));
         index += 1;
         data_cap = small;
         if cancel.load(Atomico::Relaxed) {
@@ -1340,8 +1382,8 @@ fn walk_key<'a>(
 ) -> Result<(), Stop> {
     w.key(path)?;
     let (values, subs) = read_key(key, &mut w.bufs, &w.sh.progress.cancel);
-    for (name, ty, len, hash) in &values {
-        w.value(name, *ty, *len, *hash)?;
+    for value in &values {
+        w.value(value)?;
     }
     drop(values);
     process_keys(w, key, path, subs, node, exclude, depth)
@@ -1642,6 +1684,8 @@ struct Reader {
     name: String,
     spare: String,
     nums: [u64; 3],
+    /// Os dados do valor, quando a imagem os guarda.
+    data: Option<String>,
 }
 
 impl Reader {
@@ -1672,6 +1716,7 @@ impl Reader {
             name: String::new(),
             spare: String::new(),
             nums: [0; 3],
+            data: None,
         })
     }
 
@@ -1762,6 +1807,11 @@ impl Reader {
                         *n = parsed.map_err(|_| self.bad())?;
                     }
                     self.nums = nums;
+                    self.data = f.next().filter(|_| kind == b'V').map(|raw| {
+                        let mut data = String::new();
+                        unescape_into(raw, &mut data);
+                        data
+                    });
                     self.kind = kind;
                     self.leaf = true;
                     return Ok(true);
@@ -1807,7 +1857,13 @@ impl Reader {
     fn describe(&self) -> String {
         match self.kind {
             b'F' => bytes_text(self.nums[0]),
-            b'V' => format!("{}, {}", reg_type_name(self.nums[0]), bytes_text(self.nums[1])),
+            b'V' => {
+                let what = format!("{}, {}", reg_type_name(self.nums[0]), bytes_text(self.nums[1]));
+                match self.data.as_deref().filter(|data| !data.is_empty()) {
+                    Some(data) => format!("{what}: {data}"),
+                    None => what,
+                }
+            }
             _ => String::new(),
         }
     }
@@ -1832,6 +1888,12 @@ fn modified(a: &Reader, b: &Reader) -> Option<String> {
         b'V' => {
             if a.nums[0] != b.nums[0] {
                 Some(format!("tipo: {} → {}", reg_type_name(a.nums[0]), reg_type_name(b.nums[0])))
+            } else if (a.nums[1], a.nums[2]) != (b.nums[1], b.nums[2])
+                && let (Some(old), Some(new)) = (&a.data, &b.data)
+                && old != new
+            {
+                let shown = |text: &str| if text.is_empty() { "(vazio)".to_string() } else { text.to_string() };
+                Some(format!("{} → {}", shown(old), shown(new)))
             } else if a.nums[1] != b.nums[1] {
                 Some(format!("{} → {}", thousands(a.nums[1]), bytes_text(b.nums[1])))
             } else if a.nums[2] != b.nums[2] {
@@ -1841,5 +1903,63 @@ fn modified(a: &Reader, b: &Reader) -> Option<String> {
             }
         }
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_BINARY, REG_DWORD, REG_SZ, REG_VALUE_TYPE, RegCreateKeyW, RegDeleteTreeW, RegSetValueExW};
+
+    #[test]
+    fn dados_pequenos_em_texto() {
+        let text = |text: &str| text.encode_utf16().chain([0]).flat_map(u16::to_le_bytes).collect::<Vec<u8>>();
+        assert_eq!(shown_data("a", 1, &text("Olá")).as_deref(), Some("Olá"));
+        assert_eq!(shown_data("a", 7, &text("um\0dois\0")).as_deref(), Some("um; dois"));
+        assert_eq!([shown_data("a", 4, &[1, 0, 0, 0]), shown_data("a", 4, &[0, 1, 0, 0]), shown_data("a", 5, &[0, 0, 1, 0])], [Some("1".to_string()), Some("256 (0x100)".to_string()), Some("256".to_string())]);
+        assert_eq!(shown_data("a", 3, &[10, 255]).as_deref(), Some("0A FF"));
+        // Grandes demais, e o que tem nome de senha: só tamanho e resumo.
+        assert_eq!((shown_data("a", 3, &[0; 65]), shown_data("DefaultPassword", 1, &text("x"))), (None, None));
+    }
+
+    /// Duas imagens de uma chave e de uma pasta que o próprio teste cria.
+    #[test]
+    fn comparacao_diz_de_quanto_para_quanto() {
+        const KEY: &str = "Software\\EysTesteImagem";
+        let wide = |text: &str| text.encode_utf16().chain([0]).collect::<Vec<u16>>();
+        let set = |name: &str, kind: REG_VALUE_TYPE, data: &[u8]| unsafe {
+            let mut key = HKEY::default();
+            assert_eq!(RegCreateKeyW(HKEY_CURRENT_USER, PCWSTR(wide(KEY).as_ptr()), &mut key), ERROR_SUCCESS);
+            assert_eq!(RegSetValueExW(key, PCWSTR(wide(name).as_ptr()), None, kind, Some(data)), ERROR_SUCCESS);
+            let _ = RegCloseKey(key);
+        };
+        let text = |text: &str| wide(text).into_iter().flat_map(u16::to_le_bytes).collect::<Vec<u8>>();
+        let dir = std::env::temp_dir().join(format!("eys-imagem-{}", std::process::id()));
+        let folder = dir.join("pasta");
+        fs::create_dir_all(&folder).unwrap();
+        let take = |name: &str| create_with(&dir, name, Scope::Both, std::slice::from_ref(&folder), &[("HKCU", KEY.to_string())], &Progress::default()).unwrap().path;
+        set("numero", REG_DWORD, &1u32.to_le_bytes());
+        set("texto", REG_SZ, &text("a\tb"));
+        set("Password", REG_SZ, &text("segredo"));
+        set("grande", REG_BINARY, &[1; 100]);
+        fs::write(folder.join("a.txt"), "1").unwrap();
+        let old = take("antes");
+        set("numero", REG_DWORD, &0u32.to_le_bytes());
+        set("texto", REG_SZ, &text("c"));
+        set("Password", REG_SZ, &text("trocado"));
+        set("grande", REG_BINARY, &[2; 100]);
+        set("novo", REG_DWORD, &7u32.to_le_bytes());
+        fs::write(folder.join("a.txt"), "123").unwrap();
+        let new = take("depois");
+        let _ = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(wide(KEY).as_ptr())) };
+        let saved = fs::read_to_string(&new).unwrap();
+        let found: Vec<(String, String)> = compare(&old, &new, 0).unwrap().into_iter().map(|one| (one.path.rsplit('\\').next().unwrap().to_string(), one.detail)).collect();
+        let _ = fs::remove_dir_all(&dir);
+        let pairs: Vec<(&str, &str)> = found.iter().map(|(name, detail)| (name.as_str(), detail.as_str())).collect();
+        assert_eq!(
+            pairs,
+            [("a.txt", "1 → 3 bytes"), ("grande", "dados alterados"), ("novo", "REG_DWORD, 4 bytes: 7"), ("numero", "1 → 0"), ("Password", "dados alterados"), ("texto", "a\tb → c")]
+        );
+        assert!(!saved.contains("trocado"));
     }
 }

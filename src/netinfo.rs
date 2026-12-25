@@ -47,6 +47,9 @@ pub static WANT_PROTOCOLS: AtomicBool = AtomicBool::new(false);
 
 /// Um grupo de estatísticas de protocolo: nome e linhas (rótulo, IPv4, IPv6).
 pub type ProtocolGroup = (&'static str, Vec<(&'static str, u64, u64)>);
+/// As duas linhas de onde sai a parte dos segmentos que se repetiu.
+pub const SENT_SEGMENTS: &str = "Segmentos enviados";
+pub const REPEATED_SEGMENTS: &str = "Segmentos retransmitidos";
 
 pub struct Adapter {
     luid: u64,
@@ -67,6 +70,12 @@ pub struct Adapter {
     pub guid: String,
     /// Placa de verdade (as outras são virtuais: VPN, máquina virtual).
     pub hardware: bool,
+    /// `InterfaceAndOperStatusFlags`, na ordem do Windows (ver `states`).
+    pub flags: u8,
+    /// Como a conexão é feita (1 dedicada, 2 passiva, 3 sob demanda).
+    pub connection: i32,
+    /// O tipo do túnel (0 = não é um).
+    pub tunnel: i32,
     /// Quando o estado operacional mudou pela última vez, em centésimos de
     /// segundo desde a partida do sistema (0 = o Windows não informa).
     pub last_change: u32,
@@ -131,8 +140,82 @@ pub struct Network {
     buffer: Vec<u64>,
 }
 
+fn braced(guid: &windows::core::GUID) -> String {
+    format!("{{{guid:?}}}")
+}
+
+/// O nome que cada interface tem agora e o identificador dela, que não muda.
+pub fn names() -> Vec<(String, String)> {
+    let mut table: *mut MIB_IF_TABLE2 = std::ptr::null_mut();
+    if unsafe { GetIfTable2(&mut table) }.0 != 0 || table.is_null() {
+        return Vec::new();
+    }
+    // SAFETY: a tabela vem com `NumEntries` linhas e é liberada logo abaixo.
+    let rows = unsafe { std::slice::from_raw_parts((*table).Table.as_ptr(), (*table).NumEntries as usize) };
+    let out = rows.iter().map(|row| (text(&row.Alias), braced(&row.InterfaceGuid))).collect();
+    unsafe { FreeMibTable(table as *const c_void) };
+    out
+}
+
 fn text(units: &[u16]) -> String {
     String::from_utf16_lossy(&units[..units.iter().position(|&c| c == 0).unwrap_or(units.len())])
+}
+
+/// Troca o texto só se ele mudou: isto roda a cada leitura.
+fn renew(old: &mut String, units: &[u16]) {
+    let length = units.iter().position(|&c| c == 0).unwrap_or(units.len());
+    if !old.encode_utf16().eq(units[..length].iter().copied()) {
+        *old = text(units);
+    }
+}
+
+fn mac_text(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| format!("{byte:02X}")).collect::<Vec<_>>().join("-")
+}
+
+fn same_mac(text: &str, bytes: &[u8]) -> bool {
+    text.len() == (bytes.len() * 3).saturating_sub(1) && text.split('-').zip(bytes).all(|(hex, byte)| u8::from_str_radix(hex, 16) == Ok(*byte))
+}
+
+impl Adapter {
+    /// O que o Windows assinala da interface e que o estado não diz.
+    pub fn states(&self) -> Vec<&'static str> {
+        const FLAGS: [(u8, &str); 4] = [
+            (1 << 3, "a rede ainda não a autenticou"),
+            (1 << 4, "sem cabo ou sem sinal"),
+            (1 << 5, "em pausa"),
+            (1 << 6, "em baixo consumo"),
+        ];
+        FLAGS.iter().filter(|(bit, _)| self.flags & bit != 0).map(|(_, text)| *text).collect()
+    }
+
+    /// Como o túnel leva os pacotes ("" = não é um túnel).
+    pub fn tunnel_name(&self) -> &'static str {
+        match self.tunnel {
+            0 => "",
+            2 => "direto",
+            11 => "6to4",
+            13 => "ISATAP",
+            14 => "Teredo",
+            15 => "IP-HTTPS",
+            _ => "de outro tipo",
+        }
+    }
+
+    /// Quanto do enlace está em uso, em %, e o sentido mais cheio (`true` = recebendo). O
+    /// envio e o recebimento têm, cada um, a sua velocidade: um túnel, o 4G e o Wi-Fi as têm diferentes.
+    pub fn busiest(&self) -> Option<(f64, bool)> {
+        busiest((self.down, self.up), self.link).filter(|_| self.connected)
+    }
+}
+
+/// `rates` = bytes por segundo recebidos e enviados; `link` = bits por segundo de envio e de recebimento.
+fn busiest(rates: (f64, f64), link: (u64, u64)) -> Option<(f64, bool)> {
+    let share = |rate: f64, speed: u64| (speed > 0).then(|| rate * 800.0 / speed as f64);
+    match (share(rates.0, link.1), share(rates.1, link.0)) {
+        (Some(down), Some(up)) => Some(if up > down { (up, false) } else { (down, true) }),
+        (down, up) => down.map(|share| (share, true)).or(up.map(|share| (share, false))),
+    }
 }
 
 fn kind_of(kind: u32) -> &'static str {
@@ -218,9 +301,6 @@ impl Network {
             let index = match self.adapters.iter().position(|a| a.luid == luid) {
                 Some(index) => index,
                 None => {
-                    let length = (row.PhysicalAddressLength as usize).min(row.PhysicalAddress.len());
-                    let mac: Vec<String> = row.PhysicalAddress[..length].iter().map(|byte| format!("{byte:02X}")).collect();
-                    let guid = row.InterfaceGuid;
                     self.adapters.push(Adapter {
                         luid,
                         index: row.InterfaceIndex,
@@ -230,12 +310,11 @@ impl Network {
                         oper: 0,
                         media: 0,
                         link: (0, 0),
-                        guid: format!(
-                            "{{{:08X}-{:04X}-{:04X}-{:02X}{:02X}-{:02X}{:02X}{:02X}{:02X}{:02X}{:02X}}}",
-                            guid.data1, guid.data2, guid.data3, guid.data4[0], guid.data4[1], guid.data4[2], guid.data4[3], guid.data4[4], guid.data4[5],
-                            guid.data4[6], guid.data4[7]
-                        ),
-                        hardware: flags & HARDWARE != 0,
+                        guid: braced(&row.InterfaceGuid),
+                        hardware: false,
+                        flags: 0,
+                        connection: 0,
+                        tunnel: 0,
                         last_change: 0,
                         oper_changed: None,
                         incoming: Counters::default(),
@@ -247,12 +326,12 @@ impl Network {
                         history_packets_down: History::new(),
                         history_packets_up: History::new(),
                         since: now,
-                        name: text(&row.Alias),
-                        description: text(&row.Description),
+                        name: String::new(),
+                        description: String::new(),
                         kind: kind_of(row.Type),
                         connected: up,
                         speed: 0,
-                        mac: mac.join("-"),
+                        mac: String::new(),
                         down: 0.0,
                         up: 0.0,
                         peak_down: 0.0,
@@ -278,6 +357,17 @@ impl Network {
             };
             let adapter = &mut self.adapters[index];
             adapter.seen = true;
+            // O nome, o endereço e o resto podem mudar com ela em uso: trocar o nome da conexão ou o
+            // endereço físico não cria outra interface.
+            renew(&mut adapter.name, &row.Alias);
+            renew(&mut adapter.description, &row.Description);
+            let length = (row.PhysicalAddressLength as usize).min(row.PhysicalAddress.len());
+            if !same_mac(&adapter.mac, &row.PhysicalAddress[..length]) {
+                adapter.mac = mac_text(&row.PhysicalAddress[..length]);
+            }
+            adapter.hardware = flags & HARDWARE != 0;
+            (adapter.flags, adapter.connection, adapter.tunnel) = (flags, row.ConnectionType.0, row.TunnelType.0);
+            (adapter.index, adapter.kind_code, adapter.kind) = (row.InterfaceIndex, row.Type, kind_of(row.Type));
             adapter.connected = up;
             // Desconectada, a placa informa uma velocidade sem sentido.
             adapter.speed = if up && row.ReceiveLinkSpeed < u64::MAX / 2 { row.ReceiveLinkSpeed } else { 0 };
@@ -399,10 +489,15 @@ impl Network {
                 GetIcmpStatisticsEx(&mut icmp[i], family);
             }
         }
+        // Os que passam de 32 bits numa máquina ligada há dias: os novos os dão por inteiro.
+        let wide_tcp = FAMILIES.map(crate::compat::tcp_segments);
+        let wide_udp = FAMILIES.map(crate::compat::udp_datagrams);
+        let segments = |i: usize| wide_tcp[i].unwrap_or((tcp[i].dwInSegs as u64, tcp[i].dwOutSegs as u64));
+        let datagrams = |i: usize| wide_udp[i].unwrap_or((udp[i].dwInDatagrams as u64, udp[i].dwOutDatagrams as u64));
         let row = |label: &'static str, a: u32, b: u32| (label, a as u64, b as u64);
         self.protocols = vec![
             (
-                "IP — recebimento",
+                "IP — Recebimento",
                 vec![
                     row("Datagramas recebidos", ip[0].dwInReceives, ip[1].dwInReceives),
                     row("Entregues aos protocolos", ip[0].dwInDelivers, ip[1].dwInDelivers),
@@ -416,7 +511,7 @@ impl Network {
                 ],
             ),
             (
-                "IP — envio",
+                "IP — Envio",
                 vec![
                     row("Datagramas pedidos para envio", ip[0].dwOutRequests, ip[1].dwOutRequests),
                     row("Encaminhados", ip[0].dwForwDatagrams, ip[1].dwForwDatagrams),
@@ -441,9 +536,9 @@ impl Network {
                     row("Conexões aceitas (passivas)", tcp[0].dwPassiveOpens, tcp[1].dwPassiveOpens),
                     row("Tentativas que falharam", tcp[0].dwAttemptFails, tcp[1].dwAttemptFails),
                     row("Conexões reiniciadas", tcp[0].dwEstabResets, tcp[1].dwEstabResets),
-                    row("Segmentos recebidos", tcp[0].dwInSegs, tcp[1].dwInSegs),
-                    row("Segmentos enviados", tcp[0].dwOutSegs, tcp[1].dwOutSegs),
-                    row("Segmentos retransmitidos", tcp[0].dwRetransSegs, tcp[1].dwRetransSegs),
+                    ("Segmentos recebidos", segments(0).0, segments(1).0),
+                    (SENT_SEGMENTS, segments(0).1, segments(1).1),
+                    row(REPEATED_SEGMENTS, tcp[0].dwRetransSegs, tcp[1].dwRetransSegs),
                     row("Segmentos com erro", tcp[0].dwInErrs, tcp[1].dwInErrs),
                     row("Reinícios enviados (RST)", tcp[0].dwOutRsts, tcp[1].dwOutRsts),
                     row("Conexões na tabela", tcp[0].dwNumConns, tcp[1].dwNumConns),
@@ -454,15 +549,15 @@ impl Network {
             (
                 "UDP",
                 vec![
-                    row("Datagramas recebidos", udp[0].dwInDatagrams, udp[1].dwInDatagrams),
-                    row("Datagramas enviados", udp[0].dwOutDatagrams, udp[1].dwOutDatagrams),
+                    ("Datagramas recebidos", datagrams(0).0, datagrams(1).0),
+                    ("Datagramas enviados", datagrams(0).1, datagrams(1).1),
                     row("Recebidos sem porta aberta", udp[0].dwNoPorts, udp[1].dwNoPorts),
                     row("Recebidos com erro", udp[0].dwInErrors, udp[1].dwInErrors),
                     row("Portas em escuta", udp[0].dwNumAddrs, udp[1].dwNumAddrs),
                 ],
             ),
-            ("ICMP — recebimento", messages([&icmp[0].icmpInStats, &icmp[1].icmpInStats])),
-            ("ICMP — envio", messages([&icmp[0].icmpOutStats, &icmp[1].icmpOutStats])),
+            ("ICMP — Recebimento", messages([&icmp[0].icmpInStats, &icmp[1].icmpInStats])),
+            ("ICMP — Envio", messages([&icmp[0].icmpOutStats, &icmp[1].icmpOutStats])),
         ];
     }
 
@@ -526,5 +621,29 @@ impl Network {
         for adapter in &mut self.adapters {
             adapter.addresses = found.remove(&adapter.luid).unwrap_or_default();
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn o_sentido_mais_cheio() {
+        // Uma ADSL: 100 Mbit/s para receber e 10 para enviar. 1 MB/s de envio a enche mais do que 2 de recebimento.
+        assert_eq!(busiest((2e6, 1e6), (10_000_000, 100_000_000)), Some((80.0, false)));
+        assert_eq!(busiest((2e6, 0.0), (10_000_000, 100_000_000)), Some((16.0, true)));
+        assert_eq!(busiest((1.0, 1.0), (0, 0)), None);
+        assert_eq!(busiest((1e6, 1e6), (0, 80_000_000)), Some((10.0, true)));
+    }
+
+    #[test]
+    fn o_nome_e_o_endereco_se_renovam() {
+        let units: Vec<u16> = "Ethernet 2\0lixo".encode_utf16().collect();
+        let mut name = "Ethernet".to_string();
+        renew(&mut name, &units);
+        assert_eq!(name, "Ethernet 2");
+        assert_eq!(mac_text(&[0, 0x1A, 0xFF]), "00-1A-FF");
+        assert!(same_mac("00-1A-FF", &[0, 0x1A, 0xFF]) && same_mac("", &[]) && !same_mac("", &[0]) && !same_mac("00-1A-FE", &[0, 0x1A, 0xFF]));
     }
 }

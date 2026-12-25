@@ -43,6 +43,8 @@ use crate::sections::{Data, Key, Row, expand, reg_list, reg_text};
 
 /// O argumento que faz o executável rodar só a consulta ao Direct3D.
 pub const PROBE_FLAG: &str = "--gpu-probe";
+/// Ao lado do anterior: perguntar também aos monitores.
+pub const MONITORS_FLAG: &str = "--monitors";
 
 // --- Utilidades ---------------------------------------------------------------------
 
@@ -316,9 +318,11 @@ struct Static {
 struct State {
     data: Option<Arc<Static>>,
     loading: bool,
+    /// Pediram de novo enquanto lia: o que chegar já nasce velho.
+    again: bool,
 }
 
-static STATE: Mutex<State> = Mutex::new(State { data: None, loading: false });
+static STATE: Mutex<State> = Mutex::new(State { data: None, loading: false, again: false });
 
 fn state() -> std::sync::MutexGuard<'static, State> {
     STATE.lock().unwrap_or_else(|poison| poison.into_inner())
@@ -328,7 +332,9 @@ fn state() -> std::sync::MutexGuard<'static, State> {
 /// (F5, ou depois de trocar de driver).
 pub fn invalidate() {
     let mut state = state();
-    if !state.loading {
+    if state.loading {
+        state.again = true;
+    } else {
         state.data = None;
     }
 }
@@ -423,7 +429,9 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
     if a.software {
         notes.insert(0, "desenho por software, na CPU");
     }
-    info.push(line("Função", roles.join(", "), notes.join(", ")));
+    if !(roles.is_empty() && notes.is_empty()) {
+        info.push(line("Função", roles.join(", "), notes.join(", ")));
+    }
 
     let mut count = D3DKMT_PHYSICAL_ADAPTER_COUNT::default();
     if k.query(KMTQAITYPE_PHYSICALADAPTERCOUNT, &mut count) && count.Count > 0 {
@@ -521,6 +529,7 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
         if !inf.is_empty() {
             let path = format!("{}\\INF\\{inf}", std::env::var("SystemRoot").unwrap_or_default());
             info.push(file_line("Arquivo INF", inf, class.text("InfSection"), &path));
+            info.extend(signature(&path));
         }
     }
     let mut caps = 0u32;
@@ -608,14 +617,25 @@ fn chip_lines(chip: &crate::gpuchips::Chip) -> Vec<Line> {
         let density = if chip.area > 0 { format!("{:.1} milhões por mm²", chip.transistors as f64 / chip.area as f64).replace('.', ",") } else { String::new() };
         out.push(line("Transistores", format!("{} milhões", thousands(chip.transistors as u64)), density));
     }
-    out.push(line("Ano de lançamento", chip.year.to_string(), "da primeira placa com este chip"));
+    if chip.year > 0 {
+        out.push(line("Ano de lançamento", chip.year.to_string(), "da primeira placa com este chip"));
+    }
     out
 }
 
-/// Quantas vezes o Windows registrou a placa travada, e a última: os relatórios
-/// que ele guarda quando reinicia o driver de vídeo.
-fn resets() -> Option<Line> {
-    let folder = format!("{}\\LiveKernelReports\\WATCHDOG", std::env::var("SystemRoot").ok()?);
+/// Quantas vezes o Windows reiniciou um driver de vídeo que travou, pelo registro de
+/// eventos, e os relatórios que ele guardou. Os relatórios sozinhos não contam: o Windows 7
+/// não os faz, e a limpeza de disco os apaga.
+fn resets() -> Vec<Line> {
+    let mut out = Vec::new();
+    let since = crate::eventlog::since("System");
+    if !since.is_empty()
+        && let Some(events) = crate::eventlog::query("System", "*[System[Provider[@Name='Display'] and (EventID=4101)]]", 1000)
+    {
+        out.push(hangs(&events, &since));
+    }
+    let Ok(root) = std::env::var("SystemRoot") else { return out };
+    let folder = format!("{root}\\LiveKernelReports\\WATCHDOG");
     let mut times: Vec<std::time::SystemTime> = std::fs::read_dir(&folder)
         .into_iter()
         .flatten()
@@ -624,12 +644,110 @@ fn resets() -> Option<Line> {
         .filter_map(|entry| entry.metadata().ok()?.modified().ok())
         .collect();
     times.sort();
-    let last = times.last().and_then(|at| at.duration_since(std::time::UNIX_EPOCH).ok()).map(|since| crate::process::local_time((since.as_secs() as i64 + 11_644_473_600) * 10_000_000));
-    let detail = last.map_or("nenhum relatório guardado pelo Windows".to_string(), |at| format!("o último em {at}; relatórios em {folder}"));
-    Some(line("Travamentos da GPU registrados", times.len().to_string(), detail))
+    if let Some(last) = times.last().and_then(|at| at.duration_since(std::time::UNIX_EPOCH).ok()) {
+        let at = crate::process::local_time((last.as_secs() as i64 + 11_644_473_600) * 10_000_000);
+        out.push(line("Relatórios de travamento guardados", times.len().to_string(), format!("o último em {at}; em {folder}")));
+    }
+    out
+}
+
+/// Os travamentos anotados, por driver: num notebook de duas placas, qual delas.
+fn hangs(events: &[crate::eventlog::Event], since: &str) -> Line {
+    const NAME: &str = "Travamentos da GPU registrados";
+    let Some(last) = events.iter().max_by_key(|event| event.time) else { return line(NAME, "Nenhum", format!("o registro do Windows vem desde {since}")) };
+    let mut drivers: Vec<(&str, usize)> = Vec::new();
+    for event in events {
+        let name = event.data.first().map_or("", |(_, value)| value.trim());
+        match drivers.iter_mut().find(|(known, _)| *known == name) {
+            Some((_, count)) => *count += 1,
+            None => drivers.push((name, 1)),
+        }
+    }
+    let list: Vec<String> = drivers.iter().filter(|(name, _)| !name.is_empty()).map(|(name, count)| if drivers.len() > 1 { format!("{name}: {count}") } else { name.to_string() }).collect();
+    let about = format!("o driver parou de responder e o Windows o reiniciou; o último em {}; o registro vem desde {since}", last.when());
+    line(NAME, events.len().to_string(), if list.is_empty() { about } else { format!("{} · {about}", list.join(", ")) })
+}
+
+/// Quem assinou o driver: a Microsoft, depois dos testes dela, ou só o fabricante. Pelo
+/// catálogo do arquivo INF, sem percorrer os drivers do computador inteiro.
+fn signature(inf: &str) -> Option<Line> {
+    use windows::Win32::Devices::DeviceAndDriverInstallation::{SP_INF_SIGNER_INFO_V2_W, SetupVerifyInfFileW};
+    use windows::Win32::Foundation::GetLastError;
+    use windows::core::PCWSTR;
+    // O fabricante assinou, e o Windows confia nele ou não: sem o certificado da Microsoft.
+    const TRUSTED: u32 = 0xE000_0241;
+    const NOT_ESTABLISHED: u32 = 0xE000_0242;
+    let path: Vec<u16> = inf.encode_utf16().chain([0]).collect();
+    let mut info = SP_INF_SIGNER_INFO_V2_W { cbSize: size_of::<SP_INF_SIGNER_INFO_V2_W>() as u32, ..Default::default() };
+    let code = if unsafe { SetupVerifyInfFileW(PCWSTR(path.as_ptr()), None, &mut info) }.as_bool() { 0 } else { unsafe { GetLastError() }.0 };
+    // Em 32 bits a estrutura é compactada: o nome sai dela por cópia.
+    let name = info.DigitalSigner;
+    let signer = wtext(&name);
+    let value = match code {
+        0 if signer.is_empty() => return None,
+        0 if signer.starts_with("Microsoft Windows") => "Da Microsoft",
+        0 | TRUSTED => "Do fabricante",
+        NOT_ESTABLISHED => "Do fabricante, sem confiança do Windows",
+        // Sem catálogo ou com o arquivo trocado; outro erro não diz nada do driver.
+        0xE000_022F | 0xE000_023F | 0xE000_024B | 0x800B_0100 | 0x8009_6010 => "Sem assinatura válida",
+        _ => return None,
+    };
+    Some(line("Assinatura do driver", value, signer))
 }
 
 const PREFERENCES: &str = "Preferência de GPU por programa — Configurações ▸ Sistema ▸ Tela ▸ Elementos gráficos";
+
+/// A cor avançada de um monitor. O gerenciamento de cor do Windows 11 também a liga, sem
+/// que a tela esteja em HDR.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Color {
+    On,
+    /// Cores certas numa tela comum.
+    Managed,
+    /// Pedida nas Configurações, e não valendo.
+    Waiting,
+    Off,
+    /// O Windows não deixa.
+    Blocked,
+    Unsupported,
+}
+
+impl Color {
+    fn text(self) -> &'static str {
+        match self {
+            Color::On => "Ligada",
+            Color::Managed => "Gerenciamento de cor (SDR)",
+            Color::Waiting | Color::Off => "Suportada, desligada",
+            Color::Blocked => "Impedida pelo Windows",
+            Color::Unsupported => "Não suportada",
+        }
+    }
+
+    fn about(self) -> &'static str {
+        match self {
+            Color::Managed => "o Windows acerta as cores, e a tela não está em HDR",
+            Color::Waiting => "está ligada nas Configurações, mas sem efeito agora",
+            _ => "",
+        }
+    }
+}
+
+/// `first`: suportada (bit 0), ligada (1), só com mais cores (2), impedida (3). `second`, do
+/// Windows 11 24H2: os bits novos e o modo de agora (0 = SDR, 1 = mais cores, 2 = HDR).
+fn color_state(first: u32, second: Option<(u32, u32)>) -> Color {
+    let bit = |flags: u32, at: u32| flags >> at & 1 != 0;
+    match second {
+        Some((_, 2)) => Color::On,
+        Some((_, 1)) => Color::Managed,
+        Some((flags, 0)) if !bit(flags, 4) => Color::Unsupported,
+        Some((flags, 0)) if bit(flags, 3) => Color::Blocked,
+        Some((flags, 0)) => if bit(flags, 5) { Color::Waiting } else { Color::Off },
+        _ if bit(first, 1) => if bit(first, 2) { Color::Managed } else { Color::On },
+        _ if bit(first, 3) => Color::Blocked,
+        _ if bit(first, 0) => Color::Off,
+        _ => Color::Unsupported,
+    }
+}
 
 /// O que o sistema tem de DirectX, Vulkan, OpenCL e OpenGL, e as preferências.
 fn read_system(probe: Vec<(String, Line)>) -> Vec<(String, Line)> {
@@ -664,8 +782,12 @@ fn read_system(probe: Vec<(String, Line)>) -> Vec<(String, Line)> {
         _ => "Reinicia o driver (padrão)".to_string(),
     };
     add(DIRECTX, line("Recuperação de travamento da GPU (TDR)", tdr, format!("espera de {} s antes de agir", if delay.is_empty() { "2".to_string() } else { delay })));
-    if let Some(l) = resets() {
+    for l in resets() {
         add(DIRECTX, l);
+    }
+    // Ajuste de quem tentou curar tela piscando, e que costuma ficar esquecido.
+    if reg_value(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows\\Dwm", "OverlayTestMode") == "5" {
+        add(DIRECTX, line("Planos de sobreposição (MPO)", "Desligados no registro", "OverlayTestMode = 5: jogos em janela e vídeos passam a gastar mais"));
     }
     let user = settings_map(&reg_value(HKEY_CURRENT_USER, "Software\\Microsoft\\DirectX\\UserGpuPreferences", "DirectXUserGlobalSettings"));
     let choice = |key: &str| match user.get(key).map(String::as_str) {
@@ -732,11 +854,13 @@ fn read_system(probe: Vec<(String, Line)>) -> Vec<(String, Line)> {
             }
         }
     }
-    // As camadas implícitas que cada usuário instala (sobreposições de jogos, gravadores…).
-    if let Some(key) = Key::open(HKEY_CURRENT_USER, "SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers", KEY_WOW64_64KEY) {
-        for (path, _, _) in key.values() {
+    // As camadas que cada usuário instala (sobreposições de jogos, gravadores…).
+    for (folder, label) in [("ImplicitLayers", "Camada implícita (usuário)"), ("ExplicitLayers", "Camada explícita (usuário)")] {
+        let Some(key) = Key::open(HKEY_CURRENT_USER, &format!("SOFTWARE\\Khronos\\Vulkan\\{folder}"), KEY_WOW64_64KEY) else { continue };
+        for (path, kind, data) in key.values() {
+            let state = if kind != 4 || data.first().copied().unwrap_or(0) == 0 { "" } else { " (desligada)" };
             let text = std::fs::read_to_string(&path).unwrap_or_default();
-            add(VULKAN, file_line(format!("Camada implícita (usuário): {}", json_field(&text, "name")), json_field(&text, "description"), path.clone(), &path));
+            add(VULKAN, file_line(format!("{label}: {}{state}", json_field(&text, "name")), json_field(&text, "description"), path.clone(), &path));
         }
     }
 
@@ -824,7 +948,7 @@ fn run_probe() -> Result<String, String> {
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     let exe = std::env::current_exe().map_err(|error| error.to_string())?;
     let mut child = std::process::Command::new(exe)
-        .arg(PROBE_FLAG)
+        .args([PROBE_FLAG].into_iter().chain(ask_monitors().then_some(MONITORS_FLAG)))
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::null())
@@ -930,6 +1054,8 @@ pub struct GpuLive {
     /// dos fabricantes.
     pub vendor_id: u32,
     pub bus: Option<u32>,
+    /// O lugar inteiro dela no PCI: barramento, dispositivo e função.
+    place: Option<[u32; 3]>,
     /// O que a biblioteca do fabricante diz dela (NVAPI, ADL, IGCL).
     pub vendor: Option<crate::gpuvendor::Sensors>,
     /// Quando a placa foi vista, e quando a biblioteca respondeu pela última vez.
@@ -1006,7 +1132,8 @@ impl GpuLive {
         let mut ids = D3DKMT_QUERY_DEVICE_IDS::default();
         let vendor_id = if k.query(KMTQAITYPE_PHYSICALADAPTERDEVICEIDS, &mut ids) { ids.DeviceIds.VendorID } else { 0 };
         let mut address = D3DKMT_ADAPTERADDRESS::default();
-        let bus = (k.query(KMTQAITYPE_ADAPTERADDRESS, &mut address) && address.BusNumber != u32::MAX).then_some(address.BusNumber);
+        let place = (k.query(KMTQAITYPE_ADAPTERADDRESS, &mut address) && address.BusNumber != u32::MAX).then_some([address.BusNumber, address.DeviceNumber, address.FunctionNumber]);
+        let bus = place.map(|[bus, ..]| bus);
         let mut engines: Vec<EngineGroup> = Vec::new();
         let mut nodes = Vec::new();
         for ordinal in 0..info.NodeCount.min(64) {
@@ -1059,6 +1186,7 @@ impl GpuLive {
             integrated: false,
             vendor_id,
             bus,
+            place,
             vendor: None,
             born: Instant::now(),
             asked: None,
@@ -1263,6 +1391,20 @@ pub struct Meter {
 // --- Sensores pelas bibliotecas dos fabricantes ------------------------------------------
 
 static VENDOR_SENSORS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+/// Perguntar aos próprios monitores, pelo cabo (desligado por padrão, e com aviso).
+pub const MONITORS_KEY: &str = "gpu.monitors";
+static ASK_MONITORS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn ask_monitors() -> bool {
+    ASK_MONITORS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+pub fn set_ask_monitors(on: bool) {
+    if ASK_MONITORS.swap(on, std::sync::atomic::Ordering::Relaxed) != on {
+        invalidate();
+    }
+}
+
 /// Ler os sensores pelas bibliotecas dos fabricantes (ligado por padrão).
 pub const VENDOR_KEY: &str = "gpu.vendor";
 
@@ -1410,6 +1552,8 @@ impl Meter {
             .collect();
         let readings = self.vendors.read(&read);
         let present: Vec<u32> = self.adapters.iter().map(|a| a.vendor_id).collect();
+        // O que a biblioteca da NVIDIA não conta e o driver de leitura direta alcança: só das acordadas.
+        crate::kernel::watch_cards(self.adapters.iter().filter(|a| a.vendor_id == crate::gpuvendor::NVIDIA && !a.asleep && a.asked.is_some()).filter_map(|a| a.place).collect());
         for i in 0..self.adapters.len() {
             let same_vendor = present.iter().filter(|v| **v == present[i]).count();
             let adapter = &mut self.adapters[i];
@@ -1429,6 +1573,11 @@ impl Meter {
             {
                 // Entre uma pergunta e outra, a do núcleo vem do Windows: é a mesma.
                 *core = adapter.temperature;
+            }
+            if let (false, Some(place), Some(sensors)) = (adapter.asleep, adapter.place, adapter.vendor.as_mut())
+                && let Some((hottest, chips)) = crate::kernel::card_heat(place)
+            {
+                sensors.add_heat(hottest, &chips);
             }
             if let Some(sensors) = adapter.vendor.as_ref().filter(|_| !adapter.asleep) {
                 if adapter.temperature <= 0.0 {
@@ -1639,7 +1788,7 @@ pub fn section(m: &Metrics) -> Data {
             std::thread::spawn(|| {
                 let data = Arc::new(gather());
                 let mut shared = crate::gpu::state();
-                shared.data = Some(data);
+                shared.data = (!std::mem::take(&mut shared.again)).then_some(data);
                 shared.loading = false;
             });
         }
@@ -1722,23 +1871,27 @@ pub fn row_pid(key: &str) -> u32 {
 /// Ponto de entrada do processo auxiliar: escreve uma linha por dado, com os
 /// campos separados por tabulação ("N" nome da placa, "R" linha de uma
 /// placa, "S" linha do sistema, "U" placa com memória unificada, "E" erro).
-pub fn probe_main() {
+/// `ask_monitors`: perguntar também aos próprios monitores.
+pub fn probe_main(ask_monitors: bool) {
     use std::io::Write;
-    let mut cards = Vec::new();
+    let (mut cards, mut screens) = (Vec::new(), Vec::new());
     // Em partes, cada uma já escrita: um driver que trave ou caia no Vulkan ou no
-    // OpenCL não leva o que o Direct3D contou.
-    for part in 0..2 {
+    // OpenCL não leva o que o Direct3D contou. Os monitores por último: um que não responda
+    // pelo cabo pode demorar.
+    for part in 0..3 {
         let mut lines: Vec<String> = Vec::new();
         let mut emit = |fields: &[&str]| {
             let clean: Vec<String> = fields.iter().map(|f| f.replace(['\t', '\r', '\n'], " ")).collect();
             lines.push(clean.join("\t"));
         };
-        if part == 0 {
-            if let Err(error) = unsafe { probe::run(&mut emit, &mut cards) } {
-                emit(&["E", &error]);
+        match part {
+            0 => {
+                if let Err(error) = unsafe { probe::run(&mut emit, &mut cards, &mut screens) } {
+                    emit(&["E", &error]);
+                }
             }
-        } else {
-            unsafe { crate::gpuapis::run(&cards, &mut emit) };
+            1 => unsafe { crate::gpuapis::run(&cards, &mut emit) },
+            _ => crate::monitors::run(&screens, ask_monitors, &mut emit),
         }
         let mut out = std::io::stdout().lock();
         for text in lines {
@@ -1756,16 +1909,16 @@ mod probe {
         DISPLAYCONFIG_DEVICE_INFO_GET_ADVANCED_COLOR_INFO, DISPLAYCONFIG_DEVICE_INFO_GET_SDR_WHITE_LEVEL, DISPLAYCONFIG_SDR_WHITE_LEVEL, DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME, DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME,
         DISPLAYCONFIG_DEVICE_INFO_HEADER, DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO, DISPLAYCONFIG_MODE_INFO, DISPLAYCONFIG_PATH_INFO,
         DISPLAYCONFIG_SOURCE_DEVICE_NAME, DISPLAYCONFIG_TARGET_DEVICE_NAME, DisplayConfigGetDeviceInfo, GetDisplayConfigBufferSizes,
-        QDC_ONLY_ACTIVE_PATHS, QueryDisplayConfig,
+        QDC_ALL_PATHS, QDC_ONLY_ACTIVE_PATHS, QueryDisplayConfig, DISPLAYCONFIG_DEVICE_INFO_TYPE,
     };
     use windows::Win32::Foundation::HMODULE;
     use windows::Win32::Graphics::Direct3D::D3D_FEATURE_LEVEL;
     use windows::Win32::Graphics::Direct3D11::*;
     use windows::Win32::Graphics::Direct3D12::*;
-    use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT, DXGI_FORMAT_AYUV, DXGI_FORMAT_NV12, DXGI_FORMAT_P010, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_MODE_DESC};
+    use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT, DXGI_FORMAT_AYUV, DXGI_FORMAT_P016, DXGI_FORMAT_Y210, DXGI_FORMAT_Y216, DXGI_FORMAT_Y410, DXGI_FORMAT_Y416, DXGI_FORMAT_YUY2, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_R10G10B10A2_UNORM, DXGI_FORMAT_R16G16B16A16_FLOAT, DXGI_FORMAT_NV12, DXGI_FORMAT_P010, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_MODE_DESC};
     use windows::Win32::Graphics::Dxgi::{
         DXGI_ENUM_MODES, DXGI_FEATURE_PRESENT_ALLOW_TEARING, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, DXGI_GPU_PREFERENCE_MINIMUM_POWER,
-        IDXGIAdapter1, IDXGIAdapter4, IDXGIDevice, IDXGIFactory1, IDXGIFactory5, IDXGIFactory6, IDXGIOutput6,
+        IDXGIAdapter1, IDXGIAdapter4, IDXGIDevice, IDXGIFactory1, IDXGIFactory5, IDXGIFactory6, IDXGIOutput, IDXGIOutput3, IDXGIOutput6,
     };
     use windows::Win32::Graphics::Gdi::{DEVMODEW, ENUM_CURRENT_SETTINGS, EnumDisplaySettingsW};
     use windows::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
@@ -1802,13 +1955,36 @@ mod probe {
         unsafe { device.CheckFeatureSupport(kind, &mut data as *mut T as *mut c_void, size_of::<T>() as u32) }.ok().map(|_| data)
     }
 
+    /// O tipo de cabo, ou de tela sem cabo.
+    fn connection(technology: i32) -> &'static str {
+        match technology {
+            0 => "VGA",
+            1 => "S-Video",
+            2 => "Vídeo composto",
+            3 => "Vídeo componente",
+            4 => "DVI",
+            5 => "HDMI",
+            6 => "LVDS",
+            10 => "DisplayPort",
+            11 => "DisplayPort interno",
+            12 | 13 => "UDI",
+            14 => "Adaptador de TV",
+            15 => "Miracast (sem fio)",
+            16 => "Indireto (cabo, USB)",
+            17 => "Indireto (virtual)",
+            18 => "DisplayPort por USB-C",
+            -2147483648 => "Tela interna",
+            _ => "Outra",
+        }
+    }
+
     /// Um monitor ativo, pelo que o Windows e o próprio monitor dizem dele.
     #[derive(Clone, Default)]
     struct Monitor {
         name: String,
         connection: &'static str,
-        /// HDR suportado, ligado, e bits por canal.
-        hdr: Option<(bool, bool, u32)>,
+        /// O estado da cor avançada, e bits por canal.
+        hdr: Option<(super::Color, u32)>,
         /// RGB ou YCbCr no cabo.
         encoding: &'static str,
         /// Quadros por segundo exatos.
@@ -1816,6 +1992,59 @@ mod probe {
         /// O brilho do branco comum com o HDR ligado, em nits.
         white: Option<f32>,
         edid: Option<Edid>,
+        /// O caminho do monitor no Windows.
+        path: String,
+    }
+
+    /// A resposta do Windows 11 24H2, que diz em que modo a tela está; a `windows` não a traz.
+    #[repr(C)]
+    struct ColorInfo2 {
+        header: DISPLAYCONFIG_DEVICE_INFO_HEADER,
+        flags: u32,
+        encoding: u32,
+        bits: u32,
+        mode: u32,
+    }
+
+    /// Os monitores ligados ao cabo que o Windows não está usando: a placa e a ficha.
+    unsafe fn unused() -> Vec<(u64, Monitor)> {
+        let mut out: Vec<(u64, Monitor)> = Vec::new();
+        unsafe {
+            let (mut paths, mut modes) = (0u32, 0u32);
+            if GetDisplayConfigBufferSizes(QDC_ALL_PATHS, &mut paths, &mut modes).is_err() {
+                return out;
+            }
+            let mut path_list = vec![DISPLAYCONFIG_PATH_INFO::default(); paths as usize];
+            let mut mode_list = vec![DISPLAYCONFIG_MODE_INFO::default(); modes as usize];
+            if QueryDisplayConfig(QDC_ALL_PATHS, &mut paths, path_list.as_mut_ptr(), &mut modes, mode_list.as_mut_ptr(), None).is_err() {
+                return out;
+            }
+            path_list.truncate(paths as usize);
+            // A lista traz cada par possível de saída e monitor; vale um por monitor.
+            let id = |path: &DISPLAYCONFIG_PATH_INFO| (luid_key(path.targetInfo.adapterId), path.targetInfo.id);
+            let active: Vec<(u64, u32)> = path_list.iter().filter(|path| path.flags & 1 != 0).map(id).collect();
+            let mut seen = active;
+            for path in path_list.iter().filter(|path| path.targetInfo.targetAvailable.as_bool()) {
+                if seen.contains(&id(path)) {
+                    continue;
+                }
+                seen.push(id(path));
+                let mut target = DISPLAYCONFIG_TARGET_DEVICE_NAME {
+                    header: DISPLAYCONFIG_DEVICE_INFO_HEADER {
+                        r#type: DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME,
+                        size: size_of::<DISPLAYCONFIG_TARGET_DEVICE_NAME>() as u32,
+                        adapterId: path.targetInfo.adapterId,
+                        id: path.targetInfo.id,
+                    },
+                    ..Default::default()
+                };
+                let device = if DisplayConfigGetDeviceInfo(&mut target.header) == 0 { wtext(&target.monitorDevicePath) } else { String::new() };
+                if !device.is_empty() {
+                    out.push((id(path).0, Monitor { name: wtext(&target.monitorFriendlyDeviceName), connection: connection(path.targetInfo.outputTechnology.0), edid: edid_of(&device), path: device, ..Default::default() }));
+                }
+            }
+        }
+        out
     }
 
     /// Os monitores ativos, pelo nome GDI ("\\\\.\\DISPLAY1").
@@ -1846,32 +2075,21 @@ mod probe {
                     ..Default::default()
                 };
                 let named = DisplayConfigGetDeviceInfo(&mut target.header) == 0;
-                let connection = match path.targetInfo.outputTechnology.0 {
-                    0 => "VGA",
-                    1 => "S-Video",
-                    2 => "Vídeo composto",
-                    3 => "Vídeo componente",
-                    4 => "DVI",
-                    5 => "HDMI",
-                    6 => "LVDS",
-                    10 => "DisplayPort",
-                    11 => "DisplayPort interno",
-                    12 | 13 => "UDI",
-                    14 => "Adaptador de TV",
-                    15 => "Miracast (sem fio)",
-                    16 => "Indireto (cabo, USB)",
-                    17 => "Indireto (virtual)",
-                    18 => "DisplayPort por USB-C",
-                    -2147483648 => "Tela interna",
-                    _ => "Outra",
-                };
+                let connection = connection(path.targetInfo.outputTechnology.0);
                 let mut color = DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO {
                     header: header(DISPLAYCONFIG_DEVICE_INFO_GET_ADVANCED_COLOR_INFO, size_of::<DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO>(), path.targetInfo.adapterId, path.targetInfo.id),
                     ..Default::default()
                 };
                 let hdr = (DisplayConfigGetDeviceInfo(&mut color.header) == 0).then(|| {
-                    let bits = color.Anonymous.value;
-                    (bits & 1 != 0, bits & 2 != 0, color.bitsPerColorChannel)
+                    let mut newer = ColorInfo2 {
+                        header: header(DISPLAYCONFIG_DEVICE_INFO_TYPE(15), size_of::<ColorInfo2>(), path.targetInfo.adapterId, path.targetInfo.id),
+                        flags: 0,
+                        encoding: 0,
+                        bits: 0,
+                        mode: 0,
+                    };
+                    let newer = (DisplayConfigGetDeviceInfo(&mut newer.header) == 0).then_some((newer.flags, newer.mode));
+                    (super::color_state(color.Anonymous.value, newer), color.bitsPerColorChannel)
                 });
                 let name = if named { wtext(&target.monitorFriendlyDeviceName) } else { String::new() };
                 let encoding = match (hdr.is_some(), color.colorEncoding.0) {
@@ -1889,11 +2107,31 @@ mod probe {
                 let white = (DisplayConfigGetDeviceInfo(&mut level.header) == 0 && level.SDRWhiteLevel > 0).then(|| level.SDRWhiteLevel as f32 * 80.0 / 1000.0);
                 let rate = path.targetInfo.refreshRate;
                 let hz = if rate.Denominator > 0 { rate.Numerator as f64 / rate.Denominator as f64 } else { 0.0 };
-                let edid = named.then(|| edid_of(&wtext(&target.monitorDevicePath))).flatten();
-                out.insert(wtext(&source.viewGdiDeviceName), Monitor { name, connection, hdr, encoding, hz, white, edid });
+                let device = if named { wtext(&target.monitorDevicePath) } else { String::new() };
+                let edid = edid_of(&device);
+                out.insert(wtext(&source.viewGdiDeviceName), Monitor { name, connection, hdr, encoding, hz, white, edid, path: device });
             }
         }
         out
+    }
+
+    /// Os formatos que a saída mostra num plano próprio, sem passar pela composição: `None`
+    /// se este Windows não sabe responder.
+    unsafe fn overlays(output: &IDXGIOutput, device: &ID3D11Device) -> Option<(String, &'static str)> {
+        let output3 = output.cast::<IDXGIOutput3>().ok()?;
+        // Tela cheia ou janela de vídeo (NV12 e P010), área de trabalho e HDR.
+        let formats = [(DXGI_FORMAT_NV12, "NV12"), (DXGI_FORMAT_P010, "P010"), (DXGI_FORMAT_B8G8R8A8_UNORM, "BGRA8"), (DXGI_FORMAT_R10G10B10A2_UNORM, "RGB10A2"), (DXGI_FORMAT_R16G16B16A16_FLOAT, "RGBA16F")];
+        let (mut names, mut scales, mut answered) = (Vec::new(), true, false);
+        for (format, name) in formats {
+            let Ok(flags) = (unsafe { output3.CheckOverlaySupport(format, device) }) else { continue };
+            answered = true;
+            // Bit 0: direto; bit 1: com ampliação.
+            if flags & 3 != 0 {
+                scales &= flags & 2 != 0;
+                names.push(name);
+            }
+        }
+        answered.then(|| if names.is_empty() { ("Não".to_string(), "") } else { (names.join(", "), if scales { "todos com ampliação" } else { "" }) })
     }
 
     /// A ficha que o monitor entregou, da cópia que o Windows guarda.
@@ -1935,11 +2173,46 @@ mod probe {
         }
         if let Some(sync) = edid.freesync {
             out.push(("Taxa variável do monitor", range(sync, "Hz"), "FreeSync".to_string()));
-        } else if let Some(sync) = edid.variable {
-            out.push(("Taxa variável do monitor", range(sync, "Hz"), "HDMI VRR".to_string()));
+        }
+        if let Some(sync) = edid.variable {
+            let kind = if edid.adaptive { "DisplayPort Adaptive-Sync" } else { "HDMI VRR" };
+            if edid.freesync.is_none() {
+                out.push(("Taxa variável do monitor", range(sync, "Hz"), kind.to_string()));
+            } else if edid.freesync != edid.variable {
+                out.push(("Taxa variável no outro modo", range(sync, "Hz"), kind.to_string()));
+            }
+        }
+        if !edid.modes.is_empty() {
+            let list: Vec<String> = edid.modes.iter().map(|(x, y, hz)| format!("{x} × {y} {} Hz", decimal(*hz, 0))).collect();
+            out.push(("Modos na ficha do monitor", edid.modes.len().to_string(), list.join(", ")));
+        }
+        if edid.tmds > 0 || edid.frl > 0 {
+            // Do HDMI antigo, três pares de dez bits por ponto.
+            let speed = if edid.frl > 0 { edid.frl as f64 } else { edid.tmds as f64 * 0.03 };
+            let mut about = Vec::new();
+            if edid.tmds > 0 {
+                about.push(format!("clock de até {} MHz", edid.tmds));
+            }
+            about.extend([(edid.compression, "compressão (DSC)"), (edid.low_latency, "baixa latência automática (ALLM)")].into_iter().filter(|(on, _)| *on).map(|(_, name)| name.to_string()));
+            out.push(("HDMI aceito pelo monitor", format!("até {} Gb/s", decimal(speed, if speed.fract() < 0.05 { 0 } else { 1 })), about.join("; ")));
         }
         if !edid.hdr.is_empty() {
             out.push(("HDR que o monitor aceita", edid.hdr.join(", "), String::new()));
+        }
+        if let [Some(most), whole, least] = edid.nits {
+            let mut about = Vec::new();
+            about.extend(whole.map(|nits| format!("quadro inteiro {} nits", decimal(nits, 0))));
+            about.extend(least.map(|nits| format!("mínimo {} nits", decimal(nits, 3))));
+            out.push(("Brilho com HDR, pelo monitor", format!("{} nits", decimal(most, 0)), about.join("; ")));
+        }
+        if let Some([common, cinema]) = edid.coverage() {
+            out.push(("Cobertura de cores", format!("{} % do sRGB, {} % do DCI-P3", decimal(common, 0), decimal(cinema, 0)), "pelas cores que o monitor diz ter, no diagrama CIE 1931".to_string()));
+        }
+        if !edid.gamuts.is_empty() {
+            out.push(("Espaços de cor que o monitor aceita", edid.gamuts.join(", "), String::new()));
+        }
+        if !edid.encodings.is_empty() {
+            out.push(("Cores pelo cabo, além do RGB", edid.encodings.join(", "), String::new()));
         }
         if edid.bits > 0 {
             out.push(("Cores do monitor", format!("{} bits por cor", edid.bits), String::new()));
@@ -1948,13 +2221,16 @@ mod probe {
             out.push(("Gama", decimal(gamma as f64, 2), String::new()));
         }
         if edid.extensions > 0 {
-            out.push(("Áudio pelo cabo de vídeo", yes_no(edid.audio).to_string(), String::new()));
+            out.push(("Áudio pelo cabo de vídeo", yes_no(edid.audio).to_string(), edid.sounds.join(", ")));
+        }
+        if !edid.speakers.is_empty() {
+            out.push(("Caixas de som do monitor", edid.speakers.clone(), String::new()));
         }
         out.push(("Ficha do monitor (EDID)", edid.version.clone(), if edid.digital { "entrada digital" } else { "entrada analógica" }.to_string()));
         out
     }
 
-    pub(super) unsafe fn run(emit: &mut dyn FnMut(&[&str]), cards: &mut Vec<crate::gpuapis::Card>) -> Result<(), String> {
+    pub(super) unsafe fn run(emit: &mut dyn FnMut(&[&str]), cards: &mut Vec<crate::gpuapis::Card>, screens: &mut Vec<crate::monitors::Screen>) -> Result<(), String> {
         unsafe {
             let dxgi = LoadLibraryW(w!("dxgi.dll")).map_err(|_| "o Windows não tem a dxgi.dll".to_string())?;
             let create: CreateFactory = std::mem::transmute(GetProcAddress(dxgi, s!("CreateDXGIFactory1")).ok_or("a dxgi.dll não tem CreateDXGIFactory1")?);
@@ -1981,6 +2257,7 @@ mod probe {
             };
             let (fast, saving) = (preferred(DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE), preferred(DXGI_GPU_PREFERENCE_MINIMUM_POWER));
             let displays = monitors();
+            let unused = unused();
 
             for index in 0..32 {
                 let Ok(adapter) = factory.EnumAdapters1(index) else { break };
@@ -2032,6 +2309,7 @@ mod probe {
                 }
 
                 // Monitores ligados a esta placa.
+                let mut outputs: Vec<(String, IDXGIOutput)> = Vec::new();
                 for output_index in 0..16 {
                     let Ok(output) = adapter.EnumOutputs(output_index) else { break };
                     let Ok(basic) = output.GetDesc() else { continue };
@@ -2039,12 +2317,14 @@ mod probe {
                     let known = displays.get(&device).cloned().unwrap_or_default();
                     let (connection, hdr) = (known.connection, known.hdr);
                     let model = if known.name.is_empty() { known.edid.as_ref().map_or(String::new(), |edid| edid.name.clone()) } else { known.name.clone() };
-                    let group = format!("monitor {} ({device})", output_index + 1);
+                    let group = format!("Monitor {} ({device})", output_index + 1);
                     macro_rules! monitor {
                         ($item:expr, $value:expr, $detail:expr $(,)?) => {
                             emit(&["R", &id, &group, $item, $value, $detail])
                         };
                     }
+                    screens.push(crate::monitors::Screen { card: id.clone(), group: group.clone(), monitor: basic.Monitor, path: known.path.clone() });
+                    outputs.push((group.clone(), output.clone()));
                     if !model.is_empty() {
                         monitor!("Modelo", &model, "");
                     }
@@ -2100,9 +2380,10 @@ mod probe {
                             monitor!("Composição por hardware", &if parts.is_empty() { "Não".to_string() } else { parts.join(", ") }, "planos de sobreposição: menos trabalho para o DWM");
                         }
                     }
-                    if let Some((supported, enabled, bits)) = hdr {
-                        monitor!("Cor avançada (HDR)", if enabled { "Ligada" } else if supported { "Suportada, desligada" } else { "Não suportada" }, &format!("{bits} bits por canal"));
-                        if let Some(white) = known.white.filter(|_| enabled) {
+                    if let Some((color, bits)) = hdr {
+                        let about = color.about();
+                        monitor!("Cor avançada (HDR)", color.text(), &if about.is_empty() { format!("{bits} bits por canal") } else { format!("{bits} bits por canal; {about}") });
+                        if let Some(white) = known.white.filter(|_| color == super::Color::On) {
                             monitor!("Brilho do conteúdo SDR", &format!("{white:.0} nits"), "com o HDR ligado");
                         }
                     }
@@ -2122,6 +2403,13 @@ mod probe {
                     for (item, value, detail) in known.edid.iter().flat_map(edid_lines) {
                         monitor!(item, &value, &detail);
                     }
+                }
+
+                for (_, idle) in unused.iter().filter(|(card, _)| *card == luid) {
+                    let sheet = idle.edid.as_ref();
+                    let name = Some(&idle.name).filter(|name| !name.is_empty()).or(sheet.map(|edid| &edid.name)).filter(|name| !name.is_empty()).cloned();
+                    let best = sheet.and_then(|edid| edid.native).map_or(String::new(), |(x, y, hz)| format!("{x} × {y}, {hz:.0} Hz"));
+                    row!("Monitores ligados ao cabo, fora de uso", &name.unwrap_or_else(|| "Monitor".to_string()), idle.connection, &best);
                 }
 
                 // Direct3D 12.
@@ -2167,6 +2455,11 @@ mod probe {
                             row!(D3D11, "Criação simultânea de recursos", yes_no(threading.DriverConcurrentCreates.as_bool()), "");
                         }
                         decoders(&device, &id, emit);
+                        for (group, output) in &outputs {
+                            if let Some((value, detail)) = overlays(output, &device) {
+                                row!(group, "Planos de sobreposição", &value, detail);
+                            }
+                        }
                     }
                 }
             }
@@ -2183,20 +2476,34 @@ mod probe {
 
     /// O que a placa decodifica sozinha, sem gastar o processador.
     unsafe fn decoders(device: &ID3D11Device, id: &str, emit: &mut dyn FnMut(&[&str])) {
-        let profiles: [(&str, GUID, DXGI_FORMAT); 13] = [
+        // Os que o cabeçalho antigo ainda não tinha.
+        const fn guid(value: u128) -> GUID {
+            GUID::from_u128(value)
+        }
+        let profiles: [(&str, GUID, DXGI_FORMAT); 23] = [
             ("MPEG-2", D3D11_DECODER_PROFILE_MPEG2_VLD, DXGI_FORMAT_NV12),
-            ("MPEG-2 e MPEG-1", GUID::from_u128(0x86695f12_340e_4f04_9fd3_9253dd327460), DXGI_FORMAT_NV12),
+            ("MPEG-2 / MPEG-1", GUID::from_u128(0x86695f12_340e_4f04_9fd3_9253dd327460), DXGI_FORMAT_NV12),
             ("MPEG-4 parte 2", D3D11_DECODER_PROFILE_MPEG4PT2_VLD_ADVSIMPLE_NOGMC, DXGI_FORMAT_NV12),
             ("VC-1", D3D11_DECODER_PROFILE_VC1_D2010, DXGI_FORMAT_NV12),
             ("H.264", D3D11_DECODER_PROFILE_H264_VLD_NOFGT, DXGI_FORMAT_NV12),
             ("HEVC (H.265)", D3D11_DECODER_PROFILE_HEVC_VLD_MAIN, DXGI_FORMAT_NV12),
             ("HEVC (H.265) de 10 bits", D3D11_DECODER_PROFILE_HEVC_VLD_MAIN10, DXGI_FORMAT_P010),
+            ("HEVC (H.265) de 12 bits", guid(0x1a72925f_0c2c_4f15_96fb_b17d1473603f), DXGI_FORMAT_P016),
+            ("HEVC (H.265) 4:2:2 de 10 bits", guid(0x0bac4fe5_1532_4429_a854_f84de04953db), DXGI_FORMAT_Y210),
+            ("HEVC (H.265) 4:2:2 de 12 bits", guid(0x55bcac81_f311_4093_a7d0_1cbc0b849bee), DXGI_FORMAT_Y216),
+            ("HEVC (H.265) 4:4:4", guid(0x4008018f_f537_4b36_98cf_61af8a2c1a33), DXGI_FORMAT_AYUV),
+            ("HEVC (H.265) 4:4:4 de 10 bits", guid(0x0dabeffa_4458_4602_bc03_0795659d617c), DXGI_FORMAT_Y410),
+            ("HEVC (H.265) 4:4:4 de 12 bits", guid(0x9798634d_fe9d_48e5_b4da_dbec45b3df01), DXGI_FORMAT_Y416),
             ("VP8", D3D11_DECODER_PROFILE_VP8_VLD, DXGI_FORMAT_NV12),
             ("VP9", D3D11_DECODER_PROFILE_VP9_VLD_PROFILE0, DXGI_FORMAT_NV12),
             ("VP9 de 10 bits", D3D11_DECODER_PROFILE_VP9_VLD_10BIT_PROFILE2, DXGI_FORMAT_P010),
             ("AV1", D3D11_DECODER_PROFILE_AV1_VLD_PROFILE0, DXGI_FORMAT_NV12),
             ("AV1 de 10 bits", D3D11_DECODER_PROFILE_AV1_VLD_PROFILE0, DXGI_FORMAT_P010),
             ("AV1 4:4:4", D3D11_DECODER_PROFILE_AV1_VLD_PROFILE1, DXGI_FORMAT_AYUV),
+            ("AV1 4:4:4 de 10 bits", D3D11_DECODER_PROFILE_AV1_VLD_PROFILE1, DXGI_FORMAT_Y410),
+            ("AV1 de 12 bits", D3D11_DECODER_PROFILE_AV1_VLD_12BIT_PROFILE2_420, DXGI_FORMAT_P016),
+            ("Motion JPEG", guid(0x725cb506_0c29_43c4_9440_8e9397903a04), DXGI_FORMAT_NV12),
+            ("Motion JPEG 4:2:2", guid(0x5b77b9cd_1a35_4c30_9fd8_ef4b60c035dd), DXGI_FORMAT_YUY2),
         ];
         let Ok(video) = device.cast::<ID3D11VideoDevice>() else { return };
         unsafe {
@@ -2223,6 +2530,16 @@ mod probe {
         struct Codec {
             node: u32,
             codec: i32,
+            supported: i32,
+        }
+        /// O formato que entra, com o perfil pedido (um número, por ponteiro).
+        #[repr(C)]
+        struct Input {
+            node: u32,
+            codec: i32,
+            profile_size: u32,
+            profile: *mut i32,
+            format: DXGI_FORMAT,
             supported: i32,
         }
         #[repr(C)]
@@ -2264,6 +2581,19 @@ mod probe {
                     if ask(36, &mut size as *mut _ as *mut c_void, size_of::<Resolution>()) && size.supported != 0 && size.max[0] > 0 {
                         largest = frame_text((size.max[0], size.max[1]));
                     }
+                }
+                let kinds: &[(i32, DXGI_FORMAT, &str)] = match codec {
+                    0 => &[(2, DXGI_FORMAT_P010, "10 bits")],
+                    1 => &[(1, DXGI_FORMAT_P010, "10 bits"), (3, DXGI_FORMAT_Y210, "4:2:2 de 10 bits"), (5, DXGI_FORMAT_AYUV, "4:4:4"), (6, DXGI_FORMAT_Y410, "4:4:4 de 10 bits")],
+                    _ => &[(0, DXGI_FORMAT_P010, "10 bits"), (1, DXGI_FORMAT_AYUV, "4:4:4"), (1, DXGI_FORMAT_Y410, "4:4:4 de 10 bits")],
+                };
+                let accepts = |&&(mut profile, format, _): &&(i32, DXGI_FORMAT, &str)| {
+                    let mut input = Input { node: 0, codec, profile_size: 4, profile: &mut profile, format, supported: 0 };
+                    ask(37, &mut input as *mut _ as *mut c_void, size_of::<Input>()) && input.supported != 0
+                };
+                let more: Vec<&str> = kinds.iter().filter(accepts).map(|(.., name)| *name).collect();
+                if !more.is_empty() {
+                    largest = [largest, format!("também em {}", more.join(", "))].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
                 }
                 emit(&["R", id, "Vídeo", &format!("Codifica {name}"), "Sim", &largest]);
             }
@@ -2428,6 +2758,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn cor_avancada_nao_e_so_hdr() {
+        let old = [0u32, 1, 3, 7, 9].map(|flags| color_state(flags, None));
+        assert_eq!(old, [Color::Unsupported, Color::Off, Color::On, Color::Managed, Color::Blocked]);
+        // O Windows 11 24H2 diz o modo; os bits antigos deixam de valer.
+        let new = [(0x11, 2), (0x43, 1), (0x11, 0), (0x31, 0), (0x19, 0), (0x40, 0)].map(|reply| color_state(3, Some(reply)));
+        assert_eq!(new, [Color::On, Color::Managed, Color::Off, Color::Waiting, Color::Blocked, Color::Unsupported]);
+        // Um modo que ainda não existe fica com os bits antigos.
+        assert_eq!(color_state(3, Some((0, 9))), Color::On);
+    }
+
+    #[test]
+    fn travamentos_por_driver() {
+        let event = |driver: &str, time| crate::eventlog::Event { id: 4101, time, data: vec![(String::new(), driver.to_string())], ..Default::default() };
+        assert_eq!(hangs(&[], "01/01/2026").value, "Nenhum");
+        let l = hangs(&[event("nvlddmkm", 3), event("igfx", 2), event("nvlddmkm", 1)], "01/01/2026");
+        assert!(l.value == "3" && l.detail.starts_with("nvlddmkm: 2, igfx: 1 · "), "{}", l.detail);
+        assert!(hangs(&[event("nvlddmkm", 3)], "x").detail.starts_with("nvlddmkm · "));
+        assert!(hangs(&[event("", 3)], "x").detail.starts_with("o driver"));
+    }
+
+    #[test]
     fn segmento_sem_limite() {
         assert_eq!([ceiling(8 << 30), ceiling(u64::MAX), ceiling(u64::MAX - 0xFFF), ceiling(0)], [8 << 30, 0, 0, 0]);
     }
@@ -2465,7 +2816,7 @@ mod tests {
         }
         let mut cards = Vec::new();
         let mut emit = |fields: &[&str]| println!("{}", fields.join(" | "));
-        if let Err(error) = unsafe { probe::run(&mut emit, &mut cards) } {
+        if let Err(error) = unsafe { probe::run(&mut emit, &mut cards, &mut Vec::new()) } {
             println!("DXGI: {error}");
         }
         unsafe { crate::gpuapis::run(&cards, &mut emit) };

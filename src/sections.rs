@@ -7,48 +7,25 @@
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap};
-use std::ffi::c_void;
-use std::net::{Ipv4Addr, Ipv6Addr};
 
-use windows::Win32::Foundation::{CloseHandle, HWND, LPARAM};
-use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
-use windows::Win32::NetworkManagement::IpHelper::{
-    GetExtendedTcpTable, GetExtendedUdpTable, MIB_TCP6ROW_OWNER_PID, MIB_TCPROW_OWNER_PID, MIB_UDP6ROW_OWNER_PID,
-    MIB_UDPROW_OWNER_PID, TCP_TABLE_OWNER_PID_ALL, UDP_TABLE_OWNER_PID,
-};
-use windows::Win32::System::Com::{
-    CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize, IPersistFile,
-    STGM_READ,
-};
+use windows::Win32::Foundation::CloseHandle;
 use windows::Win32::System::Environment::ExpandEnvironmentStringsW;
 use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_SET_VALUE, KEY_WOW64_32KEY, KEY_WOW64_64KEY, REG_BINARY,
-    REG_OPTION_NON_VOLATILE, REG_SAM_FLAGS, RegCloseKey, RegCreateKeyExW, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
-    RegSetValueExW,
+    HKEY, HKEY_CURRENT_USER, KEY_READ, KEY_WOW64_32KEY, REG_SAM_FLAGS, RegCloseKey, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
+    RegQueryInfoKeyW,
 };
 use windows::Win32::System::Threading::{CreateProcessW, PROCESS_CREATION_FLAGS, PROCESS_INFORMATION, STARTUPINFOW};
-use windows::Win32::System::RemoteDesktop::{
-    WTS_SESSION_INFOW, WTSActive, WTSClientName, WTSConnected, WTSDisconnectSession, WTSDisconnected,
-    WTSEnumerateSessionsW, WTSFreeMemory, WTSINFOW, WTSLogoffSession, WTSQuerySessionInformationW, WTSSessionInfo,
-    WTSUserName,
-};
+use windows::Win32::System::RemoteDesktop::{WTSDisconnectSession, WTSLogoffSession};
 use windows::Win32::System::Services::{
-    CloseServiceHandle, ENUM_SERVICE_STATUS_PROCESSW, ENUM_SERVICE_TYPE, EnumServicesStatusExW, OpenSCManagerW,
-    OpenServiceW, QUERY_SERVICE_CONFIGW, QueryServiceConfig2W, QueryServiceConfigW, SC_ENUM_PROCESS_INFO,
-    SC_MANAGER_ENUMERATE_SERVICE, SERVICE_CONFIG_DELAYED_AUTO_START_INFO, SERVICE_DRIVER, SERVICE_QUERY_CONFIG,
-    SERVICE_STATE_ALL, SERVICE_STOPPED, SERVICE_WIN32, ControlService, QueryServiceStatus, SC_MANAGER_CONNECT,
-    SERVICE_CONTROL_STOP, SERVICE_STATUS, StartServiceW,
+    CloseServiceHandle, ControlService, OpenSCManagerW, OpenServiceW, QueryServiceStatus, SC_MANAGER_CONNECT, SERVICE_CONTROL_STOP,
+    SERVICE_STATUS, StartServiceW,
 };
 use windows::Win32::System::SystemInformation::GetWindowsDirectoryW;
-use windows::Win32::UI::Shell::{CSIDL_COMMON_STARTUP, CSIDL_STARTUP, IShellLinkW, SHGetFolderPathW, ShellExecuteW, ShellLink};
-use windows::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GW_OWNER, GWL_EXSTYLE, GetClassNameW, GetWindow, GetWindowLongW, GetWindowThreadProcessId,
-    InternalGetWindowText, IsHungAppWindow, IsWindowVisible, SW_SHOWNORMAL, WS_EX_APPWINDOW, WS_EX_TOOLWINDOW,
-};
-use windows::core::{BOOL, Interface, PCWSTR, PWSTR, w};
+use windows::Win32::UI::Shell::ShellExecuteW;
+use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::metrics::Metrics;
-use crate::perf::thousands;
 use crate::process;
 use crate::ui::wide;
 
@@ -61,14 +38,37 @@ pub struct Column {
 
 /// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
 /// se traduzem, mesmo que o texto coincida com um nosso.
-const RAW: [&str; 18] = [
+const RAW: [&str; 46] = [
+    // Dos serviços, dos drivers, das janelas e das contas.
+    "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
+    "Pasta do cliente", "Quem mais pode mudar", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
+    // Das execuções automáticas e dos desinstaladores.
+    "Pasta", "Site", "Código", "Pacote guardado",
+    // Das conexões.
+    "Nome do destino", "Placa", "Serviço da porta", "Serviço ou módulo",
     "Caminho", "De", "Descrição", "Domínio", "Linha de comando", "Nome curto", "Nome da empresa", "Nome da imagem", "Nome da janela", "Nome de classe",
-    "Nome do cliente", "Nome do driver", "Nome do produto", "Nome do serviço", "Para", "Sessão", "Tarefa", "Usuário",
+    "Nome do cliente", "Nome do driver", "Nome do produto", "Nome do serviço", "Para", "Sessão", "Signatário", "Tarefa", "Usuário",
 ];
+
+/// O que vem antes de um texto nosso numa coluna de nomes que não se traduzem.
+const OWN: char = '\u{2060}';
+
+/// Um texto nosso para uma coluna de nomes ("Usuário", "Nome do driver").
+pub fn own(text: &str) -> String {
+    format!("{OWN}{text}")
+}
+
+/// O texto de uma célula, sem a marca de que é nosso.
+pub fn plain(cell: &str) -> &str {
+    cell.strip_prefix(OWN).unwrap_or(cell)
+}
 
 impl Column {
     /// Uma célula desta coluna como aparece na tela, no idioma escolhido.
     pub fn show<'a>(&self, cell: &'a str) -> std::borrow::Cow<'a, str> {
+        if let Some(ours) = cell.strip_prefix(OWN) {
+            return crate::lang::tr(ours);
+        }
         if RAW.contains(&self.title) && !cell.starts_with('‹') { cell.into() } else { crate::lang::tr(cell) }
     }
 }
@@ -99,6 +99,8 @@ pub struct Data {
     pub rows: Vec<Row>,
     /// Ainda não há o que mostrar: a leitura corre noutra thread.
     pub pending: bool,
+    /// O que falta na lista e por quê; aparece na barra de estado.
+    pub note: String,
 }
 
 impl Data {
@@ -148,11 +150,11 @@ impl Step {
         Step { name: name.to_string(), place, keep: Keep::Always }
     }
 
-    fn several(place: usize, name: impl Into<String>) -> Step {
+    pub fn several(place: usize, name: impl Into<String>) -> Step {
         Step { name: name.into(), place, keep: Keep::Several }
     }
 
-    fn many(name: impl Into<String>) -> Step {
+    pub fn many(name: impl Into<String>) -> Step {
         Step { name: name.into(), place: LOOSE, keep: Keep::Many }
     }
 }
@@ -183,8 +185,30 @@ pub const SECTIONS: [Section; 23] = [
     Section { title: "Performance", columns: &[], kind: Kind::Performance },
     Section {
         title: "Tarefas",
-        columns: &[column("Tarefa", 340, false), column("Estado", 110, false), column("CPU", 50, true), column("Memória (K)", 90, true)],
-        kind: Kind::Live(tasks, 1),
+        columns: &[
+            column("Tarefa", 340, false),
+            column("Estado", 110, false),
+            column("CPU", 50, true),
+            column("Memória (K)", 90, true),
+            column("Nome da imagem", 180, false),
+            column("PID", 60, true),
+            column("Nome de classe", 200, false),
+            column("Vinculação", 90, false),
+            column("Situação", 150, false),
+            column("Tamanho", 90, false),
+            column("Posição", 80, false),
+            column("Monitor", 60, true),
+            column("Sempre no topo", 100, false),
+            column("Nas capturas de tela", 130, false),
+            column("Opacidade", 70, true),
+            column("Thread", 70, true),
+            column("Janela dona", 180, false),
+            column("Janelas filhas", 90, true),
+            column("Identificador do aplicativo", 240, false),
+            column("Estilo", 180, false),
+            column("Detalhes", 360, false),
+        ],
+        kind: Kind::Live(crate::windowlist::tasks, 1),
     },
     Section {
         title: "Módulos",
@@ -194,6 +218,16 @@ pub const SECTIONS: [Section; 23] = [
             column("Nome da empresa", 180, false),
             column("PIDs", 150, false),
             column("Caminho", 420, false),
+            column("Versão", 120, false),
+            column("Descrição", 220, false),
+            column("Processos", 80, true),
+            column("Arquitetura", 90, false),
+            column("Tamanho do arquivo (K)", 130, true),
+            column("Arquivo modificado em", 140, false),
+            column("Compilado em", 140, false),
+            column("Proteções do arquivo", 200, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 190, false),
         ],
         kind: Kind::Slow(modules),
     },
@@ -209,8 +243,34 @@ pub const SECTIONS: [Section; 23] = [
             column("Nome do produto", 190, false),
             column("Nome da empresa", 170, false),
             column("Descrição", 220, false),
+            column("Estado", 110, false),
+            column("Conta", 150, false),
+            column("DLL do serviço", 300, false),
+            column("Grupo de hospedagem", 150, false),
+            column("Depende de", 200, false),
+            column("Dele dependem", 200, false),
+            column("Se falhar", 260, false),
+            column("Último código de saída", 260, false),
+            column("Gatilhos", 280, false),
+            column("Aceita", 220, false),
+            column("Proteção", 110, false),
+            column("Quem mais pode mudar", 170, false),
+            column("Privilégios", 260, false),
+            column("Identidade", 160, false),
+            column("Espera ao desligar", 110, true),
+            column("Controle de erro", 100, false),
+            column("Grupo de carga", 150, false),
+            column("Instalado em", 140, false),
+            column("Alterado em", 140, false),
+            column("Falhas registradas", 260, false),
+            column("Versão", 120, false),
+            column("Data do arquivo", 140, false),
+            column("Descrição do arquivo", 220, false),
+            column("Detalhes", 300, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 190, false),
         ],
-        kind: Kind::Slow(services),
+        kind: Kind::Slow(crate::services::services),
     },
     Section {
         title: "Drivers",
@@ -223,8 +283,30 @@ pub const SECTIONS: [Section; 23] = [
             column("Nome do produto", 190, false),
             column("Nome da empresa", 170, false),
             column("Descrição", 220, false),
+            column("Estado", 150, false),
+            column("Versão", 120, false),
+            column("Data", 140, false),
+            column("Na memória (K)", 90, true),
+            column("Endereço", 140, false),
+            column("Arquivo do pacote", 110, false),
+            column("Altitude", 70, true),
+            column("Depende de", 160, false),
+            column("Dele dependem", 160, false),
+            column("Último código de saída", 260, false),
+            column("Falhas registradas", 260, false),
+            column("Instalado em", 140, false),
+            column("Alterado em", 140, false),
+            column("Controle de erro", 100, false),
+            column("Grupo de carga", 150, false),
+            column("Quem mais pode mudar", 170, false),
+            column("No disco (K)", 90, true),
+            column("Ordem de carga", 80, true),
+            column("Identificador do dispositivo", 300, false),
+            column("Detalhes", 360, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 190, false),
         ],
-        kind: Kind::Slow(drivers),
+        kind: Kind::Slow(crate::devices::drivers),
     },
     Section {
         title: "Conexões",
@@ -237,8 +319,22 @@ pub const SECTIONS: [Section; 23] = [
             column("Para", 190, false),
             column("Porta de destino", 100, true),
             column("Estado", 110, false),
+            column("Serviço ou módulo", 140, false),
+            column("Aberta em", 140, false),
+            column("Aberta há", 110, true),
+            column("Recebendo", 90, true),
+            column("Enviando", 90, true),
+            column("Recebido", 80, true),
+            column("Enviado", 80, true),
+            column("Pacotes repetidos", 110, true),
+            column("Demora", 150, true),
+            column("Nome do destino", 220, false),
+            column("Serviço da porta", 110, false),
+            column("Firewall", 160, false),
+            column("Placa", 140, false),
+            column("Assumida pela placa", 130, false),
         ],
-        kind: Kind::Live(connections, 2),
+        kind: Kind::Live(crate::connections::section, 2),
     },
     Section {
         title: "Janelas",
@@ -247,9 +343,22 @@ pub const SECTIONS: [Section; 23] = [
             column("PID", 60, true),
             column("Nome da janela", 320, false),
             column("Nome de classe", 220, false),
-            column("Vinculação", 90, true),
+            column("Vinculação", 90, false),
+            column("Situação", 150, false),
+            column("Tamanho", 90, false),
+            column("Posição", 80, false),
+            column("Monitor", 60, true),
+            column("Sempre no topo", 100, false),
+            column("Nas capturas de tela", 130, false),
+            column("Opacidade", 70, true),
+            column("Thread", 70, true),
+            column("Janela dona", 180, false),
+            column("Janelas filhas", 90, true),
+            column("Identificador do aplicativo", 240, false),
+            column("Estilo", 180, false),
+            column("Detalhes", 360, false),
         ],
-        kind: Kind::Live(windows, 2),
+        kind: Kind::Live(crate::windowlist::windows, 2),
     },
     Section {
         title: "Execuções automáticas",
@@ -260,8 +369,24 @@ pub const SECTIONS: [Section; 23] = [
             column("Nome da empresa", 170, false),
             column("Linha de comando", 440, false),
             column("Descrição", 220, false),
+            column("Estado", 150, false),
+            column("Quando roda", 270, false),
+            column("Última execução", 130, false),
+            column("Próxima execução", 130, false),
+            column("Resultado", 170, false),
+            column("Conta", 120, false),
+            column("Desativado em", 130, false),
+            column("Alterado em", 140, false),
+            column("Versão", 100, false),
+            column("Data do arquivo", 130, false),
+            column("CPU na partida (ms)", 100, true),
+            column("Disco na partida (K)", 100, true),
+            column("Caminho", 300, false),
+            column("Detalhes", 360, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 190, false),
         ],
-        kind: Kind::Slow(autoruns),
+        kind: Kind::Slow(crate::autoruns::section),
     },
     Section {
         title: "Desinstaladores",
@@ -270,8 +395,24 @@ pub const SECTIONS: [Section; 23] = [
             column("Nome da empresa", 200, false),
             column("Versão", 110, false),
             column("Linha de comando", 520, false),
+            column("Instalado em", 90, false),
+            column("Tamanho (K)", 90, true),
+            column("Pasta", 260, false),
+            column("Para quem", 130, false),
+            column("Bits", 90, false),
+            column("Tipo", 150, false),
+            column("Instalador", 120, false),
+            column("Origem", 200, false),
+            column("Site", 200, false),
+            column("Contato", 150, false),
+            column("Código", 260, false),
+            column("Pacote guardado", 220, false),
+            column("Idioma", 150, false),
+            column("Detalhes", 360, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 190, false),
         ],
-        kind: Kind::Slow(uninstallers),
+        kind: Kind::Slow(crate::programs::section),
     },
     Section {
         title: "Usuários",
@@ -288,8 +429,24 @@ pub const SECTIONS: [Section; 23] = [
             column("Processos", 80, true),
             column("CPU", 50, true),
             column("Memória (K)", 100, true),
+            column("Desconectado em", 140, false),
+            column("Endereço do cliente", 130, false),
+            column("Protocolo", 150, false),
+            column("Tela do cliente", 100, false),
+            column("Compilação do cliente", 90, true),
+            column("Pasta do cliente", 220, false),
+            column("Recebido", 80, true),
+            column("Enviado", 80, true),
+            column("Tela bloqueada", 90, false),
+            column("Nome completo", 160, false),
+            column("Último logon", 140, false),
+            column("Senha trocada em", 140, false),
+            column("Pasta do perfil", 220, false),
+            column("Tamanho do perfil", 100, true),
+            column("Identificador de segurança", 280, false),
+            column("Detalhes", 360, false),
         ],
-        kind: Kind::Live(users, 5),
+        kind: Kind::Live(crate::accounts::users, 5),
     },
     Section {
         title: "Rede",
@@ -298,27 +455,33 @@ pub const SECTIONS: [Section; 23] = [
     },
     Section {
         title: "Histórico",
-        columns: &[column("Tempo", 150, false), column("Tipo", 150, false), column("Evento", 520, false), column("PID", 70, true)],
+        columns: &[column("Tempo", 150, false), column("Tipo", 170, false), column("Evento", 420, false), column("PID", 70, true), column("Detalhes", 420, false)],
         kind: Kind::Live(crate::extras::history, 1),
     },
     Section {
         title: "Informações adicionais",
-        columns: &[column("Item", 300, false), column("Valor", 760, false)],
-        kind: Kind::Slow(crate::extras::information),
+        columns: &[column("Item", 300, false), column("Valor", 380, false), column("Detalhes", 520, false)],
+        kind: Kind::Live(crate::information::section, 1),
     },
     Section {
         title: "Arquivos abertos",
-        columns: &[column("Nome da imagem", 190, false), column("PID", 70, true), column("Tipo", 80, false), column("Caminho", 760, false)],
+        columns: &[
+            column("Nome da imagem", 190, false), column("PID", 70, true), column("Tipo", 80, false), column("Caminho", 560, false),
+            column("Acesso", 140, false),
+            column("Tamanho (K)", 90, true),
+            column("Posição (K)", 90, true),
+            column("Identificador", 90, false),
+        ],
         kind: Kind::Slow(crate::extras::open_files),
     },
     Section {
         title: "Segurança",
         columns: &[column("Item", 330, false), column("Estado", 320, false), column("Detalhes", 480, false)],
-        kind: Kind::Slow(crate::extras::security),
+        kind: Kind::Live(crate::security::section, 1),
     },
     Section {
         title: "Navegador WMI",
-        columns: &[column("Nome", 340, false), column("Valor", 540, false), column("Tipo", 200, false)],
+        columns: &[column("Nome", 340, false), column("Valor", 540, false), column("Tipo", 200, false), column("Descrição", 640, false)],
         kind: Kind::Slow(crate::extras::wmi_browser),
     },
     Section {
@@ -374,6 +537,54 @@ pub const SECTIONS: [Section; 23] = [
     },
 ];
 
+/// Como nascem as colunas que uma seção ganhou depois das primeiras (as novas vão sempre
+/// para o fim da lista dela, para o que já estava gravado continuar valendo).
+pub struct Layout {
+    pub section: usize,
+    /// As que aparecem ao lado de outra, e não no fim: (a nova, a que fica antes dela).
+    pub beside: &'static [(usize, usize)],
+    /// As que só aparecem se a pessoa quiser (botão direito no cabeçalho).
+    pub hidden: &'static [usize],
+}
+
+pub const LAYOUTS: [Layout; 10] = [
+    // Tarefas: a imagem e o PID logo depois do estado.
+    Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1)], hidden: &[6, 7, 10, 15, 16, 17, 18, 19] },
+    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34] },
+    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6)], hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29] },
+    // Conexões: o serviço junto do programa, e o nome do destino junto do endereço dele.
+    Layout { section: 6, beside: &[(8, 1), (17, 5), (18, 6), (9, 7), (10, 7)], hidden: &[9, 21] },
+    Layout { section: 7, beside: &[(5, 2)], hidden: &[12, 14, 15, 16] },
+    // Primeiro o que responde "roda? quando? deu certo?"; os caminhos longos ficam depois.
+    Layout { section: 8, beside: &[(6, 1), (7, 6), (8, 7), (9, 8), (10, 9), (11, 10), (20, 3)], hidden: &crate::autoruns::TUCKED },
+    Layout { section: 9, beside: &[(4, 2), (5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (18, 1)], hidden: &crate::programs::TUCKED },
+    Layout { section: 10, beside: &[(27, 2)], hidden: &[16, 17, 26] },
+    // Módulos: a versão e a descrição logo depois do produto; conferir a assinatura de tudo é demorado.
+    Layout { section: 3, beside: &[(5, 1), (6, 5), (7, 3)], hidden: &[8, 10, 11, 12, 13, 14] },
+    Layout { section: 14, beside: &[], hidden: &[6, 7] },
+];
+
+/// Uma seção que diz quem assinou o arquivo de cada linha: a coluna do resultado, a de quem
+/// assinou e qual é o arquivo. Quem as preenche é a janela, aos poucos e só com elas à mostra.
+pub struct Signed {
+    pub section: usize,
+    pub verdict: usize,
+    pub signer: usize,
+    pub file: fn(&Row) -> &str,
+}
+
+fn own_file(row: &Row) -> &str {
+    &row.icon
+}
+
+pub const SIGNED: [Signed; 5] = [
+    Signed { section: 3, verdict: 13, signer: 14, file: own_file },
+    Signed { section: 4, verdict: 33, signer: 34, file: own_file },
+    Signed { section: 5, verdict: 28, signer: 29, file: own_file },
+    Signed { section: 8, verdict: 20, signer: 21, file: own_file },
+    Signed { section: 9, verdict: 18, signer: 19, file: crate::programs::signed },
+];
+
 pub const IMAGES: usize = 17;
 pub const GPU: usize = 19;
 pub const SENSORS: usize = 20;
@@ -382,6 +593,8 @@ pub const HARDWARE: usize = 22;
 pub const COMPARISON: usize = 18;
 
 pub const NETWORK: usize = 11;
+pub const INFORMATION: usize = 13;
+pub const SECURITY: usize = 15;
 
 /// A ordem das abas e do menu "Abas visíveis".
 pub const NAVIGATION: [usize; 22] = [2, 0, 3, 1, 11, 22, 19, 21, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
@@ -424,7 +637,13 @@ pub fn divide(section: usize, row: &Row) -> Vec<Step> {
         2 => named(row.icon.rsplit('\\').next().unwrap_or("")),
         // Módulos: a empresa.
         3 => named(cell(2)),
-        4 | 5 => one_of(&STARTS, cell(1)),
+        // Drivers: também há dispositivos e pacotes, pela classe.
+        4 | 5 => match crate::devices::steps(row).filter(|_| section == 5) {
+            Some(steps) => steps,
+            None => one_of(&STARTS, cell(1)),
+        },
+        // Usuários: os logons, pelo tipo.
+        10 => crate::accounts::steps(row),
         // Conexões, janelas e arquivos abertos: o processo.
         6 | 7 | 14 => named(cell(0)),
         8 => autorun_steps(row),
@@ -437,7 +656,7 @@ pub fn divide(section: usize, row: &Row) -> Vec<Step> {
             if day.is_empty() { Vec::new() } else { vec![Step::several(LOOSE - 1 - number, day)] }
         }
         // Informações adicionais: as unidades pelo tipo, as fontes pela família.
-        13 => crate::extras::information_steps(row),
+        INFORMATION => crate::information::steps(row),
         // Navegador WMI: as classes pelo começo do nome; a definição, em duas partes.
         16 => crate::extras::wmi_steps(row),
         COMPARISON => crate::extras::comparison_steps(row),
@@ -448,7 +667,7 @@ pub fn divide(section: usize, row: &Row) -> Vec<Step> {
 
 /// As tarefas agendadas pela pasta delas; no Internet Explorer, pelo tipo.
 fn autorun_steps(row: &Row) -> Vec<Step> {
-    if let Some(path) = row.key.strip_prefix("task|x|tarefa|\\") {
+    if let Some(path) = crate::autoruns::task_path(&row.key).map(|path| path.trim_start_matches('\\')) {
         const WINDOWS: &str = "Microsoft\\Windows";
         let folder = path.rsplit_once('\\').map_or("", |(folder, _)| folder);
         return match folder.strip_prefix(WINDOWS) {
@@ -471,7 +690,11 @@ pub fn tell_apart(names: Vec<String>) -> Vec<String> {
 /// Na árvore, as linhas que podem ter esta como parte (a chave de cada uma), da
 /// mais próxima para a mais distante: fica sob a primeira que estiver à vista.
 pub fn whole(section: usize, row: &Row) -> Vec<String> {
-    if section == SENSORS { crate::sensors::whole(row) } else { Vec::new() }
+    match section {
+        SENSORS => crate::sensors::whole(row),
+        10 => crate::accounts::whole(row),
+        _ => Vec::new(),
+    }
 }
 
 /// A posição da seção nas abas.
@@ -483,16 +706,16 @@ pub fn tab_of(section: usize) -> usize {
 
 // --- Utilidades -----------------------------------------------------------------
 
-fn text(buf: &[u16]) -> String {
+pub(crate) fn text(buf: &[u16]) -> String {
     String::from_utf16_lossy(&buf[..buf.iter().position(|&c| c == 0).unwrap_or(buf.len())])
 }
 
 /// O texto de um ponteiro para UTF-16 terminado em zero.
-unsafe fn pwstr(p: PWSTR) -> String {
+pub(crate) unsafe fn pwstr(p: PWSTR) -> String {
     if p.is_null() { String::new() } else { unsafe { p.to_string().unwrap_or_default() } }
 }
 
-fn windows_directory() -> String {
+pub(crate) fn windows_directory() -> String {
     let mut buf = [0u16; 260];
     let len = unsafe { GetWindowsDirectoryW(Some(&mut buf)) } as usize;
     String::from_utf16_lossy(&buf[..len.min(260)])
@@ -511,7 +734,7 @@ pub(crate) fn expand(s: &str) -> String {
 
 /// O executável de uma linha de comando: o trecho entre aspas ou, sem aspas,
 /// até o primeiro ".exe" (os caminhos podem ter espaços).
-fn executable_of(command: &str) -> String {
+pub(crate) fn executable_of(command: &str) -> String {
     let command = expand(command.trim());
     if let Some(rest) = command.strip_prefix('"') {
         return rest.split('"').next().unwrap_or("").to_string();
@@ -548,466 +771,8 @@ pub(crate) fn path_of(m: &Metrics, pid: u32) -> String {
     })
 }
 
-fn name_of(m: &Metrics, pid: u32) -> String {
+pub(crate) fn name_of(m: &Metrics, pid: u32) -> String {
     m.procs.get(&pid).map_or(String::new(), |p| p.name.clone())
-}
-
-// --- Tarefas e Janelas ----------------------------------------------------------
-
-fn top_windows() -> Vec<HWND> {
-    unsafe extern "system" fn each(hwnd: HWND, lparam: LPARAM) -> BOOL {
-        // SAFETY: `lparam` é o vetor passado logo abaixo, vivo durante a enumeração.
-        unsafe { (*(lparam.0 as *mut Vec<HWND>)).push(hwnd) };
-        BOOL::from(true)
-    }
-    let mut list: Vec<HWND> = Vec::new();
-    unsafe {
-        let _ = EnumWindows(Some(each), LPARAM(&mut list as *mut Vec<HWND> as isize));
-    }
-    list
-}
-
-fn window_title(hwnd: HWND) -> String {
-    let mut buf = [0u16; 512];
-    // Lê direto do sistema, sem mandar mensagem para a janela (que pode estar travada).
-    let len = unsafe { InternalGetWindowText(hwnd, &mut buf) }.max(0) as usize;
-    String::from_utf16_lossy(&buf[..len.min(512)])
-}
-
-fn window_pid(hwnd: HWND) -> u32 {
-    let mut pid = 0u32;
-    unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
-    pid
-}
-
-/// As janelas que representam um aplicativo aberto, como na barra de tarefas.
-fn tasks(m: &Metrics) -> Data {
-    let mut rows = Vec::new();
-    for hwnd in top_windows() {
-        let shown = unsafe {
-            let ex = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;
-            let mut cloaked = 0u32;
-            let _ = DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &mut cloaked as *mut u32 as *mut c_void, 4);
-            IsWindowVisible(hwnd).as_bool()
-                && cloaked == 0
-                && (ex & WS_EX_APPWINDOW.0 != 0 || (GetWindow(hwnd, GW_OWNER).is_err() && ex & WS_EX_TOOLWINDOW.0 == 0))
-        };
-        let title = window_title(hwnd);
-        if !shown || title.is_empty() {
-            continue;
-        }
-        let pid = window_pid(hwnd);
-        let hung = unsafe { IsHungAppWindow(hwnd).as_bool() };
-        let (cpu, memory) = m.procs.get(&pid).map_or((0.0, 0), |p| (p.cpu, p.working_set));
-        rows.push(Row {
-            key: format!("{}", hwnd.0 as usize),
-            cells: vec![
-                title,
-                if hung { "Não respondendo" } else { "Executando" }.to_string(),
-                format!("{cpu:.0}"),
-                thousands(memory / 1024),
-            ],
-            icon: path_of(m, pid),
-            group: 0,
-        });
-    }
-    rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
-    Data { groups: Vec::new(), rows, ..Default::default() }
-}
-
-/// Todas as janelas de primeiro nível visíveis.
-/// As janelas que o usuário ocultou por aqui: continuam na lista, para dar
-/// para mostrar de novo, e voltam a aparecer quando o programa sai.
-static HIDDEN: std::sync::Mutex<Vec<usize>> = std::sync::Mutex::new(Vec::new());
-
-/// Anota que a janela foi ocultada (ou mostrada de novo) pelo programa.
-pub fn note_hidden(hwnd: HWND, hidden: bool) {
-    let mut list = HIDDEN.lock().unwrap_or_else(|e| e.into_inner());
-    list.retain(|h| *h != hwnd.0 as usize);
-    if hidden {
-        list.push(hwnd.0 as usize);
-    }
-}
-
-/// Ao sair: mostra de novo o que ficou oculto, para nenhuma janela se perder.
-pub fn show_hidden_windows() {
-    let list = std::mem::take(&mut *HIDDEN.lock().unwrap_or_else(|e| e.into_inner()));
-    for handle in list {
-        crate::actions::show_window(HWND(handle as *mut c_void), 8); // SW_SHOWNA
-    }
-}
-
-fn windows(m: &Metrics) -> Data {
-    let mut rows = Vec::new();
-    let all = top_windows();
-    // Esquece as ocultas que deixaram de existir.
-    let hidden: Vec<usize> = {
-        let mut list = HIDDEN.lock().unwrap_or_else(|e| e.into_inner());
-        list.retain(|h| all.iter().any(|w| w.0 as usize == *h));
-        list.clone()
-    };
-    for hwnd in all {
-        let ours = hidden.contains(&(hwnd.0 as usize));
-        if !ours && !unsafe { IsWindowVisible(hwnd) }.as_bool() {
-            continue;
-        }
-        let pid = window_pid(hwnd);
-        let mut class = [0u16; 256];
-        let len = unsafe { GetClassNameW(hwnd, &mut class) }.max(0) as usize;
-        rows.push(Row {
-            key: format!("{}", hwnd.0 as usize),
-            cells: vec![
-                name_of(m, pid),
-                pid.to_string(),
-                if ours { format!("{} (oculta)", window_title(hwnd)) } else { window_title(hwnd) },
-                String::from_utf16_lossy(&class[..len.min(256)]),
-                format!("{}", hwnd.0 as usize),
-            ],
-            icon: path_of(m, pid),
-            group: 0,
-        });
-    }
-    rows.sort_by_cached_key(|row| (row.cells[0].to_lowercase(), row.cells[2].to_lowercase()));
-    Data { groups: Vec::new(), rows, ..Default::default() }
-}
-
-// --- Usuários -------------------------------------------------------------------
-
-/// A duração da coluna "Ocioso há", como horas:minutos:segundos. Os dígitos
-/// lidos em sequência crescem com o tempo, e é assim que a tabela ordena as
-/// colunas numéricas.
-fn idle_text(seconds: u64) -> String {
-    format!("{}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60)
-}
-
-/// Há quanto tempo não há teclado nem mouse nesta sessão, em segundos.
-fn own_idle_seconds() -> Option<u64> {
-    use windows::Win32::UI::Input::KeyboardAndMouse::{GetLastInputInfo, LASTINPUTINFO};
-    let mut info = LASTINPUTINFO { cbSize: size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
-    unsafe {
-        GetLastInputInfo(&mut info).as_bool().then(|| {
-            // O contador de 32 bits dá a volta a cada 49 dias: a subtração acompanha.
-            (windows::Win32::System::SystemInformation::GetTickCount().wrapping_sub(info.dwTime) / 1000) as u64
-        })
-    }
-}
-
-fn users(m: &Metrics) -> Data {
-    let mut rows = Vec::new();
-    let own = current_session();
-    unsafe {
-        let (mut sessions, mut count) = (std::ptr::null_mut::<WTS_SESSION_INFOW>(), 0u32);
-        if WTSEnumerateSessionsW(None, 0, 1, &mut sessions, &mut count).is_err() {
-            return Data::default();
-        }
-        let query = |session: u32, class| {
-            let (mut buffer, mut bytes) = (PWSTR::null(), 0u32);
-            if WTSQuerySessionInformationW(None, session, class, &mut buffer, &mut bytes).is_err() {
-                return String::new();
-            }
-            let value = pwstr(buffer);
-            WTSFreeMemory(buffer.0 as *mut c_void);
-            value
-        };
-        // Domínio e horários da sessão (logon, conexão, última entrada).
-        let details = |session: u32| {
-            let (mut buffer, mut bytes) = (PWSTR::null(), 0u32);
-            if WTSQuerySessionInformationW(None, session, WTSSessionInfo, &mut buffer, &mut bytes).is_err() || buffer.is_null() {
-                return None;
-            }
-            let info = (bytes as usize >= size_of::<WTSINFOW>()).then(|| std::ptr::read_unaligned(buffer.0 as *const WTSINFOW));
-            WTSFreeMemory(buffer.0 as *mut c_void);
-            info
-        };
-        for session in std::slice::from_raw_parts(sessions, count as usize) {
-            let user = query(session.SessionId, WTSUserName);
-            if user.is_empty() {
-                continue; // sessões de serviço e de espera de logon
-            }
-            let state = match session.State {
-                s if s == WTSActive => "Ativo",
-                s if s == WTSConnected => "Conectado",
-                s if s == WTSDisconnected => "Desconectado",
-                _ => "Inativo",
-            };
-            let info = details(session.SessionId);
-            let time = |pick: fn(&WTSINFOW) -> i64| info.as_ref().map_or(String::new(), |info| process::local_time(pick(info)));
-            // A sessão em que o programa roda sabe da própria ociosidade na
-            // hora; as outras, pelo horário da última entrada (o Windows nem
-            // sempre o preenche em sessões locais).
-            let idle = if session.SessionId == own {
-                own_idle_seconds()
-            } else {
-                info.as_ref().filter(|info| info.LastInputTime > 0 && info.CurrentTime >= info.LastInputTime).map(|info| ((info.CurrentTime - info.LastInputTime) / 10_000_000) as u64)
-            };
-            // O que a sessão está gastando, somado dos processos dela.
-            let (mut processes, mut cpu, mut memory) = (0u32, 0f32, 0u64);
-            for p in m.procs.values().filter(|p| p.ended.is_none() && p.session == session.SessionId) {
-                processes += 1;
-                cpu += p.cpu;
-                memory += p.working_set;
-            }
-            rows.push(Row {
-                key: session.SessionId.to_string(),
-                cells: vec![
-                    user,
-                    session.SessionId.to_string(),
-                    state.to_string(),
-                    query(session.SessionId, WTSClientName),
-                    pwstr(session.pWinStationName),
-                    info.as_ref().map_or(String::new(), |info| text(&info.Domain)),
-                    time(|info| info.LogonTime),
-                    time(|info| info.ConnectTime),
-                    idle.map_or(String::new(), idle_text),
-                    if processes == 0 { String::new() } else { processes.to_string() },
-                    if processes == 0 { String::new() } else { format!("{cpu:.0}") },
-                    if processes == 0 { String::new() } else { thousands(memory / 1024) },
-                ],
-                icon: String::new(),
-                group: 0,
-            });
-        }
-        WTSFreeMemory(sessions as *mut c_void);
-    }
-    Data { groups: Vec::new(), rows, ..Default::default() }
-}
-
-// --- Conexões -------------------------------------------------------------------
-
-/// Lê uma tabela do IP Helper: devolve o buffer (alinhado a 4 bytes) com o
-/// número de entradas no começo e as linhas em seguida.
-fn ip_table(read: impl Fn(Option<*mut c_void>, &mut u32) -> u32) -> Option<Vec<u32>> {
-    const ERROR_INSUFFICIENT_BUFFER: u32 = 122;
-    let mut size = 0u32;
-    read(None, &mut size);
-    for _ in 0..4 {
-        let mut buf = vec![0u32; (size as usize).div_ceil(4) + 64];
-        size = (buf.len() * 4) as u32;
-        match read(Some(buf.as_mut_ptr() as *mut c_void), &mut size) {
-            0 => return Some(buf),
-            ERROR_INSUFFICIENT_BUFFER => continue,
-            _ => return None,
-        }
-    }
-    None
-}
-
-/// As linhas de uma tabela lida por `ip_table`.
-unsafe fn ip_rows<T>(buf: &[u32]) -> &[T] {
-    let count = (buf[0] as usize).min((buf.len() - 1) * 4 / size_of::<T>().max(1));
-    unsafe { std::slice::from_raw_parts(buf.as_ptr().add(1) as *const T, count) }
-}
-
-fn port(raw: u32) -> String {
-    // Vem em ordem de rede nos 16 bits baixos.
-    u16::from_be(raw as u16).to_string()
-}
-
-fn tcp_state(state: u32) -> &'static str {
-    match state {
-        1 => "CLOSED",
-        2 => "LISTENING",
-        3 => "SYN_SENT",
-        4 => "SYN_RCVD",
-        5 => "ESTABLISHED",
-        6 => "FIN_WAIT1",
-        7 => "FIN_WAIT2",
-        8 => "CLOSE_WAIT",
-        9 => "CLOSING",
-        10 => "LAST_ACK",
-        11 => "TIME_WAIT",
-        12 => "DELETE_TCB",
-        _ => "",
-    }
-}
-
-pub(crate) fn connections(m: &Metrics) -> Data {
-    const AF_INET: u32 = 2;
-    const AF_INET6: u32 = 23;
-    let v4 = |raw: u32| Ipv4Addr::from(raw.to_ne_bytes()).to_string();
-    let v6 = |raw: [u8; 16]| Ipv6Addr::from(raw).to_string();
-
-    let mut rows = Vec::new();
-    let mut add = |kind: &str, pid: u32, from: String, from_port: String, to: String, to_port: String, state: &str| {
-        let name = match pid {
-            0 => "System Idle Process".to_string(),
-            _ => name_of(m, pid),
-        };
-        rows.push(Row {
-            key: format!("{kind}|{from}|{from_port}|{to}|{to_port}|{pid}"),
-            cells: vec![name, pid.to_string(), kind.to_string(), from, from_port, to, to_port, state.to_string()],
-            icon: path_of(m, pid),
-            group: 0,
-        });
-    };
-    unsafe {
-        let tcp = |family| ip_table(|buf, size| GetExtendedTcpTable(buf, size, false, family, TCP_TABLE_OWNER_PID_ALL, 0));
-        let udp = |family| ip_table(|buf, size| GetExtendedUdpTable(buf, size, false, family, UDP_TABLE_OWNER_PID, 0));
-        if let Some(buf) = tcp(AF_INET) {
-            for r in ip_rows::<MIB_TCPROW_OWNER_PID>(&buf) {
-                let listening = r.dwState == 2;
-                let (to, to_port) = if listening { (String::new(), String::new()) } else { (v4(r.dwRemoteAddr), port(r.dwRemotePort)) };
-                add("TCP", r.dwOwningPid, v4(r.dwLocalAddr), port(r.dwLocalPort), to, to_port, tcp_state(r.dwState));
-            }
-        }
-        if let Some(buf) = tcp(AF_INET6) {
-            for r in ip_rows::<MIB_TCP6ROW_OWNER_PID>(&buf) {
-                let listening = r.dwState == 2;
-                let (to, to_port) = if listening { (String::new(), String::new()) } else { (v6(r.ucRemoteAddr), port(r.dwRemotePort)) };
-                add("TCPv6", r.dwOwningPid, v6(r.ucLocalAddr), port(r.dwLocalPort), to, to_port, tcp_state(r.dwState));
-            }
-        }
-        if let Some(buf) = udp(AF_INET) {
-            for r in ip_rows::<MIB_UDPROW_OWNER_PID>(&buf) {
-                add("UDP", r.dwOwningPid, v4(r.dwLocalAddr), port(r.dwLocalPort), String::new(), String::new(), "");
-            }
-        }
-        if let Some(buf) = udp(AF_INET6) {
-            for r in ip_rows::<MIB_UDP6ROW_OWNER_PID>(&buf) {
-                add("UDPv6", r.dwOwningPid, v6(r.ucLocalAddr), port(r.dwLocalPort), String::new(), String::new(), "");
-            }
-        }
-    }
-    rows.sort_by_cached_key(|row| (row.cells[0].to_lowercase(), row.key.clone()));
-    Data { groups: Vec::new(), rows, ..Default::default() }
-}
-
-// --- Serviços e Drivers ---------------------------------------------------------
-
-fn start_type(start: u32, delayed: bool) -> &'static str {
-    match start {
-        0 => "Boot",
-        1 => "Sistema",
-        2 if delayed => "Automático (atrasado)",
-        2 => "Automático",
-        3 => "Manual",
-        4 => "Desativado",
-        _ => "",
-    }
-}
-
-fn service_type(kind: u32) -> &'static str {
-    match kind {
-        k if k & 1 != 0 => "KERNEL_DRIVER",
-        k if k & 2 != 0 => "FILE_SYSTEM_DRIVER",
-        k if k & 0x10 != 0 => "WIN32_OWN_PROCESS",
-        k if k & 0x20 != 0 => "WIN32_SHARE_PROCESS",
-        _ => "",
-    }
-}
-
-/// O arquivo de um driver como caminho comum ("C:\Windows\System32\…").
-pub fn driver_path(raw: &str, name: &str) -> String {
-    let windir = windows_directory();
-    let lower = raw.to_lowercase();
-    if raw.is_empty() {
-        format!("{windir}\\System32\\drivers\\{name}.sys")
-    } else if let Some(rest) = raw.strip_prefix("\\??\\") {
-        rest.to_string()
-    } else if lower.starts_with("\\systemroot\\") {
-        format!("{windir}{}", &raw[11..])
-    } else if lower.starts_with("system32\\") || lower.starts_with("syswow64\\") {
-        format!("{windir}\\{raw}")
-    } else {
-        raw.to_string()
-    }
-}
-
-struct ServiceEntry {
-    name: String,
-    display: String,
-    kind: u32,
-    running: bool,
-    pid: u32,
-}
-
-fn list_services(kind: ENUM_SERVICE_TYPE, driver: bool) -> Data {
-    let mut rows = Vec::new();
-    unsafe {
-        let Ok(manager) = OpenSCManagerW(PCWSTR::null(), PCWSTR::null(), SC_MANAGER_ENUMERATE_SERVICE) else {
-            return Data::default();
-        };
-
-        // Em pedaços de até 256 KB (o máximo por chamada), continuando de onde parou.
-        let mut entries: Vec<ServiceEntry> = Vec::new();
-        let mut buf = vec![0u64; 32 * 1024];
-        let mut resume = 0u32;
-        loop {
-            let bytes = std::slice::from_raw_parts_mut(buf.as_mut_ptr() as *mut u8, buf.len() * 8);
-            let (mut needed, mut count) = (0u32, 0u32);
-            let listed = EnumServicesStatusExW(
-                manager,
-                SC_ENUM_PROCESS_INFO,
-                kind,
-                SERVICE_STATE_ALL,
-                Some(bytes),
-                &mut needed,
-                &mut count,
-                Some(&mut resume),
-                PCWSTR::null(),
-            );
-            let page = std::slice::from_raw_parts(buf.as_ptr() as *const ENUM_SERVICE_STATUS_PROCESSW, count as usize);
-            for e in page {
-                entries.push(ServiceEntry {
-                    name: pwstr(e.lpServiceName),
-                    display: pwstr(e.lpDisplayName),
-                    kind: e.ServiceStatusProcess.dwServiceType.0,
-                    running: e.ServiceStatusProcess.dwCurrentState != SERVICE_STOPPED,
-                    pid: e.ServiceStatusProcess.dwProcessId,
-                });
-            }
-            // Erro com `resume` diferente de zero = há mais; qualquer outro caso encerra.
-            if listed.is_ok() || resume == 0 || count == 0 {
-                break;
-            }
-        }
-
-        let mut config = vec![0u64; 1024]; // 8 KB: o máximo que a consulta devolve
-        for e in entries {
-            let (mut start, mut file) = (String::new(), String::new());
-            if let Ok(service) = OpenServiceW(manager, PCWSTR(wide(&e.name).as_ptr()), SERVICE_QUERY_CONFIG) {
-                let mut needed = 0u32;
-                let info = config.as_mut_ptr() as *mut QUERY_SERVICE_CONFIGW;
-                if QueryServiceConfigW(service, Some(info), (config.len() * 8) as u32, &mut needed).is_ok() {
-                    let raw = pwstr((*info).lpBinaryPathName);
-                    let auto = (*info).dwStartType.0 == 2;
-                    let mut delayed = [0u8; 8];
-                    let is_delayed = auto
-                        && !driver
-                        && QueryServiceConfig2W(service, SERVICE_CONFIG_DELAYED_AUTO_START_INFO, Some(&mut delayed), &mut needed).is_ok()
-                        && delayed[0] != 0;
-                    start = start_type((*info).dwStartType.0, is_delayed).to_string();
-                    file = if driver { driver_path(&raw, &e.name) } else { raw };
-                }
-                let _ = CloseServiceHandle(service);
-            }
-            let display = if e.display.is_empty() { e.name.clone() } else { e.display };
-            let icon = if driver { file.clone() } else { executable_of(&file) };
-            let mut cells = vec![display, start, e.name.clone(), service_type(e.kind).to_string()];
-            if !driver {
-                cells.push(if e.pid != 0 { e.pid.to_string() } else { String::new() });
-            }
-            cells.push(file);
-            rows.push(Row { key: e.name, cells, icon, group: usize::from(!e.running) });
-        }
-        let _ = CloseServiceHandle(manager);
-    }
-    // Abrir centenas de arquivos é o que demora aqui.
-    let files: Vec<&str> = rows.iter().map(|row| row.icon.as_str()).collect();
-    let infos = process::file_infos(&files);
-    for (row, info) in rows.iter_mut().zip(infos) {
-        row.cells.extend([info.product, info.company, info.description]);
-    }
-    rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
-    Data { groups: vec!["Iniciados".to_string(), "Parados".to_string()], rows, ..Default::default() }
-}
-
-fn services(_: Vec<u32>) -> Data {
-    list_services(SERVICE_WIN32, false)
-}
-
-fn drivers(_: Vec<u32>) -> Data {
-    list_services(SERVICE_DRIVER, true)
 }
 
 // --- Módulos --------------------------------------------------------------------
@@ -1039,12 +804,28 @@ fn modules(pids: Vec<u32>) -> Data {
         .into_iter()
         .zip(infos)
         .map(|((key, e), info)| {
-            let mut pids: Vec<String> = e.pids.iter().take(12).map(u32::to_string).collect();
-            if e.pids.len() > 12 {
-                pids.push("…".to_string());
-            }
+            let pids: Vec<String> = e.pids.iter().map(u32::to_string).collect();
             let icon = e.path.clone();
-            Row { key, cells: vec![e.name, info.product, info.company, pids.join(", "), e.path], icon, group: 0 }
+            let file = crate::pe::known(&icon);
+            let header = file.header.unwrap_or_default();
+            let cells = vec![
+                e.name,
+                info.product,
+                info.company,
+                pids.join(", "),
+                e.path,
+                info.version,
+                info.description,
+                pids.len().to_string(),
+                crate::pe::machine_text(header.machine).to_string(),
+                if file.size == 0 { String::new() } else { crate::perf::thousands(file.size.div_ceil(1024)) },
+                process::local_time(file.modified),
+                process::local_time(header.built.unwrap_or(0)),
+                if file.size == 0 { String::new() } else { header.guards() },
+                String::new(),
+                String::new(),
+            ];
+            Row { key, cells, icon, group: 0 }
         })
         .collect();
     rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
@@ -1070,7 +851,9 @@ impl Key {
             return None;
         }
         let mut key = HKEY::default();
-        let path = wide(path);
+        // O que é "do usuário" é de quem usa o computador, não da conta deste processo.
+        let (root, path) = if root == HKEY_CURRENT_USER { crate::person::hive(path) } else { (root, path.to_string()) };
+        let path = wide(&path);
         unsafe { RegOpenKeyExW(root, PCWSTR(path.as_ptr()), None, KEY_READ | view, &mut key).is_ok().then_some(Self(key)) }
     }
 
@@ -1121,8 +904,24 @@ impl Key {
         values
     }
 
-    fn value(&self, name: &str) -> Option<(u32, Vec<u8>)> {
+    pub(crate) fn value(&self, name: &str) -> Option<(u32, Vec<u8>)> {
         self.values().into_iter().find(|(found, ..)| found.eq_ignore_ascii_case(name)).map(|(_, kind, data)| (kind, data))
+    }
+
+    /// Quando algo nesta chave foi escrito pela última vez (FILETIME; 0 = não se sabe).
+    pub(crate) fn written(&self) -> i64 {
+        let mut time = windows::Win32::Foundation::FILETIME::default();
+        let _ = unsafe { RegQueryInfoKeyW(self.0, None, None, None, None, None, None, None, None, None, None, Some(&mut time)) };
+        (time.dwHighDateTime as i64) << 32 | time.dwLowDateTime as i64
+    }
+
+    /// Uma chave que outro abriu (para escrever), fechada ao sair de cena.
+    pub(crate) fn own(handle: HKEY) -> Self {
+        Self(handle)
+    }
+
+    pub(crate) fn raw(&self) -> HKEY {
+        self.0
     }
 
     /// Um texto, ou uma lista deles ("" se não houver).
@@ -1157,610 +956,7 @@ pub(crate) fn reg_list(kind: u32, data: &[u8]) -> Vec<String> {
     units.split(|unit| *unit == 0).map(String::from_utf16_lossy).filter(|text| !text.is_empty()).collect()
 }
 
-/// Um valor de uma chave: (tipo, dados).
-fn reg_read(root: HKEY, path: &str, view: REG_SAM_FLAGS, name: &str) -> Option<(u32, Vec<u8>)> {
-    Key::open(root, path, view)?.values().into_iter().find(|(value, _, _)| value.eq_ignore_ascii_case(name)).map(|(_, kind, data)| (kind, data))
-}
-
-/// Um valor de texto de uma chave ("" se não existe).
-fn reg_string(root: HKEY, path: &str, view: REG_SAM_FLAGS, name: &str) -> String {
-    reg_read(root, path, view, name).map_or(String::new(), |(kind, data)| reg_text(kind, &data))
-}
-
-/// O arquivo que implementa uma classe COM (`{clsid}`), na visão dada do registro.
-fn clsid_server(clsid: &str, view: REG_SAM_FLAGS) -> String {
-    ["InprocServer32", "LocalServer32"]
-        .into_iter()
-        .map(|kind| reg_string(HKEY_LOCAL_MACHINE, &format!("Software\\Classes\\CLSID\\{clsid}\\{kind}"), view, ""))
-        .find(|server| !server.is_empty())
-        .unwrap_or_default()
-}
-
-/// O arquivo de um servidor COM como está no registro: o caminho pode ter
-/// espaços sem aspas, ou vir seguido de argumentos.
-fn server_file(server: &str) -> String {
-    let direct = expand(server.trim().trim_matches('"'));
-    if std::path::Path::new(&direct).is_file() { direct } else { locate(&executable_of(server), "dll") }
-}
-
-/// O nome registrado de uma classe COM ("" se não tem).
-fn clsid_name(clsid: &str, view: REG_SAM_FLAGS) -> String {
-    reg_string(HKEY_LOCAL_MACHINE, &format!("Software\\Classes\\CLSID\\{clsid}"), view, "")
-}
-
-/// Acha no disco um programa ou DLL citado só pelo nome: como está, na pasta
-/// do Windows ou na System32, com a extensão dada quando falta. "" se não achou.
-fn locate(name: &str, extension: &str) -> String {
-    let name = expand(name.trim().trim_matches('"'));
-    if name.is_empty() {
-        return name;
-    }
-    let exists = |path: &str| std::path::Path::new(path).is_file();
-    let windows = windows_directory();
-    let mut candidates = Vec::new();
-    for base in [name.clone(), format!("{name}.{extension}")] {
-        if base.contains('\\') {
-            candidates.push(base);
-        } else {
-            candidates.push(format!("{windows}\\System32\\{base}"));
-            candidates.push(format!("{windows}\\{base}"));
-        }
-    }
-    candidates.into_iter().find(|path| exists(path)).unwrap_or_default()
-}
-
-// --- Desinstaladores ------------------------------------------------------------
-
-fn uninstallers(_: Vec<u32>) -> Data {
-    const PATH: &str = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
-    let sources = [
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY),
-        ("HKLM32", HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY),
-        ("HKCU", HKEY_CURRENT_USER, REG_SAM_FLAGS(0)),
-    ];
-    let mut rows = Vec::new();
-    for (label, root, view) in sources {
-        let Some(list) = Key::open(root, PATH, view) else { continue };
-        for subkey in list.subkeys() {
-            let Some(key) = Key::open(root, &format!("{PATH}\\{subkey}"), view) else { continue };
-            let values = key.values();
-            let get = |name: &str| {
-                values.iter().find(|(n, _, _)| n.eq_ignore_ascii_case(name)).map_or(String::new(), |(_, kind, data)| reg_text(*kind, data))
-            };
-            let (product, uninstall) = (get("DisplayName"), get("UninstallString"));
-            // Componentes internos (SystemComponent = 1) ficam de fora, como em
-            // "Aplicativos instalados" do Windows.
-            let component = values.iter().any(|(n, kind, data)| n.eq_ignore_ascii_case("SystemComponent") && *kind == 4 && data.first() == Some(&1));
-            if product.is_empty() || uninstall.is_empty() || component {
-                continue;
-            }
-            // O ícone declarado ("arquivo,índice") ou, na falta, o do próprio desinstalador.
-            let declared = get("DisplayIcon");
-            let declared = declared.trim().trim_matches('"');
-            let declared = declared.rsplit_once(',').map_or(declared, |(file, index)| {
-                if index.trim().trim_start_matches('-').chars().all(|c| c.is_ascii_digit()) { file } else { declared }
-            });
-            let icon = if !declared.is_empty() {
-                expand(declared.trim_matches('"'))
-            } else if uninstall.to_lowercase().starts_with("msiexec") {
-                format!("{}\\System32\\msiexec.exe", windows_directory())
-            } else {
-                executable_of(&uninstall)
-            };
-            rows.push(Row {
-                key: format!("{label}\\{subkey}"),
-                cells: vec![product, get("Publisher"), get("DisplayVersion"), uninstall],
-                icon,
-                group: 0,
-            });
-        }
-    }
-    rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
-    Data { groups: Vec::new(), rows, ..Default::default() }
-}
-
-// --- Execuções automáticas ------------------------------------------------------
-
-/// Os itens desligados pelo usuário (Gerenciador de Tarefas ▸ Inicializar):
-/// nome → desativado. Ficam em `Explorer\StartupApproved\<lista>`.
-fn startup_disabled(root: HKEY, list: &str) -> HashMap<String, bool> {
-    let path = format!("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\{list}");
-    let Some(key) = Key::open(root, &path, KEY_WOW64_64KEY) else { return HashMap::new() };
-    // O primeiro byte é ímpar quando o item está desativado (03) e par quando ativo (02, 06).
-    key.values().into_iter().map(|(name, _, data)| (name.to_lowercase(), data.first().is_some_and(|b| b & 1 == 1))).collect()
-}
-
-/// O destino e os argumentos de um atalho (.lnk).
-fn shortcut_target(link: &IShellLinkW, file: &str) -> Option<String> {
-    unsafe {
-        let persist: IPersistFile = link.cast().ok()?;
-        persist.Load(PCWSTR(wide(file).as_ptr()), STGM_READ).ok()?;
-        let mut path = [0u16; 1024];
-        link.GetPath(&mut path, std::ptr::null_mut(), 0).ok()?;
-        let target = text(&path);
-        (!target.is_empty()).then_some(target)
-    }
-}
-
-fn autoruns(_: Vec<u32>) -> Data {
-    let mut data = Data::default();
-    // A chave da linha diz onde o item é ligado e desligado (ver `set_autorun`):
-    // raiz | lista de StartupApproved | origem | nome.
-    let add = |data: &mut Data, group: usize, key: String, name: String, enabled: bool, command: String, file: String| {
-        let info = process::file_info(&file);
-        data.rows.push(Row {
-            key,
-            cells: vec![name, if enabled { "Sim" } else { "Não" }.to_string(), info.product, info.company, command, info.description],
-            icon: file,
-            group,
-        });
-    };
-
-    unsafe {
-        // As pastas "Inicializar" do usuário e de todos os usuários.
-        let initialized = CoInitializeEx(None, COINIT_APARTMENTTHREADED).is_ok();
-        let link: Option<IShellLinkW> = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).ok();
-        for (folder, root) in [(CSIDL_STARTUP, HKEY_CURRENT_USER), (CSIDL_COMMON_STARTUP, HKEY_LOCAL_MACHINE)] {
-            let mut path = [0u16; 260];
-            if SHGetFolderPathW(None, folder as i32, None, 0, &mut path).is_err() {
-                continue;
-            }
-            let directory = text(&path);
-            let disabled = startup_disabled(root, "StartupFolder");
-            let place = format!("{directory}\\");
-            let group = data.group(place.as_str(), &["Pastas de inicialização", &place]);
-            let Ok(entries) = std::fs::read_dir(&directory) else { continue };
-            for entry in entries.flatten() {
-                let name = entry.file_name().to_string_lossy().to_string();
-                // Subpastas não são executadas (há programas que guardam numa os itens desligados).
-                if name.eq_ignore_ascii_case("desktop.ini") || entry.file_type().is_ok_and(|t| t.is_dir()) {
-                    continue;
-                }
-                let file = entry.path().to_string_lossy().to_string();
-                let target = match &link {
-                    Some(link) if name.to_lowercase().ends_with(".lnk") => shortcut_target(link, &file).unwrap_or(file),
-                    _ => file,
-                };
-                let enabled = !disabled.get(&name.to_lowercase()).copied().unwrap_or(false);
-                let label = if root == HKEY_LOCAL_MACHINE { "HKLM" } else { "HKCU" };
-                add(&mut data, group, format!("{label}|StartupFolder|pasta|{name}"), name, enabled, target.clone(), target);
-            }
-        }
-        drop(link);
-        if initialized {
-            CoUninitialize();
-        }
-    }
-
-    // As chaves Run e RunOnce do registro.
-    const BASE: &str = "Software\\Microsoft\\Windows\\CurrentVersion";
-    let sources = [
-        ("HKCU", HKEY_CURRENT_USER, KEY_WOW64_64KEY, "Run", "Run", ""),
-        ("HKCU", HKEY_CURRENT_USER, KEY_WOW64_64KEY, "RunOnce", "", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, "Run", "Run", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, "RunOnce", "", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY, "Run", "Run32", "Wow6432Node\\"),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY, "RunOnce", "", "Wow6432Node\\"),
-        // As demais chaves de valores executados no logon. Sem lista de
-        // aprovação: não há como desligar, só excluir.
-        ("HKCU", HKEY_CURRENT_USER, KEY_WOW64_64KEY, "Policies\\Explorer\\Run", "", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, "Policies\\Explorer\\Run", "", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY, "Policies\\Explorer\\Run", "", "Wow6432Node\\"),
-        ("HKCU", HKEY_CURRENT_USER, KEY_WOW64_64KEY, "RunServices", "", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, "RunServices", "", ""),
-        ("HKCU", HKEY_CURRENT_USER, KEY_WOW64_64KEY, "RunServicesOnce", "", ""),
-        ("HKLM", HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, "RunServicesOnce", "", ""),
-    ];
-    for (label, root, view, key_name, approved, node) in sources {
-        let Some(key) = Key::open(root, &format!("{BASE}\\{key_name}"), view) else { continue };
-        let values = key.values();
-        // Só as chaves Run aparecem vazias; as outras, só quando têm algo.
-        if values.is_empty() && key_name != "Run" {
-            continue;
-        }
-        let disabled = if approved.is_empty() { HashMap::new() } else { startup_disabled(root, approved) };
-        let place = format!("{label}\\Software\\{node}Microsoft\\Windows\\CurrentVersion\\{key_name}");
-        let group = data.group(place.as_str(), &["Registro", &place]);
-        for (name, kind, bytes) in values {
-            let command = reg_text(kind, &bytes);
-            if name.is_empty() || command.is_empty() {
-                continue;
-            }
-            let enabled = !disabled.get(&name.to_lowercase()).copied().unwrap_or(false);
-            let file = executable_of(&command);
-            add(&mut data, group, format!("{label}|{approved}|{node}{key_name}|{name}"), name, enabled, command, file);
-        }
-    }
-
-    // As tarefas agendadas (todas as pastas, ocultas incluídas).
-    if let Ok(tasks) = crate::schtasks::list() {
-        let group = data.group("Tarefas agendadas", &[]);
-        for task in tasks {
-            let info = process::file_info(&task.exe);
-            let mut notes = vec![task.state.clone()];
-            if !task.triggers.is_empty() {
-                notes.push(task.triggers.clone());
-            }
-            if !task.next_run.is_empty() {
-                notes.push(format!("próxima: {}", task.next_run));
-            }
-            data.rows.push(Row {
-                key: format!("task|x|tarefa|{}", task.path),
-                cells: vec![
-                    task.path.trim_start_matches('\\').to_string(),
-                    if task.enabled { "Sim" } else { "Não" }.to_string(),
-                    info.product,
-                    if info.company.is_empty() { task.author } else { info.company },
-                    task.command,
-                    notes.join(" · "),
-                ],
-                icon: task.exe,
-                group,
-            });
-        }
-    }
-
-    // As extensões do shell aprovadas (menus de contexto, colunas, sobreposições…).
-    const EXTENSIONS: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions";
-    for (label, root) in [("HKLM", HKEY_LOCAL_MACHINE), ("HKCU", HKEY_CURRENT_USER)] {
-        let Some(key) = Key::open(root, &format!("{EXTENSIONS}\\Approved"), KEY_WOW64_64KEY) else { continue };
-        let blocked: Vec<String> = [HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER]
-            .into_iter()
-            .filter_map(|root| Key::open(root, &format!("{EXTENSIONS}\\Blocked"), KEY_WOW64_64KEY))
-            .flat_map(|key| key.values().into_iter().map(|(name, _, _)| name.to_lowercase()))
-            .collect();
-        let values = key.values();
-        if values.is_empty() {
-            continue;
-        }
-        let place = format!("Extensões do shell — {label}\\{EXTENSIONS}\\Approved");
-        let group = data.group(place.as_str(), &["Explorer", &place]);
-        for (clsid, kind, bytes) in values {
-            if !clsid.starts_with('{') {
-                continue;
-            }
-            // O arquivo que implementa a extensão.
-            let server = clsid_server(&clsid, KEY_WOW64_64KEY);
-            let file = server_file(&server);
-            let info = process::file_info(&file);
-            let title = reg_text(kind, &bytes);
-            data.rows.push(Row {
-                key: format!("shellext|{label}|clsid|{clsid}"),
-                cells: vec![
-                    if title.is_empty() { clsid.clone() } else { title },
-                    if blocked.contains(&clsid.to_lowercase()) { "Não" } else { "Sim" }.to_string(),
-                    info.product,
-                    info.company,
-                    if server.is_empty() { clsid.clone() } else { server },
-                    info.description,
-                ],
-                icon: file,
-                group,
-            });
-        }
-    }
-    fixed_autoruns(&mut data);
-    data.rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
-    data
-}
-
-/// Uma linha de um ponto de partida que não é ligado, desligado nem excluído
-/// por aqui (Winlogon, extensões do Internet Explorer, pacotes da LSA…): a
-/// chave da linha guarda o caminho do registro, para abri-lo no editor.
-fn fixed_row(registry: &str, id: &str, name: String, command: String, file: String) -> Row {
-    let info = process::file_info(&file);
-    Row {
-        key: format!("fixo||{registry}|{id}"),
-        cells: vec![name, "Sim".to_string(), info.product, info.company, command, info.description],
-        icon: file,
-        group: 0,
-    }
-}
-
-/// Acrescenta um grupo com as suas linhas, dentro de uma categoria; grupo vazio
-/// não aparece.
-fn add_group(data: &mut Data, category: &str, title: &str, rows: Vec<Row>) {
-    if rows.is_empty() {
-        return;
-    }
-    let group = if category.is_empty() { data.group(title, &[]) } else { data.group(title, &[category, title]) };
-    data.rows.extend(rows.into_iter().map(|row| Row { group, ..row }));
-}
-
-/// Os pontos de partida além das pastas, das chaves Run, das tarefas e das
-/// extensões aprovadas: logon do Windows, Active Setup, Internet Explorer,
-/// ganchos do Explorer, depuradores de imagem, sessão de boot, LSA e
-/// monitores de impressão. Só leitura.
-fn fixed_autoruns(data: &mut Data) {
-    const NT: &str = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion";
-    const CURRENT: &str = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion";
-    const CONTROL: &str = "SYSTEM\\CurrentControlSet\\Control";
-    const MACHINE: &str = "HKEY_LOCAL_MACHINE";
-    const USER: &str = "HKEY_CURRENT_USER";
-    // As duas visões do registro de programas: 64 bits e 32 bits (WOW6432Node).
-    let views = [(KEY_WOW64_64KEY, "", ""), (KEY_WOW64_32KEY, "WOW6432Node\\", " (32 bits)")];
-    // Como o Editor do Registro escreve uma chave de HKLM\SOFTWARE numa visão.
-    let shown = |path: &str, node: &str| format!("{MACHINE}\\{}", path.replacen("SOFTWARE\\", &format!("SOFTWARE\\{node}"), 1));
-    // O primeiro programa de uma linha "a.exe, b.exe" ou "a.exe /opção".
-    let first_program = |command: &str| {
-        let first = command.split(',').next().unwrap_or("");
-        locate(&executable_of(first), "exe")
-    };
-
-    // Logon do Windows: o shell, o que roda ao entrar e as listas antigas.
-    let mut rows = Vec::new();
-    let winlogon = format!("{NT}\\Winlogon");
-    for (root, label, whose) in [(HKEY_LOCAL_MACHINE, MACHINE, "todos os usuários"), (HKEY_CURRENT_USER, USER, "este usuário")] {
-        for value in ["Shell", "Userinit", "Taskman", "AppSetup", "VmApplet", "GinaDLL"] {
-            let command = reg_string(root, &winlogon, KEY_WOW64_64KEY, value);
-            if !command.trim().is_empty() {
-                let registry = format!("{label}\\{winlogon}");
-                rows.push(fixed_row(&registry, &format!("{whose}{value}"), format!("{value} ({whose})"), command.clone(), first_program(&command)));
-            }
-        }
-    }
-    let windows = format!("{NT}\\Windows");
-    for value in ["Load", "Run"] {
-        let command = reg_string(HKEY_CURRENT_USER, &windows, KEY_WOW64_64KEY, value);
-        if !command.trim().is_empty() {
-            rows.push(fixed_row(&format!("{USER}\\{windows}"), value, value.to_string(), command.clone(), first_program(&command)));
-        }
-    }
-    add_group(data, "Sistema", "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows", rows);
-
-    // DLLs carregadas em todo programa com janela.
-    let mut rows = Vec::new();
-    for (view, node, bits) in views {
-        let list = reg_string(HKEY_LOCAL_MACHINE, &windows, view, "AppInit_DLLs");
-        for dll in list.split([',', ' ']).filter(|dll| !dll.is_empty()) {
-            rows.push(fixed_row(&shown(&windows, node), &format!("{node}{dll}"), format!("{dll}{bits}"), dll.to_string(), locate(dll, "dll")));
-        }
-    }
-    add_group(data, "Sistema", "AppInit_DLLs — carregadas em todos os programas", rows);
-
-    // Active Setup: roda uma vez por usuário, no primeiro logon depois de instalado.
-    let mut rows = Vec::new();
-    let setup = "SOFTWARE\\Microsoft\\Active Setup\\Installed Components";
-    for (view, node, bits) in views {
-        let Some(list) = Key::open(HKEY_LOCAL_MACHINE, setup, view) else { continue };
-        for component in list.subkeys() {
-            let path = format!("{setup}\\{component}");
-            let command = reg_string(HKEY_LOCAL_MACHINE, &path, view, "StubPath");
-            if command.trim().is_empty() {
-                continue;
-            }
-            let title = reg_string(HKEY_LOCAL_MACHINE, &path, view, "");
-            let name = if title.is_empty() { component.clone() } else { title };
-            rows.push(fixed_row(&shown(&path, node), &format!("{node}{component}"), format!("{name}{bits}"), command.clone(), first_program(&command)));
-        }
-    }
-    add_group(data, "Sistema", "Active Setup — componentes instalados", rows);
-
-    // Internet Explorer: objetos auxiliares, barras e botões.
-    let mut rows = Vec::new();
-    let helpers = format!("{CURRENT}\\Explorer\\Browser Helper Objects");
-    let toolbar = "SOFTWARE\\Microsoft\\Internet Explorer\\Toolbar";
-    let extensions = "SOFTWARE\\Microsoft\\Internet Explorer\\Extensions";
-    let class_row = |registry: &str, id: &str, kind: &str, clsid: &str, view: REG_SAM_FLAGS, bits: &str| {
-        let (server, title) = (clsid_server(clsid, view), clsid_name(clsid, view));
-        let name = if title.is_empty() { clsid.to_string() } else { title };
-        let file = server_file(&server);
-        fixed_row(registry, id, format!("{kind}: {name}{bits}"), if server.is_empty() { clsid.to_string() } else { server }, file)
-    };
-    for (view, node, bits) in views {
-        if let Some(list) = Key::open(HKEY_LOCAL_MACHINE, &helpers, view) {
-            for clsid in list.subkeys() {
-                rows.push(class_row(&shown(&format!("{helpers}\\{clsid}"), node), &format!("bho{node}{clsid}"), "Objeto auxiliar", &clsid, view, bits));
-            }
-        }
-        if let Some(list) = Key::open(HKEY_LOCAL_MACHINE, toolbar, view) {
-            for (clsid, _, _) in list.values().into_iter().filter(|(name, _, _)| name.starts_with('{')) {
-                rows.push(class_row(&shown(toolbar, node), &format!("barra{node}{clsid}"), "Barra de ferramentas", &clsid, view, bits));
-            }
-        }
-    }
-    let extension_sources =
-        [(HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, shown(extensions, ""), ""), (HKEY_LOCAL_MACHINE, KEY_WOW64_32KEY, shown(extensions, "WOW6432Node\\"), " (32 bits)"), (HKEY_CURRENT_USER, KEY_WOW64_64KEY, format!("{USER}\\{extensions}"), " (usuário)")];
-    for (root, view, registry, note) in extension_sources {
-        let Some(list) = Key::open(root, extensions, view) else { continue };
-        for extension in list.subkeys() {
-            let path = format!("{extensions}\\{extension}");
-            let get = |name: &str| reg_string(root, &path, view, name);
-            let title = [get("ButtonText"), get("MenuText")].into_iter().find(|text| !text.is_empty()).unwrap_or_else(|| extension.clone());
-            // O que o botão faz: um programa, um script ou uma classe COM.
-            let class = [get("ClsidExtension"), get("BandCLSID")].into_iter().find(|text| !text.is_empty()).unwrap_or_default();
-            let command =
-                [get("Exec"), get("Script"), if class.is_empty() { String::new() } else { clsid_server(&class, view) }].into_iter().find(|text| !text.is_empty()).unwrap_or(class);
-            let file = server_file(&command);
-            rows.push(fixed_row(&format!("{registry}\\{extension}"), &format!("ext{note}{extension}"), format!("Extensão: {title}{note}"), command, file));
-        }
-    }
-    add_group(data, "", "Internet Explorer — objetos auxiliares, barras e extensões", rows);
-
-    // Ganchos do Explorer, carregados com a área de trabalho.
-    let mut rows = Vec::new();
-    for (view, node, bits) in views {
-        let delayed = format!("{CURRENT}\\ShellServiceObjectDelayLoad");
-        if let Some(list) = Key::open(HKEY_LOCAL_MACHINE, &delayed, view) {
-            for (name, kind, bytes) in list.values() {
-                let clsid = reg_text(kind, &bytes);
-                if clsid.starts_with('{') {
-                    rows.push(class_row(&shown(&delayed, node), &format!("atraso{node}{name}"), "Objeto de serviço", &clsid, view, bits));
-                }
-            }
-        }
-        for (key_name, kind) in [("ShellExecuteHooks", "Gancho de execução"), ("SharedTaskScheduler", "Agendador compartilhado")] {
-            let path = format!("{CURRENT}\\Explorer\\{key_name}");
-            let Some(list) = Key::open(HKEY_LOCAL_MACHINE, &path, view) else { continue };
-            for (clsid, _, _) in list.values().into_iter().filter(|(name, _, _)| name.starts_with('{')) {
-                rows.push(class_row(&shown(&path, node), &format!("{key_name}{node}{clsid}"), kind, &clsid, view, bits));
-            }
-        }
-    }
-    add_group(data, "Explorer", "Explorer — objetos carregados com a área de trabalho", rows);
-
-    // Depuradores de imagem: o programa citado roda no lugar do executável.
-    let mut rows = Vec::new();
-    let options = format!("{NT}\\Image File Execution Options");
-    for (view, node, bits) in views {
-        let Some(list) = Key::open(HKEY_LOCAL_MACHINE, &options, view) else { continue };
-        for image in list.subkeys() {
-            let path = format!("{options}\\{image}");
-            let command = reg_string(HKEY_LOCAL_MACHINE, &path, view, "Debugger");
-            if !command.trim().is_empty() {
-                rows.push(fixed_row(&shown(&path, node), &format!("{node}{image}"), format!("{image}{bits}"), command.clone(), first_program(&command)));
-            }
-        }
-    }
-    add_group(data, "Sistema", "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)", rows);
-
-    // O que o gerenciador de sessão roda antes do logon.
-    let mut rows = Vec::new();
-    let session = format!("{CONTROL}\\Session Manager");
-    for value in ["BootExecute", "SetupExecute", "Execute", "S0InitialCommand"] {
-        let Some((kind, bytes)) = reg_read(HKEY_LOCAL_MACHINE, &session, KEY_WOW64_64KEY, value) else { continue };
-        for (i, command) in reg_list(kind, &bytes).into_iter().enumerate() {
-            // "autocheck autochk *": o programa é a segunda palavra.
-            let mut words = command.split_whitespace();
-            let program = match words.next() {
-                Some("autocheck") => words.next().unwrap_or(""),
-                Some(word) => word,
-                None => continue,
-            };
-            rows.push(fixed_row(&format!("{MACHINE}\\{session}"), &format!("{value}{i}"), value.to_string(), command.clone(), locate(program, "exe")));
-        }
-    }
-    add_group(data, "Sistema", "Partida do sistema — gerenciador de sessão", rows);
-
-    // Pacotes que a LSA carrega: veem senhas e logons.
-    let mut rows = Vec::new();
-    for (key_name, values) in [("Lsa", &["Authentication Packages", "Notification Packages", "Security Packages"][..]), ("Lsa\\OSConfig", &["Security Packages"][..])] {
-        let path = format!("{CONTROL}\\{key_name}");
-        for value in values {
-            let Some((kind, bytes)) = reg_read(HKEY_LOCAL_MACHINE, &path, KEY_WOW64_64KEY, value) else { continue };
-            for package in reg_list(kind, &bytes).into_iter().filter(|package| package.trim_matches('"') != "") {
-                rows.push(fixed_row(&format!("{MACHINE}\\{path}"), &format!("{key_name}{value}{package}"), format!("{package} ({value})"), package.clone(), locate(&package, "dll")));
-            }
-        }
-    }
-    add_group(data, "Sistema", "LSA — pacotes de autenticação, de segurança e de aviso de senha", rows);
-
-    // Monitores de impressão: DLLs carregadas pelo spooler.
-    let mut rows = Vec::new();
-    let monitors = format!("{CONTROL}\\Print\\Monitors");
-    if let Some(list) = Key::open(HKEY_LOCAL_MACHINE, &monitors, KEY_WOW64_64KEY) {
-        for monitor in list.subkeys() {
-            let path = format!("{monitors}\\{monitor}");
-            let driver = reg_string(HKEY_LOCAL_MACHINE, &path, KEY_WOW64_64KEY, "Driver");
-            if !driver.is_empty() {
-                rows.push(fixed_row(&format!("{MACHINE}\\{path}"), &monitor, monitor.clone(), driver.clone(), locate(&driver, "dll")));
-            }
-        }
-    }
-    add_group(data, "Sistema", "Monitores de impressão", rows);
-}
-
 // --- Ações ----------------------------------------------------------------------
-
-/// Liga ou desliga um item de inicialização do jeito que o Gerenciador de
-/// Tarefas faz: marcando-o em `Explorer\StartupApproved`. O item em si (o
-/// atalho ou o valor em Run) não é apagado.
-pub fn set_autorun(key: &str, enabled: bool) -> Result<(), String> {
-    let mut parts = key.splitn(4, '|');
-    let (label, list) = (parts.next().unwrap_or(""), parts.next().unwrap_or(""));
-    let name = parts.nth(1).unwrap_or("");
-    // Tarefas agendadas são ligadas e desligadas no próprio Agendador.
-    if label == "task" {
-        return crate::schtasks::set_enabled(name, enabled);
-    }
-    if label == "shellext" {
-        return set_shell_extension(list == "HKLM", name, enabled);
-    }
-    if list.is_empty() || name.is_empty() {
-        return Err("Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui.".to_string());
-    }
-    let root = if label == "HKLM" { HKEY_LOCAL_MACHINE } else { HKEY_CURRENT_USER };
-    let path = wide(&format!("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\{list}"));
-    // 02 = ativo; 03 = desativado, seguido de quando foi desligado (FILETIME).
-    let mut data = [0u8; 12];
-    data[0] = if enabled { 2 } else { 3 };
-    if !enabled {
-        let since_1601 = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() / 100) as u64 + 116_444_736_000_000_000;
-        data[4..].copy_from_slice(&since_1601.to_le_bytes());
-    }
-    let explain = |code: u32| match code {
-        5 => "Acesso negado: os itens de todos os usuários (HKLM) só podem ser alterados como administrador.".to_string(),
-        _ => format!("Não foi possível gravar no registro (erro {code})."),
-    };
-    unsafe {
-        let mut handle = HKEY::default();
-        let status = RegCreateKeyExW(root, PCWSTR(path.as_ptr()), None, PCWSTR::null(), REG_OPTION_NON_VOLATILE, KEY_SET_VALUE | KEY_WOW64_64KEY, None, &mut handle, None);
-        if status.is_err() {
-            return Err(explain(status.0));
-        }
-        let handle = Key(handle);
-        let status = RegSetValueExW(handle.0, PCWSTR(wide(name).as_ptr()), None, REG_BINARY, Some(&data));
-        if status.is_err() {
-            return Err(explain(status.0));
-        }
-    }
-    Ok(())
-}
-
-/// Liga ou desliga uma extensão do shell pela lista de bloqueio do Windows
-/// (`Shell Extensions\\Blocked`): o Explorer deixa de carregar as extensões que
-/// estão nela. A extensão em si continua registrada. Vale para as janelas do
-/// Explorer abertas depois da mudança.
-fn set_shell_extension(machine: bool, clsid: &str, enabled: bool) -> Result<(), String> {
-    const BLOCKED: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked";
-    let explain = |code: u32| match code {
-        5 => "Acesso negado: as extensões de todos os usuários (HKLM) só podem ser alteradas como administrador.".to_string(),
-        _ => format!("Não foi possível gravar no registro (erro {code})."),
-    };
-    let path = wide(BLOCKED);
-    let value = wide(clsid);
-    unsafe {
-        if enabled {
-            // Sai da lista de bloqueio onde quer que esteja.
-            for root in [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE] {
-                let mut handle = HKEY::default();
-                let opened = RegOpenKeyExW(root, PCWSTR(path.as_ptr()), None, KEY_READ | KEY_WOW64_64KEY, &mut handle);
-                if opened.is_err() {
-                    continue;
-                }
-                let present = Key(handle).values().into_iter().any(|(name, _, _)| name.eq_ignore_ascii_case(clsid));
-                if !present {
-                    continue;
-                }
-                let mut handle = HKEY::default();
-                let status = RegOpenKeyExW(root, PCWSTR(path.as_ptr()), None, KEY_SET_VALUE | KEY_WOW64_64KEY, &mut handle);
-                if status.is_err() {
-                    return Err(explain(status.0));
-                }
-                let handle = Key(handle);
-                let status = windows::Win32::System::Registry::RegDeleteValueW(handle.0, PCWSTR(value.as_ptr()));
-                if status.is_err() {
-                    return Err(explain(status.0));
-                }
-            }
-        } else {
-            let root = if machine { HKEY_LOCAL_MACHINE } else { HKEY_CURRENT_USER };
-            let mut handle = HKEY::default();
-            let status = RegCreateKeyExW(root, PCWSTR(path.as_ptr()), None, PCWSTR::null(), REG_OPTION_NON_VOLATILE, KEY_SET_VALUE | KEY_WOW64_64KEY, None, &mut handle, None);
-            if status.is_err() {
-                return Err(explain(status.0));
-            }
-            let handle = Key(handle);
-            // O dado é só um rótulo; o que vale é o nome do valor.
-            let label: Vec<u8> = wide("Explore your System").iter().flat_map(|unit| unit.to_le_bytes()).collect();
-            let status = RegSetValueExW(handle.0, PCWSTR(value.as_ptr()), None, windows::Win32::System::Registry::REG_SZ, Some(&label));
-            if status.is_err() {
-                return Err(explain(status.0));
-            }
-        }
-    }
-    Ok(())
-}
 
 /// Roda uma linha de comando (a de um desinstalador). Se o programa exigir
 /// elevação, passa pelo shell, que mostra o pedido do Windows.
@@ -1883,6 +1079,7 @@ mod tests {
         assert_eq!(steps("task|x|tarefa|\\Microsoft\\Windows\\Defrag\\ScheduledDefrag", ""), ["Microsoft\\Windows", "Defrag"]);
         assert_eq!(steps("task|x|tarefa|\\Microsoft\\WindowsX\\y", ""), ["Microsoft\\WindowsX"]);
         assert_eq!(steps("task|x|tarefa|\\Microsoft\\Windows\\y", ""), ["Microsoft\\Windows"]);
+        assert_eq!(steps("task|x2|tarefa|\\Microsoft\\Windows\\y", ""), ["Microsoft\\Windows"], "a segunda ação fica junto da primeira");
         assert!(steps("task|x|tarefa|\\Atualizar", "").is_empty());
         assert_eq!(steps("fixo||x|y", "Barra de ferramentas: Nome"), ["Barras de ferramentas"]);
         assert_eq!(tell_apart(vec!["A".into(), "B".into(), "A".into()]), ["A", "B", "A (2)"]);
@@ -1910,25 +1107,5 @@ mod tests {
         assert_eq!(reg_list(1, &data), ["msv1_0"]);
         // Outros tipos (binário, número) não são texto.
         assert!(reg_list(4, &[1, 0, 0, 0]).is_empty());
-    }
-
-    #[test]
-    fn ocioso_ordena_pelos_digitos() {
-        assert_eq!(idle_text(37), "0:00:37");
-        assert_eq!(idle_text(3_600 + 5 * 60 + 9), "1:05:09");
-        assert_eq!(idle_text(49 * 3_600), "49:00:00");
-        // Lidos como número (só os dígitos), crescem junto com o tempo.
-        let digits = |seconds: u64| idle_text(seconds).replace(':', "").parse::<u64>().unwrap();
-        assert!(digits(59) < digits(60) && digits(3_599) < digits(3_600) && digits(86_399) < digits(86_400));
-    }
-
-    #[test]
-    fn linha_fixa_guarda_o_caminho_do_registro() {
-        let row = fixed_row("HKEY_LOCAL_MACHINE\\SOFTWARE\\X", "Shell", "Shell".to_string(), "explorer.exe".to_string(), String::new());
-        assert_eq!(row.key, "fixo||HKEY_LOCAL_MACHINE\\SOFTWARE\\X|Shell");
-        assert_eq!(crate::actions::autorun_kind(&row.key), crate::actions::Autorun::Fixed);
-        assert_eq!(crate::actions::autorun_registry_path(&row.key), "HKEY_LOCAL_MACHINE\\SOFTWARE\\X");
-        // Sem lista de aprovação: a linha não tem caixa de seleção.
-        assert_eq!(row.key.split('|').nth(1), Some(""));
     }
 }

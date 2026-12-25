@@ -15,12 +15,17 @@
 //! Só há leituras, e sem o driver falta apenas a última parte.
 
 mod cpu;
+mod declared;
 pub(crate) mod dram;
 pub mod faults;
 mod guards;
+mod pci;
 mod power;
+mod reserved;
 mod smbios;
 pub(crate) mod spd;
+mod uefi;
+mod usb;
 
 use std::sync::{Arc, Mutex};
 
@@ -47,6 +52,17 @@ fn line(item: impl Into<String>, value: impl ToString, detail: impl Into<String>
     Line { item: item.into(), value: value.to_string(), detail: detail.into() }
 }
 
+/// Um tempo comprido: "7 h 52 min".
+fn span(seconds: u64) -> String {
+    match (seconds / 86400, seconds / 3600 % 24, seconds / 60 % 60) {
+        (0, 0, 0) => format!("{seconds} s"),
+        (0, 0, minutes) => format!("{minutes} min"),
+        (0, hours, minutes) => format!("{hours} h {minutes} min"),
+        (1, hours, _) => format!("1 dia e {hours} h"),
+        (days, hours, _) => format!("{days} dias e {hours} h"),
+    }
+}
+
 fn yes_no(on: bool) -> &'static str {
     if on { "Sim" } else { "Não" }
 }
@@ -68,12 +84,15 @@ const SLOTS: &str = "Slots";
 const PORTS: &str = "Conectores";
 const SOLDERED: &str = "Dispositivos na placa";
 const PCI: &str = "Dispositivos PCI";
+const USB: &str = "Dispositivos USB";
+const RESERVED: &str = "Recursos reservados";
+const FAULTS: &str = "Falhas registradas";
 const TIMINGS: &str = "Tempos";
 const SUMMARY: &str = "Resumo";
 const MODULES: &str = "Pentes";
 
 /// Os assuntos, na ordem em que aparecem.
-const SUBJECTS: [(&str, &str); 18] = [
+const SUBJECTS: [(&str, &str); 22] = [
     (PROCESSOR, NOW),
     (PROCESSOR, IDENTITY),
     (PROCESSOR, CORES),
@@ -88,6 +107,10 @@ const SUBJECTS: [(&str, &str); 18] = [
     (BOARD, SOLDERED),
     (BOARD, PORTS),
     (BOARD, PCI),
+    (BOARD, USB),
+    (BOARD, RESERVED),
+    (BOARD, POWER),
+    (BOARD, FAULTS),
     (MEMORY, NOW),
     (MEMORY, SUMMARY),
     (MEMORY, TIMINGS),
@@ -97,10 +120,21 @@ const SUBJECTS: [(&str, &str); 18] = [
 /// Uma linha, com a parte do computador e o assunto dela.
 type Entry = ((&'static str, &'static str), Line);
 
+/// Um nó dentro de um assunto: um dispositivo, um hub, uma lista de acontecimentos.
+#[derive(Default)]
+struct Twig {
+    subject: (&'static str, &'static str),
+    path: Vec<String>,
+    lines: Vec<Line>,
+}
+
 /// O que não muda.
 #[derive(Default)]
 struct Sheet {
     lines: Vec<Entry>,
+    twigs: Vec<Twig>,
+    /// O cache L3 de cada processador lógico, quando há mais de um: o número e o tamanho.
+    thirds: Vec<Option<(usize, u32)>>,
     /// Cada pente de memória, com o nome do encaixe.
     modules: Vec<Module>,
     /// O clock do barramento, em MHz, para o multiplicador.
@@ -123,10 +157,12 @@ struct Module {
 
 struct State {
     sheet: Option<Arc<Sheet>>,
+    /// O que demora mais: os registros do Windows, os hubs USB e as variáveis do UEFI.
+    more: Option<Arc<Sheet>>,
     loading: bool,
 }
 
-static STATE: Mutex<State> = Mutex::new(State { sheet: None, loading: false });
+static STATE: Mutex<State> = Mutex::new(State { sheet: None, more: None, loading: false });
 
 fn state() -> std::sync::MutexGuard<'static, State> {
     STATE.lock().unwrap_or_else(|poison| poison.into_inner())
@@ -136,7 +172,7 @@ fn state() -> std::sync::MutexGuard<'static, State> {
 pub fn invalidate() {
     let mut state = state();
     if !state.loading {
-        state.sheet = None;
+        (state.sheet, state.more) = (None, None);
     }
 }
 
@@ -174,6 +210,16 @@ fn acpi_tables() -> Vec<String> {
     out.sort();
     out.dedup();
     out
+}
+
+/// Uma tabela ACPI inteira; vazia se o BIOS não a entregou.
+fn acpi_table(name: [u8; 4]) -> Vec<u8> {
+    let id = u32::from_le_bytes(name);
+    let size = unsafe { GetSystemFirmwareTable(ACPI, id, None) } as usize;
+    let mut buffer = vec![0u8; size.min(1 << 20)];
+    let got = unsafe { GetSystemFirmwareTable(ACPI, id, Some(&mut buffer)) } as usize;
+    buffer.truncate(got.min(size));
+    buffer
 }
 
 /// A tabela SMBIOS e a versão dela.
@@ -254,24 +300,9 @@ fn pci_devices() -> Vec<Pci> {
     found
 }
 
-fn pci_lines(devices: &[Pci]) -> Vec<Line> {
+fn pci_twigs(devices: &[Pci]) -> Vec<Twig> {
     let names = crate::sections::tell_apart(devices.iter().map(|pci| pci.name.clone()).collect());
-    let one = |(name, pci): (String, &Pci)| {
-        let mut parts = Vec::new();
-        if let [Some((now, _)), most] = pci.node.pci_link() {
-            // O que chega a mais do que usa agora pode estar economizando, ou num slot menor.
-            parts.push(match most {
-                Some((most, _)) if most != now => format!("{now}; aceita até {most}"),
-                _ => now,
-            });
-        }
-        if let Some((bus, device, function)) = pci.node.place() {
-            parts.push(format!("barramento {bus}, dispositivo {device}, função {function}"));
-        }
-        parts.push(pci.id.clone());
-        parts.push(format!("revisão {:02X}", pci.revision));
-        line(name, pci_class(pci.class), parts.join("; "))
-    };
+    let one = |(name, pci): (String, &Pci)| Twig { subject: (BOARD, PCI), path: vec![name], lines: pci::sheet(pci) };
     names.into_iter().zip(devices).map(one).collect()
 }
 
@@ -286,7 +317,9 @@ fn tpm() -> Vec<Line> {
     }
     let maker = [get("ManufacturerIdTxt"), get("ManufacturerVersion")].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" ");
     let on = |name: &str| matches!(get(name).to_lowercase().as_str(), "true" | "sim" | "1" | "-1");
-    vec![line("TPM", version, if maker.is_empty() { String::new() } else { format!("fabricante {maker}") }), line("TPM ligado", yes_no(on("IsEnabled_InitialValue") && on("IsActivated_InitialValue")), "o BitLocker e o Windows Hello guardam as chaves nele")]
+    let place = declared::inside_processor(get("ManufacturerIdTxt")).unwrap_or("");
+    let about = [if maker.is_empty() { String::new() } else { format!("fabricante {maker}") }, place.to_string()].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join("; ");
+    vec![line("TPM", version, about), line("TPM ligado", yes_no(on("IsEnabled_InitialValue") && on("IsActivated_InitialValue")), "o BitLocker e o Windows Hello guardam as chaves nele")]
 }
 
 // --- A ficha --------------------------------------------------------------------------------------------
@@ -301,12 +334,15 @@ fn mhz(value: u32) -> String {
     format!("{} MHz", thousands(value as u64))
 }
 
-fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, sockets: &[&smbios::Item], add: &mut dyn FnMut(&'static str, Line)) {
+fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, items: &[smbios::Item], sockets: &[&smbios::Item], add: &mut dyn FnMut(&'static str, Line)) {
     let name = if cpu.brand.is_empty() { reg_value(HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString") } else { cpu.brand.clone() };
     add(IDENTITY, line("Nome", name, ""));
     if let Some((design, process)) = cpu::design(cpu) {
         add(IDENTITY, line("Codinome", design, "o projeto, pelo modelo do processador"));
         add(IDENTITY, line("Processo de fabricação", process, ""));
+    }
+    if let Some(stepping) = cpu::revision(cpu) {
+        add(IDENTITY, line("Revisão do projeto", stepping, "a letra e o número do fabricante (stepping)"));
     }
     let maker = match cpu.vendor.as_str() {
         "GenuineIntel" => "Intel",
@@ -326,7 +362,9 @@ fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, sockets: &[&smbios::Ite
     for (index, item) in sockets.iter().enumerate() {
         let label = |name: &str| if sockets.len() > 1 { format!("{name} ({})", index + 1) } else { name.to_string() };
         let place = item.text(4);
-        let socket = item.byte(0x19).map_or("", smbios::socket);
+        // Os soquetes novos vêm por escrito, num campo do fim.
+        let written = if item.byte(0x19) == Some(0xFF) { item.text(0x32) } else { String::new() };
+        let socket = if written.is_empty() { item.byte(0x19).map_or("", smbios::socket) } else { &written };
         if !place.is_empty() || !socket.is_empty() {
             let (value, detail) = if socket.is_empty() { (place, String::new()) } else { (socket.to_string(), place) };
             add(IDENTITY, line(label("Soquete"), value, detail));
@@ -334,6 +372,7 @@ fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, sockets: &[&smbios::Ite
         if let Some(raw) = item.byte(0x11).filter(|raw| raw & 0x80 != 0 && raw & 0x7F != 0) {
             add(IDENTITY, line(label("Tensão declarada"), format!("{:.1} V", (raw & 0x7F) as f32 / 10.0).replace('.', ","), "a que o BIOS anotou ao ligar"));
         }
+        declared::socket(item).into_iter().for_each(|l| add(IDENTITY, Line { item: label(&l.item), ..l }));
         for (name, at) in [("Número de série do processador", 0x20), ("Código do processador", 0x22), ("Patrimônio do processador", 0x21)] {
             let text = item.text(at);
             if !text.is_empty() {
@@ -401,11 +440,20 @@ fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, sockets: &[&smbios::Ite
         let name = if twin { format!("{name} ({})", exact(cache.size as u64)) } else { name };
         let ways = if cache.ways == 0xFF { "totalmente associativo".to_string() } else { format!("{} vias", cache.ways) };
         let value = if cache.count > 1 { format!("{} × {}", cache.count, exact(cache.size as u64)) } else { exact(cache.size as u64) };
-        let mut detail = format!("{ways}, linhas de {} bytes; {} ao todo", cache.line, exact(cache.size as u64 * cache.count as u64));
+        let mut parts = vec![format!("{ways}, linhas de {} bytes", cache.line), format!("{} ao todo", exact(cache.size as u64 * cache.count as u64))];
         if cache.shared > 1 {
-            detail = format!("{detail}; cada um serve a {} processadores lógicos", cache.shared);
+            parts.push(format!("cada um serve a {} processadores lógicos", cache.shared));
         }
-        add(CORES, line(name, value, detail));
+        // O CPUID fala do núcleo em que a leitura caiu: só vale para o cache do mesmo tamanho.
+        if let Some(known) = cpu.traits.iter().find(|known| (known.level, known.kind, known.size) == (level as u32, cache.kind, cache.size)) {
+            parts.push(format!("{} conjuntos", thousands(known.sets as u64)));
+            if level > 1 {
+                parts.push(if known.inclusive { "repete o que está nos caches de baixo (inclusivo)" } else { "não repete tudo o que está nos caches de baixo" }.to_string());
+            }
+        }
+        // A tabela da placa junta os caches de instruções e de dados numa linha só.
+        parts.extend(declared::cache(items, level));
+        add(CORES, line(name, value, parts.join("; ")));
     }
     for tlb in &cpu.tlbs {
         let level = tlb.level;
@@ -448,10 +496,34 @@ fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, sockets: &[&smbios::Ite
             if !list.is_empty() {
                 // Na linha do AVX-512 o começo do nome é sempre o mesmo.
                 let short: Vec<&str> = list.iter().map(|name| name.strip_prefix("AVX-512").unwrap_or(name)).collect();
-                add(INSTRUCTIONS, line(family, list.len(), short.join(", ")));
+                let mut parts = vec![short.join(", ")];
+                if cpu.avx10 > 0 && list.contains(&"AVX10") {
+                    parts.push(format!("AVX10 versão {}", cpu.avx10));
+                }
+                add(INSTRUCTIONS, line(family, list.len(), parts.join("; ")));
             }
         }
     }
+}
+
+/// O que o BIOS declarou do processador ao Windows na última partida.
+fn boot_lines(cpu_max: u32, found: &[faults::Capability]) -> Vec<Entry> {
+    let mut out = Vec::new();
+    let Some(first) = found.first() else { return out };
+    // Os AMD não dizem a frequência máxima pela instrução; o firmware a declara ao Windows.
+    let most = found.iter().map(|c| c.most).max().unwrap_or(0);
+    if cpu_max == 0 && most > first.nominal {
+        out.push(((PROCESSOR, IDENTITY), line("Frequência máxima", mhz(most), "a que o BIOS declarou ao Windows nesta partida")));
+    }
+    let way = match first.way {
+        1 => ("Estados do ACPI", "o Windows escolhe entre as frequências que o BIOS ofereceu"),
+        2 => ("Controle da placa-mãe (PCC)", "o Windows pede, e a placa-mãe decide"),
+        3 => ("CPPC", "o Windows pede um desempenho, e o processador acha a frequência"),
+        4 => ("Driver do fabricante", "um complemento do Windows (PEP) cuida disso"),
+        _ => return out,
+    };
+    out.push(((PROCESSOR, POWER), line("Controle da frequência", way.0, way.1)));
+    out
 }
 
 /// As famílias de instruções, uma por linha.
@@ -495,6 +567,10 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
     };
     texts(PLATE, first(2), &[("Fabricante da placa-mãe", 4), ("Placa-mãe", 5), ("Versão da placa-mãe", 6), ("Número de série da placa-mãe", 7), ("Patrimônio da placa-mãe", 8), ("Lugar da placa-mãe", 0x0A)]);
     texts(PLATE, first(1), &[("Fabricante do computador", 4), ("Computador", 5), ("Família do computador", 0x1A), ("Versão do computador", 6), ("Código do modelo (SKU)", 0x19), ("Número de série do computador", 7)]);
+    declared::board(items).into_iter().for_each(|l| add(PLATE, l));
+    if let Some(profile) = declared::profile(&acpi_table(*b"FACP")) {
+        add(PLATE, profile);
+    }
     if let Some(kind) = first(3).and_then(|item| item.byte(5)).map(smbios::chassis).filter(|kind| !kind.is_empty()) {
         add(PLATE, line("Gabinete", kind, ""));
     }
@@ -507,6 +583,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
     if let Some(state) = first(3).and_then(|item| item.byte(0x0B)).map(smbios::condition).filter(|state| !state.is_empty()) {
         add(PLATE, line("Temperatura do gabinete ao ligar", state, "segundo o BIOS"));
     }
+    declared::chassis(items).into_iter().for_each(|l| add(PLATE, l));
     if let Some(system) = first(1) {
         let uuid = smbios::uuid(system);
         if !uuid.is_empty() {
@@ -523,6 +600,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
             break;
         }
     }
+    declared::probes(items).into_iter().for_each(|l| add(PLATE, l));
     // A ponte do processador e a do chipset, com o nome que o driver dá.
     for (class, label) in [(0x0600, "Ponte do processador"), (0x0601, "Chipset")] {
         let mut bridges: Vec<&Pci> = devices.iter().filter(|pci| pci.class == class).collect();
@@ -578,6 +656,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
             add(BIOS, line("USB antigo", yes_no(more & 2 != 0), "teclado e mouse USB fora do Windows"));
         }
     }
+    declared::firmware(items).into_iter().for_each(|l| add(BIOS, l));
     if let Some(language) = first(13).map(|item| item.text(0x15)).filter(|text| !text.is_empty()) {
         add(BIOS, line("Idioma do BIOS", language, ""));
     }
@@ -643,9 +722,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
         let mut parts = vec![state.to_string()];
         parts.push(item.byte(6).map_or("", smbios::slot_width).to_string());
         parts.push(item.byte(8).map_or("", smbios::slot_length).to_string());
-        if item.byte(0x0C).is_some_and(|flags| flags & 2 != 0) {
-            parts.push("aceita trocar com o computador ligado".to_string());
-        }
+        parts.extend(declared::slot(&smbios::slot_extra(item)));
         // Quem está nele: o dispositivo do endereço, ou os que há atrás da porta.
         if let (Some(bus), Some(place)) = (item.byte(0x0F).filter(|bus| *bus != 0xFF), item.byte(0x10).filter(|place| *place != 0xFF)) {
             let place = (bus as u32, place as u32 >> 3, place as u32 & 7);
@@ -661,14 +738,21 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
     for (name, (_, kind, state)) in crate::sections::tell_apart(names.iter().map(|(name, ..)| name.clone()).collect()).into_iter().zip(&names) {
         add(SLOTS, line(name, if kind.is_empty() { "Outro" } else { kind }, state.clone()));
     }
-    let ports: Vec<(String, &str)> = items
-        .iter()
-        .filter(|item| item.kind == 8)
-        .map(|item| (Some(item.text(6)).filter(|name| !name.is_empty()).unwrap_or_else(|| item.text(4)), item.byte(8).map_or("", smbios::port)))
-        .filter(|(name, _)| !name.is_empty())
-        .collect();
-    for (name, (_, kind)) in crate::sections::tell_apart(ports.iter().map(|(name, _)| name.clone()).collect()).into_iter().zip(&ports) {
-        add(PORTS, line(name, if kind.is_empty() { "Outro" } else { kind }, ""));
+    let one = |item: &smbios::Item| {
+        let shape = |at: usize| item.byte(at).map_or("", smbios::connector);
+        // Um conector tem o lado de fora do gabinete, o de dentro, ou os dois.
+        let (inner, outer) = (item.text(4), item.text(6));
+        let parts = match (shape(5), shape(7)) {
+            ("", "") => String::new(),
+            (inside, "") => format!("por dentro: {inside}"),
+            ("", outside) => format!("por fora: {outside}"),
+            (inside, outside) => format!("por dentro: {inside}; por fora: {outside}"),
+        };
+        (if outer.is_empty() { inner } else { outer }, item.byte(8).map_or("", smbios::port), parts)
+    };
+    let ports: Vec<(String, &str, String)> = items.iter().filter(|item| item.kind == 8).map(one).filter(|(name, ..)| !name.is_empty()).collect();
+    for (name, (_, kind, parts)) in crate::sections::tell_apart(ports.iter().map(|(name, ..)| name.clone()).collect()).into_iter().zip(&ports) {
+        add(PORTS, line(name, if kind.is_empty() { "Outro" } else { kind }, parts));
     }
 }
 
@@ -699,6 +783,11 @@ fn soldered_lines(items: &[smbios::Item], devices: &[Pci]) -> Vec<Line> {
 fn maker_lines(items: &[smbios::Item]) -> Vec<Line> {
     let texts = items.iter().filter(|item| item.kind == 11).flat_map(|item| (1..=item.byte(4).unwrap_or(0) as usize).map(|index| item.string(index)));
     texts.filter(|text| !text.is_empty()).enumerate().map(|(index, text)| line(format!("Texto do fabricante {}", index + 1), text, "")).collect()
+}
+
+/// Os tempos dos limites de consumo vão de milésimos a minutos.
+fn brief(seconds: f32) -> String {
+    if seconds < 1.0 { format!("{} ms", decimal(seconds as f64 * 1000.0)) } else { format!("{} s", decimal(seconds as f64)) }
 }
 
 /// Um número com até duas casas: "2.304", "38,4".
@@ -754,29 +843,27 @@ fn memory_lines(items: &[smbios::Item]) -> (Vec<Line>, Vec<Module>) {
         }
     }
     out.push(line("Encaixes ocupados", format!("{} de {}", present.len(), modules.len()), ""));
-    let board = items.iter().find(|item| item.kind == 16 && item.byte(5) == Some(3));
-    if let Some(board) = board {
-        let limit = match board.dword(7) {
-            Some(0x8000_0000) => board.qword(0x0F).unwrap_or(0),
-            kilobytes => (kilobytes.unwrap_or(0) as u64) << 10,
-        };
-        if limit >= total {
-            out.push(line("Máximo que a placa-mãe aceita", exact(limit), "segundo o fabricante"));
-        }
-        let correction = match board.byte(6) {
-            Some(3) => "Não tem",
-            Some(4) => "Paridade",
-            Some(5) => "Corrige um bit (ECC)",
-            Some(6) => "Corrige vários bits (ECC)",
-            _ => "",
-        };
-        if !correction.is_empty() {
-            out.push(line("Correção de erros", correction, ""));
-        }
+    // Um computador com dois processadores declara um banco de encaixes para cada um.
+    let (_, limit, code) = smbios::arrays(items);
+    if limit >= total {
+        out.push(line("Máximo que a placa-mãe aceita", exact(limit), "segundo o fabricante"));
     }
+    let correction = match code {
+        3 => "Não tem",
+        4 => "Paridade",
+        5 => "Corrige um bit (ECC)",
+        6 => "Corrige vários bits (ECC)",
+        _ => "",
+    };
+    if !correction.is_empty() {
+        out.push(line("Correção de erros", correction, ""));
+    }
+    out.extend(declared::arrays(items));
     // Vários encaixes podem ter o mesmo nome em bancos diferentes.
     let names = modules.iter().enumerate().map(|(i, m)| if m.locator.is_empty() { format!("Encaixe {}", i + 1) } else { m.locator.clone() }).collect();
-    let sheets = crate::sections::tell_apart(names).into_iter().zip(&modules).map(|(place, m)| Module { place, present: m.size > 0, serial: m.serial.clone(), lines: module_lines(m) }).collect();
+    let own = items.iter().filter(|item| item.kind == 17);
+    let lines = |m: &smbios::Module, item: &smbios::Item| [module_lines(m), declared::module(items, item)].concat();
+    let sheets = crate::sections::tell_apart(names).into_iter().zip(modules.iter().zip(own)).map(|(place, (m, item))| Module { place, present: m.size > 0, serial: m.serial.clone(), lines: lines(m, item) }).collect();
     (out, sheets)
 }
 
@@ -828,7 +915,7 @@ fn module_lines(m: &smbios::Module) -> Vec<Line> {
 /// Os tempos de agora, do controlador de memória; sem eles, por quê.
 fn timing_lines(timings: &[dram::Timings], bus: f32, missing: &str) -> Vec<Line> {
     let Some(first) = timings.first() else {
-        return vec![line("CL, tRCD, tRP e tRAS", "não informados pelo Windows", missing)];
+        return vec![line("CL, tRCD, tRP, tRAS", "não informados pelo Windows", missing)];
     };
     // Quase sempre todos os canais trabalham igual: uma vez basta.
     let same = timings.iter().all(|t| t == first);
@@ -861,6 +948,13 @@ fn timing_lines(timings: &[dram::Timings], bus: f32, missing: &str) -> Vec<Line>
             ("tCWL", t.cwl, "do pedido de gravação até o dado"),
             ("tRFC", t.rfc, "a pausa de cada renovação da memória"),
             ("tREFI", t.refi, "o intervalo entre as renovações"),
+            ("tRRD_S", t.rrd, "entre abrir linhas em grupos de bancos diferentes"),
+            ("tRRD_L", t.rrd_same, "entre abrir linhas no mesmo grupo de bancos"),
+            ("tFAW", t.faw, "a janela em que cabem no máximo quatro aberturas"),
+            ("tWR", t.wr, "de gravar até poder fechar a linha"),
+            ("tWTR_S", t.wtr, "de gravar até ler em outro grupo de bancos"),
+            ("tWTR_L", t.wtr_same, "de gravar até ler no mesmo grupo de bancos"),
+            ("tRTP", t.rtp, "de ler até poder fechar a linha"),
         ] {
             if cycles > 0 {
                 let time = time(cycles);
@@ -892,15 +986,79 @@ fn chip_lines(sheet: &spd::Sheet, celsius: Option<f32>) -> Vec<Line> {
     if sheet.megabits > 0 {
         out.push(line("Chips", format!("{} Gbit", decimal(sheet.megabits as f64 / 1024.0)), format!("cada um, de {} bits", sheet.width)));
     }
+    if let Some(stepping) = sheet.stepping {
+        out.push(line("Revisão dos chips", format!("{stepping:02X}"), "a que o fabricante gravou, em hexadecimal"));
+    }
+    if let Some(plant) = sheet.plant {
+        out.push(line("Fábrica", format!("{plant:02X}"), "o número que o fabricante dá ao lugar em que o pente foi feito"));
+    }
+    if sheet.height > 0 {
+        out.push(line("Altura", format!("até {} mm", sheet.height), "a do pente, sem o dissipador que o fabricante tenha posto"));
+    }
+    for (role, maker, model) in &sheet.helpers {
+        out.push(line(*role, maker, model));
+    }
+    let promised = |profile: &spd::Profile| {
+        let cycles = profile.cycles.map(|c| c.to_string());
+        let mut parts = vec![format!("{} (CL, tRCD, tRP, tRAS, tRC); {} V", [&[profile.cl()][..], &cycles[1..]].concat().join("-"), decimal(profile.millivolts as f64 / 1000.0))];
+        for (name, millivolts) in [("VDDQ", profile.others[0]), ("VPP", profile.others[1])] {
+            if (900..=2500).contains(&millivolts) {
+                parts.push(format!("{name} {} V", decimal(millivolts as f64 / 1000.0)));
+            }
+        }
+        (format!("{} MT/s", thousands(profile.speed as u64)), parts.join("; "))
+    };
     for profile in &sheet.profiles {
-        let cycles = profile.cycles.map(|c| c.to_string()).join("-");
-        let volts = format!("{:.2}", profile.millivolts as f32 / 1000.0).replace('.', ",");
-        out.push(line(format!("Perfil {}", profile.name), format!("{} MT/s", thousands(profile.speed as u64)), format!("{cycles} (CL, tRCD, tRP, tRAS, tRC); {volts} V")));
+        let (value, detail) = promised(profile);
+        out.push(line(format!("Perfil {}", profile.name), value, detail));
+    }
+    // As menores que a do perfil, da mais rápida: o que ele faz numa placa que não o acompanha.
+    let top = sheet.profiles.first().map_or(0, |profile| profile.speed);
+    for step in sheet.steps.iter().rev().filter(|step| step.speed < top) {
+        let (value, detail) = promised(step);
+        out.push(line(format!("Tabela JEDEC: {value}"), format!("CL {}", step.cl()), detail));
+    }
+    if !sheet.latencies.is_empty() {
+        out.push(line("CL aceitos", sheet.latencies.len(), sheet.latencies.iter().map(u32::to_string).collect::<Vec<_>>().join(", ")));
+    }
+    if sheet.cycle > 0 {
+        out.push(line("Ciclo mais curto", format!("{} ns", fine(sheet.cycle)), "o tCK mínimo do perfil JEDEC"));
+    }
+    for (name, time) in &sheet.times {
+        out.push(line(format!("{name} mínimo"), format!("{} ns", fine(*time)), minimum(name)));
+    }
+    if sheet.revision > 0 {
+        out.push(line("Revisão do SPD", format!("{}.{}", sheet.revision >> 4, sheet.revision & 0xF), "a da norma que o chip segue"));
     }
     if sheet.partial {
         out.push(line("Leitura do chip", "parcial", "a placa-mãe protege os pentes, e o resto do chip não abre"));
     }
     out
+}
+
+/// Picossegundos em nanossegundos, com até três casas: "0,625".
+fn fine(time: u32) -> String {
+    let text = format!("{}.{:03}", time / 1000, time % 1000);
+    text.trim_end_matches('0').trim_end_matches('.').replace('.', ",")
+}
+
+/// O que cada um dos tempos mínimos do chip mede.
+fn minimum(name: &str) -> &'static str {
+    match name {
+        "tRFC" => "a pausa de cada renovação da memória",
+        "tRFC2" | "tRFC4" => "a pausa quando ela se renova mais vezes, em partes menores",
+        "tRFCsb" => "a pausa de renovar um banco só",
+        "tFAW" => "a janela em que cabem no máximo quatro aberturas",
+        "tRRD" => "entre abrir linhas em bancos diferentes",
+        "tRRD_S" => "entre abrir linhas em grupos de bancos diferentes",
+        "tRRD_L" => "entre abrir linhas no mesmo grupo de bancos",
+        "tWR" => "de gravar até poder fechar a linha",
+        "tWTR" => "de gravar até poder ler",
+        "tWTR_S" => "de gravar até ler em outro grupo de bancos",
+        "tWTR_L" => "de gravar até ler no mesmo grupo de bancos",
+        "tRTP" => "de ler até poder fechar a linha",
+        _ => "",
+    }
 }
 
 /// De qual encaixe é cada chip: pelo número de série; senão, pela ordem, se a conta fecha.
@@ -923,8 +1081,44 @@ fn direct_lines(facts: &kernel::Facts, missing: &str, sheet: &Sheet) -> Vec<Entr
         let detail = short.map_or(String::new(), |short| format!("por instantes, até {} W", decimal(short as f64)));
         add(PROCESSOR, IDENTITY, line("Limite de consumo", format!("{} W", decimal(long as f64)), detail));
     }
+    if let [Some(long), short] = limits.window {
+        let detail = short.map_or(String::new(), |short| format!("o de instantes, sobre {}", brief(short)));
+        add(PROCESSOR, IDENTITY, line("Tempo da conta do limite", brief(long), detail));
+    }
+    if let Some(locked) = limits.locked {
+        add(PROCESSOR, IDENTITY, line("Limites de consumo travados", yes_no(locked), if locked { "a placa-mãe não deixa programa nenhum mudá-los até reiniciar" } else { "um programa do fabricante pode mudá-los" }));
+    }
+    if let Some((turbo, power)) = limits.open {
+        add(PROCESSOR, IDENTITY, line("Turbo ajustável", yes_no(turbo), "o fabricante deixa mudar os multiplicadores do turbo"));
+        add(PROCESSOR, IDENTITY, line("TDP ajustável", yes_no(power), "o fabricante deixa mudar os limites de consumo"));
+    }
+    if let Some(amperes) = limits.amperes {
+        add(PROCESSOR, IDENTITY, line("Limite de corrente", format!("{} A", decimal(amperes as f64)), "o que a placa-mãe declara aguentar"));
+    }
+    if limits.ring.1 > 0 {
+        add(PROCESSOR, IDENTITY, line("Frequência do anel", mhz(limits.ring.1), format!("o maior que a placa-mãe permite; o menor é {}", mhz(limits.ring.0))));
+    }
+    // Os núcleos que nunca foram segurados não ocupam uma linha cada um.
+    for (core, now, before) in limits.contained.iter().filter(|(core, now, before)| core.is_empty() || !now.is_empty() || !before.is_empty()) {
+        let text = |list: &[&'static str]| if list.is_empty() { "nada".to_string() } else { list.join(", ") };
+        let name = if core.is_empty() { "Segura o processador agora".to_string() } else { format!("Segura agora: {core}") };
+        add(PROCESSOR, NOW, line(name, text(now), format!("já o segurou, desde a partida ou desde que zeraram o registro: {}", text(before))));
+    }
+    if !limits.contained.is_empty() && limits.contained.iter().all(|(_, _, before)| before.is_empty()) {
+        add(PROCESSOR, NOW, line("Núcleos segurados desde a partida", "nenhum", "nem calor, nem consumo, nem corrente"));
+    }
+    if let Some(best) = limits.notes.iter().map(|(_, notes)| notes[0]).max() {
+        // Todas iguais não escolhe ninguém.
+        let varied = limits.notes.iter().any(|(_, notes)| notes[0] != best);
+        let who: Vec<&str> = limits.notes.iter().filter(|(_, notes)| notes[0] == best).map(|(name, _)| name.as_str()).collect();
+        add(PROCESSOR, CORES, line("Maior nota do fabricante (CPPC)", best, if varied { format!("melhores núcleos: {}", who.join(", ")) } else { "todos os núcleos têm a mesma".to_string() }));
+        for (name, [note, nominal, thrifty, least]) in &limits.notes {
+            add(PROCESSOR, CORES, line(format!("Nota do fabricante: {name}"), note, format!("na mesma escala: {nominal} na frequência nominal, {thrifty} na mais econômica e {least} na menor")));
+        }
+    }
     if let Some(celsius) = limits.celsius {
-        add(PROCESSOR, IDENTITY, line("Temperatura máxima", Kind::Temperature.text(celsius), "ao chegar nela ele se contém"));
+        let detail = if limits.sooner > 0 { format!("ao chegar nela ele se contém; o fabricante do computador (ou o BIOS) a baixou, e o processador aceitaria {}", Kind::Temperature.text(celsius + limits.sooner as f32)) } else { "ao chegar nela ele se contém".to_string() };
+        add(PROCESSOR, IDENTITY, line("Temperatura máxima", Kind::Temperature.text(celsius), detail));
     }
     if limits.base > 0 {
         add(PROCESSOR, IDENTITY, line("Frequência sem turbo", mhz(limits.base), "a de agora, na configuração do BIOS"));
@@ -958,15 +1152,15 @@ fn gather() -> Sheet {
     cpu.own_hypervisor &= !smbios::virtual_machine(&items);
     let sockets: Vec<&smbios::Item> = items.iter().filter(|item| item.kind == 4 && item.byte(0x18).is_none_or(|status| status & 0x40 != 0)).collect();
     let mut sheet = Sheet::default();
-    processor_lines(&cpu, &layout, &sockets, &mut |subject, l| sheet.lines.push(((PROCESSOR, subject), l)));
+    processor_lines(&cpu, &layout, &items, &sockets, &mut |subject, l| sheet.lines.push(((PROCESSOR, subject), l)));
     sheet.lines.extend(guards::lines(["AuthenticAMD", "HygonGenuine"].contains(&cpu.vendor.as_str()), !cpu.hypervisor.is_empty() && !cpu.own_hypervisor).into_iter().map(|l| ((PROCESSOR, GUARDS), l)));
     let devices = pci_devices();
     board_lines(&version, &items, &devices, &mut |subject, l| sheet.lines.push(((BOARD, subject), l)));
     sheet.lines.extend(maker_lines(&items).into_iter().map(|l| ((BOARD, PLATE), l)));
-    sheet.lines.extend(faults::lines().into_iter().map(|l| ((BOARD, PLATE), l)));
-    sheet.lines.extend(power::sleep_lines().into_iter().map(|l| ((BOARD, BIOS), l)));
+    sheet.lines.extend(power::sleep_lines().into_iter().map(|l| ((BOARD, POWER), l)));
     sheet.lines.extend(soldered_lines(&items, &devices).into_iter().map(|l| ((BOARD, SOLDERED), l)));
-    sheet.lines.extend(pci_lines(&devices).into_iter().map(|l| ((BOARD, PCI), l)));
+    sheet.twigs = pci_twigs(&devices);
+    sheet.thirds = layout.shares.iter().map(|share| share.and_then(|index| Some((index, *layout.thirds.get(index)?)))).collect();
     let best = layout.classes.first().map_or(0, |(class, ..)| *class);
     sheet.members = layout.members.iter().map(|(core, class)| (*core, (layout.classes.len() > 1).then_some(*class == best))).collect();
     sheet.installed = items.iter().filter(|item| item.kind == 17).map(|item| smbios::module(item).size).sum();
@@ -976,6 +1170,23 @@ fn gather() -> Sheet {
     // O barramento que o processador declara; senão, o que o BIOS anotou.
     let declared = sockets.first().and_then(|item| item.word(0x12)).unwrap_or(0) as u32;
     sheet.bus = [cpu.bus, declared].into_iter().find(|mhz| (60..=400).contains(mhz)).unwrap_or(0) as f32;
+    sheet
+}
+
+/// A segunda parte: o que o Windows demora a responder.
+fn gather_more() -> Sheet {
+    let mut sheet = Sheet::default();
+    let devices = pci_devices();
+    let named = |place: (u32, u32, u32)| devices.iter().find(|pci| pci.node.place() == Some(place)).map(|pci| pci.name.clone());
+    let (lines, lists) = reserved::sheet();
+    sheet.lines.extend(lines.into_iter().map(|l| ((BOARD, RESERVED), l)));
+    // Uma lista sem nada já está dita nas linhas do assunto.
+    sheet.twigs.extend(lists.into_iter().filter(|(_, lines)| !lines.is_empty()).map(|(name, lines)| Twig { subject: (BOARD, RESERVED), path: vec![name.to_string()], lines }));
+    sheet.lines.extend(faults::lines(&named).into_iter().map(|l| ((BOARD, FAULTS), l)));
+    sheet.lines.extend(uefi::lines().into_iter().map(|l| ((BOARD, BIOS), l)));
+    let processors = crate::counters::groups().iter().sum::<u32>() as usize;
+    sheet.lines.extend(boot_lines(cpu::read(&cpuid).max, &faults::capabilities(processors)));
+    sheet.twigs.extend(usb::tree().into_iter().map(|(path, lines)| Twig { subject: (BOARD, USB), path, lines }));
     sheet
 }
 
@@ -990,10 +1201,49 @@ fn live(m: &Metrics, sheet: &Sheet) -> Vec<Entry> {
     if m.mhz > 0 {
         let fastest = m.core_mhz.iter().copied().max().unwrap_or(0);
         add(PROCESSOR, line("Frequência média", mhz(m.mhz), ""));
+        if m.counters.effective > 0 {
+            add(PROCESSOR, line(sensors::live::EFFECTIVE, mhz(m.counters.effective), "a média, contando o tempo em repouso"));
+        }
         add(PROCESSOR, line("Núcleo mais rápido", mhz(fastest), format!("a maior já vista foi {}", mhz(m.mhz_max.max(fastest)))));
         if bus > 0.0 {
             let times = |mhz: u32| format!("× {:.1}", mhz as f32 / bus).replace('.', ",");
             add(PROCESSOR, line("Multiplicador", times(fastest), format!("sobre o barramento de {}", mhz(bus as u32))));
+        }
+    }
+    let counters = &m.counters;
+    // Com mais de um cache L3 (chiplets), quanto trabalha cada grupo de núcleos que divide um.
+    let mut shared: Vec<(usize, u32, f32, u32)> = Vec::new();
+    for (index, third) in sheet.thirds.iter().enumerate() {
+        let (Some((number, size)), Some(load)) = (third, m.core_usage.get(index)) else { continue };
+        match shared.iter_mut().find(|(known, ..)| known == number) {
+            Some(group) => (group.2, group.3) = (group.2 + *load, group.3 + 1),
+            None => shared.push((*number, *size, *load, 1)),
+        }
+    }
+    shared.sort_by_key(|(number, ..)| *number);
+    for (number, size, sum, count) in shared {
+        add(PROCESSOR, line(format!("Uso dos núcleos do cache L3 nº {}", number + 1), percent_text((sum / count as f32) as f64), format!("{count} processadores lógicos dividem {} de L3", exact(size as u64))));
+    }
+    for (name, count) in [("Processos", m.live as u64), ("Threads", m.threads as u64), ("Identificadores", m.handles as u64)] {
+        add(PROCESSOR, line(name, thousands(count), ""));
+    }
+    let rate = |value: f32| format!("{}/s", thousands(value.max(0.0) as u64));
+    for (name, value, why) in [
+        ("Trocas de contexto", rate(counters.rates[2]), "quantas vezes por segundo um processador passou de uma thread para outra"),
+        ("Chamadas ao sistema", rate(counters.rates[3]), "pedidos por segundo dos programas ao núcleo do Windows"),
+        ("Interrupções", rate(counters.rates[4]), "por segundo, de todos os dispositivos e do relógio"),
+        ("Fila do processador", thousands(counters.queue as u64), "threads prontas, esperando um processador livre"),
+    ] {
+        add(PROCESSOR, line(name, value, why));
+    }
+    if let Some((coarsest, finest, now)) = compat::timer_resolution() {
+        let time = |ticks: u32| format!("{} ms", decimal(ticks as f64 / 10_000.0));
+        add(PROCESSOR, line("Relógio do Windows", time(now), format!("vai de {} a {}; quanto menor, mais vezes o processador acorda", time(finest), time(coarsest))));
+    }
+    let [drawing, windows] = crate::counters::session_objects();
+    for (name, (now, most)) in [("Objetos de desenho (GDI) da sessão", drawing), ("Objetos de janela (USER) da sessão", windows)] {
+        if now > 0 {
+            add(PROCESSOR, line(name, thousands(now as u64), if most >= now { format!("o maior desde o logon foi {}", thousands(most as u64)) } else { String::new() }));
         }
     }
     for reading in sensors::readings_of(Class::Processor) {
@@ -1028,6 +1278,12 @@ fn live(m: &Metrics, sheet: &Sheet) -> Vec<Entry> {
             parts.extend(set.parked.then(|| "estacionado".to_string()));
             parts.extend((varied && Some(set.rank) == best).then(|| "um dos preferidos do Windows".to_string()));
         }
+        if let Some(effective) = counters.core_effective.get(index).filter(|mhz| **mhz > 0) {
+            parts.push(format!("{} efetivos", mhz(*effective)));
+        }
+        if let Some(Some((number, size))) = sheet.thirds.get(index) {
+            parts.push(format!("L3 nº {} ({})", number + 1, exact(*size as u64)));
+        }
         add(PROCESSOR, line(format!("Processador lógico {}", index + 1), mhz(*value), parts.join("; ")));
     }
     for reading in sensors::readings_of(Class::Board) {
@@ -1052,6 +1308,36 @@ fn live(m: &Metrics, sheet: &Sheet) -> Vec<Entry> {
             add(MEMORY, line("Memória comprometida", bytes(m.commit_used as f64), format!("de {}, com o arquivo de paginação", bytes(m.commit_total as f64))));
         }
     }
+    if counters.commit_peak > 0 {
+        add(MEMORY, line("Maior memória comprometida", bytes(counters.commit_peak as f64), "desde que o Windows iniciou"));
+    }
+    match &counters.lists {
+        Some(lists) => {
+            add(MEMORY, line("Memória em espera", bytes(lists.waiting() as f64), "guarda o que já foi lido, e é cedida na hora a quem precisar"));
+            // As prioridades de 0 a 7, em três degraus.
+            for (name, from, to) in [("Em espera, prioridade baixa", 0, 4), ("Em espera, prioridade normal", 4, 6), ("Em espera, prioridade alta", 6, 8)] {
+                add(MEMORY, line(name, bytes(lists.standby[from..to].iter().sum::<u64>() as f64), format!("prioridades {from} a {}", to - 1)));
+            }
+            add(MEMORY, line("Memória modificada", bytes(lists.modified as f64), "falta gravar no disco antes de ser cedida"));
+            add(MEMORY, line("Memória livre", bytes(lists.unused() as f64), "sem nada dentro"));
+            add(MEMORY, line("Memória com defeito", bytes(lists.bad as f64), if lists.bad > 0 { "o Windows tirou estas páginas de uso: teste os pentes" } else { "o Windows não tirou nenhuma página de uso" }));
+        }
+        None => add(MEMORY, line("Memória em espera, modificada e livre", "não informado", "este Windows só o conta a um administrador")),
+    }
+    if let Some(compressed) = counters.compressed {
+        add(MEMORY, line("Memória comprimida", bytes(compressed as f64), "o Windows a encolheu para não a mandar ao disco"));
+    }
+    for (name, value, why) in [("Pool paginado", counters.pools[0], "memória do núcleo que pode ir ao disco"), ("Pool não paginado", counters.pools[1], "memória do núcleo que fica sempre na RAM")] {
+        add(MEMORY, line(name, bytes(value as f64), why));
+    }
+    if counters.page_files.is_empty() {
+        add(MEMORY, line("Arquivo de paginação", "nenhum", "sem ele, a memória comprometida não passa da instalada"));
+    }
+    for file in &counters.page_files {
+        add(MEMORY, line(format!("Arquivo de paginação: {}", file.path), bytes(file.used as f64), format!("de {}; o maior uso foi {}", bytes(file.size as f64), bytes(file.peak as f64))));
+    }
+    add(MEMORY, line("Páginas lidas do disco", rate(counters.rates[0]), "por segundo; muitas o tempo todo é memória que falta"));
+    add(MEMORY, line("Páginas gravadas no disco", rate(counters.rates[1]), ""));
     out
 }
 
@@ -1075,9 +1361,12 @@ fn reading_line(reading: Reading) -> Line {
     line(item, value, reading.detail)
 }
 
+/// Os assuntos que só a segunda parte preenche.
+const LATER: [&str; 3] = [USB, RESERVED, FAULTS];
+
 /// Junta as linhas, na ordem dos assuntos; `late` entra no fim de cada um, e
-/// `chips` no fim da ficha de cada pente.
-fn arrange(live: Vec<Entry>, sheet: &Sheet, late: &[Entry], chips: &[Vec<Line>]) -> Data {
+/// `chips` no fim da ficha de cada pente. `more` é a segunda parte, que pode não ter chegado.
+fn arrange(live: Vec<Entry>, sheet: &Sheet, more: Option<&Sheet>, late: &[Entry], chips: &[Vec<Line>]) -> Data {
     let mut data = Data::default();
     let push = |data: &mut Data, group: usize, scope: &str, l: &Line| {
         data.rows.push(Row { key: format!("hw|{scope}|{}", l.item), cells: vec![l.item.clone(), l.value.clone(), l.detail.clone()], icon: String::new(), group });
@@ -1092,9 +1381,18 @@ fn arrange(live: Vec<Entry>, sheet: &Sheet, late: &[Entry], chips: &[Vec<Line>])
             continue;
         }
         let mut group = None;
-        for (_, l) in live.iter().chain(&sheet.lines).chain(late).filter(|(of, _)| *of == subject) {
+        let waiting = [(subject, line("Ainda lendo", "", "o Windows demora a responder isto"))];
+        let waiting = if more.is_none() && LATER.contains(&name) { &waiting[..] } else { &[] };
+        let second = more.map_or(&[][..], |more| &more.lines);
+        for (_, l) in live.iter().chain(&sheet.lines).chain(second).chain(late).chain(waiting).filter(|(of, _)| *of == subject) {
             let group = *group.get_or_insert_with(|| data.group(format!("{part} — {name}"), &[part, name]));
             push(&mut data, group, &format!("{part}|{name}"), l);
+        }
+        for twig in sheet.twigs.iter().chain(more.into_iter().flat_map(|more| &more.twigs)).filter(|twig| twig.subject == subject) {
+            let path: Vec<&str> = [part, name].into_iter().chain(twig.path.iter().map(String::as_str)).collect();
+            let group = data.group(path.join(" — "), &path);
+            let scope = path[1..].join("|");
+            twig.lines.iter().for_each(|l| push(&mut data, group, &scope, l));
         }
     }
     data
@@ -1112,23 +1410,26 @@ pub fn subject_of(title: &str) -> String {
 
 pub fn section(m: &Metrics) -> Data {
     sensors::watch();
-    let sheet = {
+    let (sheet, more) = {
         let mut state = state();
         if state.sheet.is_none() && !state.loading {
             state.loading = true;
             std::thread::spawn(|| {
                 let sheet = Arc::new(gather());
+                crate::hardware::state().sheet = Some(sheet);
+                let more = Arc::new(gather_more());
                 let mut state = crate::hardware::state();
-                (state.sheet, state.loading) = (Some(sheet), false);
+                (state.more, state.loading) = (Some(more), false);
             });
         }
-        state.sheet.clone()
+        (state.sheet.clone(), state.more.clone())
     };
     match sheet {
         Some(sheet) => {
             let (facts, missing) = (kernel::facts(), kernel::state().why_missing());
             let mut late = direct_lines(&facts, missing, &sheet);
             late.extend(power::lines().into_iter().map(|l| ((PROCESSOR, POWER), l)));
+            late.extend(power::others().into_iter().map(|l| ((BOARD, POWER), l)));
             // A temperatura de cada um vem com os sensores.
             let readings = sensors::readings_of(Class::Memory);
             let mut chips = vec![Vec::new(); sheet.modules.len()];
@@ -1138,7 +1439,7 @@ pub fn section(m: &Metrics) -> Data {
                     chips[place] = chip_lines(chip, celsius);
                 }
             }
-            arrange(live(m, &sheet), &sheet, &late, &chips)
+            arrange(live(m, &sheet), &sheet, more.as_deref(), &late, &chips)
         }
         None => Data { pending: true, ..Default::default() },
     }
@@ -1157,13 +1458,17 @@ mod tests {
             ..Default::default()
         };
         let late = [((PROCESSOR, IDENTITY), line("TDP", "45 W", ""))];
-        let data = arrange(vec![((PROCESSOR, NOW), line("Uso", "3 %", ""))], &sheet, &late, &[Vec::new(), vec![line("Temperatura", "40 °C", "")]]);
-        assert_eq!(data.rows.iter().map(|row| row.cells[0].as_str()).collect::<Vec<_>>(), ["Uso", "Nome", "TDP", "Tipo", "Capacidade", "Capacidade", "Temperatura"]);
+        let more = Sheet { lines: vec![((BOARD, FAULTS), line("Travamentos", "nenhum", ""))], twigs: vec![Twig { subject: (BOARD, USB), path: vec!["Raiz".into(), "Hub".into()], lines: vec![line("Portas", 4, "")] }], ..Default::default() };
+        let data = arrange(vec![((PROCESSOR, NOW), line("Uso", "3 %", ""))], &sheet, Some(&more), &late, &[Vec::new(), vec![line("Temperatura", "40 °C", "")]]);
+        assert_eq!(data.rows.iter().map(|row| row.cells[0].as_str()).collect::<Vec<_>>(), ["Uso", "Nome", "TDP", "Portas", "Travamentos", "Tipo", "Capacidade", "Capacidade", "Temperatura"]);
         let paths: Vec<String> = (0..data.groups.len()).map(|group| data.path(group).join(">")).collect();
-        assert_eq!(paths, ["Processador>Agora", "Processador>Identificação", "Memória>Resumo", "Memória>Pentes>A1", "Memória>Pentes>B1"]);
+        assert_eq!(paths, ["Processador>Agora", "Processador>Identificação", "Placa-mãe>Dispositivos USB>Raiz>Hub", "Placa-mãe>Falhas registradas", "Memória>Resumo", "Memória>Pentes>A1", "Memória>Pentes>B1"]);
         let keys: std::collections::HashSet<&str> = data.rows.iter().map(|row| row.key.as_str()).collect();
         assert_eq!(keys.len(), data.rows.len());
-        assert_eq!([part_of(&data.groups[4]), subject_of(&data.groups[4])], [MEMORY, MODULES]);
+        assert_eq!([part_of(&data.groups[6]), subject_of(&data.groups[6])], [MEMORY, MODULES]);
+        // Antes de a segunda parte chegar, os assuntos dela avisam.
+        let early = arrange(Vec::new(), &sheet, None, &[], &[]);
+        assert_eq!(early.rows.iter().filter(|row| row.cells[0] == "Ainda lendo").count(), LATER.len());
     }
 
     #[test]
@@ -1215,6 +1520,13 @@ mod tests {
     #[test]
     fn computador_desta_maquina() {
         let sheet = gather();
+        let more = gather_more();
+        for ((part, subject), l) in &more.lines {
+            println!("{part} · {subject} · {} = {} ({})", l.item, l.value, l.detail);
+        }
+        for twig in sheet.twigs.iter().chain(&more.twigs) {
+            twig.lines.iter().for_each(|l| println!("{} · {} · {} = {} ({})", twig.subject.1, twig.path.join(" > "), l.item, l.value, l.detail));
+        }
         for ((part, subject), l) in &sheet.lines {
             println!("{part} · {subject} · {} = {} ({})", l.item, l.value, l.detail);
         }

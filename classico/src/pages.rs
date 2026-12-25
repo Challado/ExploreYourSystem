@@ -51,34 +51,35 @@ pub const MODULES: usize = 2;
 pub const CHARTS: usize = 3;
 pub const NETWORK: usize = 4;
 pub const HARDWARE: usize = 5;
-pub const DISKS: usize = 6;
-pub const SENSORS: usize = 7;
-pub const SERVICES: usize = 8;
-pub const DRIVERS: usize = 9;
-pub const CONNECTIONS: usize = 10;
-pub const WINDOWS: usize = 11;
-pub const AUTORUNS: usize = 12;
-pub const UNINSTALL: usize = 13;
-pub const USERS: usize = 14;
-pub const INFO: usize = 15;
-pub const HISTORY: usize = 16;
+pub const GPU: usize = 6;
+pub const DISKS: usize = 7;
+pub const SENSORS: usize = 8;
+pub const SERVICES: usize = 9;
+pub const DRIVERS: usize = 10;
+pub const CONNECTIONS: usize = 11;
+pub const WINDOWS: usize = 12;
+pub const AUTORUNS: usize = 13;
+pub const UNINSTALL: usize = 14;
+pub const USERS: usize = 15;
+pub const INFO: usize = 16;
+pub const HISTORY: usize = 17;
 /// A coluna "Seu limite" dos Sensores: um clique nela o define.
-pub const LIMIT: usize = 4;
+pub const LIMIT: usize = 5;
 
 /// Os ramos da árvore lateral, os mesmos do programa principal.
 pub const BRANCHES: [&str; 3] = ["Programas", "Monitoramento", "Sistema"];
 
 /// Os assuntos das colunas de Processos, no menu delas: o nome e as posições.
 pub const SUBJECTS: [(&str, &[usize]); 6] = [
-    ("Processo", &[0, 1, 8, 16, 11]),
-    ("Arquivo", &[6, 7, 14, 15]),
+    ("Processo", &[0, 1, 8, 42, 16, 41, 20, 38, 11, 39, 40]),
+    ("Arquivo", &[6, 7, 14, 19, 15]),
     ("Segurança", &[5, 12]),
-    ("Processador", &[2, 9, 13, 4]),
-    ("Memória", &[3, 10]),
-    ("E/S", &[17, 18]),
+    ("Processador", &[2, 9, 30, 29, 13, 35, 4, 37, 36]),
+    ("Memória", &[3, 21, 10, 22, 28, 23, 24, 25, 26, 27]),
+    ("E/S", &[17, 18, 34, 31, 32, 33]),
 ];
 
-pub static PAGES: [Page; 17] = [
+pub static PAGES: [Page; 18] = [
     Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
     Page {
         key: "processes",
@@ -106,6 +107,30 @@ pub static PAGES: [Page; 17] = [
             more(col("Horário de inicialização", 130)),
             more(num("Dados lidos E/S (K)", 90)),
             more(num("Dados gravados E/S (K)", 90)),
+            more(col("Versão", 90)),
+            more(col("Serviços", 160)),
+            more(num("Pico de mem usada (K)", 90)),
+            more(num("Pico de Tam. VM (K)", 90)),
+            more(num("Espaço virtual (K)", 90)),
+            more(num("Pico de espaço virtual (K)", 90)),
+            more(num("Pool paginado (K)", 80)),
+            more(num("Pool não paginado (K)", 80)),
+            more(num("Falhas de páginas", 80)),
+            more(num("Crescimento da memória (K)", 90)),
+            more(num("Tempo privilegiado", 80)),
+            more(num("Tempo do usuário", 80)),
+            more(num("Leituras E/S", 80)),
+            more(num("Gravações E/S", 80)),
+            more(num("Outros E/S", 80)),
+            more(num("Outros dados E/S (K)", 90)),
+            more(num("Prioridade base", 60)),
+            more(num("Trocas de contexto", 90)),
+            more(num("Threads em execução", 70)),
+            more(col("Estado", 80)),
+            more(num("Objetos GDI", 60)),
+            more(num("Objetos de usuário", 60)),
+            more(num("Tempo ligado", 80)),
+            more(col("Processo pai", 120)),
         ],
     },
     Page {
@@ -114,20 +139,44 @@ pub static PAGES: [Page; 17] = [
         branch: 0,
         every: 0,
         sort: 0,
-        columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280)],
+        columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280), col("Versão", 90), num("Processos", 60), more(num("Base", 90)), more(num("Tamanho (K)", 80)), more(num("Modificado em", 130)), more(num("Usos", 60))],
     },
     Page { key: "charts", name: "Performance", branch: 1, every: 1, sort: -1, columns: &[] },
     Page { key: "network", name: "Rede", branch: 1, every: 1, sort: -1, columns: &[col("Item", 260), col("Valor", 170), col("Detalhes", 300)] },
     Page { key: "hardware", name: "Processador e placa-mãe", branch: 1, every: 1, sort: -1, columns: &[col("Item", 230), col("Valor", 200), col("Detalhes", 300)] },
+    Page { key: "gpu", name: "GPU e DirectX", branch: 1, every: 2, sort: -1, columns: &[col("Item", 230), col("Valor", 220), col("Detalhes", 300)] },
     Page { key: "disks", name: "Discos", branch: 1, every: 2, sort: -1, columns: &[col("Item", 260), col("Valor", 150), col("Detalhes", 300)] },
-    Page { key: "sensors", name: "Sensores", branch: 1, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
+    Page { key: "sensors", name: "Sensores", branch: 1, every: 1, sort: -1, columns: &[col("Sensor", 200), num("Agora", 90), num("Mínimo", 80), num("Médio", 80), num("Máximo", 80), num("Seu limite", 130), col("Detalhes", 200)] },
     Page {
         key: "services",
         name: "Serviços",
         branch: 2,
         every: 0,
         sort: 0,
-        columns: &[col("Nome do serviço", 230), col("Estado", 80), col("Tipo de início", 90), col("Nome curto", 110), col("Linha de comando", 260)],
+        columns: &[
+            col("Nome do serviço", 230),
+            col("Estado", 80),
+            col("Tipo de início", 90),
+            col("Nome curto", 110),
+            col("Linha de comando", 260),
+            col("Descrição", 220),
+            col("Nome da empresa", 130),
+            num("PID", 60),
+            col("Conta", 100),
+            more(col("DLL", 220)),
+            more(col("Se falhar", 180)),
+            more(col("Versão", 90)),
+            more(num("Modificado em", 130)),
+            col("Código de saída", 180),
+            more(num("Falhas registradas", 180)),
+            more(col("Depende de", 160)),
+            more(col("Dependentes", 160)),
+            more(col("Se não iniciar", 160)),
+            more(col("Grupo", 110)),
+            more(col("Tipo de serviço", 140)),
+            more(num("Configuração mudada em", 130)),
+            col("Problema", 130),
+        ],
     },
     Page {
         key: "drivers",
@@ -135,7 +184,29 @@ pub static PAGES: [Page; 17] = [
         branch: 2,
         every: 0,
         sort: 0,
-        columns: &[col("Nome do driver", 210), col("Estado", 80), col("Tipo de início", 90), col("Nome curto", 110), col("Caminho", 260)],
+        columns: &[
+            col("Nome do driver", 210),
+            col("Estado", 80),
+            col("Tipo de início", 90),
+            col("Nome curto", 110),
+            col("Caminho", 260),
+            col("Descrição", 180),
+            col("Nome da empresa", 130),
+            more(num("Base", 90)),
+            more(num("Tamanho (K)", 70)),
+            more(num("Ordem de carga", 60)),
+            col("Versão", 90),
+            more(num("Modificado em", 130)),
+            more(col("Código de saída", 180)),
+            more(num("Falhas registradas", 180)),
+            more(col("Depende de", 160)),
+            more(col("Dependentes", 160)),
+            more(col("Se não iniciar", 160)),
+            more(col("Grupo", 110)),
+            more(col("Tipo de driver", 140)),
+            more(num("Configuração mudada em", 130)),
+            col("Problema", 130),
+        ],
     },
     Page {
         key: "connections",
@@ -152,6 +223,10 @@ pub static PAGES: [Page; 17] = [
             col("Para", 110),
             num("Porta de destino", 70),
             col("Estado", 100),
+            col("Serviço da porta", 90),
+            col("Nome do destino", 180),
+            col("Módulo", 120),
+            num("Aberta em", 130),
         ],
     },
     Page {
@@ -160,7 +235,20 @@ pub static PAGES: [Page; 17] = [
         branch: 0,
         every: 0,
         sort: 0,
-        columns: &[col("Nome da janela", 260), col("Nome de classe", 150), col("Estado", 80), col("Nome da imagem", 120), num("PID", 80)],
+        columns: &[
+            col("Nome da janela", 260),
+            col("Nome de classe", 150),
+            col("Estado", 80),
+            col("Nome da imagem", 120),
+            num("PID", 80),
+            col("Tamanho e posição", 150),
+            more(num("Vinculação", 80)),
+            more(num("Janelas filhas", 60)),
+            more(num("Thread", 80)),
+            more(col("Janela dona", 160)),
+            more(num("Monitor", 60)),
+            more(col("Texto", 70)),
+        ],
     },
     Page {
         key: "autoruns",
@@ -168,7 +256,7 @@ pub static PAGES: [Page; 17] = [
         branch: 2,
         every: 0,
         sort: -1,
-        columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160)],
+        columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160), col("Detalhes", 220), more(col("Versão", 90)), more(num("Modificado em", 130)), col("Problema", 130)],
     },
     Page {
         key: "uninstall",
@@ -176,11 +264,11 @@ pub static PAGES: [Page; 17] = [
         branch: 2,
         every: 0,
         sort: 0,
-        columns: &[col("Nome do produto", 260), col("Nome da empresa", 140), col("Versão", 90), col("Linha de comando", 260)],
+        columns: &[col("Nome do produto", 260), col("Nome da empresa", 140), col("Versão", 90), col("Linha de comando", 260), num("Instalado em", 90), num("Tamanho", 80), more(col("Pasta", 220)), more(col("Para quem", 110)), more(col("Tipo", 110)), more(col("Origem", 180)), more(col("Detalhes", 220))],
     },
-    Page { key: "users", name: "Usuários", branch: 2, every: 0, sort: 0, columns: &[col("Usuário", 150), num("ID", 50), col("Estado", 110), col("Sessão", 120), col("Nome do cliente", 120), col("Domínio", 120)] },
-    Page { key: "info", name: "Informações adicionais", branch: 2, every: 0, sort: -1, columns: &[col("Item", 260), col("Valor", 420)] },
-    Page { key: "history", name: "Histórico", branch: 2, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300)] },
+    Page { key: "users", name: "Usuários", branch: 2, every: 0, sort: -1, columns: &[col("Usuário", 170), num("ID", 50), col("Estado", 110), col("Sessão", 100), col("Nome do cliente", 100), col("Domínio", 100), num("Logon em", 130), col("Detalhes", 320)] },
+    Page { key: "info", name: "Informações adicionais", branch: 2, every: 0, sort: -1, columns: &[col("Item", 220), col("Valor", 260), col("Detalhes", 320)] },
+    Page { key: "history", name: "Histórico", branch: 2, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300), col("Detalhes", 220)] },
 ];
 
 #[derive(Clone, PartialEq, Default)]
@@ -232,34 +320,43 @@ pub struct Row {
     pub target: Target,
 }
 
-fn t(text: impl ToString) -> Cell {
+pub fn t(text: impl ToString) -> Cell {
     Cell { text: text.to_string(), number: None }
 }
-fn n(value: impl TryInto<i64>) -> Cell {
+pub fn n(value: impl TryInto<i64>) -> Cell {
     let value = value.try_into().unwrap_or(i64::MAX);
     Cell { text: thousands(value.max(0) as u64), number: Some(value) }
 }
 /// Um número de identificação, sem separador de milhar. Os do Windows 95 são
 /// endereços embaralhados: em hexadecimal, como todo mundo os mostra.
-fn id(value: u32) -> Cell {
+pub fn id(value: u32) -> Cell {
     Cell { text: if windows().nt { value.to_string() } else { format!("{value:08X}") }, number: Some(value as i64) }
 }
-fn valued(text: String, value: impl TryInto<i64>) -> Cell {
+pub fn valued(text: String, value: impl TryInto<i64>) -> Cell {
     Cell { text, number: value.try_into().ok() }
 }
-fn maybe<V>(value: Option<V>, make: impl FnOnce(V) -> Cell) -> Cell {
+pub fn maybe<V>(value: Option<V>, make: impl FnOnce(V) -> Cell) -> Cell {
     value.map_or(Cell { text: "-".to_string(), number: Some(-1) }, make)
 }
 
+/// Uma data (`FILETIME`), que se ordena pelo que ela é.
+pub fn when(time: Option<u64>) -> Cell {
+    time.filter(|time| *time != 0).map_or_else(Cell::default, |time| valued(moment(time), time))
+}
+/// O aviso de que o arquivo de uma linha não existe; só se foi possível olhar.
+pub fn missing(path: &str) -> String {
+    if sys::at_hand(path) && sys::stamp_of(path).is_none() { tr("Arquivo não encontrado") } else { String::new() }
+}
+
 /// O grupo a que as linhas seguintes pertencem.
-fn group(name: String, columns: usize) -> Row {
+pub fn group(name: String, columns: usize) -> Row {
     let mut cells = vec![Cell::default(); columns];
     cells[0].text = name.clone();
     Row { key: name, cells, node: Node::Fixed, ..Row::default() }
 }
 
 /// Uma linha só, dizendo por que não há mais nada.
-fn message(text: &str, columns: usize) -> Vec<Row> {
+pub fn message(text: &str, columns: usize) -> Vec<Row> {
     vec![Row { node: Node::No, ..group(tr(text), columns) }]
 }
 
@@ -308,11 +405,14 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
         TASKS | MODULES => divide(rows, &[], cell(2)),
         CONNECTIONS => divide(rows, &[], cell(0)),
         WINDOWS => divide(rows, &[], cell(3)),
-        UNINSTALL => divide(rows, &[], cell(1)),
+        UNINSTALL => {
+            divide(rows, &["Programas", "Atualizações"], |row| tr(if row.cells.get(8).is_none_or(|cell| cell.text.is_empty()) { "Programas" } else { "Atualizações" }));
+            divide(rows, &[], cell(1));
+        }
         SERVICES | DRIVERS => {
             divide(rows, &["Iniciados", "Parados"], |row| match row.cells.get(1).map_or("", |cell| cell.text.as_str()) {
                 "" => String::new(),
-                state => tr(if state == tr("Parado") { "Parados" } else { "Iniciados" }),
+                state => tr(if state == tr("Parado") || state == tr("Parado com erro") { "Parados" } else { "Iniciados" }),
             });
             divide(rows, &START, cell(2));
         }
@@ -325,24 +425,43 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
     }
 }
 
+/// As páginas lidas noutra linha de execução (veja `fetch.rs`).
+pub fn apart(page: usize) -> bool {
+    matches!(page, MODULES | SERVICES | DRIVERS | AUTORUNS | UNINSTALL | USERS | INFO)
+}
+
+/// Uma delas, ou a parte demorada dela. Não toca no estado do programa.
+pub fn gather(page: usize, part: usize, pids: &[u32]) -> Vec<Row> {
+    let mut rows = match page {
+        MODULES => modules(pids),
+        SERVICES | DRIVERS => crate::services::rows(page),
+        AUTORUNS => crate::autoruns::rows(),
+        UNINSTALL => uninstallers(),
+        USERS => crate::users::rows(),
+        INFO => crate::info::rows(part),
+        _ => Vec::new(),
+    };
+    arrange(page, &mut rows);
+    rows
+}
+
 pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Row> {
     let mut rows = match page {
         TASKS => tasks(sys),
         PROCESSES => processes(sys),
-        MODULES => modules(sys),
         NETWORK => crate::network::rows(sys, bits),
         SENSORS => sensors.rows(),
         DISKS => sys.disks.rows(),
-        HARDWARE => sys.hardware.rows(crate::hardware::Load { cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors, board: &sensors.board_now() }),
-        SERVICES => services(0x30),
-        DRIVERS => if windows().nt { services(0x0B) } else { virtual_drivers() },
-        CONNECTIONS => connections(sys),
+        HARDWARE => sys.hardware.rows(crate::hardware::Load {
+            pace: sys.pace,
+            shares: sys.shares,
+            waiting: sys.processes.iter().map(|p| p.waiting).sum(),
+            objects: sys.objects(),
+            cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors, board: &sensors.board_now() }),
+        CONNECTIONS => crate::connections::rows(sys),
         WINDOWS => all_windows(sys),
-        AUTORUNS => autoruns(),
-        UNINSTALL => uninstallers(),
-        USERS => users(),
-        INFO => information(sys),
         HISTORY => history(sys),
+        GPU => sys.gpu.rows(),
         _ => Vec::new(),
     };
     arrange(page, &mut rows);
@@ -395,16 +514,68 @@ fn window_row(sys: &Sys, window: H, pid: u32, cells: impl FnOnce(String) -> Vec<
     Row { key: format!("{window:X}"), cells: cells(sys.process_name(pid)), path: process.map_or(String::new(), |p| p.info.path.clone()), pid, window, ..Row::default() }
 }
 
+unsafe extern "system" fn count(_: H, total: isize) -> i32 {
+    unsafe { *(total as *mut u32) += 1 };
+    1
+}
+
+unsafe extern "system" fn monitor_of(monitor: H, _: H, _: *mut Rect, found: isize) -> i32 {
+    unsafe { (*(found as *mut Vec<H>)).push(monitor) };
+    1
+}
+
+/// O que se sabe de uma janela agora: visível ou não, o tamanho em que está e o que ela tem
+/// de diferente das outras.
+pub fn window_state(window: H) -> String {
+    let style = unsafe { GetWindowLongA(window, -20) };
+    let first = unsafe { if IsWindowVisible(window) == 0 { "oculta" } else if IsIconic(window) != 0 { "minimizada" } else if IsZoomed(window) != 0 { "maximizada" } else { "visível" } };
+    let marks = [(style & 8 != 0, "sempre à frente"), (style & 0x80 != 0, "de ferramentas"), (style & 0x8_0000 != 0, "transparente"), (style & 0x20 != 0, "deixa passar os cliques")];
+    let mut found: Vec<String> = hung(window).then_some("Não respondendo").into_iter().chain([first]).chain(marks.into_iter().filter(|(on, _)| *on).map(|(_, text)| text)).map(tr).collect();
+    let (mut color, mut opacity, mut used) = (0, 0u8, 0);
+    if unsafe { GetLayeredWindowAttributes(window, &mut color, &mut opacity, &mut used) } != 0 && used & 2 != 0 {
+        found.push(fill("opacidade de {0}%", &[&(opacity as u32 * 100 / 255).to_string()]));
+    }
+    found.join(", ")
+}
+
 fn all_windows(sys: &Sys) -> Vec<Row> {
+    let mut monitors: Vec<H> = Vec::new();
+    unsafe { EnumDisplayMonitors(0, 0, monitor_of, &mut monitors as *mut _ as isize) };
     windows_open()
         .into_iter()
         .map(|window| {
-            let pid = pid_of(window);
+            let mut pid = 0;
+            let thread = unsafe { GetWindowThreadProcessId(window, &mut pid) };
             let class = read(260, |to, n| {
                 aw!(GetClassNameA / GetClassNameW(window, to, n as i32));
             });
-            let state = unsafe { if IsWindowVisible(window) == 0 { "oculta" } else if IsIconic(window) != 0 { "minimizada" } else { "visível" } };
-            window_row(sys, window, pid, |image| vec![t(title(window)), t(class), t(tr(state)), t(image), id(pid)])
+            let (mut area, mut children) = (Rect::default(), 0u32);
+            let owner = unsafe {
+                GetWindowRect(window, &mut area);
+                EnumChildWindows(window, count, &mut children as *mut _ as isize);
+                GetWindow(window, 4)
+            };
+            let owner = if owner == 0 { String::new() } else { Some(title(owner)).filter(|name| !name.is_empty()).unwrap_or_else(|| format!("{owner:08X}")) };
+            // Com um monitor só (e no 95 e no NT 4, que não sabem de outros), não há o que dizer.
+            let on = unsafe { MonitorFromWindow(window, 0) };
+            let monitor = monitors.iter().position(|m| *m == on).filter(|_| monitors.len() > 1);
+            let unicode = if windows().nt { if unsafe { IsWindowUnicode(window) } != 0 { "Unicode" } else { "ANSI" } } else { "" };
+            window_row(sys, window, pid, |image| {
+                vec![
+                    t(title(window)),
+                    t(class),
+                    t(window_state(window)),
+                    t(image),
+                    id(pid),
+                    valued(format!("{} × {} ({}, {})", area.width(), area.height(), area.left, area.top), area.width() as i64 * area.height() as i64),
+                    valued(format!("{window:08X}"), window),
+                    n(children),
+                    id(thread),
+                    t(owner),
+                    monitor.map_or_else(Cell::default, |at| n(at + 1)),
+                    t(unicode),
+                ]
+            })
         })
         .collect()
 }
@@ -415,10 +586,31 @@ pub fn process_key(pid: u32) -> String {
     format!("{pid:X}")
 }
 
-fn processes(sys: &Sys) -> Vec<Row> {
+/// Quantos objetos gráficos (0) ou de janela (1) um processo tem; só do 2000 em diante.
+pub fn gui_objects(pid: u32) -> Option<[u32; 2]> {
+    let handle = if windows().major >= 5 && pid > 4 { unsafe { OpenProcess(0x400, 0, pid) } } else { 0 };
+    (handle != 0).then(|| unsafe {
+        let found = [0, 1].map(|kind| GetGuiResources(handle, kind));
+        CloseHandle(handle);
+        found
+    })
+}
+
+fn processes(sys: &mut Sys) -> Vec<Row> {
+    let nt = windows().nt;
+    let tick = unsafe { GetTickCount() }.max(1);
+    if sys.hosts.0 == 0 || tick.wrapping_sub(sys.hosts.0) > 10_000 {
+        sys.hosts = (tick, crate::services::hosts());
+    }
+    let sys = &*sys;
+    let now = present();
     sys.processes
         .iter()
         .map(|p| {
+            // O que só o NT conta, e o que só o 2000 em diante conta.
+            let more = nt.then_some(&p.more);
+            let calls = |at: usize| maybe(p.more.calls, |calls| n(calls[at]));
+            let objects = gui_objects(p.pid);
             // Pai que abriu depois do filho é outro processo com o número reaproveitado.
             let parent = sys.process(p.parent).filter(|above| above.pid != p.pid && above.started <= p.started);
             let info = &p.info;
@@ -445,6 +637,33 @@ fn processes(sys: &Sys) -> Vec<Row> {
                     if p.started == 0 { t("") } else { valued(moment(p.started), p.started) },
                     maybe(p.read, |v| n(v >> 10)),
                     maybe(p.written, |v| n(v >> 10)),
+                    t(&info.version),
+                    t(sys.hosts.1.iter().find(|(pid, _)| *pid == p.pid).map_or("", |(_, names)| names)),
+                    maybe(more, |m| n(m.peak_k)),
+                    maybe(more, |m| n(m.peak_private_k)),
+                    maybe(more, |m| n(m.virtual_k)),
+                    maybe(more, |m| n(m.peak_virtual_k)),
+                    maybe(more, |m| n(m.paged_k)),
+                    maybe(more, |m| n(m.nonpaged_k)),
+                    maybe(more, |m| n(m.faults)),
+                    maybe(p.first_k, |first| {
+                        let grown = p.private_k.unwrap_or(p.memory_k) as i64 - first as i64;
+                        valued(format!("{}{}", if grown < 0 { "-" } else if grown > 0 { "+" } else { "" }, thousands(grown.unsigned_abs())), grown)
+                    }),
+                    maybe(more, |m| valued(duration(m.kernel / 10_000_000), m.kernel)),
+                    maybe(more, |m| valued(duration(m.user / 10_000_000), m.user)),
+                    calls(0),
+                    calls(1),
+                    calls(2),
+                    maybe(p.more.other, |v| n(v >> 10)),
+                    maybe(more, |m| n(m.base)),
+                    maybe(more, |m| n(m.switches)),
+                    maybe(more, |m| n(m.running)),
+                    t(if nt { tr(if p.more.suspended { "Suspenso" } else { "Executando" }) } else { String::new() }),
+                    maybe(objects, |o| n(o[0])),
+                    maybe(objects, |o| n(o[1])),
+                    maybe(Some(p.started).filter(|at| *at != 0 && *at <= now), |at| valued(duration((now - at) / 10_000_000), now - at)),
+                    t(parent.map_or("", |above| &above.name)),
                 ],
                 path: info.path.clone(),
                 pid: p.pid,
@@ -454,11 +673,20 @@ fn processes(sys: &Sys) -> Vec<Row> {
         .collect()
 }
 
+/// Um arquivo carregado por um processo, e onde. `uses` é de todos os processos, e só o 95,
+/// o 98 e o Me contam.
+pub struct Module {
+    pub path: String,
+    pub base: u32,
+    pub size: u32,
+    pub uses: Option<u32>,
+}
+
 /// Os arquivos carregados por um processo.
-pub fn modules_of(pid: u32) -> Vec<String> {
+pub fn modules_of(pid: u32) -> Vec<Module> {
     let mut list = Vec::new();
     if !windows().nt {
-        snapshot(8, pid, 548, Module32First, Module32Next, |entry| list.push(from_page(&entry[288..])));
+        snapshot(8, pid, 548, Module32First, Module32Next, |entry| list.push(Module { path: from_page(&entry[288..]), base: u32_at(entry, 20), size: u32_at(entry, 24), uses: Some(u32_at(entry, 12)) }));
         return list;
     }
     unsafe {
@@ -472,7 +700,10 @@ pub fn modules_of(pid: u32) -> Vec<String> {
                 let path = read(260, |to, n| {
                     GetModuleFileNameExW(process, *module, to, n);
                 });
-                list.push(path.strip_prefix("\\??\\").unwrap_or(&path).to_string());
+                // A base, o tamanho e a entrada.
+                let mut about = [0u32; 3];
+                GetModuleInformation(process, *module, about.as_mut_ptr(), 12);
+                list.push(Module { path: path.strip_prefix("\\??\\").unwrap_or(&path).to_string(), base: *module as u32, size: about[1], uses: None });
             }
         }
         CloseHandle(process);
@@ -480,159 +711,43 @@ pub fn modules_of(pid: u32) -> Vec<String> {
     list
 }
 
-fn modules(sys: &Sys) -> Vec<Row> {
-    let mut found: Vec<(String, String, Vec<u32>)> = Vec::new();
-    for process in &sys.processes {
-        for path in modules_of(process.pid).into_iter().filter(|p| !p.is_empty()) {
-            let key = path.to_uppercase();
+fn modules(pids: &[u32]) -> Vec<Row> {
+    let mut found: Vec<(String, Module, Vec<u32>)> = Vec::new();
+    for &pid in pids {
+        for module in modules_of(pid).into_iter().filter(|m| !m.path.is_empty()) {
+            let key = module.path.to_uppercase();
             match found.binary_search_by(|(k, ..)| k.cmp(&key)) {
-                Ok(at) => found[at].2.push(process.pid),
-                Err(at) => found.insert(at, (key, path, vec![process.pid])),
+                Ok(at) => found[at].2.push(pid),
+                Err(at) => found.insert(at, (key, module, vec![pid])),
             }
         }
     }
     found
         .into_iter()
-        .map(|(key, path, pids)| {
-            let (company, description) = sys::file_version(&path);
+        .map(|(key, module, pids)| {
+            let file = sys::file(&module.path);
             let list = pids.iter().map(|pid| id(*pid).text).collect::<Vec<_>>().join(", ");
-            Row { key, cells: vec![t(name_of(&path)), t(description), t(company), t(list), t(&path)], pid: pids[0], path, ..Row::default() }
+            let cells = vec![
+                t(name_of(&module.path)),
+                t(file.description),
+                t(file.company),
+                t(list),
+                t(&module.path),
+                t(file.version),
+                n(pids.len()),
+                valued(format!("0x{:08X}", module.base), module.base),
+                n(module.size >> 10),
+                when(file.modified),
+                maybe(module.uses, n),
+            ];
+            Row { key, cells, pid: pids[0], path: module.path, ..Row::default() }
         })
         .collect()
-}
-
-// --- Rede -----------------------------------------------------------------------------------
-
-const STATES: [&str; 13] =
-    ["", "CLOSED", "LISTENING", "SYN_SENT", "SYN_RCVD", "ESTABLISHED", "FIN_WAIT1", "FIN_WAIT2", "CLOSE_WAIT", "CLOSING", "LAST_ACK", "TIME_WAIT", "DELETE_TCB"];
-
-/// As tabelas de conexões, com ou sem o dono de cada uma: bytes e tamanho da linha.
-fn socket_table(tcp: bool) -> Option<(Vec<u8>, usize)> {
-    let plain = if tcp { 20 } else { 8 };
-    let extended = sys::table(|to, size| unsafe { if tcp { GetExtendedTcpTable(to, size, 1, 2, 5, 0) } else { GetExtendedUdpTable(to, size, 1, 2, 1, 0) } });
-    if let Some(data) = extended {
-        return Some((data, plain + 4));
-    }
-    // Windows XP sem atualizações.
-    unsafe {
-        let (heap, mut at) = (GetProcessHeap(), core::ptr::null_mut::<u32>());
-        let code = if tcp { AllocateAndGetTcpExTableFromStack(&mut at, 1, heap, 0, 2) } else { AllocateAndGetUdpExTableFromStack(&mut at, 1, heap, 0, 2) };
-        if code == 0 && !at.is_null() {
-            let length = 4 + *at as usize * (plain + 4);
-            let data = core::slice::from_raw_parts(at as *const u8, length).to_vec();
-            HeapFree(heap, 0, at as *mut u8);
-            return Some((data, plain + 4));
-        }
-    }
-    sys::table(|to, size| unsafe { if tcp { GetTcpTable(to, size, 1) } else { GetUdpTable(to, size, 1) } }).map(|data| (data, plain))
-}
-
-fn connections(sys: &Sys) -> Vec<Row> {
-    let port = |raw: u32| (raw as u16).swap_bytes();
-    let (mut rows, mut known) = (Vec::new(), false);
-    for tcp in [true, false] {
-        let Some((data, size)) = socket_table(tcp) else { continue };
-        known = true;
-        let owned = size % 8 == if tcp { 0 } else { 4 };
-        for row in data[4.min(data.len())..].chunks_exact(size).take(u32_at(&data, 0) as usize) {
-            let at = |i: usize| u32_at(row, i * 4);
-            let (state, first) = if tcp { (at(0) as usize, 1) } else { (0, 0) };
-            let pid = owned.then(|| at(size / 4 - 1));
-            let (from, from_port) = (at(first), port(at(first + 1)));
-            let (to, to_port) = if tcp && state != 2 { (sys::dotted(at(3)), n(port(at(4)))) } else { (String::new(), t("")) };
-            let process = pid.and_then(|pid| sys.process(pid));
-            rows.push(Row {
-                key: format!("{tcp}{from:X}:{from_port}:{to}:{}", to_port.text),
-                cells: vec![
-                    t(process.map_or("", |p| &p.name)),
-                    maybe(pid, id),
-                    t(if tcp { "TCP" } else { "UDP" }),
-                    t(sys::dotted(from)),
-                    valued(from_port.to_string(), from_port),
-                    t(to),
-                    Cell { text: to_port.number.map_or(String::new(), |v| v.to_string()), number: to_port.number },
-                    t(STATES.get(state).unwrap_or(&"")),
-                ],
-                path: process.map_or(String::new(), |p| p.info.path.clone()),
-                pid: pid.unwrap_or(0),
-                target: if tcp && state != 2 { Target::Connection([12, at(1), at(2), at(3), at(4)]) } else { Target::Nothing },
-                ..Row::default()
-            });
-        }
-    }
-    if known { rows } else { message("Este Windows não informa isto.", 8) }
 }
 
 // --- Serviços e drivers ----------------------------------------------------------------------
 
-/// Os serviços (0x30) ou os drivers (0x0B) do Windows NT.
-fn services(kind: u32) -> Vec<Row> {
-    let mut rows = Vec::new();
-    unsafe {
-        let manager = OpenSCManagerA(0, 0, 5);
-        if manager == 0 {
-            return message("Este Windows não informa isto.", 5);
-        }
-        let (mut needed, mut count, mut resume) = (0, 0, 0);
-        let mut data = vec![0u32; 16 << 10];
-        loop {
-            let ok = EnumServicesStatusW(manager, kind, 3, data.as_mut_ptr() as *mut u8, data.len() as u32 * 4, &mut needed, &mut count, &mut resume);
-            // Cada registro: nome curto, nome por extenso e sete números de estado.
-            for entry in data.chunks_exact(9).take(count as usize) {
-                let (short, long) = (from_wide(entry[0] as *const u16), from_wide(entry[1] as *const u16));
-                let (start, path) = service_config(manager, entry[0] as *const u16);
-                let state = match entry[3] {
-                    1 => "Parado",
-                    4 => "Executando",
-                    7 => "Pausado",
-                    _ => "Mudando de estado",
-                };
-                rows.push(Row {
-                    key: short.clone(),
-                    cells: vec![t(long), t(tr(state)), t(tr(START.get(start as usize).unwrap_or(&""))), t(&short), t(&path)],
-                    path: executable(&path),
-                    target: Target::Service(short),
-                    ..Row::default()
-                });
-            }
-            if ok != 0 || GetLastError() != 234 || count == 0 {
-                break;
-            }
-        }
-        CloseServiceHandle(manager);
-    }
-    rows
-}
-
 pub const START: [&str; 5] = ["Boot", "Sistema", "Automático", "Manual", "Desativado"];
-
-unsafe fn service_config(manager: H, name: *const u16) -> (u32, String) {
-    unsafe {
-        let service = OpenServiceW(manager, name, 1);
-        if service == 0 {
-            return (9, String::new());
-        }
-        let (mut data, mut needed) = (vec![0u32; 2048], 0);
-        let ok = QueryServiceConfigW(service, data.as_mut_ptr() as *mut u8, 8192, &mut needed);
-        CloseServiceHandle(service);
-        if ok == 0 { (9, String::new()) } else { (data[1], from_wide(data[3] as *const u16)) }
-    }
-}
-
-/// Os drivers virtuais (VxD) do Windows 95, 98 e Me.
-fn virtual_drivers() -> Vec<Row> {
-    let root = "System\\CurrentControlSet\\Services\\VxD";
-    let Some(key) = Key::open(HKLM, root) else { return Vec::new() };
-    key.keys()
-        .into_iter()
-        .map(|name| {
-            let entry = Key::open(HKLM, &format!("{root}\\{name}"));
-            let file = entry.as_ref().and_then(|e| e.text("StaticVxD")).unwrap_or_default();
-            let start = entry.and_then(|e| e.bytes("Start")).map_or(9, |(_, data)| data.first().copied().unwrap_or(9));
-            Row { key: name.clone(), cells: vec![t(&name), t(""), t(tr(START.get(start as usize).unwrap_or(&""))), t(&name), t(file)], ..Row::default() }
-        })
-        .collect()
-}
 
 // --- Execuções automáticas e desinstaladores ----------------------------------------------------
 
@@ -643,31 +758,15 @@ pub fn executable(command: &str) -> String {
         return rest.split('"').next().unwrap_or("").to_string();
     }
     let lower = command.to_ascii_lowercase();
-    let end = [".exe", ".sys", ".dll", ".com", ".bat"].iter().filter_map(|e| lower.find(e).map(|at| at + 4)).min();
+    let end = [".exe", ".sys", ".dll", ".com", ".bat", ".vxd", ".386", ".cmd", ".scr"].iter().filter_map(|e| lower.find(e).map(|at| at + 4)).min();
     let path = end.map_or(command.split(' ').next().unwrap_or(""), |end| &command[..end]);
+    let path = &expand(path);
     let path = path.strip_prefix("\\??\\").unwrap_or(path);
     let lower = path.to_ascii_lowercase();
     if lower.starts_with("\\systemroot\\") {
         return format!("{}{}", sys::windows_folder(), &path[11..]);
     }
-    if lower.starts_with("%systemroot%\\") {
-        return format!("{}{}", sys::windows_folder(), &path[12..]);
-    }
     if lower.starts_with("system32\\") { format!("{}\\{path}", sys::windows_folder()) } else { path.to_string() }
-}
-
-fn autorun(parent: &str, name: &str, command: &str, target: Target) -> Row {
-    let path = search(&executable(command));
-    let (company, description) = sys::file_version(&path);
-    Row {
-        key: format!("{parent}|{name}"),
-        parent: Some(parent.to_string()),
-        cells: vec![t(name), t(command), t(company), t(description)],
-        path,
-        command: command.to_string(),
-        target,
-        ..Row::default()
-    }
 }
 
 /// Um programa pelo nome, procurado nas pastas de costume.
@@ -683,58 +782,8 @@ pub fn search(name: &str) -> String {
     if found.is_empty() { name.to_string() } else { found }
 }
 
-fn autoruns() -> Vec<Row> {
-    let mut rows = Vec::new();
-    // Um lugar, sob a categoria dele, que nasce com o primeiro.
-    let under = |rows: &mut Vec<Row>, category: &str, place: &str| {
-        let category = tr(category);
-        if !rows.iter().any(|row| row.key == category) {
-            rows.push(group(category.clone(), 4));
-        }
-        rows.push(Row { parent: Some(category), ..group(place.to_string(), 4) });
-    };
-    for (root, short) in [(HKLM, "HKLM"), (HKCU, "HKCU")] {
-        for name in ["Run", "RunOnce", "RunServices", "RunServicesOnce"] {
-            let path = format!("Software\\Microsoft\\Windows\\CurrentVersion\\{name}");
-            let values = Key::open(root, &path).map(|key| key.values()).unwrap_or_default();
-            if values.is_empty() {
-                continue;
-            }
-            let place = format!("{short}\\…\\{name}");
-            under(&mut rows, "Registro", &place);
-            rows.extend(values.into_iter().map(|(value, command)| autorun(&place, &value, &command, Target::Value(root, path.clone(), value.clone()))));
-        }
-    }
-    let folders = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders";
-    for (root, value) in [(HKCU, "Startup"), (HKLM, "Common Startup")] {
-        let folder = Key::open(root, folders).and_then(|key| key.text(value)).unwrap_or_default();
-        let files = if folder.is_empty() { Vec::new() } else { files_in(&folder) };
-        let files: Vec<String> = files.into_iter().filter(|f| !f.eq_ignore_ascii_case("desktop.ini")).collect();
-        if !files.is_empty() {
-            under(&mut rows, "Pastas de inicialização", &folder);
-            rows.extend(files.into_iter().map(|file| {
-                let path = format!("{folder}\\{file}");
-                Row { path: path.clone(), ..autorun(&folder, &file, &format!("\"{path}\""), Target::File(path.clone())) }
-            }));
-        }
-    }
-    // O que ainda vem do Windows 3.1, no win.ini, e o que o NT abre no logon.
-    let ini = format!("{}\\win.ini", sys::windows_folder());
-    let text = crate::config::read_file(&ini).map(|bytes| from_page(&bytes)).unwrap_or_default();
-    let old = ini_values(&text, "windows").into_iter().filter(|(k, v)| (k.eq_ignore_ascii_case("load") || k.eq_ignore_ascii_case("run")) && !v.is_empty()).collect::<Vec<_>>();
-    if !old.is_empty() {
-        under(&mut rows, "Sistema", "win.ini");
-        rows.extend(old.into_iter().map(|(name, command)| autorun("win.ini", &name, &command, Target::Nothing)));
-    }
-    if let Some(key) = Key::open(HKLM, "Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon") {
-        under(&mut rows, "Sistema", "Winlogon");
-        rows.extend(["Shell", "Userinit"].iter().filter_map(|name| Some((name, key.text(name)?))).map(|(name, command)| autorun("Winlogon", name, command.trim_end_matches(','), Target::Nothing)));
-    }
-    rows
-}
-
 /// As linhas `chave=valor` de uma seção de um arquivo `.ini`.
-fn ini_values(text: &str, section: &str) -> Vec<(String, String)> {
+pub fn ini_values(text: &str, section: &str) -> Vec<(String, String)> {
     let mut inside = false;
     let mut found = Vec::new();
     for line in text.lines().map(str::trim) {
@@ -748,7 +797,7 @@ fn ini_values(text: &str, section: &str) -> Vec<(String, String)> {
 }
 
 /// Os arquivos de uma pasta, sem as subpastas.
-fn files_in(folder: &str) -> Vec<String> {
+pub fn files_in(folder: &str) -> Vec<String> {
     let mut list = Vec::new();
     let pattern = z(&format!("{folder}\\*"));
     let mut data = [0u32; 160];
@@ -769,6 +818,15 @@ fn files_in(folder: &str) -> Vec<String> {
     list
 }
 
+/// A data que o instalador gravou: "20040414". Uns poucos escrevem no formato da região, que
+/// não dá para saber qual é.
+fn installed(text: &str) -> Option<[u16; 8]> {
+    let digits = text.trim();
+    let part = |from: usize, to: usize| digits.get(from..to).and_then(|part| part.parse::<u16>().ok());
+    let (year, month, day) = (part(0, 4)?, part(4, 6)?, part(6, 8)?);
+    (digits.len() == 8 && (1990..2100).contains(&year) && (1..13).contains(&month) && (1..32).contains(&day)).then_some([year, month, 0, day, 0, 0, 0, 0])
+}
+
 fn uninstallers() -> Vec<Row> {
     let path = "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
     let mut rows = Vec::new();
@@ -778,53 +836,53 @@ fn uninstallers() -> Vec<Row> {
             let Some(entry) = Key::open(root, &format!("{path}\\{name}")) else { continue };
             let text = |value: &str| entry.text(value).unwrap_or_default();
             let (product, command) = (text("DisplayName"), text("UninstallString"));
-            if product.is_empty() || command.is_empty() {
+            // `SystemComponent` é o pedaço de um programa que o Windows também não lista.
+            if product.is_empty() || command.is_empty() || entry.number("SystemComponent") == Some(1) {
                 continue;
             }
-            rows.push(Row { key: format!("{root:X}{name}"), cells: vec![t(product), t(text("Publisher")), t(text("DisplayVersion")), t(&command)], path: search(&executable(&command)), command, ..Row::default() });
+            // O que atualiza outro programa não é um programa.
+            let (kind, above) = (text("ReleaseType"), text("ParentDisplayName"));
+            let update = !kind.is_empty() || !text("ParentKeyName").is_empty();
+            let date = installed(&text("InstallDate")).map_or_else(|| when(Some(entry.changed())), |day| valued(date(&day), file_time(&day)));
+            let details = [(above.as_str(), "de {0}"), (&text("URLInfoAbout"), "{0}"), (&text("HelpLink"), "{0}"), (&text("HelpTelephone"), "{0}"), (&text("Contact"), "{0}"), (&text("Comments"), "{0}")];
+            let mut seen: Vec<String> = Vec::new();
+            for (value, phrase) in details {
+                if !value.trim().is_empty() && !seen.iter().any(|known| known == value) {
+                    seen.push(if phrase == "{0}" { value.to_string() } else { fill(phrase, &[value]) });
+                }
+            }
+            if entry.number("WindowsInstaller") == Some(1) {
+                seen.push("Windows Installer".to_string());
+            }
+            if entry.number("NoRemove") == Some(1) {
+                seen.push(tr("não pode ser removido"));
+            }
+            let size_k = entry.number("EstimatedSize").filter(|k| *k > 0);
+            rows.push(Row {
+                key: format!("{root:X}{name}"),
+                cells: vec![
+                    t(product),
+                    t(text("Publisher")),
+                    t(text("DisplayVersion")),
+                    t(&command),
+                    date,
+                    size_k.map_or_else(Cell::default, |k| valued(size((k as u64) << 10), k)),
+                    t(text("InstallLocation")),
+                    t(tr(if root == HKLM { "todos os usuários" } else { "este usuário" })),
+                    t(if update { if kind.is_empty() { tr("Atualização") } else { kind } } else { String::new() }),
+                    t(text("InstallSource")),
+                    t(seen.join(" · ")),
+                ],
+                path: search(&executable(&command)),
+                command,
+                ..Row::default()
+            });
         }
     }
     rows
 }
 
 // --- Usuários -------------------------------------------------------------------------------------
-
-fn users() -> Vec<Row> {
-    let mut rows = Vec::new();
-    unsafe {
-        let (mut list, mut count) = (core::ptr::null_mut(), 0);
-        if WTSEnumerateSessionsW(0, 0, 1, &mut list, &mut count) != 0 {
-            for entry in core::slice::from_raw_parts(list, count as usize * 3).chunks_exact(3) {
-                let ask = |class: u32| {
-                    let (mut text, mut size) = (core::ptr::null_mut(), 0);
-                    if WTSQuerySessionInformationW(0, entry[0], class, &mut text, &mut size) == 0 {
-                        return String::new();
-                    }
-                    let found = from_wide(text);
-                    WTSFreeMemory(text as *mut u32);
-                    found
-                };
-                let user = ask(5);
-                if user.is_empty() {
-                    continue;
-                }
-                let state = if entry[2] == 0 { "Ativo" } else { "Desconectado" };
-                rows.push(Row {
-                    key: entry[0].to_string(),
-                    cells: vec![t(user), valued(entry[0].to_string(), entry[0]), t(tr(state)), t(from_wide(entry[1] as *const u16)), t(ask(10)), t(ask(7))],
-                    target: Target::Session(entry[0]),
-                    ..Row::default()
-                });
-            }
-            WTSFreeMemory(list);
-        }
-    }
-    if rows.is_empty() {
-        // Sem sessões (95, 98, Me, NT 4): quem está usando o computador.
-        rows.push(Row { key: "0".to_string(), cells: vec![t(user_name()), t(""), t(tr("Ativo")), t(""), t(computer_name()), t("")], ..Row::default() });
-    }
-    rows
-}
 
 pub fn user_name() -> String {
     read(256, |to, n| {
@@ -842,89 +900,7 @@ pub fn computer_name() -> String {
 
 // --- Informações adicionais ---------------------------------------------------------------------------
 
-struct Facts(Vec<Row>, String);
-
-impl Facts {
-    fn group(&mut self, name: &str) {
-        self.1 = tr(name);
-        self.0.push(group(self.1.clone(), 2));
-    }
-    fn add(&mut self, name: &str, value: impl ToString) {
-        let value = value.to_string();
-        if !value.trim().is_empty() {
-            let name = tr(name);
-            self.0.push(Row { key: format!("{}|{name}", self.1), parent: Some(self.1.clone()), cells: vec![t(name), t(value.trim())], ..Row::default() });
-        }
-    }
-}
-
-fn information(sys: &Sys) -> Vec<Row> {
-    let w = windows();
-    let mut facts = Facts(Vec::new(), String::new());
-    let version = if w.nt { "Software\\Microsoft\\Windows NT\\CurrentVersion" } else { "Software\\Microsoft\\Windows\\CurrentVersion" };
-    let from = |path: &str, name: &str| Key::open(HKLM, path).and_then(|key| key.text(name)).unwrap_or_default();
-
-    facts.group("Sistema operacional");
-    facts.add("Sistema operacional", format!("{} {}", sys::windows_name(), sys::service_pack()));
-    facts.add("Versão", format!("{}.{}.{}", w.major, w.minor, w.build));
-    facts.add("Proprietário registrado", from(version, "RegisteredOwner"));
-    facts.add("Organização registrada", from(version, "RegisteredOrganization"));
-    facts.add("Pasta do Windows", sys::windows_folder());
-    facts.add("Nome do computador", computer_name());
-    facts.add("Usuário", user_name());
-    facts.add("Sistema ligado há", duration(unsafe { GetTickCount() } as u64 / 1000));
-    facts.add("Internet Explorer", from("Software\\Microsoft\\Internet Explorer", "Version"));
-    facts.add("DirectX", from("Software\\Microsoft\\DirectX", "Version"));
-
-    facts.group("Processador");
-    let cpu = "Hardware\\Description\\System\\CentralProcessor\\0";
-    let name = from(cpu, "ProcessorNameString");
-    facts.add("Modelo", if name.is_empty() { from(cpu, "Identifier") } else { name });
-    facts.add("Fabricante", from(cpu, "VendorIdentifier"));
-    if let Some(mhz) = Key::open(HKLM, cpu).and_then(|key| key.number("~MHz")) {
-        facts.add("Frequência", format!("{mhz} MHz"));
-    }
-    facts.add("Processadores lógicos", sys.processors);
-
-    facts.group("Placa-mãe");
-    let (board, pnp) = ("Hardware\\Description\\System", "Enum\\Root\\*PNP0C01\\0000");
-    facts.add("Fabricante do BIOS", from(pnp, "BIOSName"));
-    facts.add("Versão do BIOS", if w.nt { from(board, "SystemBiosVersion") } else { from(pnp, "BIOSVersion") });
-    facts.add("Data do BIOS", if w.nt { from(board, "SystemBiosDate") } else { from(pnp, "BIOSDate") });
-
-    facts.group("Memória");
-    facts.add("Memória física", fill("{0} livres de {1}", &[&size(((sys.ram_total_k - sys.ram_used_k) as u64) << 10), &size((sys.ram_total_k as u64) << 10)]));
-    facts.add("Arquivo de paginação + RAM", fill("{0} livres de {1}", &[&size(((sys.swap_total_k - sys.swap_used_k) as u64) << 10), &size((sys.swap_total_k as u64) << 10)]));
-
-    facts.group("Placas de vídeo (GPU)");
-    let class = if w.nt { "System\\CurrentControlSet\\Control\\Class\\{4D36E968-E325-11CE-BFC1-08002BE10318}" } else { "System\\CurrentControlSet\\Services\\Class\\Display" };
-    for key in Key::open(HKLM, class).map(|key| key.keys()).unwrap_or_default().iter().filter(|key| key.starts_with("00")) {
-        facts.add("Placa", from(&format!("{class}\\{key}"), "DriverDesc"));
-    }
-    unsafe {
-        let dc = GetDC(0);
-        facts.add("Resolução", format!("{} × {}, {}", GetSystemMetrics(0), GetSystemMetrics(1), fill("{0} bits por pixel", &[&(GetDeviceCaps(dc, 12) * GetDeviceCaps(dc, 14)).to_string()])));
-        ReleaseDC(0, dc);
-    }
-
-    facts.group("Unidades");
-    for drive in drives() {
-        let name = if drive.label.is_empty() { tr(drive.kind) } else { format!("{} ({})", tr(drive.kind), drive.label) };
-        let space = drive.space.map_or(String::new(), |(free, total)| fill("{0} livres de {1}", &[&size(free), &size(total)]));
-        facts.add(&format!("{}:", drive.letter), format!("{name}   {}   {space}", drive.system));
-    }
-
-    facts.group("Idioma");
-    facts.add("Página de código", unsafe { GetACP() });
-    facts.add("País", region_text(6));
-    facts.add("Idioma", region_text(2));
-    // Um título sem nada embaixo não diz nada.
-    let used: Vec<String> = facts.0.iter().filter_map(|row| row.parent.clone()).collect();
-    facts.0.retain(|row| row.parent.is_some() || used.contains(&row.key));
-    facts.0
-}
-
-fn region_text(kind: u32) -> String {
+pub fn region_text(kind: u32) -> String {
     let mut buffer = [0u8; 100];
     unsafe { GetLocaleInfoA(0x400, kind, buffer.as_mut_ptr(), 100) };
     from_page(&buffer)
@@ -986,7 +962,7 @@ fn history(sys: &Sys) -> Vec<Row> {
         .rev()
         .map(|(i, e)| Row {
             key: format!("{i}{}{}", e.pid, clock(&e.when)),
-            cells: vec![valued(format!("{} {}", date(&e.when), clock(&e.when)), i), t(tr(e.what)), t(&e.name), if e.pid == 0 { Cell::default() } else { id(e.pid) }, t(&e.path)],
+            cells: vec![valued(format!("{} {}", date(&e.when), clock(&e.when)), i), t(tr(e.what)), t(&e.name), if e.pid == 0 { Cell::default() } else { id(e.pid) }, t(&e.path), t(&e.details)],
             path: e.path.clone(),
             ..Row::default()
         })
@@ -1038,6 +1014,12 @@ mod tests {
     }
 
     #[test]
+    fn data_do_instalador() {
+        assert_eq!(installed("20040414").map(|d| (d[0], d[1], d[3])), Some((2004, 4, 14)));
+        assert!(["", "4/14/2004", "20041399", "00000000", "2004-4-1"].iter().all(|text| installed(text).is_none()));
+    }
+
+    #[test]
     fn secao_de_ini() {
         let text = "[fontes]\r\nrun=nada\r\n[Windows]\r\nload=\r\nrun = a.exe\r\n[x]\r\nrun=b";
         assert_eq!(ini_values(text, "windows"), [("load".to_string(), String::new()), ("run".to_string(), "a.exe".to_string())]);
@@ -1055,9 +1037,15 @@ mod tests {
         let (mut sys, mut sensors) = (Sys::new(), Sensors::new());
         sys.read_processes();
         sensors.update(&sys, &crate::config::Config::load(Some("Z:\\nao\\existe.ini".to_string())), true);
+        let pids: Vec<u32> = sys.processes.iter().map(|p| p.pid).collect();
         for (i, page) in PAGES.iter().enumerate() {
-            for row in load(i, &mut sys, &sensors, false) {
+            let rows = if apart(i) { [0, 1].into_iter().take(1 + (i == INFO) as usize).flat_map(|part| gather(i, part, &pids)).collect() } else { load(i, &mut sys, &sensors, false) };
+            for row in rows {
                 assert_eq!(row.cells.len(), page.columns.len(), "{}", page.name);
+                // O que se lê noutra linha de execução, para conferir com os olhos.
+                if apart(i) {
+                    std::println!("{} | {}", page.name, row.cells.iter().map(|cell| cell.text.as_str()).collect::<Vec<_>>().join(" | "));
+                }
             }
         }
         assert_eq!(PAGES[PROCESSES].key, "processes");
@@ -1066,5 +1054,6 @@ mod tests {
         assert_eq!(PAGES[SENSORS].key, "sensors");
         assert_eq!(PAGES[DISKS].key, "disks");
         assert_eq!(PAGES[HARDWARE].key, "hardware");
+        assert_eq!(PAGES[GPU].key, "gpu");
     }
 }

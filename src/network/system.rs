@@ -4,10 +4,11 @@
 use std::ffi::c_void;
 
 use windows::Win32::Foundation::{FILETIME, VARIANT_TRUE};
-use windows::Win32::NetworkManagement::IpHelper::{FIXED_INFO_W2KSP1, GetNetworkParams};
+use windows::Win32::NetworkManagement::IpHelper::{ConvertInterfaceAliasToLuid, FIXED_INFO_W2KSP1, GetIfEntry2, GetNetworkParams, MIB_IF_ROW2};
 use windows::Win32::NetworkManagement::NetManagement::{NetApiBufferFree, NetGetJoinInformation};
 use windows::Win32::NetworkManagement::Rras::{
-    HRASCONN, RAS_STATS, RASCONNSTATUSW, RASCONNW, RASENTRYNAMEW, RasEnumConnectionsW, RasEnumEntriesW, RasGetConnectStatusW, RasGetConnectionStatistics,
+    HRASCONN, RAS_PROJECTION_INFO, RAS_STATS, RASAPIVERSION_601, RASCONNSTATUSW, RASCONNW, RASENTRYNAMEW, RASTUNNELENDPOINT, RasEnumConnectionsW, RasEnumEntriesW, RasGetConnectStatusW, RasGetConnectionStatistics,
+    RasGetProjectionInfoEx,
 };
 use windows::Win32::NetworkManagement::WindowsFirewall::{INetConnection, INetSharingManager, NetSharingManager};
 use windows::Win32::Networking::NetworkListManager::{INetwork, INetworkConnection, INetworkConnectionCost, INetworkListManager, NLM_DATAPLAN_STATUS, NLM_ENUM_NETWORK_ALL, NetworkListManager};
@@ -17,7 +18,7 @@ use windows::Win32::Storage::FileSystem::{FILE_INFO_3, NetFileEnum, NetSessionEn
 use windows::Win32::System::Com::StructuredStorage::IPropertyBag;
 use windows::Win32::System::Com::{CLSCTX_ALL, CoCreateInstance};
 use windows::Win32::System::Ole::IEnumVARIANT;
-use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, HKEY_USERS, KEY_WOW64_64KEY};
+use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
 use windows::Win32::System::SystemInformation::{ComputerNameNetBIOS, GetComputerNameExW};
 use windows::Win32::System::Variant::VARIANT;
 use windows::core::{Interface, PCWSTR, PWSTR, w};
@@ -25,20 +26,12 @@ use windows::core::{Interface, PCWSTR, PWSTR, w};
 use super::address::span;
 use super::{ACCESS, CACHE, CIPHERED, Entry, FAULTS, HOSTS, IDENTITY, INTERNET, KNOWN, LIBRARY, Line, PORTS, PROXY, REMOTE, RULES, SHARES, TCP, facts, line, yes_no};
 use crate::perf::{bytes, thousands};
+use crate::person;
 use crate::sections::Key;
 use crate::wmi;
 
-fn local(path: &str) -> Option<Key> {
+pub(super) fn local(path: &str) -> Option<Key> {
     Key::open(HKEY_LOCAL_MACHINE, path, KEY_WOW64_64KEY)
-}
-
-/// Uma chave de quem usa o computador, que pode não ser a conta deste processo.
-fn personal(path: &str) -> Option<Key> {
-    let (root, path): (HKEY, String) = match crate::elevate::owner() {
-        Some(sid) => (HKEY_USERS, format!("{sid}\\{path}")),
-        None => (HKEY_CURRENT_USER, path.to_string()),
-    };
-    Key::open(root, &path, KEY_WOW64_64KEY)
 }
 
 unsafe fn text(p: PWSTR) -> String {
@@ -290,14 +283,14 @@ fn automatic(data: &[u8]) -> bool {
 
 pub fn proxy() -> Vec<Entry> {
     let mut own = Vec::new();
-    if let Some(key) = personal(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings") {
+    if let Some(key) = person::key(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings") {
         let on = key.dword("ProxyEnable") == Some(1);
         own.push(line("Usa um servidor proxy", yes_no(on), "a escolha de quem usa este computador"));
         own.push(line("Servidor", key.text("ProxyServer"), if on { "" } else { "guardado, sem uso" }));
         own.push(line("Endereços que vão direto", key.text("ProxyOverride"), ""));
         own.push(line("Roteiro de configuração (PAC)", key.text("AutoConfigURL"), ""));
         let detect = key.values().into_iter().find(|(name, ..)| name == "AutoDetect").map(|(_, _, data)| data.first() == Some(&1));
-        let connections = personal(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Connections");
+        let connections = person::key(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings\Connections");
         let detect = detect.or_else(|| connections?.values().into_iter().find(|(name, ..)| name == "DefaultConnectionSettings").map(|(_, _, data)| automatic(&data)));
         if let Some(on) = detect {
             own.push(line("Procura o proxy da rede sozinho", yes_no(on), "WPAD"));
@@ -327,7 +320,7 @@ pub fn proxy() -> Vec<Entry> {
 
 type Object = Vec<(String, String)>;
 
-fn get<'a>(object: &'a Object, name: &str) -> &'a str {
+pub(super) fn get<'a>(object: &'a Object, name: &str) -> &'a str {
     object.iter().find(|(found, _)| found.eq_ignore_ascii_case(name)).map_or("", |(_, value)| value)
 }
 
@@ -379,6 +372,29 @@ fn known_name(name: &str, kind: u32, status: i32, data: &str, left: Option<u64>)
     };
     let left = left.map_or(String::new(), |seconds| format!("vale por mais {}", span(seconds)));
     line(name, if value.is_empty() { "—" } else { value }, [record(kind), left].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · "))
+}
+
+/// Uma pergunta de nome vista passar: o nome, a resposta, e quem perguntou, o quê e quando.
+pub fn asked(question: &crate::etwnet::Question, program: &str) -> Line {
+    let answer = match question.status {
+        0 if question.addresses.is_empty() => "—".to_string(),
+        0 => question.addresses.iter().map(|ip| ip.to_string()).collect::<Vec<_>>().join(", "),
+        9003 => "Não existe".to_string(),
+        9701 => "Sem resposta desse tipo".to_string(),
+        1460 => "Sem resposta do servidor".to_string(),
+        error => format!("erro {error}"),
+    };
+    let who = if program.is_empty() { format!("PID {}", question.pid) } else { format!("{program} (PID {})", question.pid) };
+    line(&question.name, answer, [who, record(question.kind), crate::process::local_time(question.at)].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · "))
+}
+
+/// Os endereços a que os nomes guardados levam. Mais de um nome pode dar no mesmo.
+pub fn cached_addresses() -> Vec<(std::net::IpAddr, String)> {
+    let pairs: Vec<(String, String)> = match wmi::query(r"root\StandardCimv2", "SELECT Entry, Data FROM MSFT_DNSClientCache WHERE Status = 0 AND (Type = 1 OR Type = 28)", 1000) {
+        Ok(objects) => objects.iter().map(|object| (get(object, "Data").to_string(), get(object, "Entry").to_string())).collect(),
+        Err(_) => crate::compat::cached_names().unwrap_or_default().into_iter().filter(|name| name.status == 0).map(|name| (name.data, name.name)).collect(),
+    };
+    pairs.into_iter().filter_map(|(data, name)| Some((data.trim().parse().ok()?, name))).collect()
 }
 
 pub fn names() -> Vec<Entry> {
@@ -453,7 +469,7 @@ const TEMPLATE: [Property; 17] = [
     ("AutoTuningLevelLocal", "Janela de recebimento que cresce", WINDOW, ""),
     ("AutoTuningLevelGroupPolicy", "A mesma, pela empresa", WINDOW, ""),
     ("ScalingHeuristics", "Diminui a janela se a rede não aguenta", OFF_ON, ""),
-    ("CongestionProvider", "Controle de congestionamento", &["O padrão do Windows", "", "CTCP", "DCTCP"], ""),
+    ("CongestionProvider", "Controle de congestionamento", &["O padrão do Windows", "", "CTCP", "DCTCP", "NewReno", "CUBIC", "BBR2"], ""),
     ("EcnCapability", "Aviso de congestionamento (ECN)", OFF_ON, ""),
     ("Timestamps", "Hora em cada pacote", &["Desligado", "Ligado", "Se o outro lado pedir"], ""),
     ("InitialCongestionWindow", "Pacotes no começo, sem esperar resposta", &[], ""),
@@ -612,8 +628,9 @@ fn share_kind(kind: u32, name: &str) -> &'static str {
     }
 }
 
-pub fn shares() -> Vec<Entry> {
-    let (mut given, mut people, mut files) = (Vec::new(), Vec::new(), Vec::new());
+/// O que este computador oferece aos outros (também nas Informações adicionais).
+pub fn offered() -> Vec<Line> {
+    let mut given = Vec::new();
     unsafe {
         // O nível 502 (pasta e uso) pede administrador; o 1, não.
         let full = list::<SHARE_INFO_502>(
@@ -634,6 +651,13 @@ pub fn shares() -> Vec<Entry> {
                 },
             );
         }
+    }
+    given
+}
+
+pub fn shares() -> Vec<Entry> {
+    let (given, mut people, mut files) = (offered(), Vec::new(), Vec::new());
+    unsafe {
         list::<SESSION_INFO_10>(
             |data, read, total| NetSessionEnum(None, None, None, 10, data, ALL, read, total, None),
             |session| people.push(line(text(session.sesi10_cname), text(session.sesi10_username), format!("há {}, parada há {}", span(session.sesi10_time as u64), span(session.sesi10_idle_time as u64)))),
@@ -644,9 +668,9 @@ pub fn shares() -> Vec<Entry> {
         );
     }
     let mut drives = Vec::new();
-    if let Some(key) = personal("Network") {
+    if let Some(key) = person::key("Network") {
         for letter in key.subkeys() {
-            if let Some(drive) = personal(&format!("Network\\{letter}")) {
+            if let Some(drive) = person::key(&format!("Network\\{letter}")) {
                 drives.push(line(format!("Unidade {}:", letter.to_uppercase()), drive.text("RemotePath"), drive.text("UserName")));
             }
         }
@@ -705,6 +729,92 @@ fn phonebooks() -> Vec<Option<String>> {
     out
 }
 
+/// O que a placa de uma VPN já recebeu e enviou, pelo nome da conexão.
+fn card_bytes(name: &str) -> Option<(u64, u64)> {
+    let mut row = MIB_IF_ROW2::default();
+    unsafe {
+        (ConvertInterfaceAliasToLuid(&windows::core::HSTRING::from(name), &mut row.InterfaceLuid).0 == 0 && GetIfEntry2(&mut row).0 == 0).then_some((row.InOctets, row.OutOctets))
+    }
+}
+
+/// A cifra das VPNs por IKEv2.
+fn vpn_cipher(kind: u32) -> &'static str {
+    ["", "DES, quebrada", "3DES, antiga", "AES-128", "AES-192", "AES-256"].get(kind as usize).copied().unwrap_or("")
+}
+
+/// A cifra da discagem e do PPTP (MPPE), que vem nos sinais da compressão.
+fn dial_cipher(options: u32) -> &'static str {
+    match options {
+        _ if options & 0x40 != 0 => "MPPE de 128 bits",
+        _ if options & 0x10 != 0 => "MPPE de 56 bits, quebrada",
+        _ if options & 0x20 != 0 => "MPPE de 40 bits, quebrada",
+        _ => "",
+    }
+}
+
+/// O que as duas pontas combinaram: endereços, cifra e como cada uma se identificou.
+fn projection(handle: HRASCONN) -> Vec<Line> {
+    let mut info = RAS_PROJECTION_INFO { version: RASAPIVERSION_601, ..Default::default() };
+    // Com folga: atrás da estrutura vêm as listas de endereços do servidor.
+    let mut room = [0u64; 256];
+    let mut size = size_of_val(&room) as u32;
+    // SAFETY: a área é maior que a estrutura e alinhada em 8; o tipo diz qual forma ela traz.
+    unsafe {
+        let at = room.as_mut_ptr().cast::<RAS_PROJECTION_INFO>();
+        at.write(info);
+        if RasGetProjectionInfoEx(handle, Some(at), &mut size) != 0 {
+            return Vec::new();
+        }
+        info = at.read();
+        match info.r#type.0 {
+            2 => {
+                let p = info.Anonymous.ikev2;
+                let v4 = |address: windows::Win32::Networking::WinSock::IN_ADDR| std::net::Ipv4Addr::from(address.S_un.S_addr.to_ne_bytes());
+                let mut out = address_pair(p.dwIPv4NegotiationError, v4(p.ipv4Address).into(), v4(p.ipv4ServerAddress).into());
+                out.extend(address_pair(p.dwIPv6NegotiationError, std::net::Ipv6Addr::from(p.ipv6Address.u.Byte).into(), std::net::Ipv6Addr::from(p.ipv6ServerAddress.u.Byte).into()));
+                out.push(line("Cifra", vpn_cipher(p.dwEncryptionMethod), "IKEv2"));
+                out.push(line("Quem conecta se identifica por", ["", "certificado do computador", "usuário e servidor (EAP)", "chave combinada"].get(p.dwAuthenticationProtocol as usize).copied().unwrap_or(""), ""));
+                let flags = p.dwFlags.0 as u32;
+                out.push(line("Continua ao trocar de rede (MOBIKE)", yes_no(flags & 1 != 0), ""));
+                let nat = match (flags & 2 != 0, flags & 4 != 0) {
+                    (true, true) => "Os dois lados",
+                    (true, _) => "Este computador",
+                    (_, true) => "O servidor",
+                    _ => "Nenhum dos dois",
+                };
+                out.push(line("Quem está atrás de um roteador (NAT)", nat, ""));
+                out
+            }
+            1 => {
+                let p = info.Anonymous.ppp;
+                let v4 = |address: windows::Win32::Networking::WinSock::IN_ADDR| std::net::Ipv4Addr::from(address.S_un.S_addr.to_ne_bytes());
+                let mut out = address_pair(p.dwIPv4NegotiationError, v4(p.ipv4Address).into(), v4(p.ipv4ServerAddress).into());
+                if p.dwCcpError == 0 {
+                    out.push(line("Cifra", dial_cipher(p.dwCcpOptions), "a do próprio PPP; o túnel pode ter outra por fora"));
+                }
+                let by = match (p.dwAuthenticationProtocol.0, p.dwAuthenticationData.0) {
+                    (0xC023, _) => "PAP, a senha vai sem cifra",
+                    (0xC223, 0x05) => "CHAP",
+                    (0xC223, 0x81) => "MS-CHAP v2",
+                    (0xC227, _) => "usuário e servidor (EAP)",
+                    _ => "",
+                };
+                out.push(line("Quem conecta se identifica por", by, ""));
+                out
+            }
+            _ => Vec::new(),
+        }
+    }
+}
+
+fn address_pair(error: u32, own: std::net::IpAddr, server: std::net::IpAddr) -> Vec<Line> {
+    if error != 0 || own.is_unspecified() {
+        return Vec::new();
+    }
+    let item = if own.is_ipv4() { "Endereço na VPN" } else { "Endereço IPv6 na VPN" };
+    vec![line(item, own, if server.is_unspecified() { String::new() } else { format!("servidor {server}") })]
+}
+
 pub fn remote() -> Vec<Entry> {
     let mut out = Vec::new();
     let mut on: Vec<String> = Vec::new();
@@ -721,12 +831,23 @@ pub fn remote() -> Vec<Entry> {
                 if RasGetConnectStatusW(handle, &mut status) == 0 {
                     lines.insert(0, line("Estado", dial(status.rasconnstate.0), if status.dwError != 0 { format!("erro {}", status.dwError) } else { String::new() }));
                     lines.push(line("Servidor", fixed(&status.szPhoneNumber), ""));
+                    // SAFETY: o tipo diz qual das duas formas de endereço está lá.
+                    let end = |end: RASTUNNELENDPOINT| match end.dwType {
+                        1 => std::net::Ipv4Addr::from(end.Anonymous.ipv4.S_un.S_addr.to_ne_bytes()).to_string(),
+                        2 => std::net::Ipv6Addr::from(end.Anonymous.ipv6.u.Byte).to_string(),
+                        _ => String::new(),
+                    };
+                    lines.push(line("Endereço do servidor na Internet", end(status.remoteEndPoint), "a ponta de fora do túnel"));
+                    lines.push(line("Endereço daqui na rede de fora", end(status.localEndPoint), "a ponta de cá do túnel"));
                 }
+                lines.extend(projection(handle));
                 let mut stats = RAS_STATS { dwSize: size_of::<RAS_STATS>() as u32, ..Default::default() };
                 if RasGetConnectionStatistics(handle, &mut stats) == 0 {
                     lines.push(line("Conectada há", span(stats.dwConnectDuration as u64 / 1000), ""));
-                    lines.push(line("Recebido", bytes(stats.dwBytesRcved as f64), format!("{} quadros", thousands(stats.dwFramesRcved as u64))));
-                    lines.push(line("Enviado", bytes(stats.dwBytesXmited as f64), format!("{} quadros", thousands(stats.dwFramesXmited as u64))));
+                    // Os da VPN são de 32 bits e recomeçam a cada 4 GB; os da placa dela, não.
+                    let (received, sent) = card_bytes(&name).unwrap_or((stats.dwBytesRcved as u64, stats.dwBytesXmited as u64));
+                    lines.push(line("Recebido", bytes(received as f64), format!("{} quadros", thousands(stats.dwFramesRcved as u64))));
+                    lines.push(line("Enviado", bytes(sent as f64), format!("{} quadros", thousands(stats.dwFramesXmited as u64))));
                     let errors = stats.dwCrcErr as u64 + stats.dwTimeoutErr as u64 + stats.dwAlignmentErr as u64 + stats.dwHardwareOverrunErr as u64 + stats.dwFramingErr as u64 + stats.dwBufferOverrunErr as u64;
                     lines.push(line("Erros", thousands(errors), ""));
                     lines.push(line("Compressão", format!("{} %", stats.dwCompressionRatioIn), format!("{} % no envio", stats.dwCompressionRatioOut)));
@@ -762,7 +883,9 @@ pub fn remote() -> Vec<Entry> {
 
 pub fn faults() -> Vec<Entry> {
     use crate::hardware::faults::{Fault, count};
-    const SYSTEM: [Fault; 6] = [
+    const SYSTEM: [Fault; 8] = [
+        ("Reinícios da placa de rede", "Provider[@Name='Microsoft-Windows-NDIS'] and (EventID=10400)", "Nenhum"),
+        ("Avisos do driver da placa de rede", "Provider[@Name='Microsoft-Windows-NDIS'] and (EventID=10317)", "Nenhum"),
         ("Endereço IP repetido na rede", "Provider[@Name='Tcpip'] and (EventID=4198 or EventID=4199)", "Nenhum"),
         ("Portas esgotadas", "Provider[@Name='Tcpip'] and (EventID=4227 or EventID=4231)", "Nenhuma vez"),
         ("Endereço não obtido do DHCP", "Provider[@Name='Microsoft-Windows-Dhcp-Client'] and (EventID=1001 or EventID=1003 or EventID=1006 or EventID=1007)", "Nenhuma vez"),
@@ -815,8 +938,8 @@ mod tests {
 
     #[test]
     fn um_modelo_do_tcp() {
-        let object: Object = [("AutoTuningLevelLocal", "3"), ("CongestionProvider", "5"), ("InitialRto", "3000")].map(|(name, value)| (name.to_string(), value.to_string())).into();
+        let object: Object = [("AutoTuningLevelLocal", "3"), ("CongestionProvider", "5"), ("Timestamps", "9"), ("InitialRto", "3000")].map(|(name, value)| (name.to_string(), value.to_string())).into();
         let lines = facts(TCP, "", describe(&object, &TEMPLATE));
-        assert_eq!(lines.iter().map(|(_, _, l)| l.value.as_str()).collect::<Vec<_>>(), ["Normal", "código 5", "3000 ms"]);
+        assert_eq!(lines.iter().map(|(_, _, l)| l.value.as_str()).collect::<Vec<_>>(), ["Normal", "CUBIC", "código 9", "3000 ms"]);
     }
 }

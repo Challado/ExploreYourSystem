@@ -9,6 +9,8 @@ use super::*;
 const CONNECTION: i32 = 7;
 const CHANNEL: i32 = 8;
 const STRENGTH: i32 = 0x1000_0102;
+/// Do Windows 11 24H2 em diante: a força de cada enlace em uso, sem pedir a localização.
+const LIVE_QUALITY: i32 = 19;
 const DENIED: u32 = 5;
 
 /// O gerente da rede celular; o crate `windows` não traz o identificador dele.
@@ -20,6 +22,18 @@ pub struct Radios {
     /// A última busca por placas de rede celular, e as achadas.
     looked: Option<Instant>,
     mobiles: Vec<IMbnInterface>,
+    /// Quando se perguntou pela antena.
+    asked: Option<Instant>,
+}
+
+/// A placa, a força (dBm) e os pormenores da antena em uso; perguntados numa thread
+/// própria, porque o modem demora a responder.
+static ANTENNA: Mutex<Option<(String, f64, String)>> = Mutex::new(None);
+const ANTENNA_EVERY: Duration = Duration::from_secs(15);
+
+/// A escala da telefonia para a força do sinal de referência: de -140 a -44 dBm.
+fn antenna(dbm: f64, detail: &str) -> Reading {
+    number("Sinal da antena (RSRP)", Kind::Signal, ((dbm + 140.0) * 100.0 / 96.0).clamp(0.0, 100.0) as f32, format!("{dbm:.0} dBm · {detail}"))
 }
 
 impl Radios {
@@ -31,7 +45,11 @@ impl Radios {
             for (guid, state) in wifi_cards(&crate::compat::wifi_interfaces(session)) {
                 if state == 1 {
                     let ask = |what| crate::compat::wifi_query(session, &guid, what);
-                    out.push((braced(&guid), wifi(ask(CONNECTION), ask(STRENGTH).ok(), ask(CHANNEL).ok())));
+                    let mut card = wifi(ask(CONNECTION), ask(STRENGTH).ok(), ask(CHANNEL).ok());
+                    card.extend(ask(LIVE_QUALITY).map(|d| crate::network::links(&d)).unwrap_or_default().into_iter().map(|(band, dbm)| {
+                        number(format!("Sinal em {band}"), Kind::Signal, ((dbm + 100) * 2).clamp(0, 100) as f32, format!("{dbm} dBm"))
+                    }));
+                    out.push((braced(&guid), card));
                 }
             }
             crate::compat::wifi_close(session);
@@ -40,10 +58,28 @@ impl Radios {
             self.looked = Some(Instant::now());
             self.mobiles = mobiles().unwrap_or_default();
         }
+        if self.mobiles.is_empty() {
+            *ANTENNA.lock().unwrap_or_else(|poison| poison.into_inner()) = None;
+        } else if due(self.asked, ANTENNA_EVERY) {
+            self.asked = Some(Instant::now());
+            std::thread::spawn(|| {
+                // SAFETY: a thread é nossa; sai do COM como entrou.
+                let com = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) }.is_ok();
+                let found = crate::network::strongest();
+                if com {
+                    unsafe { windows::Win32::System::Com::CoUninitialize() };
+                }
+                *ANTENNA.lock().unwrap_or_else(|poison| poison.into_inner()) = found;
+            });
+        }
+        let heard = ANTENNA.lock().unwrap_or_else(|poison| poison.into_inner()).clone();
         for mobile in &self.mobiles {
             let strength = mobile.cast::<IMbnSignal>().and_then(|signal| unsafe { signal.GetSignalStrength() });
             if let (Ok(id), Ok(strength)) = (unsafe { mobile.InterfaceID() }, strength) {
-                out.push((String::from_utf16_lossy(&id), cellular(strength).into_iter().collect()));
+                let id = String::from_utf16_lossy(&id);
+                let mut card: Vec<Reading> = cellular(strength).into_iter().collect();
+                card.extend(heard.iter().filter(|(own, ..)| own.eq_ignore_ascii_case(&id)).map(|(_, dbm, detail)| antenna(*dbm, detail)));
+                out.push((id, card));
             }
         }
         out
@@ -180,6 +216,7 @@ mod tests {
     fn sinal_da_rede_celular() {
         assert_eq!(cellular(31).unwrap().detail, "-51 dBm");
         assert_eq!(cellular(0).unwrap().value, Value::Number(0.0));
+        assert_eq!(antenna(-98.0, "4G (LTE)"), number("Sinal da antena (RSRP)", Kind::Signal, 43.75, "-98 dBm · 4G (LTE)"));
         // 99 = desconhecido.
         assert!(cellular(99).is_none());
     }

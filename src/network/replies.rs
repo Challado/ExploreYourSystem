@@ -1,13 +1,14 @@
 //! As respostas da rede: quanto demoram o roteador e os servidores DNS, e o que o próprio
 //! roteador conta de si (o endereço público, o tempo ligado, as portas abertas).
 //!
-//! É a única parte que manda pacotes, e só com a opção ligada e a página aberta. Só fala
-//! com o roteador e com os servidores que a placa já usa; do roteador só se lê, e a
+//! É a única parte que manda pacotes na rede, e só com a opção ligada e a página aberta. Só fala
+//! com o roteador e com os servidores que a placa já usa (a estes, pergunta só pela raiz dos
+//! nomes, nunca por um que a pessoa visitou); do roteador só se lê, e a
 //! resposta que não vem dele, ou que não tem o formato esperado, é ignorada.
 
 use std::collections::HashMap;
 use std::io::{Read, Write};
-use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpStream, UdpSocket};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV6, TcpStream, UdpSocket};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
@@ -33,6 +34,8 @@ struct Pace {
     sum: f64,
     /// Quanto uma resposta difere da anterior, em média.
     jitter: f64,
+    /// Quantos saltos restavam à última resposta (TTL).
+    left: Option<u8>,
 }
 
 impl Pace {
@@ -62,25 +65,80 @@ impl Pace {
             out.push(line("Mais rápida e mais lenta", format!("{} – {}", ms(self.least), ms(self.most)), ""));
             out.push(line("Variação", ms(self.jitter), "o que atrapalha chamadas e jogos"));
             out.push(line("Perdidas", crate::perf::percent_text(self.lost as f64 * 100.0 / self.sent as f64), format!("{} de {} perguntas", self.lost, self.sent)));
+            if let Some(left) = self.left {
+                out.push(line("Roteadores no caminho", hops(left), format!("estimados: a resposta chegou com TTL {left}")));
+            }
         }
         out
     }
+
+    /// As contas de um servidor DNS: o que importa dele é resolver, e não responder ao eco.
+    fn names(&self) -> Vec<Line> {
+        let ms = |value: f64| format!("{value:.1} ms").replace('.', ",");
+        let got = self.sent - self.lost;
+        let detail = if got == 0 { "nunca respondeu por um nome".to_string() } else { format!("em média, {}; ficaram sem resposta {} de {} perguntas", ms(self.sum / got as f64), self.lost, self.sent) };
+        vec![line("Resolve nomes em", self.last.map_or("Sem resposta".to_string(), ms), detail)]
+    }
 }
 
-/// Um eco (ping): em quantos milissegundos voltou.
-fn echo(ip: IpAddr, scope: u32) -> Option<f64> {
+/// Quantos roteadores a resposta atravessou: cada um tira 1 da conta, que os sistemas
+/// começam em 64, 128 ou 255.
+fn hops(left: u8) -> u8 {
+    [64, 128, 255].into_iter().find(|start| left <= *start).unwrap_or(255) - left
+}
+
+/// O pedido mais neutro que há: quem cuida da raiz dos nomes. Não conta nada da pessoa.
+fn root_question(id: u16) -> [u8; 17] {
+    let [high, low] = id.to_be_bytes();
+    // Um pedido, com repasse; a raiz é um nome vazio; tipo NS (2), classe Internet (1).
+    [high, low, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]
+}
+
+/// A resposta é deste pedido, e o servidor o atendeu (erro 0).
+fn root_answer(id: u16, reply: &[u8]) -> bool {
+    reply.len() >= 12 && reply[..2] == id.to_be_bytes() && reply[2] & 0x80 != 0 && reply[3] & 0x0F == 0
+}
+
+/// Em quantos milissegundos um servidor DNS responde por um nome.
+fn resolve(ip: IpAddr, scope: u32) -> Option<f64> {
+    let own: IpAddr = if ip.is_ipv4() { Ipv4Addr::UNSPECIFIED.into() } else { Ipv6Addr::UNSPECIFIED.into() };
+    let to = match ip {
+        IpAddr::V4(ip) => SocketAddr::from((ip, 53)),
+        IpAddr::V6(ip) => SocketAddrV6::new(ip, 53, 0, if ip.segments()[0] & 0xFFC0 == 0xFE80 { scope } else { 0 }).into(),
+    };
+    let socket = UdpSocket::bind((own, 0)).ok()?;
+    // O relógio dá um número diferente a cada pedido.
+    let id = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |now| (now.subsec_nanos() / 100) as u16);
+    let started = Instant::now();
+    socket.send_to(&root_question(id), to).ok()?;
+    let mut buffer = [0u8; 2048];
+    loop {
+        let left = Duration::from_millis(PATIENCE as u64).checked_sub(started.elapsed()).filter(|left| !left.is_zero())?;
+        socket.set_read_timeout(Some(left)).ok()?;
+        let (length, from) = socket.recv_from(&mut buffer).ok()?;
+        if from.ip() == ip && root_answer(id, &buffer[..length]) {
+            return Some(started.elapsed().as_secs_f64() * 1000.0);
+        }
+    }
+}
+
+/// Um eco (ping): em quantos milissegundos voltou e quantos saltos restavam à resposta.
+fn echo(ip: IpAddr, scope: u32) -> Option<(f64, Option<u8>)> {
     const DATA: [u8; 32] = [b'e'; 32];
     // A resposta, os dados de volta e a folga que o Windows pede.
     let mut reply = [0u64; 32];
     let size = size_of_val(&reply) as u32;
     let started = Instant::now();
     // SAFETY: os buffers vivem até a volta das chamadas, que esperam a resposta.
+    let mut left = None;
     let answered = unsafe {
         match ip {
             IpAddr::V4(ip) => {
                 let handle = IcmpCreateFile().ok()?;
                 let count = IcmpSendEcho(handle, u32::from_ne_bytes(ip.octets()), DATA.as_ptr().cast(), DATA.len() as u16, None, reply.as_mut_ptr().cast(), size, PATIENCE);
                 let _ = IcmpCloseHandle(handle);
+                // As opções, com o TTL primeiro, vêm depois do ponteiro dos dados.
+                left = bytes_of(&reply).get(16 + size_of::<usize>()).copied().filter(|left| count > 0 && *left > 0);
                 // Depois do endereço, o estado: 0 = respondeu.
                 count > 0 && crate::sensors::u32_at(bytes_of(&reply), 4) == 0
             }
@@ -97,7 +155,7 @@ fn echo(ip: IpAddr, scope: u32) -> Option<f64> {
             }
         }
     };
-    answered.then(|| started.elapsed().as_secs_f64() * 1000.0)
+    answered.then(|| (started.elapsed().as_secs_f64() * 1000.0, left))
 }
 
 fn bytes_of(words: &[u64]) -> &[u8] {
@@ -105,7 +163,8 @@ fn bytes_of(words: &[u64]) -> &[u8] {
     unsafe { std::slice::from_raw_parts(words.as_ptr().cast(), size_of_val(words)) }
 }
 
-type Paces = HashMap<(String, IpAddr), Pace>;
+/// A placa, o destino e se é a conta dos nomes (ou a do eco).
+type Paces = HashMap<(String, IpAddr, bool), Pace>;
 static PACES: Mutex<Option<Paces>> = Mutex::new(None);
 /// Quando se perguntou aos roteadores, e o que disseram.
 static ROUTERS: Mutex<(Option<Instant>, Vec<Entry>)> = Mutex::new((None, Vec::new()));
@@ -134,17 +193,29 @@ pub fn gather() -> Sheet {
         let named = place.gateways.iter().map(|ip| (*ip, "Roteador")).chain(place.dns.iter().filter(|ip| !place.gateways.contains(ip)).map(|ip| (*ip, "Servidor DNS")));
         targets.extend(named.map(|(ip, name)| (place, ip, name)));
     }
-    let replies: Vec<Option<f64>> = std::thread::scope(|scope| {
-        let asked: Vec<_> = targets.iter().map(|(place, ip, _)| scope.spawn(|| echo(*ip, place.index_v6))).collect();
-        asked.into_iter().map(|thread| thread.join().unwrap_or(None)).collect()
+    type Reply = (Option<(f64, Option<u8>)>, Option<Option<f64>>);
+    let replies: Vec<Reply> = std::thread::scope(|scope| {
+        // O roteador também pode ser o servidor DNS.
+        let asked: Vec<_> = targets
+            .iter()
+            .map(|(place, ip, _)| (scope.spawn(|| echo(*ip, place.index_v6)), place.dns.contains(ip).then(|| scope.spawn(|| resolve(*ip, place.index_v6)))))
+            .collect();
+        asked.into_iter().map(|(echo, names)| (echo.join().unwrap_or(None), names.map(|names| names.join().unwrap_or(None)))).collect()
     });
     if let Ok(mut all) = PACES.lock() {
         let paces = all.get_or_insert_default();
         let mut cards: HashMap<String, Vec<Entry>> = HashMap::new();
-        for ((place, ip, name), reply) in targets.iter().zip(replies) {
-            let pace = paces.entry((place.guid.clone(), *ip)).or_default();
-            pace.add(reply);
-            cards.entry(place.guid.clone()).or_default().extend(facts(REPLIES, &format!("{name}: {ip}"), pace.lines()));
+        for ((place, ip, name), (reply, names)) in targets.iter().zip(replies) {
+            let pace = paces.entry((place.guid.clone(), *ip, false)).or_default();
+            pace.add(reply.map(|(ms, _)| ms));
+            pace.left = reply.and_then(|(_, left)| left).or(pace.left);
+            let mut lines = pace.lines();
+            if let Some(names) = names {
+                let pace = paces.entry((place.guid.clone(), *ip, true)).or_default();
+                pace.add(names);
+                lines.extend(pace.names());
+            }
+            cards.entry(place.guid.clone()).or_default().extend(facts(REPLIES, &format!("{name}: {ip}"), lines));
         }
         sheet.add(cards.into_iter().collect());
     }
@@ -217,7 +288,7 @@ fn fetch(router: Ipv4Addr, port: u16, request: &str) -> Option<String> {
 }
 
 /// O texto dentro da primeira marca com este nome.
-fn tag(xml: &str, name: &str) -> String {
+pub(super) fn tag(xml: &str, name: &str) -> String {
     let inside = xml.split_once(&format!("<{name}>")).and_then(|(_, rest)| rest.split_once(&format!("</{name}>"))).map_or("", |(inside, _)| inside);
     let mut text = inside.trim().to_string();
     for (code, sign) in [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&amp;", "&")] {
@@ -264,6 +335,32 @@ fn state(word: &str) -> String {
         "Connecting" | "Initializing" => "Conectando".to_string(),
         other => other.to_string(),
     }
+}
+
+fn flag(word: &str) -> &'static str {
+    match word {
+        "1" | "true" | "yes" => "Sim",
+        "0" | "false" | "no" => "Não",
+        _ => "",
+    }
+}
+
+/// A linha telefônica, como a vê o roteador: taxas em kbps, margem e perda em décimos de dB.
+fn dsl(xml: &str) -> Vec<Line> {
+    let number = |name: &str| tag(xml, name).parse::<i64>().ok().filter(|value| *value > 0);
+    let speed = |name: &str| number(name).map_or(String::new(), |kbps| link_speed(kbps as u64 * 1000));
+    let tenths = |name: &str| number(name).map_or(String::new(), |value| format!("{:.1} dB", value as f64 / 10.0).replace('.', ","));
+    let both = |item: &str, down: String, up: String| {
+        let detail = if up.is_empty() { up } else { format!("{up} no envio") };
+        line(item, down, detail)
+    };
+    vec![
+        line("Linha DSL", state(&tag(xml, "NewStatus")), tag(xml, "NewLineEncoding")),
+        both("Taxa da linha DSL", speed("NewDownstreamCurrRate"), speed("NewUpstreamCurrRate")),
+        both("A maior taxa que a linha aguenta", speed("NewDownstreamMaxRate"), speed("NewUpstreamMaxRate")),
+        both("Margem sobre o ruído", tenths("NewDownstreamNoiseMargin"), tenths("NewUpstreamNoiseMargin")),
+        both("Perda na linha", tenths("NewDownstreamAttenuation"), tenths("NewUpstreamAttenuation")),
+    ]
 }
 
 fn mapping(xml: &str) -> Option<Line> {
@@ -314,8 +411,20 @@ fn gateway_lines(router: Ipv4Addr) -> Vec<Line> {
                 out.push(line("Conexão com o provedor", state(&tag(&reply, "NewConnectionStatus")), ""));
                 out.push(line("Conectado há", tag(&reply, "NewUptime").parse().map_or(String::new(), span), ""));
             }
+            if let Some(reply) = service.get("GetNATRSIPStatus", "") {
+                out.push(line("Reparte um endereço entre os aparelhos (NAT)", flag(&tag(&reply, "NewNATEnabled")), ""));
+            }
             // A lista acaba quando o roteador recusa o número pedido.
             out.extend((0..64).map_while(|index| mapping(&service.get("GetGenericPortMappingEntry", &format!("<NewPortMappingIndex>{index}</NewPortMappingIndex>"))?)));
+        } else if kind.contains(":WANDSLInterfaceConfig:") {
+            // Nem todo roteador com DSL conta: sem a resposta, as linhas não aparecem.
+            out.extend(service.get("GetInfo", "").map_or(Vec::new(), |reply| dsl(&reply)));
+        } else if kind.contains(":WANIPv6FirewallControl:") {
+            if let Some(reply) = service.get("GetFirewallStatus", "") {
+                out.push(line("Firewall do IPv6", if tag(&reply, "NewFirewallEnabled").is_empty() { flag(&tag(&reply, "FirewallEnabled")) } else { flag(&tag(&reply, "NewFirewallEnabled")) }, "no roteador"));
+                let opens = [tag(&reply, "NewInboundPinholeAllowed"), tag(&reply, "InboundPinholeAllowed")].concat();
+                out.push(line("Programas podem abrir passagens no IPv6", flag(&opens), "no roteador"));
+            }
         } else if kind.contains(":WANCommonInterfaceConfig:") {
             if let Some(reply) = service.get("GetCommonLinkProperties", "") {
                 let speed = |name: &str| tag(&reply, name).parse::<u64>().ok().filter(|bits| *bits > 0).map_or(String::new(), link_speed);
@@ -362,6 +471,27 @@ mod tests {
         let mut dead = Pace::default();
         dead.add(None);
         assert_eq!(dead.lines().len(), 1);
+    }
+
+    #[test]
+    fn o_pedido_da_raiz() {
+        assert_eq!(root_question(0x1234)[..6], [0x12, 0x34, 1, 0, 0, 1]);
+        assert_eq!([root_answer(0x1234, &[0x12, 0x34, 0x81, 0x80, 0, 1, 0, 1, 0, 0, 0, 0]), root_answer(0x1234, &[0x12, 0x35, 0x81, 0x80, 0, 1, 0, 1, 0, 0, 0, 0]), root_answer(0x1234, &root_question(0x1234))], [true, false, false]);
+        // Recusado (5): respondeu, mas não resolve.
+        assert!(!root_answer(1, &[0, 1, 0x81, 0x85, 0, 1, 0, 0, 0, 0, 0, 0]));
+        assert_eq!([hops(64), hops(57), hops(118), hops(255), hops(250)], [0, 7, 10, 0, 5]);
+        let mut pace = Pace::default();
+        pace.add(Some(14.0));
+        pace.add(None);
+        assert_eq!(pace.names(), [line("Resolve nomes em", "Sem resposta", "em média, 14,0 ms; ficaram sem resposta 1 de 2 perguntas")]);
+    }
+
+    #[test]
+    fn a_linha_dsl() {
+        let xml = "<NewStatus>Up</NewStatus><NewDownstreamCurrRate>51392</NewDownstreamCurrRate><NewUpstreamCurrRate>10047</NewUpstreamCurrRate><NewDownstreamNoiseMargin>90</NewDownstreamNoiseMargin><NewUpstreamNoiseMargin>80</NewUpstreamNoiseMargin>";
+        let lines = facts(ROUTER, "", dsl(xml));
+        assert_eq!(lines.iter().map(|(_, _, l)| l.item.as_str()).collect::<Vec<_>>(), ["Linha DSL", "Taxa da linha DSL", "Margem sobre o ruído"]);
+        assert_eq!((lines[2].2.value.as_str(), lines[2].2.detail.as_str()), ("9,0 dB", "8,0 dB no envio"));
     }
 
     #[test]

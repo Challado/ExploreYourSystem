@@ -6,33 +6,56 @@
 
 #![windows_subsystem = "windows"]
 
+mod accounts;
 mod actions;
 mod affinity;
+mod autoruns;
 mod backdrop;
+mod boot;
 mod branch;
+mod callstack;
 mod canvas;
 mod compat;
+mod counters;
+mod crashes;
+mod connections;
 mod details;
 mod discovered;
+mod diskio;
 mod diskload;
+mod devices;
 mod disks;
 mod elevate;
 mod etwcpu;
 mod etwnet;
+mod etwproc;
+mod eventlog;
+mod facts;
+mod frames;
 mod icon;
+mod information;
+mod journal;
 mod keep;
 mod keeplist;
 mod limits;
 mod message;
+mod memory;
 mod metrics;
+mod monitors;
 mod netinfo;
 mod network;
 mod nic;
 mod pack;
+mod objects;
 mod options;
 mod perf;
+mod person;
 mod popup;
+mod pe;
 mod process;
+mod procsheets;
+mod procinfo;
+mod programs;
 mod schtasks;
 mod extras;
 mod filewatch;
@@ -48,12 +71,16 @@ mod gpuvendor;
 mod handles;
 mod hardware;
 mod sections;
+mod security;
 mod kernel;
 mod lang;
 mod sensors;
+mod services;
 mod sensortree;
 mod superio;
 mod settings;
+mod sheet;
+mod signature;
 mod snapshot;
 mod startup;
 mod table;
@@ -63,6 +90,7 @@ mod tray;
 mod trayicons;
 mod ui;
 mod window;
+mod windowlist;
 mod wmi;
 
 use std::cell::RefCell;
@@ -340,7 +368,7 @@ fn main() -> Result<()> {
     // Modos auxiliares, sem interface.
     if has(gpu::PROBE_FLAG) {
         // Consulta ao Direct3D para a seção GPU: escreve e sai.
-        gpu::probe_main();
+        gpu::probe_main(has(gpu::MONITORS_FLAG));
         return Ok(());
     }
     if has(elevate::REMOVE_TASK) {
@@ -389,12 +417,15 @@ fn main() -> Result<()> {
         lang::set(store.get(lang::KEY).unwrap_or(""));
         trayicons::migrate(&mut store);
         window::migrate_columns(&mut store);
+        sensors::migrate(&mut store);
         let _ = perf::set_gpu(store.flag("draw.gpu", false));
         // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
         network::set_measure(store.flag(network::REPLIES_KEY, false));
+        connections::set_delay(store.flag(connections::DELAY_KEY, false));
         perf::set_net_bits(store.flag(perf::NET_BITS_KEY, store.number("net.unit", 0) == 1));
         gpu::set_decimals(store.number(gpu::DECIMALS_KEY, 2));
         gpu::set_vendor_sensors(store.flag(gpu::VENDOR_KEY, true));
+        gpu::set_ask_monitors(store.flag(gpu::MONITORS_KEY, false));
     metrics::set_linger(store.number("highlight.ms", 2000) as u64);
     keep::load(&store);
     // As imagens do sistema ficam ao lado do arquivo de configurações.
@@ -404,7 +435,8 @@ fn main() -> Result<()> {
     }
     extras::set_history_background(store.flag("history.background", false));
     extras::set_history_connections(store.flag("history.connections", false));
-    filewatch::set_enabled(store.flag("history.files", false));
+    journal::set_enabled(store.flag(journal::KEY, true));
+    journal::set_services(store.flag(journal::SERVICES_KEY, true));
     metrics::set_history_limit(store.number("history.limit", 5000) as usize);
     metrics::set_history_kinds(store.flag("history.processes", true), store.flag("history.system", true));
     if store.flag("history.log", false)
@@ -439,6 +471,7 @@ fn main() -> Result<()> {
     }
     window::load_highlights(&store);
         let admin = store.flag("run.admin", false);
+        let files = store.flag("history.files", false);
         let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         if admin && !elevate::is_elevated() && !has("--no-elevate") {
             // A opção pede privilégios e esta instância não os tem: passa a
@@ -501,6 +534,11 @@ fn main() -> Result<()> {
 
         // Bloqueio, desbloqueio, logon e afins entram no Histórico (só desta sessão).
         let _ = windows::Win32::System::RemoteDesktop::WTSRegisterSessionNotification(hwnd, 0);
+        // Os aparelhos USB que chegam e saem, também para o Histórico.
+        journal::watch_devices(hwnd);
+        journal::remember_power();
+        filewatch::attach(hwnd);
+        filewatch::set_enabled(files);
 
         // Elevados, o Explorer (sem privilégios) não conseguiria nos avisar
         // que a barra de tarefas renasceu, nem dos eventos do ícone: libera
@@ -544,7 +582,7 @@ fn main() -> Result<()> {
             app.tray = Tray::new(hwnd, icon);
         }
         if let Some(dir) = app.store.dir() {
-            app.metrics.sensors.recall(dir.join("sensors.txt"));
+            app.metrics.sensors.recall(dir.join(sensors::KNOWN_FILE));
         }
         // A instância de teste não põe ícone na área de notificação.
         if !has("--offscreen") {
@@ -651,16 +689,22 @@ impl App {
         if choosing {
             sensors::watch();
         }
+        if choosing || (window_live && self.window.as_ref().is_some_and(Window::wants_frames)) {
+            frames::show();
+        }
         if self.popup.visible() || window_live || details::any_open() || choosing || keeplist::is_open() {
             self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu));
+            self.metrics.want_disk = details::wants_disk() || (window_live && self.window.as_ref().is_some_and(Window::wants_disk));
             self.metrics.sample_detail();
         } else if extras::history_background() {
             // O histórico pediu para acompanhar os processos o tempo todo.
             self.metrics.want_gpu = false;
+            self.metrics.want_disk = false;
             self.metrics.sample_detail();
         } else if keep::any() && keep::due() {
             // Há prioridades permanentes: de vez em quando olha quem abriu.
             self.metrics.want_gpu = false;
+            self.metrics.want_disk = false;
             self.metrics.sample_detail();
         }
         // O ícone de rede precisa das taxas mesmo sem ninguém olhando o detalhe.
@@ -672,6 +716,11 @@ impl App {
         }
         // Fecha o intervalo do rastreamento de processadores (e o desliga sem uso).
         etwcpu::tick();
+        let watching = self.popup.visible() || window_live || details::any_open() || extras::history_background();
+        // Quem abre e fecha entre duas leituras. A instância de teste não disputa a sessão.
+        etwproc::tick(watching && metrics::history_kinds().0 && !window::OFFSCREEN.load(Ordering::Relaxed));
+        // Serviços no histórico: sem ninguém olhando, a referência anterior não vale mais.
+        journal::track_services((watching && journal::services()).then_some(&mut self.metrics));
         // Arquivos no histórico. A fila é esvaziada sempre; só entra no
         // histórico nas ocasiões em que os processos também são anotados.
         if filewatch::enabled() {
@@ -1391,14 +1440,8 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         // Eventos do sistema para o Histórico. Não custam nada: o Windows avisa.
         0x0218 => {
             // WM_POWERBROADCAST
-            let text = match wparam.0 {
-                0x0004 => "Computador entrando em suspensão",
-                0x0007 | 0x0012 => "Computador retomado da suspensão",
-                0x000A => "Mudança na alimentação (tomada / bateria)",
-                _ => "",
-            };
-            if !text.is_empty() {
-                with_app(|app| app.metrics.note_system(text.to_string()));
+            if let Some(text) = journal::power(wparam.0) {
+                with_app(|app| app.metrics.note_system(text));
             }
             LRESULT(1)
         }
@@ -1430,7 +1473,24 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 if fields[0] >= 16 && fields[1] == 2 {
                     let letters: String = (0..26u8).filter(|bit| fields[3] >> bit & 1 == 1).map(|bit| format!("{}: ", (b'A' + bit) as char)).collect();
                     with_app(|app| app.metrics.note_system(format!("Unidade {}{}", letters, if arrival { "conectada" } else { "removida" })));
+                    filewatch::refresh();
                 }
+                // SAFETY: o mesmo aviso; quem lê confere o tipo e o tamanho.
+                if let Some((name, detail)) = unsafe { journal::device(lparam.0 as *const u32) } {
+                    with_app(|app| app.metrics.note_device(if arrival { "Dispositivo conectado" } else { "Dispositivo removido" }, name, detail));
+                }
+            }
+            // O Windows pergunta se pode retirar um disco que acompanhamos (tipo 6).
+            if matches!(wparam.0, 0x8001 | 0x8003) && lparam.0 != 0 {
+                // SAFETY: nestes avisos o começo é sempre o mesmo, e o tipo diz o resto.
+                let about = unsafe { &*(lparam.0 as *const windows::Win32::UI::WindowsAndMessaging::DEV_BROADCAST_HANDLE) };
+                if about.dbch_devicetype == 6 {
+                    filewatch::leave(about.dbch_handle.0 as isize);
+                }
+            }
+            // Desistiram de retirar: volta a acompanhar.
+            if wparam.0 == 0x8002 {
+                filewatch::refresh();
             }
             LRESULT(1)
         }
@@ -1469,7 +1529,9 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             // A sessão de rede por processo não pode sobreviver ao programa.
             etwnet::stop();
             etwcpu::stop();
-            sections::show_hidden_windows();
+            etwproc::stop();
+            frames::stop();
+            windowlist::show_hidden_windows();
             filewatch::set_enabled(false);
             discovered::save(true);
             with_app(|app| app.metrics.sensors.keep_known(true));

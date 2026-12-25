@@ -13,7 +13,7 @@ use windows::Win32::System::Com::{
     RPC_C_IMP_LEVEL_IMPERSONATE, SAFEARRAY,
 };
 use windows::Win32::System::Ole::{
-    SafeArrayAccessData, SafeArrayGetDim, SafeArrayGetLBound, SafeArrayGetUBound,
+    SafeArrayAccessData, SafeArrayGetDim, SafeArrayGetElement, SafeArrayGetLBound, SafeArrayGetUBound,
     SafeArrayUnaccessData,
 };
 use windows::Win32::System::Variant::{
@@ -25,8 +25,8 @@ use windows::Win32::System::Wmi::{
     CIM_BOOLEAN, CIM_CHAR16, CIM_DATETIME, CIM_FLAG_ARRAY, CIM_OBJECT, CIM_REAL32, CIM_REAL64,
     CIM_REFERENCE, CIM_SINT8, CIM_SINT16, CIM_SINT32, CIM_SINT64, CIM_STRING, CIM_UINT8,
     CIM_UINT16, CIM_UINT32, CIM_UINT64, IEnumWbemClassObject, IWbemClassObject, IWbemLocator,
-    IWbemServices, WBEM_FLAG_FORWARD_ONLY, WBEM_FLAG_NONSYSTEM_ONLY,
-    WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_FLAG_UPDATE_ONLY, WBEM_GENERIC_FLAG_TYPE, WBEM_S_TIMEDOUT, WbemLocator,
+    IWbemQualifierSet, IWbemServices, WBEM_FLAG_FORWARD_ONLY, WBEM_FLAG_NONSYSTEM_ONLY,
+    WBEM_FLAG_RETURN_IMMEDIATELY, WBEM_FLAG_UPDATE_ONLY, WBEM_FLAG_USE_AMENDED_QUALIFIERS, WBEM_GENERIC_FLAG_TYPE, WBEM_S_TIMEDOUT, WbemLocator,
 };
 use windows::core::{BSTR, HRESULT, IUnknown, Interface, PCWSTR, Param, w};
 
@@ -49,10 +49,40 @@ const MAX_MEMBROS: usize = 16_384;
 
 /// Propriedades e métodos de uma classe.
 pub struct ClassInfo {
-    /// Nome e tipo CIM ("string", "uint32", "datetime", "string[]"...), por nome.
-    pub properties: Vec<(String, String)>,
-    /// Nomes dos métodos, por nome.
-    pub methods: Vec<String>,
+    /// O que a classe é, nas palavras do Windows e no idioma dele ("" se não diz).
+    pub description: String,
+    /// Por nome.
+    pub properties: Vec<Property>,
+    /// Nome e descrição de cada método, por nome.
+    pub methods: Vec<(String, String)>,
+}
+
+/// O que a definição da classe diz de uma propriedade.
+#[derive(Default)]
+pub struct Property {
+    pub name: String,
+    /// Tipo CIM ("string", "uint32", "datetime", "string[]"...).
+    pub kind: String,
+    pub description: String,
+    /// Em inglês, como a classe a declara ("bytes", "Megahertz").
+    pub units: String,
+    /// Os valores que têm nome: (valor, nome).
+    pub values: Vec<(String, String)>,
+}
+
+impl Property {
+    /// O nome de um valor, se a classe lhe dá um.
+    pub fn named(&self, value: &str) -> Option<&str> {
+        self.values.iter().find(|(one, _)| one == value).map(|(_, name)| name.as_str())
+    }
+}
+
+/// Junta os valores aos nomes. Sem a lista dos valores, eles são os números de ordem.
+fn nomes_dos_valores(valores: Vec<String>, nomes: Vec<String>) -> Vec<(String, String)> {
+    if valores.is_empty() {
+        return nomes.into_iter().enumerate().map(|(i, nome)| (i.to_string(), nome)).collect();
+    }
+    if valores.len() != nomes.len() { Vec::new() } else { valores.into_iter().zip(nomes).collect() }
 }
 
 /// Executa uma consulta WQL. Cada instância vira uma lista de (propriedade,
@@ -134,7 +164,8 @@ pub fn class_info(namespace: &str, class: &str) -> Result<ClassInfo, String> {
         unsafe {
             servicos.GetObject(
                 &BSTR::from(class),
-                WBEM_GENERIC_FLAG_TYPE(0),
+                // As descrições ficam à parte, por idioma: só vêm se pedidas.
+                WBEM_FLAG_USE_AMENDED_QUALIFIERS,
                 None,
                 Some(&mut objeto),
                 None,
@@ -144,7 +175,27 @@ pub fn class_info(namespace: &str, class: &str) -> Result<ClassInfo, String> {
         let Some(objeto) = objeto else {
             return Err(format!("{ctx}: o WMI não devolveu a definição"));
         };
-        Ok(ClassInfo { properties: propriedades(&objeto, false), methods: metodos(&objeto) })
+        let texto = |lista: Vec<String>| lista.into_iter().next().unwrap_or_default().trim().to_string();
+        let properties = propriedades(&objeto, false)
+            .into_iter()
+            .map(|(name, kind)| {
+                let nome = BSTR::from(&name);
+                let conjunto = unsafe { objeto.GetPropertyQualifierSet(PCWSTR(nome.as_ptr())) }.ok();
+                let ler = |qual: PCWSTR| conjunto.as_ref().map_or(Vec::new(), |conjunto| qualificador(conjunto, qual));
+                Property { name, kind, description: texto(ler(w!("Description"))), units: texto(ler(w!("Units"))), values: nomes_dos_valores(ler(w!("ValueMap")), ler(w!("Values"))) }
+            })
+            .collect();
+        let methods = metodos(&objeto)
+            .into_iter()
+            .map(|name| {
+                let nome = BSTR::from(&name);
+                let conjunto = unsafe { objeto.GetMethodQualifierSet(PCWSTR(nome.as_ptr())) }.ok();
+                let description = conjunto.map_or(String::new(), |conjunto| texto(qualificador(&conjunto, w!("Description"))));
+                (name, description)
+            })
+            .collect();
+        let description = unsafe { objeto.GetQualifierSet() }.map_or(String::new(), |conjunto| texto(qualificador(&conjunto, w!("Description"))));
+        Ok(ClassInfo { description, properties, methods })
     })
 }
 
@@ -187,6 +238,40 @@ pub fn with_object<T>(namespace: &str, class: &str, prefer: &str, f: impl FnOnce
             // Objeto não encontrado.
             _ => Err("0x80041002".to_string()),
         }
+    })
+}
+
+/// Chama um método da própria classe, sem entradas, e devolve os objetos que vierem nas
+/// saídas dele, como em `query`. O erro é o código do Windows.
+pub fn answer(namespace: &str, class: &str, method: &str) -> Result<Vec<Vec<(String, String)>>, String> {
+    with_services(namespace, |servicos| {
+        let mut resposta: Option<IWbemClassObject> = None;
+        unsafe { servicos.ExecMethod(&BSTR::from(class), &BSTR::from(method), WBEM_GENERIC_FLAG_TYPE(0), None, None, Some(&mut resposta), None) }.map_err(codigo)?;
+        let resposta = resposta.ok_or("0x80041001")?;
+        let mut achados = Vec::new();
+        for (nome, _) in propriedades(&resposta, false) {
+            let nome = BSTR::from(nome);
+            let mut valor = Var::novo();
+            if unsafe { resposta.Get(PCWSTR(nome.as_ptr()), 0, &mut valor.0, None, None) }.is_err() {
+                continue;
+            }
+            // SAFETY: cada campo da união só é lido conforme o `vt`; quem toma o objeto conta mais uma referência.
+            unsafe {
+                let interno = &valor.0.Anonymous.Anonymous;
+                if interno.vt == VT_UNKNOWN {
+                    achados.extend(interno.Anonymous.punkVal.as_ref().and_then(|objeto| objeto.cast::<IWbemClassObject>().ok()));
+                } else if interno.vt.0 == VT_ARRAY.0 | VT_UNKNOWN.0 && !interno.Anonymous.parray.is_null() {
+                    let array = interno.Anonymous.parray;
+                    for indice in SafeArrayGetLBound(array, 1).unwrap_or(0)..=SafeArrayGetUBound(array, 1).unwrap_or(-1) {
+                        let mut objeto: Option<IUnknown> = None;
+                        if SafeArrayGetElement(array, &indice, &mut objeto as *mut _ as *mut _).is_ok() {
+                            achados.extend(objeto.and_then(|objeto| objeto.cast::<IWbemClassObject>().ok()));
+                        }
+                    }
+                }
+            }
+        }
+        Ok(achados.iter().map(|objeto| propriedades(objeto, true)).collect())
     })
 }
 
@@ -327,10 +412,25 @@ fn saida_de(objeto: &IWbemClassObject, caminho: &str) -> Option<Output> {
             return saida_de(&interno.Anonymous.punkVal.as_ref()?.cast().ok()?, resto);
         }
         if interno.vt.0 & VT_ARRAY.0 != 0 {
+            // De uma lista de textos, quantos são.
+            if interno.vt.0 & VT_TYPEMASK.0 == VT_BSTR.0 {
+                return tamanho_do_array(interno.Anonymous.parray).map(Output::Number);
+            }
             return (interno.vt.0 & VT_TYPEMASK.0 == VT_UI1.0).then(|| bytes_do_array(interno.Anonymous.parray)).flatten().map(Output::Bytes);
         }
     }
     texto_do_variant(&valor.0, tipo).parse().ok().map(Output::Number)
+}
+
+/// SAFETY: `array` deve ser nulo ou um SAFEARRAY válido.
+unsafe fn tamanho_do_array(array: *mut SAFEARRAY) -> Option<u64> {
+    unsafe {
+        if array.is_null() || SafeArrayGetDim(array) != 1 {
+            return None;
+        }
+        let (primeiro, ultimo) = (SafeArrayGetLBound(array, 1).ok()?, SafeArrayGetUBound(array, 1).ok()?);
+        Some((i64::from(ultimo) - i64::from(primeiro) + 1).max(0) as u64)
+    }
 }
 
 /// SAFETY: `array` deve ser nulo ou um SAFEARRAY válido de bytes.
@@ -640,12 +740,43 @@ fn qualificador_cimtype(objeto: &IWbemClassObject, propriedade: &BSTR) -> String
     else {
         return String::new();
     };
+    qualificador(&qualificadores, w!("CIMTYPE")).into_iter().next().unwrap_or_default()
+}
+
+/// Um qualificador: um texto, ou os de uma lista (inteira).
+fn qualificador(conjunto: &IWbemQualifierSet, nome: PCWSTR) -> Vec<String> {
     let mut valor = Var::novo();
     let mut origem = 0i32;
-    if unsafe { qualificadores.Get(w!("CIMTYPE"), 0, &mut valor.0, &mut origem) }.is_err() {
-        return String::new();
+    if unsafe { conjunto.Get(nome, 0, &mut valor.0, &mut origem) }.is_err() {
+        return Vec::new();
     }
-    texto_do_variant(&valor.0, CIM_STRING.0)
+    // SAFETY: a união é lida conforme o `vt`; o vetor vive enquanto `valor` viver.
+    unsafe {
+        let interno = &valor.0.Anonymous.Anonymous;
+        if interno.vt.0 != VT_ARRAY.0 | VT_BSTR.0 {
+            let texto = texto_do_variant(&valor.0, CIM_STRING.0);
+            return if texto.is_empty() { Vec::new() } else { vec![texto] };
+        }
+        textos_do_array(interno.Anonymous.parray)
+    }
+}
+
+/// SAFETY: `array` deve ser nulo ou um SAFEARRAY válido de BSTR.
+unsafe fn textos_do_array(array: *mut SAFEARRAY) -> Vec<String> {
+    unsafe {
+        if array.is_null() || SafeArrayGetDim(array) != 1 {
+            return Vec::new();
+        }
+        let (Ok(primeiro), Ok(ultimo)) = (SafeArrayGetLBound(array, 1), SafeArrayGetUBound(array, 1)) else { return Vec::new() };
+        let total = (i64::from(ultimo) - i64::from(primeiro) + 1).max(0) as usize;
+        let mut dados: *mut core::ffi::c_void = core::ptr::null_mut();
+        if total == 0 || SafeArrayAccessData(array, &mut dados).is_err() || dados.is_null() {
+            return Vec::new();
+        }
+        let lista = (0..total.min(MAX_MEMBROS)).map(|i| texto_do_elemento(dados, i, VT_BSTR.0, 0)).collect();
+        let _ = SafeArrayUnaccessData(array);
+        lista
+    }
 }
 
 // ------------------------------------------------------------ VARIANT -> texto

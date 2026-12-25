@@ -30,9 +30,10 @@ const UNKNOWN: &str = "não informado";
 /// o MMIO são falhas só da Intel. Numa máquina virtual, o que falta é o computador de fora
 /// oferecer: não é o BIOS que se atualiza.
 fn corrected(mut lines: Vec<Line>, amd: bool, guest: bool) -> Vec<Line> {
-    const INTEL_ONLY: [&str; 5] = ["Meltdown", "Foreshadow (L1TF)", "MDS (ZombieLoad)", "TAA (TSX)", "Dados parados de E/S (MMIO)"];
+    const INTEL_ONLY: [&str; 7] = ["Meltdown", "Foreshadow (L1TF)", "MDS (ZombieLoad)", "TAA (TSX)", "Dados parados de E/S (MMIO)", "Downfall (GDS)", "Sobras de registradores (RFDS)"];
+    const AMD_ONLY: [&str; 2] = ["Inception (SRSO)", "Sobra da divisão por zero"];
     for l in &mut lines {
-        if amd && INTEL_ONLY.contains(&l.item.as_str()) {
+        if (if amd { &INTEL_ONLY[..] } else { &AMD_ONLY[..] }).contains(&l.item.as_str()) {
             l.value = SAFE.to_string();
         } else if guest && l.value == OLD {
             l.value = UNKNOWN.to_string();
@@ -47,7 +48,7 @@ fn flaws(shadow: Option<u32>, control: Option<[u32; 2]>) -> Vec<Line> {
     let bit = |raw: u32, n: u32| raw >> n & 1 != 0;
     if let Some(shadow) = shadow {
         // O bit 5 diz que o 4 ("precisa") vale.
-        let safe = bit(shadow, 5) && !bit(shadow, 4);
+        let safe = bit(shadow, 5) && !bit(shadow, 4) || control.is_some_and(|[_, b]| bit(b, 11) && bit(b, 12));
         out.push(line("Meltdown", if safe { SAFE } else if bit(shadow, 0) { ON } else { OPEN }, "um programa lia a memória do kernel; o Windows separa os endereços dele"));
         out.push(line("Foreshadow (L1TF)", if safe { SAFE } else if bit(shadow, 13) { ON } else { OPEN }, "lia o que estava no cache L1"));
     }
@@ -81,6 +82,33 @@ fn flaws(shadow: Option<u32>, control: Option<[u32; 2]>) -> Vec<Line> {
     out
 }
 
+/// O segundo número traz também as falhas de 2022 em diante, cada uma com um bit "sei dizer" e
+/// o estado ao lado: 0 sem correção no processador, 1 desligada, 2 imune, 3 ou 4 protegido.
+fn newer(b: u32) -> Vec<Line> {
+    let mut out = Vec::new();
+    for (name, told, at, width, why) in [
+        ("Confusão de saltos (Retbleed)", 10, 8, 2, "um salto do código era tomado por outro"),
+        ("Downfall (GDS)", 13, 14, 3, "um programa lia registradores vetoriais de outro, nos Intel"),
+        ("Inception (SRSO)", 17, 18, 2, "o processador adivinhava o retorno de uma função errada, nos AMD"),
+        ("Sobras de registradores (RFDS)", 22, 23, 2, "sobras de dados nos núcleos de eficiência da Intel"),
+    ] {
+        if b >> told & 1 != 0 {
+            let state = match b >> at & ((1 << width) - 1) {
+                0 => OLD,
+                1 => OFF,
+                2 => SAFE,
+                3 | 4 => ON,
+                _ => continue,
+            };
+            out.push(line(name, state, why));
+        }
+    }
+    if b >> 20 & 1 != 0 {
+        out.push(line("Sobra da divisão por zero", if b >> 21 & 1 != 0 { ON } else { SAFE }, "o resultado de uma divisão de outro programa ficava à vista, nos AMD Zen"));
+    }
+    out
+}
+
 /// SystemCodeIntegrityInformation: o que o kernel exige de um driver.
 fn integrity(options: u32) -> Vec<Line> {
     let on = |mask: u32| options & mask != 0;
@@ -102,12 +130,26 @@ fn device_guard() -> Vec<Line> {
         [0] => "Desligada",
         _ => return Vec::new(),
     };
-    let running = numbers("SecurityServicesRunning");
-    vec![
+    let (running, asked) = (numbers("SecurityServicesRunning"), numbers("SecurityServicesConfigured"));
+    // Pedido e parado é outra coisa que desligado: falta algo no computador.
+    let service = |name: &str, number: u32, why: &'static str| line(name, if running.contains(&number) { "Sim" } else if asked.contains(&number) { "Pedida, mas não está rodando" } else { "Não" }, why);
+    let mut out = vec![
         line("Segurança por virtualização (VBS)", state, "uma parte do Windows roda isolada do resto"),
-        line("Senhas isoladas (Credential Guard)", yes_no(running.contains(&1)), "nem um administrador as lê da memória"),
-        line("Partida protegida (System Guard)", yes_no(running.contains(&3)), "o que o BIOS carregou é medido de novo"),
-    ]
+        service("Senhas isoladas (Credential Guard)", 1, "nem um administrador as lê da memória"),
+        service("Partida protegida (System Guard)", 3, "o que o BIOS carregou é medido de novo"),
+    ];
+    // Os que só os Windows novos conhecem aparecem quando ele os cita.
+    for (name, number, why) in [
+        ("BIOS vigiado (SMM)", 4, "o Windows confere o que o BIOS faz às escondidas dele"),
+        ("Pilhas do núcleo protegidas", 5, "o endereço de retorno de cada função é conferido pelo processador"),
+        ("Pilhas do núcleo protegidas, só anotando", 6, "avisa do que barraria, sem barrar"),
+        ("Tradução de endereços vigiada (HVPT)", 7, "um driver não troca o lugar da memória do Windows"),
+    ] {
+        if running.contains(&number) || asked.contains(&number) {
+            out.push(service(name, number, why));
+        }
+    }
+    out
 }
 
 /// A prevenção de execução de dados, de 0 a 3.
@@ -118,6 +160,9 @@ fn execution(policy: u32) -> Option<Line> {
 
 pub fn lines(amd: bool, guest: bool) -> Vec<Line> {
     let mut out = corrected(flaws(ask(196, [0; 2], 4).map(|raw| raw[0]), ask(201, [0; 2], 8).or_else(|| ask(201, [0; 2], 4))), amd, guest);
+    if let Some([_, b]) = ask(201, [0; 2], 8) {
+        out.extend(corrected(newer(b), amd, guest));
+    }
     out.extend(device_guard());
     if let Some([_, options]) = ask(103, [8, 0], 8) {
         out.extend(integrity(options));
@@ -152,6 +197,12 @@ mod tests {
         assert_eq!(["MDS", "Dados", "Spectre 4"].map(|name| value(&corrected(bare(), true, false), name)), [SAFE, SAFE, OLD]);
         assert_eq!(["MDS", "Dados", "Spectre 4"].map(|name| value(&corrected(bare(), false, true), name)), [OPEN, OPEN, UNKNOWN]);
         assert!(flaws(None, None).is_empty() && flaws(None, Some([0, 0])).is_empty());
+        // Retbleed protegido, GDS travado pelo BIOS, SRSO desligado, RFDS imune e a divisão protegida.
+        let late = newer(3 << 8 | 1 << 10 | 1 << 13 | 4 << 14 | 1 << 17 | 1 << 18 | 1 << 20 | 1 << 21 | 1 << 22 | 2 << 23);
+        assert_eq!(late.iter().map(|l| l.value.as_str()).collect::<Vec<_>>(), [ON, ON, OFF, SAFE, ON]);
+        // Num processador da outra marca, a falha não existe, diga o Windows o que disser.
+        assert_eq!([true, false].map(|amd| corrected(newer(1 << 13 | 1 << 17), amd, false).into_iter().map(|l| l.value).collect::<Vec<_>>()), [[SAFE, OLD], [OLD, SAFE]]);
+        assert!(newer(0).is_empty());
         assert_eq!(value(&integrity(3), "Só"), "Não");
         assert_eq!((value(&integrity(0x401), "Só"), value(&integrity(0x401), "Integ")), ("Sim".into(), "Sim".into()));
     }
