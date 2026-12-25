@@ -1125,11 +1125,12 @@ impl GpuLive {
                 let info = unsafe { stats.QueryResult.SegmentInformation };
                 (info.Aperture, info.BytesCommitted, info.CommitLimit)
             };
+            let limit = ceiling(limit);
             if aperture != 0 {
-                shared += committed;
+                shared = shared.saturating_add(committed);
                 shared_limit += limit;
             } else {
-                dedicated += committed;
+                dedicated = dedicated.saturating_add(committed);
                 dedicated_limit += limit;
             }
         }
@@ -2416,9 +2417,20 @@ mod probe {
     }
 }
 
+/// O limite de um segmento de memória. As placas desenhadas por software dizem o
+/// maior número que cabe ali, que é "sem limite": 0, o mesmo que não informado.
+fn ceiling(limit: u64) -> u64 {
+    if limit >= 1 << 50 { 0 } else { limit }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn segmento_sem_limite() {
+        assert_eq!([ceiling(8 << 30), ceiling(u64::MAX), ceiling(u64::MAX - 0xFFF), ceiling(0)], [8 << 30, 0, 0, 0]);
+    }
 
     /// A dedicada de um notebook é perguntada ao abrir o programa, mesmo parada;
     /// depois, só se não for acordá-la nem impedi-la de descansar.

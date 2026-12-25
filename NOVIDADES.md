@@ -26,6 +26,11 @@ O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma v
   chip de sensores da placa-mãe, se você autorizar; no 2000 e no XP, as zonas térmicas e a
   bateria por dentro
 
+**Corrigido**
+- Placas de vídeo por software (máquinas virtuais): o limite de memória saía errado
+- Windows clássicos: nos Windows mais novos, as camadas de rede do próprio sistema
+  apareciam como se fossem outras placas, e o tráfego era somado mais de uma vez
+
 ## 0.5.1
 
 **Corrigido**

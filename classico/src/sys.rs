@@ -737,12 +737,20 @@ fn adapters() -> Option<Vec<Adapter>> {
     Some(parse_adapters(&data, &addresses))
 }
 
+/// Uma camada que o Windows põe sobre a placa ("Placa-Agendador de pacotes-0000"): do
+/// Vista em diante elas vêm na lista, com o tráfego da própria placa outra vez.
+fn layer(name: &str, all: &[Adapter]) -> bool {
+    let Some((above, number)) = name.rsplit_once('-') else { return false };
+    number.len() == 4 && number.bytes().all(|b| b.is_ascii_digit()) && all.iter().any(|a| !a.name.is_empty() && above.strip_prefix(a.name.as_str()).is_some_and(|rest| rest.starts_with('-')))
+}
+
 /// As linhas `MIB_IFROW` (860 bytes), sem a interface de retorno.
 fn parse_adapters(data: &[u8], addresses: &[u8]) -> Vec<Adapter> {
     let owned = |index: u32| {
         addresses.get(4..).unwrap_or_default().chunks_exact(24).take(u32_at(addresses, 0) as usize).filter(|row| u32_at(row, 4) == index && u32_at(row, 0) != 0).map(|row| dotted(u32_at(row, 0))).collect()
     };
-    data.get(4..)
+    let mut list: Vec<Adapter> = data
+        .get(4..)
         .unwrap_or_default()
         .chunks_exact(860)
         .take(u32_at(data, 0) as usize)
@@ -760,7 +768,11 @@ fn parse_adapters(data: &[u8], addresses: &[u8]) -> Vec<Adapter> {
             addresses: owned(u32_at(row, 512)),
             ..Adapter::default()
         })
-        .collect()
+        .collect();
+    let layers: Vec<bool> = list.iter().map(|adapter| layer(&adapter.name, &list)).collect();
+    let mut each = layers.iter();
+    list.retain(|_| each.next() != Some(&true));
+    list
 }
 
 #[cfg(test)]
@@ -806,9 +818,9 @@ mod tests {
 
     #[test]
     fn placas_de_rede() {
-        let mut data = vec![0u8; 4 + 860 * 2];
-        data[0] = 2;
-        for (i, (kind, name)) in [(24u32, "lo"), (6, "Placa")].iter().enumerate() {
+        let mut data = vec![0u8; 4 + 860 * 4];
+        data[0] = 4;
+        for (i, (kind, name)) in [(24u32, "lo"), (6, "Placa"), (6, "Placa-QoS Packet Scheduler-0000"), (6, "Outra-0001")].iter().enumerate() {
             let row = &mut data[4 + 860 * i..][..860];
             row[512] = i as u8 + 1;
             row[516] = *kind as u8;
@@ -820,7 +832,7 @@ mod tests {
         let mut addresses = vec![0u8; 28];
         addresses[..12].copy_from_slice(&[1, 0, 0, 0, 10, 0, 0, 7, 2, 0, 0, 0]);
         let list = parse_adapters(&data, &addresses);
-        assert_eq!(list.len(), 1);
+        assert_eq!(list.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Placa", "Outra-0001"]);
         assert_eq!((list[0].name.as_str(), list[0].mac.as_str(), list[0].addresses[0].as_str()), ("Placa", "00-01-02-03-04-AB", "10.0.0.7"));
         assert!(parse_adapters(&[], &[]).is_empty());
     }
