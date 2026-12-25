@@ -110,13 +110,13 @@ fn protocol(number: i32) -> String {
 
 /// As portas com nome próprio nas regras.
 fn port_names(ports: &str) -> String {
-    let named = ports.split(',').map(str::trim).map(|port| match port {
+    let named = ports.split(',').map(str::trim).filter(|port| !port.is_empty()).map(|port| match port {
         "RPC" => "dinâmicas do RPC",
         "RPC-EPMap" => "135, do RPC",
         "IPHTTPS" => "443, do IPHTTPS",
         "Teredo" => "do Teredo",
         "mDNS" => "5353, do mDNS",
-        "PlayToDiscovery" => "da procura de aparelhos de som e vídeo",
+        "PlayToDiscovery" | "Ply2Disc" => "da procura de aparelhos de som e vídeo",
         other => other,
     });
     named.collect::<Vec<_>>().join(", ")
@@ -137,7 +137,7 @@ fn addresses(list: &str) -> String {
         // "10.0.0.1/255.255.255.255" é um endereço só.
         other => other.trim_end_matches("/255.255.255.255").to_string(),
     };
-    list.split(',').map(str::trim).map(one).collect::<Vec<_>>().join(", ")
+    list.split(',').map(str::trim).filter(|part| !part.is_empty()).map(one).collect::<Vec<_>>().join(", ")
 }
 
 fn rule_line(rule: &Rule) -> Line {
@@ -168,6 +168,17 @@ fn rule_line(rule: &Rule) -> Line {
     line(rule.name.clone(), value, detail).inside(if rule.group.is_empty() { "Sem grupo".to_string() } else { rule.group.clone() }).at(file)
 }
 
+/// O nome de uma regra. O de um aplicativo da loja mora no pacote dele
+/// ("@{Microsoft.Nome_1.0_x64__8wekyb?ms-resource://…}"); sem o texto, vale o do pacote.
+fn title(written: &str) -> String {
+    let found = indirect(written);
+    if !found.is_empty() {
+        return found;
+    }
+    let package = written.trim_start_matches("@{").split(['_', '?']).next().unwrap_or("");
+    if package.is_empty() { "Sem nome".to_string() } else { package.to_string() }
+}
+
 unsafe fn read(rule: &INetFwRule, groups: &mut HashMap<String, String>) -> (bool, Rule) {
     unsafe {
         let text = |value: windows::core::Result<windows::core::BSTR>| value.map_or(String::new(), |text| String::from_utf16_lossy(&text));
@@ -175,7 +186,7 @@ unsafe fn read(rule: &INetFwRule, groups: &mut HashMap<String, String>) -> (bool
         let group = groups.entry(group.clone()).or_insert_with(|| Some(indirect(&group)).filter(|name| !name.is_empty()).unwrap_or(group)).clone();
         let ported = matches!(rule.Protocol().unwrap_or(256), 6 | 17);
         let read = Rule {
-            name: indirect(&text(rule.Name())),
+            name: title(&text(rule.Name())),
             group,
             program: Some(text(rule.ApplicationName())).filter(|path| path != "*").map_or(String::new(), |path| expand(&path)),
             service: text(rule.ServiceName()),
@@ -230,6 +241,8 @@ mod tests {
     fn uma_regra_em_palavras() {
         let rule = Rule { name: "Jogo".into(), program: r"C:\Jogos\x.exe".into(), protocol: 6, ports: "27015,RPC".into(), profiles: 0x7FFF_FFFF, allow: true, on: true, remote: "LocalSubnet,10.0.0.1/255.255.255.255".into(), service: "*".into(), ..Default::default() };
         let l = rule_line(&rule);
+        assert_eq!((port_names("443,IPHTTPS,"), addresses("LocalSubnet,")), ("443, 443, do IPHTTPS".to_string(), "rede local".to_string()));
+        assert_eq!([title("Jogo"), title("@{Microsoft.Nome_1.0_x64__abc?ms-resource://Microsoft.Nome/x}"), title("")], ["Jogo", "Microsoft.Nome", "Sem nome"]);
         assert_eq!((l.value.as_str(), l.inside.as_str(), l.file.as_str()), ("Permite", "Sem grupo", r"C:\Jogos\x.exe"));
         assert_eq!(l.detail, r"TCP 27015, dinâmicas do RPC · só com rede local, 10.0.0.1 · todos os perfis · C:\Jogos\x.exe");
         let l = rule_line(&Rule { protocol: 256, remote: "*".into(), profiles: 6, group: "Rede".into(), ..Default::default() });

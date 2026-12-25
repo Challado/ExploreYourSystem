@@ -49,6 +49,12 @@ pub struct Device {
     pub resources: Vec<Resource>,
 }
 
+/// Do Vista em diante o nome vem com a origem dele: "@machine.inf,%nome%;Nome".
+fn plain(name: &str) -> &str {
+    let name = name.trim();
+    if name.starts_with('@') { name.rsplit(';').next().unwrap_or(name) } else { name }
+}
+
 /// Os algarismos depois de uma marca: "…&CC_0600" → "0600".
 fn after<'a>(text: &'a str, mark: &str, digits: usize) -> Option<&'a str> {
     let start = text.find(mark)? + mark.len();
@@ -124,7 +130,7 @@ pub fn all() -> Vec<Device> {
                 let known = here.iter().find(|(id, _)| *id == path.to_ascii_uppercase());
                 // No 95 sem a lista da memória, vale o que o registro guarda.
                 let there = if nt { Key::open(HKLM, &format!("{base}\\{path}\\Control")).is_some() } else { here.is_empty() || known.is_some() };
-                let name = ["FriendlyName", "DeviceDesc"].into_iter().filter_map(|name| key.text(name)).map(|name| name.trim().to_string()).find(|name| !name.is_empty()).unwrap_or_default();
+                let name = ["FriendlyName", "DeviceDesc"].into_iter().filter_map(|name| key.text(name)).map(|name| plain(&name).to_string()).find(|name| !name.is_empty()).unwrap_or_default();
                 if !there || name.is_empty() {
                     continue;
                 }
@@ -358,6 +364,7 @@ mod tests {
     #[test]
     fn quem_usa_cada_interrupcao() {
         let one = |name: &str, number: u64, shared| Device { name: name.into(), resources: vec![Resource { kind: Kind::Irq, from: number, to: number, shared }], ..Default::default() };
+        assert_eq!([plain(" Porta COM1 "), plain("@machine.inf,%acpi0004_desc%;ACPI Module Device")], ["Porta COM1", "ACPI Module Device"]);
         let list = interrupts(&[one("som", 11, true), one("teclado", 1, false), one("rede", 11, true), one("porta", 5, false), one("outra", 5, true)]);
         assert_eq!(list.iter().map(|(n, who, fine)| (*n, who.len(), *fine)).collect::<Vec<_>>(), [(1, 1, false), (5, 2, false), (11, 2, true)]);
     }

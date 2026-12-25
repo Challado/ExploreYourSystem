@@ -179,7 +179,9 @@ fn turn(event: &Event, all: &[Event]) -> Option<Entry> {
             // Pelo lugar: programa, computador, motivo, código, tipo, comentário, usuário.
             let program = event.at(0).split(" (").next().unwrap_or("").rsplit('\\').next().unwrap_or("").to_string();
             let path = event.at(0).split(" (").next().unwrap_or("").to_string();
-            let detail = joined([event.at(4).to_string(), event.at(2).to_string(), event.at(5).to_string(), event.at(6).to_string()]);
+            // O comentário pode vir em várias linhas.
+            let note = event.at(5).split_whitespace().collect::<Vec<_>>().join(" ");
+            let detail = joined([event.at(4).to_string(), event.at(2).to_string(), note, event.at(6).to_string()]);
             Some(Entry { path: if path.contains(":\\") { path } else { String::new() }, ..entry("Pedido de desligamento", &program, detail)? })
         }
         _ => None,

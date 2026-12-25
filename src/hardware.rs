@@ -474,13 +474,20 @@ fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, items: &[smbios::Item],
     // Recursos e instruções.
     let feature = |id: u32| unsafe { IsProcessorFeaturePresent(PROCESSOR_FEATURE_ID(id)) }.as_bool();
     // PF_VIRT_FIRMWARE_ENABLED. Com o Hyper-V em uso o Windows responde que não.
-    let firmware = yes_no(cpu.own_hypervisor || feature(21));
+    let firmware = cpu.own_hypervisor || feature(21);
+    // Numa máquina virtual o "não" é só o que ela deixa ver, e não o que o processador tem.
+    let guest = !cpu.hypervisor.is_empty() && !cpu.own_hypervisor;
     for (name, on, why) in &cpu.features {
         add(FEATURES, line(*name, yes_no(*on), *why));
         if name.starts_with("Virtualização") && *on {
-            add(FEATURES, line("Virtualização ligada no BIOS", firmware, ""));
+            if firmware || !guest {
+                add(FEATURES, line("Virtualização ligada no BIOS", yes_no(firmware), ""));
+            }
             // PF_SECOND_LEVEL_ADDRESS_TRANSLATION.
-            add(FEATURES, line("Tradução de endereços em dois níveis (SLAT)", yes_no(cpu.own_hypervisor || feature(20)), "o Hyper-V e o WSL 2 a exigem"));
+            let levels = cpu.own_hypervisor || feature(20);
+            if levels || !guest {
+                add(FEATURES, line("Tradução de endereços em dois níveis (SLAT)", yes_no(levels), "o Hyper-V e o WSL 2 a exigem"));
+            }
         }
     }
     // Só servem se o Windows guarda os registradores delas ao trocar de programa.
@@ -800,7 +807,7 @@ fn decimal(value: f64) -> String {
 }
 
 /// "03/25/2024" (mês/dia/ano) → "25/03/2024".
-fn day_first(text: &str) -> String {
+pub fn day_first(text: &str) -> String {
     match text.split('/').collect::<Vec<_>>()[..] {
         [month, day, year] if month.len() == 2 && day.len() == 2 => format!("{day}/{month}/{year}"),
         _ => text.to_string(),

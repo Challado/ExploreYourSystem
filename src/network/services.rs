@@ -346,7 +346,7 @@ fn http() -> Vec<Entry> {
         let _ = HttpTerminate(HTTP_INITIALIZE_CONFIG, None);
         places.sort_by(|a, b| a.item.cmp(&b.item));
         let mut out = facts(HTTP, "", places);
-        out.extend(facts(HTTP, "Certificados", keys));
+        out.extend(facts(HTTP, "Certificados", together(keys)));
         out
     }
 }
@@ -423,6 +423,24 @@ fn transfers() -> Vec<Entry> {
     facts(BITS, "", out)
 }
 
+/// Portas seguidas com o mesmo certificado numa linha só: há programa que reserva cem.
+fn together(keys: Vec<Line>) -> Vec<Line> {
+    let mut out: Vec<(String, u16, u16, Line)> = Vec::new();
+    let mut other = Vec::new();
+    for key in keys {
+        let Some((ip, port)) = key.item.rsplit_once(':').and_then(|(ip, port)| Some((ip.to_string(), port.parse::<u16>().ok()?))) else {
+            other.push(key);
+            continue;
+        };
+        match out.last_mut() {
+            Some((known, _, last, one)) if *known == ip && last.checked_add(1) == Some(port) && (&one.value, &one.detail) == (&key.value, &key.detail) => *last = port,
+            _ => out.push((ip, port, port, key)),
+        }
+    }
+    let named = out.into_iter().map(|(ip, first, last, one)| if first == last { one } else { Line { item: format!("{ip}:{first}–{last}"), ..one } });
+    named.chain(other).collect()
+}
+
 // --- Caminhos medidos -----------------------------------------------------------------------------
 
 /// Um destino com que este computador conversou: quanto demora a ida e a volta, segundo o
@@ -434,6 +452,11 @@ fn path_line(to: IpAddr, next: Option<IpAddr>, mean: u32, wobble: u32, mtu: u32,
         if reachable { String::new() } else { "não respondeu da última vez".to_string() },
     ];
     line(to.to_string(), format!("{mean} ± {wobble} ms"), detail.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · "))
+}
+
+/// Um segundo redondo, sem variar, é de onde o Windows parte antes de medir.
+fn measured(mean: u32, wobble: u32) -> bool {
+    mean > 0 && (mean, wobble) != (1000, 0)
 }
 
 pub fn paths() -> Vec<Entry> {
@@ -448,7 +471,7 @@ pub fn paths() -> Vec<Entry> {
             return Vec::new();
         }
         let rows = std::slice::from_raw_parts((*table).Table.as_ptr(), (*table).NumEntries as usize);
-        for row in rows.iter().filter(|row| row.RttMean > 0) {
+        for row in rows.iter().filter(|row| measured(row.RttMean, row.RttDeviation)) {
             let Some(to) = inet(&row.Destination) else { continue };
             found.push((row.RttMean, path_line(to, inet(&row.CurrentNextHop), row.RttMean, row.RttDeviation, row.PathMtu, row.IsReachable != 0)));
         }
@@ -559,6 +582,10 @@ mod tests {
         assert_eq!(limit(&rule).detail, "a.exe");
         assert_eq!(limit(&object(&[("Name", "marca"), ("DSCPAction", "46")])), line("marca", "Sem limite de velocidade", "marca DSCP 46"));
         let to: IpAddr = "8.8.8.8".parse().unwrap();
+        assert_eq!([measured(24, 6), measured(1000, 0), measured(1000, 500), measured(0, 0)], [true, false, true, false]);
+        let key = |item: &str, print: &str| line(item, print, "MY");
+        let found = together(vec![key("0.0.0.0:44300", "A"), key("0.0.0.0:44301", "A"), key("0.0.0.0:44302", "B"), key("*:443", "A"), key("*:444", "A"), key("*:446", "A")]);
+        assert_eq!(found, [key("0.0.0.0:44300–44301", "A"), key("0.0.0.0:44302", "B"), key("*:443–444", "A"), key("*:446", "A")]);
         assert_eq!(path_line(to, Some("10.0.0.1".parse().unwrap()), 24, 6, 1500, true), line("8.8.8.8", "24 ± 6 ms", "maior pacote: 1.500 bytes · por 10.0.0.1"));
         assert_eq!(progress(0, u64::MAX), bytes(0.0));
     }

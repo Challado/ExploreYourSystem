@@ -38,12 +38,20 @@ fn shared(found: &[(String, Resources)]) -> [(&'static str, Vec<Line>); 3] {
         resources.channels.iter().for_each(|number| put(&mut channels, *number, name));
         resources.ports.iter().for_each(|range| put(&mut ports, *range, name));
     }
+    // Interrupções seguidas do mesmo dono valem uma linha: o ACPI fica com dezenas.
+    let mut spans: Vec<(u32, u32, Vec<String>)> = Vec::new();
+    for (number, names) in lines {
+        match spans.last_mut() {
+            Some((_, last, owner)) if *last + 1 == number && *owner == names => *last = number,
+            _ => spans.push((number, number, names)),
+        }
+    }
     let one = |item: String, names: Vec<String>| {
         let detail = if names.len() > 1 { format!("{} dispositivos dividem", names.len()) } else { String::new() };
         line(item, names.join(", "), detail)
     };
     [
-        ("Interrupções (IRQ)", lines.into_iter().map(|(number, names)| one(format!("IRQ {number}"), names)).collect()),
+        ("Interrupções (IRQ)", spans.into_iter().map(|(first, last, names)| one(if first == last { format!("IRQ {first}") } else { format!("IRQ {first}–{last}") }, names)).collect()),
         ("Canais de DMA", channels.into_iter().map(|(number, names)| one(format!("DMA {number}"), names)).collect()),
         ("Portas de entrada e saída", ports.into_iter().map(|((start, end), names)| one(format!("{start:04X}–{end:04X}"), names)).collect()),
     ]
@@ -73,6 +81,8 @@ mod tests {
         let [(_, lines), (_, channels), (_, ports)] = shared(&[of("Som", &[17], &[]), of("Rede", &[17, 4, u32::MAX - 1], &[(0x3000, 0x307F)]), of("Som", &[17], &[])]);
         assert_eq!(lines, [line("IRQ 4", "Rede", ""), line("IRQ 17", "Som, Rede", "2 dispositivos dividem")]);
         assert_eq!((channels.len(), ports), (0, vec![line("3000–307F", "Rede", "")]));
+        let [(_, lines), ..] = shared(&[of("ACPI", &[55, 56, 57, 59], &[]), of("Som", &[57], &[])]);
+        assert_eq!(lines, [line("IRQ 55–56", "ACPI", ""), line("IRQ 57", "ACPI, Som", "2 dispositivos dividem"), line("IRQ 59", "ACPI", "")]);
         let (state, lists) = sheet();
         state.iter().chain(lists.iter().flat_map(|(_, list)| list)).for_each(|l| println!("{} = {} ({})", l.item, l.value, l.detail));
     }

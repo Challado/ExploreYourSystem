@@ -373,8 +373,14 @@ fn files() -> Vec<Entry> {
         let Some(key) = Key::open(HKEY_LOCAL_MACHINE, r"SOFTWARE\ODBC\ODBCINST.INI\ODBC Drivers", view) else { continue };
         let mut names: Vec<String> = key.values().into_iter().map(|(name, _, _)| name).filter(|name| !name.is_empty()).collect();
         names.sort_by_key(|name| name.to_lowercase());
+        // No registro de 32 bits, o `System32` escrito é o `SysWOW64` de verdade.
+        let (system, narrow) = (format!("{windows}\\System32\\").to_lowercase(), format!("{windows}\\SysWOW64\\"));
+        let real = |file: String| match file.get(system.len()..) {
+            Some(rest) if !bits.is_empty() && file.to_lowercase().starts_with(&system) && std::path::Path::new(&narrow).is_dir() => format!("{narrow}{rest}"),
+            _ => file,
+        };
         for driver in names {
-            let file = Key::open(HKEY_LOCAL_MACHINE, &format!(r"SOFTWARE\ODBC\ODBCINST.INI\{driver}"), view).map_or(String::new(), |key| expand(&key.text("Driver")));
+            let file = Key::open(HKEY_LOCAL_MACHINE, &format!(r"SOFTWARE\ODBC\ODBCINST.INI\{driver}"), view).map_or(String::new(), |key| real(expand(&key.text("Driver"))));
             drivers.push(line(format!("{driver}{bits}"), if file.is_empty() { "registrado".to_string() } else { file.clone() }, "").at(file));
         }
     }

@@ -173,6 +173,8 @@ pub fn list(kind: ENUM_SERVICE_TYPE, driver: bool) -> Option<Vec<Entry>> {
             for e in std::slice::from_raw_parts(buf.as_ptr() as *const ENUM_SERVICE_STATUS_PROCESSW, count as usize) {
                 let status = &e.ServiceStatusProcess;
                 let (name, display) = (pwstr(e.lpServiceName), pwstr(e.lpDisplayName));
+                // Um nome que o Windows devolve sem achar o texto dele.
+                let display = if display.starts_with('@') { crate::facts::indirect(&display) } else { display };
                 let state = status.dwCurrentState.0;
                 let mut notes = Vec::new();
                 if group_of(state) == 2 && status.dwCheckPoint != 0 {

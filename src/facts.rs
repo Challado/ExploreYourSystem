@@ -89,7 +89,8 @@ pub fn indirect(text: &str) -> String {
     if !text.starts_with('@') {
         return text.to_string();
     }
-    let (source, mut out) = (crate::ui::wide(text), [0u16; 1024]);
+    // Há driver registrado com uma vírgula a mais no fim.
+    let (source, mut out) = (crate::ui::wide(text.trim_end_matches(',')), [0u16; 1024]);
     // SAFETY: a origem termina em zero e o destino vai com o tamanho dele.
     if unsafe { windows::Win32::UI::Shell::SHLoadIndirectString(windows::core::PCWSTR(source.as_ptr()), &mut out, None) }.is_err() {
         return String::new();

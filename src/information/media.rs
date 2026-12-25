@@ -17,12 +17,24 @@ use crate::facts::{Entry, Line, field, joined, line, under};
 use crate::perf::thousands;
 use crate::wmi;
 
+/// "1920 × 1080, 32 bits · 60 Hz" ("" sem monitor ligado).
+fn mode([width, height, bits, rate]: [&str; 4]) -> String {
+    let known = |text: &str| !matches!(text, "" | "0");
+    if !known(width) || !known(height) {
+        return String::new();
+    }
+    let size = if known(bits) { format!("{width} × {height}, {bits} bits") } else { format!("{width} × {height}") };
+    // 1 é "a taxa de fábrica da placa", que não diz quanto é.
+    joined([size, if known(rate) && rate != "1" { format!("{rate} Hz") } else { String::new() }])
+}
+
 pub fn cards() -> Vec<Entry> {
     let mut out = Vec::new();
-    for card in wmi::query("root\\cimv2", "SELECT Name, DriverVersion, AdapterRAM, VideoModeDescription FROM Win32_VideoController", 16).unwrap_or_default() {
-        let (driver, mode) = (field(&card, "DriverVersion"), field(&card, "VideoModeDescription"));
+    for card in wmi::query("root\\cimv2", "SELECT Name, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentBitsPerPixel, CurrentRefreshRate FROM Win32_VideoController", 16).unwrap_or_default() {
+        let driver = field(&card, "DriverVersion");
+        let mode = mode(["CurrentHorizontalResolution", "CurrentVerticalResolution", "CurrentBitsPerPixel", "CurrentRefreshRate"].map(|name| field(&card, name)));
         // Sem monitor ligado não há modo, e a placa existe mesmo assim.
-        out.extend(under(CARDS, [line(field(&card, "Name"), if mode.is_empty() { "sem monitor" } else { mode }, if driver.is_empty() { String::new() } else { format!("driver {driver}") })]));
+        out.extend(under(CARDS, [line(field(&card, "Name"), if mode.is_empty() { "sem monitor".to_string() } else { mode }, if driver.is_empty() { String::new() } else { format!("driver {driver}") })]));
     }
     for device in wmi::query("root\\cimv2", "SELECT Name, Manufacturer, Status FROM Win32_SoundDevice", 32).unwrap_or_default() {
         let status = match field(&device, "Status") {

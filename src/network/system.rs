@@ -499,6 +499,10 @@ fn describe(object: &Object, properties: &[Property]) -> Vec<Line> {
         .iter()
         .map(|(property, item, names, unit)| {
             let raw = get(object, property);
+            // Fora da lista, a empresa não escolheu nada.
+            if *property == "AutoTuningLevelGroupPolicy" && raw.parse::<usize>().is_ok_and(|at| at >= names.len()) {
+                return line(*item, "", "");
+            }
             let named = raw.parse::<usize>().ok().and_then(|at| names.get(at)).filter(|name| !name.is_empty());
             let value = match named {
                 Some(name) => name.to_string(),
@@ -606,7 +610,9 @@ pub fn library() -> Vec<Entry> {
                 37 | 38 | 39 => "Nomes entre vizinhos (PNRP)",
                 _ => "Outro",
             };
-            names.push(line(one.lpszIdentifier.to_string().unwrap_or_default(), kind, if one.fActive.as_bool() { "" } else { "desligado" }));
+            let written = one.lpszIdentifier.to_string().unwrap_or_default();
+            let title = Some(crate::facts::indirect(&written)).filter(|title| !title.is_empty()).unwrap_or(written);
+            names.push(line(title, kind, if one.fActive.as_bool() { "" } else { "desligado" }));
         }
         WSACleanup();
     }

@@ -91,7 +91,7 @@ pub fn identity() -> Vec<Entry> {
     out.extend(under(COMPUTER, computer()));
     let bios = |label: &str, name: &str| line(label, crate::extras::bios_value(name), "");
     out.extend(under(COMPUTER, [bios("Fabricante", "SystemManufacturer"), bios("Modelo", "SystemProductName"), bios("Placa-mãe", "BaseBoardProduct")]));
-    out.extend(under(BIOS, [bios("Fabricante do BIOS", "BIOSVendor"), bios("Versão do BIOS", "BIOSVersion"), bios("Data do BIOS", "BIOSReleaseDate")]));
+    out.extend(under(BIOS, [bios("Fabricante do BIOS", "BIOSVendor"), bios("Versão do BIOS", "BIOSVersion"), line("Data do BIOS", crate::hardware::day_first(&crate::extras::bios_value("BIOSReleaseDate")), "")]));
     out
 }
 

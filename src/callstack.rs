@@ -281,6 +281,8 @@ pub fn chain(thread: u32) -> Page {
             let alone = nodes.len() == 1;
             let mut rows = told(nodes, cycle);
             if alone {
+                // Sozinha, "executando" só quer dizer que nada conhecido a segura.
+                rows[0].cells[1] = ours("");
                 rows.push(row("", [ours("Não espera por outra thread")]));
             }
             Page { rows, pending: false }

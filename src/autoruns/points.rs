@@ -36,7 +36,7 @@ pub(super) fn bits(item: Item, node: &str) -> Item {
 /// O programa de um valor de texto do registro, se ele existe e não está vazio.
 fn program(label: &str, path: &str, (view, node): (REG_SAM_FLAGS, &str), value: &str, finder: &Finder, when: &str) -> Option<Item> {
     let key = open(label, path, view)?;
-    let command = key.value(value).map(|(kind, data)| reg_text(kind, &data)).filter(|text| !text.trim().is_empty())?;
+    let command = key.value(value).map(|(kind, data)| reg_text(kind, &data)).filter(|text| !matches!(text.trim(), "" | "-"))?;
     let registry = if label == "HKLM" { shown(path, node) } else { person::shown(label, path) };
     // "a.exe, b.exe" ou "a.exe /opção": vale o primeiro programa.
     let found = finder.program(command.split(',').find(|part| !part.trim().is_empty()).unwrap_or(""));

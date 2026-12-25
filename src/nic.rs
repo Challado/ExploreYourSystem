@@ -203,7 +203,8 @@ fn link(device: &Device) -> Block {
     if let (Some(tx), Some(rx)) = (device.number(OID_GEN_TRANSMIT_BUFFER_SPACE), device.number(OID_GEN_RECEIVE_BUFFER_SPACE)) {
         add("Memória de envio / recebimento da placa", format!("{} / {} bytes", thousands(tx), thousands(rx)));
     }
-    if let Some(packets) = device.number(OID_GEN_MAXIMUM_SEND_PACKETS) {
+    // Tudo ligado é a placa dizendo que não tem limite.
+    if let Some(packets) = device.number(OID_GEN_MAXIMUM_SEND_PACKETS).filter(|packets| *packets < u32::MAX as _) {
         add("Pacotes por pedido de envio", thousands(packets));
     }
     Block { title: "Enlace negociado", rows, missing: Vec::new() }

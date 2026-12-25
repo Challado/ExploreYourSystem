@@ -416,6 +416,12 @@ pub fn range(item: &Item, long: usize) -> Option<(u64, u64)> {
         (u32::MAX, u32::MAX) => (item.qword(long)?, item.qword(long + 8)?),
         (start, end) => ((start as u64) << 10, ((end as u64) << 10) + 1023),
     };
+    // Há BIOS que escreve onde a faixa seguinte começa, em vez de onde esta acaba.
+    let end = match (item.dword(8)? != u32::MAX, end % (1 << 20)) {
+        (true, 1023) => end.saturating_sub(1024),
+        (false, 0) if end > 0 => end - 1,
+        _ => end,
+    };
     // Menos que 1 MB é uma faixa que ninguém preencheu.
     (end > start + (1 << 20)).then_some((start, end))
 }
@@ -681,6 +687,11 @@ pub(super) mod tests {
         let long = parse(&build(19, &[(4, &[0xFF; 8]), (0x0F, &[0, 0, 0, 0, 1, 0, 0, 0]), (0x17, &[0xFF, 0xFF, 0xFF, 0xFF, 4])], 0x1F, &[]));
         assert_eq!(range(&long[0], 0x0F), Some((1 << 32, (5 << 32) - 1)));
         assert_eq!(range(&parse(&build(20, &[], 0x13, &[]))[0], 0x13), None);
+        // O fim escrito como o começo da faixa seguinte: 1 GB, e não 1 GB e 1 KB.
+        let next = parse(&build(19, &[(8, &[0, 0, 0x10, 0])], 0x1F, &[]));
+        assert_eq!(range(&next[0], 0x0F), Some((0, (1 << 30) - 1)));
+        let next = parse(&build(19, &[(4, &[0xFF; 8]), (0x0F, &[0, 0, 0, 0, 1, 0, 0, 0]), (0x17, &[0, 0, 0, 0, 5])], 0x1F, &[]));
+        assert_eq!(range(&next[0], 0x0F), Some((1 << 32, (5 << 32) - 1)));
         // O AGESA na segunda entrada; a primeira é de outro assunto.
         let notes = build(40, &[(4, &[2, 7, 1, 0, 5, 1, 9, 9, 6, 2, 0, 5, 2, 0])], 18, &["CPU", "AGESA!V9 ComboAm5PI 1.2.0.3"]);
         assert_eq!(agesa(&parse(&notes)).as_deref(), Some("ComboAm5PI 1.2.0.3"));

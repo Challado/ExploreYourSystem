@@ -1172,6 +1172,8 @@ impl GpuLive {
         let has_caps = k.query(KMTQAITYPE_ADAPTERPERFDATA_CAPS, &mut caps);
         let limit = |tenths: u32| Some(tenths as f32 / 10.0).filter(|celsius| has_caps && (50.0..=130.0).contains(celsius));
         let (warning, maximum) = (limit(caps.TemperatureWarning), limit(caps.TemperatureMax));
+        // Uma placa virtual responde pelo desenhista de reserva do Windows, que é outro dispositivo.
+        let node = device_node(&k).filter(|node| !node.id().to_ascii_uppercase().starts_with("ROOT\\BASICRENDER") || name.contains("Basic Render"));
         Some(Self {
             luid,
             name,
@@ -1191,7 +1193,7 @@ impl GpuLive {
             born: Instant::now(),
             asked: None,
             asleep: false,
-            node: device_node(&k),
+            node,
             clock: None,
             voltage: None,
             clocked: Some(three),

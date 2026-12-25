@@ -98,6 +98,7 @@ fn origin(prefix: i32, suffix: i32, v6: bool) -> &'static str {
         (4, 5) => "Roteador, com final aleatório (temporário, por privacidade)",
         (4, _) => "Roteador (autoconfiguração)",
         (2, _) if v6 => "Automático",
+        (2, 2) => "Automático",
         (2, _) => "Automático (APIPA)",
         _ => "",
     }
@@ -166,7 +167,7 @@ fn interface_lines(row: &MIB_IPINTERFACE_ROW, v6: bool) -> Vec<Line> {
     let mut out = vec![
         line("Conectada", yes_no(row.Connected != 0), ""),
         line("Métrica", row.Metric, format!("{own} · com duas placas ligadas, vale a menor")),
-        line("Maior pacote (MTU)", format!("{} bytes", crate::perf::thousands(row.NlMtu as u64)), ""),
+        line("Maior pacote (MTU)", if row.NlMtu == u32::MAX { "sem limite".to_string() } else { format!("{} bytes", crate::perf::thousands(row.NlMtu as u64)) }, ""),
         line("Encaminha pacotes de outras máquinas", yes_no(row.ForwardingEnabled != 0), "funciona como um roteador"),
         line("Rota padrão ignorada", yes_no(row.DisableDefaultRoutes != 0), ""),
     ];

@@ -123,7 +123,8 @@ pub fn lines() -> Vec<Line> {
             }
             out.extend(found);
         }
-        None => out.push(line("Última partida medida", "Não informado", "o registro de desempenho não respondeu; ele pede administrador")),
+        // Com administrador e sem resposta, é um Windows sem este registro (os de servidor).
+        None => out.push(line("Última partida medida", "Não informado", if crate::elevate::is_elevated() { "" } else { "o registro de desempenho não respondeu; ele pede administrador" })),
     }
     let control = r"SYSTEM\CurrentControlSet\Control";
     out.push(line("Opções que o kernel recebeu", text(control, "SystemStartOptions").trim(), ""));
