@@ -8844,3 +8844,375 @@ msgstr "지정된 시간에 절전 모드 해제"
 
 msgid "uma tarefa agendada pode tirar o computador da suspensão"
 msgstr "예약 작업이 컴퓨터의 절전 모드를 해제할 수 있음"
+
+msgid "Processador (medida dele mesmo)"
+msgstr "프로세서(자체 측정값)"
+
+msgid "GPU (medida dela mesma)"
+msgstr "GPU(자체 측정값)"
+
+msgid "Rede sem fio"
+msgstr "무선 네트워크"
+
+msgid "Apoio das mãos"
+msgstr "팜레스트"
+
+msgid "Computador inteiro"
+msgstr "컴퓨터 전체"
+
+msgid "Entrada da fonte"
+msgstr "전원 공급 장치 입력"
+
+msgid "Frequência: {0}"
+msgstr "주파수: {0}"
+
+msgid "Os computadores da Dell de antes de 2020 só dizem a rotação das ventoinhas e as temperaturas ao próprio BIOS, por uma interrupção que para o computador inteiro enquanto ele responde."
+msgstr "2020년 이전의 Dell 컴퓨터는 팬 속도와 온도를 자체 BIOS에만 알려 주며, 이를 읽으려면 응답하는 동안 컴퓨터 전체를 멈추는 인터럽트가 필요합니다."
+
+msgid "Costuma ser rápido demais para notar. Em alguns modelos o som falha, o mouse engasga ou a ventoinha muda de velocidade sozinha: se acontecer, desligue esta leitura aqui mesmo. O programa também a interrompe se as respostas demorarem. Nada é alterado no BIOS."
+msgstr "보통은 알아차리기 어려울 만큼 빠릅니다. 일부 모델에서는 소리가 끊기거나 마우스가 버벅거리거나 팬 속도가 저절로 바뀝니다. 그럴 때는 바로 여기에서 이 읽기를 끄세요. 응답이 너무 오래 걸리면 프로그램도 읽기를 중단합니다. BIOS에서는 아무것도 변경되지 않습니다."
+
+msgid "Computadores da Dell"
+msgstr "Dell 컴퓨터"
+
+msgid "medido pela placa-mãe, com tudo o que ela alimenta"
+msgstr "마더보드가 전원을 공급하는 모든 장치를 포함하여 측정한 값"
+
+msgid "Núcleos (medida no processador)"
+msgstr "코어(프로세서에서 측정)"
+
+msgid "Controlador de memória e de E/S"
+msgstr "메모리 및 I/O 컨트롤러"
+
+msgid "na escala da AMD, que não é a de graus exatos; nos primeiros Phenom este sensor erra"
+msgstr "정확한 도 단위가 아닌 AMD 척도 기준. 초기 Phenom에서는 이 센서가 부정확함"
+
+msgid "na escala da AMD, que não é a de graus exatos"
+msgstr "정확한 도 단위가 아닌 AMD 척도 기준"
+
+msgid "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)"
+msgstr "2020년 이전 Dell 컴퓨터에서 읽기(버벅거릴 수 있음)"
+
+msgid "o que o aparelho informou ao Windows por último"
+msgstr "장치가 Windows에 마지막으로 보고한 값"
+
+msgid "pilhas alcalinas"
+msgstr "알칼리 건전지"
+
+msgid "pilhas recarregáveis"
+msgstr "충전식 건전지"
+
+msgid "média"
+msgstr "중간"
+
+msgid "Controle de jogo {0}"
+msgstr "게임 컨트롤러 {0}"
+
+msgid "o Windows não deu permissão para ler este sensor"
+msgstr "Windows에서 이 센서를 읽을 권한을 주지 않음"
+
+msgid "cor da luz: {0} K"
+msgstr "빛의 색: {0} K"
+
+msgid "de um sensor do Windows"
+msgstr "Windows 센서에서 제공"
+
+msgid "Umidade do ar"
+msgstr "공기 습도"
+
+msgid "Pressão do ar"
+msgstr "기압"
+
+msgid "Tensão medida"
+msgstr "측정된 전압"
+
+msgid "Corrente medida"
+msgstr "측정된 전류"
+
+msgid "Consumo medido"
+msgstr "측정된 전력 소비"
+
+msgid "Pessoa diante do aparelho"
+msgstr "장치 앞의 사람"
+
+msgid "não"
+msgstr "아니요"
+
+msgid "Distância da pessoa"
+msgstr "사람과의 거리"
+
+msgid "Aceleração"
+msgstr "가속도"
+
+msgid "parado, sobra só a gravidade: 1 g para baixo"
+msgstr "정지 상태에서는 중력만 남음: 아래쪽으로 1 g"
+
+msgid "Inclinação"
+msgstr "기울기"
+
+msgid "Campo magnético"
+msgstr "자기장"
+
+msgid "Bússola"
+msgstr "나침반"
+
+msgid "em pé"
+msgstr "세워짐"
+
+msgid "com a tela para cima"
+msgstr "화면이 위를 향함"
+
+msgid "com a tela para baixo"
+msgstr "화면이 아래를 향함"
+
+msgid "Posição do aparelho"
+msgstr "장치 자세"
+
+msgid "a média de todos os processadores lógicos"
+msgstr "모든 논리 프로세서의 평균"
+
+msgid "quanto do tempo é do próprio Windows e dos drivers"
+msgstr "전체 시간 중 Windows 자체와 드라이버가 쓴 비율"
+
+msgid "o que os drivers adiam das interrupções; alto, trava o som e o mouse"
+msgstr "드라이버가 인터럽트에서 미뤄 둔 작업. 높으면 소리와 마우스가 버벅거림"
+
+msgid "o hardware pedindo atenção"
+msgstr "하드웨어의 처리 요청"
+
+msgid "tempo desligado em parte para economizar energia; quanto maior o número, mais fundo"
+msgstr "절전을 위해 일부가 꺼져 있던 시간. 숫자가 클수록 더 깊음"
+
+msgid "Páginas buscadas por segundo"
+msgstr "초당 가져온 페이지"
+
+msgid "pedaços de memória que não estavam à mão, da RAM ou do disco"
+msgstr "바로 쓸 수 없어 RAM 또는 디스크에서 가져온 메모리 조각"
+
+msgid "desde que o Windows ligou a placa"
+msgstr "Windows가 어댑터를 시작한 이후"
+
+msgid "Uso da placa"
+msgstr "어댑터 사용률"
+
+msgid "do enlace de {0}"
+msgstr "{0} 링크 대비"
+
+msgid "quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"
+msgstr "전체 시간 중 디스크가 사용 중이던 비율. 100 % = 속도가 낮아도 포화 상태"
+
+msgid "sem pedidos agora"
+msgstr "현재 요청 없음"
+
+msgid "da chegada do pedido até a resposta"
+msgstr "요청이 도착한 후 응답할 때까지"
+
+msgid "os que esperam a vez neste instante"
+msgstr "지금 차례를 기다리는 요청"
+
+msgid "o Windows só o informa com a localização ligada, em Configurações, Privacidade"
+msgstr "설정의 개인 정보에서 위치가 켜져 있어야만 Windows가 알려 줌"
+
+msgid "Enlace para receber"
+msgstr "수신 링크"
+
+msgid "Enlace para enviar"
+msgstr "송신 링크"
+
+msgid "a velocidade que o rádio escolheu agora, conforme o sinal"
+msgstr "신호에 따라 무선 장치가 현재 선택한 속도"
+
+msgid "trocados por outros da reserva depois de sair da fábrica"
+msgstr "출고 후 예비 섹터로 교체됨"
+
+msgid "leituras e gravações que o disco não conseguiu corrigir"
+msgstr "디스크가 수정하지 못한 읽기 및 쓰기"
+
+msgid "Duração"
+msgstr "기간"
+
+msgid "Pressão"
+msgstr "압력"
+
+msgid "Vida útil"
+msgstr "수명"
+
+msgid "{0} MT/s: cada ciclo vale por duas transferências"
+msgstr "{0} MT/s: 한 주기에 두 번 전송됨"
+
+msgid "Já foi contido por"
+msgstr "지금까지의 제한 원인"
+
+msgid "desde que o computador ligou"
+msgstr "컴퓨터를 켠 이후"
+
+msgid "Anel dos núcleos contido por"
+msgstr "코어 링 제한 원인"
+
+msgid "o que segura a ligação entre os núcleos e o cache L3"
+msgstr "코어와 L3 캐시 사이의 연결을 제한하는 요인"
+
+msgid "Tempo contido pelo consumo"
+msgstr "전력 때문에 제한된 시간"
+
+msgid "quanto do tempo o limite de consumo segurou os núcleos"
+msgstr "전체 시간 중 전력 한도가 코어를 제한한 비율"
+
+msgid "Anel dos núcleos"
+msgstr "코어 링"
+
+msgid "a ligação entre os núcleos e o cache L3"
+msgstr "코어와 L3 캐시 사이의 연결"
+
+msgid "agora é o {0}; faltam {1} °C para o limite"
+msgstr "현재 {0}, 한도까지 {1} °C 남음"
+
+msgid "agora é o {0}"
+msgstr "현재 {0}"
+
+msgid "Núcleo mais quente"
+msgstr "가장 뜨거운 코어"
+
+msgid "Média dos núcleos"
+msgstr "코어 평균"
+
+msgid "este Dell só informa por um caminho que pode dar engasgos: autorize nas Opções, aba Sensores"
+msgstr "이 Dell은 버벅거림이 생길 수 있는 방법으로만 알려 줌: 옵션의 센서 탭에서 허용하세요"
+
+msgid "{0}; quanto a placa manda para ela"
+msgstr "{0}. 보드가 팬에 보내는 출력"
+
+msgid "Tampa do gabinete"
+msgstr "케이스 덮개"
+
+msgid "foi aberta"
+msgstr "열린 적 있음"
+
+msgid "{0}; só vale se a placa tiver o sensor de intrusão ligado, e o aviso fica até o BIOS o apagar"
+msgstr "{0}. 보드에 침입 감지 센서가 연결된 경우에만 유효하며, 경고는 BIOS가 지울 때까지 유지됨"
+
+msgid "Reduções leves por calor"
+msgstr "열로 인한 가벼운 속도 저하"
+
+msgid "Reduções fortes por calor"
+msgstr "열로 인한 심한 속도 저하"
+
+msgid "vezes em que o disco andou mais devagar para esfriar; {0} no total"
+msgstr "디스크가 식기 위해 속도를 늦춘 횟수. 총 {0}"
+
+msgid "Espaço usado em {0}"
+msgstr "{0}의 사용 공간"
+
+msgid "a nota do atributo {0}, {1}"
+msgstr "특성 {0}의 점수, {1}"
+
+msgid "Tempo até a carga cheia"
+msgstr "완전 충전까지 남은 시간"
+
+msgid "no ritmo de agora; perto do fim ela carrega mais devagar"
+msgstr "현재 속도 기준. 끝에 가까워지면 더 느리게 충전됨"
+
+msgid "Energia guardada"
+msgstr "저장된 에너지"
+
+msgid "Uso do processador"
+msgstr "프로세서 사용률"
+
+msgid "Energia gasta"
+msgstr "사용한 에너지"
+
+msgid "desde que o programa abriu, ou desde que os mínimos e máximos foram zerados"
+msgstr "프로그램을 연 이후 또는 최소값과 최대값을 초기화한 이후"
+
+msgid "Pente de memória"
+msgstr "메모리 모듈"
+
+msgid "Tempo de resposta"
+msgstr "응답 시간"
+
+msgid "Placas de rede"
+msgstr "네트워크 어댑터"
+
+msgid "Chipset (informado ao chip)"
+msgstr "칩셋(칩에 보고된 값)"
+
+msgid "Processador (informado ao chip)"
+msgstr "프로세서(칩에 보고된 값)"
+
+msgid "Controlador de memória (informado ao chip)"
+msgstr "메모리 컨트롤러(칩에 보고된 값)"
+
+msgid "Processador {0} (medida dele mesmo)"
+msgstr "프로세서 {0}(자체 측정값)"
+
+msgid "Diodo {0}"
+msgstr "다이오드 {0}"
+
+msgid "Termistor {0}"
+msgstr "서미스터 {0}"
+
+msgid "Processador {0}, segundo chip (medida dele mesmo)"
+msgstr "프로세서 {0}, 두 번째 칩(자체 측정값)"
+
+msgid "Memória, encaixe {0}"
+msgstr "메모리, 슬롯 {0}"
+
+msgid "Entrada digital {0}"
+msgstr "디지털 입력 {0}"
+
+msgid "Repouso em C{0}"
+msgstr "C{0} 유휴"
+
+msgid "Sinal"
+msgstr "신호"
+
+msgid "Canal"
+msgstr "채널"
+
+msgid "Ambiente"
+msgstr "주변 환경"
+
+msgid "sim"
+msgstr "예"
+
+msgid "Giro"
+msgstr "회전"
+
+msgid "0° = norte, 90° = leste"
+msgstr "0° = 북쪽, 90° = 동쪽"
+
+msgid "girado {0}°"
+msgstr "{0}° 회전됨"
+
+msgid "Aparelho Bluetooth"
+msgstr "Bluetooth 장치"
+
+msgid "vazia"
+msgstr "비어 있음"
+
+msgid "baixa"
+msgstr "낮음"
+
+msgid "cheia"
+msgstr "가득 참"
+
+msgid "Atividade"
+msgstr "활동"
+
+msgid "Umidade"
+msgstr "습도"
+
+msgid "Contagem"
+msgstr "개수"
+
+msgid "Movimento"
+msgstr "움직임"
+
+msgid "fechada"
+msgstr "닫힘"
+
+msgid "Dissipador {0}"
+msgstr "방열판 {0}"
+
+msgid "Entrada auxiliar {0}"
+msgstr "보조 입력 {0}"

@@ -387,6 +387,70 @@ pub fn power_mode() -> Option<windows::core::GUID> {
     (unsafe { function(&mut found) } == 0).then_some(found)
 }
 
+// --- O que nem todo Windows tem instalado --------------------------------------------------
+
+/// A sessão com o serviço de Wi‑Fi, que um Windows de servidor pode não ter; `None`
+/// se falta ou não atende.
+pub fn wifi_open() -> Option<HANDLE> {
+    type Signature = unsafe extern "system" fn(u32, *const c_void, *mut u32, *mut HANDLE) -> u32;
+    let open = optional!("wlanapi.dll", c"WlanOpenHandle", Signature)?;
+    let (mut version, mut session) = (0, HANDLE::default());
+    // 2 = a interface do Windows Vista em diante.
+    (unsafe { open(2, std::ptr::null(), &mut version, &mut session) } == 0).then_some(session)
+}
+
+pub fn wifi_close(session: HANDLE) {
+    if let Some(close) = optional!("wlanapi.dll", c"WlanCloseHandle", unsafe extern "system" fn(HANDLE, *const c_void) -> u32) {
+        unsafe { close(session, std::ptr::null()) };
+    }
+}
+
+/// Os primeiros `size` bytes (ou tantos quantos `size` disser, com o endereço na mão)
+/// de uma resposta do serviço, que é liberada aqui.
+unsafe fn wifi_take(data: *mut c_void, size: impl FnOnce(*const u8) -> usize) -> Vec<u8> {
+    if data.is_null() {
+        return Vec::new();
+    }
+    let bytes = unsafe { std::slice::from_raw_parts(data as *const u8, size(data as *const u8)) }.to_vec();
+    if let Some(free) = optional!("wlanapi.dll", c"WlanFreeMemory", unsafe extern "system" fn(*mut c_void)) {
+        unsafe { free(data) };
+    }
+    bytes
+}
+
+/// `WLAN_INTERFACE_INFO_LIST`: a contagem e, a partir do byte 8, 532 bytes por placa.
+pub fn wifi_interfaces(session: HANDLE) -> Vec<u8> {
+    type Signature = unsafe extern "system" fn(HANDLE, *const c_void, *mut *mut c_void) -> u32;
+    let Some(list) = optional!("wlanapi.dll", c"WlanEnumInterfaces", Signature) else { return Vec::new() };
+    let mut data = std::ptr::null_mut();
+    if unsafe { list(session, std::ptr::null(), &mut data) } != 0 {
+        return Vec::new();
+    }
+    // SAFETY: a lista traz `dwNumberOfItems` placas depois do cabeçalho.
+    unsafe { wifi_take(data, |start| 8 + (*(start as *const u32)).min(64) as usize * 532) }
+}
+
+/// O que o serviço sabe de uma placa; `Err` traz o código do Windows.
+pub fn wifi_query(session: HANDLE, interface: &windows::core::GUID, what: i32) -> std::result::Result<Vec<u8>, u32> {
+    type Signature = unsafe extern "system" fn(HANDLE, *const windows::core::GUID, i32, *const c_void, *mut u32, *mut *mut c_void, *mut i32) -> u32;
+    let Some(query) = optional!("wlanapi.dll", c"WlanQueryInterface", Signature) else { return Err(ERROR_CALL_NOT_IMPLEMENTED.0) };
+    let (mut size, mut data) = (0, std::ptr::null_mut());
+    match unsafe { query(session, interface, what, std::ptr::null(), &mut size, &mut data, std::ptr::null_mut()) } {
+        // SAFETY: a resposta tem o tamanho que a própria chamada informou.
+        0 => Ok(unsafe { wifi_take(data, |_| size as usize) }),
+        code => Err(code),
+    }
+}
+
+/// A bateria do controle de jogo `index` (0 a 3): o tipo e o nível.
+pub fn gamepad_battery(index: u32) -> Option<(u8, u8)> {
+    type Signature = unsafe extern "system" fn(u32, u8, *mut [u8; 2]) -> u32;
+    // A da 1.4, do Windows 8 em diante. A do Windows 7 é instalada pelos jogos.
+    let query = optional!("xinput1_4.dll", c"XInputGetBatteryInformation", Signature).or(optional!("xinput1_3.dll", c"XInputGetBatteryInformation", Signature))?;
+    let mut answer = [0; 2];
+    (unsafe { query(index, 0, &mut answer) } == 0).then_some((answer[0], answer[1]))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

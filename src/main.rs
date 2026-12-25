@@ -414,6 +414,7 @@ fn main() -> Result<()> {
     sensors::load_rules(&store);
     kernel::set_folder(store.dir());
     kernel::set_modules(store.flag(kernel::MODULES_KEY, false));
+    kernel::set_dell(store.flag(kernel::DELL_KEY, false));
     kernel::set_enabled(store.flag(kernel::ENABLED_KEY, true));
     firmware::set_enabled(store.flag(firmware::ENABLED_KEY, true));
     firmware::set_risky(store.flag(firmware::RISKY_KEY, false));
@@ -997,7 +998,6 @@ impl App {
         // Um sensor só é lido à parte se o ícone dele ou o popup o mostra.
         let shown = self.option(tray::EXTRA_KEYS[tray::HEAT], false) || self.settings.shows(Line::Heat);
         let keys: Vec<&str> = self.settings.devices.sensors.iter().filter(|_| shown).chain(&self.settings.sensors).map(String::as_str).collect();
-        self.metrics.want_clocks = keys.iter().any(|key| sensors::is_clock(key));
         sensors::set_picked(&keys);
         sensors::set_in_popup(&self.settings.sensors);
     }

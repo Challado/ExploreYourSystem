@@ -351,7 +351,7 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
         NETWORK => network(sys, bits),
         SENSORS => sensors.rows(),
         DISKS => sys.disks.rows(),
-        HARDWARE => sys.hardware.rows(crate::hardware::Load { cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors }),
+        HARDWARE => sys.hardware.rows(crate::hardware::Load { cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors, board: &sensors.board_now() }),
         SERVICES => services(0x30),
         DRIVERS => if windows().nt { services(0x0B) } else { virtual_drivers() },
         CONNECTIONS => connections(sys),

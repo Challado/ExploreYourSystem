@@ -8844,3 +8844,375 @@ msgstr "Товлосон цагт сэрнэ"
 
 msgid "uma tarefa agendada pode tirar o computador da suspensão"
 msgstr "товлосон ажил компьютерыг унтаа горимоос сэрээж чадна"
+
+msgid "Processador (medida dele mesmo)"
+msgstr "Процессор (өөрийн хэмжилт)"
+
+msgid "GPU (medida dela mesma)"
+msgstr "GPU (өөрийн хэмжилт)"
+
+msgid "Rede sem fio"
+msgstr "Утасгүй сүлжээ"
+
+msgid "Apoio das mãos"
+msgstr "Алганы тулгуур"
+
+msgid "Computador inteiro"
+msgstr "Компьютер бүхэлдээ"
+
+msgid "Entrada da fonte"
+msgstr "Тэжээлийн блокийн оролт"
+
+msgid "Frequência: {0}"
+msgstr "Давтамж: {0}"
+
+msgid "Os computadores da Dell de antes de 2020 só dizem a rotação das ventoinhas e as temperaturas ao próprio BIOS, por uma interrupção que para o computador inteiro enquanto ele responde."
+msgstr "2020 оноос өмнөх Dell компьютерууд сэнсний эргэлт ба температурыг зөвхөн өөрийн BIOS-д мэдээлдэг бөгөөд хариулах хооронд нь компьютерыг бүхэлд нь зогсоодог тасалдлаар дамжуулдаг."
+
+msgid "Costuma ser rápido demais para notar. Em alguns modelos o som falha, o mouse engasga ou a ventoinha muda de velocidade sozinha: se acontecer, desligue esta leitura aqui mesmo. O programa também a interrompe se as respostas demorarem. Nada é alterado no BIOS."
+msgstr "Ихэвчлэн анзаарагдахааргүй хурдан байдаг. Зарим загвар дээр дуу тасалдах, хулгана гацах эсвэл сэнсний хурд өөрөө өөрчлөгдөх нь бий: ийм зүйл тохиолдвол энэ уншилтыг яг эндээс унтраана уу. Хариу хэт удвал програм өөрөө ч зогсооно. BIOS-д юу ч өөрчлөгдөхгүй."
+
+msgid "Computadores da Dell"
+msgstr "Dell компьютерууд"
+
+msgid "medido pela placa-mãe, com tudo o que ela alimenta"
+msgstr "эх хавтан өөрийн тэжээдэг бүх зүйлтэй хамт хэмжсэн"
+
+msgid "Núcleos (medida no processador)"
+msgstr "Цөмүүд (процессор дээр хэмжсэн)"
+
+msgid "Controlador de memória e de E/S"
+msgstr "Санах ой ба О/Г-ын контроллер"
+
+msgid "na escala da AMD, que não é a de graus exatos; nos primeiros Phenom este sensor erra"
+msgstr "AMD-ийн хуваариар, яг градус биш; анхны Phenom-уудад энэ мэдрэгч алдаатай"
+
+msgid "na escala da AMD, que não é a de graus exatos"
+msgstr "AMD-ийн хуваариар, яг градус биш"
+
+msgid "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)"
+msgstr "2020 оноос өмнөх Dell компьютероос унших (гацаж болзошгүй)"
+
+msgid "o que o aparelho informou ao Windows por último"
+msgstr "төхөөрөмж Windows-д хамгийн сүүлд мэдээлсэн зүйл"
+
+msgid "pilhas alcalinas"
+msgstr "шүлтлэг батарей"
+
+msgid "pilhas recarregáveis"
+msgstr "цэнэглэдэг батарей"
+
+msgid "média"
+msgstr "дунд"
+
+msgid "Controle de jogo {0}"
+msgstr "Тоглоомын удирдлага {0}"
+
+msgid "o Windows não deu permissão para ler este sensor"
+msgstr "Windows энэ мэдрэгчийг унших зөвшөөрөл өгөөгүй"
+
+msgid "cor da luz: {0} K"
+msgstr "гэрлийн өнгө: {0} K"
+
+msgid "de um sensor do Windows"
+msgstr "Windows-ийн мэдрэгчээс"
+
+msgid "Umidade do ar"
+msgstr "Агаарын чийгшил"
+
+msgid "Pressão do ar"
+msgstr "Агаарын даралт"
+
+msgid "Tensão medida"
+msgstr "Хэмжсэн хүчдэл"
+
+msgid "Corrente medida"
+msgstr "Хэмжсэн гүйдэл"
+
+msgid "Consumo medido"
+msgstr "Хэмжсэн хэрэглээ"
+
+msgid "Pessoa diante do aparelho"
+msgstr "Төхөөрөмжийн өмнөх хүн"
+
+msgid "não"
+msgstr "үгүй"
+
+msgid "Distância da pessoa"
+msgstr "Хүн хүртэлх зай"
+
+msgid "Aceleração"
+msgstr "Хурдатгал"
+
+msgid "parado, sobra só a gravidade: 1 g para baixo"
+msgstr "тайван үед зөвхөн таталцал үлдэнэ: доош 1 g"
+
+msgid "Inclinação"
+msgstr "Налуу"
+
+msgid "Campo magnético"
+msgstr "Соронзон орон"
+
+msgid "Bússola"
+msgstr "Луужин"
+
+msgid "em pé"
+msgstr "босоо"
+
+msgid "com a tela para cima"
+msgstr "дэлгэц нь дээшээ"
+
+msgid "com a tela para baixo"
+msgstr "дэлгэц нь доошоо"
+
+msgid "Posição do aparelho"
+msgstr "Төхөөрөмжийн байрлал"
+
+msgid "a média de todos os processadores lógicos"
+msgstr "бүх логик процессорын дундаж"
+
+msgid "quanto do tempo é do próprio Windows e dos drivers"
+msgstr "хугацааны хэдий хэсэг нь Windows өөрөө болон драйверуудад ногдож байгаа"
+
+msgid "o que os drivers adiam das interrupções; alto, trava o som e o mouse"
+msgstr "драйверуудын тасалдлаас хойшлуулсан ажил; өндөр бол дуу, хулгана гацна"
+
+msgid "o hardware pedindo atenção"
+msgstr "техник хангамж анхаарал хүсэж байна"
+
+msgid "tempo desligado em parte para economizar energia; quanto maior o número, mais fundo"
+msgstr "эрчим хүч хэмнэхээр хэсэгчлэн унтарсан хугацаа; тоо их байх тусам гүн"
+
+msgid "Páginas buscadas por segundo"
+msgstr "Секундэд татсан хуудас"
+
+msgid "pedaços de memória que não estavam à mão, da RAM ou do disco"
+msgstr "бэлэн байгаагүй санах ойн хэсгүүд, RAM эсвэл дискнээс"
+
+msgid "desde que o Windows ligou a placa"
+msgstr "Windows картыг ажиллуулснаас хойш"
+
+msgid "Uso da placa"
+msgstr "Картын ашиглалт"
+
+msgid "do enlace de {0}"
+msgstr "{0} холболтоос"
+
+msgid "quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"
+msgstr "диск хугацааны хэдий хэсэгт завгүй байсан; хурд бага байсан ч 100 % = дүүрсэн"
+
+msgid "sem pedidos agora"
+msgstr "одоо хүсэлт алга"
+
+msgid "da chegada do pedido até a resposta"
+msgstr "хүсэлт ирснээс хариу өгөх хүртэл"
+
+msgid "os que esperam a vez neste instante"
+msgstr "яг одоо ээлжээ хүлээж буй хүсэлтүүд"
+
+msgid "o Windows só o informa com a localização ligada, em Configurações, Privacidade"
+msgstr "Windows үүнийг зөвхөн байршил асаалттай үед мэдээлнэ: Тохиргоо, Нууцлал"
+
+msgid "Enlace para receber"
+msgstr "Хүлээн авах холболт"
+
+msgid "Enlace para enviar"
+msgstr "Илгээх холболт"
+
+msgid "a velocidade que o rádio escolheu agora, conforme o sinal"
+msgstr "дохионоос хамааран радиогийн одоо сонгосон хурд"
+
+msgid "trocados por outros da reserva depois de sair da fábrica"
+msgstr "үйлдвэрээс гарсны дараа нөөцөөр сольсон"
+
+msgid "leituras e gravações que o disco não conseguiu corrigir"
+msgstr "дискний засаж чадаагүй уншилт ба бичилт"
+
+msgid "Duração"
+msgstr "Үргэлжлэх хугацаа"
+
+msgid "Pressão"
+msgstr "Даралт"
+
+msgid "Vida útil"
+msgstr "Ашиглалтын хугацаа"
+
+msgid "{0} MT/s: cada ciclo vale por duas transferências"
+msgstr "{0} MT/s: мөчлөг бүр хоёр дамжуулалтад тооцогдоно"
+
+msgid "Já foi contido por"
+msgstr "Өмнө нь саатуулсан"
+
+msgid "desde que o computador ligou"
+msgstr "компьютер ассанаас хойш"
+
+msgid "Anel dos núcleos contido por"
+msgstr "Цөмийн цагирагийг саатуулж буй"
+
+msgid "o que segura a ligação entre os núcleos e o cache L3"
+msgstr "цөмүүд ба L3 кэшийн холболтыг барьж буй зүйл"
+
+msgid "Tempo contido pelo consumo"
+msgstr "Хэрэглээгээр хязгаарлагдсан хугацаа"
+
+msgid "quanto do tempo o limite de consumo segurou os núcleos"
+msgstr "эрчим хүчний хязгаар цөмүүдийг хугацааны хэдий хэсэгт барьсан"
+
+msgid "Anel dos núcleos"
+msgstr "Цөмийн цагираг"
+
+msgid "a ligação entre os núcleos e o cache L3"
+msgstr "цөмүүд ба L3 кэшийн хоорондын холболт"
+
+msgid "agora é o {0}; faltam {1} °C para o limite"
+msgstr "одоо {0}; хязгаар хүртэл {1} °C үлдсэн"
+
+msgid "agora é o {0}"
+msgstr "одоо {0}"
+
+msgid "Núcleo mais quente"
+msgstr "Хамгийн халуун цөм"
+
+msgid "Média dos núcleos"
+msgstr "Цөмүүдийн дундаж"
+
+msgid "este Dell só informa por um caminho que pode dar engasgos: autorize nas Opções, aba Sensores"
+msgstr "энэ Dell зөвхөн гацаа үүсгэж болзошгүй аргаар мэдээлдэг: Сонголтуудын Мэдрэгч таб дээр зөвшөөрнө үү"
+
+msgid "{0}; quanto a placa manda para ela"
+msgstr "{0}; хавтан түүнд хэдийг илгээж байгаа"
+
+msgid "Tampa do gabinete"
+msgstr "Их биеийн таг"
+
+msgid "foi aberta"
+msgstr "нээгдсэн"
+
+msgid "{0}; só vale se a placa tiver o sensor de intrusão ligado, e o aviso fica até o BIOS o apagar"
+msgstr "{0}; хавтанд нээлтийн мэдрэгч холбогдсон бол л хүчинтэй бөгөөд BIOS арилгах хүртэл сэрэмжлүүлэг үлдэнэ"
+
+msgid "Reduções leves por calor"
+msgstr "Халалтаас болсон бага удаашрал"
+
+msgid "Reduções fortes por calor"
+msgstr "Халалтаас болсон их удаашрал"
+
+msgid "vezes em que o disco andou mais devagar para esfriar; {0} no total"
+msgstr "диск хөрөхийн тулд удаан ажилласан тоо; нийт {0}"
+
+msgid "Espaço usado em {0}"
+msgstr "{0} дээр ашигласан зай"
+
+msgid "a nota do atributo {0}, {1}"
+msgstr "{0} атрибутын үнэлгээ, {1}"
+
+msgid "Tempo até a carga cheia"
+msgstr "Бүрэн цэнэглэгдэх хүртэлх хугацаа"
+
+msgid "no ritmo de agora; perto do fim ela carrega mais devagar"
+msgstr "одоогийн хурдаар; төгсгөл рүүгээ удаан цэнэглэгдэнэ"
+
+msgid "Energia guardada"
+msgstr "Хуримтлуулсан энерги"
+
+msgid "Uso do processador"
+msgstr "Процессорын ашиглалт"
+
+msgid "Energia gasta"
+msgstr "Зарцуулсан энерги"
+
+msgid "desde que o programa abriu, ou desde que os mínimos e máximos foram zerados"
+msgstr "програм нээгдсэнээс хойш, эсвэл доод ба дээд утгыг тэглэснээс хойш"
+
+msgid "Pente de memória"
+msgstr "Санах ойн модуль"
+
+msgid "Tempo de resposta"
+msgstr "Хариу өгөх хугацаа"
+
+msgid "Placas de rede"
+msgstr "Сүлжээний картууд"
+
+msgid "Chipset (informado ao chip)"
+msgstr "Чипсет (чипэд мэдээлсэн)"
+
+msgid "Processador (informado ao chip)"
+msgstr "Процессор (чипэд мэдээлсэн)"
+
+msgid "Controlador de memória (informado ao chip)"
+msgstr "Санах ойн контроллер (чипэд мэдээлсэн)"
+
+msgid "Processador {0} (medida dele mesmo)"
+msgstr "Процессор {0} (өөрийн хэмжилт)"
+
+msgid "Diodo {0}"
+msgstr "Диод {0}"
+
+msgid "Termistor {0}"
+msgstr "Термистор {0}"
+
+msgid "Processador {0}, segundo chip (medida dele mesmo)"
+msgstr "Процессор {0}, хоёр дахь чип (өөрийн хэмжилт)"
+
+msgid "Memória, encaixe {0}"
+msgstr "Санах ой, үүр {0}"
+
+msgid "Entrada digital {0}"
+msgstr "Дижитал оролт {0}"
+
+msgid "Repouso em C{0}"
+msgstr "C{0} амралт"
+
+msgid "Sinal"
+msgstr "Дохио"
+
+msgid "Canal"
+msgstr "Суваг"
+
+msgid "Ambiente"
+msgstr "Орчин"
+
+msgid "sim"
+msgstr "тийм"
+
+msgid "Giro"
+msgstr "Эргэлт"
+
+msgid "0° = norte, 90° = leste"
+msgstr "0° = хойд, 90° = зүүн"
+
+msgid "girado {0}°"
+msgstr "{0}° эргэсэн"
+
+msgid "Aparelho Bluetooth"
+msgstr "Bluetooth төхөөрөмж"
+
+msgid "vazia"
+msgstr "хоосон"
+
+msgid "baixa"
+msgstr "бага"
+
+msgid "cheia"
+msgstr "дүүрэн"
+
+msgid "Atividade"
+msgstr "Идэвх"
+
+msgid "Umidade"
+msgstr "Чийгшил"
+
+msgid "Contagem"
+msgstr "Тоо"
+
+msgid "Movimento"
+msgstr "Хөдөлгөөн"
+
+msgid "fechada"
+msgstr "хаалттай"
+
+msgid "Dissipador {0}"
+msgstr "Дулаан сарниулагч {0}"
+
+msgid "Entrada auxiliar {0}"
+msgstr "Туслах оролт {0}"

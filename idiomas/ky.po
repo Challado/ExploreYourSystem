@@ -8844,3 +8844,375 @@ msgstr "Белгиленген убакытта ойгонот"
 
 msgid "uma tarefa agendada pode tirar o computador da suspensão"
 msgstr "пландалган тапшырма компьютерди уйкудан ойгото алат"
+
+msgid "Processador (medida dele mesmo)"
+msgstr "Процессор (өзүнүн өлчөөсү)"
+
+msgid "GPU (medida dela mesma)"
+msgstr "GPU (өзүнүн өлчөөсү)"
+
+msgid "Rede sem fio"
+msgstr "Зымсыз тармак"
+
+msgid "Apoio das mãos"
+msgstr "Алакан таянгычы"
+
+msgid "Computador inteiro"
+msgstr "Бүт компьютер"
+
+msgid "Entrada da fonte"
+msgstr "Кубат блогунун кириши"
+
+msgid "Frequência: {0}"
+msgstr "Жыштык: {0}"
+
+msgid "Os computadores da Dell de antes de 2020 só dizem a rotação das ventoinhas e as temperaturas ao próprio BIOS, por uma interrupção que para o computador inteiro enquanto ele responde."
+msgstr "2020-жылга чейинки Dell компьютерлери желдеткичтердин айлануу ылдамдыгын жана температураларды өз BIOS'уна гана билдирет, бул жооп бергенче бүт компьютерди токтотуп турган үзгүлтүк аркылуу жүрөт."
+
+msgid "Costuma ser rápido demais para notar. Em alguns modelos o som falha, o mouse engasga ou a ventoinha muda de velocidade sozinha: se acontecer, desligue esta leitura aqui mesmo. O programa também a interrompe se as respostas demorarem. Nada é alterado no BIOS."
+msgstr "Адатта бул байкалбагандай тез өтөт. Айрым моделдерде үн үзүлөт, чычкан тыгылып калат же желдеткич ылдамдыгын өзү эле өзгөртөт: андай болсо, бул окууну ушул жерден өчүрүңүз. Жооптор өтө кечиксе, программа да аны токтотот. BIOS'то эч нерсе өзгөртүлбөйт."
+
+msgid "Computadores da Dell"
+msgstr "Dell компьютерлери"
+
+msgid "medido pela placa-mãe, com tudo o que ela alimenta"
+msgstr "энелик плата өзү кубаттаган нерселердин баары менен кошо өлчөгөн"
+
+msgid "Núcleos (medida no processador)"
+msgstr "Ядролор (процессордо өлчөнгөн)"
+
+msgid "Controlador de memória e de E/S"
+msgstr "Эстутум жана киргизүү/чыгаруу контроллери"
+
+msgid "na escala da AMD, que não é a de graus exatos; nos primeiros Phenom este sensor erra"
+msgstr "AMD шкаласы боюнча, ал так градус эмес; алгачкы Phenom процессорлорунда бул сенсор жаңылат"
+
+msgid "na escala da AMD, que não é a de graus exatos"
+msgstr "AMD шкаласы боюнча, ал так градус эмес"
+
+msgid "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)"
+msgstr "2020-жылга чейинки Dell компьютерлеринен окуу (тыгылышы мүмкүн)"
+
+msgid "o que o aparelho informou ao Windows por último"
+msgstr "түзмөк Windows'ка акыркы жолу билдирген маани"
+
+msgid "pilhas alcalinas"
+msgstr "щелочтуу батарейкалар"
+
+msgid "pilhas recarregáveis"
+msgstr "кайра заряддалуучу батарейкалар"
+
+msgid "média"
+msgstr "орто"
+
+msgid "Controle de jogo {0}"
+msgstr "Оюн контроллери {0}"
+
+msgid "o Windows não deu permissão para ler este sensor"
+msgstr "Windows бул сенсорду окууга уруксат берген жок"
+
+msgid "cor da luz: {0} K"
+msgstr "жарыктын түсү: {0} K"
+
+msgid "de um sensor do Windows"
+msgstr "Windows сенсорунан"
+
+msgid "Umidade do ar"
+msgstr "Абанын нымдуулугу"
+
+msgid "Pressão do ar"
+msgstr "Абанын басымы"
+
+msgid "Tensão medida"
+msgstr "Өлчөнгөн чыңалуу"
+
+msgid "Corrente medida"
+msgstr "Өлчөнгөн ток"
+
+msgid "Consumo medido"
+msgstr "Өлчөнгөн кубат керектөө"
+
+msgid "Pessoa diante do aparelho"
+msgstr "Түзмөктүн алдындагы адам"
+
+msgid "não"
+msgstr "жок"
+
+msgid "Distância da pessoa"
+msgstr "Адамга чейинки аралык"
+
+msgid "Aceleração"
+msgstr "Ылдамдануу"
+
+msgid "parado, sobra só a gravidade: 1 g para baixo"
+msgstr "кыймылсыз турганда оордук күчү гана калат: ылдый карай 1 g"
+
+msgid "Inclinação"
+msgstr "Эңкейиш"
+
+msgid "Campo magnético"
+msgstr "Магнит талаасы"
+
+msgid "Bússola"
+msgstr "Компас"
+
+msgid "em pé"
+msgstr "тик турат"
+
+msgid "com a tela para cima"
+msgstr "экраны өйдө караган"
+
+msgid "com a tela para baixo"
+msgstr "экраны ылдый караган"
+
+msgid "Posição do aparelho"
+msgstr "Түзмөктүн абалы"
+
+msgid "a média de todos os processadores lógicos"
+msgstr "бардык логикалык процессорлордун орточосу"
+
+msgid "quanto do tempo é do próprio Windows e dos drivers"
+msgstr "убакыттын канча бөлүгү Windows'тун өзүнө жана драйверлерге таандык"
+
+msgid "o que os drivers adiam das interrupções; alto, trava o som e o mouse"
+msgstr "драйверлердин үзгүлтүктөрдөн кийинкиге калтырганы; жогору болсо, үн менен чычкан тыгылат"
+
+msgid "o hardware pedindo atenção"
+msgstr "көңүл бурууну сураган жабдык"
+
+msgid "tempo desligado em parte para economizar energia; quanto maior o número, mais fundo"
+msgstr "кубат үнөмдөө үчүн жарым-жартылай өчүрүлгөн убакыт; сан канчалык чоң болсо, ошончолук терең"
+
+msgid "Páginas buscadas por segundo"
+msgstr "Секундасына алынган барактар"
+
+msgid "pedaços de memória que não estavam à mão, da RAM ou do disco"
+msgstr "кол алдында болбой, RAM'дан же дисктен алынган эстутум бөлүктөрү"
+
+msgid "desde que o Windows ligou a placa"
+msgstr "Windows адаптерди иштеткенден бери"
+
+msgid "Uso da placa"
+msgstr "Адаптердин колдонулушу"
+
+msgid "do enlace de {0}"
+msgstr "{0} байланышынан"
+
+msgid "quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"
+msgstr "диск убакыттын канча бөлүгүндө бош эмес болгону; 100 % = ылдамдыгы төмөн болсо да, толук жүктөлгөн"
+
+msgid "sem pedidos agora"
+msgstr "азыр суроолор жок"
+
+msgid "da chegada do pedido até a resposta"
+msgstr "суроо келгенден жоопко чейин"
+
+msgid "os que esperam a vez neste instante"
+msgstr "дал ушул учурда кезегин күтүп жаткандары"
+
+msgid "o Windows só o informa com a localização ligada, em Configurações, Privacidade"
+msgstr "Windows аны жайгашкан жер күйүк болгондо гана билдирет: Параметрлер, Купуялык"
+
+msgid "Enlace para receber"
+msgstr "Кабыл алуу байланышы"
+
+msgid "Enlace para enviar"
+msgstr "Жөнөтүү байланышы"
+
+msgid "a velocidade que o rádio escolheu agora, conforme o sinal"
+msgstr "радио сигналга жараша азыр тандаган ылдамдык"
+
+msgid "trocados por outros da reserva depois de sair da fábrica"
+msgstr "заводдон чыккандан кийин запастагылар менен алмаштырылган"
+
+msgid "leituras e gravações que o disco não conseguiu corrigir"
+msgstr "диск оңдой албаган окуулар жана жазуулар"
+
+msgid "Duração"
+msgstr "Узактыгы"
+
+msgid "Pressão"
+msgstr "Басым"
+
+msgid "Vida útil"
+msgstr "Иштөө мөөнөтү"
+
+msgid "{0} MT/s: cada ciclo vale por duas transferências"
+msgstr "{0} MT/s: ар бир цикл эки өткөрүүгө барабар"
+
+msgid "Já foi contido por"
+msgstr "Буга чейин чектеген"
+
+msgid "desde que o computador ligou"
+msgstr "компьютер күйгүзүлгөндөн бери"
+
+msgid "Anel dos núcleos contido por"
+msgstr "Ядролор шакегин чектеген"
+
+msgid "o que segura a ligação entre os núcleos e o cache L3"
+msgstr "ядролор менен L3 кэшинин ортосундагы байланышты кармап турган нерсе"
+
+msgid "Tempo contido pelo consumo"
+msgstr "Кубат керектөө чектеген убакыт"
+
+msgid "quanto do tempo o limite de consumo segurou os núcleos"
+msgstr "кубат чеги ядролорду убакыттын канча бөлүгүндө кармап турганы"
+
+msgid "Anel dos núcleos"
+msgstr "Ядролор шакеги"
+
+msgid "a ligação entre os núcleos e o cache L3"
+msgstr "ядролор менен L3 кэшинин ортосундагы байланыш"
+
+msgid "agora é o {0}; faltam {1} °C para o limite"
+msgstr "азыр: {0}; чекке чейин {1} °C калды"
+
+msgid "agora é o {0}"
+msgstr "азыр: {0}"
+
+msgid "Núcleo mais quente"
+msgstr "Эң ысык ядро"
+
+msgid "Média dos núcleos"
+msgstr "Ядролордун орточосу"
+
+msgid "este Dell só informa por um caminho que pode dar engasgos: autorize nas Opções, aba Sensores"
+msgstr "бул Dell аны тыгылууга алып келиши мүмкүн болгон жол менен гана билдирет: Параметрлердеги Сенсорлор өтмөгүнөн уруксат бериңиз"
+
+msgid "{0}; quanto a placa manda para ela"
+msgstr "{0}; платанын желдеткичке жөнөткөн кубаты"
+
+msgid "Tampa do gabinete"
+msgstr "Корпустун капкагы"
+
+msgid "foi aberta"
+msgstr "ачылган"
+
+msgid "{0}; só vale se a placa tiver o sensor de intrusão ligado, e o aviso fica até o BIOS o apagar"
+msgstr "{0}; платага ачылуу сенсору туташтырылган болсо гана жарактуу, ал эми эскертүү BIOS өчүргөнгө чейин калат"
+
+msgid "Reduções leves por calor"
+msgstr "Ысыктан болгон жеңил жайлоолор"
+
+msgid "Reduções fortes por calor"
+msgstr "Ысыктан болгон күчтүү жайлоолор"
+
+msgid "vezes em que o disco andou mais devagar para esfriar; {0} no total"
+msgstr "дисктин муздоо үчүн жайлаган саны; баары {0}"
+
+msgid "Espaço usado em {0}"
+msgstr "{0} ичиндеги колдонулган орун"
+
+msgid "a nota do atributo {0}, {1}"
+msgstr "{0} атрибутунун баасы, {1}"
+
+msgid "Tempo até a carga cheia"
+msgstr "Толук заряддалганга чейинки убакыт"
+
+msgid "no ritmo de agora; perto do fim ela carrega mais devagar"
+msgstr "азыркы ылдамдыкта; аягына жакындаганда жайыраак заряддалат"
+
+msgid "Energia guardada"
+msgstr "Топтолгон энергия"
+
+msgid "Uso do processador"
+msgstr "Процессордун колдонулушу"
+
+msgid "Energia gasta"
+msgstr "Сарпталган энергия"
+
+msgid "desde que o programa abriu, ou desde que os mínimos e máximos foram zerados"
+msgstr "программа ачылгандан же минимумдар менен максимумдар нөлдөнгөндөн бери"
+
+msgid "Pente de memória"
+msgstr "Эстутум модулу"
+
+msgid "Tempo de resposta"
+msgstr "Жооп берүү убактысы"
+
+msgid "Placas de rede"
+msgstr "Тармак адаптерлери"
+
+msgid "Chipset (informado ao chip)"
+msgstr "Чипсет (чипке билдирилген)"
+
+msgid "Processador (informado ao chip)"
+msgstr "Процессор (чипке билдирилген)"
+
+msgid "Controlador de memória (informado ao chip)"
+msgstr "Эстутум контроллери (чипке билдирилген)"
+
+msgid "Processador {0} (medida dele mesmo)"
+msgstr "Процессор {0} (өзүнүн өлчөөсү)"
+
+msgid "Diodo {0}"
+msgstr "Диод {0}"
+
+msgid "Termistor {0}"
+msgstr "Термистор {0}"
+
+msgid "Processador {0}, segundo chip (medida dele mesmo)"
+msgstr "Процессор {0}, экинчи чип (өзүнүн өлчөөсү)"
+
+msgid "Memória, encaixe {0}"
+msgstr "Эстутум, {0} слоту"
+
+msgid "Entrada digital {0}"
+msgstr "Санариптик кириш {0}"
+
+msgid "Repouso em C{0}"
+msgstr "C{0} бош абалы"
+
+msgid "Sinal"
+msgstr "Сигнал"
+
+msgid "Canal"
+msgstr "Канал"
+
+msgid "Ambiente"
+msgstr "Айлана-чөйрө"
+
+msgid "sim"
+msgstr "ооба"
+
+msgid "Giro"
+msgstr "Айлануу"
+
+msgid "0° = norte, 90° = leste"
+msgstr "0° = түндүк, 90° = чыгыш"
+
+msgid "girado {0}°"
+msgstr "{0}° бурулган"
+
+msgid "Aparelho Bluetooth"
+msgstr "Bluetooth түзмөгү"
+
+msgid "vazia"
+msgstr "бош"
+
+msgid "baixa"
+msgstr "төмөн"
+
+msgid "cheia"
+msgstr "толук"
+
+msgid "Atividade"
+msgstr "Активдүүлүк"
+
+msgid "Umidade"
+msgstr "Нымдуулук"
+
+msgid "Contagem"
+msgstr "Саны"
+
+msgid "Movimento"
+msgstr "Кыймыл"
+
+msgid "fechada"
+msgstr "жабык"
+
+msgid "Dissipador {0}"
+msgstr "Радиатор {0}"
+
+msgid "Entrada auxiliar {0}"
+msgstr "Кошумча кириш {0}"

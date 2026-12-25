@@ -43,6 +43,7 @@ use crate::branch::submenu;
 use crate::compat::GetDpiForWindow;
 use crate::lang::localized;
 use crate::metrics::{HISTORY, History, Metrics, Proc};
+use crate::sensors::Kind;
 use crate::settings::Store;
 use crate::with_app;
 
@@ -302,6 +303,8 @@ enum Unit {
     Volts,
     Amps,
     Lux,
+    /// As que só um sensor tem: escritas como na seção Sensores.
+    Of(Kind),
 }
 
 struct SeriesDef {
@@ -364,7 +367,7 @@ fn series_subject(key: &str) -> &'static str {
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
-const DEVICE_SERIES: [(&str, &str, &str, Unit); 19] = [
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 26] = [
     ("disk", "load", "carga", Unit::Percent),
     ("disk", "read", "carga em leituras", Unit::Percent),
     ("disk", "write", "carga em gravações", Unit::Percent),
@@ -385,6 +388,13 @@ const DEVICE_SERIES: [(&str, &str, &str, Unit); 19] = [
     ("sensor", "lux", "", Unit::Lux),
     ("sensor", "clock", "", Unit::Mhz),
     ("sensor", "percent", "", Unit::Percent),
+    ("sensor", "rate", "", Unit::Bytes),
+    ("sensor", "traffic", "", Unit::Traffic),
+    ("sensor", "ms", "", Unit::Of(Kind::Time)),
+    ("sensor", "span", "", Unit::Of(Kind::Span)),
+    ("sensor", "wh", "", Unit::Of(Kind::Energy)),
+    ("sensor", "count", "", Unit::Count),
+    ("sensor", "hpa", "", Unit::Of(Kind::Pressure)),
 ];
 
 /// A família, a medida e a identificação de uma série de dispositivo.
@@ -395,8 +405,7 @@ fn device_parts(key: &str) -> Option<(&'static (&'static str, &'static str, &'st
 }
 
 /// A medida, em `DEVICE_SERIES`, de um sensor da seção Sensores.
-fn probe_measure(kind: crate::sensors::Kind) -> &'static str {
-    use crate::sensors::Kind;
+fn probe_measure(kind: Kind) -> &'static str {
     match kind {
         Kind::Temperature => "celsius",
         Kind::Fan => "rpm",
@@ -405,6 +414,13 @@ fn probe_measure(kind: crate::sensors::Kind) -> &'static str {
         Kind::Current => "amps",
         Kind::Light => "lux",
         Kind::Clock => "clock",
+        Kind::Rate => "rate",
+        Kind::Traffic => "traffic",
+        Kind::Time => "ms",
+        Kind::Span => "span",
+        Kind::Energy => "wh",
+        Kind::Activity | Kind::Count => "count",
+        Kind::Pressure => "hpa",
         _ => "percent",
     }
 }
@@ -441,6 +457,12 @@ fn device_series(m: &Metrics) -> Vec<DeviceSeries> {
     }
     for (title, probe) in m.sensors.probes() {
         out.push(DeviceSeries { key: format!("sensor:{}:{}", probe_measure(probe.kind), probe.key), group: title.to_string(), label: probe.label() });
+    }
+    if out.len() > MAX_DEVICE_SERIES {
+        // Com centenas de processadores lógicos, são eles que ficam de fora, e não
+        // os outros aparelhos.
+        let own = format!(":{}|", crate::sensors::CORES);
+        out.sort_by_key(|series| series.key.contains(&own));
     }
     out.truncate(MAX_DEVICE_SERIES);
     out
@@ -675,6 +697,7 @@ fn unit_text(unit: Unit, value: f32) -> String {
         Unit::Volts => format!("{value:.2} V").replace('.', ","),
         Unit::Amps => format!("{value:.2} A").replace('.', ","),
         Unit::Lux => format!("{} lx", thousands(value.max(0.0) as u64)),
+        Unit::Of(kind) => kind.text(value),
     }
 }
 
@@ -2405,7 +2428,7 @@ impl Painter<'_> {
                 Unit::Percent => percent_scale(peak),
                 Unit::Bytes => peak.max(1024.0),
                 Unit::Celsius => (peak * 1.1).max(100.0),
-                Unit::Volts | Unit::Amps => (peak * 1.1).max(1.0),
+                Unit::Volts | Unit::Amps | Unit::Of(_) => (peak * 1.1).max(1.0),
                 _ => (peak * 1.1).max(10.0),
             };
             let color = PALETTE[slot % PALETTE.len()];

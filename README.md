@@ -36,9 +36,11 @@ completa para investigar processos e o sistema.
   cada placa de rede, tráfego por processo e escolha entre bytes ou bits por
   segundo.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
-  adaptadores USB que repassem os comandos), consumo e frequência do
-  processador, zonas térmicas da placa-mãe, bateria e GPU, com mínimo, média e
-  máximo de cada um, em árvore: os discos juntos, as placas de vídeo juntas, e em cada
+  adaptadores USB que repassem os comandos, e SAS), uso, consumo e frequência do
+  processador, memória, uso e velocidade de cada disco e placa de rede, sinal do
+  Wi‑Fi e da rede celular, zonas térmicas da placa-mãe, bateria (também a dos aparelhos
+  Bluetooth e dos controles de jogo), GPU e os sensores de luz, clima e movimento que
+  o aparelho tiver, com mínimo, média e máximo de cada um, em árvore: os discos juntos, as placas de vídeo juntas, e em cada
   um o tipo de medida, com as partes sob o todo (os núcleos sob o processador). Com o driver opcional PawnIO, também a temperatura de
   cada núcleo, as ventoinhas e as tensões (veja abaixo); na maioria dos
   notebooks, as ventoinhas vêm do firmware, sem driver. Cada sensor pode
@@ -113,8 +115,8 @@ foi feito para rodar a partir de um 486. Tem:
   lateral: tarefas, processos, módulos, performance, rede, processador e placa-mãe, discos, sensores,
   serviços, drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
   informações e histórico;
-- avisos de limite: cada sensor (CPU, memória, bateria, temperatura e contagens do
-  disco) pode avisar ao passar de um valor ou cair abaixo dele, e o programa avisa
+- avisos de limite: cada sensor (CPU, memória, bateria, uso, espaço, temperatura e
+  contagens de cada disco, tráfego de cada placa de rede, chip da placa-mãe) pode avisar ao passar de um valor ou cair abaixo dele, e o programa avisa
   sozinho de disco quente ou que prevê falhar;
 - filtro, colunas à escolha, ordenação, lista salva em arquivo, os mesmos idiomas
   e, com o botão direito, as ações de cada item (finalizar, prioridade, serviços,
@@ -138,6 +140,13 @@ O que cada Windows não informa aparece como indisponível:
 | Programa dono de cada conexão | não | não | não | sim |
 | Partições de cada disco | não | sim | sim | sim |
 | Carga de cada disco | não | com `diskperf -y`, sem o percentual | sim | sim |
+| Zonas térmicas e bateria por dentro | não | não | sim | sim |
+| Chip de sensores da placa-mãe | sim, com autorização | não | não | não |
+
+O chip da placa-mãe (Winbond, ITE, LM78, ou o embutido em chipsets VIA e SiS) é lido
+direto pelas portas do computador. Se outra placa usar as mesmas portas, ele pode
+travar: por isso vem desligado, em Opções → Sensores, e a caixa avisa antes. Do NT em
+diante, o Windows só deixa um driver fazer isso.
 
 Nos Windows que só têm a página de código do país, um idioma de outra escrita
 pode aparecer com interrogações: escolha um que combine com o Windows.
@@ -163,7 +172,11 @@ Aplicativos instalados → PawnIO.
 | Pentes DDR3, DDR4 e DDR5 | o chip SPD e a temperatura; desligado de fábrica, com aviso ao ligar (Opções → Sensores) |
 | Intel | cada núcleo (temperatura e tensão), o conjunto, consumo, limites do fabricante e o que está contendo a frequência |
 | AMD Ryzen (família 17h em diante) | temperatura do processador e de cada bloco de núcleos, consumo de cada núcleo e do conjunto, tensão em parte dos modelos; a AMD não publica a temperatura de cada núcleo nem o limite |
-| Placa-mãe | ventoinhas, tensões e temperaturas dos chips Nuvoton NCT6779 a NCT6799 e ITE IT8603 a IT87952 |
+| AMD de antes do Ryzen | temperatura do Athlon 64 ao FX e às APU, na escala da própria AMD, que não é a de graus exatos |
+| Zhaoxin | temperatura do processador |
+| Placa-mãe | ventoinhas (rotação e força enviada), tensões, temperaturas e tampa do gabinete aberta: chips Nuvoton e Winbond (W83627 a NCT6799, e os NCT6683 a NCT6687), ITE (IT8705 a IT87952) e Fintek (F71808 a F81968) |
+| Dell de antes de 2020 | ventoinhas e temperaturas; desligado de fábrica, com aviso ao ligar (Opções → Sensores) |
+| Mac com chip T2 | ventoinhas, temperaturas, consumo, tensões e correntes |
 
 Notebooks não costumam ter esse chip: quem mede as ventoinhas é o firmware de
 cada marca. O programa o lê pelo WMI, sem driver, mas como administrador, e
@@ -187,7 +200,8 @@ diz o motivo na coluna "Detalhes".
 | --- | --- |
 | Acer | Nitro e Predator; nos demais, a temperatura da bateria |
 | ASUS | ROG, TUF, Zenbook, Vivobook; placas de mesa X399, X470 e B450 das linhas PRIME, ROG STRIX, CROSSHAIR e ZENITH, com autorização (abaixo) |
-| Dell | Alienware e série G; os demais, de 2020 em diante |
+| Apple | Mac com chip T2, com o driver PawnIO |
+| Dell | Alienware e série G; os demais, de 2020 em diante; os mais antigos, com o driver PawnIO e autorização (abaixo) |
 | Gigabyte | Aorus, Aero e Gaming |
 | HP | Omen e Victus; linha empresarial (EliteBook, ProBook, ZBook e PCs) |
 | Huawei e Honor | MateBook e MagicBook |
@@ -204,6 +218,10 @@ Nas placas de mesa da ASUS há um defeito em alguns BIOS (a PRIME X470-PRO é a
 mais citada): consultar os sensores pode parar uma ventoinha, deixá-la no máximo
 ou congelar uma temperatura. O programa avisa e só lê se você autorizar, a cada
 10 segundos. Para desligar: Opções → Sensores.
+
+Os Dell de antes de 2020 só respondem por uma interrupção do BIOS, que para o
+computador inteiro por um instante. Em alguns modelos o som falha ou o mouse engasga:
+o programa avisa, só lê se você autorizar e desiste se as respostas demorarem.
 
 Nos Clevo não é preciso ter o programa de controle do fabricante, a não ser que o
 BIOS não os identifique como tais. Os de 2020 em diante, e os vendidos por outras

@@ -247,7 +247,7 @@ impl Node {
         String::from_utf16_lossy(&buffer[..buffer.iter().position(|c| *c == 0).unwrap_or(0)])
     }
 
-    fn property(self, key: &DEVPROPKEY) -> Vec<u8> {
+    pub(crate) fn property(self, key: &DEVPROPKEY) -> Vec<u8> {
         let mut buffer = [0u64; 128];
         let (mut kind, mut size) = (Default::default(), size_of_val(&buffer) as u32);
         let found = unsafe { CM_Get_DevNode_PropertyW(self.0, key, &mut kind, Some(buffer.as_mut_ptr() as *mut u8), &mut size, 0) } == CR_SUCCESS;
@@ -784,7 +784,7 @@ fn live(sheet: &Sheet, load: Option<&crate::diskload::Load>, readings: &[Reading
     for reading in readings {
         let subject = match reading.kind {
             Kind::Temperature => NOW,
-            Kind::Health => HEALTH,
+            Kind::Health | Kind::Life | Kind::Count => HEALTH,
             Kind::Smart => SMART,
             _ => continue,
         };

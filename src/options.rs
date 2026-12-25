@@ -122,6 +122,7 @@ const ID_KEEP_LIST: usize = 139;
 const ID_FIRMWARE: usize = 143;
 const ID_RISKY: usize = 140;
 const ID_MODULES: usize = 322;
+const ID_DELL: usize = 323;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -626,6 +627,7 @@ pub fn open() {
     column_label(page, x, crate::firmware::BRANDS, 552, 30);
     let risky_box = on(page, d.add(w!("BUTTON"), "Ler das placas-mãe da ASUS (pode travar uma ventoinha)", check, none, ID_RISKY, x, 584, TRAY_WIDTH, 20));
     let modules_box = on(page, d.add(w!("BUTTON"), "Ler o chip dos pentes de memória (SPD)", check, none, ID_MODULES, x, 608, TRAY_WIDTH, 20));
+    let dell_box = on(page, d.add(w!("BUTTON"), "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)", check, none, ID_DELL, x, 632, TRAY_WIDTH, 20));
 
     let button = WS_TABSTOP.0;
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
@@ -664,6 +666,7 @@ pub fn open() {
         send(firmware_box, BM_SETCHECK, crate::firmware::enabled() as usize, 0);
         send(risky_box, BM_SETCHECK, crate::firmware::risky() as usize, 0);
         send(modules_box, BM_SETCHECK, crate::kernel::modules_wanted() as usize, 0);
+        send(dell_box, BM_SETCHECK, crate::kernel::dell_wanted() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
@@ -713,7 +716,7 @@ fn back_top() -> i32 {
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
 /// cresce com a tabela dos ícones; as outras cabem até 630.
 fn ok_top() -> i32 {
-    (back_top() + 34).max(640)
+    (back_top() + 34).max(664)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -969,6 +972,9 @@ fn apply_sensors(dialog: HWND) {
     let modules = checked(dialog, ID_MODULES);
     with_app(|app| app.set_option(crate::kernel::MODULES_KEY, modules));
     crate::kernel::set_modules(modules);
+    let dell = checked(dialog, ID_DELL);
+    with_app(|app| app.set_option(crate::kernel::DELL_KEY, dell));
+    crate::kernel::set_dell(dell);
     let mut logging = log;
     if log != sensors::logging() || (log && every != was_every) {
         let result = match (log, crate::sensors_log_path()) {
@@ -1302,6 +1308,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         && let Ok(risky) = crate::ui::item(hwnd, ID_RISKY)
                     {
                         unsafe { send(risky, BM_SETCHECK, 0, 0) };
+                    }
+                }
+                ID_DELL if code == BN_CLICKED => {
+                    if checked(hwnd, ID_DELL)
+                        && !crate::kernel::accept_dell(hwnd)
+                        && let Ok(dell) = crate::ui::item(hwnd, ID_DELL)
+                    {
+                        unsafe { send(dell, BM_SETCHECK, 0, 0) };
                     }
                 }
                 ID_MODULES if code == BN_CLICKED => {

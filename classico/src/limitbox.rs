@@ -182,18 +182,18 @@ pub fn choosing() -> bool {
     list(|_| ()).is_some()
 }
 
-/// De quem é um sensor. O grupo separa dois discos do mesmo modelo.
+/// De quem é um sensor: o ramo, e o grupo nele. O grupo separa dois discos do mesmo modelo.
 struct Device {
+    root: &'static str,
     group: String,
     name: String,
-    disk: bool,
 }
 
 /// Cada sensor de agora: o aparelho, a chave e o que mostrar dele.
 fn entries() -> Vec<(Device, String, String)> {
     with(|app| {
         let describe = |unit: Unit, limits: &[limits::Limit]| if limits.is_empty() { String::new() } else { format!(" · {}", limits_text(unit, limits)) };
-        app.sensors.all().iter().map(|(r, limits)| (Device { group: r.group.clone(), name: r.device.clone(), disk: r.of_disk() }, r.key.clone(), format!("{} ({}){}", r.label, r.unit.text(r.value), describe(r.unit, limits)))).collect()
+        app.sensors.all().iter().map(|(r, limits)| (Device { root: r.root, group: r.group.clone(), name: r.device.clone() }, r.key.clone(), format!("{} ({}){}", r.label, r.unit.text(r.value), describe(r.unit, limits)))).collect()
     })
     .unwrap_or_default()
 }
@@ -232,22 +232,19 @@ fn insert(tree: H, parent: H, text: &str, bold: bool) -> H {
 }
 
 fn fill_tree(tree: H) {
-    let (mut device, mut branch, mut disks, mut items) = (String::new(), 0, 0, Vec::new());
+    let (mut root, mut device, mut trunk, mut branch, mut items) = ("", String::new(), 0, 0, Vec::new());
     send(tree, 0x000B, 0, 0);
     send(tree, 0x1101, 0, 0xFFFF_0000u32 as isize);
     let mut branches = Vec::new();
     for (of, key, text) in entries() {
-        if branch == 0 || of.group != device {
-            // Os discos ficam juntos, como na página de Sensores.
-            let mut up = 0xFFFF_0000;
-            if of.disk {
-                if disks == 0 {
-                    disks = insert(tree, up, &tr("Discos"), true);
-                    branches.push(disks);
-                }
-                up = disks;
-            }
-            branch = insert(tree, up, &of.name, !of.disk);
+        // Os mesmos ramos da página de Sensores: os discos juntos, as placas de rede também.
+        if of.root != root {
+            trunk = insert(tree, 0xFFFF_0000, &crate::sensors::root_name(of.root), true);
+            branches.push(trunk);
+            (root, branch, device) = (of.root, trunk, of.root.to_string());
+        }
+        if of.group != device {
+            branch = insert(tree, trunk, &of.name, false);
             branches.push(branch);
             device = of.group;
         }

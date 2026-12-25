@@ -305,6 +305,14 @@ late! {
     fn StartServiceA(service: H, count: u32, arguments: usize) -> i32 = 0;
     fn QueryServiceStatus(service: H, status: *mut u32) -> i32 = 0;
     fn ControlService(service: H, control: u32, status: *mut u32) -> i32 = 0;
+    fn WmiOpenBlock(which: *const u8, access: u32, to: *mut H) -> u32 = 120;
+    fn WmiQueryAllDataW(block: H, size: *mut u32, to: *mut u8) -> u32 = 120;
+}
+"setupapi" {
+    fn SetupDiGetClassDevsA(class: *const u8, enumerator: usize, window: H, flags: u32) -> H = INVALID;
+    fn SetupDiEnumDeviceInterfaces(set: H, device: usize, class: *const u8, index: u32, to: *mut u32) -> i32 = 0;
+    fn SetupDiGetDeviceInterfaceDetailA(set: H, place: *const u32, to: *mut u32, size: u32, needed: usize, device: usize) -> i32 = 0;
+    fn SetupDiDestroyDeviceInfoList(set: H) -> i32 = 0;
 }
 "shell32" {
     fn Shell_NotifyIconW(what: u32, data: *const u8) -> i32 = 0;
@@ -329,6 +337,7 @@ late! {
 }
 "powrprof" {
     fn GetPwrCapabilities(to: *mut u8) -> u8 = 0;
+    fn CallNtPowerInformation(which: u32, input: usize, input_size: u32, to: *mut u32, size: u32) -> i32 = -1;
 }
 "psapi" {
     fn GetModuleFileNameExW(process: H, module: H, to: *mut u16, size: u32) -> u32 = 0;

@@ -183,13 +183,8 @@ impl Disk {
     }
 }
 
-/// A última leitura, para a seção Sensores (que lê em outra thread).
+/// A última leitura.
 static LATEST: Mutex<Vec<Load>> = Mutex::new(Vec::new());
-
-/// A carga de um disco físico agora.
-pub fn latest(number: u32) -> Option<Load> {
-    LATEST.lock().unwrap_or_else(|poison| poison.into_inner()).iter().find(|load| load.number == number).cloned()
-}
 
 // --- O que o coletor guarda ----------------------------------------------------------------
 

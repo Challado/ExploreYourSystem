@@ -334,7 +334,7 @@ impl Window {
             crate::sensors::CELL_POPUP => T_SENSOR_POPUP,
             _ => return None,
         };
-        self.table.row(index).filter(|row| crate::sensors::measuring(row)).map(|_| command)
+        self.table.row(index).filter(|row| crate::sensors::measures(&row.cells)).map(|_| command)
     }
 
     fn display_table(&mut self, item: &mut LVITEMW) {

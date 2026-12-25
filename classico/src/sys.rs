@@ -207,6 +207,7 @@ pub struct Adapter {
     pub received: u32,
     pub sent: u32,
     pub errors: u32,
+    pub discards: u32,
     pub down_rate: u64,
     pub up_rate: u64,
     pub addresses: Vec<String>,
@@ -217,6 +218,11 @@ pub struct Sys {
     pub processors: u32,
     pub cpu: Option<u32>,
     pub cores: Vec<u32>,
+    /// Quanto do tempo é do Windows e dos drivers, do que eles adiam e das interrupções;
+    /// só no NT.
+    pub parts: Option<[u32; 3]>,
+    /// Pedaços de memória que não estavam à mão, por segundo.
+    pub faults: Option<u32>,
     pub ram_total_k: u32,
     pub ram_used_k: u32,
     pub swap_total_k: u32,
@@ -246,6 +252,9 @@ pub struct Sys {
 
     last_tick: u32,
     last_cores: Vec<(u64, u64)>,
+    last_parts: Option<[u64; 4]>,
+    last_faults: Option<u32>,
+    page_faults: Option<Counter>,
     last_disk: Option<(u64, u64)>,
     last_process_tick: u32,
     kernel: Option<Counter>,
@@ -271,6 +280,7 @@ impl Sys {
             debug_privilege();
         } else {
             sys.kernel = Counter::start("KERNEL\\CPUUsage", "KERNEL\\CPUUsage");
+            sys.page_faults = Counter::start("VMM\\cPageFaults", "VMM\\cPageFaults");
             sys.reads = Counter::start("VFAT\\BReadsSec", "VFAT\\BReadsSec");
             sys.writes = Counter::start("VFAT\\BWritesSec", "VFAT\\BWritesSec");
             sys.dial_in = Counter::start("Dial-Up Adapter\\BytesRecvd", "Dial-Up Adapter\\BytesRecvd");
@@ -320,6 +330,13 @@ impl Sys {
             self.cpu = Some(busy(moved.iter().map(|m| m.0).sum(), moved.iter().map(|m| m.1).sum()));
         }
         self.last_cores = times;
+        // O tempo todo; e, dele, o do núcleo sem o ocioso, o das DPC e o das interrupções.
+        let sum = |at: usize| (0..self.processors as usize).map(|i| u64_at(&data, 48 * i + at)).sum::<u64>();
+        let now = [sum(8) + sum(16), sum(8).saturating_sub(sum(0)), sum(24), sum(32)];
+        if let Some(last) = self.last_parts.replace(now) {
+            let whole = now[0].wrapping_sub(last[0]);
+            self.parts = Some([1, 2, 3].map(|i| permille(now[i].saturating_sub(last[i]), whole)));
+        }
     }
 
     fn read_memory(&mut self) {
@@ -341,6 +358,7 @@ impl Sys {
 
     fn read_disk(&mut self, ms: u32) {
         if !windows().nt {
+            self.faults = self.page_faults.as_mut().and_then(|c| c.read(ms));
             let read = self.reads.as_mut().and_then(|c| c.read(ms));
             let written = self.writes.as_mut().and_then(|c| c.read(ms));
             self.disk = read.or(written).map(|_| (read.unwrap_or(0) as u64, written.unwrap_or(0) as u64));
@@ -350,6 +368,10 @@ impl Sys {
         let now = (u64_at(&data, 8), u64_at(&data, 16));
         self.disk = self.last_disk.map(|last| (per_second(now.0.saturating_sub(last.0), ms), per_second(now.1.saturating_sub(last.1), ms)));
         self.last_disk = Some(now);
+        if data.len() >= 64 {
+            let faults = u32_at(&data, 60);
+            self.faults = self.last_faults.replace(faults).map(|last| per_second(faults.wrapping_sub(last) as u64, ms) as u32);
+        }
     }
 
     fn read_network(&mut self, ms: u32) {
@@ -732,6 +754,7 @@ fn parse_adapters(data: &[u8], addresses: &[u8]) -> Vec<Adapter> {
             up: u32_at(row, 544) >= 4,
             received: u32_at(row, 552),
             errors: u32_at(row, 568).saturating_add(u32_at(row, 592)),
+            discards: u32_at(row, 564).saturating_add(u32_at(row, 588)),
             sent: u32_at(row, 576),
             name: from_page(&row[604..604 + (u32_at(row, 600) as usize).min(256)]).trim().to_string(),
             addresses: owned(u32_at(row, 512)),

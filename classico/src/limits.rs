@@ -21,6 +21,18 @@ pub enum Unit {
     Celsius,
     Hours,
     Count,
+    /// Bytes por segundo de um disco, e de uma placa de rede (em bits, se a pessoa quer).
+    Rate,
+    Traffic(bool),
+    /// Miliwatts, milivolts, miliampères e miliwatts-hora.
+    Power,
+    Voltage,
+    Current,
+    Energy,
+    Rpm,
+    Megahertz,
+    /// Décimos de milésimo de segundo.
+    Wait,
 }
 
 impl Unit {
@@ -30,6 +42,13 @@ impl Unit {
             Unit::PerMille => percent(value as u32),
             Unit::Kilobytes => size(value << 10),
             Unit::Seconds => duration(value),
+            Unit::Rate => rate(value, false),
+            Unit::Traffic(bits) => rate(value, bits),
+            Unit::Power | Unit::Energy => format!("{} {}", tenths(value / 100), self.name()),
+            Unit::Voltage => format!("{}{}{:03} V", value / 1000, region(0xE, ","), value % 1000),
+            Unit::Current => format!("{}{}{:02} A", value / 1000, region(0xE, ","), value % 1000 / 10),
+            Unit::Rpm if value == 0 => tr("Parada"),
+            Unit::Wait => format!("{} ms", tenths(value)),
             _ => format!("{} {}", thousands(value), self.name()).trim().to_string(),
         }
     }
@@ -43,6 +62,15 @@ impl Unit {
             Unit::Celsius => "°C",
             Unit::Hours => "h",
             Unit::Count => "",
+            Unit::Rate | Unit::Traffic(false) => "KB/s",
+            Unit::Traffic(true) => "kbps",
+            Unit::Power => "W",
+            Unit::Voltage => "mV",
+            Unit::Current => "mA",
+            Unit::Energy => "Wh",
+            Unit::Rpm => "RPM",
+            Unit::Megahertz => "MHz",
+            Unit::Wait => "ms",
         }
     }
 
@@ -51,6 +79,10 @@ impl Unit {
             Unit::PerMille => value,
             Unit::Kilobytes => value * 10 / 1024,
             Unit::Seconds => value / 6,
+            Unit::Rate | Unit::Traffic(false) => value * 10 / 1024,
+            Unit::Traffic(true) => value * 8 / 100,
+            Unit::Power | Unit::Energy => value / 100,
+            Unit::Wait => value,
             _ => value * 10,
         }
     }
@@ -114,6 +146,19 @@ pub fn setting(key: &str) -> String {
 pub fn rule(config: &Config, key: &str) -> Option<Rule> {
     let (low, high) = config.get(&setting(key))?.split_once(';')?;
     Some(Rule { low: low.parse().ok(), high: high.parse().ok() })
+}
+
+/// O tráfego passou a ser visto em bits, ou deixou de ser: os limites dele, escritos
+/// na outra unidade, continuam valendo o mesmo.
+pub fn convert_traffic(config: &mut Config, to_bits: bool) {
+    let turn = |tenths: i64| if to_bits { (tenths * 1024 * 8 + 500) / 1000 } else { (tenths * 1000 + 4096) / 8192 };
+    for name in config.names("limit.net") {
+        if let Some(rule) = config.get(&name).and_then(|text| text.split_once(';')).map(|(low, high)| Rule { low: low.parse().ok().map(turn), high: high.parse().ok().map(turn) })
+            && ["|Recebendo", "|Enviando"].iter().any(|end| name.ends_with(end))
+        {
+            config.set(&name, write(rule));
+        }
+    }
 }
 
 pub fn write(rule: Rule) -> String {

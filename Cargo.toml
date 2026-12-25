@@ -1,6 +1,6 @@
 [package]
 name = "exploreyoursystem"
-version = "0.5.1"
+version = "0.6.0"
 edition = "2024"
 description = "Monitor de sistema leve para a bandeja do Windows, em Rust + Win32"
 license = "MIT"
@@ -30,6 +30,7 @@ features = [
     "Win32_Graphics_Dxgi_Common",
     "Win32_Graphics_Gdi",
     "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_MobileBroadband",
     "Win32_NetworkManagement_Ndis",
     "Win32_Networking_WinSock",
     "Win32_Storage_FileSystem",

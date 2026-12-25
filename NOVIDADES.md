@@ -3,6 +3,29 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.6.0
+
+**Novo**
+- Sensores: tudo o que o programa mede entra ali, com mínimo, média, máximo, limite e
+  aviso: uso do processador, de cada núcleo e do tempo de drivers e interrupções, tempo
+  em repouso, memória, swap, cada disco (uso, velocidade, resposta, fila, espaço usado
+  de cada unidade) e cada placa de rede (tráfego, uso do enlace, erros, descartes)
+- Sensores: núcleo mais quente, média dos núcleos, frequência do anel, o que está contendo
+  a frequência e há quanto, energia gasta desde que o programa abriu, e a força enviada a
+  cada ventoinha pela placa-mãe
+- Sensores: sinal, canal e velocidade do Wi‑Fi e da rede celular; carga de aparelhos
+  Bluetooth e de controles de jogo; luz, temperatura, umidade, pressão, presença, posição e
+  movimento, nos aparelhos que têm esses sensores
+- Sensores: saúde dos discos SAS e SCSI, mais números dos NVMe e SATA (reduções por calor,
+  vida útil, erros) e mais dados da bateria (tempo até a carga cheia, energia guardada)
+- Leitura direta: AMD de antes do Ryzen (Athlon 64, Phenom, FX, APU), processadores Zhaoxin,
+  Mac com chip T2, e muito mais chips de placa-mãe da Nuvoton, Winbond, ITE e Fintek
+- Computadores Dell de antes de 2020: ventoinhas e temperaturas. Vem desligado, porque em
+  alguns modelos pode dar engasgos: Opções, aba Sensores
+- Windows clássicos: as mesmas novidades, no que a época permite. No 95, 98 e Me, também o
+  chip de sensores da placa-mãe, se você autorizar; no 2000 e no XP, as zonas térmicas e a
+  bateria por dentro
+
 ## 0.5.1
 
 **Corrigido**

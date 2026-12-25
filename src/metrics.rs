@@ -205,7 +205,8 @@ impl Picked<'_> {
     /// conhecido, o maior valor recente.
     pub fn full(&self) -> f32 {
         match self.kind {
-            Kind::Temperature | Kind::Percent => 100.0,
+            Kind::Temperature => 100.0,
+            kind if kind.percent() => 100.0,
             _ => self.hist.map_or(0.0, History::max).max(0.001),
         }
     }
@@ -416,8 +417,6 @@ pub struct Metrics {
     pub gpus: crate::gpu::Meter,
     /// A carga (tempo ocupado) de cada disco, lida sempre (nível leve).
     pub disks: crate::diskload::Meter,
-    /// O ícone de sensores mostra uma frequência do processador.
-    pub want_clocks: bool,
     /// Temperaturas, consumo e saúde de discos, processador, placa e bateria.
     pub sensors: crate::sensors::Board,
     /// Histórico de ações: processos que abriram e fecharam desde a partida.
@@ -504,7 +503,6 @@ impl Metrics {
             gpu_ready: None,
             gpus: crate::gpu::Meter::default(),
             disks: crate::diskload::Meter::new(),
-            want_clocks: false,
             sensors: crate::sensors::Board::default(),
             history: VecDeque::new(),
             history_seq: 0,
@@ -555,11 +553,17 @@ impl Metrics {
         // Sem o nível de detalhe a frequência fica velha: não conta.
         // Uma frequência escolhida para o ícone a pede mesmo assim.
         let detail = self.has_detail();
-        if self.want_clocks && !detail {
+        let (clocks, network) = self.sensors.wants();
+        if clocks && !detail {
             self.read_frequency();
         }
-        let clocks = (detail || self.want_clocks).then_some((self.mhz, self.core_mhz.as_slice()));
-        self.sensors.sample(&self.gpus, clocks);
+        if network && !detail {
+            self.sample_network();
+        }
+        // O ícone de rede também a lê: o que vale é a leitura ser de agora.
+        let fresh = self.prev_net.is_some_and(|(_, _, at)| at.elapsed() <= STALE_AFTER);
+        let live = crate::sensors::live::devices(self, detail || clocks, fresh);
+        self.sensors.sample(&self.gpus, live);
     }
 
     /// O sensor de um dos dois lugares do ícone de sensores, pela escolha gravada

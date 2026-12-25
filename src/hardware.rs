@@ -982,7 +982,7 @@ fn gather() -> Sheet {
 // --- A seção -----------------------------------------------------------------------------------------
 
 /// O que muda a cada segundo.
-fn live(m: &Metrics, sheet: &Sheet, facts: &kernel::Facts) -> Vec<Entry> {
+fn live(m: &Metrics, sheet: &Sheet) -> Vec<Entry> {
     let bus = sheet.bus;
     let mut out = Vec::new();
     let mut add = |part, l: Line| out.push(((part, NOW), l));
@@ -995,9 +995,6 @@ fn live(m: &Metrics, sheet: &Sheet, facts: &kernel::Facts) -> Vec<Entry> {
             let times = |mhz: u32| format!("× {:.1}", mhz as f32 / bus).replace('.', ",");
             add(PROCESSOR, line("Multiplicador", times(fastest), format!("sobre o barramento de {}", mhz(bus as u32))));
         }
-    }
-    if facts.limits.ring > 0 {
-        add(PROCESSOR, line("Frequência do anel", mhz(facts.limits.ring), "liga os núcleos ao cache L3 e à memória"));
     }
     for reading in sensors::readings_of(Class::Processor) {
         // O aviso de que falta o driver fala do menu da outra página.
@@ -1036,6 +1033,10 @@ fn live(m: &Metrics, sheet: &Sheet, facts: &kernel::Facts) -> Vec<Entry> {
     for reading in sensors::readings_of(Class::Board) {
         add(BOARD, reading_line(reading));
     }
+    // A temperatura de cada pente fica no nó dele.
+    for reading in sensors::readings_of(Class::Memory).into_iter().filter(|reading| reading.kind != Kind::Temperature) {
+        add(MEMORY, reading_line(reading));
+    }
     if m.mem_total > 0 {
         let share = |used: u64| percent_text(used as f64 * 100.0 / m.mem_total as f64);
         add(MEMORY, line("Memória em uso", bytes(m.mem_used as f64), share(m.mem_used)));
@@ -1068,6 +1069,7 @@ fn reading_line(reading: Reading) -> Line {
         Kind::Temperature => format!("Temperatura: {name}"),
         Kind::Power => format!("Consumo: {name}"),
         Kind::Voltage => format!("Tensão: {name}"),
+        Kind::Clock => format!("Frequência: {name}"),
         _ => name.clone(),
     };
     line(item, value, reading.detail)
@@ -1128,7 +1130,7 @@ pub fn section(m: &Metrics) -> Data {
             let mut late = direct_lines(&facts, missing, &sheet);
             late.extend(power::lines().into_iter().map(|l| ((PROCESSOR, POWER), l)));
             // A temperatura de cada um vem com os sensores.
-            let readings = sensors::readings_of(Class::Board);
+            let readings = sensors::readings_of(Class::Memory);
             let mut chips = vec![Vec::new(); sheet.modules.len()];
             for (index, (chip, place)) in facts.modules.iter().zip(match_chips(&sheet.modules, &facts.modules)).enumerate() {
                 let celsius = readings.iter().find(|reading| reading.name == kernel::module_name(index)).and_then(|reading| if let Value::Number(value) = reading.value { Some(value) } else { None });
@@ -1136,7 +1138,7 @@ pub fn section(m: &Metrics) -> Data {
                     chips[place] = chip_lines(chip, celsius);
                 }
             }
-            arrange(live(m, &sheet, &facts), &sheet, &late, &chips)
+            arrange(live(m, &sheet), &sheet, &late, &chips)
         }
         None => Data { pending: true, ..Default::default() },
     }

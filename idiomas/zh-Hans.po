@@ -8844,3 +8844,375 @@ msgstr "定时唤醒"
 
 msgid "uma tarefa agendada pode tirar o computador da suspensão"
 msgstr "计划任务可以将计算机从睡眠中唤醒"
+
+msgid "Processador (medida dele mesmo)"
+msgstr "处理器（自身测量）"
+
+msgid "GPU (medida dela mesma)"
+msgstr "GPU（自身测量）"
+
+msgid "Rede sem fio"
+msgstr "无线网络"
+
+msgid "Apoio das mãos"
+msgstr "掌托"
+
+msgid "Computador inteiro"
+msgstr "整机"
+
+msgid "Entrada da fonte"
+msgstr "电源输入"
+
+msgid "Frequência: {0}"
+msgstr "频率：{0}"
+
+msgid "Os computadores da Dell de antes de 2020 só dizem a rotação das ventoinhas e as temperaturas ao próprio BIOS, por uma interrupção que para o computador inteiro enquanto ele responde."
+msgstr "2020 年以前的戴尔计算机只会将风扇转速和温度告知自身的 BIOS，所用的中断在应答期间会使整台计算机暂停。"
+
+msgid "Costuma ser rápido demais para notar. Em alguns modelos o som falha, o mouse engasga ou a ventoinha muda de velocidade sozinha: se acontecer, desligue esta leitura aqui mesmo. O programa também a interrompe se as respostas demorarem. Nada é alterado no BIOS."
+msgstr "通常快到无法察觉。在某些型号上，声音会中断、鼠标会卡顿或风扇会自行变速：如果出现这种情况，请直接在此处关闭此读取。如果应答过慢，程序也会停止读取。不会更改 BIOS 中的任何内容。"
+
+msgid "Computadores da Dell"
+msgstr "戴尔计算机"
+
+msgid "medido pela placa-mãe, com tudo o que ela alimenta"
+msgstr "由主板测量，包括其供电的所有部件"
+
+msgid "Núcleos (medida no processador)"
+msgstr "内核（在处理器处测量）"
+
+msgid "Controlador de memória e de E/S"
+msgstr "内存和 I/O 控制器"
+
+msgid "na escala da AMD, que não é a de graus exatos; nos primeiros Phenom este sensor erra"
+msgstr "采用 AMD 的标度，并非精确度数；在最早的 Phenom 上，此传感器不准确"
+
+msgid "na escala da AMD, que não é a de graus exatos"
+msgstr "采用 AMD 的标度，并非精确度数"
+
+msgid "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)"
+msgstr "从 2020 年以前的戴尔计算机读取（可能导致卡顿）"
+
+msgid "o que o aparelho informou ao Windows por último"
+msgstr "设备上次向 Windows 报告的值"
+
+msgid "pilhas alcalinas"
+msgstr "碱性电池"
+
+msgid "pilhas recarregáveis"
+msgstr "充电电池"
+
+msgid "média"
+msgstr "中"
+
+msgid "Controle de jogo {0}"
+msgstr "游戏控制器 {0}"
+
+msgid "o Windows não deu permissão para ler este sensor"
+msgstr "Windows 未授予读取此传感器的权限"
+
+msgid "cor da luz: {0} K"
+msgstr "光的颜色：{0} K"
+
+msgid "de um sensor do Windows"
+msgstr "来自 Windows 传感器"
+
+msgid "Umidade do ar"
+msgstr "空气湿度"
+
+msgid "Pressão do ar"
+msgstr "气压"
+
+msgid "Tensão medida"
+msgstr "测得电压"
+
+msgid "Corrente medida"
+msgstr "测得电流"
+
+msgid "Consumo medido"
+msgstr "测得功耗"
+
+msgid "Pessoa diante do aparelho"
+msgstr "设备前有人"
+
+msgid "não"
+msgstr "否"
+
+msgid "Distância da pessoa"
+msgstr "与人的距离"
+
+msgid "Aceleração"
+msgstr "加速度"
+
+msgid "parado, sobra só a gravidade: 1 g para baixo"
+msgstr "静止时只剩重力：向下 1 g"
+
+msgid "Inclinação"
+msgstr "倾斜"
+
+msgid "Campo magnético"
+msgstr "磁场"
+
+msgid "Bússola"
+msgstr "指南针"
+
+msgid "em pé"
+msgstr "竖立"
+
+msgid "com a tela para cima"
+msgstr "屏幕朝上"
+
+msgid "com a tela para baixo"
+msgstr "屏幕朝下"
+
+msgid "Posição do aparelho"
+msgstr "设备姿态"
+
+msgid "a média de todos os processadores lógicos"
+msgstr "所有逻辑处理器的平均值"
+
+msgid "quanto do tempo é do próprio Windows e dos drivers"
+msgstr "Windows 自身和驱动程序所占的时间比例"
+
+msgid "o que os drivers adiam das interrupções; alto, trava o som e o mouse"
+msgstr "驱动程序从中断中推迟的工作；过高时声音和鼠标会卡顿"
+
+msgid "o hardware pedindo atenção"
+msgstr "硬件请求处理"
+
+msgid "tempo desligado em parte para economizar energia; quanto maior o número, mais fundo"
+msgstr "为节能而部分关闭的时间；数字越大，程度越深"
+
+msgid "Páginas buscadas por segundo"
+msgstr "每秒获取的页面数"
+
+msgid "pedaços de memória que não estavam à mão, da RAM ou do disco"
+msgstr "不在手边而需从 RAM 或磁盘获取的内存块"
+
+msgid "desde que o Windows ligou a placa"
+msgstr "自 Windows 启动适配器以来"
+
+msgid "Uso da placa"
+msgstr "适配器使用率"
+
+msgid "do enlace de {0}"
+msgstr "占 {0} 链路的比例"
+
+msgid "quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"
+msgstr "磁盘处于忙碌状态的时间比例；100 % = 已饱和，即使速度很低"
+
+msgid "sem pedidos agora"
+msgstr "当前没有请求"
+
+msgid "da chegada do pedido até a resposta"
+msgstr "从请求到达到作出响应"
+
+msgid "os que esperam a vez neste instante"
+msgstr "此刻正在排队等待的请求"
+
+msgid "o Windows só o informa com a localização ligada, em Configurações, Privacidade"
+msgstr "只有在“设置”的“隐私”中开启位置后，Windows 才会报告"
+
+msgid "Enlace para receber"
+msgstr "接收链路速度"
+
+msgid "Enlace para enviar"
+msgstr "发送链路速度"
+
+msgid "a velocidade que o rádio escolheu agora, conforme o sinal"
+msgstr "无线电当前根据信号选择的速度"
+
+msgid "trocados por outros da reserva depois de sair da fábrica"
+msgstr "出厂后用备用扇区替换的数量"
+
+msgid "leituras e gravações que o disco não conseguiu corrigir"
+msgstr "磁盘无法纠正的读取和写入"
+
+msgid "Duração"
+msgstr "持续时间"
+
+msgid "Pressão"
+msgstr "气压"
+
+msgid "Vida útil"
+msgstr "使用寿命"
+
+msgid "{0} MT/s: cada ciclo vale por duas transferências"
+msgstr "{0} MT/s：每个周期计为两次传输"
+
+msgid "Já foi contido por"
+msgstr "曾受限于"
+
+msgid "desde que o computador ligou"
+msgstr "自计算机开机以来"
+
+msgid "Anel dos núcleos contido por"
+msgstr "内核环形总线受限于"
+
+msgid "o que segura a ligação entre os núcleos e o cache L3"
+msgstr "限制内核与 L3 缓存之间连接的因素"
+
+msgid "Tempo contido pelo consumo"
+msgstr "受功耗限制的时间"
+
+msgid "quanto do tempo o limite de consumo segurou os núcleos"
+msgstr "功耗限制约束内核的时间比例"
+
+msgid "Anel dos núcleos"
+msgstr "内核环形总线"
+
+msgid "a ligação entre os núcleos e o cache L3"
+msgstr "内核与 L3 缓存之间的连接"
+
+msgid "agora é o {0}; faltam {1} °C para o limite"
+msgstr "当前为 {0}；距上限还差 {1} °C"
+
+msgid "agora é o {0}"
+msgstr "当前为 {0}"
+
+msgid "Núcleo mais quente"
+msgstr "最热的内核"
+
+msgid "Média dos núcleos"
+msgstr "内核平均值"
+
+msgid "este Dell só informa por um caminho que pode dar engasgos: autorize nas Opções, aba Sensores"
+msgstr "此戴尔计算机只能通过可能导致卡顿的方式报告：请在“选项”的“传感器”选项卡中允许"
+
+msgid "{0}; quanto a placa manda para ela"
+msgstr "{0}；主板向其输出的量"
+
+msgid "Tampa do gabinete"
+msgstr "机箱盖"
+
+msgid "foi aberta"
+msgstr "曾被打开"
+
+msgid "{0}; só vale se a placa tiver o sensor de intrusão ligado, e o aviso fica até o BIOS o apagar"
+msgstr "{0}；仅当主板接有机箱入侵传感器时才有意义，且警告会一直保留到 BIOS 将其清除"
+
+msgid "Reduções leves por calor"
+msgstr "因过热轻度降速次数"
+
+msgid "Reduções fortes por calor"
+msgstr "因过热大幅降速次数"
+
+msgid "vezes em que o disco andou mais devagar para esfriar; {0} no total"
+msgstr "磁盘为降温而减速的次数；共 {0}"
+
+msgid "Espaço usado em {0}"
+msgstr "{0} 上的已用空间"
+
+msgid "a nota do atributo {0}, {1}"
+msgstr "属性 {0} 的评分，{1}"
+
+msgid "Tempo até a carga cheia"
+msgstr "充满所需时间"
+
+msgid "no ritmo de agora; perto do fim ela carrega mais devagar"
+msgstr "按当前速度；接近充满时会充得更慢"
+
+msgid "Energia guardada"
+msgstr "储存的能量"
+
+msgid "Uso do processador"
+msgstr "处理器使用率"
+
+msgid "Energia gasta"
+msgstr "消耗的能量"
+
+msgid "desde que o programa abriu, ou desde que os mínimos e máximos foram zerados"
+msgstr "自程序打开以来，或自最小值和最大值重置以来"
+
+msgid "Pente de memória"
+msgstr "内存条"
+
+msgid "Tempo de resposta"
+msgstr "响应时间"
+
+msgid "Placas de rede"
+msgstr "网络适配器"
+
+msgid "Chipset (informado ao chip)"
+msgstr "芯片组（报告给芯片）"
+
+msgid "Processador (informado ao chip)"
+msgstr "处理器（报告给芯片）"
+
+msgid "Controlador de memória (informado ao chip)"
+msgstr "内存控制器（报告给芯片）"
+
+msgid "Processador {0} (medida dele mesmo)"
+msgstr "处理器 {0}（自身测量）"
+
+msgid "Diodo {0}"
+msgstr "二极管 {0}"
+
+msgid "Termistor {0}"
+msgstr "热敏电阻 {0}"
+
+msgid "Processador {0}, segundo chip (medida dele mesmo)"
+msgstr "处理器 {0}，第二芯片（自身测量）"
+
+msgid "Memória, encaixe {0}"
+msgstr "内存，插槽 {0}"
+
+msgid "Entrada digital {0}"
+msgstr "数字输入 {0}"
+
+msgid "Repouso em C{0}"
+msgstr "C{0} 空闲"
+
+msgid "Sinal"
+msgstr "信号"
+
+msgid "Canal"
+msgstr "通道"
+
+msgid "Ambiente"
+msgstr "环境"
+
+msgid "sim"
+msgstr "是"
+
+msgid "Giro"
+msgstr "旋转"
+
+msgid "0° = norte, 90° = leste"
+msgstr "0° = 北，90° = 东"
+
+msgid "girado {0}°"
+msgstr "已旋转 {0}°"
+
+msgid "Aparelho Bluetooth"
+msgstr "蓝牙设备"
+
+msgid "vazia"
+msgstr "空"
+
+msgid "baixa"
+msgstr "低"
+
+msgid "cheia"
+msgstr "满"
+
+msgid "Atividade"
+msgstr "活动"
+
+msgid "Umidade"
+msgstr "湿度"
+
+msgid "Contagem"
+msgstr "计数"
+
+msgid "Movimento"
+msgstr "运动"
+
+msgid "fechada"
+msgstr "已合上"
+
+msgid "Dissipador {0}"
+msgstr "散热器 {0}"
+
+msgid "Entrada auxiliar {0}"
+msgstr "辅助输入 {0}"

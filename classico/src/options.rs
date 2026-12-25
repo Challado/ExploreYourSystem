@@ -8,6 +8,7 @@ use crate::app::with;
 use crate::cell::Global;
 use crate::pages::PAGES;
 use crate::reg::Key;
+use crate::sensors::DIRECT;
 use crate::text::*;
 use crate::tray::{ICONS, LINES};
 use crate::ui::*;
@@ -19,6 +20,7 @@ const TABS: [&str; 5] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores"];
 /// O botão que abre a lista dos limites.
 const LIMITS: usize = 50;
 const FIRST: usize = 100;
+const RISK: &str = "O programa vai conversar direto com o chip de sensores da placa-mãe, só para ler temperaturas, ventoinhas e tensões. Se outra placa usar as mesmas portas, ou se outro programa estiver lendo o chip ao mesmo tempo, o computador pode travar: salve o que estiver aberto antes. Quer ligar mesmo assim?";
 const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 
 enum Kind {
@@ -259,6 +261,11 @@ fn fields(b: &mut Builder) {
     b.y += b.px(32);
     let at = b.row(0, 400, 48);
     b.label(fill("{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora.", &[""]).trim(), at);
+    // No NT, um programa não alcança as portas sem um driver.
+    if !crate::sys::windows().nt {
+        b.y += b.px(54);
+        b.check(DIRECT, "Ler o chip de sensores da placa-mãe (pode travar o computador)", config.on(DIRECT, false));
+    }
 }
 
 fn show_tab(tab: usize) {
@@ -299,6 +306,10 @@ fn accept() -> bool {
         return false;
     }
     let language = with(|app| {
+        let bits = app.config.on("net.bits", false);
+        if let Some((_, value)) = values.iter().find(|(key, value)| key == "net.bits" && (value == "1") != bits) {
+            limits::convert_traffic(&mut app.config, value == "1");
+        }
         for (key, value) in &values {
             app.config.set(key, value);
         }
@@ -331,6 +342,11 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     2 => close(window),
                     LIMITS => crate::limitbox::choose(window),
                     id if id >= FIRST && w >> 16 == 0 => {
+                        // O que pode fazer mal ao computador só se liga depois do aviso.
+                        let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);
+                        if risky && send(l as H, 0xF0, 0, 0) == 1 && !confirm(window, &tr(RISK)) {
+                            send(l as H, 0xF1, 0, 0);
+                        }
                         let color = dialog(|d| d.fields.get(id - FIRST).and_then(|f| if let Kind::Color(c) = f.kind { Some(c) } else { None })).flatten();
                         if let Some(chosen) = color.and_then(|color| pick_color(window, color)) {
                             dialog(|d| d.fields[id - FIRST].kind = Kind::Color(chosen));

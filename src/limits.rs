@@ -51,7 +51,7 @@ pub fn open(owner: HWND, key: &str) {
     }
     for (id, y, text, value) in [(ID_HIGH, 92, "Avisar quando chegar a", target.rule.high), (ID_LOW, 120, "Avisar quando cair para", target.rule.low)] {
         let on = d.add(w!("BUTTON"), text, check, none, id, 16, y + 2, 190, 20);
-        let edit = d.add(w!("EDIT"), &value.map(write_number).unwrap_or_default(), WS_TABSTOP.0 | (ES_AUTOHSCROLL | ES_RIGHT) as u32, WS_EX_CLIENTEDGE, id + 1, 212, y, 80, 23);
+        let edit = d.add(w!("EDIT"), &value.map(|value| write_number(value / target.scale)).unwrap_or_default(), WS_TABSTOP.0 | (ES_AUTOHSCROLL | ES_RIGHT) as u32, WS_EX_CLIENTEDGE, id + 1, 212, y, 80, 23);
         d.add(w!("STATIC"), target.unit, 0, none, 0, 300, y + 3, 60, 18);
         unsafe {
             send(on, BM_SETCHECK, value.is_some() as usize, 0);
@@ -190,7 +190,8 @@ fn value(hwnd: HWND, id: usize, whole: bool) -> Result<Option<f32>, ()> {
 
 fn accept(hwnd: HWND) {
     let Some(target) = state(hwnd) else { return };
-    let (Ok(high), Ok(low)) = (value(hwnd, ID_HIGH, target.whole), value(hwnd, ID_LOW, target.whole)) else {
+    let scaled = |id: usize| value(hwnd, id, target.whole).map(|value| value.map(|value| value * target.scale));
+    let (Ok(high), Ok(low)) = (scaled(ID_HIGH), scaled(ID_LOW)) else {
         return warn(hwnd, "Escreva o limite só com números, como 75 ou 62,5.");
     };
     if let (Some(high), Some(low)) = (high, low)

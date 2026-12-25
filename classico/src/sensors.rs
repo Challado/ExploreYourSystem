@@ -1,8 +1,13 @@
-//! Bateria e discos, os sensores que os Windows antigos deixam ler sem driver.
+//! Os sensores: o uso do processador, da memória, dos discos e da rede, medidos a
+//! cada tique, e o que os Windows antigos deixam ler sem driver.
 //!
-//! A saúde dos discos IDE vem do SMART, pelo pedido que o próprio Windows
+//! `power.rs` traz a bateria e as zonas térmicas (2000 e XP); `board.rs`, o chip da
+//! placa-mãe (95, 98 e Me), só com a opção `sensors.direct`. A saúde dos discos IDE vem do SMART, pelo pedido que o próprio Windows
 //! oferece (`\\.\PhysicalDrive0` no NT, `\\.\SMARTVSD` no 98 e no Me): só
 //! leitura, uma vez por minuto com a página aberta e a cada cinco sem ela.
+
+mod board;
+mod power;
 
 use alloc::format;
 use alloc::string::{String, ToString};
@@ -10,8 +15,10 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use crate::config::{Config, open};
+use crate::disks::{Load, Rates, descriptor, read_load};
+use crate::hardware::Clock;
 use crate::limits::{self, Alert, Guard, Limit, Unit};
-use crate::pages::{Cell, Node, Row, Target, swapped};
+use crate::pages::{Cell, Node, Row, Target, drives, swapped};
 use crate::sys::{Sys, percent_or_none, u16_at, windows};
 use crate::text::*;
 use crate::win::*;
@@ -20,11 +27,27 @@ const EVERY_MS: u32 = 60_000;
 /// Sem ninguém olhando, só para os avisos.
 const GUARD_MS: u32 = 300_000;
 
+/// De quanto em quanto se perguntam a bateria, as zonas e o chip da placa-mãe.
+const POWER_MS: u32 = 10_000;
+const BOARD_MS: u32 = 3_000;
+/// Ler o chip da placa-mãe pelas portas: só com o consentimento da pessoa.
+pub const DIRECT: &str = "sensors.direct";
+
+/// Os ramos da página, na ordem dela: a chave e o nome.
+const ROOTS: [(&str, &str); 6] = [("cpu", "Processador"), ("memory", "Memória"), ("board", BOARD), ("battery", "Bateria"), ("disk", "Discos"), ("net", "Placas de rede")];
+const BOARD: &str = "Placa-mãe";
+
 struct Disk {
+    /// O número dele no Windows.
+    drive: u8,
+    /// Respondeu ao SMART?
+    smart: bool,
     name: String,
     /// O que o identifica entre reinícios: modelo e número de série.
     key: String,
     readings: Vec<(&'static str, i64, Unit)>,
+    /// A nota de vida que resta, de 0 a 100, nos que têm células que se gastam.
+    life: Option<(i64, String)>,
     /// Os atributos que passaram do limite do fabricante: o disco prevê que vai falhar.
     failing: Vec<String>,
     /// Contagens que deveriam ser zero e não são.
@@ -36,6 +59,8 @@ struct Disk {
 pub struct Reading {
     /// Igual em qualquer idioma e a cada reinício: "grupo|sensor".
     pub key: String,
+    /// O ramo em que ela fica, e o grupo dentro dele; iguais quando não há outro nível.
+    pub root: &'static str,
     pub group: String,
     /// O nome do grupo e o da medida, já traduzidos.
     pub device: String,
@@ -57,6 +82,26 @@ pub struct Sensors {
     pub guard: Guard,
     /// Discos de que já se avisou que vão falhar.
     told: Vec<String>,
+    /// A última leitura dos contadores de cada disco, e o que se tirou dela.
+    loads: Vec<(u8, Load, Option<Rates>)>,
+    /// Cada unidade: a letra, o espaço livre e o total.
+    spaces: Vec<(char, u64, u64)>,
+    clock: Clock,
+    clocked: Option<(u32, String)>,
+    /// Os caminhos das baterias, quando foram procuradas, e o que cada uma respondeu.
+    batteries: Vec<String>,
+    sought_at: Option<u32>,
+    inner: Vec<Vec<power::Measure>>,
+    zones: Vec<(String, i64, Option<i64>)>,
+    /// Este Windows responde pelas zonas? Quem nunca respondeu só volta a ser
+    /// perguntado de minuto em minuto.
+    power_at: Option<u32>,
+    /// O chip da placa-mãe: procurado uma vez, depois que a pessoa consente.
+    chip: Option<Option<board::Chip>>,
+    board: board::Measures,
+    board_at: Option<u32>,
+    /// Os conectores em que alguma ventoinha já girou.
+    spun: Vec<usize>,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -86,8 +131,9 @@ fn parse_battery(status: &[u8; 12]) -> Option<Battery> {
     })
 }
 
-/// Atributos do SMART que dizem algo a quem lê, e a unidade de cada um.
-const ATTRIBUTES: [(u8, &str, Unit); 9] = [
+/// Atributos do SMART que dizem algo a quem lê, e a unidade de cada um. Os que
+/// juntam mais de uma conta num número só ficam na página Discos.
+const ATTRIBUTES: [(u8, &str, Unit); 16] = [
     (194, "Temperatura", Unit::Celsius),
     (190, "Temperatura do ar", Unit::Celsius),
     (9, "Horas ligado", Unit::Hours),
@@ -96,7 +142,14 @@ const ATTRIBUTES: [(u8, &str, Unit); 9] = [
     (5, "Setores realocados", Unit::Count),
     (197, "Setores à espera de realocação", Unit::Count),
     (198, "Setores ilegíveis", Unit::Count),
+    (187, "Erros não corrigíveis", Unit::Count),
     (199, "Erros no cabo (CRC)", Unit::Count),
+    (196, "Realocações", Unit::Count),
+    (10, "Novas tentativas de girar", Unit::Count),
+    (184, "Erros de ponta a ponta", Unit::Count),
+    (191, "Impactos", Unit::Count),
+    (192, "Recolhimentos por falta de energia", Unit::Count),
+    (193, "Recolhimentos da cabeça", Unit::Count),
 ];
 
 /// Um pedido ao disco `drive`: `command` e `feature` do ATA, e 512 bytes de volta.
@@ -123,23 +176,49 @@ fn tell_apart(disks: &mut [Disk]) {
 }
 
 fn read_disks() -> Vec<Disk> {
+    let nt = windows().nt;
     let mut disks = Vec::new();
-    for drive in 0..4u8 {
-        let Some(device) = open_device(&device_path(drive)) else { continue };
+    for drive in 0..if nt { 16 } else { 4 } {
+        // Sem direito de administrador, os contadores ainda respondem.
+        let Some(device) = open_device(&device_path(drive)).or_else(|| nt.then(|| open(&device_path(drive), 0, 3)).flatten()) else { continue };
         let identity = ask_disk(device, drive, 0xEC, 0, 1);
         let data = ask_disk(device, drive, 0xB0, 0xD0, 1);
         let thresholds = ask_disk(device, drive, 0xB0, 0xD1, 1);
+        let about = nt.then(|| descriptor(device)).flatten();
         unsafe { CloseHandle(device) };
         if let (Some(identity), Some(data)) = (identity, data) {
             let name = swapped(&identity, 27..47);
             let readings = attributes(&data);
             let worrying = readings.iter().filter(|(name, value, _)| WORRYING.contains(name) && *value > 0).map(|(name, ..)| tr(name)).collect();
             let failing = thresholds.map(|limits| passed(&data, &limits)).unwrap_or_default();
-            disks.push(Disk { key: format!("{name} {}", swapped(&identity, 10..20)).trim().to_string(), name, readings, failing, worrying });
+            disks.push(Disk { drive, smart: true, key: format!("{name} {}", swapped(&identity, 10..20)).trim().to_string(), name, readings, life: life(&data), failing, worrying });
+        } else if nt && read_load(drive).is_some() {
+            // SCSI, USB e os que não respondem ao SMART: só a carga.
+            let (name, _, serial, _) = about.unwrap_or_default();
+            let name = if name.is_empty() { tr("Disco sem nome") } else { name };
+            disks.push(Disk { drive, smart: false, key: format!("{name} {serial}").trim().to_string(), name, readings: Vec::new(), life: None, failing: Vec::new(), worrying: Vec::new() });
+        }
+    }
+    // Os que não dizem o número de série não podem ficar com a mesma chave.
+    for i in (1..disks.len()).rev() {
+        let twins = disks[..i].iter().filter(|other: &&Disk| other.key == disks[i].key).count();
+        if twins > 0 {
+            disks[i].key += &format!(" ({})", twins + 1);
         }
     }
     tell_apart(&mut disks);
     disks
+}
+
+/// A nota do atributo que conta o desgaste: quanto da vida ainda resta.
+fn life(data: &[u8]) -> Option<(i64, String)> {
+    let (id, note) = [231, 233, 177].into_iter().find_map(|id| entries(data).find(|a| a[0] == id && (1..=100).contains(&a[3])).map(|a| (id, a[3])))?;
+    let name = match id {
+        231 => "Vida restante",
+        233 => "Indicador de desgaste",
+        _ => "Desgaste das células",
+    };
+    Some((note as i64, fill("a nota do atributo {0}, {1}", &[&id.to_string(), &tr(name)])))
 }
 
 /// No 98 e no Me, todos os discos respondem pelo mesmo driver.
@@ -152,7 +231,7 @@ pub fn open_device(path: &str) -> Option<H> {
     if windows().nt { open(path, 0xC000_0000, 3) } else { open(path, 0, 1) }
 }
 
-pub const WORRYING: [&str; 3] = ["Setores realocados", "Setores à espera de realocação", "Setores ilegíveis"];
+pub const WORRYING: [&str; 4] = ["Setores realocados", "Setores à espera de realocação", "Setores ilegíveis", "Erros não corrigíveis"];
 
 /// A tabela de atributos: 30 de 12 bytes, a partir do terceiro.
 fn entries(data: &[u8]) -> impl Iterator<Item = &[u8]> {
@@ -186,8 +265,77 @@ fn passed(data: &[u8], limits: &[u8]) -> Vec<String> {
 }
 
 impl Sensors {
-    pub const fn new() -> Self {
-        Self { disks: Vec::new(), read_at: None, readings: Vec::new(), range: Vec::new(), guard: Guard::new(), told: Vec::new() }
+    pub fn new() -> Self {
+        Self {
+            disks: Vec::new(),
+            read_at: None,
+            readings: Vec::new(),
+            range: Vec::new(),
+            guard: Guard::new(),
+            told: Vec::new(),
+            loads: Vec::new(),
+            spaces: Vec::new(),
+            clock: Clock::default(),
+            clocked: None,
+            batteries: Vec::new(),
+            sought_at: None,
+            inner: Vec::new(),
+            zones: Vec::new(),
+            power_at: None,
+            chip: None,
+            board: board::Measures::default(),
+            board_at: None,
+            spun: Vec::new(),
+        }
+    }
+
+    /// O que se pergunta de tempos em tempos.
+    fn ask(&mut self, config: &Config, now: u32) {
+        let due = |at: Option<u32>, every: u32| at.is_none_or(|at| now.wrapping_sub(at) >= every);
+        self.clocked = self.clock.read();
+        let drives: Vec<u8> = self.disks.iter().map(|disk| disk.drive).collect();
+        self.loads.retain(|(drive, ..)| drives.contains(drive));
+        for drive in drives {
+            let known = self.loads.iter().position(|(number, ..)| *number == drive);
+            // Num intervalo curto demais a conta sai torta.
+            if known.is_some_and(|i| self.loads[i].1.age() < 500) {
+                continue;
+            }
+            match (read_load(drive), known) {
+                (Some(load), Some(i)) => self.loads[i] = (drive, load, Some(load.since(&self.loads[i].1))),
+                (Some(load), None) => self.loads.push((drive, load, None)),
+                (None, Some(i)) => self.loads[i].2 = None,
+                (None, None) => {}
+            }
+        }
+        let windows = windows();
+        if windows.nt && windows.major >= 5 {
+            let seek = due(self.sought_at, EVERY_MS);
+            if seek {
+                self.sought_at = Some(now);
+                self.batteries = power::batteries();
+            }
+            if due(self.power_at, POWER_MS) {
+                self.power_at = Some(now);
+                self.inner = self.batteries.iter().filter_map(|path| power::battery(path)).collect();
+                if seek || !self.zones.is_empty() {
+                    self.zones = power::zones();
+                }
+            }
+        }
+        if !windows.nt && !config.on(DIRECT, false) {
+            (self.chip, self.board) = (None, board::Measures::default());
+        } else if !windows.nt && due(self.board_at, BOARD_MS) {
+            self.board_at = Some(now);
+            if let Some(chip) = *self.chip.get_or_insert_with(|| board::find(&mut board::Ports)) {
+                self.board = chip.read(&mut board::Ports);
+                for (connector, rpm) in &self.board.fans {
+                    if *rpm > 0 && !self.spun.contains(connector) {
+                        self.spun.push(*connector);
+                    }
+                }
+            }
+        }
     }
 
     /// Lê tudo e devolve os avisos que chegaram à hora. `watched`: há alguém
@@ -196,11 +344,13 @@ impl Sensors {
         let now = unsafe { GetTickCount() };
         // Discos só se alguém vai usar a leitura.
         let failure = config.on("alert.failure", true);
-        let wanted = watched || failure || limits::disk_choice(config) > 0 || self.disks.iter().any(|d| d.readings.iter().any(|(name, ..)| limits::rule(config, &format!("{}|{name}", d.key)).is_some()));
+        let wanted = watched || failure || limits::disk_choice(config) > 0 || !config.names("limit.").is_empty();
         if wanted && self.read_at.is_none_or(|at| now.wrapping_sub(at) >= if watched { EVERY_MS } else { GUARD_MS }) {
             self.disks = read_disks();
+            self.spaces = drives().into_iter().filter(|drive| drive.kind == "Disco local").filter_map(|drive| drive.space.map(|(free, total)| (drive.letter, free, total))).collect();
             self.read_at = Some(now);
         }
+        self.ask(config, now);
         let mut alerts = Vec::new();
         for disk in self.disks.iter().filter(|d| failure && !d.failing.is_empty()) {
             if !self.told.contains(&disk.key) {
@@ -209,7 +359,7 @@ impl Sensors {
                 alerts.push(Alert { title: "Disco prestes a falhar", text: format!("{}\r\n{why}", disk.name), key: format!("{}|state", disk.key) });
             }
         }
-        self.readings = self.measure(sys).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
+        self.readings = self.measure(sys, config.on("net.bits", false)).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
         for (reading, limits) in &self.readings {
             match self.range.iter_mut().find(|(key, ..)| *key == reading.key) {
                 Some((_, low, high)) => (*low, *high) = ((*low).min(reading.value), (*high).max(reading.value)),
@@ -224,37 +374,123 @@ impl Sensors {
         alerts
     }
 
-    /// As medidas, na ordem da página.
-    fn measure(&self, sys: &Sys) -> Vec<Reading> {
+    /// As medidas, na ordem da página: as de um ramo juntas, e nele primeiro as que
+    /// não são de um grupo só.
+    fn measure(&self, sys: &Sys, bits: bool) -> Vec<Reading> {
         let mut out = Vec::new();
-        let mut add = |group: &str, device: &str, name: &str, label: String, value: i64, unit: Unit, detail: String| {
-            out.push(Reading { key: format!("{group}|{name}"), group: group.to_string(), device: device.to_string(), label, value, unit, detail, disk_heat: false });
+        let mut push = |root: &'static str, group: &str, device: &str, name: &str, label: String, value: i64, unit: Unit, detail: String| {
+            out.push(Reading { key: format!("{group}|{name}"), root, group: group.to_string(), device: device.to_string(), label, value, unit, detail, disk_heat: false });
         };
-        let device = tr("Processador");
+
+        let device = root_name("cpu");
+        let mut add = |name: &str, label: String, value: i64, unit: Unit, detail: String| push("cpu", "cpu", &device, name, label, value, unit, detail);
         if let Some(cpu) = percent_or_none(sys.cpu) {
-            add("cpu", &device, "Uso de CPU", tr("Uso de CPU"), cpu, Unit::PerMille, String::new());
+            add("Uso de CPU", tr("Uso de CPU"), cpu, Unit::PerMille, String::new());
         }
         for (i, core) in sys.cores.iter().enumerate().filter(|_| sys.cores.len() > 1) {
             let label = fill("Processador lógico {0}", &[&(i + 1).to_string()]);
-            add("cpu", &device, &format!("core{}", i + 1), label, *core as i64, Unit::PerMille, String::new());
+            add(&format!("core{}", i + 1), label, *core as i64, Unit::PerMille, String::new());
         }
-        let device = tr("Memória");
+        let parts = [("Tempo privilegiado", "quanto do tempo é do próprio Windows e dos drivers"), ("Tempo em DPC", "o que os drivers adiam das interrupções; alto, trava o som e o mouse"), ("Tempo em interrupções", "o hardware pedindo atenção")];
+        for ((name, why), value) in parts.into_iter().zip(sys.parts.into_iter().flatten()) {
+            add(name, tr(name), value as i64, Unit::PerMille, tr(why));
+        }
+        if let Some((mhz, detail)) = &self.clocked {
+            add("Frequência", tr("Frequência"), *mhz as i64, Unit::Megahertz, detail.clone());
+        }
+
+        let device = root_name("memory");
         for (name, used, total) in [("RAM usada", sys.ram_used_k, sys.ram_total_k), ("Swap usada", sys.swap_used_k, sys.swap_total_k)] {
-            add("memory", &device, name, tr(name), used as i64, Unit::Kilobytes, fill("de {0}", &[&Unit::Kilobytes.text(total as i64)]));
+            let share = percent(crate::sys::permille(used as u64, total as u64));
+            push("memory", "memory", &device, name, tr(name), used as i64, Unit::Kilobytes, format!("{share} · {}", fill("de {0}", &[&Unit::Kilobytes.text(total as i64)])));
         }
+        if let Some(faults) = sys.faults {
+            push("memory", "memory", &device, "Páginas buscadas por segundo", tr("Páginas buscadas por segundo"), faults as i64, Unit::Count, tr("pedaços de memória que não estavam à mão, da RAM ou do disco"));
+        }
+
+        let device = root_name("board");
+        for (name, value, unit, detail) in self.on_board() {
+            push("board", "board", &device, &name, localized(&name), value, unit, detail);
+        }
+
+        let device = root_name("battery");
         if let Some(battery) = battery() {
-            let device = tr("Bateria");
             let state = if battery.charging { "carregando" } else if battery.plugged { "na tomada, sem carregar" } else { "descarregando" };
-            add("battery", &device, "Carga", tr("Carga"), battery.percent as i64, Unit::Percent, tr(state));
+            push("battery", "battery", &device, "Carga", tr("Carga"), battery.percent as i64, Unit::Percent, tr(state));
             if let Some(seconds) = battery.seconds {
-                add("battery", &device, "Tempo restante", tr("Tempo restante"), seconds as i64, Unit::Seconds, String::new());
+                push("battery", "battery", &device, "Tempo restante", tr("Tempo restante"), seconds as i64, Unit::Seconds, String::new());
             }
+        }
+        for (i, measures) in self.inner.iter().enumerate() {
+            // Com uma só, o que ela diz fica junto do que o Windows diz.
+            let number = (i + 1).to_string();
+            let (group, name) = if self.inner.len() == 1 { ("battery".to_string(), device.clone()) } else { (format!("battery{number}"), fill("Bateria {0}", &[&number])) };
+            for (label, value, unit, detail) in measures {
+                push("battery", &group, &name, label, tr(label), *value, *unit, detail.clone());
+            }
+        }
+
+        let device = root_name("disk");
+        if let Some((read, written)) = sys.disk {
+            for (name, value) in [("Leitura", read), ("Gravação", written)] {
+                push("disk", "disk", &device, name, tr(name), value as i64, Unit::Rate, tr("todos os discos juntos"));
+            }
+        }
+        // De que disco é cada unidade, o 95 e o 98 nem sempre dizem: ficam aqui.
+        for (letter, free, total) in &self.spaces {
+            let used = crate::sys::permille((total - free) >> 10, total >> 10) as i64;
+            let label = fill("Espaço usado em {0}", &[&format!("{letter}:")]);
+            push("disk", "disk", &device, &format!("Espaço usado em {letter}:"), label, used, Unit::PerMille, fill("{0} livres de {1}", &[&size(*free), &size(*total)]));
         }
         for disk in &self.disks {
+            let mut add = |name: &str, value: i64, unit: Unit, detail: String| push("disk", &disk.key, &disk.name, name, tr(name), value, unit, detail);
             for (name, value, unit) in &disk.readings {
-                add(&disk.key, &disk.name, name, tr(name), *value, *unit, String::new());
+                add(name, *value, *unit, String::new());
+            }
+            if let Some((note, detail)) = &disk.life {
+                add("Vida restante", *note, Unit::Percent, detail.clone());
+            }
+            let Some(rates) = self.loads.iter().find(|(drive, ..)| *drive == disk.drive).and_then(|(_, _, rates)| rates.as_ref()) else { continue };
+            if let Some(busy) = rates.busy {
+                add("Carga", busy as i64, Unit::PerMille, tr("quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"));
+            }
+            for (name, bytes) in ["Leitura", "Gravação"].into_iter().zip(rates.bytes) {
+                add(name, bytes as i64, Unit::Rate, String::new());
+            }
+            for (name, wait) in ["Tempo por operação", "Tempo por leitura", "Tempo por gravação"].into_iter().zip(rates.waits) {
+                // Sem nada pedido não há demora.
+                add(name, wait.unwrap_or(0) as i64, Unit::Wait, if wait.is_none() { tr("sem pedidos agora") } else { String::new() });
+            }
+            for (name, done) in ["Leituras por segundo", "Gravações por segundo"].into_iter().zip(rates.done) {
+                add(name, done as i64, Unit::Count, String::new());
+            }
+            add("Pedidos na fila", rates.queue as i64, Unit::Count, tr("os que esperam a vez neste instante"));
+        }
+
+        let device = root_name("net");
+        if let Some((down, up)) = sys.net {
+            for (name, value) in [("Recebendo", down), ("Enviando", up)] {
+                push("net", "net", &device, name, tr(name), value as i64, Unit::Traffic(bits), tr(if sys.lists_adapters { "todas as placas juntas" } else { "só a conexão discada" }));
             }
         }
+        let cards: Vec<&crate::sys::Adapter> = sys.adapters.iter().filter(|adapter| adapter.up).collect();
+        for (i, card) in cards.iter().enumerate() {
+            // Duas iguais se distinguem pelo endereço, que não muda.
+            let twin = cards.iter().enumerate().any(|(other, own)| other != i && own.name == card.name);
+            let name = if twin { format!("{} ({})", card.name, card.mac) } else { card.name.clone() };
+            let group = format!("net:{name}");
+            let mut add = |label: &str, value: i64, unit: Unit, detail: String| push("net", &group, &name, label, tr(label), value, unit, detail);
+            add("Recebendo", card.down_rate as i64, Unit::Traffic(bits), String::new());
+            add("Enviando", card.up_rate as i64, Unit::Traffic(bits), String::new());
+            if card.speed > 0 {
+                // Em décimos de %, no sentido mais ocupado.
+                let used = (card.down_rate.max(card.up_rate) * 8000 / card.speed as u64).min(1000);
+                add("Uso da placa", used as i64, Unit::PerMille, fill("do enlace de {0}", &[&link(card.speed)]));
+            }
+            add("Pacotes com erro", card.errors as i64, Unit::Count, tr("desde que o Windows ligou a placa"));
+            add("Pacotes descartados", card.discards as i64, Unit::Count, tr("desde que o Windows ligou a placa"));
+        }
+
         for disk in &self.disks {
             // A primeira temperatura é a do disco; a do ar só na falta dela.
             if let Some(heat) = out.iter_mut().find(|r| r.group == disk.key && r.unit == Unit::Celsius) {
@@ -262,6 +498,45 @@ impl Sensors {
             }
         }
         out
+    }
+
+    /// O que se sabe da placa-mãe: o chip dela, no 95, 98 e Me; as zonas, no 2000 e no XP.
+    fn on_board(&self) -> Vec<(String, i64, Unit, String)> {
+        let mut out = Vec::new();
+        for (name, celsius, critical) in &self.zones {
+            let detail = critical.map_or(String::new(), |critical| fill("a placa desliga o computador aos {0}", &[&Unit::Celsius.text(critical)]));
+            out.push((format!("Zona {name}"), *celsius, Unit::Celsius, detail));
+        }
+        let chip = self.chip.flatten().map_or("", |chip| chip.name);
+        for (name, celsius) in &self.board.heats {
+            // Uma entrada sem sensor também marca alguma coisa.
+            let detail = if name.starts_with("Entrada") { fill("{0}; só vale se a placa tiver um sensor ligado aqui", &[chip]) } else { chip.to_string() };
+            out.push((name.clone(), *celsius, Unit::Celsius, detail));
+        }
+        // Um conector que já girou continua na lista mesmo parado: é o que permite
+        // avisar de uma ventoinha que parou.
+        for (connector, rpm) in self.board.fans.iter().filter(|(connector, _)| self.spun.contains(connector)) {
+            out.push((format!("Ventoinha {connector}"), *rpm, Unit::Rpm, chip.to_string()));
+        }
+        for (name, millivolts, known) in &self.board.volts {
+            let detail = if *known { chip.to_string() } else { fill("{0}; como chega ao chip, sem o divisor que a placa usa", &[chip]) };
+            out.push((name.clone(), *millivolts, Unit::Voltage, detail));
+        }
+        out
+    }
+
+    /// Para a ficha da placa-mãe: o nome, o valor e o detalhe de cada um.
+    pub fn board_now(&self) -> Vec<(String, String, String)> {
+        self.readings.iter().map(|(reading, _)| reading).filter(|reading| reading.root == "board").map(|reading| (reading.label.clone(), reading.unit.text(reading.value), reading.detail.clone())).collect()
+    }
+
+    /// Por que não há nada da placa-mãe.
+    fn no_board(&self) -> &'static str {
+        match (windows().nt, self.chip) {
+            (true, _) => "neste Windows, a placa-mãe só responde a um driver",
+            (_, None) => "há como ler o chip da placa: Opções, aba Sensores",
+            _ => "nenhum chip conhecido respondeu",
+        }
     }
 
     pub fn all(&self) -> &[(Reading, Vec<Limit>)] {
@@ -274,29 +549,44 @@ impl Sensors {
 
     pub fn rows(&self) -> Vec<Row> {
         let mut rows = Vec::new();
-        for (key, name) in [("cpu", "Processador"), ("memory", "Memória"), ("battery", "Bateria")] {
-            rows.push(node(key, None, tr(name)));
-            self.group(key, &mut rows);
-        }
-        if !rows.iter().any(|row| row.parent.as_deref() == Some("battery")) {
-            rows.push(line("battery|", Some("battery"), tr("indisponível"), String::new(), String::new()));
-        }
-        // Os discos ficam juntos, cada um com o que é dele.
-        rows.push(node("disk", None, tr("Discos")));
-        if self.disks.is_empty() {
-            rows.push(line("disk|", Some("disk"), format!("SMART: {}", tr("indisponível")), String::new(), String::new()));
-        }
-        for disk in &self.disks {
-            rows.push(node(&disk.key, Some("disk"), disk.name.clone()));
-            let (state, detail) = match (disk.failing.is_empty(), disk.worrying.is_empty()) {
-                (false, _) => ("Falha prevista", fill("no limite: {0}; faça uma cópia do que importa", &[&disk.failing.join(", ")])),
-                (_, false) => ("Atenção", fill("acima de zero: {0}", &[&disk.worrying.join(", ")])),
-                _ => ("Sem alertas", tr("o que o próprio disco declara")),
-            };
-            rows.push(line(&format!("{}|state", disk.key), Some(&disk.key), tr("Estado"), tr(state), detail));
-            self.group(&disk.key, &mut rows);
+        for (root, name) in ROOTS {
+            rows.push(node(root, None, tr(name)));
+            let start = rows.len();
+            self.group(root, &mut rows);
+            if root == "disk" {
+                // Os discos ficam juntos, cada um com o que é dele.
+                self.disks.iter().for_each(|disk| self.disk(disk, &mut rows));
+                if self.disks.is_empty() {
+                    rows.push(line("disk|", Some("disk"), format!("SMART: {}", tr("indisponível")), String::new(), String::new()));
+                }
+            } else {
+                let mut last = root;
+                for (reading, _) in self.readings.iter().filter(|(reading, _)| reading.root == root && reading.group != root) {
+                    if reading.group != last {
+                        last = &reading.group;
+                        rows.push(node(last, Some(root), reading.device.clone()));
+                        self.group(last, &mut rows);
+                    }
+                }
+            }
+            if rows.len() == start {
+                let why = if root == "board" { tr(self.no_board()) } else { String::new() };
+                rows.push(line(&format!("{root}|"), Some(root), tr("indisponível"), String::new(), why));
+            }
         }
         rows
+    }
+
+    fn disk(&self, disk: &Disk, rows: &mut Vec<Row>) {
+        rows.push(node(&disk.key, Some("disk"), disk.name.clone()));
+        let (state, detail) = match (disk.failing.is_empty(), disk.worrying.is_empty()) {
+            _ if !disk.smart => ("indisponível", tr("este disco não responde ao SMART")),
+            (false, _) => ("Falha prevista", fill("no limite: {0}; faça uma cópia do que importa", &[&disk.failing.join(", ")])),
+            (_, false) => ("Atenção", fill("acima de zero: {0}", &[&disk.worrying.join(", ")])),
+            _ => ("Sem alertas", tr("o que o próprio disco declara")),
+        };
+        rows.push(line(&format!("{}|state", disk.key), Some(&disk.key), tr("Estado"), tr(state), detail));
+        self.group(&disk.key, rows);
     }
 
     fn group(&self, group: &str, rows: &mut Vec<Row>) {
@@ -313,6 +603,11 @@ impl Sensors {
     }
 }
 
+/// O nome de um ramo da página.
+pub fn root_name(root: &str) -> String {
+    ROOTS.iter().find(|(key, _)| *key == root).map(|(_, name)| tr(name)).unwrap_or_default()
+}
+
 pub fn limits_text(unit: Unit, limits: &[Limit]) -> String {
     limits.iter().map(|limit| limit.text(unit)).collect::<Vec<_>>().join("; ")
 }
@@ -321,11 +616,27 @@ fn node(key: &str, parent: Option<&str>, name: String) -> Row {
     Row { node: Node::Fixed, ..line(key, parent, name, String::new(), String::new()) }
 }
 
-impl Reading {
-    /// Se é de um dos discos, que vão todos sob "Discos".
-    pub fn of_disk(&self) -> bool {
-        !matches!(self.group.as_str(), "cpu" | "memory" | "battery")
+/// O nome de um sensor da placa-mãe: "Ventoinha 2" e "Zona THM0" se traduzem inteiros.
+fn localized(name: &str) -> String {
+    for whole in ["Ventoinha {0}", "Zona {0}", "Entrada {0}", "Tensão da entrada {0}"] {
+        if let Some(rest) = name.strip_prefix(whole.trim_end_matches("{0}")) {
+            return fill(whole, &[rest]);
+        }
     }
+    tr(name)
+}
+
+/// A velocidade de um enlace: "100 Mbps".
+fn link(bits: u32) -> String {
+    match bits {
+        _ if bits >= 1_000_000_000 => format!("{} Gbps", number(bits / 100_000_000)),
+        _ if bits >= 1_000_000 => format!("{} Mbps", number(bits / 100_000)),
+        _ => format!("{} kbps", number(bits / 100)),
+    }
+}
+
+fn number(value: u32) -> String {
+    limits::number(value as i64)
 }
 
 /// Uma linha sem números: um grupo, um estado ou o que falta.
@@ -340,7 +651,7 @@ mod tests {
 
     #[test]
     fn discos_iguais_se_distinguem() {
-        let disk = |name: &str| Disk { name: name.to_string(), key: String::new(), readings: Vec::new(), failing: Vec::new(), worrying: Vec::new() };
+        let disk = |name: &str| Disk { drive: 0, smart: true, life: None, name: name.to_string(), key: String::new(), readings: Vec::new(), failing: Vec::new(), worrying: Vec::new() };
         let mut disks = [disk("A"), disk("B"), disk("A"), disk("A")];
         tell_apart(&mut disks);
         assert_eq!(disks.iter().map(|d| d.name.as_str()).collect::<Vec<_>>(), ["A", "B", "A (2)", "A (3)"]);
@@ -381,7 +692,7 @@ mod tests {
         let sys = Sys::new();
         let mut sensors = Sensors::new();
         let readings = vec![("Temperatura", 61, Unit::Celsius), ("Temperatura do ar", 70, Unit::Celsius)];
-        sensors.disks = vec![Disk { name: "HD".to_string(), key: "HD 1".to_string(), readings, failing: vec!["Setores realocados".to_string()], worrying: Vec::new() }];
+        sensors.disks = vec![Disk { drive: 200, smart: true, life: None, name: "HD".to_string(), key: "HD 1".to_string(), readings, failing: vec!["Setores realocados".to_string()], worrying: Vec::new() }];
         // A leitura vale por minutos: o disco de mentira continua ali.
         sensors.read_at = Some(unsafe { GetTickCount() });
         let titles = |alerts: Vec<Alert>| alerts.iter().map(|alert| alert.title).collect::<Vec<_>>();
@@ -407,6 +718,46 @@ mod tests {
         let ram = rows.iter().find(|row| row.key == "memory|RAM usada").unwrap();
         assert!(ram.cells[4].text.contains("90 MB") && ram.cells[4].text.contains("200 MB"), "{}", ram.cells[4].text);
         assert!(ram.cells[5].text.starts_with("fora do limite"));
+    }
+
+    /// Tudo o que se mede, com valores inventados: chaves únicas, ramos em ordem e o
+    /// que cada unidade mostra.
+    #[test]
+    fn todas_as_medidas() {
+        let mut sys = Sys::new();
+        let card = |mac: &str| crate::sys::Adapter { name: "Placa".to_string(), mac: mac.to_string(), up: true, speed: 100_000_000, down_rate: 1_250_000, ..Default::default() };
+        (sys.adapters, sys.lists_adapters, sys.net) = (vec![card("AA"), card("BB")], true, Some((2_500_000, 0)));
+        (sys.disk, sys.parts, sys.faults) = (Some((3 << 20, 0)), Some([100, 20, 5]), Some(1234));
+        let mut sensors = Sensors::new();
+        let mut data = vec![0u8; 512];
+        data[2..14].copy_from_slice(&[177, 0, 0, 87, 87, 0, 0, 0, 0, 0, 0, 0]);
+        sensors.disks = vec![Disk { drive: 200, smart: true, name: "HD".to_string(), key: "HD 1".to_string(), readings: vec![("Temperatura", 40, Unit::Celsius)], life: life(&data), failing: Vec::new(), worrying: Vec::new() }];
+        let before = Load { tick: 1000, at: 10_000_000, idle: 5_000_000, ..Default::default() };
+        let after = Load { tick: 2000, at: 20_000_000, idle: 12_500_000, read: 4 << 20, count: [50, 0], time: [2_500_000, 0], queue: 2, ..Default::default() };
+        sensors.loads = vec![(200, after, Some(after.since(&before)))];
+        sensors.inner = vec![vec![("Tensão", 12_140, Unit::Voltage, String::new())], vec![("Taxa de carga ou descarga", 22_250, Unit::Power, String::new())]];
+        sensors.zones = vec![("THM0".to_string(), 55, Some(100))];
+        sensors.board = board::Measures { heats: vec![("Entrada 2".to_string(), 45)], fans: vec![(1, 0), (2, 0)], volts: vec![("Tensão da entrada 2".to_string(), 3296, false)] };
+        sensors.spun = vec![1];
+        let list = sensors.measure(&sys, true);
+        let shown = |key: &str| list.iter().find(|r| r.key == key).map(|r| r.unit.text(r.value).replace(&region(0xE, ","), "_").replace(&region(0xF, "."), "'")).unwrap_or_default();
+        assert_eq!([shown("HD 1|Carga"), shown("HD 1|Leitura"), shown("HD 1|Tempo por leitura"), shown("HD 1|Leituras por segundo"), shown("HD 1|Vida restante")], ["25_0 %", "4_0 MB/s", "5_0 ms", "50", "87 %"]);
+        assert_eq!([shown("net:Placa (AA)|Recebendo"), shown("net:Placa (BB)|Uso da placa"), shown("net|Recebendo")], ["10_0 Mbps", "10_0 %", "20_0 Mbps"]);
+        assert_eq!([shown("battery1|Tensão"), shown("battery2|Taxa de carga ou descarga")], ["12_140 V", "22_2 W"]);
+        assert_eq!([shown("board|Zona THM0"), shown("board|Entrada 2"), shown("board|Ventoinha 1"), shown("board|Tensão da entrada 2"), shown("board|Ventoinha 2")], ["55 °C", "45 °C", "Parada", "3_296 V", ""]);
+        assert_eq!([shown("cpu|Tempo privilegiado"), shown("memory|Páginas buscadas por segundo")], ["10_0 %", "1'234"]);
+        let mut roots: Vec<&str> = list.iter().map(|r| r.root).collect();
+        roots.dedup();
+        assert_eq!(roots, ["cpu", "memory", "board", "battery", "disk", "net"]);
+        for reading in &list {
+            assert_eq!(list.iter().filter(|other| other.key == reading.key).count(), 1, "{}", reading.key);
+        }
+        sensors.readings = list.into_iter().map(|reading| (reading, Vec::new())).collect();
+        let rows = sensors.rows();
+        for row in &rows {
+            assert_eq!(rows.iter().filter(|other| other.key == row.key).count(), 1, "{}", row.key);
+            assert!(row.parent.as_ref().is_none_or(|parent| rows.iter().any(|other| other.key == *parent)), "{}", row.key);
+        }
     }
 
     #[test]

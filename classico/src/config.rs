@@ -69,6 +69,11 @@ impl Config {
         }
     }
 
+    /// As chaves que começam assim.
+    pub fn names(&self, start: &str) -> Vec<String> {
+        self.entries.iter().filter(|(k, _)| k.starts_with(start)).map(|(k, _)| k.clone()).collect()
+    }
+
     pub fn remove(&mut self, key: &str) {
         self.entries.retain(|(k, _)| k != key);
     }

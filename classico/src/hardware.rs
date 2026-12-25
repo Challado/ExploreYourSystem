@@ -42,7 +42,7 @@ const MODULES: &str = "Pentes";
 /// As partes e os assuntos de cada uma, na ordem em que aparecem.
 const PARTS: [(&str, &[&str]); 3] = [
     (PROCESSOR, &[NOW, IDENTITY, CORES, FEATURES, INSTRUCTIONS]),
-    (BOARD, &[PLATE, BIOS, SLOTS, SOLDERED, PORTS, PCI]),
+    (BOARD, &[NOW, PLATE, BIOS, SLOTS, SOLDERED, PORTS, PCI]),
     (MEMORY, &[NOW, SUMMARY, MODULES]),
 ];
 
@@ -53,7 +53,47 @@ pub struct Hardware {
     /// O que não muda, por parte.
     sheet: Option<Sheet>,
     /// O contador de ciclos do processador e o relógio, na última leitura.
-    clock: Option<(u64, u64)>,
+    clock: Clock,
+}
+
+/// A frequência de agora, entre uma leitura e a seguinte.
+#[derive(Default)]
+pub struct Clock {
+    before: Option<(u64, u64)>,
+    /// O processador conta os ciclos? Pergunta-se uma vez.
+    counts: Option<bool>,
+    last: Option<u32>,
+}
+
+impl Clock {
+    /// Em MHz, com o que se sabe dela. No 2000 e no XP o Windows diz a escolhida pela
+    /// economia de energia; nos outros, contam-se os ciclos.
+    pub fn read(&mut self) -> Option<(u32, String)> {
+        let mut info = [0u32; 6 * 32];
+        // `ProcessorInformation`: número, a maior, a de agora, o limite e os repousos.
+        if unsafe { CallNtPowerInformation(11, 0, 0, info.as_mut_ptr(), core::mem::size_of_val(&info) as u32) } == 0
+            && let Some(found) = chosen(&info)
+        {
+            return Some(found);
+        }
+        if !*self.counts.get_or_insert_with(|| has_cpuid() && chip::read(&cpuid).counts_cycles) {
+            return None;
+        }
+        let now = clock()?;
+        let mut per_second = 0;
+        unsafe { QueryPerformanceFrequency(&mut per_second) };
+        match self.before.map(|before| frequency(before, now, per_second)) {
+            // Cedo demais: vale a última, e o intervalo continua.
+            Some(None) if self.before.is_some_and(|before| now.0 > before.0 && now.1 > before.1) => {}
+            found => (self.before, self.last) = (Some(now), found.flatten()),
+        }
+        self.last.map(|found| (found, tr("contando os ciclos do processador")))
+    }
+}
+
+fn chosen(info: &[u32]) -> Option<(u32, String)> {
+    let (top, now, limit) = (info[1], info[2], info[3]);
+    (now > 0 && top >= now).then(|| (now, if limit > 0 && limit < top { fill("de {0}; o Windows a limita a {1}", &[&mhz(top), &mhz(limit)]) } else { fill("de {0}", &[&mhz(top)]) }))
 }
 
 #[derive(Default)]
@@ -63,7 +103,6 @@ struct Sheet {
     modules: Vec<(String, Vec<Line>)>,
     /// O clock do barramento, em MHz.
     bus: u32,
-    counts_cycles: bool,
     /// O que os pentes somam, em KB.
     installed: u32,
 }
@@ -650,7 +689,7 @@ fn module_lines(m: &smbios::Module) -> Vec<Line> {
 fn gather(logical: u32) -> Sheet {
     let cpu = if has_cpuid() { chip::read(&cpuid) } else { chip::Cpu::default() };
     let (version, items) = read_smbios();
-    let mut sheet = Sheet { counts_cycles: cpu.counts_cycles, ..Default::default() };
+    let mut sheet = Sheet::default();
     sheet.lines.extend(processor_lines(&cpu, &items, logical).into_iter().map(|l| (PROCESSOR, l)));
     sheet.lines.extend(board_lines(&version, &items, &pci_devices()).into_iter().map(|l| (BOARD, l)));
     let (summary, modules) = memory_lines(&items);
@@ -672,6 +711,8 @@ pub struct Load<'a> {
     pub used: u32,
     pub total: u32,
     pub logical: u32,
+    /// O que os sensores da placa-mãe dizem agora: nome, valor e detalhe.
+    pub board: &'a [(String, String, String)],
 }
 
 impl Hardware {
@@ -685,16 +726,15 @@ impl Hardware {
         if let Some(cpu) = load.cpu {
             now.push((PROCESSOR, line(NOW, "Uso", percent(cpu), "")));
         }
-        if let Some(clock) = sheet.counts_cycles.then(clock).flatten() {
-            let mut per_second = 0;
-            unsafe { QueryPerformanceFrequency(&mut per_second) };
-            if let Some(found) = self.clock.and_then(|before| frequency(before, clock, per_second)) {
-                now.push((PROCESSOR, line(NOW, "Frequência", mhz(found), tr("contando os ciclos do processador"))));
-                if sheet.bus > 0 {
-                    now.push((PROCESSOR, line(NOW, "Multiplicador", times(found, sheet.bus), fill("sobre o barramento de {0}", &[&mhz(sheet.bus)]))));
-                }
+        if let Some((found, detail)) = self.clock.read() {
+            now.push((PROCESSOR, line(NOW, "Frequência", mhz(found), detail)));
+            if sheet.bus > 0 {
+                now.push((PROCESSOR, line(NOW, "Multiplicador", times(found, sheet.bus), fill("sobre o barramento de {0}", &[&mhz(sheet.bus)]))));
             }
-            self.clock = Some(clock);
+        }
+        // As temperaturas, ventoinhas e tensões, como na página Sensores.
+        for (label, value, detail) in load.board {
+            now.push((BOARD, (NOW, label.clone(), value.clone(), detail.clone())));
         }
         // O esquema escolhido no Painel de Controle, da conta que está usando.
         let schemes = "Control Panel\\PowerCfg";
@@ -769,6 +809,9 @@ mod tests {
         assert_eq!(frequency((0, 0), (450_000_000, 1_193_182), 1_193_182), Some(450));
         assert_eq!(frequency((0, 0), (450_000_000, 1000), 1_193_182), None, "cedo demais");
         assert_eq!(frequency((9, 9), (8, 8), 1_193_182), None, "o contador voltou");
+        assert_eq!(chosen(&[0, 1600, 600, 1600, 1, 1]), Some((600, format!("de {}", mhz(1600)))));
+        assert_eq!(chosen(&[0, 1600, 600, 800, 1, 1]).map(|found| found.1), Some(format!("de {}; o Windows a limita a 800 MHz", mhz(1600))));
+        assert_eq!(chosen(&[0; 6]), None);
         assert_eq!((times(450, 100), times(733, 133)), (format!("× {}", tenths(45)), format!("× {}", tenths(55))));
         assert_eq!((whole(512 << 10), whole(3 << 29), whole(1 << 30)), ("512 KB".into(), format!("{} MB", thousands(1536)), "1 GB".into()));
         assert_eq!((day_first("03/25/1999"), day_first("25.03.99")), ("25/03/1999".into(), "25.03.99".into()));

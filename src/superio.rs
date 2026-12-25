@@ -1,12 +1,17 @@
-//! O chip de sensores da placa-mãe ("Super I/O"): ventoinhas, tensões e
-//! temperaturas, nos Nuvoton (NCT6779 em diante) e ITE (IT8721 em diante) das
-//! placas de desktop. Os registradores são os dos manuais dos chips.
+//! O chip de sensores da placa-mãe ("Super I/O"): ventoinhas, a força mandada a
+//! elas, tensões, temperaturas e o aviso de gabinete aberto. Dos Winbond e ITE de
+//! 2000 aos de hoje; o que muda de uma marca para outra está em `superio/`. Os
+//! registradores são os dos manuais dos chips.
 //!
 //! Só lê. Escreve apenas o que a leitura exige: a sequência que abre o modo de
 //! configuração, a escolha do registrador e do banco e, nos Nuvoton que o
 //! travam, o bit que libera a janela de leitura. Nada de rotação de ventoinha
 //! nem de limites. Fala com as portas por `Ports`, para os testes simularem o
 //! chip.
+
+mod banked;
+mod controller;
+mod fintek;
 
 /// As portas do chip. `None` = o driver recusou.
 pub trait Ports {
@@ -19,18 +24,41 @@ pub trait Ports {
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Family {
-    /// Quantas ventoinhas o modelo mede.
-    Nuvoton { fans: usize },
-    Ite {
-        /// Milivolts de cada passo do conversor.
-        step: f32,
-        /// Até quantas ventoinhas.
-        fans: usize,
-        /// Tem a entrada interna de 3,3 V analógicos (a décima)?
-        analog: bool,
-        /// Entrar ou sair do modo de configuração trava alguns modelos.
-        stay: bool,
-    },
+    /// Registradores em bancos (Nuvoton e Winbond), e quantos conectores ele mede.
+    Banked(&'static banked::Layout, usize),
+    /// Um controlador próprio, lido por páginas.
+    Controller,
+    Fintek(fintek::Model),
+    Ite(Ite),
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+struct Ite {
+    /// Milivolts de cada passo do conversor.
+    step: f32,
+    /// Até quantas ventoinhas.
+    fans: usize,
+    /// Quantas temperaturas (três, quatro ou seis).
+    temperatures: u8,
+    /// Tem a entrada interna de 3,3 V analógicos (a décima)?
+    analog: bool,
+    /// Entrar ou sair do modo de configuração trava alguns modelos.
+    stay: bool,
+    age: Age,
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Age {
+    /// Conta as voltas em 8 bits, com divisor.
+    First,
+    /// Conta em 16 bits se a placa pedir; a força em 7 bits.
+    Second,
+    /// Idem, já com a força em 8 bits e à parte.
+    Third,
+    /// Só em 16 bits.
+    Now,
+    /// Idem, com a sexta ventoinha noutro lugar.
+    Other,
 }
 
 /// Um chip achado, pronto para ler.
@@ -47,47 +75,101 @@ pub struct Chip {
 pub struct Measures {
     /// (conector, RPM); 0 = nada gira ali.
     pub fans: Vec<(usize, f32)>,
+    /// (conector, por cento): a força que o chip manda.
+    pub duty: Vec<(usize, f32)>,
     /// (nome, volts, é uma linha conhecida e não uma entrada qualquer).
     pub volts: Vec<(String, f32, bool)>,
     pub temperatures: Vec<(String, f32)>,
+    /// O aviso de que abriram o gabinete, nos que o têm.
+    pub open: Option<bool>,
 }
 
+/// O nome, a família e se o chip trava a janela de leitura.
 fn nuvoton(id: u16) -> Option<(&'static str, Family, bool)> {
-    let (name, fans, locks) = match id & 0xFFF8 {
-        0xC560 => ("Nuvoton NCT6779D", 5, false),
-        0xC800 => ("Nuvoton NCT6791D", 6, true),
-        0xC910 => ("Nuvoton NCT6792D", 6, true),
-        0xD120 => ("Nuvoton NCT6793D", 6, true),
-        0xD350 => ("Nuvoton NCT6795D", 6, true),
-        0xD420 => ("Nuvoton NCT6796D", 7, true),
-        0xD450 => ("Nuvoton NCT6797D", 7, true),
-        0xD428 => ("Nuvoton NCT6798D", 7, true),
-        0xD800 => ("Nuvoton NCT6799D", 7, true),
-        _ => return None,
+    use banked::*;
+    let (name, layout, fans, locks) = match id & 0xFFF8 {
+        0x8850 => ("Winbond W83627EHF", &EHF, 5, false),
+        0x8860 => ("Winbond W83627EHG", &EHF, 5, false),
+        0xA020 => ("Winbond W83627DHG", &EHF, 5, false),
+        0xA230 => ("Winbond W83627UHG", &UHG, 2, false),
+        0xA510 => ("Winbond W83667HG", &EHF, 5, false),
+        0xB070 => ("Winbond W83627DHG-P", &EHF, 5, false),
+        0xB350 => ("Winbond W83667HG-B", &EHF, 5, false),
+        0xB470 => ("Nuvoton NCT6775F", &NCT6775, 4, false),
+        0xC330 => ("Nuvoton NCT6776F", &NCT6776, 5, false),
+        0xC450 => ("Nuvoton NCT6106D", &NCT6106, 3, false),
+        0xD280 if id & 7 < 3 => ("Nuvoton NCT6116D", &NCT6116, 5, false),
+        0xD280 => ("Nuvoton NCT6126D", &NCT6126, 5, false),
+        0xD2A0 => ("Nuvoton NCT6122D", &NCT6116, 5, false),
+        0xD290 | 0xD2B0 => ("Nuvoton NCT5525D", &NCT5525, 5, false),
+        0xC560 => ("Nuvoton NCT6779D", &NCT6779, 5, false),
+        0xC800 => ("Nuvoton NCT6791D", &NCT6779, 6, true),
+        0xC910 => ("Nuvoton NCT6792D", &NCT6779, 6, true),
+        0xD120 => ("Nuvoton NCT6793D", &NCT6779, 6, true),
+        0xD350 => ("Nuvoton NCT6795D", &NCT6779, 6, true),
+        0xD420 => ("Nuvoton NCT6796D", &NCT6779, 7, true),
+        0xD450 => ("Nuvoton NCT6797D", &NCT6779, 7, true),
+        0xD428 => ("Nuvoton NCT6798D", &NCT6798, 7, true),
+        0xD800 => ("Nuvoton NCT6799D", &NCT6799, 7, true),
+        0xC730 => return Some(("Nuvoton NCT6683D", Family::Controller, false)),
+        0xD440 => return Some(("Nuvoton NCT6686D", Family::Controller, false)),
+        0xD590 => return Some(("Nuvoton NCT6687D", Family::Controller, false)),
+        // Os mais velhos só dizem o modelo no primeiro byte.
+        _ => match id >> 8 {
+            0x52 => ("Winbond W83627HF", &HF, 3, false),
+            0x60 => ("Winbond W83697HF", &THF, 2, false),
+            0x70 => ("Winbond W83637HF", &THF, 3, false),
+            0x82 => ("Winbond W83627THF", &THF, 3, false),
+            0x85 => ("Winbond W83687THF", &THF, 3, false),
+            _ => return None,
+        },
     };
-    Some((name, Family::Nuvoton { fans }, locks))
+    Some((name, Family::Banked(layout, fans), locks))
 }
 
 fn ite(id: u16) -> Option<(&'static str, Family)> {
-    let chip = |name, step, fans, analog, stay| Some((name, Family::Ite { step, fans, analog, stay }));
+    use Age::*;
+    let chip = |name, age, step, fans, temperatures, analog| {
+        let stay = matches!(id, 0x8695 | 0x8733 | 0x8790);
+        Some((name, Family::Ite(Ite { step, fans, temperatures, analog, stay, age })))
+    };
     match id {
-        0x8603 | 0x8623 => chip("ITE IT8603E", 12.0, 3, true, false),
-        0x8607 => chip("ITE IT8607E", 12.0, 3, true, false),
-        0x8613 => chip("ITE IT8613E", 11.0, 5, true, false),
-        0x8620 => chip("ITE IT8620E", 12.0, 6, false, false),
-        0x8622 => chip("ITE IT8622E", 12.0, 5, true, false),
-        0x8628 => chip("ITE IT8628E", 12.0, 6, false, false),
-        0x8686 => chip("ITE IT8686E", 12.0, 6, true, false),
-        0x8689 => chip("ITE IT8689E", 12.0, 6, true, false),
-        0x8695 => chip("ITE IT87952E", 10.9, 3, false, true),
-        0x8721 => chip("ITE IT8721F", 12.0, 5, false, false),
-        0x8728 => chip("ITE IT8728F", 12.0, 5, false, false),
-        0x8732 => chip("ITE IT8732F", 10.9, 4, false, false),
-        0x8733 => chip("ITE IT8792E", 10.9, 3, false, true),
-        0x8771 => chip("ITE IT8771E", 12.0, 3, false, false),
-        0x8772 => chip("ITE IT8772E", 12.0, 3, false, false),
-        0x8786 => chip("ITE IT8786E", 12.0, 3, false, false),
-        0x8790 => chip("ITE IT8790E", 12.0, 3, false, true),
+        0x8705 => chip("ITE IT8705F", First, 16.0, 3, 3, false),
+        0x8712 => chip("ITE IT8712F", First, 16.0, 3, 3, false),
+        0x8716 => chip("ITE IT8716F", Second, 16.0, 5, 3, false),
+        0x8718 => chip("ITE IT8718F", Second, 16.0, 5, 3, false),
+        0x8720 => chip("ITE IT8720F", Second, 16.0, 5, 3, false),
+        0x8726 => chip("ITE IT8726F", Second, 16.0, 5, 3, false),
+        0x8781 => chip("ITE IT8781F", Second, 16.0, 3, 3, false),
+        0x8782 => chip("ITE IT8782F", Second, 16.0, 3, 3, false),
+        0x8783 => chip("ITE IT8783E/F", Second, 16.0, 3, 3, false),
+        0x8603 | 0x8623 => chip("ITE IT8603E", Now, 12.0, 3, 3, true),
+        0x8606 => chip("ITE IT8606E", Now, 12.0, 3, 3, true),
+        0x8607 => chip("ITE IT8607E", Now, 12.0, 3, 3, true),
+        0x8613 => chip("ITE IT8613E", Now, 11.0, 5, 3, true),
+        0x8620 => chip("ITE IT8620E", Now, 12.0, 6, 6, false),
+        0x8622 => chip("ITE IT8622E", Now, 12.0, 5, 4, true),
+        0x8625 => chip("ITE IT8625E", Other, 11.0, 6, 3, true),
+        0x8628 => chip("ITE IT8628E", Now, 12.0, 6, 6, true),
+        0x8655 => chip("ITE IT8655E", Other, 10.9, 3, 6, true),
+        0x8665 => chip("ITE IT8665E", Other, 10.9, 6, 6, true),
+        0x8686 => chip("ITE IT8686E", Now, 12.0, 6, 6, true),
+        0x8688 => chip("ITE IT8688E", Now, 12.0, 6, 6, true),
+        0x8689 => chip("ITE IT8689E", Now, 12.0, 6, 6, true),
+        0x8695 => chip("ITE IT87952E", Now, 11.0, 3, 3, false),
+        0x8696 => chip("ITE IT8696E", Now, 12.0, 6, 6, true),
+        0x8698 => chip("ITE IT8698E", Now, 12.0, 6, 6, true),
+        0x8721 => chip("ITE IT8721F", Third, 12.0, 5, 3, false),
+        0x8728 => chip("ITE IT8728F", Now, 12.0, 5, 3, false),
+        0x8732 => chip("ITE IT8732F", Now, 10.9, 4, 3, false),
+        0x8733 => chip("ITE IT8792E", Now, 11.0, 3, 3, false),
+        0x8736 => chip("ITE IT8736F", Now, 10.9, 4, 3, false),
+        0x8738 => chip("ITE IT8738E", Now, 10.9, 3, 3, true),
+        0x8771 => chip("ITE IT8771E", Now, 12.0, 3, 3, false),
+        0x8772 => chip("ITE IT8772E", Now, 12.0, 3, 3, false),
+        0x8785 => chip("ITE IT8785E", Now, 12.0, 3, 3, false),
+        0x8786 => chip("ITE IT8786E", Now, 12.0, 3, 3, false),
+        0x8790 => chip("ITE IT8790E", Now, 10.9, 3, 3, false),
         _ => None,
     }
 }
@@ -114,6 +196,9 @@ const DEVICE: u8 = 0x07;
 const CHIP_ID: u8 = 0x20;
 const ACTIVE: u8 = 0x30;
 const BASE: u8 = 0x60;
+/// A ficha que a Fintek põe em todos os chips dela.
+const VENDOR: u8 = 0x23;
+const FINTEK: u16 = 0x1934;
 
 impl Chip {
     /// Procura um chip conhecido na porta de configuração (0x2E ou 0x4E).
@@ -125,21 +210,17 @@ impl Chip {
             return Self::open_ite(ports, config, found);
         }
         // Outro programa deixou o chip aberto: lê e o deixa como estava.
-        if let Some((name, family, locks)) = nuvoton(id) {
-            return Self::open(ports, config, name, family, 0x0B, locks);
-        }
-        // Fechado (ou ausente) ele responde 0xFFFF. Qualquer outra coisa é um
-        // chip desconhecido, já aberto: não se mexe nele.
         if id != 0xFFFF {
-            return None;
+            return Self::known(ports, config, id);
         }
+        // Fechado (ou ausente) ele responde 0xFFFF.
         type_all(ports, config, &[0x87, 0x87])?;
-        if let Some((name, family, locks)) = word(ports, config, CHIP_ID).and_then(nuvoton) {
-            let chip = Self::open(ports, config, name, family, 0x0B, locks);
-            ports.write(config, 0xAA)?;
+        let id = word(ports, config, CHIP_ID)?;
+        let chip = Self::known(ports, config, id);
+        ports.write(config, 0xAA)?;
+        if chip.is_some() {
             return chip;
         }
-        ports.write(config, 0xAA)?;
         type_all(ports, config, &[0x87, 0x01, 0x55, if config == 0x4E { 0xAA } else { 0x55 }])?;
         let found = word(ports, config, CHIP_ID).and_then(ite);
         match found {
@@ -151,9 +232,23 @@ impl Chip {
         }
     }
 
+    /// Com o chip aberto: um dos Nuvoton, Winbond ou Fintek? Desconhecido, não se
+    /// mexe nele.
+    fn known(ports: &mut impl Ports, config: u16, id: u16) -> Option<Self> {
+        if let Some((name, model)) = fintek::model(id) {
+            if word(ports, config, VENDOR)? != FINTEK {
+                return None;
+            }
+            let device = if matches!(id, 0x0507 | 0x0903) { 0x02 } else { 0x04 };
+            return Self::open(ports, config, name, Family::Fintek(model), device, false);
+        }
+        let (name, family, locks) = nuvoton(id)?;
+        Self::open(ports, config, name, family, 0x0B, locks)
+    }
+
     fn open_ite(ports: &mut impl Ports, config: u16, (name, family): (&'static str, Family)) -> Option<Self> {
         let chip = Self::open(ports, config, name, family, 0x04, false);
-        if !matches!(family, Family::Ite { stay: true, .. }) {
+        if !matches!(family, Family::Ite(Ite { stay: true, .. })) {
             set(ports, config, 0x02, 0x02)?;
         }
         chip
@@ -179,81 +274,84 @@ impl Chip {
     /// por exemplo) e precisa ser procurado de novo.
     pub fn measure(&self, ports: &mut impl Ports) -> Option<Measures> {
         match self.family {
-            Family::Nuvoton { fans } => self.measure_nuvoton(ports, fans),
-            Family::Ite { step, fans, analog, .. } => self.measure_ite(ports, step, fans, analog),
+            Family::Banked(layout, fans) => banked::measure(ports, self.index, layout, fans),
+            Family::Controller => controller::measure(ports, self.index - 5),
+            Family::Fintek(model) => fintek::measure(ports, self.index, model),
+            Family::Ite(model) => self.measure_ite(ports, model),
         }
     }
 
-    fn measure_nuvoton(&self, ports: &mut impl Ports, fans: usize) -> Option<Measures> {
-        const FANS: [u8; 7] = [0xC0, 0xC2, 0xC4, 0xC6, 0xC8, 0xCA, 0xCE];
-        const LINES: [&str; 15] = ["Núcleo do processador (Vcore)", "", "AVCC", "3VCC", "", "", "", "3VSB", "Bateria da placa (VBAT)", "VTT", "", "", "", "", ""];
-        const PLACES: [&str; 6] = ["Placa-mãe", "Processador (soquete)", "Entrada auxiliar 1", "Entrada auxiliar 2", "Entrada auxiliar 3", "Entrada auxiliar 4"];
-        // Tudo o que se lê fica no banco 4.
-        set(ports, self.index, 0x4E, 0x04)?;
-        let mut raw = [0u8; 15];
-        for (i, value) in raw.iter_mut().enumerate() {
-            *value = get(ports, self.index, 0x80 + i as u8)?;
-        }
-        if silent(&raw) {
-            return None;
-        }
-        let mut out = Measures::default();
-        for (i, (value, line)) in raw.iter().zip(LINES).enumerate() {
-            // As linhas de 3,3 V passam por um divisor dentro do chip.
-            let step = if matches!(i, 2 | 3 | 7 | 8) { 16.0 } else { 8.0 };
-            out.volts.push(voltage(i, line, *value as f32 * step / 1000.0));
-        }
-        for (i, register) in FANS.iter().take(fans).enumerate() {
-            let rpm = word(ports, self.index, *register)?;
-            out.fans.push((i + 1, if rpm == u16::MAX { 0.0 } else { rpm as f32 }));
-        }
-        for (i, place) in PLACES.iter().enumerate() {
-            out.temperatures.extend(temperature(place, get(ports, self.index, 0x90 + i as u8)?));
-        }
-        Some(out)
-    }
-
-    fn measure_ite(&self, ports: &mut impl Ports, step: f32, fans: usize, analog: bool) -> Option<Measures> {
+    fn measure_ite(&self, ports: &mut impl Ports, model: Ite) -> Option<Measures> {
         const VOLTS: [u8; 10] = [0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x2F];
         const FANS: [(u8, u8); 6] = [(0x0D, 0x18), (0x0E, 0x19), (0x0F, 0x1A), (0x80, 0x81), (0x82, 0x83), (0x4C, 0x4D)];
-        const PLACES: [&str; 3] = ["Entrada 1", "Entrada 2", "Entrada 3"];
+        const DUTY: [u8; 6] = [0x63, 0x6B, 0x73, 0x7B, 0xA3, 0xAB];
         let mut raw = Vec::new();
-        for register in VOLTS.iter().take(if analog { 10 } else { 9 }) {
+        for register in VOLTS.iter().take(if model.analog { 10 } else { 9 }) {
             raw.push(get(ports, self.index, *register)?);
         }
         if silent(&raw) {
             return None;
         }
         let mut out = Measures::default();
+        // Nos primeiros, a oitava entrada é um pino como os outros.
+        let old = matches!(model.age, Age::First | Age::Second);
         for (i, value) in raw.iter().enumerate() {
-            let line = match i {
-                7 => "3VSB",
-                8 => "Bateria da placa (VBAT)",
-                9 => "AVCC",
-                _ => "",
+            let (line, scale) = match i {
+                7 if !old => ("3VSB", 2.0),
+                8 => ("Bateria da placa (VBAT)", if old { 1.0 } else { 2.0 }),
+                9 => ("AVCC", 2.0),
+                _ => ("", 1.0),
             };
-            let scale = if line.is_empty() { 1.0 } else { 2.0 };
-            out.volts.push(voltage(i, line, *value as f32 * step * scale / 1000.0));
+            out.volts.push(voltage(i, line, *value as f32 * model.step * scale / 1000.0));
         }
-        let (main, extra) = (get(ports, self.index, 0x13)?, get(ports, self.index, 0x0C)?);
-        // O primeiro da família ainda podia contar em 8 bits, noutra escala.
-        let narrow = self.name.ends_with("IT8721F");
-        for (i, (low, high)) in FANS.iter().take(fans).enumerate() {
+        let main = get(ports, self.index, 0x13)?;
+        // Nos primeiros este registrador é outro: eles só têm as três de sempre.
+        let extra = if model.age == Age::First { 0 } else { get(ports, self.index, 0x0C)? };
+        let dividers = if matches!(model.age, Age::First | Age::Other) { get(ports, self.index, 0x0B)? } else { 0 };
+        for (i, (low, high)) in FANS.iter().take(model.fans).enumerate() {
+            // A placa pode ter deixado a contagem em 8 bits, noutra escala.
+            let narrow = i < 3 && matches!(model.age, Age::Second | Age::Third) && extra & (1 << i) == 0;
             let on = match i {
-                0..=2 => main & (0x10 << i) != 0 && !(narrow && extra & (1 << i) == 0),
+                0..=2 => main & (0x10 << i) != 0 && !narrow,
                 3 => extra & 0x10 != 0,
                 4 => extra & 0x20 != 0,
+                _ if model.age == Age::Other => dividers & 0x08 != 0,
                 _ => extra & 0x04 != 0,
             };
-            if on {
-                let count = u16::from_be_bytes([get(ports, self.index, *high)?, get(ports, self.index, *low)?]);
-                // O chip conta o tempo de uma volta, e não as voltas.
-                out.fans.push((i + 1, if count == 0 || count == u16::MAX { 0.0 } else { (1_350_000 / (count as u32 * 2)) as f32 }));
+            if !on {
+                continue;
+            }
+            let (low, high) = if i == 5 && model.age == Age::Other { (0x93, 0x94) } else { (*low, *high) };
+            let low = get(ports, self.index, low)?;
+            // O chip conta o tempo de uma volta, e não as voltas.
+            let rpm = if model.age == Age::First {
+                let divider = [dividers & 7, dividers >> 3 & 7, if dividers & 0x40 != 0 { 3 } else { 1 }][i];
+                if matches!(low, 0 | 0xFF) { 0 } else { 1_350_000 / ((low as u32) << divider) }
+            } else {
+                match u16::from_be_bytes([get(ports, self.index, high)?, low]) {
+                    0 | u16::MAX => 0,
+                    count => 1_350_000 / (count as u32 * 2),
+                }
+            };
+            out.fans.push((i + 1, rpm as f32));
+            if old {
+                // No automático o próprio chip decide, e não conta a ninguém.
+                let control = if i < 3 { get(ports, self.index, 0x15 + i as u8)? } else { 0x80 };
+                if control & 0x80 == 0 {
+                    out.duty.push((i + 1, (control & 0x7F) as f32 / 1.27));
+                }
+            } else {
+                out.duty.push((i + 1, get(ports, self.index, DUTY[i])? as f32 / 2.55));
             }
         }
-        for (i, place) in PLACES.iter().enumerate() {
-            out.temperatures.extend(temperature(place, get(ports, self.index, 0x29 + i as u8)?));
+        // Da quarta em diante, só vale nestes se a placa a ligou.
+        let on = if model.temperatures == 6 && model.age != Age::Other { get(ports, self.index, 0x77)? } else { 0xFF };
+        for i in 0..model.temperatures {
+            if i < 3 || on >> (2 * (i - 3)) & 3 >= 2 {
+                out.temperatures.extend(temperature(&format!("Entrada {}", i + 1), get(ports, self.index, 0x29 + i)?));
+            }
         }
+        out.open = Some(get(ports, self.index, 0x01)? & 0x10 != 0);
         Some(out)
     }
 }
@@ -350,6 +448,7 @@ mod tests {
         }
         chip.sensors.extend([((4, 0x83), 206), ((4, 0xC0), 0x04), ((4, 0xC1), 0xB0), ((4, 0xC2), 0), ((4, 0xC3), 0)]);
         chip.sensors.extend([((4, 0x90), 34), ((4, 0x91), 41), ((4, 0x92), 0x80), ((4, 0x93), 127)]);
+        chip.sensors.extend([((4, 0x01), 52), ((4, 0x06), 44), ((4, 0x09), 0x3D), ((4, 0x0A), 0x20), ((0, 0x01), 153), ((4, 0x5A), 0x10)]);
         chip
     }
 
@@ -367,10 +466,19 @@ mod tests {
         assert_eq!(measures.fans.len(), 7);
         assert_eq!(measures.volts[0], ("Núcleo do processador (Vcore)".into(), 0.8, true));
         assert_eq!(measures.volts[1], ("Entrada 1".into(), 0.8, false));
+        // A nona, a décima e a décima primeira passam por um divisor de dentro.
+        assert_eq!((measures.volts[9].1, measures.volts[10].1, measures.volts[12].1), (1.6, 1.6, 0.8));
+        assert_eq!((measures.duty[0], measures.duty[6], measures.open), ((1, 60.0), (7, 100.0), Some(true)));
         assert!((measures.volts[3].1 - 3.296).abs() < 0.001);
-        assert_eq!(measures.temperatures, [("Placa-mãe".into(), 34.0), ("Processador (soquete)".into(), 41.0)]);
+        assert_eq!(measures.temperatures, [
+            ("Placa-mãe".into(), 34.0),
+            ("Processador (soquete)".into(), 41.0),
+            ("Chipset (informado ao chip)".into(), 52.0),
+            ("Memória, encaixe 2".into(), 44.0),
+            ("Processador (medida dele mesmo)".into(), 61.125),
+        ]);
         // Ao ler, o único dado gravado é a escolha do banco.
-        assert_eq!(ports.written.iter().filter(|(port, _)| *port == 0x296).collect::<Vec<_>>(), [&(0x296, 4)]);
+        assert_eq!(ports.written.iter().filter(|(port, _)| *port == 0x296).map(|(_, value)| *value).collect::<Vec<_>>(), [4, 0, 0xA, 0xB, 4]);
     }
 
     #[test]
@@ -382,6 +490,7 @@ mod tests {
         }
         ports.sensors.extend([((0, 0x13), 0x30), ((0, 0x0C), 0x10), ((0, 0x0D), 0xA3), ((0, 0x18), 0x02), ((0, 0x0E), 0xFF), ((0, 0x19), 0xFF)]);
         ports.sensors.extend([((0, 0x80), 0x51), ((0, 0x81), 0x01), ((0, 0x29), 38), ((0, 0x2A), 0x80), ((0, 0x2B), 45)]);
+        ports.sensors.extend([((0, 0x77), 0b10_00_11), ((0, 0x2C), 51), ((0, 0x2D), 52), ((0, 0x2E), 53), ((0, 0x63), 102), ((0, 0x01), 0)]);
         let chip = Chip::find(&mut ports, 0x2E).unwrap();
         assert_eq!(chip.name, "ITE IT8686E");
         assert!(!ports.open);
@@ -389,7 +498,72 @@ mod tests {
         assert_eq!(measures.fans, [(1, 1000.0), (2, 0.0), (4, 2002.0)]);
         assert_eq!(measures.volts.len(), 10);
         assert_eq!((measures.volts[0].1, measures.volts[8].1), (1.2, 2.4));
-        assert_eq!(measures.temperatures, [("Entrada 1".into(), 38.0), ("Entrada 3".into(), 45.0)]);
+        assert_eq!(measures.temperatures, [("Entrada 1".into(), 38.0), ("Entrada 3".into(), 45.0), ("Entrada 4".into(), 51.0), ("Entrada 6".into(), 53.0)]);
+        assert_eq!((measures.duty.len(), measures.duty[0], measures.open), (3, (1, 40.0), Some(false)));
+    }
+
+    #[test]
+    fn ite_dos_primeiros() {
+        let mut ports = Fake { config: 0x2E, key: vec![0x87, 0x01, 0x55, 0x55], window: 0x290, ..Default::default() };
+        ports.registers.extend([((0xFF, 0x20), 0x87), ((0xFF, 0x21), 0x12), ((4, 0x30), 1), ((4, 0x60), 0x02), ((4, 0x61), 0x90)]);
+        for register in 0x20..0x29 {
+            ports.sensors.insert((0, register), 100);
+        }
+        // Três contadores de um byte, com os divisores 8, 2 e 8; a terceira no automático.
+        ports.sensors.extend([((0, 0x13), 0x70), ((0, 0x0B), 0b100_1011), ((0, 0x0D), 150), ((0, 0x0E), 255), ((0, 0x0F), 169)]);
+        ports.sensors.extend([((0, 0x15), 127), ((0, 0x16), 0), ((0, 0x17), 0x80), ((0, 0x29), 30), ((0, 0x01), 0x10)]);
+        let chip = Chip::find(&mut ports, 0x2E).unwrap();
+        let measures = chip.measure(&mut ports).unwrap();
+        assert_eq!((chip.name, measures.volts.len(), measures.volts[8].1), ("ITE IT8712F", 9, 1.6));
+        assert_eq!(measures.fans, [(1, 1125.0), (2, 0.0), (3, 998.0)]);
+        assert_eq!(measures.duty, [(1, 100.0), (2, 0.0)]);
+        assert_eq!(measures.open, Some(true));
+    }
+
+    #[test]
+    fn fintek_completo() {
+        let mut ports = Fake { config: 0x4E, key: vec![0x87, 0x87], window: 0xA00, banked: true, ..Default::default() };
+        ports.registers.extend([((0xFF, 0x20), 0x05), ((0xFF, 0x21), 0x41), ((0xFF, 0x23), 0x19), ((0xFF, 0x24), 0x34)]);
+        ports.registers.extend([((4, 0x30), 1), ((4, 0x60), 0x0A), ((4, 0x61), 0x00)]);
+        for register in 0x20..0x29 {
+            ports.sensors.insert((0, register), 100);
+        }
+        ports.sensors.extend([((0, 0xA0), 0x05), ((0, 0xA1), 0xDC), ((0, 0xA3), 255), ((0, 0xB0), 0x0F), ((0, 0xB1), 0xFF), ((0, 0xB3), 0)]);
+        ports.sensors.extend([((0, 0x70), 99), ((0, 0x72), 42), ((0, 0x74), 0x80), ((0, 0x76), 37)]);
+        let chip = Chip::find(&mut ports, 0x4E).unwrap();
+        assert_eq!((chip.name, chip.index, ports.open), ("Fintek F71882FG", 0xA05, false));
+        ports.written.clear();
+        let measures = chip.measure(&mut ports).unwrap();
+        assert_eq!(measures.fans[..2], [(1, 1000.0), (2, 0.0)]);
+        assert_eq!(measures.duty[..2], [(1, 100.0), (2, 0.0)]);
+        assert_eq!((&measures.volts[0], &measures.volts[2]), (&("3VCC".into(), 1.6, true), &("Entrada 2".into(), 0.8, false)));
+        assert_eq!(measures.temperatures, [("Entrada 1".into(), 42.0), ("Entrada 3".into(), 37.0)]);
+        assert!(ports.written.iter().all(|(port, _)| *port == 0xA05));
+        // Sem a ficha da Fintek, o número é de outra marca.
+        ports.registers.insert((0xFF, 0x23), 0);
+        assert_eq!(Chip::find(&mut ports, 0x4E), None);
+    }
+
+    #[test]
+    fn winbond_antigos() {
+        let mut ports = nuvoton_chip();
+        ports.registers.extend([((0xFF, 0x20), 0xA0), ((0xFF, 0x21), 0x25), ((0xFF, 0x28), 0)]);
+        for register in 0x20..0x27 {
+            ports.sensors.insert((0, register), 100);
+        }
+        ports.sensors.extend([((5, 0x50), 200), ((5, 0x51), 190), ((5, 0x52), 90), ((0, 0x27), 33), ((1, 0x50), 45), ((2, 0x50), 0x80)]);
+        ports.sensors.extend([((0, 0x28), 150), ((0, 0x29), 0xFF), ((0, 0x2A), 0xFF), ((0, 0x3F), 0xFF), ((5, 0x53), 0xFF)]);
+        ports.sensors.extend([((0, 0x47), 0x30), ((0, 0x4B), 0), ((0, 0x4C), 0), ((0, 0x59), 0), ((0, 0x5D), 0), ((0, 0x42), 0x10)]);
+        let chip = Chip::find(&mut ports, 0x2E).unwrap();
+        let measures = chip.measure(&mut ports).unwrap();
+        assert_eq!((chip.name, measures.volts[8].1, measures.fans[0].1), ("Winbond W83627DHG", 3.04, 1125.0));
+        assert_eq!(measures.temperatures, [("Placa-mãe".into(), 33.0), ("Processador (soquete)".into(), 45.0)]);
+        assert_eq!((measures.open, measures.fans.len()), (Some(true), 5));
+        // Os de 2001, com o modelo num byte só e um passo de 16 mV.
+        ports.registers.extend([((0xFF, 0x20), 0x52), ((0xFF, 0x21), 0x41)]);
+        let chip = Chip::find(&mut ports, 0x2E).unwrap();
+        let measures = chip.measure(&mut ports).unwrap();
+        assert_eq!((chip.name, measures.volts[0].1, measures.fans.len()), ("Winbond W83627HF", 1.6, 3));
     }
 
     #[test]

@@ -56,18 +56,26 @@ const INTEL_MEMORY: &str = "IntelMCHBAR";
 /// O barramento dos chips SPD, nos chipsets da Intel e da AMD.
 const INTEL_BUS: &str = "SmbusI801";
 const AMD_BUS: &str = "SmbusPIIX4";
+/// Os AMD de antes do Ryzen, e os Zhaoxin.
+const OLD_AMD_CPU: &str = "AMDFamily10";
+const OLDER_AMD_CPU: &str = "AMDFamily0F";
+const ZHAOXIN_CPU: &str = "ZhaoxinMSR";
 pub const ENABLED_KEY: &str = "sensors.kernel";
 /// Já se ofereceu instalar o driver, na partida: só uma vez.
 const OFFERED_KEY: &str = "sensors.kernel.offered";
 /// Ler o chip SPD dos pentes: desligado de fábrica, porque escreve no barramento.
 pub const MODULES_KEY: &str = "sensors.spd";
+/// Perguntar ao BIOS dos Dell pela interrupção de sistema: desligado de fábrica,
+/// porque o computador inteiro para enquanto ele responde.
+pub const DELL_KEY: &str = "sensors.dell";
 
 /// Ler pelo driver, quando ele existe (opção).
 static ENABLED: AtomicBool = AtomicBool::new(true);
 /// Alguma coisa mudou (opção, módulos): tenta abrir de novo já.
 static AGAIN: AtomicBool = AtomicBool::new(false);
 static READ_MODULES: AtomicBool = AtomicBool::new(false);
-static FACTS: Mutex<Facts> = Mutex::new(Facts { timings: Vec::new(), limits: Limits { base: 0, least: 0, turbo: Vec::new(), small_turbo: Vec::new(), ring: 0, watts: None, power: [None; 2], celsius: None }, modules: Vec::new(), modules_state: "", chips: Vec::new() });
+static READ_DELL: AtomicBool = AtomicBool::new(false);
+static FACTS: Mutex<Facts> = Mutex::new(Facts { timings: Vec::new(), limits: Limits { base: 0, least: 0, turbo: Vec::new(), small_turbo: Vec::new(), watts: None, power: [None; 2], celsius: None }, modules: Vec::new(), modules_state: "", chips: Vec::new() });
 /// A instalação está em andamento.
 static WORKING: AtomicBool = AtomicBool::new(false);
 static FOLDER: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -537,8 +545,6 @@ pub struct Limits {
     pub turbo: Vec<u32>,
     /// O dos núcleos de eficiência.
     pub small_turbo: Vec<u32>,
-    /// O clock do anel que liga os núcleos ao cache L3, agora.
-    pub ring: u32,
     /// O consumo para que foi feito (TDP).
     pub watts: Option<f32>,
     /// O limite sustentado e o de instantes, em uso agora.
@@ -574,6 +580,25 @@ const MODULES_CARE: &str = "Nada é gravado nos pentes. Mesmo assim, em algumas 
 pub fn accept_modules(owner: HWND) -> bool {
     let text = localized(&format!("{MODULES_RISK}\n\n{MODULES_CARE}\n\nLer mesmo assim?"));
     unsafe { MessageBoxW(Some(owner), PCWSTR(text.as_ptr()), PCWSTR(localized("Pentes de memória").as_ptr()), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES }
+}
+
+pub fn dell_wanted() -> bool {
+    READ_DELL.load(Ordering::Relaxed)
+}
+
+pub fn set_dell(on: bool) {
+    if READ_DELL.swap(on, Ordering::Relaxed) != on {
+        AGAIN.store(true, Ordering::Relaxed);
+    }
+}
+
+const DELL_RISK: &str = "Os computadores da Dell de antes de 2020 só dizem a rotação das ventoinhas e as temperaturas ao próprio BIOS, por uma interrupção que para o computador inteiro enquanto ele responde.";
+const DELL_CARE: &str = "Costuma ser rápido demais para notar. Em alguns modelos o som falha, o mouse engasga ou a ventoinha muda de velocidade sozinha: se acontecer, desligue esta leitura aqui mesmo. O programa também a interrompe se as respostas demorarem. Nada é alterado no BIOS.";
+
+/// O mesmo, para os Dell.
+pub fn accept_dell(owner: HWND) -> bool {
+    let text = localized(&format!("{DELL_RISK}\n\n{DELL_CARE}\n\nLer mesmo assim?"));
+    unsafe { MessageBoxW(Some(owner), PCWSTR(text.as_ptr()), PCWSTR(localized("Computadores da Dell").as_ptr()), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES }
 }
 
 /// Um estado de desempenho de um AMD Zen, em MHz; `None` se não está em uso.
@@ -705,6 +730,18 @@ pub struct Processor {
     pub powers: Vec<(&'static str, f32, Option<f32>, String)>,
     /// O que o está contendo agora; vazio = nada; `None` = não informa.
     pub held: Option<Vec<&'static str>>,
+    /// O que já o conteve desde que o computador ligou.
+    pub held_before: Option<Vec<&'static str>>,
+    /// O que contém o anel que liga os núcleos ao cache.
+    pub ring_held: Option<Vec<&'static str>>,
+    /// Quanto do tempo o limite de consumo o segurou, em %.
+    pub contained: Option<f32>,
+    /// O clock desse anel, em MHz.
+    pub ring: Option<f32>,
+    /// As tensões que não são de um núcleo só.
+    pub volts: Vec<(&'static str, f32)>,
+    /// O que é preciso saber da medida de temperatura deste modelo.
+    pub note: &'static str,
     pub chipset: Option<f32>,
 }
 
@@ -745,6 +782,23 @@ enum Maker {
     Intel,
     /// Família e modelo, que mudam onde ficam os sensores dos blocos.
     Amd(u32, u32),
+    /// Os de antes do Ryzen: do Phenom ao FX, e as APUs da época.
+    OldAmd(u32, u32),
+    /// Athlon 64, Opteron e os outros do começo dos 64 bits.
+    OlderAmd(u32),
+    Zhaoxin,
+}
+
+impl Maker {
+    fn module(self) -> &'static str {
+        match self {
+            Maker::Intel => INTEL_CPU,
+            Maker::Amd(..) => AMD_CPU,
+            Maker::OldAmd(..) => OLD_AMD_CPU,
+            Maker::OlderAmd(_) => OLDER_AMD_CPU,
+            Maker::Zhaoxin => ZHAOXIN_CPU,
+        }
+    }
 }
 
 struct Cpu {
@@ -757,6 +811,9 @@ struct Cpu {
     joules: (f64, f64),
     /// Watts de cada passo dos limites de consumo.
     watts: f64,
+    /// Segundos de cada passo do contador do tempo contido.
+    seconds: f64,
+    server: bool,
     energy: Energy,
     /// O barramento por onde os AMD informam a temperatura.
     bus: Option<Shared>,
@@ -773,7 +830,14 @@ fn identify() -> Option<(Maker, u32)> {
     match (vendor.ebx, vendor.edx, vendor.ecx) {
         // "GenuineIntel" e "AuthenticAMD", em pedaços de quatro letras.
         (0x756E_6547, 0x4965_6E69, 0x6C65_746E) => Some((Maker::Intel, model)),
-        (0x6874_7541, 0x6974_6E65, 0x444D_4163) if (0x17..=0x1A).contains(&family) => Some((Maker::Amd(family, model), model)),
+        (0x6874_7541, 0x6974_6E65, 0x444D_4163) => match family {
+            0x17..=0x1A => Some((Maker::Amd(family, model), model)),
+            0x10..=0x16 => Some((Maker::OldAmd(family, model), model)),
+            0x0F => Some((Maker::OlderAmd(model), model)),
+            _ => None,
+        },
+        // "CentaurHauls" e "  Shanghai  ".
+        (0x746E_6543, 0x4872_7561, 0x736C_7561) | (0x6853_2020, 0x6867_6E61, 0x2020_6961) if matches!(family, 6 | 7) => Some((Maker::Zhaoxin, model)),
         _ => None,
     }
 }
@@ -831,6 +895,44 @@ fn amd_celsius(raw: u32, name: &str) -> f32 {
     celsius - extra.iter().find(|(model, _)| name.contains(model)).map_or(0.0, |(_, extra)| *extra)
 }
 
+/// Os de antes do Ryzen guardam o número do mesmo jeito.
+fn old_amd_celsius(raw: u32) -> f32 {
+    (raw >> 21) as f32 * 0.125 - if raw >> 16 & 3 == 3 { 49.0 } else { 0.0 }
+}
+
+/// Os Athlon 64: graus inteiros a partir de -49, e quartos nos dois bits de baixo.
+/// Os últimos de mesa marcam 21 a menos do que é.
+fn older_amd_celsius(raw: u32, model: u32, brand: u32) -> f32 {
+    let single = matches!(model, 0x6F | 0x7F) && matches!(brand, 0x07 | 0x09 | 0x0C);
+    let dual = model == 0x6B && matches!(brand, 0x0B | 0x0C);
+    let shifted = model >= 0x69 && !matches!(model, 0xC1 | 0x6C | 0x7C) && !single && !dual;
+    (raw >> 14 & 0x3FF) as f32 * 0.25 - 49.0 + if shifted { 21.0 } else { 0.0 }
+}
+
+/// O número da marca, que separa os de mesa dos portáteis daquela época.
+fn older_amd_brand() -> u32 {
+    #[cfg(target_arch = "x86")]
+    use std::arch::x86::__cpuid;
+    #[cfg(target_arch = "x86_64")]
+    use std::arch::x86_64::__cpuid;
+    __cpuid(0x8000_0001).ebx >> 9 & 0x1F
+}
+
+/// Onde os Ryzen de mesa publicam as tensões que entram neles: a dos núcleos e a
+/// do resto do chip. Só dos modelos em que o lugar é conhecido.
+fn amd_planes(family: u32, model: u32) -> Option<[u32; 2]> {
+    match (family, model) {
+        (0x17, 0x01 | 0x08) => Some([0x5A00C, 0x5A010]),
+        (0x17, 0x31) => Some([0x5A014, 0x5A010]),
+        (0x17, 0x71) | (0x19, 0x21) => Some([0x5A010, 0x5A00C]),
+        _ => None,
+    }
+}
+
+fn amd_plane(raw: u32) -> Option<f32> {
+    Some(1.55 - (raw >> 16 & 0xFF) as f32 * 0.00625).filter(|volts| (0.2..1.6).contains(volts))
+}
+
 fn amd_block(raw: u32) -> Option<f32> {
     (raw & 1 << 11 != 0).then(|| (raw & 0x7FF) as f32 * 0.125 - 49.0)
 }
@@ -857,8 +959,13 @@ impl Cpu {
     fn open(folder: &Path, name: &str) -> Result<Option<Self>, String> {
         let Some((maker, model)) = identify() else { return Ok(None) };
         let intel = maker == Maker::Intel;
-        let module = Module::load(folder, if intel { INTEL_CPU } else { AMD_CPU })?;
-        let units = module.msr(if intel { 0x606 } else { 0xC001_0299 }).unwrap_or(0);
+        let module = Module::load(folder, maker.module())?;
+        let units = match maker {
+            Maker::Intel => module.msr(0x606),
+            Maker::Amd(..) => module.msr(0xC001_0299),
+            _ => None,
+        }
+        .unwrap_or(0);
         let joules = if units == 0 { 0.0 } else { 0.5f64.powi((units >> 8 & 0x1F) as i32) };
         // Nos de servidor a memória conta numa unidade própria.
         let server = matches!(model, 0x3F | 0x4F | 0x55 | 0x57 | 0x6A | 0x6C | 0x85);
@@ -870,8 +977,10 @@ impl Cpu {
             cores: cores(),
             joules: (joules, if intel && server { 15.3e-6 } else { joules }),
             watts: 0.5f64.powi((units & 0xF) as i32),
+            seconds: 0.5f64.powi((units >> 16 & 0xF) as i32),
+            server,
             energy: Energy::default(),
-            bus: if intel { None } else { Shared::open("Access_PCI") },
+            bus: if matches!(maker, Maker::Intel | Maker::Zhaoxin) { None } else { Shared::open("Access_PCI") },
         }))
     }
 
@@ -881,6 +990,9 @@ impl Cpu {
             // Dos estados que ele oferece ao Windows, o primeiro é a frequência base.
             let states: Vec<u32> = (0..8).filter_map(|i| amd_state(family, self.module.msr(0xC001_0064 + i)?)).collect();
             return Limits { base: states.first().copied().unwrap_or(0), least: if states.len() > 1 { states[states.len() - 1] } else { 0 }, ..Default::default() };
+        }
+        if self.maker != Maker::Intel {
+            return Limits::default();
         }
         let module = &self.module;
         let ratio = |raw: u64, at: u32| Some((raw >> at & 0xFF) as u32).filter(|ratio| (1..=100).contains(ratio)).map_or(0, |ratio| ratio * 100);
@@ -892,7 +1004,6 @@ impl Cpu {
             least: ratio(platform, 40),
             turbo: turbo(0x1AD),
             small_turbo: if self.cores.iter().any(|core| core.name.contains('E')) { turbo(0x650) } else { Vec::new() },
-            ring: module.msr(0x621).map_or(0, |raw| (raw & 0x7F) as u32 * 100),
             watts: module.msr(0x614).map(|raw| ((raw & 0x7FFF) as f64 * self.watts) as f32).filter(|watts| (1.0..1000.0).contains(watts)),
             power: module.msr(0x610).map_or([None; 2], |raw| intel_power_limits(raw, self.watts)),
             celsius: module.msr(0x1A2).and_then(intel_limit),
@@ -903,6 +1014,9 @@ impl Cpu {
         let mut out = match self.maker {
             Maker::Intel => self.read_intel(),
             Maker::Amd(family, model) => self.read_amd(family, model),
+            Maker::OldAmd(family, model) => self.read_old_amd(family, model),
+            Maker::OlderAmd(model) => self.read_older_amd(model),
+            Maker::Zhaoxin => self.read_zhaoxin(),
         };
         for (reading, core) in out.cores.iter_mut().zip(&self.cores) {
             (reading.name, reading.group, reading.mask) = (core.name.clone(), core.group, core.mask);
@@ -938,12 +1052,30 @@ impl Cpu {
                 }
             }
         }
+        // O consumo da máquina toda só vem nas placas que ligam o medidor ao
+        // processador; nas outras o contador fica parado ou sem sentido.
+        if self.joules.0 > 0.0 && !self.server {
+            let raw = module.msr(0x64D).filter(|raw| *raw != 0);
+            let watts = self.energy.watts(4, raw, self.joules.0, now);
+            let package = powers.first().filter(|(name, ..)| *name == "Processador inteiro").map(|(_, watts, ..)| *watts);
+            if let (Some(watts), Some(package)) = (watts, package)
+                && watts > package
+            {
+                powers.push(("Computador inteiro", watts, None, "medido pela placa-mãe, com tudo o que ela alimenta".to_string()));
+            }
+        }
+        let contained = module.msr(0x613).filter(|_| self.joules.0 > 0.0).and_then(|raw| self.energy.watts(5, Some(raw), self.seconds, now)).map(|share| (share * 100.0).min(100.0));
+        let reasons = module.msr(0x64F);
         Processor {
             cores: cores.into_iter().map(Option::unwrap_or_default).collect(),
             package: limit.and_then(|limit| intel_celsius(module.msr(0x1B1)?, limit)),
             limit,
             powers,
-            held: module.msr(0x64F).map(intel_held),
+            held: reasons.map(intel_held),
+            held_before: reasons.map(|raw| intel_held(raw >> 16)),
+            ring_held: module.msr(0x6B1).map(intel_held),
+            contained,
+            ring: module.msr(0x621).map(|raw| (raw & 0x7F) as f32 * 100.0).filter(|mhz| *mhz > 0.0),
             ..Default::default()
         }
     }
@@ -956,9 +1088,13 @@ impl Cpu {
             let blocks = amd_blocks(family, model).map_or(Vec::new(), |(offset, count)| {
                 (0..count).filter_map(|i| Some((format!("Bloco de núcleos {}", i + 1), amd_block(smn(AMD_CONTROL + offset + i * 4)?)?))).collect()
             });
-            (control, blocks)
+            let planes = amd_planes(family, model).map_or(Vec::new(), |planes| {
+                let names = ["Núcleos (medida no processador)", "Controlador de memória e de E/S"];
+                names.into_iter().zip(planes).filter_map(|(name, address)| Some((name, amd_plane(smn(address)?)?))).collect()
+            });
+            (control, blocks, planes)
         };
-        let (control, blocks) = self.bus.as_ref().and_then(|bus| bus.with(read)).unwrap_or_default();
+        let (control, blocks, volts) = self.bus.as_ref().and_then(|bus| bus.with(read)).unwrap_or_default();
         // A tensão pedida, nas famílias em que o código dela é conhecido.
         let coded = family == 0x17 || (family == 0x19 && matches!(model, 0x00..=0x0F | 0x20..=0x2F | 0x50..=0x5F));
         let raw = on_each(&self.cores, |_| {
@@ -978,7 +1114,45 @@ impl Cpu {
         {
             powers.push(("Processador inteiro", watts, None, String::new()));
         }
-        Processor { cores, package: control.map(|raw| amd_celsius(raw, &self.name)), blocks, powers, ..Default::default() }
+        Processor { cores, package: control.map(|raw| amd_celsius(raw, &self.name)), blocks, powers, volts, ..Default::default() }
+    }
+
+    fn read_old_amd(&mut self, family: u32, model: u32) -> Processor {
+        let module = &self.module;
+        // Os dois últimos ramos da família 15h guardam a temperatura em outro lugar.
+        let ask = || match (family, model & 0xF0) {
+            (0x15, 0x60 | 0x70) => module.call::<1>("ioctl_read_smu", &[0xD820_0CA4]),
+            _ => module.call::<1>("ioctl_read_miscctl", &[0, 0xA4]),
+        };
+        let raw = self.bus.as_ref().and_then(|bus| bus.with(ask)).flatten().map(|[raw]| raw as u32).filter(|raw| *raw != 0 && *raw != u32::MAX);
+        // A tensão que o núcleo pede, onde o código dela é conhecido.
+        let coded = matches!(family, 0x10 | 0x12 | 0x14) || (family == 0x15 && model < 0x10);
+        let cores = on_each(&self.cores, |_| CoreReading {
+            volts: module.msr(0xC001_0071).filter(|_| coded).map(|raw| 1.55 - (raw >> 9 & 0x7F) as f32 * 0.0125).filter(|v| (0.4..1.6).contains(v)),
+            ..Default::default()
+        });
+        Processor {
+            cores: cores.into_iter().map(Option::unwrap_or_default).collect(),
+            package: raw.map(old_amd_celsius).filter(|celsius| (1.0..130.0).contains(celsius)),
+            note: if family == 0x10 { "na escala da AMD, que não é a de graus exatos; nos primeiros Phenom este sensor erra" } else { "na escala da AMD, que não é a de graus exatos" },
+            ..Default::default()
+        }
+    }
+
+    fn read_older_amd(&mut self, model: u32) -> Processor {
+        let (module, brand) = (&self.module, older_amd_brand());
+        let ask = || (0..self.cores.len().min(2) as u64).map(|core| module.call::<1>("ioctl_get_thermtrip", &[0, core])).collect::<Vec<_>>();
+        let raw = self.bus.as_ref().and_then(|bus| bus.with(ask)).unwrap_or_default();
+        let cores = (0..self.cores.len())
+            .map(|i| CoreReading { celsius: raw.get(i).copied().flatten().map(|[raw]| older_amd_celsius(raw as u32, model, brand)).filter(|celsius| (1.0..125.0).contains(celsius)), ..Default::default() })
+            .collect();
+        Processor { cores, ..Default::default() }
+    }
+
+    fn read_zhaoxin(&mut self) -> Processor {
+        let module = &self.module;
+        let cores = on_each(&self.cores, |_| CoreReading { celsius: module.msr(0x1423).map(|raw| (raw & 0xFF) as f32).filter(|celsius| (1.0..125.0).contains(celsius)), ..Default::default() });
+        Processor { cores: cores.into_iter().map(Option::unwrap_or_default).collect(), ..Default::default() }
     }
 }
 
@@ -1025,6 +1199,8 @@ struct Controller {
     seen: Seen,
     at: Option<Instant>,
     last: crate::firmware::Measures,
+    dell: crate::embedded::Dell,
+    mac: crate::embedded::Mac,
 }
 
 struct Embedded<'a>(&'a Module);
@@ -1045,15 +1221,23 @@ impl Ports for Embedded<'_> {
 
 impl Controller {
     fn open(folder: &Path, name: &'static str) -> Result<Self, String> {
-        Ok(Self { module: Module::load(folder, name)?, name, bus: Shared::open("Access_EC"), seen: Seen::default(), at: None, last: Default::default() })
+        Ok(Self { module: Module::load(folder, name)?, name, bus: Shared::open("Access_EC"), seen: Seen::default(), at: None, last: Default::default(), dell: Default::default(), mac: Default::default() })
     }
 
     /// Ele é lento e tem mais o que fazer: a cada dois segundos basta. Uma leitura
     /// que falha fica com a anterior, por pouco tempo.
     fn read(&mut self) -> crate::firmware::Measures {
-        if self.at.is_none_or(|at| at.elapsed().as_secs() >= 2) {
+        // O BIOS de um Dell para a máquina para responder: menos vezes ainda.
+        let every = if self.name == crate::embedded::DELL { 5 } else { 2 };
+        if self.at.is_none_or(|at| at.elapsed().as_secs() >= every) {
             let (module, seen) = (&self.module, &mut self.seen);
-            let read = if self.name == crate::embedded::THINKPAD {
+            let read = if self.name == crate::embedded::DELL {
+                let ask = |function: u32, index: u32| module.call::<6>("ioctl_query_smm", &[function as u64, 0, 0, index as u64, 0, 0]).map(|[answer, ..]| answer as u32);
+                Some(self.dell.read(ask))
+            } else if self.name == crate::embedded::MAC {
+                let ask = |command: u64, key: [u8; 4], length: u64| module.call::<32>("ioctl_smc_read", &[command, u32::from_le_bytes(key) as u64, length]).map(|cells| cells.map(|cell| cell as u8));
+                Some(self.mac.read(ask))
+            } else if self.name == crate::embedded::THINKPAD {
                 self.bus.as_ref().and_then(|bus| bus.with(|| crate::embedded::thinkpad(&mut Embedded(module), seen))).flatten()
             } else {
                 let memory = |(offset, bytes): (u64, u64)| [offset, bytes];
@@ -1199,7 +1383,7 @@ impl Reader {
             Err(error) => errors.push(error),
         }
         if let Some(cpu) = &self.cpu {
-            used.push(if cpu.maker == Maker::Intel { INTEL_CPU } else { AMD_CPU });
+            used.push(cpu.maker.module());
             // O módulo do chipset só carrega onde conhece o modelo.
             if cpu.maker == Maker::Intel {
                 self.chipset = Module::load(&folder, INTEL_CHIPSET).ok();
@@ -1240,7 +1424,7 @@ impl Reader {
         if !self.boards.is_empty() {
             used.push(BOARD_CHIP);
         }
-        if let Some(name) = crate::embedded::module() {
+        if let Some(name) = crate::embedded::module().filter(|name| *name != crate::embedded::DELL || dell_wanted()) {
             match Controller::open(&folder, name) {
                 Ok(controller) => {
                     self.controller = Some(controller);
@@ -1394,7 +1578,7 @@ fn verified(path: &Path, sum: &str) -> Result<std::fs::File, String> {
 fn has_modules(folder: &Path) -> bool {
     let has = |name: &str| folder.join(name).is_file();
     // Quem baixou antes de o módulo desta máquina entrar na lista baixa de novo.
-    let own = crate::embedded::module().is_none_or(|name| has(&format!("{name}.bin")) || has(&missing_mark(name)));
+    let own = crate::embedded::module().is_none_or(|name| USED.contains(&name) || has(&format!("{name}.bin")) || has(&missing_mark(name)));
     own && [INTEL_CPU, AMD_CPU, BOARD_CHIP].iter().any(|name| has(&format!("{name}.bin")))
 }
 
@@ -1415,7 +1599,7 @@ fn complete(folder: &Path) {
 }
 
 /// Os módulos que servem a qualquer máquina.
-const USED: [&str; 7] = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP, INTEL_MEMORY, INTEL_BUS, AMD_BUS];
+const USED: [&str; 12] = [INTEL_CPU, AMD_CPU, INTEL_CHIPSET, BOARD_CHIP, INTEL_MEMORY, INTEL_BUS, AMD_BUS, OLD_AMD_CPU, OLDER_AMD_CPU, ZHAOXIN_CPU, crate::embedded::DELL, crate::embedded::MAC];
 
 /// Marca que o arquivo baixado não trazia um módulo, para não o pedir de novo.
 fn missing_mark(name: &str) -> String {
@@ -1443,7 +1627,7 @@ fn unpack(folder: &Path, archive: &Path) -> Result<(), String> {
     arguments.extend(rest);
     system_tool("tar.exe", &["-xf"], &arguments)?;
     // O desta máquina vai à parte: sem ele o resto ainda serve.
-    if let Some(name) = crate::embedded::module() {
+    if let Some(name) = crate::embedded::module().filter(|name| !USED.contains(name)) {
         let file = format!("{name}.bin");
         if system_tool("tar.exe", &["-xf"], &[archive.as_os_str(), "-C".as_ref(), folder.as_os_str(), file.as_ref()]).is_err() {
             let _ = std::fs::write(folder.join(missing_mark(name)), "");
@@ -1517,6 +1701,19 @@ mod tests {
         assert_eq!(intel_power_limits(raw, 0.125), [Some(65.0), Some(142.0)]);
         assert_eq!(intel_power_limits(raw & !(1 << 47), 0.125)[1], None);
         assert_eq!(intel_held(1 << 1 | 1 << 10 | 1 << 12), ["temperatura", "limite de consumo longo"]);
+        // O registro do que já aconteceu: os mesmos motivos, 16 bits acima.
+        assert_eq!(intel_held((1 << 27 | 1) >> 16), ["limite de consumo curto"]);
+    }
+
+    #[test]
+    fn temperatura_dos_amd_antigos() {
+        assert_eq!(old_amd_celsius(0x1A0 << 21), 52.0);
+        assert_eq!(old_amd_celsius(0x328 << 21 | 3 << 16), 52.0);
+        // Um Athlon 64 de 90 nm, um de 65 nm de mesa e o mesmo num portátil.
+        assert_eq!(older_amd_celsius(94 << 16 | 2 << 14, 0x4F, 0), 45.5);
+        assert_eq!(older_amd_celsius(73 << 16, 0x6B, 4), 45.0);
+        assert_eq!(older_amd_celsius(94 << 16, 0x6B, 0x0B), 45.0);
+        assert_eq!((amd_plane(0x30 << 16), amd_plane(0xFF << 16)), (Some(1.25), None));
     }
 
     #[test]

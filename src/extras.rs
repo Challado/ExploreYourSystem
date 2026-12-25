@@ -164,11 +164,18 @@ fn drive(root: &str) -> String {
     if unsafe { GetVolumeInformationW(PCWSTR(path.as_ptr()), Some(&mut label), None, None, None, Some(&mut system)) }.is_ok() {
         parts.extend([text(&system), text(&label)].into_iter().filter(|s| !s.is_empty()));
     }
-    let (mut free, mut total) = (0u64, 0u64);
-    if unsafe { GetDiskFreeSpaceExW(PCWSTR(path.as_ptr()), None, Some(&mut total), Some(&mut free)) }.is_ok() && total > 0 {
+    if let Some((free, total)) = free_space(root) {
         parts.push(format!("{} livres de {}", gigabytes(free), gigabytes(total)));
     }
     parts.join(" — ")
+}
+
+/// O espaço livre e o total de uma unidade ("C:\\"), em bytes.
+pub fn free_space(root: &str) -> Option<(u64, u64)> {
+    let path: Vec<u16> = root.encode_utf16().chain(Some(0)).collect();
+    let (mut free, mut total) = (0u64, 0u64);
+    unsafe { GetDiskFreeSpaceExW(PCWSTR(path.as_ptr()), None, Some(&mut total), Some(&mut free)) }.ok()?;
+    (total > 0).then_some((free, total))
 }
 
 pub fn information(_: Vec<u32>) -> Data {

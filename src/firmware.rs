@@ -20,7 +20,7 @@ use windows::core::{GUID, PCWSTR};
 
 use crate::lang::localized;
 
-use crate::sensors::{Kind, Reading, number, words};
+use crate::sensors::{Kind, Reading, number};
 use crate::wmi::{Input, Output};
 
 pub const ENABLED_KEY: &str = "sensors.firmware";
@@ -166,7 +166,7 @@ impl Measures {
 
     pub fn battery_cycles(&mut self, cycles: u16) {
         if (1..=5000).contains(&cycles) {
-            self.battery.push(words("Ciclos de carga", Kind::Health, crate::perf::thousands(cycles as u64), ""));
+            self.battery.push(number("Ciclos de carga", Kind::Count, cycles as f32, ""));
         }
     }
 

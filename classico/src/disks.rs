@@ -77,16 +77,16 @@ struct Partition {
 /// Os contadores do Windows: bytes lidos e gravados, tempo parado, a hora e a fila;
 /// das leituras e das gravações, o tempo (em 100 ns) e quantas foram.
 #[derive(Clone, Copy, Default)]
-struct Load {
-    time: [u64; 2],
-    count: [u32; 2],
-    splits: u32,
-    read: u64,
-    written: u64,
-    idle: u64,
-    at: u64,
-    queue: u32,
-    tick: u32,
+pub struct Load {
+    pub time: [u64; 2],
+    pub count: [u32; 2],
+    pub splits: u32,
+    pub read: u64,
+    pub written: u64,
+    pub idle: u64,
+    pub at: u64,
+    pub queue: u32,
+    pub tick: u32,
 }
 
 #[derive(Default)]
@@ -100,7 +100,7 @@ pub struct Disks {
 
 // --- O que os discos respondem ---------------------------------------------------------------
 
-fn ask(device: H, code: u32, input: &[u8], room: usize) -> Option<Vec<u8>> {
+pub fn ask(device: H, code: u32, input: &[u8], room: usize) -> Option<Vec<u8>> {
     // Em casas de 64 bits, para o começo ficar alinhado.
     let (mut out, mut got) = (vec![0u64; room.div_ceil(8)], 0);
     let ok = unsafe { DeviceIoControl(device, code, input.as_ptr(), input.len() as u32, out.as_mut_ptr() as *mut u8, room as u32, &mut got, 0) };
@@ -443,17 +443,13 @@ fn read_disk(drive: u8) -> Option<Disk> {
     if let Some(d) = nt.then(|| ask(device, 0x700A0, &[], 256)).flatten().filter(|d| d.len() >= 32) {
         disk.bytes = u64_at(&d, 24);
     }
-    // Quem é, no 2000 e no XP: o fabricante, o modelo e a versão ficam onde a resposta aponta.
-    if let Some(d) = nt.then(|| ask(device, 0x2D1400, &[0; 12], 1024)).flatten().filter(|d| d.len() >= 36) {
-        let text = |at: usize| match u32_at(&d, at) as usize {
-            start if start >= 36 && start < d.len() => from_page(&d[start..]).trim().to_string(),
-            _ => String::new(),
-        };
+    // Quem é, no 2000 e no XP.
+    if let Some((name, version, _, kind)) = nt.then(|| descriptor(device)).flatten() {
         if disk.name.is_empty() {
-            disk.name = format!("{} {}", text(12), text(16)).trim().to_string();
-            disk.lines.extend(Some(text(20)).filter(|t| !t.is_empty()).map(|t| line(IDENTITY, "Firmware", t, "")));
+            disk.name = name;
+            disk.lines.extend(Some(version).filter(|t| !t.is_empty()).map(|t| line(IDENTITY, "Firmware", t, "")));
         }
-        disk.lines.extend(Some(bus(u32_at(&d, 28))).filter(|name| !name.is_empty()).map(|name| line(CONNECTION, "Barramento", name, "")));
+        disk.lines.extend(Some(bus(kind)).filter(|name| !name.is_empty()).map(|name| line(CONNECTION, "Barramento", name, "")));
     }
     if let Some(d) = nt.then(|| ask(device, 0x7400C, &[], 8 + 32 * 64)).flatten() {
         let (signature, list) = layout(&d);
@@ -544,7 +540,7 @@ fn counters(d: &[u8]) -> Option<Load> {
         time: [u64_at(d, 16), u64_at(d, 24)], count: [0, 4].map(|i| u32_at(d, if whole { 40 } else { 32 } + i)), splits: if whole { u32_at(d, 52) } else { 0 } })
 }
 
-fn read_load(drive: u8) -> Option<Load> {
+pub fn read_load(drive: u8) -> Option<Load> {
     if !windows().nt {
         return None;
     }
@@ -556,38 +552,77 @@ fn read_load(drive: u8) -> Option<Load> {
     Some(load)
 }
 
-/// A carga entre duas leituras: percentual em décimos, bytes por segundo e fila.
+/// O que se tira de duas leituras: o tempo ocupado em décimos de %, os bytes e as
+/// operações por segundo, e quanto cada uma demorou, em décimos de milissegundo.
+#[derive(Clone, Copy, Default)]
+pub struct Rates {
+    pub busy: Option<u32>,
+    pub bytes: [u64; 2],
+    pub done: [u64; 2],
+    /// De qualquer operação, das leituras e das gravações; `None` sem nenhuma.
+    pub waits: [Option<u64>; 3],
+    /// De quantos bytes foi cada uma, em média.
+    pub each: [Option<u64>; 2],
+    pub queue: u32,
+}
+
+impl Load {
+    pub fn age(&self) -> u32 {
+        unsafe { GetTickCount() }.wrapping_sub(self.tick)
+    }
+
+    pub fn since(&self, before: &Load) -> Rates {
+        let ms = self.tick.wrapping_sub(before.tick).max(1) as u64;
+        let elapsed = self.at.saturating_sub(before.at);
+        let busy = (elapsed > 0 && self.idle >= before.idle).then(|| 1000u64.saturating_sub((self.idle - before.idle).min(elapsed) * 1000 / elapsed) as u32);
+        let bytes = [self.read.saturating_sub(before.read), self.written.saturating_sub(before.written)];
+        let done = [0, 1].map(|i| self.count[i].wrapping_sub(before.count[i]) as u64);
+        let spent = [0, 1].map(|i| self.time[i].saturating_sub(before.time[i]));
+        let wait = |time: u64, count: u64| (count > 0).then(|| time / count / 1000);
+        Rates {
+            busy,
+            bytes: bytes.map(|bytes| bytes * 1000 / ms),
+            done: done.map(|done| done * 1000 / ms),
+            waits: [wait(spent[0] + spent[1], done[0] + done[1]), wait(spent[0], done[0]), wait(spent[1], done[1])],
+            each: [0, 1].map(|i| (done[i] > 0).then(|| bytes[i] / done[i])),
+            queue: self.queue,
+        }
+    }
+}
+
+/// A carga entre duas leituras, em linhas.
 fn load_lines(before: Option<&Load>, now: &Load) -> Vec<Line> {
     let mut out = Vec::new();
-    if let Some(before) = before {
-        let ms = now.tick.wrapping_sub(before.tick).max(1) as u64;
-        let elapsed = now.at.saturating_sub(before.at);
-        if elapsed > 0 && now.idle >= before.idle {
-            let busy = 1000u64.saturating_sub((now.idle - before.idle).min(elapsed) * 1000 / elapsed);
-            out.push(line(NOW, "Carga", percent(busy as u32), tr("tempo ocupado")));
-        }
-        out.push(line(NOW, "Leitura", rate(now.read.saturating_sub(before.read) * 1000 / ms, false), ""));
-        out.push(line(NOW, "Gravação", rate(now.written.saturating_sub(before.written) * 1000 / ms, false), ""));
+    let rates = before.map(|before| now.since(before));
+    if let Some(rates) = &rates {
+        out.extend(rates.busy.map(|busy| line(NOW, "Carga", percent(busy), tr("tempo ocupado"))));
+        out.push(line(NOW, "Leitura", rate(rates.bytes[0], false), ""));
+        out.push(line(NOW, "Gravação", rate(rates.bytes[1], false), ""));
     }
     out.push(line(NOW, "Pedidos na fila", now.queue, ""));
-    if let Some(before) = before {
-        let ms = now.tick.wrapping_sub(before.tick).max(1) as u64;
-        let done = [0, 1].map(|i| now.count[i].wrapping_sub(before.count[i]) as u64);
-        let spent = [0, 1].map(|i| now.time[i].saturating_sub(before.time[i]));
-        // Em décimos de milissegundo.
-        let wait = |time: u64, count: u64| if count == 0 { "—".to_string() } else { format!("{} ms", tenths(time / count / 1000)) };
-        out.push(line(NOW, "Tempo por operação", wait(spent[0] + spent[1], done[0] + done[1]), ""));
-        out.push(line(NOW, "Tempo por leitura", wait(spent[0], done[0]), ""));
-        out.push(line(NOW, "Tempo por gravação", wait(spent[1], done[1]), ""));
-        for (i, name, bytes) in [(0, "Leituras por segundo", now.read.saturating_sub(before.read)), (1, "Gravações por segundo", now.written.saturating_sub(before.written))] {
-            let average = if done[i] == 0 { String::new() } else { fill("de {0} cada uma, em média", &[&size(bytes / done[i])]) };
-            out.push(line(NOW, name, thousands(done[i] * 1000 / ms), average));
+    if let Some(rates) = &rates {
+        for (name, wait) in ["Tempo por operação", "Tempo por leitura", "Tempo por gravação"].into_iter().zip(rates.waits) {
+            out.push(line(NOW, name, wait.map_or("—".to_string(), |wait| format!("{} ms", tenths(wait))), ""));
+        }
+        for (i, name) in ["Leituras por segundo", "Gravações por segundo"].into_iter().enumerate() {
+            out.push(line(NOW, name, thousands(rates.done[i]), rates.each[i].map_or(String::new(), |each| fill("de {0} cada uma, em média", &[&size(each)]))));
         }
     }
     out.push(line(NOW, "Lido desde que o Windows ligou", size(now.read), exact(now.read)));
     out.push(line(NOW, "Gravado desde que o Windows ligou", size(now.written), exact(now.written)));
     out.push(line(NOW, "Pedidos divididos", thousands(now.splits as u64), tr("um arquivo em pedaços ou um pedido grande demais; desde que o Windows ligou")));
     out
+}
+
+/// O fabricante com o modelo e o número de série, no 2000 e no XP: ficam onde a
+/// resposta aponta.
+pub fn descriptor(device: H) -> Option<(String, String, String, u32)> {
+    let d = ask(device, 0x2D1400, &[0; 12], 1024).filter(|d| d.len() >= 36)?;
+    let text = |at: usize| match u32_at(&d, at) as usize {
+        start if start >= 36 && start < d.len() => from_page(&d[start..]).trim().to_string(),
+        _ => String::new(),
+    };
+    Some((format!("{} {}", text(12), text(16)).trim().to_string(), text(20), text(24), u32_at(&d, 28)))
 }
 
 fn volume_lines(drive: &Drive) -> Vec<Line> {

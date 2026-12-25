@@ -8844,3 +8844,375 @@ msgstr "ปลุกตามเวลาที่ตั้งไว้"
 
 msgid "uma tarefa agendada pode tirar o computador da suspensão"
 msgstr "งานที่จัดกำหนดการไว้สามารถปลุกคอมพิวเตอร์จากโหมดสลีปได้"
+
+msgid "Processador (medida dele mesmo)"
+msgstr "ตัวประมวลผล (ค่าที่วัดเอง)"
+
+msgid "GPU (medida dela mesma)"
+msgstr "GPU (ค่าที่วัดเอง)"
+
+msgid "Rede sem fio"
+msgstr "เครือข่ายไร้สาย"
+
+msgid "Apoio das mãos"
+msgstr "ที่วางฝ่ามือ"
+
+msgid "Computador inteiro"
+msgstr "คอมพิวเตอร์ทั้งเครื่อง"
+
+msgid "Entrada da fonte"
+msgstr "ไฟขาเข้าของแหล่งจ่ายไฟ"
+
+msgid "Frequência: {0}"
+msgstr "ความถี่: {0}"
+
+msgid "Os computadores da Dell de antes de 2020 só dizem a rotação das ventoinhas e as temperaturas ao próprio BIOS, por uma interrupção que para o computador inteiro enquanto ele responde."
+msgstr "คอมพิวเตอร์ Dell รุ่นก่อนปี 2020 แจ้งความเร็วพัดลมและอุณหภูมิให้เฉพาะ BIOS ของตัวเองเท่านั้น ผ่านอินเทอร์รัปต์ที่หยุดคอมพิวเตอร์ทั้งเครื่องขณะที่ BIOS ตอบ"
+
+msgid "Costuma ser rápido demais para notar. Em alguns modelos o som falha, o mouse engasga ou a ventoinha muda de velocidade sozinha: se acontecer, desligue esta leitura aqui mesmo. O programa também a interrompe se as respostas demorarem. Nada é alterado no BIOS."
+msgstr "โดยปกติจะเร็วจนไม่ทันสังเกต ในบางรุ่นเสียงอาจขาดหาย เมาส์กระตุก หรือพัดลมเปลี่ยนความเร็วเอง หากเกิดขึ้น ให้ปิดการอ่านนี้ได้ที่นี่ โปรแกรมจะหยุดอ่านเองด้วยหากการตอบช้าเกินไป ไม่มีการเปลี่ยนแปลงใดๆ ใน BIOS"
+
+msgid "Computadores da Dell"
+msgstr "คอมพิวเตอร์ Dell"
+
+msgid "medido pela placa-mãe, com tudo o que ela alimenta"
+msgstr "วัดโดยเมนบอร์ด รวมทุกอย่างที่เมนบอร์ดจ่ายไฟให้"
+
+msgid "Núcleos (medida no processador)"
+msgstr "คอร์ (วัดที่ตัวประมวลผล)"
+
+msgid "Controlador de memória e de E/S"
+msgstr "ตัวควบคุมหน่วยความจำและ I/O"
+
+msgid "na escala da AMD, que não é a de graus exatos; nos primeiros Phenom este sensor erra"
+msgstr "ตามสเกลของ AMD ซึ่งไม่ใช่องศาที่แท้จริง ใน Phenom รุ่นแรกๆ เซ็นเซอร์นี้อ่านค่าผิด"
+
+msgid "na escala da AMD, que não é a de graus exatos"
+msgstr "ตามสเกลของ AMD ซึ่งไม่ใช่องศาที่แท้จริง"
+
+msgid "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)"
+msgstr "อ่านจากคอมพิวเตอร์ Dell รุ่นก่อนปี 2020 (อาจทำให้กระตุก)"
+
+msgid "o que o aparelho informou ao Windows por último"
+msgstr "ค่าล่าสุดที่อุปกรณ์รายงานให้ Windows"
+
+msgid "pilhas alcalinas"
+msgstr "แบตเตอรี่อัลคาไลน์"
+
+msgid "pilhas recarregáveis"
+msgstr "แบตเตอรี่แบบชาร์จได้"
+
+msgid "média"
+msgstr "ปานกลาง"
+
+msgid "Controle de jogo {0}"
+msgstr "ตัวควบคุมเกม {0}"
+
+msgid "o Windows não deu permissão para ler este sensor"
+msgstr "Windows ไม่อนุญาตให้อ่านเซ็นเซอร์นี้"
+
+msgid "cor da luz: {0} K"
+msgstr "สีของแสง: {0} K"
+
+msgid "de um sensor do Windows"
+msgstr "จากเซ็นเซอร์ของ Windows"
+
+msgid "Umidade do ar"
+msgstr "ความชื้นในอากาศ"
+
+msgid "Pressão do ar"
+msgstr "ความกดอากาศ"
+
+msgid "Tensão medida"
+msgstr "แรงดันไฟที่วัดได้"
+
+msgid "Corrente medida"
+msgstr "กระแสไฟฟ้าที่วัดได้"
+
+msgid "Consumo medido"
+msgstr "การใช้พลังงานที่วัดได้"
+
+msgid "Pessoa diante do aparelho"
+msgstr "มีคนอยู่หน้าอุปกรณ์"
+
+msgid "não"
+msgstr "ไม่"
+
+msgid "Distância da pessoa"
+msgstr "ระยะห่างจากบุคคล"
+
+msgid "Aceleração"
+msgstr "ความเร่ง"
+
+msgid "parado, sobra só a gravidade: 1 g para baixo"
+msgstr "เมื่ออยู่นิ่งจะเหลือเพียงแรงโน้มถ่วง: 1 g ลงด้านล่าง"
+
+msgid "Inclinação"
+msgstr "ความเอียง"
+
+msgid "Campo magnético"
+msgstr "สนามแม่เหล็ก"
+
+msgid "Bússola"
+msgstr "เข็มทิศ"
+
+msgid "em pé"
+msgstr "ตั้งตรง"
+
+msgid "com a tela para cima"
+msgstr "หงายหน้าจอขึ้น"
+
+msgid "com a tela para baixo"
+msgstr "คว่ำหน้าจอลง"
+
+msgid "Posição do aparelho"
+msgstr "ตำแหน่งของอุปกรณ์"
+
+msgid "a média de todos os processadores lógicos"
+msgstr "ค่าเฉลี่ยของตัวประมวลผลแบบลอจิคัลทั้งหมด"
+
+msgid "quanto do tempo é do próprio Windows e dos drivers"
+msgstr "สัดส่วนเวลาที่ใช้โดย Windows เองและโปรแกรมควบคุม"
+
+msgid "o que os drivers adiam das interrupções; alto, trava o som e o mouse"
+msgstr "งานที่โปรแกรมควบคุมเลื่อนออกจากอินเทอร์รัปต์ หากสูงจะทำให้เสียงและเมาส์กระตุก"
+
+msgid "o hardware pedindo atenção"
+msgstr "ฮาร์ดแวร์ที่ขอให้จัดการ"
+
+msgid "tempo desligado em parte para economizar energia; quanto maior o número, mais fundo"
+msgstr "เวลาที่ปิดบางส่วนเพื่อประหยัดพลังงาน ยิ่งตัวเลขมากยิ่งลึก"
+
+msgid "Páginas buscadas por segundo"
+msgstr "เพจที่ดึงมาต่อวินาที"
+
+msgid "pedaços de memória que não estavam à mão, da RAM ou do disco"
+msgstr "ส่วนของหน่วยความจำที่ไม่ได้อยู่ใกล้มือ จาก RAM หรือจากดิสก์"
+
+msgid "desde que o Windows ligou a placa"
+msgstr "ตั้งแต่ Windows เริ่มใช้งานการ์ด"
+
+msgid "Uso da placa"
+msgstr "การใช้งานการ์ด"
+
+msgid "do enlace de {0}"
+msgstr "ของลิงก์ {0}"
+
+msgid "quanto do tempo o disco passou ocupado; 100 % = saturado, mesmo com pouca velocidade"
+msgstr "สัดส่วนเวลาที่ดิสก์ไม่ว่าง; 100 % = เต็มกำลัง แม้ความเร็วจะต่ำ"
+
+msgid "sem pedidos agora"
+msgstr "ไม่มีคำขอในขณะนี้"
+
+msgid "da chegada do pedido até a resposta"
+msgstr "ตั้งแต่คำขอมาถึงจนได้คำตอบ"
+
+msgid "os que esperam a vez neste instante"
+msgstr "คำขอที่กำลังรอคิวอยู่ในขณะนี้"
+
+msgid "o Windows só o informa com a localização ligada, em Configurações, Privacidade"
+msgstr "Windows จะรายงานเฉพาะเมื่อเปิดตำแหน่งที่ตั้งไว้ใน การตั้งค่า ความเป็นส่วนตัว"
+
+msgid "Enlace para receber"
+msgstr "ลิงก์สำหรับรับ"
+
+msgid "Enlace para enviar"
+msgstr "ลิงก์สำหรับส่ง"
+
+msgid "a velocidade que o rádio escolheu agora, conforme o sinal"
+msgstr "ความเร็วที่วิทยุเลือกใช้ขณะนี้ตามสัญญาณ"
+
+msgid "trocados por outros da reserva depois de sair da fábrica"
+msgstr "ถูกแทนที่ด้วยส่วนสำรองหลังออกจากโรงงาน"
+
+msgid "leituras e gravações que o disco não conseguiu corrigir"
+msgstr "การอ่านและการเขียนที่ดิสก์แก้ไขไม่ได้"
+
+msgid "Duração"
+msgstr "ระยะเวลา"
+
+msgid "Pressão"
+msgstr "ความดัน"
+
+msgid "Vida útil"
+msgstr "อายุการใช้งาน"
+
+msgid "{0} MT/s: cada ciclo vale por duas transferências"
+msgstr "{0} MT/s: แต่ละรอบนับเป็นการถ่ายโอนสองครั้ง"
+
+msgid "Já foi contido por"
+msgstr "เคยถูกจำกัดโดย"
+
+msgid "desde que o computador ligou"
+msgstr "ตั้งแต่เปิดคอมพิวเตอร์"
+
+msgid "Anel dos núcleos contido por"
+msgstr "ริงบัสของคอร์ถูกจำกัดโดย"
+
+msgid "o que segura a ligação entre os núcleos e o cache L3"
+msgstr "สิ่งที่จำกัดการเชื่อมต่อระหว่างคอร์กับแคช L3"
+
+msgid "Tempo contido pelo consumo"
+msgstr "เวลาที่ถูกจำกัดโดยการใช้พลังงาน"
+
+msgid "quanto do tempo o limite de consumo segurou os núcleos"
+msgstr "สัดส่วนเวลาที่ขีดจำกัดพลังงานจำกัดคอร์ไว้"
+
+msgid "Anel dos núcleos"
+msgstr "ริงบัสของคอร์"
+
+msgid "a ligação entre os núcleos e o cache L3"
+msgstr "การเชื่อมต่อระหว่างคอร์กับแคช L3"
+
+msgid "agora é o {0}; faltam {1} °C para o limite"
+msgstr "ขณะนี้คือ {0}; เหลืออีก {1} °C จะถึงขีดจำกัด"
+
+msgid "agora é o {0}"
+msgstr "ขณะนี้คือ {0}"
+
+msgid "Núcleo mais quente"
+msgstr "คอร์ที่ร้อนที่สุด"
+
+msgid "Média dos núcleos"
+msgstr "ค่าเฉลี่ยของคอร์"
+
+msgid "este Dell só informa por um caminho que pode dar engasgos: autorize nas Opções, aba Sensores"
+msgstr "Dell เครื่องนี้รายงานด้วยวิธีที่อาจทำให้กระตุกเท่านั้น: อนุญาตได้ในตัวเลือก แท็บเซ็นเซอร์"
+
+msgid "{0}; quanto a placa manda para ela"
+msgstr "{0}; ปริมาณที่เมนบอร์ดส่งไปให้พัดลม"
+
+msgid "Tampa do gabinete"
+msgstr "ฝาตัวเครื่อง"
+
+msgid "foi aberta"
+msgstr "ถูกเปิดออก"
+
+msgid "{0}; só vale se a placa tiver o sensor de intrusão ligado, e o aviso fica até o BIOS o apagar"
+msgstr "{0}; ใช้ได้เฉพาะเมื่อเมนบอร์ดต่อเซ็นเซอร์ตรวจจับการเปิดฝาไว้ และคำเตือนจะคงอยู่จนกว่า BIOS จะล้าง"
+
+msgid "Reduções leves por calor"
+msgstr "การลดความเร็วเล็กน้อยเพราะความร้อน"
+
+msgid "Reduções fortes por calor"
+msgstr "การลดความเร็วอย่างมากเพราะความร้อน"
+
+msgid "vezes em que o disco andou mais devagar para esfriar; {0} no total"
+msgstr "จำนวนครั้งที่ดิสก์ทำงานช้าลงเพื่อลดความร้อน; รวม {0}"
+
+msgid "Espaço usado em {0}"
+msgstr "พื้นที่ที่ใช้ใน {0}"
+
+msgid "a nota do atributo {0}, {1}"
+msgstr "คะแนนของแอตทริบิวต์ {0}, {1}"
+
+msgid "Tempo até a carga cheia"
+msgstr "เวลาจนกว่าจะชาร์จเต็ม"
+
+msgid "no ritmo de agora; perto do fim ela carrega mais devagar"
+msgstr "ตามอัตราปัจจุบัน เมื่อใกล้เต็มจะชาร์จช้าลง"
+
+msgid "Energia guardada"
+msgstr "พลังงานที่เก็บไว้"
+
+msgid "Uso do processador"
+msgstr "การใช้งานตัวประมวลผล"
+
+msgid "Energia gasta"
+msgstr "พลังงานที่ใช้ไป"
+
+msgid "desde que o programa abriu, ou desde que os mínimos e máximos foram zerados"
+msgstr "ตั้งแต่เปิดโปรแกรม หรือตั้งแต่รีเซ็ตค่าต่ำสุดและค่าสูงสุด"
+
+msgid "Pente de memória"
+msgstr "โมดูลหน่วยความจำ"
+
+msgid "Tempo de resposta"
+msgstr "เวลาตอบสนอง"
+
+msgid "Placas de rede"
+msgstr "การ์ดเครือข่าย"
+
+msgid "Chipset (informado ao chip)"
+msgstr "ชิปเซ็ต (รายงานให้ชิป)"
+
+msgid "Processador (informado ao chip)"
+msgstr "ตัวประมวลผล (รายงานให้ชิป)"
+
+msgid "Controlador de memória (informado ao chip)"
+msgstr "ตัวควบคุมหน่วยความจำ (รายงานให้ชิป)"
+
+msgid "Processador {0} (medida dele mesmo)"
+msgstr "ตัวประมวลผล {0} (ค่าที่วัดเอง)"
+
+msgid "Diodo {0}"
+msgstr "ไดโอด {0}"
+
+msgid "Termistor {0}"
+msgstr "เทอร์มิสเตอร์ {0}"
+
+msgid "Processador {0}, segundo chip (medida dele mesmo)"
+msgstr "ตัวประมวลผล {0}, ชิปที่สอง (ค่าที่วัดเอง)"
+
+msgid "Memória, encaixe {0}"
+msgstr "หน่วยความจำ ช่อง {0}"
+
+msgid "Entrada digital {0}"
+msgstr "อินพุตดิจิทัล {0}"
+
+msgid "Repouso em C{0}"
+msgstr "พักใน C{0}"
+
+msgid "Sinal"
+msgstr "สัญญาณ"
+
+msgid "Canal"
+msgstr "ช่องสัญญาณ"
+
+msgid "Ambiente"
+msgstr "สภาพแวดล้อม"
+
+msgid "sim"
+msgstr "ใช่"
+
+msgid "Giro"
+msgstr "การหมุนรอบตัว"
+
+msgid "0° = norte, 90° = leste"
+msgstr "0° = เหนือ, 90° = ตะวันออก"
+
+msgid "girado {0}°"
+msgstr "หมุนไป {0}°"
+
+msgid "Aparelho Bluetooth"
+msgstr "อุปกรณ์ Bluetooth"
+
+msgid "vazia"
+msgstr "หมด"
+
+msgid "baixa"
+msgstr "ต่ำ"
+
+msgid "cheia"
+msgstr "เต็ม"
+
+msgid "Atividade"
+msgstr "กิจกรรม"
+
+msgid "Umidade"
+msgstr "ความชื้น"
+
+msgid "Contagem"
+msgstr "จำนวนนับ"
+
+msgid "Movimento"
+msgstr "การเคลื่อนไหว"
+
+msgid "fechada"
+msgstr "ปิดอยู่"
+
+msgid "Dissipador {0}"
+msgstr "ฮีตซิงก์ {0}"
+
+msgid "Entrada auxiliar {0}"
+msgstr "อินพุตเสริม {0}"
