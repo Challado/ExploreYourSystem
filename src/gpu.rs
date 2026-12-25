@@ -581,7 +581,7 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
     if sources > 0 {
         info.push(line("Saídas de vídeo", sources.to_string(), "quantos monitores a placa pode acionar ao mesmo tempo"));
     }
-    if let Some(node) = node {
+    if let Some(node) = node.filter(|node| owns(&node.id(), &a.name)) {
         info.extend(node.notes().into_iter().map(|(item, value, detail)| line(item, value, detail)));
     }
     info.push(line("LUID", format!("0x{:08X}_0x{:08X}", luid >> 32, luid as u32), "identifica a placa até a próxima partida"));
@@ -1172,8 +1172,7 @@ impl GpuLive {
         let has_caps = k.query(KMTQAITYPE_ADAPTERPERFDATA_CAPS, &mut caps);
         let limit = |tenths: u32| Some(tenths as f32 / 10.0).filter(|celsius| has_caps && (50.0..=130.0).contains(celsius));
         let (warning, maximum) = (limit(caps.TemperatureWarning), limit(caps.TemperatureMax));
-        // Uma placa virtual responde pelo desenhista de reserva do Windows, que é outro dispositivo.
-        let node = device_node(&k).filter(|node| !node.id().to_ascii_uppercase().starts_with("ROOT\\BASICRENDER") || name.contains("Basic Render"));
+        let node = device_node(&k).filter(|node| owns(&node.id(), &name));
         Some(Self {
             luid,
             name,
@@ -1436,6 +1435,11 @@ const IDLE_EVERY: Duration = Duration::from_secs(30);
 
 /// Depois disto, quem não respondeu não responderá.
 const SETTLED: Duration = Duration::from_secs(300);
+
+/// Uma placa virtual responde pelo desenhista de reserva do Windows, que é outro dispositivo.
+fn owns(id: &str, name: &str) -> bool {
+    !id.to_ascii_uppercase().starts_with("ROOT\\BASICRENDER") || name.contains("Basic Render")
+}
 
 /// O dispositivo da placa no Windows (do Windows 10 em diante).
 fn device_node(k: &Kmt) -> Option<crate::disks::Node> {

@@ -209,7 +209,9 @@ pub fn rows(page: usize) -> Vec<Row> {
     }
     let mut found: Vec<(Vec<u32>, String, String, Setup)> = Vec::new();
     enumerate(manager, if drivers { DRIVER } else { SERVICE }, 3, |entry| unsafe {
-        found.push((entry.to_vec(), from_wide(entry[0] as *const u16), from_wide(entry[1] as *const u16), setup(manager, entry[0] as *const u16)));
+        // Um nome que o Windows devolve sem achar o texto dele: vale o curto.
+        let shown = Some(from_wide(entry[1] as *const u16)).filter(|name| !name.starts_with('@')).unwrap_or_else(|| from_wide(entry[0] as *const u16));
+        found.push((entry.to_vec(), from_wide(entry[0] as *const u16), shown, setup(manager, entry[0] as *const u16)));
     });
     unsafe { CloseServiceHandle(manager) };
     let (failures, mut images) = (failures(), if drivers { loaded() } else { Vec::new() });

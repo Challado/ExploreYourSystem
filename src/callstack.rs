@@ -278,11 +278,13 @@ pub fn chains(pid: u32) -> Page {
 pub fn chain(thread: u32) -> Page {
     match links(thread) {
         Ok((nodes, cycle)) => {
-            let alone = nodes.len() == 1;
+            let (alone, runs) = (nodes.len() == 1, nodes.first().is_some_and(|node| node.ObjectStatus.0 == 2));
             let mut rows = told(nodes, cycle);
             if alone {
                 // Sozinha, "executando" só quer dizer que nada conhecido a segura.
-                rows[0].cells[1] = ours("");
+                if runs {
+                    rows[0].cells[1] = ours("");
+                }
                 rows.push(row("", [ours("Não espera por outra thread")]));
             }
             Page { rows, pending: false }

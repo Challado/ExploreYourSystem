@@ -81,7 +81,8 @@ pub fn counters(id: &str) -> Vec<Entry> {
     if let (Some(send), Some(receive)) = (device.number(0x0001_0108), device.number(0x0001_0109)) {
         out.push(line(LINK, "Memória de envio / recebimento da placa", format!("{} / {} bytes", thousands(send), thousands(receive)), ""));
     }
-    if let Some(packets) = device.number(0x0001_0115) {
+    // Tudo ligado é a placa dizendo que não tem limite.
+    if let Some(packets) = device.number(0x0001_0115).filter(|packets| *packets < 0xFFFF_FFFF) {
         out.push(line(LINK, "Pacotes por pedido de envio", thousands(packets), ""));
     }
     if let Some(name) = device.ask(0x0001_010D, 256) {

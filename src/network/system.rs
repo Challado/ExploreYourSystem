@@ -494,6 +494,15 @@ const GLOBAL: [Property; 7] = [
     ("PacketCoalescingFilter", "Junta os pacotes de difusão antes de avisar", OFF_ON, ""),
 ];
 
+/// "@%SystemRoot%\\system32\\nlasvc.dll,-1000", sem o texto que devia estar lá → "nlasvc.dll".
+fn file_name(written: &str) -> String {
+    if !written.starts_with('@') {
+        return written.to_string();
+    }
+    let path = written.split(',').next().unwrap_or("");
+    path.rsplit('\\').next().unwrap_or("").trim_start_matches('@').to_string()
+}
+
 fn describe(object: &Object, properties: &[Property]) -> Vec<Line> {
     properties
         .iter()
@@ -611,7 +620,7 @@ pub fn library() -> Vec<Entry> {
                 _ => "Outro",
             };
             let written = one.lpszIdentifier.to_string().unwrap_or_default();
-            let title = Some(crate::facts::indirect(&written)).filter(|title| !title.is_empty()).unwrap_or(written);
+            let title = Some(crate::facts::indirect(&written)).filter(|title| !title.is_empty()).unwrap_or_else(|| file_name(&written));
             names.push(line(title, kind, if one.fActive.as_bool() { "" } else { "desligado" }));
         }
         WSACleanup();
@@ -927,6 +936,7 @@ mod tests {
 
     #[test]
     fn alcance_custo_e_tipo() {
+        assert_eq!([file_name(r"@%SystemRoot%\system32\nlasvc.dll,-1000"), file_name("Tcpip")], ["nlasvc.dll", "Tcpip"]);
         assert_eq!(reach(0x440), ["Internet", "Internet"]);
         assert_eq!(reach(0x12), ["Só os vizinhos", "Ligada, sem tráfego"]);
         assert_eq!(cost(0x4_0002), ("Limitada, com franquia", "em roaming".to_string()));
