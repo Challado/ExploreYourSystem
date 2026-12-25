@@ -9216,3 +9216,1845 @@ msgstr "Kælikubbur {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Aukainntak {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Bergmálsbeiðnir (ping)"
+
+msgid "Respostas de eco"
+msgstr "Bergmálssvör"
+
+msgid "Destino inalcançável"
+msgstr "Ekki næst til áfangastaðar"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Tíminn rann út á leiðinni"
+
+msgid "Avisos de rota melhor"
+msgstr "Ábendingar um betri leið"
+
+msgid "Procura de vizinho"
+msgstr "Leit að nágranna"
+
+msgid "Resposta de vizinho"
+msgstr "Svar nágranna"
+
+msgid "Anúncios de roteador"
+msgstr "Tilkynningar beinis"
+
+msgid "Mensagens com erro"
+msgstr "Skilaboð með villum"
+
+msgid "Endereços desta máquina"
+msgstr "Vistföng þessarar tölvu"
+
+msgid "Rotas conhecidas"
+msgstr "Þekktar leiðir"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Hopp sem pakki þolir (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Sekúndur í bið eftir brotum"
+
+msgid "Conexões na tabela"
+msgstr "Tengingar í töflunni"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Stysta bið fyrir endurtekningu (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Lengsta bið fyrir endurtekningu (ms)"
+
+msgid "da própria máquina"
+msgstr "af tölvunni sjálfri"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "sjálfvirkt: enginn DHCP-þjónn svaraði"
+
+msgid "privado, só vale na rede local"
+msgstr "einkavistfang, gildir aðeins á staðarnetinu"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "frá netveitunni, deilt milli viðskiptavina (CGNAT)"
+
+msgid "multidifusão"
+msgstr "fjölvarp"
+
+msgid "público"
+msgstr "opinbert"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "bundið við tengilinn, gildir aðeins milli nágranna"
+
+msgid "público, por túnel Teredo"
+msgstr "opinbert, um Teredo-göng"
+
+msgid "público, por túnel 6to4"
+msgstr "opinbert, um 6to4-göng"
+
+msgid "Fixo, digitado à mão"
+msgstr "Fast, slegið inn handvirkt"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Beinir, með handahófskenndum enda (tímabundið, vegna persónuverndar)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Beinir (sjálfvirk stilling)"
+
+msgid "Automático (APIPA)"
+msgstr "Sjálfvirkt (APIPA)"
+
+msgid "Inválido"
+msgstr "Ógilt"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Tvítekið: önnur tölva notar það sama"
+
+msgid "Em fim de uso"
+msgstr "Að renna sitt skeið"
+
+msgid "sem prazo"
+msgstr "án tímamarka"
+
+msgid "Máscara"
+msgstr "Netmaski"
+
+msgid "cabem {0} máquinas"
+msgstr "rúmar {0} tölvur"
+
+msgid "Endereço de difusão"
+msgstr "Útvarpsvistfang"
+
+msgid "fala com todas de uma vez"
+msgstr "talar við allar í einu"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "hve margir bitar tilheyra netinu; afgangurinn er tölvunnar"
+
+msgid "Válido por"
+msgstr "Gildir í"
+
+msgid "Preferido por"
+msgstr "Tekið fram yfir önnur í"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "eftir það nota nýjar tengingar annað"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "reiknað af Windows eftir hraðanum"
+
+msgid "fixada à mão"
+msgstr "stillt handvirkt"
+
+msgid "Métrica"
+msgstr "Leiðarkostnaður"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · þegar tvö netkort eru tengd gildir það lægsta"
+
+msgid "Maior pacote (MTU)"
+msgstr "Stærsti pakki (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Áframsendir pakka frá öðrum tölvum"
+
+msgid "funciona como um roteador"
+msgstr "virkar eins og beinir"
+
+msgid "Rota padrão ignorada"
+msgstr "Sjálfgefin leið hunsuð"
+
+msgid "Procura de roteador"
+msgstr "Leit að beini"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Vistföng um DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "það sem beinirinn tilkynnir"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Önnur gögn um DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "Prófanir á tvíteknu vistfangi"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "spurningar áður en vistfang er notað"
+
+msgid "Vizinho lembrado por"
+msgstr "Nágranna minnst í"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "eftir það er vélbúnaðarvistfangið staðfest aftur"
+
+msgid "Endereço obtido em"
+msgstr "Vistfang fengið"
+
+msgid "Renova a partir de"
+msgstr "Endurnýjar frá og með"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "spyr sama DHCP-þjón"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Leitar að öðrum þjóni frá og með"
+
+msgid "Endereço vence em"
+msgstr "Vistfang rennur út"
+
+msgid "Fixos, digitados à mão"
+msgstr "Fastir, slegnir inn handvirkt"
+
+msgid "Origem dos servidores"
+msgstr "Uppruni þjónanna"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Skráir heiti þessarar tölvu í DNS"
+
+msgid "em redes com domínio"
+msgstr "á netum með léni"
+
+msgid "Domínio digitado à mão"
+msgstr "Lén slegið inn handvirkt"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "Lén frá DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "gamla aðferðin til að finna tölvur eftir heiti"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "með því kemur vistfangið frá þjóni á netinu"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6-auðkenni (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "leiðin út á önnur net"
+
+msgid "Sufixo desta conexão"
+msgstr "Viðskeyti þessarar tengingar"
+
+msgid "completa os nomes curtos"
+msgstr "fyllir út stutt heiti"
+
+msgid "Sufixo de pesquisa"
+msgstr "Leitarviðskeyti"
+
+msgid "nomes do Windows antigo"
+msgstr "heiti úr eldra Windows"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4-stillingar"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6-stillingar"
+
+msgid "Grupos de multidifusão"
+msgstr "Fjölvarpshópar"
+
+msgid "todas as máquinas da rede"
+msgstr "allar tölvur á netinu"
+
+msgid "todos os roteadores"
+msgstr "allir beinar"
+
+msgid "inscrição nos grupos"
+msgstr "skráning í hópana"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "heiti á staðarnetinu (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "heiti á staðarnetinu (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "uppgötvun tækja (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "nákvæmnisklukka (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "leit að nágrönnum"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "stillt handvirkt eða af DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "samkvæmt ábendingu beinis (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "beint, án þess að fara um beini"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "sjálfgefin leið: allt sem á sér enga aðra"
+
+msgid "uma máquina só"
+msgstr "ein tölva"
+
+msgid "rede inteira"
+msgstr "heilt net"
+
+msgid "métrica {0}"
+msgstr "leiðarkostnaður {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Í minni, ekki notað nýlega"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "tilbúið vélbúnaðarvistfang (persónuvernd eða sýndarvél)"
+
+msgid "O que este driver não informa"
+msgstr "Það sem þessi rekill gefur ekki upp"
+
+msgid "Só no envio"
+msgstr "Aðeins við sendingu"
+
+msgid "Só no recebimento"
+msgstr "Aðeins við móttöku"
+
+msgid "No envio e no recebimento"
+msgstr "Við sendingu og móttöku"
+
+msgid "desligado nas configurações do driver"
+msgstr "slökkt í stillingum rekilsins"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "uppsett netsía kemur í veg fyrir það"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "gamall rekill á leiðinni kemur í veg fyrir það"
+
+msgid "o computador encaminha pacotes"
+msgstr "tölvan áframsendir pakka"
+
+msgid "desligado no Windows inteiro"
+msgstr "slökkt í öllu Windows"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Stuðning móðurborðsins vantar (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Eigin rekil vantar"
+
+msgid "Faltam recursos no barramento"
+msgstr "Tilföng vantar á gagnabrautinni"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Minnisvernd vantar (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Vistfangarými vantar"
+
+msgid "O Windows não permite"
+msgstr "Windows leyfir það ekki"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows má slökkva á því til að spara orku"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Vekur tölvuna með sérstökum pakka"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Vekur tölvuna með væntanlegum pökkum"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Hvílist þegar engin umferð er"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Sefur án snúru eða nets"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Svarar nágrönnum meðan tölvan sefur"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Svarar IPv6-nágrönnum meðan tölvan sefur"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Skiptir um Wi-Fi-lykla meðan tölvan sefur"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Safnar útvarpspökkum saman áður en látið er vita"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Vinna sem það léttir af örgjörvanum"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4-gátsumma"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "TCP-gátsumma yfir IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "TCP-gátsumma yfir IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "UDP-gátsumma yfir IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "UDP-gátsumma yfir IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Skiptir stórum sendingum yfir IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Skiptir stórum sendingum yfir IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Skiptir stórum sendingum, útgáfa 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Sameinar móttekna pakka yfir IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Sameinar móttekna pakka yfir IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Dreifing á kjarna (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "móttökunni er skipt milli kjarna örgjörvans"
+
+msgid "Filas de recebimento"
+msgstr "Móttökuraðir"
+
+msgid "Núcleos que pode usar"
+msgstr "Kjarnar sem það má nota"
+
+msgid "Primeiro núcleo"
+msgstr "Fyrsti kjarni"
+
+msgid "Último núcleo"
+msgstr "Síðasti kjarni"
+
+msgid "Como escolhe os núcleos"
+msgstr "Hvernig það velur kjarnana"
+
+msgid "O mais próximo"
+msgstr "Sá næsti"
+
+msgid "O mais próximo, fixo"
+msgstr "Sá næsti, fastur"
+
+msgid "Por nó de memória"
+msgstr "Eftir minnishnút"
+
+msgid "Por nó de memória, fixo"
+msgstr "Eftir minnishnút, fast"
+
+msgid "Os menos possíveis"
+msgstr "Sem fæstir"
+
+msgid "Interrupções próprias"
+msgstr "Eigin ígrip"
+
+msgid "Máquinas virtuais"
+msgstr "Sýndarvélar"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Raðir fyrir hverja sýndarvél (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Hve margar raðir"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Tekur við öllum VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Netkort sem tölvur deila (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Hlutar sem það getur skipst í"
+
+msgid "Partes em uso"
+msgstr "Hlutar í notkun"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Beinn minnisaðgangur (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "afritar milli tölva án þess að fara um örgjörvann"
+
+msgid "Máximo de conexões"
+msgstr "Hámarksfjöldi tenginga"
+
+msgid "Linha telefônica"
+msgstr "Símalína"
+
+msgid "Rede elétrica"
+msgstr "Raflagnir"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Skammdrægt þráðlaust samband (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Netsnúra (802.3)"
+
+msgid "Meio físico"
+msgstr "Efnislegur miðill"
+
+msgid "Versão do NDIS do driver"
+msgstr "NDIS-útgáfa rekilsins"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "netviðmótið í Windows sem hann var skrifaður fyrir"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "sýndarnet í sömu snúru"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Í báðar áttir samtímis"
+
+msgid "Tem conector"
+msgstr "Er með tengi"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Falið í Nettengingum"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Tekur við allri umferð á snúrunni"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "hlustunarhamur (promiscuous): eitthvert forrit er að hlera netið"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Ætlað fyrir gagnageymslu (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Tenging við móðurborðið"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Hraðasta tenging sem það styður"
+
+msgid "Conexão USB"
+msgstr "USB-tenging"
+
+msgid "o estado de energia do dispositivo"
+msgstr "orkustaða tækisins"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (með stuðningi 4G)"
+
+msgid "Modem desligado"
+msgstr "Slökkt á mótaldi"
+
+msgid "Sem chip"
+msgstr "Ekkert SIM-kort"
+
+msgid "Chip com defeito"
+msgstr "Gallað SIM-kort"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM-kort án virkrar línu"
+
+msgid "pede o PIN do chip"
+msgstr "biður um PIN-númer SIM-kortsins"
+
+msgid "Modem bloqueado"
+msgstr "Mótald læst"
+
+msgid "preso a uma operadora"
+msgstr "bundið við eitt símafyrirtæki"
+
+msgid "Sem perfil no eSIM"
+msgstr "Engin áskrift á eSIM"
+
+msgid "Fora da rede"
+msgstr "Ekki á neti"
+
+msgid "Na rede da operadora"
+msgstr "Á neti símafyrirtækisins"
+
+msgid "Na rede de uma parceira"
+msgstr "Á neti samstarfsaðila"
+
+msgid "Recusado pela operadora"
+msgstr "Hafnað af símafyrirtækinu"
+
+msgid "menos de 0,2 %"
+msgstr "minna en 0,2 %"
+
+msgid "mais de 12,8 %"
+msgstr "meira en 12,8 %"
+
+msgid "Operadora do chip"
+msgstr "Símafyrirtæki SIM-kortsins"
+
+msgid "Operadora em uso"
+msgstr "Símafyrirtæki í notkun"
+
+msgid "Tecnologia em uso"
+msgstr "Tækni í notkun"
+
+msgid "Tecnologias da rede"
+msgstr "Tækni netsins"
+
+msgid "Aviso da operadora"
+msgstr "Skilaboð símafyrirtækisins"
+
+msgid "Erro ao entrar na rede"
+msgstr "Villa við innskráningu á netið"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Villa við innskráningu á gagnanetið"
+
+msgid "Erros no sinal"
+msgstr "Villur í merkinu"
+
+msgid "Conexão de dados"
+msgstr "Gagnatenging"
+
+msgid "Rádio no Windows"
+msgstr "Sendir í Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "hnappur farsímanetsins og flugstilling"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Sendir á rofa tækisins"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "rofinn eða lykillinn á fartölvunni"
+
+msgid "Fabricante do modem"
+msgstr "Framleiðandi mótalds"
+
+msgid "Modelo do modem"
+msgstr "Gerð mótalds"
+
+msgid "Programa interno do modem"
+msgstr "Fastbúnaður mótalds"
+
+msgid "Tecnologias do modem"
+msgstr "Tækni mótaldsins"
+
+msgid "Número do modem (IMEI)"
+msgstr "Númer mótalds (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "auðkennir tækið: ekki birta það opinberlega"
+
+msgid "Número do chip (ICCID)"
+msgstr "Númer SIM-korts (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "auðkennir SIM-kortið: ekki birta það opinberlega"
+
+msgid "identifica a linha: não o publique"
+msgstr "auðkennir línuna: ekki birta það opinberlega"
+
+msgid "Telefone da linha"
+msgstr "Símanúmer línunnar"
+
+msgid "Sem resposta"
+msgstr "Ekkert svar"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "svaraði aldrei: sum tæki hunsa spurninguna"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Hraðast og hægast"
+
+msgid "Variação"
+msgstr "Sveiflur"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "það sem truflar símtöl og leiki"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Opin gátt {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Talar við forrit (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "slökkt á beininum, eða hann hefur þetta ekki"
+
+msgid "Número do modelo"
+msgstr "Gerðarnúmer"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "forrit á netinu geta opnað gáttir á beininum"
+
+msgid "Endereço na Internet"
+msgstr "Vistfang á Internetinu"
+
+msgid "Conexão com o provedor"
+msgstr "Tenging við netveituna"
+
+msgid "Conectado há"
+msgstr "Tengt í"
+
+msgid "Tipo do acesso"
+msgstr "Tegund aðgangs"
+
+msgid "Cabo do provedor"
+msgstr "Snúra frá netveitunni"
+
+msgid "Velocidade para receber"
+msgstr "Móttökuhraði"
+
+msgid "a que o roteador informa"
+msgstr "sá sem beinirinn gefur upp"
+
+msgid "Velocidade para enviar"
+msgstr "Sendihraði"
+
+msgid "Recebido pelo roteador"
+msgstr "Móttekið af beininum"
+
+msgid "Enviado pelo roteador"
+msgstr "Sent af beininum"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "frá öllum tækjum á netinu; margir byrja aftur á núlli eftir hver 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "Gáttataflan uppi í"
+
+msgid "Nome na rede"
+msgstr "Heiti á netinu"
+
+msgid "Domínio do DNS"
+msgstr "DNS-lén"
+
+msgid "Difusão"
+msgstr "Útvarp"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "Spyr WINS-þjóninn"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Útvarp og síðan WINS-þjónninn"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS-þjónninn og síðan útvarp"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Leit að eldri heitum (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Áframsendir pakka milli netkorta"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "þegar kveikt er á þessu virkar hún eins og beinir"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Áframsendir WINS-fyrirspurnir"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Heiti fyrir eldra Windows (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "allt að 15 stafir"
+
+msgid "Grupo de trabalho"
+msgstr "Vinnuhópur"
+
+msgid "Domínio do Windows"
+msgstr "Windows-lén"
+
+msgid "o computador é administrado por ele"
+msgstr "tölvunni er stjórnað af því"
+
+msgid "Descrição na rede"
+msgstr "Lýsing á netinu"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "það sem aðrir sjá við hlið heitisins"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Endingar sem eru prófaðar á stutt heiti"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "listi stilltur handvirkt eða af fyrirtækinu"
+
+msgid "Rede local, com roteador"
+msgstr "Staðarnet, með beini"
+
+msgid "Só os vizinhos"
+msgstr "Aðeins nágrannarnir"
+
+msgid "Ligada, sem tráfego"
+msgstr "Tengt, engin umferð"
+
+msgid "Pública"
+msgstr "Opinbert"
+
+msgid "Do domínio"
+msgstr "Lénsnet"
+
+msgid "Limitada, com franquia"
+msgstr "Takmarkað, með gagnamagni"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Takmarkað, greitt eftir notkun"
+
+msgid "passou da franquia"
+msgstr "gagnamagnið er uppurið"
+
+msgid "rede congestionada"
+msgstr "álag á netinu"
+
+msgid "em roaming"
+msgstr "í reiki"
+
+msgid "perto do fim da franquia"
+msgstr "gagnamagnið er að klárast"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "innskráningarsíða heldur aftur af tengingunni: opnaðu vafrann"
+
+msgid "por um proxy"
+msgstr "um staðgengilsþjón"
+
+msgid "este computador fica escondido dos outros"
+msgstr "þessi tölva er falin fyrir hinum"
+
+msgid "os outros podem ver este computador"
+msgstr "hinar geta séð þessa tölvu"
+
+msgid "Tipo da rede"
+msgstr "Tegund nets"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Windows-eldveggur á þessu neti"
+
+msgid "Alcance em IPv4"
+msgstr "Samband yfir IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "Samband yfir IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "Já, án þess að auðkenna sig"
+
+msgid "Sim, identificado"
+msgstr "Já, auðkennd"
+
+msgid "Rede de um domínio"
+msgstr "Net léns"
+
+msgid "Conectada desde"
+msgstr "Tengt síðan"
+
+msgid "Conhecida desde"
+msgstr "Þekkt síðan"
+
+msgid "Franquia de dados"
+msgstr "Gagnamagn"
+
+msgid "Gasto da franquia"
+msgstr "Notað gagnamagn"
+
+msgid "Tamanho da franquia"
+msgstr "Stærð gagnamagns"
+
+msgid "A franquia recomeça em"
+msgstr "Gagnamagnið endurnýjast"
+
+msgid "pela melhor das conexões"
+msgstr "um bestu tenginguna"
+
+msgid "conhecida desde {0}"
+msgstr "þekkt síðan {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "þessi hefur Internetið sem hinar nota"
+
+msgid "esta recebe a Internet de outra"
+msgstr "þessi fær Internetið frá annarri"
+
+msgid "Internet repartida com outros"
+msgstr "Internetinu deilt með öðrum"
+
+msgid "Usa um servidor proxy"
+msgstr "Notar staðgengilsþjón"
+
+msgid "a escolha de quem usa este computador"
+msgstr "val þess sem notar þessa tölvu"
+
+msgid "guardado, sem uso"
+msgstr "vistað, ekki í notkun"
+
+msgid "Endereços que vão direto"
+msgstr "Vistföng sem fara beint"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Stillingaskrifta (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Finnur staðgengilsþjón netsins sjálfkrafa"
+
+msgid "vale para os serviços do Windows"
+msgstr "gildir fyrir þjónustur Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "Fyrir þjónustur Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "bendir á þessa tölvu: í reynd lokað"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (nafnaþjónn)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (eigandi svæðis)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (heiti vistfangs)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (þjónusta)"
+
+msgid "registro do tipo {0}"
+msgstr "færsla af gerðinni {0}"
+
+msgid "Não existe"
+msgstr "Er ekki til"
+
+msgid "Sem resposta desse tipo"
+msgstr "Ekkert svar af þessari gerð"
+
+msgid "vale por mais {0}"
+msgstr "gildir í {0} í viðbót"
+
+msgid "Nomes guardados"
+msgstr "Vistuð heiti"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "þjónustan DNS-biðlari er stöðvuð"
+
+msgid "Nomes fixados"
+msgstr "Föst heiti"
+
+msgid "o arquivo só tem comentários"
+msgstr "skráin hefur aðeins athugasemdir"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Heiti úr eldra Windows (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Alltaf notað þegar þjónninn styður það"
+
+msgid "servidor que o Windows conhece"
+msgstr "þjónn sem Windows þekkir"
+
+msgid "Muito restrita"
+msgstr "Mjög takmarkað"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Móttökugluggi sem stækkar"
+
+msgid "A mesma, pela empresa"
+msgstr "Það sama, stillt af fyrirtækinu"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Minnkar gluggann ef netið ræður ekki við"
+
+msgid "Controle de congestionamento"
+msgstr "Stjórn á netálagi"
+
+msgid "O padrão do Windows"
+msgstr "Sjálfgefið í Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Tilkynning um netálag (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Tími í hverjum pakka"
+
+msgid "Se o outro lado pedir"
+msgstr "Ef hinn endinn biður um það"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Pakkar í byrjun, án þess að bíða svars"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Bið fyrir endurtekningu, í byrjun"
+
+msgid "Menor espera antes de repetir"
+msgstr "Stysta bið fyrir endurtekningu"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Tilraunir til að opna tengingu"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Þolir breytilega töf án SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Bið áður en móttaka er staðfest"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Staðfestir eftir ákveðinn fjölda pakka"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Byrjar rólega eftir hlé"
+
+msgid "Proteção contra falta de memória"
+msgstr "Vörn gegn minnisskorti"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Fyrsta gátt fyrir tengingar héðan"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Fjöldi gátta fyrir tengingar héðan"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Dreifir móttöku á kjarnana (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Sameinar móttekna pakka (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Lætur netkortið vinna hluta verksins"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Afhendir netkortinu alla tenginguna"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Beinn aðgangur milli ólíkra neta"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Sekúndur þar til lokuð gátt losnar"
+
+msgid "Última porta para conexões daqui"
+msgstr "Síðasta gátt fyrir tengingar héðan"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Tími þar til aðgerðalaus tenging er athuguð"
+
+msgid "em milissegundos"
+msgstr "í millisekúndum"
+
+msgid "Repetições antes de desistir"
+msgstr "Endurtekningar áður en gefist er upp"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Finnur stærsta pakka fyrir leiðina"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Stórir gluggar og tími í pökkum"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Valkvæð staðfesting (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Breytt í skráningarskránni"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Hlutar IPv6 sem slökkt er á"
+
+msgid "todo ele"
+msgstr "allt saman"
+
+msgid "Modelo {0}"
+msgstr "Sniðmát {0}"
+
+msgid "fala direto com o Windows"
+msgstr "talar beint við Windows"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "forrit á milli: umferð hinna fer í gegnum það"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS og hosts-skrá"
+
+msgid "Domínio e rede local"
+msgstr "Lén og staðarnet"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Heiti meðal nágranna (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Hver flytur umferð forritanna"
+
+msgid "Quem responde pelos nomes"
+msgstr "Hver svarar fyrir heitin"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "mappa, falin: búin til af Windows eða viljandi"
+
+msgid "comunicação entre programas"
+msgstr "samskipti milli forrita"
+
+msgid "em uso por {0}"
+msgstr "í notkun af {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "í {0}, aðgerðalaus í {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "opnar skrár: {0}"
+
+msgid "O que este computador oferece"
+msgstr "Það sem þessi tölva býður upp á"
+
+msgid "Quem está ligado aqui"
+msgstr "Hverjir eru tengdir hér"
+
+msgid "Arquivos abertos daqui"
+msgstr "Skrár opnaðar héðan"
+
+msgid "Unidades de rede"
+msgstr "Netdrif"
+
+msgid "Servidores em uso"
+msgstr "Þjónar í notkun"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Breiðband (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Tengt í"
+
+msgid "Compressão"
+msgstr "Þjöppun"
+
+msgid "{0} % no envio"
+msgstr "{0} % við sendingu"
+
+msgid "de todos os usuários"
+msgstr "fyrir alla notendur"
+
+msgid "só deste usuário"
+msgstr "aðeins fyrir þennan notanda"
+
+msgid "Conexões guardadas"
+msgstr "Vistaðar tengingar"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPN með eigin forriti birtast sem netkort"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Tvítekið IP-vistfang á netinu"
+
+msgid "Portas esgotadas"
+msgstr "Gáttir uppurnar"
+
+msgid "Nenhuma vez"
+msgstr "Aldrei"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "Ekkert vistfang fékkst frá DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "Vistfangi hafnað eða það glataðist hjá DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Heiti sem DNS svaraði ekki"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Tvítekið tölvuheiti á netinu"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi datt út"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Misheppnaðar Wi-Fi-tengingar"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi-aðgangsorði eða öryggi hafnað"
+
+msgid "Redes conectadas"
+msgstr "Net tengd"
+
+msgid "Redes desconectadas"
+msgstr "Net aftengd"
+
+msgid "Nas últimas 24 horas"
+msgstr "Síðustu 24 klukkustundir"
+
+msgid "Nos últimos 7 dias"
+msgstr "Síðustu 7 daga"
+
+msgid "Nos últimos 30 dias"
+msgstr "Síðustu 30 daga"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Tími í tengingu á 30 dögum"
+
+msgid "{0}, por dia"
+msgstr "{0}, á dag"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, eftir forriti á 30 dögum"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 og WPA3, með aðgangsorði"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, með aðgangsorði"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA og WPA2, með aðgangsorði"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, með aðgangsorði"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Opið en dulritað (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 fyrir fyrirtæki"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 fyrir fyrirtæki"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, brotið á mínútum"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Ekkert: hver sem er getur tengst og hlustað"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Framleiðandi aðgangsstaðar"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Gerð aðgangsstaðar"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Gerðarnúmer aðgangsstaðar"
+
+msgid "Nome do ponto de acesso"
+msgstr "Heiti aðgangsstaðar"
+
+msgid "nome escondido"
+msgstr "falið heiti"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz breidd"
+
+msgid "WEP com chave repartida"
+msgstr "WEP með sameiginlegum lykli"
+
+msgid "WPA de empresa"
+msgstr "WPA fyrir fyrirtæki"
+
+msgid "WPA com senha"
+msgstr "WPA með aðgangsorði"
+
+msgid "WPA sem chave"
+msgstr "WPA án lykils"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 með aðgangsorði"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 fyrir fyrirtæki, 192 bita"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 með aðgangsorði (SAE)"
+
+msgid "Não está pronta"
+msgstr "Ekki tilbúið"
+
+msgid "Rede entre aparelhos"
+msgstr "Net milli tækja"
+
+msgid "Modo da conexão"
+msgstr "Tengingarhamur"
+
+msgid "Perfil salvo"
+msgstr "Vistað snið"
+
+msgid "Perfil temporário"
+msgstr "Tímabundið snið"
+
+msgid "Procura sem proteção"
+msgstr "Leit án verndar"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Aðgangsstaður (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "eitt af aukaheitum sama tækis"
+
+msgid "Qualidade do sinal"
+msgstr "Gæði merkis"
+
+msgid "Autenticação"
+msgstr "Auðkenning"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "með notanda og þjóni (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Styrkur merkis"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 er frábært; undir -75 fer það að bregðast"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz í miðju"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Önnur net á sömu rás"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "þau deila sendingartíma með þessu"
+
+msgid "Largura do canal"
+msgstr "Breidd rásar"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Straumar aðgangsstaðar"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "loftnet sem hann notar samtímis"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Mesti hraði aðgangsstaðar"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "sá sem hann tilkynnir; netkortið gæti haft færri loftnet"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Tæki á þessum aðgangsstað"
+
+msgid "o que ele anuncia"
+msgstr "það sem hann tilkynnir"
+
+msgid "Ocupação do canal"
+msgstr "Notkun rásarinnar"
+
+msgid "medida pelo ponto de acesso"
+msgstr "mæld af aðgangsstaðnum"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Vernd stjórnramma"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "kemur í veg fyrir að utanaðkomandi rjúfi tenginguna"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Aðstoð við að skipta um aðgangsstað"
+
+msgid "País anunciado"
+msgstr "Tilkynnt land"
+
+msgid "define os canais e a potência permitidos"
+msgstr "ákvarðar leyfðar rásir og sendistyrk"
+
+msgid "Intervalo dos anúncios"
+msgstr "Bil milli tilkynninga"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Mistök við að semja um lykilinn"
+
+msgid "senha errada ou sinal ruim"
+msgstr "rangt aðgangsorð eða slæmt merki"
+
+msgid "Quadros enviados"
+msgstr "Sendir rammar"
+
+msgid "Quadros recebidos"
+msgstr "Mótteknir rammar"
+
+msgid "Quadros que não se decifraram"
+msgstr "Rammar sem ekki tókst að afkóða"
+
+msgid "Envios repetidos"
+msgstr "Endurteknar sendingar"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "hinn endinn staðfesti ekki í fyrsta sinn"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Sendingar endurteknar nokkrum sinnum"
+
+msgid "Envios que falharam"
+msgstr "Sendingar sem mistókust"
+
+msgid "nem repetindo"
+msgstr "ekki einu sinni með endurtekningu"
+
+msgid "Confirmações que não chegaram"
+msgstr "Staðfestingar sem bárust ekki"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Rammar mótteknir tvisvar"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Rammar mótteknir skemmdir"
+
+msgid "interferência ou sinal fraco"
+msgstr "truflanir eða veikt merki"
+
+msgid "imposta pela empresa"
+msgstr "sett af fyrirtækinu"
+
+msgid "Padrões que a placa entende"
+msgstr "Staðlar sem netkortið skilur"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi-hnappurinn og flugstilling"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows velur netið"
+
+msgid "Procura redes em segundo plano"
+msgstr "Leitar að netum í bakgrunni"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "getur valdið stuttum hléum í leikjum og símtölum"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Tekur við vernduðum stjórnrömmum"
+
+msgid "Qualidade da transmissão"
+msgstr "Gæði sendingar"
+
+msgid "Redes por perto"
+msgstr "Net í nágrenninu"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Aðgangsstaður þessarar tölvu"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Tæki tengd honum"
+
+msgid "Endereços"
+msgstr "Vistföng"
+
+msgid "Uso de dados"
+msgstr "Gagnanotkun"
+
+msgid "Itens da conexão"
+msgstr "Atriði tengingar"
+
+msgid "Redes salvas"
+msgstr "Vistuð net"
+
+msgid "Redes conhecidas"
+msgstr "Þekkt net"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Vistuð heiti (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts-skrá"
+
+msgid "Ajustes do TCP"
+msgstr "TCP-stillingar"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Netsafn (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Skráðar bilanir"
+
+msgid "Este computador"
+msgstr "Þessi tölva"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Mæla svartíma netsins og beinisins"
+
+msgid "Por cima dela"
+msgstr "Ofan á því"
+
+msgid "interfaces que usam esta"
+msgstr "viðmót sem nota þetta"
+
+msgid "Por baixo dela"
+msgstr "Undir því"
+
+msgid "interfaces que esta usa"
+msgstr "viðmót sem þetta notar"
+
+msgid "{0} no envio"
+msgstr "{0} við sendingu"
+
+msgid "em teste"
+msgstr "í prófun"
+
+msgid "dormente, esperando um evento"
+msgstr "í dvala, bíður eftir atburði"
+
+msgid "a interface de baixo está parada"
+msgstr "viðmótið fyrir neðan er stöðvað"
+
+msgid "Uso do enlace"
+msgstr "Notkun tengils"
+
+msgid "o sentido que está mais cheio"
+msgstr "áttin sem er annasamari"
+
+msgid "Fila de saída"
+msgstr "Útbiðröð"
+
+msgid "esperando a vez de sair"
+msgstr "bíða þess að komast út"
+
+msgid "Última mudança de estado"
+msgstr "Síðasta stöðubreyting"
+
+msgid "vista por este programa"
+msgstr "sem þetta forrit sá"
+
+msgid "Acompanhada há"
+msgstr "Fylgst með í"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "af þessu forriti; toppar og meðaltöl teljast frá þeim tíma"
+
+msgid "número {0} na lista da IANA"
+msgstr "númer {0} á lista IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "sýndar: búið til af forriti"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "númer þess í skipunum Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "Síðan þetta forrit fór að fylgjast með"
+
+msgid "Desde que a interface ligou"
+msgstr "Síðan kveikt var á viðmótinu"
+
+msgid "pico de {0}"
+msgstr "toppur {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Pakkar til einnar tölvu"
+
+msgid "Pacotes para várias"
+msgstr "Pakkar til margra"
+
+msgid "difusão e multidifusão"
+msgstr "útvarp og fjölvarp"
+
+msgid "Bytes para uma máquina só"
+msgstr "Bæti til einnar tölvu"
+
+msgid "Bytes de multidifusão"
+msgstr "Fjölvarpsbæti"
+
+msgid "Bytes de difusão"
+msgstr "Útvarpsbæti"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "búið til af Windows eða forriti, ekki frá verksmiðju"
+
+msgid "somadas as placas físicas"
+msgstr "efnisleg netkort lögð saman"
+
+msgid "Nenhum processo"
+msgstr "Engin ferli"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "enginn hefur notað netið síðan kveikt var á mælingunni"
+
+msgid "não medida"
+msgstr "ekki mælt"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "kveikt er á þessu í Valkostum, flipanum Almennt"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Svör netsins og beinisins"
+
+msgid "não medidas"
+msgstr "ekki mæld"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "kveiktu á þessu í Netverkfærum (hægrismella) eða í Valkostum, flipanum Almennt"
+
+msgid "Respostas da rede"
+msgstr "Svör netsins"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Þegar síðan Net er opin er prófunarpakki sendur til beinisins og nafnaþjónsins á 5 sekúndna fresti og beinirinn spurður hvað hann viti um Internetið."
+
+msgid "Portas redirecionadas"
+msgstr "Áframsendar gáttir"
+
+msgid "Servidores de DNS por domínio"
+msgstr "DNS-þjónar eftir lénum"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "regla frá fyrirtækinu eða VPN"
+
+msgid "Rede e Internet"
+msgstr "Net og Internet"
+
+msgid "Nomes (DNS)"
+msgstr "Heiti (DNS)"
+
+msgid "Respostas"
+msgstr "Svör"
+
+msgid "Enlace"
+msgstr "Tengill"
+
+msgid "Rotas"
+msgstr "Leiðir"
+
+msgid "Vizinhos"
+msgstr "Nágrannar"
+
+msgid "Roteador"
+msgstr "Beinir"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Dulritað DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Samnýtt tilföng"
+
+msgid "VPN e discagem"
+msgstr "VPN og innhringing"
+
+msgid "falta o dispositivo"
+msgstr "tækið vantar"
+
+msgid "Pico"
+msgstr "Toppur"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "móttók {0} og sendi {1}"
+
+msgid "reservado"
+msgstr "frátekið"
+
+msgid "Em uso"
+msgstr "Í notkun"
+
+msgid "1 dia e {0} h"
+msgstr "1 dagur og {0} klst."
+
+msgid "{0} dias e {1} h"
+msgstr "{0} dagar og {1} klst."
+
+msgid "Prefixo"
+msgstr "Forskeyti"
+
+msgid "Origem"
+msgstr "Uppruni"
+
+msgid "Quando o DHCP pede"
+msgstr "Þegar DHCP biður um það"
+
+msgid "Como o DHCP mandar"
+msgstr "Eins og DHCP segir til um"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS yfir TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Dulritað DNS (DoH) á {0}"
+
+msgid "Servidor DHCP"
+msgstr "DHCP-þjónn"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6-þjónn"
+
+msgid "Servidor DNS"
+msgstr "DNS-þjónn"
+
+msgid "Servidor WINS"
+msgstr "WINS-þjónn"
+
+msgid "do Windows"
+msgstr "búið til af Windows"
+
+msgid "Procurando"
+msgstr "Leitar"
+
+msgid "Confirmando"
+msgstr "Staðfestir"
+
+msgid "A confirmar"
+msgstr "Bíður staðfestingar"
+
+msgid "Permanente"
+msgstr "Varanlegt"
+
+msgid "roteador"
+msgstr "beinir"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, gamalt og veikt"
+
+msgid "Exigida"
+msgstr "Krafist"
+
+msgid "Aceita"
+msgstr "Samþykkt"
+
+msgid "canal {0} de {1}"
+msgstr "rás {0} á {1}"
+
+msgid "Aberta"
+msgstr "Opið"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 bita AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 bita AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 bita AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 bita AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Aftengist"
+
+msgid "Associando"
+msgstr "Tengist aðgangsstað"
+
+msgid "Procurando a rede"
+msgstr "Leitar að netinu"
+
+msgid "Autenticando"
+msgstr "Auðkennir"
+
+msgid "Perfil"
+msgstr "Snið"
+
+msgid "Procura"
+msgstr "Leit"
+
+msgid "Cifra"
+msgstr "Dulritunaraðferð"
+
+msgid "Faixa"
+msgstr "Tíðnisvið"
+
+msgid "A placa"
+msgstr "Netkortið"
+
+msgid "Resposta"
+msgstr "Svar"
+
+msgid "Perdidas"
+msgstr "Töpuð"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} af {1} beiðnum"
+
+msgid "Conectando"
+msgstr "Tengist"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} móttekin og {1} send"
+
+msgid "Aceito"
+msgstr "Samþykkt"
+
+msgid "Suporte a SR-IOV"
+msgstr "Stuðningur við SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "Kapalmótald"
+
+msgid "Infravermelho"
+msgstr "Innrautt"
+
+msgid "Pronto"
+msgstr "Tilbúið"
+
+msgid "Em roaming"
+msgstr "Í reiki"
+
+msgid "Assinante (IMSI)"
+msgstr "Áskrifandi (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Mótald og SIM-kort"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "það sem TCP/IP og DNS nota"
+
+msgid "completa o nome"
+msgstr "fullgerir heitið"
+
+msgid "Nada"
+msgstr "Ekkert"
+
+msgid "Particular"
+msgstr "Einkanet"
+
+msgid "Ilimitada"
+msgstr "Ótakmarkað"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (samheiti)"
+
+msgid "MX (correio)"
+msgstr "MX (póstur)"
+
+msgid "TXT (texto)"
+msgstr "TXT (texti)"
+
+msgid "Restrita"
+msgstr "Takmarkað"
+
+msgid "1 = sim"
+msgstr "1 = já"
+
+msgid "pasta"
+msgstr "mappa"
+
+msgid "impressora"
+msgstr "prentari"
+
+msgid "dispositivo"
+msgstr "tæki"
+
+msgid "{0} travas"
+msgstr "læsingar: {0}"
+
+msgid "cifrada"
+msgstr "dulrituð"
+
+msgid "assinada"
+msgstr "undirrituð"
+
+msgid "Abrindo"
+msgstr "Opnar"
+
+msgid "Identificando-se"
+msgstr "Skráir sig inn"
+
+msgid "Identificada"
+msgstr "Innskráð"
+
+msgid "{0} quadros"
+msgstr "rammar: {0}"
+
+msgid "Erros"
+msgstr "Villur"
+
+msgid "Mensagens"
+msgstr "Skilaboð"
+
+msgid "comparar"
+msgstr "bera saman"
+
+msgid "reservar"
+msgstr "taka frá"
+
+msgid "guardar a hora"
+msgstr "geyma tímann"
+
+msgid "nunca"
+msgstr "aldrei"
+
+msgid "livres: {0}"
+msgstr "laust: {0}"
+
+msgid "cotas"
+msgstr "kvótar"
+
+msgid "fornecedor"
+msgstr "útgefandi"
+
+msgid "alerta"
+msgstr "viðvörun"

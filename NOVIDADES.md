@@ -27,6 +27,10 @@ O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma v
   porque manda pacotes: Opções, aba Geral, ou o botão direito na página Rede
 - Windows clássicos: a mesma página, no que cada um informa, do 95 ao XP
 
+**Corrigido**
+- Outros idiomas: algumas palavras soltas (nas páginas Discos e GPU, nos sensores e na pergunta
+  de desinstalar dos Windows clássicos) apareciam em português
+
 ## 0.6.0
 
 **Novo**

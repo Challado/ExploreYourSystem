@@ -9216,3 +9216,1845 @@ msgstr "방열판 {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "보조 입력 {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "에코 요청(ping)"
+
+msgid "Respostas de eco"
+msgstr "에코 응답"
+
+msgid "Destino inalcançável"
+msgstr "대상에 연결할 수 없음"
+
+msgid "Tempo esgotado no caminho"
+msgstr "경로에서 시간 초과"
+
+msgid "Avisos de rota melhor"
+msgstr "더 나은 경로 알림"
+
+msgid "Procura de vizinho"
+msgstr "인접 장치 검색"
+
+msgid "Resposta de vizinho"
+msgstr "인접 장치 응답"
+
+msgid "Anúncios de roteador"
+msgstr "라우터 알림"
+
+msgid "Mensagens com erro"
+msgstr "오류가 있는 메시지"
+
+msgid "Endereços desta máquina"
+msgstr "이 컴퓨터의 주소"
+
+msgid "Rotas conhecidas"
+msgstr "알려진 경로"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "패킷이 거칠 수 있는 홉 수(TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "조각을 기다리는 시간(초)"
+
+msgid "Conexões na tabela"
+msgstr "테이블의 연결"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "재시도 전 최단 대기 시간(ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "재시도 전 최장 대기 시간(ms)"
+
+msgid "da própria máquina"
+msgstr "이 컴퓨터 자체의 주소"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "자동: 응답한 DHCP 서버 없음"
+
+msgid "privado, só vale na rede local"
+msgstr "사설, 로컬 네트워크에서만 유효"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "공급자 주소, 고객 간 공유(CGNAT)"
+
+msgid "multidifusão"
+msgstr "멀티캐스트"
+
+msgid "público"
+msgstr "공인"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "링크 로컬, 인접 장치 간에만 유효"
+
+msgid "público, por túnel Teredo"
+msgstr "공인, Teredo 터널 경유"
+
+msgid "público, por túnel 6to4"
+msgstr "공인, 6to4 터널 경유"
+
+msgid "Fixo, digitado à mão"
+msgstr "고정, 직접 입력"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "라우터, 끝부분은 임의(임시, 개인 정보 보호용)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "라우터(자동 구성)"
+
+msgid "Automático (APIPA)"
+msgstr "자동(APIPA)"
+
+msgid "Inválido"
+msgstr "잘못됨"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "중복: 다른 컴퓨터가 같은 주소 사용 중"
+
+msgid "Em fim de uso"
+msgstr "곧 사용 종료"
+
+msgid "sem prazo"
+msgstr "기한 없음"
+
+msgid "Máscara"
+msgstr "서브넷 마스크"
+
+msgid "cabem {0} máquinas"
+msgstr "컴퓨터 {0}대 수용"
+
+msgid "Endereço de difusão"
+msgstr "브로드캐스트 주소"
+
+msgid "fala com todas de uma vez"
+msgstr "모든 컴퓨터에 한 번에 전송"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "네트워크에 속하는 비트 수, 나머지는 컴퓨터용"
+
+msgid "Válido por"
+msgstr "유효 기간"
+
+msgid "Preferido por"
+msgstr "기본 사용 기간"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "그 후 새 연결은 다른 주소 사용"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "속도에 따라 Windows가 계산"
+
+msgid "fixada à mão"
+msgstr "직접 설정"
+
+msgid "Métrica"
+msgstr "메트릭"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · 어댑터 두 개가 연결되면 가장 낮은 값이 우선"
+
+msgid "Maior pacote (MTU)"
+msgstr "최대 패킷(MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "다른 컴퓨터의 패킷 전달"
+
+msgid "funciona como um roteador"
+msgstr "라우터로 작동"
+
+msgid "Rota padrão ignorada"
+msgstr "기본 경로 무시"
+
+msgid "Procura de roteador"
+msgstr "라우터 검색"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "DHCPv6를 통한 주소"
+
+msgid "o que o roteador anuncia"
+msgstr "라우터가 알리는 내용"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "DHCPv6를 통한 기타 데이터"
+
+msgid "Testes de endereço duplicado"
+msgstr "중복 주소 확인 횟수"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "주소를 사용하기 전의 질의"
+
+msgid "Vizinho lembrado por"
+msgstr "인접 장치 기억 시간"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "그 후 실제 주소를 다시 확인"
+
+msgid "Endereço obtido em"
+msgstr "주소를 받은 시각"
+
+msgid "Renova a partir de"
+msgstr "갱신 시작 시각"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "같은 DHCP 서버에 요청"
+
+msgid "Procura outro servidor a partir de"
+msgstr "다른 서버 검색 시작 시각"
+
+msgid "Endereço vence em"
+msgstr "주소 만료 시각"
+
+msgid "Fixos, digitados à mão"
+msgstr "고정, 직접 입력"
+
+msgid "Origem dos servidores"
+msgstr "서버의 출처"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "이 컴퓨터의 이름을 DNS에 등록"
+
+msgid "em redes com domínio"
+msgstr "도메인이 있는 네트워크에서"
+
+msgid "Domínio digitado à mão"
+msgstr "직접 입력한 도메인"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP가 제공한 도메인"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "이름으로 컴퓨터를 찾는 예전 방식"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "사용하면 네트워크의 서버에서 주소를 받음"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 식별자(DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "다른 네트워크로 나가는 통로"
+
+msgid "Sufixo desta conexão"
+msgstr "이 연결의 접미사"
+
+msgid "completa os nomes curtos"
+msgstr "짧은 이름을 완성"
+
+msgid "Sufixo de pesquisa"
+msgstr "검색 접미사"
+
+msgid "nomes do Windows antigo"
+msgstr "이전 Windows의 이름"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 설정"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 설정"
+
+msgid "Grupos de multidifusão"
+msgstr "멀티캐스트 그룹"
+
+msgid "todas as máquinas da rede"
+msgstr "네트워크의 모든 컴퓨터"
+
+msgid "todos os roteadores"
+msgstr "모든 라우터"
+
+msgid "inscrição nos grupos"
+msgstr "그룹 가입"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "로컬 네트워크의 이름(mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "로컬 네트워크의 이름(LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "장치 검색(SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "정밀 시계(PTP)"
+
+msgid "procura de vizinhos"
+msgstr "인접 장치 검색"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "직접 또는 DHCP로 설정"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "라우터 알림에 따름(ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "직접, 라우터를 거치지 않음"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "기본 경로: 다른 경로가 없는 모든 것"
+
+msgid "uma máquina só"
+msgstr "단일 컴퓨터"
+
+msgid "rede inteira"
+msgstr "전체 네트워크"
+
+msgid "métrica {0}"
+msgstr "메트릭 {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "기억됨, 최근 사용 안 함"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "만들어진 실제 주소(개인 정보 보호 또는 가상 머신)"
+
+msgid "O que este driver não informa"
+msgstr "이 드라이버가 보고하지 않는 항목"
+
+msgid "Só no envio"
+msgstr "보낼 때만"
+
+msgid "Só no recebimento"
+msgstr "받을 때만"
+
+msgid "No envio e no recebimento"
+msgstr "보낼 때와 받을 때"
+
+msgid "desligado nas configurações do driver"
+msgstr "드라이버 설정에서 꺼짐"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "설치된 네트워크 필터가 막음"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "경로에 있는 오래된 드라이버가 막음"
+
+msgid "o computador encaminha pacotes"
+msgstr "컴퓨터가 패킷을 전달함"
+
+msgid "desligado no Windows inteiro"
+msgstr "Windows 전체에서 꺼짐"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "마더보드 지원 없음(ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "전용 드라이버 없음"
+
+msgid "Faltam recursos no barramento"
+msgstr "버스 리소스 부족"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "메모리 보호 없음(IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "주소 공간 부족"
+
+msgid "O Windows não permite"
+msgstr "Windows에서 허용하지 않음"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "전원을 절약하기 위해 Windows가 끌 수 있음"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "전용 패킷으로 컴퓨터 깨우기"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "예상된 패킷으로 컴퓨터 깨우기"
+
+msgid "Descansa quando não há tráfego"
+msgstr "트래픽이 없으면 휴식"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "케이블이나 네트워크가 없으면 절전"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "컴퓨터 절전 중 인접 장치에 응답"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "컴퓨터 절전 중 IPv6 인접 장치에 응답"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "컴퓨터 절전 중 Wi-Fi 키 교체"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "브로드캐스트 패킷을 모은 후 알림"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "프로세서 대신 처리하는 작업"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 체크섬"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4의 TCP 체크섬"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6의 TCP 체크섬"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4의 UDP 체크섬"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6의 UDP 체크섬"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "IPv4의 큰 전송 분할(LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "IPv6의 큰 전송 분할(LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "큰 전송 분할, 버전 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "IPv4의 받은 패킷 병합(RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "IPv6의 받은 패킷 병합(RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "코어 간 분산(RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "수신 작업을 프로세서 코어가 나누어 처리"
+
+msgid "Filas de recebimento"
+msgstr "수신 대기열"
+
+msgid "Núcleos que pode usar"
+msgstr "사용할 수 있는 코어"
+
+msgid "Primeiro núcleo"
+msgstr "첫 번째 코어"
+
+msgid "Último núcleo"
+msgstr "마지막 코어"
+
+msgid "Como escolhe os núcleos"
+msgstr "코어 선택 방식"
+
+msgid "O mais próximo"
+msgstr "가장 가까운 코어"
+
+msgid "O mais próximo, fixo"
+msgstr "가장 가까운 코어, 고정"
+
+msgid "Por nó de memória"
+msgstr "메모리 노드별"
+
+msgid "Por nó de memória, fixo"
+msgstr "메모리 노드별, 고정"
+
+msgid "Os menos possíveis"
+msgstr "가능한 한 적게"
+
+msgid "Interrupções próprias"
+msgstr "전용 인터럽트"
+
+msgid "Máquinas virtuais"
+msgstr "가상 머신"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "가상 머신별 대기열(VMQ)"
+
+msgid "Quantas filas"
+msgstr "대기열 수"
+
+msgid "Aceita qualquer VLAN"
+msgstr "모든 VLAN 수락"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "가상 머신 간에 나누어 쓰는 어댑터(SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "나눌 수 있는 부분 수"
+
+msgid "Partes em uso"
+msgstr "사용 중인 부분"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "직접 메모리 액세스(RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "프로세서를 거치지 않고 컴퓨터 간 복사"
+
+msgid "Máximo de conexões"
+msgstr "최대 연결 수"
+
+msgid "Linha telefônica"
+msgstr "전화선"
+
+msgid "Rede elétrica"
+msgstr "전력선"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "근거리 무선(UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "네트워크 케이블(802.3)"
+
+msgid "Meio físico"
+msgstr "물리적 매체"
+
+msgid "Versão do NDIS do driver"
+msgstr "드라이버의 NDIS 버전"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "드라이버가 대상으로 하는 Windows 네트워크 인터페이스"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "같은 케이블 안의 가상 네트워크"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "양방향 동시"
+
+msgid "Tem conector"
+msgstr "커넥터 있음"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "네트워크 연결에서 숨김"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "케이블의 모든 트래픽 수신"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "무차별 모드: 어떤 프로그램이 네트워크를 엿듣는 중"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "저장소용(iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "마더보드 연결"
+
+msgid "A maior conexão que ela aceita"
+msgstr "지원하는 가장 빠른 연결"
+
+msgid "Conexão USB"
+msgstr "USB 연결"
+
+msgid "o estado de energia do dispositivo"
+msgstr "장치의 전원 상태"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G(4G에 의존)"
+
+msgid "Modem desligado"
+msgstr "모뎀 꺼짐"
+
+msgid "Sem chip"
+msgstr "SIM 카드 없음"
+
+msgid "Chip com defeito"
+msgstr "SIM 카드 불량"
+
+msgid "Chip sem linha ativada"
+msgstr "회선이 활성화되지 않은 SIM 카드"
+
+msgid "pede o PIN do chip"
+msgstr "SIM 카드의 PIN 필요"
+
+msgid "Modem bloqueado"
+msgstr "모뎀 잠김"
+
+msgid "preso a uma operadora"
+msgstr "한 통신사에 고정됨"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM에 프로필 없음"
+
+msgid "Fora da rede"
+msgstr "네트워크에 등록되지 않음"
+
+msgid "Na rede da operadora"
+msgstr "통신사 네트워크 이용 중"
+
+msgid "Na rede de uma parceira"
+msgstr "제휴사 네트워크 이용 중"
+
+msgid "Recusado pela operadora"
+msgstr "통신사가 거부함"
+
+msgid "menos de 0,2 %"
+msgstr "0.2 % 미만"
+
+msgid "mais de 12,8 %"
+msgstr "12.8 % 초과"
+
+msgid "Operadora do chip"
+msgstr "SIM 카드의 통신사"
+
+msgid "Operadora em uso"
+msgstr "사용 중인 통신사"
+
+msgid "Tecnologia em uso"
+msgstr "사용 중인 기술"
+
+msgid "Tecnologias da rede"
+msgstr "네트워크의 기술"
+
+msgid "Aviso da operadora"
+msgstr "통신사 메시지"
+
+msgid "Erro ao entrar na rede"
+msgstr "네트워크 접속 오류"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "데이터 네트워크 접속 오류"
+
+msgid "Erros no sinal"
+msgstr "신호 오류"
+
+msgid "Conexão de dados"
+msgstr "데이터 연결"
+
+msgid "Rádio no Windows"
+msgstr "Windows의 무선 송수신기"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "셀룰러 네트워크 단추와 비행기 모드"
+
+msgid "Rádio na chave do aparelho"
+msgstr "장치 스위치의 무선 송수신기"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "노트북의 스위치 또는 키"
+
+msgid "Fabricante do modem"
+msgstr "모뎀 제조업체"
+
+msgid "Modelo do modem"
+msgstr "모뎀 모델"
+
+msgid "Programa interno do modem"
+msgstr "모뎀 펌웨어"
+
+msgid "Tecnologias do modem"
+msgstr "모뎀의 기술"
+
+msgid "Número do modem (IMEI)"
+msgstr "모뎀 번호(IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "장치를 식별하는 번호: 공개하지 마세요"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM 카드 번호(ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "SIM 카드를 식별하는 번호: 공개하지 마세요"
+
+msgid "identifica a linha: não o publique"
+msgstr "회선을 식별하는 번호: 공개하지 마세요"
+
+msgid "Telefone da linha"
+msgstr "회선의 전화번호"
+
+msgid "Sem resposta"
+msgstr "응답 없음"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "응답한 적 없음: 질의를 무시하는 장치도 있음"
+
+msgid "Mais rápida e mais lenta"
+msgstr "가장 빠름 및 가장 느림"
+
+msgid "Variação"
+msgstr "변동"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "통화와 게임을 방해하는 요인"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "열린 포트 {0}({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "프로그램과 통신(UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "라우터에서 꺼져 있거나 기능이 없음"
+
+msgid "Número do modelo"
+msgstr "모델 번호"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "네트워크의 프로그램이 라우터의 포트를 열 수 있음"
+
+msgid "Endereço na Internet"
+msgstr "인터넷상의 주소"
+
+msgid "Conexão com o provedor"
+msgstr "공급자와의 연결"
+
+msgid "Conectado há"
+msgstr "연결된 시간"
+
+msgid "Tipo do acesso"
+msgstr "액세스 유형"
+
+msgid "Cabo do provedor"
+msgstr "공급자 케이블"
+
+msgid "Velocidade para receber"
+msgstr "수신 속도"
+
+msgid "a que o roteador informa"
+msgstr "라우터가 보고하는 속도"
+
+msgid "Velocidade para enviar"
+msgstr "송신 속도"
+
+msgid "Recebido pelo roteador"
+msgstr "라우터가 받음"
+
+msgid "Enviado pelo roteador"
+msgstr "라우터가 보냄"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "네트워크의 모든 장치 합계, 4 GB마다 0부터 다시 시작하는 라우터가 많음"
+
+msgid "Tabela de portas em pé há"
+msgstr "포트 테이블 가동 시간"
+
+msgid "Nome na rede"
+msgstr "네트워크상의 이름"
+
+msgid "Domínio do DNS"
+msgstr "DNS 도메인"
+
+msgid "Difusão"
+msgstr "브로드캐스트"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "WINS 서버에 질의"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "브로드캐스트, 그다음 WINS 서버"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS 서버, 그다음 브로드캐스트"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "예전 방식의 이름 검색(NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "어댑터 간 패킷 전달"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "켜져 있으면 라우터로 작동"
+
+msgid "Repassa perguntas do WINS"
+msgstr "WINS 질의 전달"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "이전 Windows용 이름(NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "최대 15자"
+
+msgid "Grupo de trabalho"
+msgstr "작업 그룹"
+
+msgid "Domínio do Windows"
+msgstr "Windows 도메인"
+
+msgid "o computador é administrado por ele"
+msgstr "도메인이 컴퓨터를 관리함"
+
+msgid "Descrição na rede"
+msgstr "네트워크상의 설명"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "이름 옆에 다른 사용자에게 보이는 내용"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "짧은 이름에 시도하는 접미사"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "직접 또는 회사에서 설정한 목록"
+
+msgid "Rede local, com roteador"
+msgstr "로컬 네트워크, 라우터 있음"
+
+msgid "Só os vizinhos"
+msgstr "인접 장치만"
+
+msgid "Ligada, sem tráfego"
+msgstr "연결됨, 트래픽 없음"
+
+msgid "Pública"
+msgstr "공용"
+
+msgid "Do domínio"
+msgstr "도메인"
+
+msgid "Limitada, com franquia"
+msgstr "제한됨, 데이터 한도 있음"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "제한됨, 사용량에 따라 과금"
+
+msgid "passou da franquia"
+msgstr "데이터 한도 초과"
+
+msgid "rede congestionada"
+msgstr "네트워크 혼잡"
+
+msgid "em roaming"
+msgstr "로밍 중"
+
+msgid "perto do fim da franquia"
+msgstr "데이터 한도 거의 소진"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "로그인 페이지가 연결을 막고 있음: 브라우저를 여세요"
+
+msgid "por um proxy"
+msgstr "프록시 경유"
+
+msgid "este computador fica escondido dos outros"
+msgstr "이 컴퓨터는 다른 컴퓨터에 보이지 않음"
+
+msgid "os outros podem ver este computador"
+msgstr "다른 컴퓨터가 이 컴퓨터를 볼 수 있음"
+
+msgid "Tipo da rede"
+msgstr "네트워크 유형"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "이 네트워크의 Windows 방화벽"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 연결 범위"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 연결 범위"
+
+msgid "Sim, sem se identificar"
+msgstr "예, 식별 정보 없이"
+
+msgid "Sim, identificado"
+msgstr "예, 식별됨"
+
+msgid "Rede de um domínio"
+msgstr "도메인 네트워크"
+
+msgid "Conectada desde"
+msgstr "연결 시작 시각"
+
+msgid "Conhecida desde"
+msgstr "처음 연결한 시각"
+
+msgid "Franquia de dados"
+msgstr "데이터 한도"
+
+msgid "Gasto da franquia"
+msgstr "사용한 데이터 한도"
+
+msgid "Tamanho da franquia"
+msgstr "데이터 한도 크기"
+
+msgid "A franquia recomeça em"
+msgstr "데이터 한도 재설정일"
+
+msgid "pela melhor das conexões"
+msgstr "가장 좋은 연결 이용"
+
+msgid "conhecida desde {0}"
+msgstr "처음 연결: {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "다른 연결이 이 연결의 인터넷을 사용"
+
+msgid "esta recebe a Internet de outra"
+msgstr "이 연결은 다른 연결에서 인터넷을 받음"
+
+msgid "Internet repartida com outros"
+msgstr "다른 장치와 인터넷 공유"
+
+msgid "Usa um servidor proxy"
+msgstr "프록시 서버 사용"
+
+msgid "a escolha de quem usa este computador"
+msgstr "이 컴퓨터 사용자의 선택"
+
+msgid "guardado, sem uso"
+msgstr "저장됨, 사용 안 함"
+
+msgid "Endereços que vão direto"
+msgstr "직접 연결하는 주소"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "구성 스크립트(PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "네트워크 프록시 자동 검색"
+
+msgid "vale para os serviços do Windows"
+msgstr "Windows 서비스에 적용"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows 서비스용"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "이 컴퓨터를 가리킴: 사실상 차단됨"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS(이름 서버)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA(영역 소유자)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR(주소의 이름)"
+
+msgid "SRV (serviço)"
+msgstr "SRV(서비스)"
+
+msgid "registro do tipo {0}"
+msgstr "{0} 유형 레코드"
+
+msgid "Não existe"
+msgstr "존재하지 않음"
+
+msgid "Sem resposta desse tipo"
+msgstr "이 유형의 응답 없음"
+
+msgid "vale por mais {0}"
+msgstr "{0} 더 유효"
+
+msgid "Nomes guardados"
+msgstr "저장된 이름"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS Client 서비스가 중지됨"
+
+msgid "Nomes fixados"
+msgstr "고정된 이름"
+
+msgid "o arquivo só tem comentários"
+msgstr "파일에 주석만 있음"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "이전 Windows의 이름(lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "서버가 지원하면 항상 사용"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows가 아는 서버"
+
+msgid "Muito restrita"
+msgstr "매우 제한됨"
+
+msgid "Janela de recebimento que cresce"
+msgstr "커지는 수신 창"
+
+msgid "A mesma, pela empresa"
+msgstr "같은 항목, 회사 설정"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "네트워크가 감당하지 못하면 창 축소"
+
+msgid "Controle de congestionamento"
+msgstr "혼잡 제어"
+
+msgid "O padrão do Windows"
+msgstr "Windows 기본값"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "혼잡 알림(ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "각 패킷의 시각"
+
+msgid "Se o outro lado pedir"
+msgstr "상대방이 요청하는 경우"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "응답을 기다리지 않고 처음에 보내는 패킷 수"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "처음의 재시도 전 대기 시간"
+
+msgid "Menor espera antes de repetir"
+msgstr "재시도 전 최단 대기 시간"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "연결 열기 시도 횟수"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "SACK 없이 지연 변동 허용"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "수신 확인 전 대기 시간"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "수신 확인당 패킷 수"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "멈춘 후 천천히 다시 시작"
+
+msgid "Proteção contra falta de memória"
+msgstr "메모리 부족 보호"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "이쪽에서 여는 연결의 첫 포트"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "이쪽에서 여는 연결의 포트 수"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "수신 작업을 코어에 분산(RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "받은 패킷 병합(RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "작업 일부를 어댑터에 맡김"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "전체 연결을 어댑터에 맡김"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "서로 다른 네트워크 간 직접 액세스"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "닫힌 포트가 해제될 때까지의 시간(초)"
+
+msgid "Última porta para conexões daqui"
+msgstr "이쪽에서 여는 연결의 마지막 포트"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "유휴 연결을 확인할 때까지의 시간"
+
+msgid "em milissegundos"
+msgstr "밀리초 단위"
+
+msgid "Repetições antes de desistir"
+msgstr "포기하기 전 재시도 횟수"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "경로의 최대 패킷 찾기"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "큰 창과 패킷의 시각"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "선택적 확인(SACK)"
+
+msgid "Mudado no registro"
+msgstr "레지스트리에서 변경됨"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6에서 꺼진 부분"
+
+msgid "todo ele"
+msgstr "전체"
+
+msgid "Modelo {0}"
+msgstr "템플릿 {0}"
+
+msgid "fala direto com o Windows"
+msgstr "Windows와 직접 통신"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "중간에 있는 프로그램: 다른 프로그램의 트래픽이 이곳을 통과함"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS 및 hosts 파일"
+
+msgid "Domínio e rede local"
+msgstr "도메인 및 로컬 네트워크"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "인접 장치 간의 이름(PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "프로그램의 트래픽을 나르는 구성 요소"
+
+msgid "Quem responde pelos nomes"
+msgstr "이름에 응답하는 구성 요소"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "폴더, 숨김: Windows가 만들었거나 의도한 것"
+
+msgid "comunicação entre programas"
+msgstr "프로그램 간 통신"
+
+msgid "em uso por {0}"
+msgstr "{0}에서 사용 중"
+
+msgid "há {0}, parada há {1}"
+msgstr "{0} 동안, 유휴 {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "열린 파일 {0}개"
+
+msgid "O que este computador oferece"
+msgstr "이 컴퓨터가 제공하는 항목"
+
+msgid "Quem está ligado aqui"
+msgstr "이곳에 연결된 사용자"
+
+msgid "Arquivos abertos daqui"
+msgstr "이곳에서 연 파일"
+
+msgid "Unidades de rede"
+msgstr "네트워크 드라이브"
+
+msgid "Servidores em uso"
+msgstr "사용 중인 서버"
+
+msgid "Banda larga (PPPoE)"
+msgstr "광대역(PPPoE)"
+
+msgid "Conectada há"
+msgstr "연결된 시간"
+
+msgid "Compressão"
+msgstr "압축"
+
+msgid "{0} % no envio"
+msgstr "보낼 때 {0} %"
+
+msgid "de todos os usuários"
+msgstr "모든 사용자용"
+
+msgid "só deste usuário"
+msgstr "이 사용자 전용"
+
+msgid "Conexões guardadas"
+msgstr "저장된 연결"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "자체 프로그램이 있는 VPN은 어댑터로 표시됨"
+
+msgid "Endereço IP repetido na rede"
+msgstr "네트워크에서 중복된 IP 주소"
+
+msgid "Portas esgotadas"
+msgstr "포트 고갈"
+
+msgid "Nenhuma vez"
+msgstr "발생한 적 없음"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP에서 주소를 받지 못함"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP에서 주소가 거부되거나 상실됨"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS 응답이 없는 이름"
+
+msgid "Nome de computador repetido na rede"
+msgstr "네트워크에서 중복된 컴퓨터 이름"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi 끊김"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "실패한 Wi-Fi 연결"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi 암호 또는 보안 거부됨"
+
+msgid "Redes conectadas"
+msgstr "연결된 네트워크"
+
+msgid "Redes desconectadas"
+msgstr "연결이 끊긴 네트워크"
+
+msgid "Nas últimas 24 horas"
+msgstr "지난 24시간"
+
+msgid "Nos últimos 7 dias"
+msgstr "지난 7일"
+
+msgid "Nos últimos 30 dias"
+msgstr "지난 30일"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "30일 동안 연결된 시간"
+
+msgid "{0}, por dia"
+msgstr "{0}, 일별"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, 30일간 프로그램별"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 및 WPA3, 암호 사용"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, 암호 사용"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA 및 WPA2, 암호 사용"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, 암호 사용"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "개방형이지만 암호화됨(OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 엔터프라이즈"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 엔터프라이즈"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, 몇 분이면 뚫림"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "없음: 누구나 접속하고 엿들을 수 있음"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "액세스 지점 제조업체"
+
+msgid "Modelo do ponto de acesso"
+msgstr "액세스 지점 모델"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "액세스 지점 모델 번호"
+
+msgid "Nome do ponto de acesso"
+msgstr "액세스 지점 이름"
+
+msgid "nome escondido"
+msgstr "숨겨진 이름"
+
+msgid "{0} MHz de largura"
+msgstr "폭 {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP, 공유 키"
+
+msgid "WPA de empresa"
+msgstr "WPA 엔터프라이즈"
+
+msgid "WPA com senha"
+msgstr "WPA, 암호 사용"
+
+msgid "WPA sem chave"
+msgstr "WPA, 키 없음"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 암호 방식"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 엔터프라이즈, 192비트"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 암호 방식(SAE)"
+
+msgid "Não está pronta"
+msgstr "준비되지 않음"
+
+msgid "Rede entre aparelhos"
+msgstr "장치 간 네트워크"
+
+msgid "Modo da conexão"
+msgstr "연결 모드"
+
+msgid "Perfil salvo"
+msgstr "저장된 프로필"
+
+msgid "Perfil temporário"
+msgstr "임시 프로필"
+
+msgid "Procura sem proteção"
+msgstr "보호 없는 검색"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "액세스 지점(BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "같은 장치의 추가 이름 중 하나"
+
+msgid "Qualidade do sinal"
+msgstr "신호 품질"
+
+msgid "Autenticação"
+msgstr "인증"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "사용자 및 서버로 인증(802.1X)"
+
+msgid "Força do sinal"
+msgstr "신호 세기"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50이면 매우 좋음, -75 아래로는 불안정해짐"
+
+msgid "{0} MHz no centro"
+msgstr "중심 {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "같은 채널의 다른 네트워크"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "이 네트워크와 전송 시간을 나누어 씀"
+
+msgid "Largura do canal"
+msgstr "채널 폭"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "액세스 지점 스트림 수"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "동시에 사용하는 안테나 수"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "액세스 지점 최대 속도"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "액세스 지점이 알리는 속도, 어댑터의 안테나가 더 적을 수 있음"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "이 액세스 지점의 장치"
+
+msgid "o que ele anuncia"
+msgstr "액세스 지점이 알리는 내용"
+
+msgid "Ocupação do canal"
+msgstr "채널 점유율"
+
+msgid "medida pelo ponto de acesso"
+msgstr "액세스 지점이 측정함"
+
+msgid "Proteção dos quadros de controle"
+msgstr "제어 프레임 보호"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "외부에서 연결을 끊지 못하게 함"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "액세스 지점 전환 지원"
+
+msgid "País anunciado"
+msgstr "알려진 국가"
+
+msgid "define os canais e a potência permitidos"
+msgstr "허용되는 채널과 출력을 결정"
+
+msgid "Intervalo dos anúncios"
+msgstr "비콘 간격"
+
+msgid "Falhas ao combinar a chave"
+msgstr "키 합의 실패"
+
+msgid "senha errada ou sinal ruim"
+msgstr "잘못된 암호 또는 약한 신호"
+
+msgid "Quadros enviados"
+msgstr "보낸 프레임"
+
+msgid "Quadros recebidos"
+msgstr "받은 프레임"
+
+msgid "Quadros que não se decifraram"
+msgstr "해독하지 못한 프레임"
+
+msgid "Envios repetidos"
+msgstr "반복 전송"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "상대방이 첫 번째에 확인하지 않음"
+
+msgid "Envios repetidos várias vezes"
+msgstr "여러 번 반복한 전송"
+
+msgid "Envios que falharam"
+msgstr "실패한 전송"
+
+msgid "nem repetindo"
+msgstr "반복해도 실패"
+
+msgid "Confirmações que não chegaram"
+msgstr "도착하지 않은 수신 확인"
+
+msgid "Quadros recebidos em dobro"
+msgstr "중복 수신된 프레임"
+
+msgid "Quadros recebidos com defeito"
+msgstr "손상된 상태로 받은 프레임"
+
+msgid "interferência ou sinal fraco"
+msgstr "간섭 또는 약한 신호"
+
+msgid "imposta pela empresa"
+msgstr "회사에서 강제함"
+
+msgid "Padrões que a placa entende"
+msgstr "어댑터가 지원하는 표준"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi 단추와 비행기 모드"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows가 네트워크 선택"
+
+msgid "Procura redes em segundo plano"
+msgstr "백그라운드에서 네트워크 검색"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "게임과 통화가 잠깐씩 끊길 수 있음"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "보호된 제어 프레임 수락"
+
+msgid "Qualidade da transmissão"
+msgstr "전송 품질"
+
+msgid "Redes por perto"
+msgstr "근처 네트워크"
+
+msgid "Ponto de acesso deste computador"
+msgstr "이 컴퓨터의 액세스 지점"
+
+msgid "Aparelhos ligados a ele"
+msgstr "이곳에 연결된 장치"
+
+msgid "Endereços"
+msgstr "주소"
+
+msgid "Uso de dados"
+msgstr "데이터 사용량"
+
+msgid "Itens da conexão"
+msgstr "연결 항목"
+
+msgid "Redes salvas"
+msgstr "저장된 네트워크"
+
+msgid "Redes conhecidas"
+msgstr "알려진 네트워크"
+
+msgid "Nomes guardados (DNS)"
+msgstr "저장된 이름(DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts 파일"
+
+msgid "Ajustes do TCP"
+msgstr "TCP 설정"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "네트워크 라이브러리(Winsock)"
+
+msgid "Falhas registradas"
+msgstr "기록된 장애"
+
+msgid "Este computador"
+msgstr "이 컴퓨터"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "네트워크와 라우터의 응답 측정"
+
+msgid "Por cima dela"
+msgstr "상위"
+
+msgid "interfaces que usam esta"
+msgstr "이 인터페이스를 사용하는 인터페이스"
+
+msgid "Por baixo dela"
+msgstr "하위"
+
+msgid "interfaces que esta usa"
+msgstr "이 인터페이스가 사용하는 인터페이스"
+
+msgid "{0} no envio"
+msgstr "보낼 때 {0}"
+
+msgid "em teste"
+msgstr "테스트 중"
+
+msgid "dormente, esperando um evento"
+msgstr "휴면, 이벤트 대기 중"
+
+msgid "a interface de baixo está parada"
+msgstr "하위 인터페이스가 중지됨"
+
+msgid "Uso do enlace"
+msgstr "링크 사용률"
+
+msgid "o sentido que está mais cheio"
+msgstr "더 붐비는 방향"
+
+msgid "Fila de saída"
+msgstr "출력 대기열"
+
+msgid "esperando a vez de sair"
+msgstr "나갈 차례를 기다리는 중"
+
+msgid "Última mudança de estado"
+msgstr "마지막 상태 변경"
+
+msgid "vista por este programa"
+msgstr "이 프로그램이 확인함"
+
+msgid "Acompanhada há"
+msgstr "추적 시간"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "이 프로그램 기준, 최고치와 평균은 그때부터 계산"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA 목록의 {0}번"
+
+msgid "virtual: feita por um programa"
+msgstr "가상: 프로그램이 만듦"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "Windows 명령에서 쓰는 번호"
+
+msgid "Desde que este programa acompanha"
+msgstr "이 프로그램이 추적하기 시작한 이후"
+
+msgid "Desde que a interface ligou"
+msgstr "인터페이스가 켜진 이후"
+
+msgid "pico de {0}"
+msgstr "최고치 {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "컴퓨터 한 대로 가는 패킷"
+
+msgid "Pacotes para várias"
+msgstr "여러 대로 가는 패킷"
+
+msgid "difusão e multidifusão"
+msgstr "브로드캐스트 및 멀티캐스트"
+
+msgid "Bytes para uma máquina só"
+msgstr "컴퓨터 한 대로 가는 바이트"
+
+msgid "Bytes de multidifusão"
+msgstr "멀티캐스트 바이트"
+
+msgid "Bytes de difusão"
+msgstr "브로드캐스트 바이트"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "공장 출하 값이 아니라 Windows나 프로그램이 만든 주소"
+
+msgid "somadas as placas físicas"
+msgstr "실제 어댑터 합계"
+
+msgid "Nenhum processo"
+msgstr "프로세스 없음"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "측정을 켠 이후 네트워크를 사용한 프로세스 없음"
+
+msgid "não medida"
+msgstr "측정 안 함"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "옵션의 일반 탭에서 켤 수 있음"
+
+msgid "Respostas da rede e do roteador"
+msgstr "네트워크와 라우터의 응답"
+
+msgid "não medidas"
+msgstr "측정 안 함"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "네트워크 도구(마우스 오른쪽 단추) 또는 옵션의 일반 탭에서 켜세요"
+
+msgid "Respostas da rede"
+msgstr "네트워크 응답"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "네트워크 페이지가 열려 있는 동안 5초마다 라우터와 이름 서버에 테스트 패킷을 보내고, 라우터에 인터넷 상태를 물어봅니다."
+
+msgid "Portas redirecionadas"
+msgstr "리디렉션된 포트"
+
+msgid "Servidores de DNS por domínio"
+msgstr "도메인별 DNS 서버"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "회사 또는 VPN의 규칙"
+
+msgid "Rede e Internet"
+msgstr "네트워크 및 인터넷"
+
+msgid "Nomes (DNS)"
+msgstr "이름(DNS)"
+
+msgid "Respostas"
+msgstr "응답"
+
+msgid "Enlace"
+msgstr "링크"
+
+msgid "Rotas"
+msgstr "경로"
+
+msgid "Vizinhos"
+msgstr "인접 장치"
+
+msgid "Roteador"
+msgstr "라우터"
+
+msgid "DNS cifrado (DoH)"
+msgstr "암호화된 DNS(DoH)"
+
+msgid "Compartilhamentos"
+msgstr "공유"
+
+msgid "VPN e discagem"
+msgstr "VPN 및 전화 접속"
+
+msgid "falta o dispositivo"
+msgstr "장치가 없음"
+
+msgid "Pico"
+msgstr "최고치"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "받음 {0}, 보냄 {1}"
+
+msgid "reservado"
+msgstr "예약됨"
+
+msgid "Em uso"
+msgstr "사용 중"
+
+msgid "1 dia e {0} h"
+msgstr "1일 {0}시간"
+
+msgid "{0} dias e {1} h"
+msgstr "{0}일 {1}시간"
+
+msgid "Prefixo"
+msgstr "접두사"
+
+msgid "Origem"
+msgstr "출처"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP가 요청할 때"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP 지시에 따름"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "TCP/IP를 통한 NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "{0}의 암호화된 DNS(DoH)"
+
+msgid "Servidor DHCP"
+msgstr "DHCP 서버"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 서버"
+
+msgid "Servidor DNS"
+msgstr "DNS 서버"
+
+msgid "Servidor WINS"
+msgstr "WINS 서버"
+
+msgid "do Windows"
+msgstr "Windows가 만듦"
+
+msgid "Procurando"
+msgstr "검색 중"
+
+msgid "Confirmando"
+msgstr "확인 중"
+
+msgid "A confirmar"
+msgstr "확인 대기"
+
+msgid "Permanente"
+msgstr "영구"
+
+msgid "roteador"
+msgstr "라우터"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, 오래되고 취약함"
+
+msgid "Exigida"
+msgstr "필수"
+
+msgid "Aceita"
+msgstr "수락함"
+
+msgid "canal {0} de {1}"
+msgstr "{1}의 채널 {0}"
+
+msgid "Aberta"
+msgstr "개방형"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128비트 AES(CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128비트 AES(GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256비트 AES(CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256비트 AES(GCMP)"
+
+msgid "Desconectando"
+msgstr "연결 끊는 중"
+
+msgid "Associando"
+msgstr "연계 중"
+
+msgid "Procurando a rede"
+msgstr "네트워크 검색 중"
+
+msgid "Autenticando"
+msgstr "인증 중"
+
+msgid "Perfil"
+msgstr "프로필"
+
+msgid "Procura"
+msgstr "검색"
+
+msgid "Cifra"
+msgstr "암호화 방식"
+
+msgid "Faixa"
+msgstr "대역"
+
+msgid "A placa"
+msgstr "어댑터"
+
+msgid "Resposta"
+msgstr "응답"
+
+msgid "Perdidas"
+msgstr "손실"
+
+msgid "{0} de {1} perguntas"
+msgstr "요청 {1}개 중 {0}개"
+
+msgid "Conectando"
+msgstr "연결 중"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "받음 {0}, 보냄 {1}"
+
+msgid "Aceito"
+msgstr "지원함"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV 지원"
+
+msgid "Modem a cabo"
+msgstr "케이블 모뎀"
+
+msgid "Infravermelho"
+msgstr "적외선"
+
+msgid "Pronto"
+msgstr "준비됨"
+
+msgid "Em roaming"
+msgstr "로밍 중"
+
+msgid "Assinante (IMSI)"
+msgstr "가입자(IMSI)"
+
+msgid "Modem e chip"
+msgstr "모뎀 및 SIM 카드"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP와 DNS가 사용하는 이름"
+
+msgid "completa o nome"
+msgstr "이름을 완성함"
+
+msgid "Nada"
+msgstr "없음"
+
+msgid "Particular"
+msgstr "개인"
+
+msgid "Ilimitada"
+msgstr "무제한"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME(별칭)"
+
+msgid "MX (correio)"
+msgstr "MX(메일)"
+
+msgid "TXT (texto)"
+msgstr "TXT(텍스트)"
+
+msgid "Restrita"
+msgstr "제한됨"
+
+msgid "1 = sim"
+msgstr "1 = 예"
+
+msgid "pasta"
+msgstr "폴더"
+
+msgid "impressora"
+msgstr "프린터"
+
+msgid "dispositivo"
+msgstr "장치"
+
+msgid "{0} travas"
+msgstr "잠금 {0}개"
+
+msgid "cifrada"
+msgstr "암호화됨"
+
+msgid "assinada"
+msgstr "서명됨"
+
+msgid "Abrindo"
+msgstr "여는 중"
+
+msgid "Identificando-se"
+msgstr "로그인 중"
+
+msgid "Identificada"
+msgstr "로그인됨"
+
+msgid "{0} quadros"
+msgstr "프레임 {0}개"
+
+msgid "Erros"
+msgstr "오류"
+
+msgid "Mensagens"
+msgstr "메시지"
+
+msgid "comparar"
+msgstr "비교"
+
+msgid "reservar"
+msgstr "예약"
+
+msgid "guardar a hora"
+msgstr "시각 저장"
+
+msgid "nunca"
+msgstr "안 함"
+
+msgid "livres: {0}"
+msgstr "사용 가능: {0}"
+
+msgid "cotas"
+msgstr "할당량"
+
+msgid "fornecedor"
+msgstr "공급자"
+
+msgid "alerta"
+msgstr "경고"

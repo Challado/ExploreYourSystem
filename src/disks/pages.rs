@@ -534,7 +534,7 @@ pub fn nvme_wipe(page: &[u8]) -> Option<Line> {
     let (progress, state) = (u16_at(page, 0), page.get(2)? & 7);
     let (text, detail) = match state {
         0 => ("nunca", String::new()),
-        1 | 4 => ("Completa", String::new()),
+        1 | 4 => ("Concluída", String::new()),
         2 => ("Em andamento", format!("{} %", progress as u32 * 100 / 65536)),
         3 => ("Falhou", String::new()),
         _ => return None,

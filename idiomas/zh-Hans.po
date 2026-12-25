@@ -9216,3 +9216,1845 @@ msgstr "散热器 {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "辅助输入 {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "回显请求 (ping)"
+
+msgid "Respostas de eco"
+msgstr "回显应答"
+
+msgid "Destino inalcançável"
+msgstr "目标不可达"
+
+msgid "Tempo esgotado no caminho"
+msgstr "途中超时"
+
+msgid "Avisos de rota melhor"
+msgstr "更优路由通知"
+
+msgid "Procura de vizinho"
+msgstr "邻居查找"
+
+msgid "Resposta de vizinho"
+msgstr "邻居应答"
+
+msgid "Anúncios de roteador"
+msgstr "路由器通告"
+
+msgid "Mensagens com erro"
+msgstr "有错误的消息"
+
+msgid "Endereços desta máquina"
+msgstr "本机地址"
+
+msgid "Rotas conhecidas"
+msgstr "已知路由"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "数据包可经过的跳数 (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "等待分片的秒数"
+
+msgid "Conexões na tabela"
+msgstr "表中的连接"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "重试前的最短等待（毫秒）"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "重试前的最长等待（毫秒）"
+
+msgid "da própria máquina"
+msgstr "本机自身的地址"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "自动：没有 DHCP 服务器应答"
+
+msgid "privado, só vale na rede local"
+msgstr "专用，仅在本地网络内有效"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "来自运营商，由多个客户共用 (CGNAT)"
+
+msgid "multidifusão"
+msgstr "多播"
+
+msgid "público"
+msgstr "公网"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "链路本地，仅在邻居之间有效"
+
+msgid "público, por túnel Teredo"
+msgstr "公网，经 Teredo 隧道"
+
+msgid "público, por túnel 6to4"
+msgstr "公网，经 6to4 隧道"
+
+msgid "Fixo, digitado à mão"
+msgstr "固定，手动输入"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "路由器，末尾随机（临时，用于保护隐私）"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "路由器（自动配置）"
+
+msgid "Automático (APIPA)"
+msgstr "自动 (APIPA)"
+
+msgid "Inválido"
+msgstr "无效"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "重复：另一台机器在使用同一地址"
+
+msgid "Em fim de uso"
+msgstr "即将停用"
+
+msgid "sem prazo"
+msgstr "无期限"
+
+msgid "Máscara"
+msgstr "掩码"
+
+msgid "cabem {0} máquinas"
+msgstr "可容纳 {0} 台机器"
+
+msgid "Endereço de difusão"
+msgstr "广播地址"
+
+msgid "fala com todas de uma vez"
+msgstr "同时发给所有机器"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "属于网络的位数；其余属于机器"
+
+msgid "Válido por"
+msgstr "有效期剩余"
+
+msgid "Preferido por"
+msgstr "首选期剩余"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "此后新连接会使用其他地址"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "由 Windows 根据速度计算"
+
+msgid "fixada à mão"
+msgstr "手动设置"
+
+msgid "Métrica"
+msgstr "跃点数"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · 连接了两个适配器时，以最小者为准"
+
+msgid "Maior pacote (MTU)"
+msgstr "最大数据包 (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "转发其他机器的数据包"
+
+msgid "funciona como um roteador"
+msgstr "充当路由器"
+
+msgid "Rota padrão ignorada"
+msgstr "忽略默认路由"
+
+msgid "Procura de roteador"
+msgstr "路由器查找"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "通过 DHCPv6 获取地址"
+
+msgid "o que o roteador anuncia"
+msgstr "路由器通告的内容"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "通过 DHCPv6 获取其他数据"
+
+msgid "Testes de endereço duplicado"
+msgstr "重复地址检测次数"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "使用地址前的询问次数"
+
+msgid "Vizinho lembrado por"
+msgstr "邻居记忆时长"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "此后会重新确认物理地址"
+
+msgid "Endereço obtido em"
+msgstr "地址获取时间"
+
+msgid "Renova a partir de"
+msgstr "开始续租时间"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "向同一台 DHCP 服务器请求"
+
+msgid "Procura outro servidor a partir de"
+msgstr "开始寻找其他服务器的时间"
+
+msgid "Endereço vence em"
+msgstr "地址到期时间"
+
+msgid "Fixos, digitados à mão"
+msgstr "固定，手动输入"
+
+msgid "Origem dos servidores"
+msgstr "服务器来源"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "在 DNS 中注册本机名称"
+
+msgid "em redes com domínio"
+msgstr "在有域的网络中"
+
+msgid "Domínio digitado à mão"
+msgstr "手动输入的域"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP 提供的域"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "按名称查找机器的旧方式"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "启用后，地址由网络中的服务器分配"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 标识符 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "通往其他网络的出口"
+
+msgid "Sufixo desta conexão"
+msgstr "此连接的后缀"
+
+msgid "completa os nomes curtos"
+msgstr "用于补全短名称"
+
+msgid "Sufixo de pesquisa"
+msgstr "搜索后缀"
+
+msgid "nomes do Windows antigo"
+msgstr "旧版 Windows 的名称"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 设置"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 设置"
+
+msgid "Grupos de multidifusão"
+msgstr "多播组"
+
+msgid "todas as máquinas da rede"
+msgstr "网络中的所有机器"
+
+msgid "todos os roteadores"
+msgstr "所有路由器"
+
+msgid "inscrição nos grupos"
+msgstr "加入多播组"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "本地网络中的名称 (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "本地网络中的名称 (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "设备发现 (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "精确时钟 (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "邻居查找"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "手动或由 DHCP 设置"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "来自路由器通知 (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "直连，不经过路由器"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "默认路由：没有其他路由的一切流量"
+
+msgid "uma máquina só"
+msgstr "单台机器"
+
+msgid "rede inteira"
+msgstr "整个网络"
+
+msgid "métrica {0}"
+msgstr "跃点数 {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "已记住，近期未使用"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "虚构的物理地址（隐私保护或虚拟机）"
+
+msgid "O que este driver não informa"
+msgstr "此驱动程序未报告的内容"
+
+msgid "Só no envio"
+msgstr "仅发送时"
+
+msgid "Só no recebimento"
+msgstr "仅接收时"
+
+msgid "No envio e no recebimento"
+msgstr "发送和接收时"
+
+msgid "desligado nas configurações do driver"
+msgstr "已在驱动程序设置中关闭"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "已安装的网络筛选器不允许"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "路径中的旧驱动程序不允许"
+
+msgid "o computador encaminha pacotes"
+msgstr "计算机转发数据包"
+
+msgid "desligado no Windows inteiro"
+msgstr "已在整个 Windows 中关闭"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "缺少主板支持 (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "缺少专用驱动程序"
+
+msgid "Faltam recursos no barramento"
+msgstr "总线资源不足"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "缺少内存保护 (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "地址空间不足"
+
+msgid "O Windows não permite"
+msgstr "Windows 不允许"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows 可将其关闭以节能"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "用专门的数据包唤醒计算机"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "用预期的数据包唤醒计算机"
+
+msgid "Descansa quando não há tráfego"
+msgstr "没有流量时休息"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "没有网线或网络时休眠"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "计算机睡眠时应答邻居"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "计算机睡眠时应答 IPv6 邻居"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "计算机睡眠时更换 Wi-Fi 密钥"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "先汇集广播数据包再通知"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "替处理器完成的工作"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 校验和"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4 上的 TCP 校验和"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6 上的 TCP 校验和"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4 上的 UDP 校验和"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6 上的 UDP 校验和"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "拆分 IPv4 大块发送 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "拆分 IPv6 大块发送 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "拆分大块发送，版本 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "合并 IPv4 接收的数据包 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "合并 IPv6 接收的数据包 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "分配到各内核 (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "接收工作由处理器各内核分担"
+
+msgid "Filas de recebimento"
+msgstr "接收队列"
+
+msgid "Núcleos que pode usar"
+msgstr "可使用的内核"
+
+msgid "Primeiro núcleo"
+msgstr "第一个内核"
+
+msgid "Último núcleo"
+msgstr "最后一个内核"
+
+msgid "Como escolhe os núcleos"
+msgstr "内核选择方式"
+
+msgid "O mais próximo"
+msgstr "最近的"
+
+msgid "O mais próximo, fixo"
+msgstr "最近的，固定"
+
+msgid "Por nó de memória"
+msgstr "按内存节点"
+
+msgid "Por nó de memória, fixo"
+msgstr "按内存节点，固定"
+
+msgid "Os menos possíveis"
+msgstr "尽可能少"
+
+msgid "Interrupções próprias"
+msgstr "自有中断"
+
+msgid "Máquinas virtuais"
+msgstr "虚拟机"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "每台虚拟机的队列 (VMQ)"
+
+msgid "Quantas filas"
+msgstr "队列数量"
+
+msgid "Aceita qualquer VLAN"
+msgstr "接受任意 VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "由多台机器共享的适配器 (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "可划分的份数"
+
+msgid "Partes em uso"
+msgstr "使用中的份数"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "直接内存访问 (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "在计算机之间复制，无需经过处理器"
+
+msgid "Máximo de conexões"
+msgstr "最大连接数"
+
+msgid "Linha telefônica"
+msgstr "电话线"
+
+msgid "Rede elétrica"
+msgstr "电力线"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "短距离无线电 (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "网线 (802.3)"
+
+msgid "Meio físico"
+msgstr "物理介质"
+
+msgid "Versão do NDIS do driver"
+msgstr "驱动程序的 NDIS 版本"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "驱动程序所针对的 Windows 网络接口"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "同一根网线内的虚拟网络"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "双向同时"
+
+msgid "Tem conector"
+msgstr "有接口插座"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "在“网络连接”中隐藏"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "接收网线上的所有流量"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "混杂模式：有程序正在监听网络"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "专为存储设计 (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "与主板的连接"
+
+msgid "A maior conexão que ela aceita"
+msgstr "支持的最快连接"
+
+msgid "Conexão USB"
+msgstr "USB 连接"
+
+msgid "o estado de energia do dispositivo"
+msgstr "设备的电源状态"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G（依托 4G）"
+
+msgid "Modem desligado"
+msgstr "调制解调器已关闭"
+
+msgid "Sem chip"
+msgstr "无 SIM 卡"
+
+msgid "Chip com defeito"
+msgstr "SIM 卡故障"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM 卡未激活线路"
+
+msgid "pede o PIN do chip"
+msgstr "要求输入 SIM 卡 PIN"
+
+msgid "Modem bloqueado"
+msgstr "调制解调器已锁定"
+
+msgid "preso a uma operadora"
+msgstr "绑定到某一运营商"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM 中没有配置文件"
+
+msgid "Fora da rede"
+msgstr "未注册到网络"
+
+msgid "Na rede da operadora"
+msgstr "在运营商的网络上"
+
+msgid "Na rede de uma parceira"
+msgstr "在合作伙伴的网络上"
+
+msgid "Recusado pela operadora"
+msgstr "被运营商拒绝"
+
+msgid "menos de 0,2 %"
+msgstr "低于 0.2 %"
+
+msgid "mais de 12,8 %"
+msgstr "高于 12.8 %"
+
+msgid "Operadora do chip"
+msgstr "SIM 卡的运营商"
+
+msgid "Operadora em uso"
+msgstr "当前运营商"
+
+msgid "Tecnologia em uso"
+msgstr "当前技术"
+
+msgid "Tecnologias da rede"
+msgstr "网络的技术"
+
+msgid "Aviso da operadora"
+msgstr "运营商消息"
+
+msgid "Erro ao entrar na rede"
+msgstr "加入网络时出错"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "加入数据网络时出错"
+
+msgid "Erros no sinal"
+msgstr "信号错误"
+
+msgid "Conexão de dados"
+msgstr "数据连接"
+
+msgid "Rádio no Windows"
+msgstr "Windows 中的无线电"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "手机网络按钮和飞行模式"
+
+msgid "Rádio na chave do aparelho"
+msgstr "设备开关上的无线电"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "笔记本上的开关或按键"
+
+msgid "Fabricante do modem"
+msgstr "调制解调器制造商"
+
+msgid "Modelo do modem"
+msgstr "调制解调器型号"
+
+msgid "Programa interno do modem"
+msgstr "调制解调器固件"
+
+msgid "Tecnologias do modem"
+msgstr "调制解调器支持的技术"
+
+msgid "Número do modem (IMEI)"
+msgstr "调制解调器号码 (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "可识别设备：请勿公开"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM 卡号码 (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "可识别 SIM 卡：请勿公开"
+
+msgid "identifica a linha: não o publique"
+msgstr "可识别线路：请勿公开"
+
+msgid "Telefone da linha"
+msgstr "线路的电话号码"
+
+msgid "Sem resposta"
+msgstr "无应答"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "从未应答：有些设备会忽略询问"
+
+msgid "Mais rápida e mais lenta"
+msgstr "最快和最慢"
+
+msgid "Variação"
+msgstr "波动"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "影响通话和游戏的因素"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "开放端口 {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "与程序通信 (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "已在路由器上关闭，或路由器没有此功能"
+
+msgid "Número do modelo"
+msgstr "型号编号"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "网络中的程序可以在路由器上打开端口"
+
+msgid "Endereço na Internet"
+msgstr "互联网上的地址"
+
+msgid "Conexão com o provedor"
+msgstr "与运营商的连接"
+
+msgid "Conectado há"
+msgstr "已连接时长"
+
+msgid "Tipo do acesso"
+msgstr "接入类型"
+
+msgid "Cabo do provedor"
+msgstr "运营商线缆"
+
+msgid "Velocidade para receber"
+msgstr "接收速度"
+
+msgid "a que o roteador informa"
+msgstr "由路由器报告"
+
+msgid "Velocidade para enviar"
+msgstr "发送速度"
+
+msgid "Recebido pelo roteador"
+msgstr "路由器已接收"
+
+msgid "Enviado pelo roteador"
+msgstr "路由器已发送"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "来自网络中的所有设备；许多路由器每 4 GB 从零重新计数"
+
+msgid "Tabela de portas em pé há"
+msgstr "端口表已运行"
+
+msgid "Nome na rede"
+msgstr "网络中的名称"
+
+msgid "Domínio do DNS"
+msgstr "DNS 域"
+
+msgid "Difusão"
+msgstr "广播"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "询问 WINS 服务器"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "先广播，再询问 WINS 服务器"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "先询问 WINS 服务器，再广播"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "旧式名称查找 (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "在适配器之间转发数据包"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "开启后可充当路由器"
+
+msgid "Repassa perguntas do WINS"
+msgstr "转交 WINS 询问"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "供旧版 Windows 使用的名称 (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "最多 15 个字符"
+
+msgid "Grupo de trabalho"
+msgstr "工作组"
+
+msgid "Domínio do Windows"
+msgstr "Windows 域"
+
+msgid "o computador é administrado por ele"
+msgstr "计算机由该域管理"
+
+msgid "Descrição na rede"
+msgstr "网络中的描述"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "其他人在名称旁看到的内容"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "为短名称尝试的后缀"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "列表由手动或公司设置"
+
+msgid "Rede local, com roteador"
+msgstr "本地网络，有路由器"
+
+msgid "Só os vizinhos"
+msgstr "仅邻居"
+
+msgid "Ligada, sem tráfego"
+msgstr "已连接，无流量"
+
+msgid "Pública"
+msgstr "公用"
+
+msgid "Do domínio"
+msgstr "域"
+
+msgid "Limitada, com franquia"
+msgstr "受限，有流量套餐"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "受限，按用量付费"
+
+msgid "passou da franquia"
+msgstr "已超出套餐"
+
+msgid "rede congestionada"
+msgstr "网络拥塞"
+
+msgid "em roaming"
+msgstr "漫游中"
+
+msgid "perto do fim da franquia"
+msgstr "套餐即将用完"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "登录页面拦住了连接：请打开浏览器"
+
+msgid "por um proxy"
+msgstr "通过代理"
+
+msgid "este computador fica escondido dos outros"
+msgstr "其他计算机看不到本机"
+
+msgid "os outros podem ver este computador"
+msgstr "其他计算机可以看到本机"
+
+msgid "Tipo da rede"
+msgstr "网络类型"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "此网络上的 Windows 防火墙"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 可达范围"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 可达范围"
+
+msgid "Sim, sem se identificar"
+msgstr "是，不表明身份"
+
+msgid "Sim, identificado"
+msgstr "是，已识别身份"
+
+msgid "Rede de um domínio"
+msgstr "域网络"
+
+msgid "Conectada desde"
+msgstr "连接起始时间"
+
+msgid "Conhecida desde"
+msgstr "首次识别时间"
+
+msgid "Franquia de dados"
+msgstr "流量套餐"
+
+msgid "Gasto da franquia"
+msgstr "套餐已用量"
+
+msgid "Tamanho da franquia"
+msgstr "套餐容量"
+
+msgid "A franquia recomeça em"
+msgstr "套餐重置时间"
+
+msgid "pela melhor das conexões"
+msgstr "通过最佳的连接"
+
+msgid "conhecida desde {0}"
+msgstr "自 {0} 起已知"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "此连接拥有其他连接所用的互联网"
+
+msgid "esta recebe a Internet de outra"
+msgstr "此连接从其他连接获得互联网"
+
+msgid "Internet repartida com outros"
+msgstr "与其他设备共享的互联网"
+
+msgid "Usa um servidor proxy"
+msgstr "使用代理服务器"
+
+msgid "a escolha de quem usa este computador"
+msgstr "此计算机使用者的选择"
+
+msgid "guardado, sem uso"
+msgstr "已保存，未使用"
+
+msgid "Endereços que vão direto"
+msgstr "直接访问的地址"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "配置脚本 (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "自动查找网络代理"
+
+msgid "vale para os serviços do Windows"
+msgstr "适用于 Windows 服务"
+
+msgid "Dos serviços do Windows"
+msgstr "用于 Windows 服务"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "指向本机：实际上已被阻止"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS（名称服务器）"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA（区域所有者）"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR（地址对应的名称）"
+
+msgid "SRV (serviço)"
+msgstr "SRV（服务）"
+
+msgid "registro do tipo {0}"
+msgstr "{0} 类型的记录"
+
+msgid "Não existe"
+msgstr "不存在"
+
+msgid "Sem resposta desse tipo"
+msgstr "没有此类型的应答"
+
+msgid "vale por mais {0}"
+msgstr "还有 {0} 有效"
+
+msgid "Nomes guardados"
+msgstr "已保存的名称"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS Client 服务已停止"
+
+msgid "Nomes fixados"
+msgstr "固定的名称"
+
+msgid "o arquivo só tem comentários"
+msgstr "文件中只有注释"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "旧版 Windows 的名称 (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "只要服务器支持就始终使用"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows 已知的服务器"
+
+msgid "Muito restrita"
+msgstr "高度受限"
+
+msgid "Janela de recebimento que cresce"
+msgstr "可自动增大的接收窗口"
+
+msgid "A mesma, pela empresa"
+msgstr "同上，由公司设置"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "网络跟不上时缩小窗口"
+
+msgid "Controle de congestionamento"
+msgstr "拥塞控制"
+
+msgid "O padrão do Windows"
+msgstr "Windows 默认值"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "拥塞通知 (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "每个数据包带时间"
+
+msgid "Se o outro lado pedir"
+msgstr "如果对方要求"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "开始时不等应答即发送的数据包"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "开始时重试前的等待"
+
+msgid "Menor espera antes de repetir"
+msgstr "重试前的最短等待"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "尝试打开连接的次数"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "无 SACK 时容忍延迟波动"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "确认接收前的等待"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "每隔多少个数据包确认一次"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "停顿后缓慢恢复"
+
+msgid "Proteção contra falta de memória"
+msgstr "内存不足保护"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "本机发起连接的第一个端口"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "本机发起连接的端口数量"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "将接收分配到各内核 (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "合并接收的数据包 (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "让适配器承担部分工作"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "将整个连接交给适配器"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "不同网络之间的直接访问"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "释放已关闭端口前的秒数"
+
+msgid "Última porta para conexões daqui"
+msgstr "本机发起连接的最后一个端口"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "检查空闲连接前的时间"
+
+msgid "em milissegundos"
+msgstr "以毫秒为单位"
+
+msgid "Repetições antes de desistir"
+msgstr "放弃前的重试次数"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "查找路径上的最大数据包"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "大窗口和数据包时间"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "选择性确认 (SACK)"
+
+msgid "Mudado no registro"
+msgstr "已在注册表中更改"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6 已关闭的部分"
+
+msgid "todo ele"
+msgstr "全部"
+
+msgid "Modelo {0}"
+msgstr "模板 {0}"
+
+msgid "fala direto com o Windows"
+msgstr "直接与 Windows 通信"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "中间程序：其他程序的流量经过它"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS 和 hosts 文件"
+
+msgid "Domínio e rede local"
+msgstr "域和本地网络"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "邻居之间的名称 (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "由谁传送程序的流量"
+
+msgid "Quem responde pelos nomes"
+msgstr "由谁解析名称"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "文件夹，隐藏：由 Windows 创建或有意为之"
+
+msgid "comunicação entre programas"
+msgstr "程序之间的通信"
+
+msgid "em uso por {0}"
+msgstr "正被 {0} 使用"
+
+msgid "há {0}, parada há {1}"
+msgstr "已 {0}，空闲 {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} 个打开的文件"
+
+msgid "O que este computador oferece"
+msgstr "此计算机提供的内容"
+
+msgid "Quem está ligado aqui"
+msgstr "谁连接到了这里"
+
+msgid "Arquivos abertos daqui"
+msgstr "从本机打开的文件"
+
+msgid "Unidades de rede"
+msgstr "网络驱动器"
+
+msgid "Servidores em uso"
+msgstr "使用中的服务器"
+
+msgid "Banda larga (PPPoE)"
+msgstr "宽带 (PPPoE)"
+
+msgid "Conectada há"
+msgstr "已连接时长"
+
+msgid "Compressão"
+msgstr "压缩"
+
+msgid "{0} % no envio"
+msgstr "发送时 {0} %"
+
+msgid "de todos os usuários"
+msgstr "适用于所有用户"
+
+msgid "só deste usuário"
+msgstr "仅适用于此用户"
+
+msgid "Conexões guardadas"
+msgstr "已保存的连接"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "自带程序的 VPN 显示为适配器"
+
+msgid "Endereço IP repetido na rede"
+msgstr "网络中有重复的 IP 地址"
+
+msgid "Portas esgotadas"
+msgstr "端口已用尽"
+
+msgid "Nenhuma vez"
+msgstr "从未发生"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "未从 DHCP 获得地址"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "地址被 DHCP 拒绝或丢失"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS 未应答的名称"
+
+msgid "Nome de computador repetido na rede"
+msgstr "网络中有重复的计算机名"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi 掉线"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "失败的 Wi-Fi 连接"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi 密码或安全设置被拒绝"
+
+msgid "Redes conectadas"
+msgstr "已连接的网络"
+
+msgid "Redes desconectadas"
+msgstr "已断开的网络"
+
+msgid "Nas últimas 24 horas"
+msgstr "过去 24 小时"
+
+msgid "Nos últimos 7 dias"
+msgstr "过去 7 天"
+
+msgid "Nos últimos 30 dias"
+msgstr "过去 30 天"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "30 天内的连接时间"
+
+msgid "{0}, por dia"
+msgstr "{0}，按天"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}，30 天内按程序"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 和 WPA3，有密码"
+
+msgid "WPA3, com senha"
+msgstr "WPA3，有密码"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA 和 WPA2，有密码"
+
+msgid "WPA2, com senha"
+msgstr "WPA2，有密码"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "开放，但已加密 (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "企业级 WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "企业级 WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP，几分钟即可破解"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "无：任何人都能加入并监听"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "接入点制造商"
+
+msgid "Modelo do ponto de acesso"
+msgstr "接入点型号"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "接入点型号编号"
+
+msgid "Nome do ponto de acesso"
+msgstr "接入点名称"
+
+msgid "nome escondido"
+msgstr "隐藏名称"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz 宽"
+
+msgid "WEP com chave repartida"
+msgstr "使用共享密钥的 WEP"
+
+msgid "WPA de empresa"
+msgstr "企业级 WPA"
+
+msgid "WPA com senha"
+msgstr "有密码的 WPA"
+
+msgid "WPA sem chave"
+msgstr "无密钥的 WPA"
+
+msgid "WPA2 com senha"
+msgstr "有密码的 WPA2"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "企业级 WPA3，192 位"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "有密码的 WPA3 (SAE)"
+
+msgid "Não está pronta"
+msgstr "未就绪"
+
+msgid "Rede entre aparelhos"
+msgstr "设备之间的网络"
+
+msgid "Modo da conexão"
+msgstr "连接模式"
+
+msgid "Perfil salvo"
+msgstr "已保存的配置文件"
+
+msgid "Perfil temporário"
+msgstr "临时配置文件"
+
+msgid "Procura sem proteção"
+msgstr "无保护的搜索"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "接入点 (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "同一设备的附加名称之一"
+
+msgid "Qualidade do sinal"
+msgstr "信号质量"
+
+msgid "Autenticação"
+msgstr "身份验证"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "使用用户和服务器 (802.1X)"
+
+msgid "Força do sinal"
+msgstr "信号强度"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 为极佳；低于 -75 时开始出问题"
+
+msgid "{0} MHz no centro"
+msgstr "中心 {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "同一信道上的其他网络"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "与此网络共享空口时间"
+
+msgid "Largura do canal"
+msgstr "信道宽度"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "接入点的空间流"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "它同时使用的天线数"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "接入点的最高速度"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "由接入点通告；适配器的天线可能较少"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "此接入点上的设备"
+
+msgid "o que ele anuncia"
+msgstr "由接入点通告"
+
+msgid "Ocupação do canal"
+msgstr "信道占用率"
+
+msgid "medida pelo ponto de acesso"
+msgstr "由接入点测得"
+
+msgid "Proteção dos quadros de controle"
+msgstr "控制帧保护"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "防止外人断开连接"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "切换接入点的辅助功能"
+
+msgid "País anunciado"
+msgstr "通告的国家/地区"
+
+msgid "define os canais e a potência permitidos"
+msgstr "决定允许的信道和功率"
+
+msgid "Intervalo dos anúncios"
+msgstr "通告间隔"
+
+msgid "Falhas ao combinar a chave"
+msgstr "协商密钥失败"
+
+msgid "senha errada ou sinal ruim"
+msgstr "密码错误或信号差"
+
+msgid "Quadros enviados"
+msgstr "已发送的帧"
+
+msgid "Quadros recebidos"
+msgstr "已接收的帧"
+
+msgid "Quadros que não se decifraram"
+msgstr "无法解密的帧"
+
+msgid "Envios repetidos"
+msgstr "重复发送"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "对方第一次未确认"
+
+msgid "Envios repetidos várias vezes"
+msgstr "多次重复的发送"
+
+msgid "Envios que falharam"
+msgstr "失败的发送"
+
+msgid "nem repetindo"
+msgstr "重复发送也未成功"
+
+msgid "Confirmações que não chegaram"
+msgstr "未收到的确认"
+
+msgid "Quadros recebidos em dobro"
+msgstr "重复接收的帧"
+
+msgid "Quadros recebidos com defeito"
+msgstr "接收时已损坏的帧"
+
+msgid "interferência ou sinal fraco"
+msgstr "干扰或信号弱"
+
+msgid "imposta pela empresa"
+msgstr "由公司强制设置"
+
+msgid "Padrões que a placa entende"
+msgstr "适配器支持的标准"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi 按钮和飞行模式"
+
+msgid "O Windows escolhe a rede"
+msgstr "由 Windows 选择网络"
+
+msgid "Procura redes em segundo plano"
+msgstr "在后台搜索网络"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "可能使游戏和通话出现短暂停顿"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "接受受保护的控制帧"
+
+msgid "Qualidade da transmissão"
+msgstr "传输质量"
+
+msgid "Redes por perto"
+msgstr "附近的网络"
+
+msgid "Ponto de acesso deste computador"
+msgstr "此计算机的接入点"
+
+msgid "Aparelhos ligados a ele"
+msgstr "连接到它的设备"
+
+msgid "Endereços"
+msgstr "地址"
+
+msgid "Uso de dados"
+msgstr "数据用量"
+
+msgid "Itens da conexão"
+msgstr "连接的项目"
+
+msgid "Redes salvas"
+msgstr "已保存的网络"
+
+msgid "Redes conhecidas"
+msgstr "已知网络"
+
+msgid "Nomes guardados (DNS)"
+msgstr "已保存的名称 (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts 文件"
+
+msgid "Ajustes do TCP"
+msgstr "TCP 设置"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "网络库 (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "已记录的故障"
+
+msgid "Este computador"
+msgstr "此计算机"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "测量网络和路由器的响应"
+
+msgid "Por cima dela"
+msgstr "在其上层"
+
+msgid "interfaces que usam esta"
+msgstr "使用此接口的接口"
+
+msgid "Por baixo dela"
+msgstr "在其下层"
+
+msgid "interfaces que esta usa"
+msgstr "此接口使用的接口"
+
+msgid "{0} no envio"
+msgstr "发送时 {0}"
+
+msgid "em teste"
+msgstr "测试中"
+
+msgid "dormente, esperando um evento"
+msgstr "休眠，等待事件"
+
+msgid "a interface de baixo está parada"
+msgstr "下层接口已停止"
+
+msgid "Uso do enlace"
+msgstr "链路使用率"
+
+msgid "o sentido que está mais cheio"
+msgstr "较繁忙的方向"
+
+msgid "Fila de saída"
+msgstr "输出队列"
+
+msgid "esperando a vez de sair"
+msgstr "等待发出"
+
+msgid "Última mudança de estado"
+msgstr "上次状态变化"
+
+msgid "vista por este programa"
+msgstr "由本程序观察到"
+
+msgid "Acompanhada há"
+msgstr "已跟踪时长"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "由本程序跟踪；峰值和平均值从那时算起"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA 列表中的编号 {0}"
+
+msgid "virtual: feita por um programa"
+msgstr "虚拟：由程序创建"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "它在 Windows 命令中的编号"
+
+msgid "Desde que este programa acompanha"
+msgstr "自本程序开始跟踪以来"
+
+msgid "Desde que a interface ligou"
+msgstr "自接口开启以来"
+
+msgid "pico de {0}"
+msgstr "峰值 {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "发给单台机器的数据包"
+
+msgid "Pacotes para várias"
+msgstr "发给多台机器的数据包"
+
+msgid "difusão e multidifusão"
+msgstr "广播和多播"
+
+msgid "Bytes para uma máquina só"
+msgstr "发给单台机器的字节"
+
+msgid "Bytes de multidifusão"
+msgstr "多播字节"
+
+msgid "Bytes de difusão"
+msgstr "广播字节"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "由 Windows 或程序虚构，并非出厂地址"
+
+msgid "somadas as placas físicas"
+msgstr "物理适配器合计"
+
+msgid "Nenhum processo"
+msgstr "没有进程"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "自开启测量以来没有进程使用网络"
+
+msgid "não medida"
+msgstr "未测量"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "请在“选项”的“常规”选项卡中开启"
+
+msgid "Respostas da rede e do roteador"
+msgstr "网络和路由器的响应"
+
+msgid "não medidas"
+msgstr "未测量"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "请在“网络工具”（右键单击）或“选项”的“常规”选项卡中开启"
+
+msgid "Respostas da rede"
+msgstr "网络响应"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "打开“网络”页面时，每 5 秒向路由器和名称服务器发送一个测试数据包，并询问路由器所了解的互联网情况。"
+
+msgid "Portas redirecionadas"
+msgstr "重定向的端口"
+
+msgid "Servidores de DNS por domínio"
+msgstr "按域划分的 DNS 服务器"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "公司或 VPN 的规则"
+
+msgid "Rede e Internet"
+msgstr "网络和 Internet"
+
+msgid "Nomes (DNS)"
+msgstr "名称 (DNS)"
+
+msgid "Respostas"
+msgstr "响应"
+
+msgid "Enlace"
+msgstr "链路"
+
+msgid "Rotas"
+msgstr "路由"
+
+msgid "Vizinhos"
+msgstr "邻居"
+
+msgid "Roteador"
+msgstr "路由器"
+
+msgid "DNS cifrado (DoH)"
+msgstr "加密 DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "共享"
+
+msgid "VPN e discagem"
+msgstr "VPN 和拨号"
+
+msgid "falta o dispositivo"
+msgstr "设备缺失"
+
+msgid "Pico"
+msgstr "峰值"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "已接收 {0}，已发送 {1}"
+
+msgid "reservado"
+msgstr "保留"
+
+msgid "Em uso"
+msgstr "使用中"
+
+msgid "1 dia e {0} h"
+msgstr "1 天 {0} 小时"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} 天 {1} 小时"
+
+msgid "Prefixo"
+msgstr "前缀"
+
+msgid "Origem"
+msgstr "来源"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP 要求时"
+
+msgid "Como o DHCP mandar"
+msgstr "按 DHCP 的指示"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "TCP/IP 上的 NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "{0} 上的加密 DNS (DoH)"
+
+msgid "Servidor DHCP"
+msgstr "DHCP 服务器"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 服务器"
+
+msgid "Servidor DNS"
+msgstr "DNS 服务器"
+
+msgid "Servidor WINS"
+msgstr "WINS 服务器"
+
+msgid "do Windows"
+msgstr "由 Windows 创建"
+
+msgid "Procurando"
+msgstr "正在查找"
+
+msgid "Confirmando"
+msgstr "正在确认"
+
+msgid "A confirmar"
+msgstr "待确认"
+
+msgid "Permanente"
+msgstr "永久"
+
+msgid "roteador"
+msgstr "路由器"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA，陈旧且安全性弱"
+
+msgid "Exigida"
+msgstr "必需"
+
+msgid "Aceita"
+msgstr "接受"
+
+msgid "canal {0} de {1}"
+msgstr "{1} 信道 {0}"
+
+msgid "Aberta"
+msgstr "开放"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 位 AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 位 AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 位 AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 位 AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "正在断开连接"
+
+msgid "Associando"
+msgstr "正在关联"
+
+msgid "Procurando a rede"
+msgstr "正在搜索网络"
+
+msgid "Autenticando"
+msgstr "正在进行身份验证"
+
+msgid "Perfil"
+msgstr "配置文件"
+
+msgid "Procura"
+msgstr "搜索"
+
+msgid "Cifra"
+msgstr "加密算法"
+
+msgid "Faixa"
+msgstr "频段"
+
+msgid "A placa"
+msgstr "适配器"
+
+msgid "Resposta"
+msgstr "响应"
+
+msgid "Perdidas"
+msgstr "丢失"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} / {1} 个请求"
+
+msgid "Conectando"
+msgstr "正在连接"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "已接收 {0}，已发送 {1}"
+
+msgid "Aceito"
+msgstr "已接受"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV 支持"
+
+msgid "Modem a cabo"
+msgstr "电缆调制解调器"
+
+msgid "Infravermelho"
+msgstr "红外线"
+
+msgid "Pronto"
+msgstr "就绪"
+
+msgid "Em roaming"
+msgstr "漫游中"
+
+msgid "Assinante (IMSI)"
+msgstr "用户标识 (IMSI)"
+
+msgid "Modem e chip"
+msgstr "调制解调器和 SIM 卡"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP 和 DNS 使用的名称"
+
+msgid "completa o nome"
+msgstr "用于补全名称"
+
+msgid "Nada"
+msgstr "无"
+
+msgid "Particular"
+msgstr "专用"
+
+msgid "Ilimitada"
+msgstr "不限量"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME（别名）"
+
+msgid "MX (correio)"
+msgstr "MX（邮件）"
+
+msgid "TXT (texto)"
+msgstr "TXT（文本）"
+
+msgid "Restrita"
+msgstr "受限"
+
+msgid "1 = sim"
+msgstr "1 = 是"
+
+msgid "pasta"
+msgstr "文件夹"
+
+msgid "impressora"
+msgstr "打印机"
+
+msgid "dispositivo"
+msgstr "设备"
+
+msgid "{0} travas"
+msgstr "{0} 个锁"
+
+msgid "cifrada"
+msgstr "已加密"
+
+msgid "assinada"
+msgstr "已签名"
+
+msgid "Abrindo"
+msgstr "正在打开"
+
+msgid "Identificando-se"
+msgstr "正在登录"
+
+msgid "Identificada"
+msgstr "已登录"
+
+msgid "{0} quadros"
+msgstr "{0} 帧"
+
+msgid "Erros"
+msgstr "错误"
+
+msgid "Mensagens"
+msgstr "消息"
+
+msgid "comparar"
+msgstr "比较"
+
+msgid "reservar"
+msgstr "保留"
+
+msgid "guardar a hora"
+msgstr "存储时间"
+
+msgid "nunca"
+msgstr "从未"
+
+msgid "livres: {0}"
+msgstr "空闲：{0}"
+
+msgid "cotas"
+msgstr "配额"
+
+msgid "fornecedor"
+msgstr "供应商"
+
+msgid "alerta"
+msgstr "警告"

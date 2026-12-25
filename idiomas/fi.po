@@ -9216,3 +9216,1845 @@ msgstr "Jäähdytyslevy {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Aputulo {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Kaikupyynnöt (ping)"
+
+msgid "Respostas de eco"
+msgstr "Kaikuvastaukset"
+
+msgid "Destino inalcançável"
+msgstr "Kohdetta ei tavoiteta"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Aika loppui matkalla"
+
+msgid "Avisos de rota melhor"
+msgstr "Ilmoitukset paremmasta reitistä"
+
+msgid "Procura de vizinho"
+msgstr "Naapurin haku"
+
+msgid "Resposta de vizinho"
+msgstr "Naapurin vastaus"
+
+msgid "Anúncios de roteador"
+msgstr "Reitittimen mainokset"
+
+msgid "Mensagens com erro"
+msgstr "Virheelliset viestit"
+
+msgid "Endereços desta máquina"
+msgstr "Tämän koneen osoitteet"
+
+msgid "Rotas conhecidas"
+msgstr "Tunnetut reitit"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Paketin sallitut hypyt (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Sekunteja odotetaan paketin osia"
+
+msgid "Conexões na tabela"
+msgstr "Yhteyksiä taulukossa"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Lyhin odotus ennen uusintaa (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Pisin odotus ennen uusintaa (ms)"
+
+msgid "da própria máquina"
+msgstr "koneen oma"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "automaattinen: mikään DHCP-palvelin ei vastannut"
+
+msgid "privado, só vale na rede local"
+msgstr "yksityinen, voimassa vain lähiverkossa"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "palveluntarjoajalta, jaettu asiakkaiden kesken (CGNAT)"
+
+msgid "multidifusão"
+msgstr "ryhmälähetys"
+
+msgid "público"
+msgstr "julkinen"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "linkkikohtainen, voimassa vain naapureiden kesken"
+
+msgid "público, por túnel Teredo"
+msgstr "julkinen, Teredo-tunnelin kautta"
+
+msgid "público, por túnel 6to4"
+msgstr "julkinen, 6to4-tunnelin kautta"
+
+msgid "Fixo, digitado à mão"
+msgstr "Kiinteä, käsin kirjoitettu"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Reititin, satunnainen loppuosa (tilapäinen, yksityisyyden vuoksi)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Reititin (automaattinen määritys)"
+
+msgid "Automático (APIPA)"
+msgstr "Automaattinen (APIPA)"
+
+msgid "Inválido"
+msgstr "Virheellinen"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Kaksoiskappale: toinen kone käyttää samaa"
+
+msgid "Em fim de uso"
+msgstr "Poistumassa käytöstä"
+
+msgid "sem prazo"
+msgstr "ei aikarajaa"
+
+msgid "Máscara"
+msgstr "Peite"
+
+msgid "cabem {0} máquinas"
+msgstr "tilaa {0} koneelle"
+
+msgid "Endereço de difusão"
+msgstr "Yleislähetysosoite"
+
+msgid "fala com todas de uma vez"
+msgstr "puhuu kaikille yhtä aikaa"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "montako bittiä kuuluu verkolle; loput ovat koneen"
+
+msgid "Válido por"
+msgstr "Voimassa vielä"
+
+msgid "Preferido por"
+msgstr "Ensisijainen vielä"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "sen jälkeen uudet yhteydet käyttävät toista"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "Windowsin nopeuden mukaan laskema"
+
+msgid "fixada à mão"
+msgstr "käsin asetettu"
+
+msgid "Métrica"
+msgstr "Metriikka"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · kun kaksi sovitinta on yhdistetty, pienin voittaa"
+
+msgid "Maior pacote (MTU)"
+msgstr "Suurin paketti (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Välittää muiden koneiden paketteja"
+
+msgid "funciona como um roteador"
+msgstr "toimii reitittimenä"
+
+msgid "Rota padrão ignorada"
+msgstr "Oletusreitti ohitetaan"
+
+msgid "Procura de roteador"
+msgstr "Reitittimen haku"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Osoitteet DHCPv6:sta"
+
+msgid "o que o roteador anuncia"
+msgstr "mitä reititin mainostaa"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Muut tiedot DHCPv6:sta"
+
+msgid "Testes de endereço duplicado"
+msgstr "Osoitteen kaksoiskappaleen tarkistukset"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "kyselyt ennen osoitteen käyttöä"
+
+msgid "Vizinho lembrado por"
+msgstr "Naapuri muistetaan"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "sen jälkeen fyysinen osoite varmistetaan uudelleen"
+
+msgid "Endereço obtido em"
+msgstr "Osoite saatu"
+
+msgid "Renova a partir de"
+msgstr "Uusitaan alkaen"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "pyytää samalta DHCP-palvelimelta"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Etsii toista palvelinta alkaen"
+
+msgid "Endereço vence em"
+msgstr "Osoite vanhenee"
+
+msgid "Fixos, digitados à mão"
+msgstr "Kiinteät, käsin kirjoitetut"
+
+msgid "Origem dos servidores"
+msgstr "Palvelinten alkuperä"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Rekisteröi tämän koneen nimen DNS:ään"
+
+msgid "em redes com domínio"
+msgstr "verkoissa, joissa on toimialue"
+
+msgid "Domínio digitado à mão"
+msgstr "Käsin kirjoitettu toimialue"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP:n antama toimialue"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "vanha tapa löytää koneita nimellä"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "sen avulla osoite tulee verkon palvelimelta"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6-tunniste (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "tie ulos muihin verkkoihin"
+
+msgid "Sufixo desta conexão"
+msgstr "Tämän yhteyden pääte"
+
+msgid "completa os nomes curtos"
+msgstr "täydentää lyhyet nimet"
+
+msgid "Sufixo de pesquisa"
+msgstr "Hakupääte"
+
+msgid "nomes do Windows antigo"
+msgstr "vanhan Windowsin nimet"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4-asetukset"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6-asetukset"
+
+msgid "Grupos de multidifusão"
+msgstr "Ryhmälähetysryhmät"
+
+msgid "todas as máquinas da rede"
+msgstr "kaikki verkon koneet"
+
+msgid "todos os roteadores"
+msgstr "kaikki reitittimet"
+
+msgid "inscrição nos grupos"
+msgstr "ryhmiin liittyminen"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "nimet lähiverkossa (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "nimet lähiverkossa (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "laitteiden etsintä (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "tarkkuuskello (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "naapureiden haku"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "käsin tai DHCP:llä asetettu"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "reitittimen ilmoituksesta (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "suoraan, ilman reititintä"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "oletusreitti: kaikki, millä ei ole muuta reittiä"
+
+msgid "uma máquina só"
+msgstr "yksi ainoa kone"
+
+msgid "rede inteira"
+msgstr "kokonainen verkko"
+
+msgid "métrica {0}"
+msgstr "metriikka {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Muistissa, ei äskettäistä käyttöä"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "keksitty fyysinen osoite (yksityisyys tai virtuaalikone)"
+
+msgid "O que este driver não informa"
+msgstr "Mitä tämä ohjain ei ilmoita"
+
+msgid "Só no envio"
+msgstr "Vain lähetettäessä"
+
+msgid "Só no recebimento"
+msgstr "Vain vastaanotettaessa"
+
+msgid "No envio e no recebimento"
+msgstr "Lähetettäessä ja vastaanotettaessa"
+
+msgid "desligado nas configurações do driver"
+msgstr "poistettu käytöstä ohjaimen asetuksissa"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "asennettu verkkosuodatin estää sen"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "välissä oleva vanha ohjain estää sen"
+
+msgid "o computador encaminha pacotes"
+msgstr "tietokone välittää paketteja"
+
+msgid "desligado no Windows inteiro"
+msgstr "poistettu käytöstä koko Windowsissa"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Emolevyn tuki puuttuu (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Sen oma ohjain puuttuu"
+
+msgid "Faltam recursos no barramento"
+msgstr "Väylän resurssit eivät riitä"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Muistin suojaus puuttuu (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Osoiteavaruus ei riitä"
+
+msgid "O Windows não permite"
+msgstr "Windows ei salli sitä"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows saa sammuttaa sen virran säästämiseksi"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Herättää tietokoneen erityisellä paketilla"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Herättää tietokoneen odotetuilla paketeilla"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Lepää, kun liikennettä ei ole"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Nukkuu ilman kaapelia tai verkkoa"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Vastaa naapureille tietokoneen nukkuessa"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Vastaa IPv6-naapureille tietokoneen nukkuessa"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Vaihtaa Wi-Fi-avaimet tietokoneen nukkuessa"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Kokoaa yleislähetyspaketit ennen ilmoittamista"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Työ, jonka se tekee suorittimen puolesta"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4-tarkistussumma"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "TCP-tarkistussumma, IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "TCP-tarkistussumma, IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "UDP-tarkistussumma, IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "UDP-tarkistussumma, IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Pilkkoo suuret lähetykset, IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Pilkkoo suuret lähetykset, IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Pilkkoo suuret lähetykset, versio 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Yhdistää vastaanotetut paketit, IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Yhdistää vastaanotetut paketit, IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Jako ytimien kesken (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "vastaanotto jaetaan suorittimen ytimien kesken"
+
+msgid "Filas de recebimento"
+msgstr "Vastaanottojonot"
+
+msgid "Núcleos que pode usar"
+msgstr "Ytimet, joita se saa käyttää"
+
+msgid "Primeiro núcleo"
+msgstr "Ensimmäinen ydin"
+
+msgid "Último núcleo"
+msgstr "Viimeinen ydin"
+
+msgid "Como escolhe os núcleos"
+msgstr "Miten se valitsee ytimet"
+
+msgid "O mais próximo"
+msgstr "Lähin"
+
+msgid "O mais próximo, fixo"
+msgstr "Lähin, kiinteä"
+
+msgid "Por nó de memória"
+msgstr "Muistisolmun mukaan"
+
+msgid "Por nó de memória, fixo"
+msgstr "Muistisolmun mukaan, kiinteä"
+
+msgid "Os menos possíveis"
+msgstr "Mahdollisimman vähän"
+
+msgid "Interrupções próprias"
+msgstr "Omat keskeytykset"
+
+msgid "Máquinas virtuais"
+msgstr "Virtuaalikoneet"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Jonot virtuaalikonetta kohti (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Montako jonoa"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Hyväksyy minkä tahansa VLANin"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Koneiden kesken jaettu sovitin (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Osat, joihin sen voi jakaa"
+
+msgid "Partes em uso"
+msgstr "Käytössä olevat osat"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Suora muistin käyttö (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "kopioi tietokoneiden välillä kulkematta suorittimen kautta"
+
+msgid "Máximo de conexões"
+msgstr "Yhteyksiä enintään"
+
+msgid "Linha telefônica"
+msgstr "Puhelinlinja"
+
+msgid "Rede elétrica"
+msgstr "Sähköverkko"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Lyhyen kantaman radio (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Verkkokaapeli (802.3)"
+
+msgid "Meio físico"
+msgstr "Fyysinen siirtotie"
+
+msgid "Versão do NDIS do driver"
+msgstr "Ohjaimen NDIS-versio"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "Windowsin verkkoliitäntä, jota varten se on tehty"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "virtuaalinen verkko samassa kaapelissa"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Molemmat suunnat yhtä aikaa"
+
+msgid "Tem conector"
+msgstr "Siinä on liitin"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Piilotettu Verkkoyhteyksissä"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Vastaanottaa kaapelin kaiken liikenteen"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "valikoimaton tila: jokin ohjelma kuuntelee verkkoa"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Tehty tallennusta varten (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Yhteys emolevyyn"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Nopein yhteys, jonka se hyväksyy"
+
+msgid "Conexão USB"
+msgstr "USB-yhteys"
+
+msgid "o estado de energia do dispositivo"
+msgstr "laitteen virtatila"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G:hen tukeutuva)"
+
+msgid "Modem desligado"
+msgstr "Modeemi pois päältä"
+
+msgid "Sem chip"
+msgstr "Ei SIM-korttia"
+
+msgid "Chip com defeito"
+msgstr "Viallinen SIM-kortti"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM-kortti ilman aktiivista liittymää"
+
+msgid "pede o PIN do chip"
+msgstr "pyytää SIM-kortin PIN-koodia"
+
+msgid "Modem bloqueado"
+msgstr "Modeemi lukittu"
+
+msgid "preso a uma operadora"
+msgstr "sidottu yhteen operaattoriin"
+
+msgid "Sem perfil no eSIM"
+msgstr "Ei profiilia eSIMissä"
+
+msgid "Fora da rede"
+msgstr "Ei verkossa"
+
+msgid "Na rede da operadora"
+msgstr "Operaattorin verkossa"
+
+msgid "Na rede de uma parceira"
+msgstr "Kumppanin verkossa"
+
+msgid "Recusado pela operadora"
+msgstr "Operaattori hylkäsi"
+
+msgid "menos de 0,2 %"
+msgstr "alle 0,2 %"
+
+msgid "mais de 12,8 %"
+msgstr "yli 12,8 %"
+
+msgid "Operadora do chip"
+msgstr "SIM-kortin operaattori"
+
+msgid "Operadora em uso"
+msgstr "Käytössä oleva operaattori"
+
+msgid "Tecnologia em uso"
+msgstr "Käytössä oleva tekniikka"
+
+msgid "Tecnologias da rede"
+msgstr "Verkon tekniikat"
+
+msgid "Aviso da operadora"
+msgstr "Operaattorin viesti"
+
+msgid "Erro ao entrar na rede"
+msgstr "Virhe verkkoon liityttäessä"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Virhe dataverkkoon liityttäessä"
+
+msgid "Erros no sinal"
+msgstr "Signaalivirheet"
+
+msgid "Conexão de dados"
+msgstr "Datayhteys"
+
+msgid "Rádio no Windows"
+msgstr "Radio Windowsissa"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "mobiiliverkon painike ja lentokonetila"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Radio laitteen kytkimessä"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "kannettavan kytkin tai näppäin"
+
+msgid "Fabricante do modem"
+msgstr "Modeemin valmistaja"
+
+msgid "Modelo do modem"
+msgstr "Modeemin malli"
+
+msgid "Programa interno do modem"
+msgstr "Modeemin laiteohjelmisto"
+
+msgid "Tecnologias do modem"
+msgstr "Modeemin tekniikat"
+
+msgid "Número do modem (IMEI)"
+msgstr "Modeemin numero (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "yksilöi laitteen: älä julkaise sitä"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM-kortin numero (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "yksilöi SIM-kortin: älä julkaise sitä"
+
+msgid "identifica a linha: não o publique"
+msgstr "yksilöi liittymän: älä julkaise sitä"
+
+msgid "Telefone da linha"
+msgstr "Liittymän puhelinnumero"
+
+msgid "Sem resposta"
+msgstr "Ei vastausta"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "ei ole koskaan vastannut: jotkin laitteet ohittavat kyselyn"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Nopein ja hitain"
+
+msgid "Variação"
+msgstr "Vaihtelu"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "mikä häiritsee puheluja ja pelejä"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Avoin portti {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Keskustelee ohjelmien kanssa (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "pois käytöstä reitittimessä tai puuttuu siitä"
+
+msgid "Número do modelo"
+msgstr "Mallinumero"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "verkon ohjelmat voivat avata portteja reitittimeen"
+
+msgid "Endereço na Internet"
+msgstr "Osoite Internetissä"
+
+msgid "Conexão com o provedor"
+msgstr "Yhteys palveluntarjoajaan"
+
+msgid "Conectado há"
+msgstr "Yhdistettynä"
+
+msgid "Tipo do acesso"
+msgstr "Yhteystyyppi"
+
+msgid "Cabo do provedor"
+msgstr "Palveluntarjoajan kaapeli"
+
+msgid "Velocidade para receber"
+msgstr "Vastaanottonopeus"
+
+msgid "a que o roteador informa"
+msgstr "reitittimen ilmoittama"
+
+msgid "Velocidade para enviar"
+msgstr "Lähetysnopeus"
+
+msgid "Recebido pelo roteador"
+msgstr "Reitittimen vastaanottamat"
+
+msgid "Enviado pelo roteador"
+msgstr "Reitittimen lähettämät"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "kaikista verkon laitteista; monet alkavat uudelleen nollasta 4 Gt:n välein"
+
+msgid "Tabela de portas em pé há"
+msgstr "Porttitaulukko ollut toiminnassa"
+
+msgid "Nome na rede"
+msgstr "Nimi verkossa"
+
+msgid "Domínio do DNS"
+msgstr "DNS-toimialue"
+
+msgid "Difusão"
+msgstr "Yleislähetys"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "Kysyy WINS-palvelimelta"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Yleislähetys, sitten WINS-palvelin"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS-palvelin, sitten yleislähetys"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Vanhojen nimien haku (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Välittää paketteja sovittimien välillä"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "kun tämä on käytössä, se toimii reitittimenä"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Välittää WINS-kyselyt"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Nimi vanhalle Windowsille (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "enintään 15 kirjainta"
+
+msgid "Grupo de trabalho"
+msgstr "Työryhmä"
+
+msgid "Domínio do Windows"
+msgstr "Windows-toimialue"
+
+msgid "o computador é administrado por ele"
+msgstr "se hallitsee tietokonetta"
+
+msgid "Descrição na rede"
+msgstr "Kuvaus verkossa"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "mitä muut näkevät nimen vieressä"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Lyhyisiin nimiin kokeiltavat päätteet"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "käsin tai yrityksen määräämä luettelo"
+
+msgid "Rede local, com roteador"
+msgstr "Lähiverkko, reitittimen kanssa"
+
+msgid "Só os vizinhos"
+msgstr "Vain naapurit"
+
+msgid "Ligada, sem tráfego"
+msgstr "Yhdistetty, ei liikennettä"
+
+msgid "Pública"
+msgstr "Julkinen"
+
+msgid "Do domínio"
+msgstr "Toimialue"
+
+msgid "Limitada, com franquia"
+msgstr "Rajoitettu, datakiintiö"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Rajoitettu, maksu käytön mukaan"
+
+msgid "passou da franquia"
+msgstr "kiintiö ylittynyt"
+
+msgid "rede congestionada"
+msgstr "verkko ruuhkautunut"
+
+msgid "em roaming"
+msgstr "verkkovierailulla"
+
+msgid "perto do fim da franquia"
+msgstr "kiintiö lähes täynnä"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "kirjautumissivu pidättää yhteyttä: avaa selain"
+
+msgid "por um proxy"
+msgstr "välityspalvelimen kautta"
+
+msgid "este computador fica escondido dos outros"
+msgstr "tämä tietokone pysyy piilossa muilta"
+
+msgid "os outros podem ver este computador"
+msgstr "muut voivat nähdä tämän tietokoneen"
+
+msgid "Tipo da rede"
+msgstr "Verkon tyyppi"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Windowsin palomuuri tässä verkossa"
+
+msgid "Alcance em IPv4"
+msgstr "Tavoitettavuus, IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "Tavoitettavuus, IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "Kyllä, tunnistautumatta"
+
+msgid "Sim, identificado"
+msgstr "Kyllä, tunnistettu"
+
+msgid "Rede de um domínio"
+msgstr "Toimialueen verkko"
+
+msgid "Conectada desde"
+msgstr "Yhdistetty alkaen"
+
+msgid "Conhecida desde"
+msgstr "Tunnettu alkaen"
+
+msgid "Franquia de dados"
+msgstr "Datakiintiö"
+
+msgid "Gasto da franquia"
+msgstr "Kiintiötä käytetty"
+
+msgid "Tamanho da franquia"
+msgstr "Kiintiön koko"
+
+msgid "A franquia recomeça em"
+msgstr "Kiintiö alkaa alusta"
+
+msgid "pela melhor das conexões"
+msgstr "parhaan yhteyden kautta"
+
+msgid "conhecida desde {0}"
+msgstr "tunnettu alkaen {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "tällä on Internet, jota muut käyttävät"
+
+msgid "esta recebe a Internet de outra"
+msgstr "tämä saa Internetin toiselta"
+
+msgid "Internet repartida com outros"
+msgstr "Muiden kanssa jaettu Internet"
+
+msgid "Usa um servidor proxy"
+msgstr "Käyttää välityspalvelinta"
+
+msgid "a escolha de quem usa este computador"
+msgstr "tämän tietokoneen käyttäjän valinta"
+
+msgid "guardado, sem uso"
+msgstr "tallennettu, ei käytössä"
+
+msgid "Endereços que vão direto"
+msgstr "Osoitteet, jotka kulkevat suoraan"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Määrityskomentosarja (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Löytää verkon välityspalvelimen itse"
+
+msgid "vale para os serviços do Windows"
+msgstr "koskee Windowsin palveluja"
+
+msgid "Dos serviços do Windows"
+msgstr "Windowsin palveluille"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "osoittaa tähän koneeseen: käytännössä estetty"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (nimipalvelin)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (vyöhykkeen omistaja)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (osoitteen nimi)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (palvelu)"
+
+msgid "registro do tipo {0}"
+msgstr "tietue tyyppiä {0}"
+
+msgid "Não existe"
+msgstr "Ei ole olemassa"
+
+msgid "Sem resposta desse tipo"
+msgstr "Ei tämäntyyppistä vastausta"
+
+msgid "vale por mais {0}"
+msgstr "voimassa vielä {0}"
+
+msgid "Nomes guardados"
+msgstr "Tallennetut nimet"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS-asiakaspalvelu on pysäytetty"
+
+msgid "Nomes fixados"
+msgstr "Kiinteät nimet"
+
+msgid "o arquivo só tem comentários"
+msgstr "tiedostossa on vain kommentteja"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Vanhan Windowsin nimet (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Käytetään aina, kun palvelin tukee sitä"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windowsin tuntema palvelin"
+
+msgid "Muito restrita"
+msgstr "Hyvin rajoitettu"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Kasvava vastaanottoikkuna"
+
+msgid "A mesma, pela empresa"
+msgstr "Sama, yrityksen määräämä"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Pienentää ikkunaa, jos verkko ei jaksa"
+
+msgid "Controle de congestionamento"
+msgstr "Ruuhkanhallinta"
+
+msgid "O padrão do Windows"
+msgstr "Windowsin oletus"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Ruuhkailmoitus (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Aika jokaisessa paketissa"
+
+msgid "Se o outro lado pedir"
+msgstr "Jos toinen osapuoli pyytää"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Paketit alussa ilman vastauksen odotusta"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Odotus ennen uusintaa, alussa"
+
+msgid "Menor espera antes de repetir"
+msgstr "Lyhin odotus ennen uusintaa"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Yhteyden avausyritykset"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Sietää vaihtelevaa viivettä ilman SACKia"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Odotus ennen vastaanoton kuittausta"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Kuittaa aina näin monen paketin jälkeen"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Aloittaa tauon jälkeen hitaasti"
+
+msgid "Proteção contra falta de memória"
+msgstr "Suoja muistin loppumista vastaan"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Ensimmäinen portti täältä avattaville yhteyksille"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Montako porttia täältä avattaville yhteyksille"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Jakaa vastaanoton ytimien kesken (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Yhdistää vastaanotetut paketit (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Antaa sovittimen tehdä osan työstä"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Luovuttaa koko yhteyden sovittimelle"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Suora käyttö eri verkkojen välillä"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Sekunteja suljetun portin vapautumiseen"
+
+msgid "Última porta para conexões daqui"
+msgstr "Viimeinen portti täältä avattaville yhteyksille"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Aika joutilaan yhteyden tarkistukseen"
+
+msgid "em milissegundos"
+msgstr "millisekunteina"
+
+msgid "Repetições antes de desistir"
+msgstr "Uusinnat ennen luovuttamista"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Selvittää reitin suurimman paketin"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Suuret ikkunat ja aika paketeissa"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Valikoiva kuittaus (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Muutettu rekisterissä"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6:n käytöstä poistetut osat"
+
+msgid "todo ele"
+msgstr "kokonaan"
+
+msgid "Modelo {0}"
+msgstr "Malli {0}"
+
+msgid "fala direto com o Windows"
+msgstr "keskustelee suoraan Windowsin kanssa"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "ohjelma välissä: muiden liikenne kulkee sen läpi"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS ja hosts-tiedosto"
+
+msgid "Domínio e rede local"
+msgstr "Toimialue ja lähiverkko"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Nimet naapureiden kesken (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Kuka kuljettaa ohjelmien liikenteen"
+
+msgid "Quem responde pelos nomes"
+msgstr "Kuka vastaa nimistä"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "kansio, piilotettu: Windowsin tekemä tai tarkoituksella"
+
+msgid "comunicação entre programas"
+msgstr "ohjelmien välinen viestintä"
+
+msgid "em uso por {0}"
+msgstr "käyttäjiä: {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "kestänyt {0}, joutilaana {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "avoimia tiedostoja: {0}"
+
+msgid "O que este computador oferece"
+msgstr "Mitä tämä tietokone tarjoaa"
+
+msgid "Quem está ligado aqui"
+msgstr "Kuka on yhteydessä tänne"
+
+msgid "Arquivos abertos daqui"
+msgstr "Tämän tietokoneen avoimet tiedostot"
+
+msgid "Unidades de rede"
+msgstr "Verkkoasemat"
+
+msgid "Servidores em uso"
+msgstr "Käytössä olevat palvelimet"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Laajakaista (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Yhdistettynä"
+
+msgid "Compressão"
+msgstr "Pakkaus"
+
+msgid "{0} % no envio"
+msgstr "{0} % lähetettäessä"
+
+msgid "de todos os usuários"
+msgstr "kaikille käyttäjille"
+
+msgid "só deste usuário"
+msgstr "vain tälle käyttäjälle"
+
+msgid "Conexões guardadas"
+msgstr "Tallennetut yhteydet"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPN:t, joilla on oma ohjelma, näkyvät sovittimina"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Sama IP-osoite kahdesti verkossa"
+
+msgid "Portas esgotadas"
+msgstr "Portit loppuneet"
+
+msgid "Nenhuma vez"
+msgstr "Ei koskaan"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "Osoitetta ei saatu DHCP:ltä"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "Osoite hylätty tai menetetty DHCP:ssä"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Nimet, joihin DNS ei vastannut"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Sama tietokoneen nimi kahdesti verkossa"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi-katkokset"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Epäonnistuneet Wi-Fi-yhteydet"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fin salasana tai suojaus hylätty"
+
+msgid "Redes conectadas"
+msgstr "Yhdistetyt verkot"
+
+msgid "Redes desconectadas"
+msgstr "Katkaistut verkot"
+
+msgid "Nas últimas 24 horas"
+msgstr "Viimeisten 24 tunnin aikana"
+
+msgid "Nos últimos 7 dias"
+msgstr "Viimeisten 7 päivän aikana"
+
+msgid "Nos últimos 30 dias"
+msgstr "Viimeisten 30 päivän aikana"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Yhdistettynä 30 päivän aikana"
+
+msgid "{0}, por dia"
+msgstr "{0}, päivittäin"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, ohjelmittain 30 päivän aikana"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 ja WPA3, salasana"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, salasana"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA ja WPA2, salasana"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, salasana"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Avoin, mutta salattu (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 yrityksille"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 yrityksille"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, murretaan minuuteissa"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Ei mitään: kuka tahansa voi liittyä ja kuunnella"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Tukiaseman valmistaja"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Tukiaseman malli"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Tukiaseman mallinumero"
+
+msgid "Nome do ponto de acesso"
+msgstr "Tukiaseman nimi"
+
+msgid "nome escondido"
+msgstr "piilotettu nimi"
+
+msgid "{0} MHz de largura"
+msgstr "leveys {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP jaetulla avaimella"
+
+msgid "WPA de empresa"
+msgstr "WPA yrityksille"
+
+msgid "WPA com senha"
+msgstr "WPA salasanalla"
+
+msgid "WPA sem chave"
+msgstr "WPA ilman avainta"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 salasanalla"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 yrityksille, 192 bittiä"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 salasanalla (SAE)"
+
+msgid "Não está pronta"
+msgstr "Ei valmis"
+
+msgid "Rede entre aparelhos"
+msgstr "Laitteiden välinen verkko"
+
+msgid "Modo da conexão"
+msgstr "Yhteyden tila"
+
+msgid "Perfil salvo"
+msgstr "Tallennettu profiili"
+
+msgid "Perfil temporário"
+msgstr "Tilapäinen profiili"
+
+msgid "Procura sem proteção"
+msgstr "Haku ilman suojausta"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Tukiasema (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "yksi saman laitteen lisänimistä"
+
+msgid "Qualidade do sinal"
+msgstr "Signaalin laatu"
+
+msgid "Autenticação"
+msgstr "Todennus"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "käyttäjällä ja palvelimella (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Signaalin voimakkuus"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 on erinomainen; alle -75 alkaa pätkiä"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz keskellä"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Muut verkot samalla kanavalla"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "jakavat lähetysajan tämän kanssa"
+
+msgid "Largura do canal"
+msgstr "Kanavan leveys"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Tukiaseman datavirrat"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "antennit, joita se käyttää yhtä aikaa"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Tukiaseman suurin nopeus"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "sen mainostama; sovittimessa voi olla vähemmän antenneja"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Laitteet tässä tukiasemassa"
+
+msgid "o que ele anuncia"
+msgstr "mitä se mainostaa"
+
+msgid "Ocupação do canal"
+msgstr "Kanavan käyttöaste"
+
+msgid "medida pelo ponto de acesso"
+msgstr "tukiaseman mittaama"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Ohjauskehysten suojaus"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "estää ulkopuolisia katkaisemasta yhteyttä"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Avut tukiaseman vaihtoon"
+
+msgid "País anunciado"
+msgstr "Mainostettu maa"
+
+msgid "define os canais e a potência permitidos"
+msgstr "määrää sallitut kanavat ja tehon"
+
+msgid "Intervalo dos anúncios"
+msgstr "Mainosväli"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Epäonnistumiset avaimesta sovittaessa"
+
+msgid "senha errada ou sinal ruim"
+msgstr "väärä salasana tai huono signaali"
+
+msgid "Quadros enviados"
+msgstr "Lähetetyt kehykset"
+
+msgid "Quadros recebidos"
+msgstr "Vastaanotetut kehykset"
+
+msgid "Quadros que não se decifraram"
+msgstr "Kehykset, joiden salausta ei saatu purettua"
+
+msgid "Envios repetidos"
+msgstr "Toistetut lähetykset"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "toinen osapuoli ei kuitannut ensimmäisellä kerralla"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Useita kertoja toistetut lähetykset"
+
+msgid "Envios que falharam"
+msgstr "Epäonnistuneet lähetykset"
+
+msgid "nem repetindo"
+msgstr "ei edes toistamalla"
+
+msgid "Confirmações que não chegaram"
+msgstr "Kuittaukset, jotka eivät saapuneet"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Kahdesti vastaanotetut kehykset"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Viallisina vastaanotetut kehykset"
+
+msgid "interferência ou sinal fraco"
+msgstr "häiriö tai heikko signaali"
+
+msgid "imposta pela empresa"
+msgstr "yrityksen määräämä"
+
+msgid "Padrões que a placa entende"
+msgstr "Standardit, joita sovitin ymmärtää"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi-painike ja lentokonetila"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows valitsee verkon"
+
+msgid "Procura redes em segundo plano"
+msgstr "Etsii verkkoja taustalla"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "voi aiheuttaa lyhyitä taukoja peleihin ja puheluihin"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Hyväksyy suojatut ohjauskehykset"
+
+msgid "Qualidade da transmissão"
+msgstr "Siirron laatu"
+
+msgid "Redes por perto"
+msgstr "Lähistön verkot"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Tämän tietokoneen tukiasema"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Siihen yhdistetyt laitteet"
+
+msgid "Endereços"
+msgstr "Osoitteet"
+
+msgid "Uso de dados"
+msgstr "Datan käyttö"
+
+msgid "Itens da conexão"
+msgstr "Yhteyden osat"
+
+msgid "Redes salvas"
+msgstr "Tallennetut verkot"
+
+msgid "Redes conhecidas"
+msgstr "Tunnetut verkot"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Tallennetut nimet (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts-tiedosto"
+
+msgid "Ajustes do TCP"
+msgstr "TCP-asetukset"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Verkkokirjasto (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Kirjatut viat"
+
+msgid "Este computador"
+msgstr "Tämä tietokone"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Mittaa verkon ja reitittimen vastaukset"
+
+msgid "Por cima dela"
+msgstr "Sen yläpuolella"
+
+msgid "interfaces que usam esta"
+msgstr "liitännät, jotka käyttävät tätä"
+
+msgid "Por baixo dela"
+msgstr "Sen alapuolella"
+
+msgid "interfaces que esta usa"
+msgstr "liitännät, joita tämä käyttää"
+
+msgid "{0} no envio"
+msgstr "{0} lähetettäessä"
+
+msgid "em teste"
+msgstr "testattavana"
+
+msgid "dormente, esperando um evento"
+msgstr "lepotilassa, odottaa tapahtumaa"
+
+msgid "a interface de baixo está parada"
+msgstr "alla oleva liitäntä on pysähtynyt"
+
+msgid "Uso do enlace"
+msgstr "Linkin käyttö"
+
+msgid "o sentido que está mais cheio"
+msgstr "vilkkaampi suunta"
+
+msgid "Fila de saída"
+msgstr "Lähtöjono"
+
+msgid "esperando a vez de sair"
+msgstr "odottavat lähtövuoroaan"
+
+msgid "Última mudança de estado"
+msgstr "Viimeisin tilan muutos"
+
+msgid "vista por este programa"
+msgstr "tämän ohjelman havaitsema"
+
+msgid "Acompanhada há"
+msgstr "Seurattu"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "tämän ohjelman toimesta; huiput ja keskiarvot lasketaan siitä alkaen"
+
+msgid "número {0} na lista da IANA"
+msgstr "numero {0} IANA-luettelossa"
+
+msgid "virtual: feita por um programa"
+msgstr "virtuaalinen: ohjelman tekemä"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "sen numero Windowsin komennoissa"
+
+msgid "Desde que este programa acompanha"
+msgstr "Siitä alkaen, kun ohjelma alkoi seurata sitä"
+
+msgid "Desde que a interface ligou"
+msgstr "Siitä alkaen, kun liitäntä käynnistyi"
+
+msgid "pico de {0}"
+msgstr "huippu {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Paketit yhdelle koneelle"
+
+msgid "Pacotes para várias"
+msgstr "Paketit useille"
+
+msgid "difusão e multidifusão"
+msgstr "yleislähetys ja ryhmälähetys"
+
+msgid "Bytes para uma máquina só"
+msgstr "Tavut yhdelle koneelle"
+
+msgid "Bytes de multidifusão"
+msgstr "Ryhmälähetystavut"
+
+msgid "Bytes de difusão"
+msgstr "Yleislähetystavut"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "Windowsin tai ohjelman keksimä, ei tehtaalta"
+
+msgid "somadas as placas físicas"
+msgstr "fyysiset sovittimet yhteensä"
+
+msgid "Nenhum processo"
+msgstr "Ei prosesseja"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "kukaan ei ole käyttänyt verkkoa mittauksen aloittamisen jälkeen"
+
+msgid "não medida"
+msgstr "ei mitattu"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "ota käyttöön Asetusten Yleiset-välilehdellä"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Verkon ja reitittimen vastaukset"
+
+msgid "não medidas"
+msgstr "ei mitattu"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "ota käyttöön Verkkotyökaluissa (hiiren kakkospainike) tai Asetusten Yleiset-välilehdellä"
+
+msgid "Respostas da rede"
+msgstr "Verkon vastaukset"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Kun Verkko-sivu on avoinna, lähettää testipaketin reitittimelle ja nimipalvelimelle 5 sekunnin välein ja kysyy reitittimeltä, mitä se tietää Internetistä."
+
+msgid "Portas redirecionadas"
+msgstr "Uudelleenohjatut portit"
+
+msgid "Servidores de DNS por domínio"
+msgstr "DNS-palvelimet toimialueittain"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "yrityksen tai VPN:n sääntö"
+
+msgid "Rede e Internet"
+msgstr "Verkko ja Internet"
+
+msgid "Nomes (DNS)"
+msgstr "Nimet (DNS)"
+
+msgid "Respostas"
+msgstr "Vastaukset"
+
+msgid "Enlace"
+msgstr "Linkki"
+
+msgid "Rotas"
+msgstr "Reitit"
+
+msgid "Vizinhos"
+msgstr "Naapurit"
+
+msgid "Roteador"
+msgstr "Reititin"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Salattu DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Jaot"
+
+msgid "VPN e discagem"
+msgstr "VPN ja puhelinverkkoyhteys"
+
+msgid "falta o dispositivo"
+msgstr "laite puuttuu"
+
+msgid "Pico"
+msgstr "Huippu"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "vastaanotti {0} ja lähetti {1}"
+
+msgid "reservado"
+msgstr "varattu"
+
+msgid "Em uso"
+msgstr "Käytössä"
+
+msgid "1 dia e {0} h"
+msgstr "1 päivä ja {0} h"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} päivää ja {1} h"
+
+msgid "Prefixo"
+msgstr "Etuliite"
+
+msgid "Origem"
+msgstr "Alkuperä"
+
+msgid "Quando o DHCP pede"
+msgstr "Kun DHCP pyytää sitä"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP:n ohjeen mukaan"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS TCP/IP:n kautta"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Salattu DNS (DoH) palvelimella {0}"
+
+msgid "Servidor DHCP"
+msgstr "DHCP-palvelin"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6-palvelin"
+
+msgid "Servidor DNS"
+msgstr "DNS-palvelin"
+
+msgid "Servidor WINS"
+msgstr "WINS-palvelin"
+
+msgid "do Windows"
+msgstr "Windowsin luoma"
+
+msgid "Procurando"
+msgstr "Etsitään"
+
+msgid "Confirmando"
+msgstr "Vahvistetaan"
+
+msgid "A confirmar"
+msgstr "Vahvistettava"
+
+msgid "Permanente"
+msgstr "Pysyvä"
+
+msgid "roteador"
+msgstr "reititin"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, vanha ja heikko"
+
+msgid "Exigida"
+msgstr "Vaaditaan"
+
+msgid "Aceita"
+msgstr "Hyväksytään"
+
+msgid "canal {0} de {1}"
+msgstr "kanava {0} taajuudella {1}"
+
+msgid "Aberta"
+msgstr "Avoin"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128-bittinen AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128-bittinen AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256-bittinen AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256-bittinen AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Katkaistaan yhteyttä"
+
+msgid "Associando"
+msgstr "Liitytään"
+
+msgid "Procurando a rede"
+msgstr "Etsitään verkkoa"
+
+msgid "Autenticando"
+msgstr "Todennetaan"
+
+msgid "Perfil"
+msgstr "Profiili"
+
+msgid "Procura"
+msgstr "Haku"
+
+msgid "Cifra"
+msgstr "Salaustapa"
+
+msgid "Faixa"
+msgstr "Taajuusalue"
+
+msgid "A placa"
+msgstr "Sovitin"
+
+msgid "Resposta"
+msgstr "Vastaus"
+
+msgid "Perdidas"
+msgstr "Kadonneet"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} / {1} pyyntöä"
+
+msgid "Conectando"
+msgstr "Yhdistetään"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} vastaanotettu ja {1} lähetetty"
+
+msgid "Aceito"
+msgstr "Tuettu"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV-tuki"
+
+msgid "Modem a cabo"
+msgstr "Kaapelimodeemi"
+
+msgid "Infravermelho"
+msgstr "Infrapuna"
+
+msgid "Pronto"
+msgstr "Valmis"
+
+msgid "Em roaming"
+msgstr "Verkkovierailulla"
+
+msgid "Assinante (IMSI)"
+msgstr "Tilaaja (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Modeemi ja SIM-kortti"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP:n ja DNS:n käyttämä"
+
+msgid "completa o nome"
+msgstr "täydentää nimen"
+
+msgid "Nada"
+msgstr "Ei mitään"
+
+msgid "Particular"
+msgstr "Yksityinen"
+
+msgid "Ilimitada"
+msgstr "Rajaton"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (alias)"
+
+msgid "MX (correio)"
+msgstr "MX (sähköposti)"
+
+msgid "TXT (texto)"
+msgstr "TXT (teksti)"
+
+msgid "Restrita"
+msgstr "Rajoitettu"
+
+msgid "1 = sim"
+msgstr "1 = kyllä"
+
+msgid "pasta"
+msgstr "kansio"
+
+msgid "impressora"
+msgstr "tulostin"
+
+msgid "dispositivo"
+msgstr "laite"
+
+msgid "{0} travas"
+msgstr "{0} lukitusta"
+
+msgid "cifrada"
+msgstr "salattu"
+
+msgid "assinada"
+msgstr "allekirjoitettu"
+
+msgid "Abrindo"
+msgstr "Avataan"
+
+msgid "Identificando-se"
+msgstr "Kirjaudutaan"
+
+msgid "Identificada"
+msgstr "Kirjautunut"
+
+msgid "{0} quadros"
+msgstr "{0} kehystä"
+
+msgid "Erros"
+msgstr "Virheet"
+
+msgid "Mensagens"
+msgstr "Viestit"
+
+msgid "comparar"
+msgstr "vertailu"
+
+msgid "reservar"
+msgstr "varaaminen"
+
+msgid "guardar a hora"
+msgstr "ajan tallennus"
+
+msgid "nunca"
+msgstr "ei koskaan"
+
+msgid "livres: {0}"
+msgstr "vapaana: {0}"
+
+msgid "cotas"
+msgstr "levykiintiöt"
+
+msgid "fornecedor"
+msgstr "toimittaja"
+
+msgid "alerta"
+msgstr "hälytys"

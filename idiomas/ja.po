@@ -9216,3 +9216,1845 @@ msgstr "ヒートシンク {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "補助入力 {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "エコー要求 (ping)"
+
+msgid "Respostas de eco"
+msgstr "エコー応答"
+
+msgid "Destino inalcançável"
+msgstr "宛先到達不能"
+
+msgid "Tempo esgotado no caminho"
+msgstr "途中で時間切れ"
+
+msgid "Avisos de rota melhor"
+msgstr "より良いルートの通知"
+
+msgid "Procura de vizinho"
+msgstr "近隣探索の要求"
+
+msgid "Resposta de vizinho"
+msgstr "近隣探索の応答"
+
+msgid "Anúncios de roteador"
+msgstr "ルーターのアドバタイズ"
+
+msgid "Mensagens com erro"
+msgstr "エラーのあるメッセージ"
+
+msgid "Endereços desta máquina"
+msgstr "このコンピューターのアドレス"
+
+msgid "Rotas conhecidas"
+msgstr "既知のルート"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "パケットが通過できるホップ数 (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "フラグメントを待つ秒数"
+
+msgid "Conexões na tabela"
+msgstr "テーブル内の接続"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "再送までの最短待ち時間 (ミリ秒)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "再送までの最長待ち時間 (ミリ秒)"
+
+msgid "da própria máquina"
+msgstr "このコンピューター自身のもの"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "自動: DHCP サーバーの応答なし"
+
+msgid "privado, só vale na rede local"
+msgstr "プライベート、ローカル ネットワーク内でのみ有効"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "プロバイダーのもの、契約者間で共有 (CGNAT)"
+
+msgid "multidifusão"
+msgstr "マルチキャスト"
+
+msgid "público"
+msgstr "パブリック"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "リンクローカル、近隣の間でのみ有効"
+
+msgid "público, por túnel Teredo"
+msgstr "パブリック、Teredo トンネル経由"
+
+msgid "público, por túnel 6to4"
+msgstr "パブリック、6to4 トンネル経由"
+
+msgid "Fixo, digitado à mão"
+msgstr "固定、手動で入力"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "ルーター、末尾はランダム (一時的、プライバシー保護用)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "ルーター (自動構成)"
+
+msgid "Automático (APIPA)"
+msgstr "自動 (APIPA)"
+
+msgid "Inválido"
+msgstr "無効"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "重複: 別のコンピューターが同じアドレスを使用中"
+
+msgid "Em fim de uso"
+msgstr "まもなく使用終了"
+
+msgid "sem prazo"
+msgstr "期限なし"
+
+msgid "Máscara"
+msgstr "サブネット マスク"
+
+msgid "cabem {0} máquinas"
+msgstr "{0} 台まで収容可能"
+
+msgid "Endereço de difusão"
+msgstr "ブロードキャスト アドレス"
+
+msgid "fala com todas de uma vez"
+msgstr "全台に一度に送信"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "ネットワーク部のビット数。残りはホスト部"
+
+msgid "Válido por"
+msgstr "有効期間"
+
+msgid "Preferido por"
+msgstr "優先期間"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "その後、新しい接続は別のアドレスを使用"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "速度に応じて Windows が計算"
+
+msgid "fixada à mão"
+msgstr "手動で設定"
+
+msgid "Métrica"
+msgstr "メトリック"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · 2 つのアダプターが接続中なら小さい方を優先"
+
+msgid "Maior pacote (MTU)"
+msgstr "最大パケット (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "他のコンピューターのパケットを転送"
+
+msgid "funciona como um roteador"
+msgstr "ルーターとして動作"
+
+msgid "Rota padrão ignorada"
+msgstr "既定のルートを無視"
+
+msgid "Procura de roteador"
+msgstr "ルーターの探索"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "DHCPv6 によるアドレス"
+
+msgid "o que o roteador anuncia"
+msgstr "ルーターからの通知内容"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "DHCPv6 によるその他の情報"
+
+msgid "Testes de endereço duplicado"
+msgstr "重複アドレスの確認回数"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "アドレスを使う前の問い合わせ"
+
+msgid "Vizinho lembrado por"
+msgstr "近隣を記憶する時間"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "その後、物理アドレスを再確認"
+
+msgid "Endereço obtido em"
+msgstr "アドレスの取得日時"
+
+msgid "Renova a partir de"
+msgstr "更新の開始日時"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "同じ DHCP サーバーに要求"
+
+msgid "Procura outro servidor a partir de"
+msgstr "別のサーバーを探す日時"
+
+msgid "Endereço vence em"
+msgstr "アドレスの期限"
+
+msgid "Fixos, digitados à mão"
+msgstr "固定、手動で入力"
+
+msgid "Origem dos servidores"
+msgstr "サーバーの取得元"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "このコンピューターの名前を DNS に登録"
+
+msgid "em redes com domínio"
+msgstr "ドメインのあるネットワークで"
+
+msgid "Domínio digitado à mão"
+msgstr "手動で入力したドメイン"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP から取得したドメイン"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "名前でコンピューターを見つける古い方法"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "有効なら、アドレスはネットワークのサーバーから取得"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 の識別子 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "他のネットワークへの出口"
+
+msgid "Sufixo desta conexão"
+msgstr "この接続のサフィックス"
+
+msgid "completa os nomes curtos"
+msgstr "短い名前を補完"
+
+msgid "Sufixo de pesquisa"
+msgstr "検索サフィックス"
+
+msgid "nomes do Windows antigo"
+msgstr "旧 Windows の名前"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 の設定"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 の設定"
+
+msgid "Grupos de multidifusão"
+msgstr "マルチキャスト グループ"
+
+msgid "todas as máquinas da rede"
+msgstr "ネットワーク内のすべてのコンピューター"
+
+msgid "todos os roteadores"
+msgstr "すべてのルーター"
+
+msgid "inscrição nos grupos"
+msgstr "グループへの参加"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "ローカル ネットワークの名前 (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "ローカル ネットワークの名前 (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "デバイスの検出 (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "高精度時計 (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "近隣の探索"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "手動または DHCP で設定"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "ルーターからの通知 (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "直接、ルーターを経由しない"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "既定のルート: 他にルートのないものすべて"
+
+msgid "uma máquina só"
+msgstr "1 台のコンピューターのみ"
+
+msgid "rede inteira"
+msgstr "ネットワーク全体"
+
+msgid "métrica {0}"
+msgstr "メトリック {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "記憶済み、最近は未使用"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "作られた物理アドレス (プライバシー保護または仮想マシン)"
+
+msgid "O que este driver não informa"
+msgstr "このドライバーが報告しない項目"
+
+msgid "Só no envio"
+msgstr "送信時のみ"
+
+msgid "Só no recebimento"
+msgstr "受信時のみ"
+
+msgid "No envio e no recebimento"
+msgstr "送信時と受信時"
+
+msgid "desligado nas configurações do driver"
+msgstr "ドライバーの設定でオフ"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "インストール済みのネットワーク フィルターが妨げています"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "経路上の古いドライバーが妨げています"
+
+msgid "o computador encaminha pacotes"
+msgstr "コンピューターがパケットを転送中"
+
+msgid "desligado no Windows inteiro"
+msgstr "Windows 全体でオフ"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "マザーボードの対応なし (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "専用ドライバーなし"
+
+msgid "Faltam recursos no barramento"
+msgstr "バスのリソース不足"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "メモリ保護なし (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "アドレス空間の不足"
+
+msgid "O Windows não permite"
+msgstr "Windows が許可していません"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "省電力のため Windows が電源を切ることがある"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "専用のパケットでスリープ解除"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "想定されたパケットでスリープ解除"
+
+msgid "Descansa quando não há tráfego"
+msgstr "通信がないときは休止"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "ケーブルやネットワークがないとスリープ"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "スリープ中も近隣に応答"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "スリープ中も IPv6 の近隣に応答"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "スリープ中も Wi-Fi のキーを更新"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "ブロードキャスト パケットをまとめてから通知"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "プロセッサの代わりに行う処理"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 のチェックサム"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4 での TCP チェックサム"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6 での TCP チェックサム"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4 での UDP チェックサム"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6 での UDP チェックサム"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "IPv4 での大きな送信を分割 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "IPv6 での大きな送信を分割 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "大きな送信を分割、バージョン 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "IPv4 での受信パケットを結合 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "IPv6 での受信パケットを結合 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "コアへの分散 (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "受信処理をプロセッサの各コアで分担"
+
+msgid "Filas de recebimento"
+msgstr "受信キュー"
+
+msgid "Núcleos que pode usar"
+msgstr "使用できるコア"
+
+msgid "Primeiro núcleo"
+msgstr "最初のコア"
+
+msgid "Último núcleo"
+msgstr "最後のコア"
+
+msgid "Como escolhe os núcleos"
+msgstr "コアの選び方"
+
+msgid "O mais próximo"
+msgstr "最も近いコア"
+
+msgid "O mais próximo, fixo"
+msgstr "最も近いコア、固定"
+
+msgid "Por nó de memória"
+msgstr "メモリ ノード別"
+
+msgid "Por nó de memória, fixo"
+msgstr "メモリ ノード別、固定"
+
+msgid "Os menos possíveis"
+msgstr "できるだけ少なく"
+
+msgid "Interrupções próprias"
+msgstr "専用の割り込み"
+
+msgid "Máquinas virtuais"
+msgstr "仮想マシン"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "仮想マシンごとのキュー (VMQ)"
+
+msgid "Quantas filas"
+msgstr "キューの数"
+
+msgid "Aceita qualquer VLAN"
+msgstr "すべての VLAN を受け付ける"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "仮想マシン間で共有するアダプター (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "分割できる数"
+
+msgid "Partes em uso"
+msgstr "使用中の分割数"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "ダイレクト メモリ アクセス (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "プロセッサを介さずにコンピューター間でコピー"
+
+msgid "Máximo de conexões"
+msgstr "最大接続数"
+
+msgid "Linha telefônica"
+msgstr "電話回線"
+
+msgid "Rede elétrica"
+msgstr "電力線"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "近距離無線 (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "ネットワーク ケーブル (802.3)"
+
+msgid "Meio físico"
+msgstr "物理媒体"
+
+msgid "Versão do NDIS do driver"
+msgstr "ドライバーの NDIS バージョン"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "ドライバーが対象とする Windows のネットワーク インターフェイス"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "同じケーブル内の仮想ネットワーク"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "双方向同時"
+
+msgid "Tem conector"
+msgstr "コネクタあり"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "[ネットワーク接続] で非表示"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "ケーブル上の全通信を受信"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "プロミスキャス モード: いずれかのプログラムがネットワークを傍受中"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "ストレージ用 (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "マザーボードとの接続"
+
+msgid "A maior conexão que ela aceita"
+msgstr "対応する最速の接続"
+
+msgid "Conexão USB"
+msgstr "USB 接続"
+
+msgid "o estado de energia do dispositivo"
+msgstr "デバイスの電源状態"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G を併用)"
+
+msgid "Modem desligado"
+msgstr "モデムはオフ"
+
+msgid "Sem chip"
+msgstr "SIM カードなし"
+
+msgid "Chip com defeito"
+msgstr "SIM カードの故障"
+
+msgid "Chip sem linha ativada"
+msgstr "回線が有効でない SIM カード"
+
+msgid "pede o PIN do chip"
+msgstr "SIM カードの PIN が必要"
+
+msgid "Modem bloqueado"
+msgstr "モデムはロック中"
+
+msgid "preso a uma operadora"
+msgstr "特定の通信事業者に限定"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM にプロファイルなし"
+
+msgid "Fora da rede"
+msgstr "圏外"
+
+msgid "Na rede da operadora"
+msgstr "契約事業者のネットワーク内"
+
+msgid "Na rede de uma parceira"
+msgstr "提携事業者のネットワーク内"
+
+msgid "Recusado pela operadora"
+msgstr "通信事業者が拒否"
+
+msgid "menos de 0,2 %"
+msgstr "0.2 % 未満"
+
+msgid "mais de 12,8 %"
+msgstr "12.8 % 超"
+
+msgid "Operadora do chip"
+msgstr "SIM カードの通信事業者"
+
+msgid "Operadora em uso"
+msgstr "使用中の通信事業者"
+
+msgid "Tecnologia em uso"
+msgstr "使用中の通信方式"
+
+msgid "Tecnologias da rede"
+msgstr "ネットワークの通信方式"
+
+msgid "Aviso da operadora"
+msgstr "通信事業者からのメッセージ"
+
+msgid "Erro ao entrar na rede"
+msgstr "ネットワーク接続時のエラー"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "データ ネットワーク接続時のエラー"
+
+msgid "Erros no sinal"
+msgstr "信号のエラー"
+
+msgid "Conexão de dados"
+msgstr "データ接続"
+
+msgid "Rádio no Windows"
+msgstr "Windows での無線"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "携帯電話ネットワークのボタンと機内モード"
+
+msgid "Rádio na chave do aparelho"
+msgstr "本体スイッチでの無線"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "ノート PC のスイッチまたはキー"
+
+msgid "Fabricante do modem"
+msgstr "モデムの製造元"
+
+msgid "Modelo do modem"
+msgstr "モデムのモデル"
+
+msgid "Programa interno do modem"
+msgstr "モデムのファームウェア"
+
+msgid "Tecnologias do modem"
+msgstr "モデムの通信方式"
+
+msgid "Número do modem (IMEI)"
+msgstr "モデムの番号 (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "デバイスを特定する番号: 公開しないでください"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM カードの番号 (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "SIM カードを特定する番号: 公開しないでください"
+
+msgid "identifica a linha: não o publique"
+msgstr "回線を特定する番号: 公開しないでください"
+
+msgid "Telefone da linha"
+msgstr "回線の電話番号"
+
+msgid "Sem resposta"
+msgstr "応答なし"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "一度も応答なし: 問い合わせを無視する機器もあります"
+
+msgid "Mais rápida e mais lenta"
+msgstr "最速と最遅"
+
+msgid "Variação"
+msgstr "ばらつき"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "通話やゲームに支障が出る原因"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "開いているポート {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "プログラムとの連携 (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "ルーターでオフ、または非搭載"
+
+msgid "Número do modelo"
+msgstr "モデル番号"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "ネットワーク上のプログラムがルーターのポートを開けます"
+
+msgid "Endereço na Internet"
+msgstr "インターネット上のアドレス"
+
+msgid "Conexão com o provedor"
+msgstr "プロバイダーとの接続"
+
+msgid "Conectado há"
+msgstr "接続時間"
+
+msgid "Tipo do acesso"
+msgstr "アクセスの種類"
+
+msgid "Cabo do provedor"
+msgstr "プロバイダーのケーブル"
+
+msgid "Velocidade para receber"
+msgstr "受信速度"
+
+msgid "a que o roteador informa"
+msgstr "ルーターが報告する速度"
+
+msgid "Velocidade para enviar"
+msgstr "送信速度"
+
+msgid "Recebido pelo roteador"
+msgstr "ルーターの受信量"
+
+msgid "Enviado pelo roteador"
+msgstr "ルーターの送信量"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ネットワーク上の全機器の合計。多くは 4 GB ごとにゼロに戻ります"
+
+msgid "Tabela de portas em pé há"
+msgstr "ポート テーブルの稼働時間"
+
+msgid "Nome na rede"
+msgstr "ネットワーク上の名前"
+
+msgid "Domínio do DNS"
+msgstr "DNS ドメイン"
+
+msgid "Difusão"
+msgstr "ブロードキャスト"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "WINS サーバーに問い合わせ"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "ブロードキャスト、次に WINS サーバー"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS サーバー、次にブロードキャスト"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "旧方式の名前検索 (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "アダプター間でパケットを転送"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "オンの場合、ルーターとして動作"
+
+msgid "Repassa perguntas do WINS"
+msgstr "WINS の問い合わせを中継"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "旧 Windows 用の名前 (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "最大 15 文字"
+
+msgid "Grupo de trabalho"
+msgstr "ワークグループ"
+
+msgid "Domínio do Windows"
+msgstr "Windows ドメイン"
+
+msgid "o computador é administrado por ele"
+msgstr "コンピューターはドメインが管理"
+
+msgid "Descrição na rede"
+msgstr "ネットワーク上の説明"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "名前の横に他のユーザーへ表示される内容"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "短い名前で試すサフィックス"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "手動または組織が設定した一覧"
+
+msgid "Rede local, com roteador"
+msgstr "ローカル ネットワーク、ルーターあり"
+
+msgid "Só os vizinhos"
+msgstr "近隣のみ"
+
+msgid "Ligada, sem tráfego"
+msgstr "接続済み、通信なし"
+
+msgid "Pública"
+msgstr "パブリック"
+
+msgid "Do domínio"
+msgstr "ドメイン"
+
+msgid "Limitada, com franquia"
+msgstr "制限あり、データ容量制"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "制限あり、従量制"
+
+msgid "passou da franquia"
+msgstr "データ容量を超過"
+
+msgid "rede congestionada"
+msgstr "ネットワークの混雑"
+
+msgid "em roaming"
+msgstr "ローミング中"
+
+msgid "perto do fim da franquia"
+msgstr "データ容量の上限間近"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "サインイン ページで接続が止まっています: ブラウザーを開いてください"
+
+msgid "por um proxy"
+msgstr "プロキシ経由"
+
+msgid "este computador fica escondido dos outros"
+msgstr "このコンピューターは他から見えません"
+
+msgid "os outros podem ver este computador"
+msgstr "他のコンピューターからこのコンピューターが見えます"
+
+msgid "Tipo da rede"
+msgstr "ネットワークの種類"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "このネットワークでの Windows ファイアウォール"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 の到達範囲"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 の到達範囲"
+
+msgid "Sim, sem se identificar"
+msgstr "はい、識別なし"
+
+msgid "Sim, identificado"
+msgstr "はい、識別あり"
+
+msgid "Rede de um domínio"
+msgstr "ドメインのネットワーク"
+
+msgid "Conectada desde"
+msgstr "接続開始"
+
+msgid "Conhecida desde"
+msgstr "初回接続"
+
+msgid "Franquia de dados"
+msgstr "データ容量"
+
+msgid "Gasto da franquia"
+msgstr "データ容量の使用量"
+
+msgid "Tamanho da franquia"
+msgstr "データ容量の大きさ"
+
+msgid "A franquia recomeça em"
+msgstr "データ容量のリセット日"
+
+msgid "pela melhor das conexões"
+msgstr "最適な接続を経由"
+
+msgid "conhecida desde {0}"
+msgstr "初回接続: {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "この接続のインターネットを他が使用"
+
+msgid "esta recebe a Internet de outra"
+msgstr "他の接続からインターネットを利用"
+
+msgid "Internet repartida com outros"
+msgstr "インターネットを他と共有"
+
+msgid "Usa um servidor proxy"
+msgstr "プロキシ サーバーを使用"
+
+msgid "a escolha de quem usa este computador"
+msgstr "このコンピューターの利用者の設定"
+
+msgid "guardado, sem uso"
+msgstr "保存済み、未使用"
+
+msgid "Endereços que vão direto"
+msgstr "直接接続するアドレス"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "構成スクリプト (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "ネットワークのプロキシを自動検出"
+
+msgid "vale para os serviços do Windows"
+msgstr "Windows のサービスに適用"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows のサービス用"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "このコンピューターを指定: 事実上のブロック"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (ネーム サーバー)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (ゾーンの所有者)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (アドレスの名前)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (サービス)"
+
+msgid "registro do tipo {0}"
+msgstr "種類 {0} のレコード"
+
+msgid "Não existe"
+msgstr "存在しません"
+
+msgid "Sem resposta desse tipo"
+msgstr "この種類の応答なし"
+
+msgid "vale por mais {0}"
+msgstr "残り有効期間 {0}"
+
+msgid "Nomes guardados"
+msgstr "保存された名前"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS Client サービスは停止中"
+
+msgid "Nomes fixados"
+msgstr "固定された名前"
+
+msgid "o arquivo só tem comentários"
+msgstr "ファイルにはコメントのみ"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "旧 Windows の名前 (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "サーバーが対応していれば常に使用"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows が認識しているサーバー"
+
+msgid "Muito restrita"
+msgstr "強い制限あり"
+
+msgid "Janela de recebimento que cresce"
+msgstr "拡大する受信ウィンドウ"
+
+msgid "A mesma, pela empresa"
+msgstr "同じ項目、組織による設定"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "ネットワークが追いつかないときにウィンドウを縮小"
+
+msgid "Controle de congestionamento"
+msgstr "輻輳制御"
+
+msgid "O padrão do Windows"
+msgstr "Windows の既定"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "輻輳の通知 (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "各パケットのタイムスタンプ"
+
+msgid "Se o outro lado pedir"
+msgstr "相手が要求した場合"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "応答を待たずに最初に送るパケット数"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "再送までの待ち時間、開始時"
+
+msgid "Menor espera antes de repetir"
+msgstr "再送までの最短待ち時間"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "接続を開く試行回数"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "SACK なしで遅延の変動を許容"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "受信確認までの待ち時間"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "確認応答までのパケット数"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "休止後はゆっくり再開"
+
+msgid "Proteção contra falta de memória"
+msgstr "メモリ不足への保護"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "こちらからの接続用の最初のポート"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "こちらからの接続用のポート数"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "受信をコアに分散 (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "受信パケットを結合 (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "処理の一部をアダプターに任せる"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "接続全体をアダプターに任せる"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "異なるネットワーク間の直接アクセス"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "閉じたポートを解放するまでの秒数"
+
+msgid "Última porta para conexões daqui"
+msgstr "こちらからの接続用の最後のポート"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "アイドル接続を確認するまでの時間"
+
+msgid "em milissegundos"
+msgstr "ミリ秒単位"
+
+msgid "Repetições antes de desistir"
+msgstr "あきらめるまでの再試行回数"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "経路の最大パケットを検出"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "大きなウィンドウとタイムスタンプ"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "選択的確認応答 (SACK)"
+
+msgid "Mudado no registro"
+msgstr "レジストリで変更済み"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6 のオフの部分"
+
+msgid "todo ele"
+msgstr "すべて"
+
+msgid "Modelo {0}"
+msgstr "テンプレート {0}"
+
+msgid "fala direto com o Windows"
+msgstr "Windows と直接通信"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "途中に入るプログラム: 他のプログラムの通信が通過"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS と hosts ファイル"
+
+msgid "Domínio e rede local"
+msgstr "ドメインとローカル ネットワーク"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "近隣間の名前 (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "プログラムの通信を運ぶもの"
+
+msgid "Quem responde pelos nomes"
+msgstr "名前に応答するもの"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "フォルダー、非表示: Windows が作成、または意図的なもの"
+
+msgid "comunicação entre programas"
+msgstr "プログラム間の通信"
+
+msgid "em uso por {0}"
+msgstr "{0} が使用中"
+
+msgid "há {0}, parada há {1}"
+msgstr "{0} 経過、アイドル {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "開いているファイル {0} 個"
+
+msgid "O que este computador oferece"
+msgstr "このコンピューターが提供するもの"
+
+msgid "Quem está ligado aqui"
+msgstr "ここに接続している相手"
+
+msgid "Arquivos abertos daqui"
+msgstr "ここから開いているファイル"
+
+msgid "Unidades de rede"
+msgstr "ネットワーク ドライブ"
+
+msgid "Servidores em uso"
+msgstr "使用中のサーバー"
+
+msgid "Banda larga (PPPoE)"
+msgstr "ブロードバンド (PPPoE)"
+
+msgid "Conectada há"
+msgstr "接続時間"
+
+msgid "Compressão"
+msgstr "圧縮"
+
+msgid "{0} % no envio"
+msgstr "送信時 {0} %"
+
+msgid "de todos os usuários"
+msgstr "すべてのユーザー用"
+
+msgid "só deste usuário"
+msgstr "このユーザーのみ"
+
+msgid "Conexões guardadas"
+msgstr "保存された接続"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "独自プログラムの VPN はアダプターとして表示"
+
+msgid "Endereço IP repetido na rede"
+msgstr "ネットワーク上の IP アドレスの重複"
+
+msgid "Portas esgotadas"
+msgstr "ポートの枯渇"
+
+msgid "Nenhuma vez"
+msgstr "発生なし"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP からアドレスを取得できず"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP でのアドレスの拒否または喪失"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS から応答のない名前"
+
+msgid "Nome de computador repetido na rede"
+msgstr "ネットワーク上のコンピューター名の重複"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi の切断"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "失敗した Wi-Fi 接続"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi のパスワードまたはセキュリティの拒否"
+
+msgid "Redes conectadas"
+msgstr "接続したネットワーク"
+
+msgid "Redes desconectadas"
+msgstr "切断したネットワーク"
+
+msgid "Nas últimas 24 horas"
+msgstr "過去 24 時間"
+
+msgid "Nos últimos 7 dias"
+msgstr "過去 7 日間"
+
+msgid "Nos últimos 30 dias"
+msgstr "過去 30 日間"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "30 日間の接続時間"
+
+msgid "{0}, por dia"
+msgstr "{0}、日別"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}、30 日間のプログラム別"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 と WPA3、パスワードあり"
+
+msgid "WPA3, com senha"
+msgstr "WPA3、パスワードあり"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA と WPA2、パスワードあり"
+
+msgid "WPA2, com senha"
+msgstr "WPA2、パスワードあり"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "オープン、ただし暗号化 (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 エンタープライズ"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 エンタープライズ"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP、数分で破られます"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "なし: 誰でも接続して傍受可能"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "アクセス ポイントの製造元"
+
+msgid "Modelo do ponto de acesso"
+msgstr "アクセス ポイントのモデル"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "アクセス ポイントのモデル番号"
+
+msgid "Nome do ponto de acesso"
+msgstr "アクセス ポイントの名前"
+
+msgid "nome escondido"
+msgstr "非公開の名前"
+
+msgid "{0} MHz de largura"
+msgstr "幅 {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP、共有キー"
+
+msgid "WPA de empresa"
+msgstr "WPA エンタープライズ"
+
+msgid "WPA com senha"
+msgstr "WPA、パスワードあり"
+
+msgid "WPA sem chave"
+msgstr "WPA、キーなし"
+
+msgid "WPA2 com senha"
+msgstr "WPA2、パスワードあり"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 エンタープライズ、192 ビット"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3、パスワードあり (SAE)"
+
+msgid "Não está pronta"
+msgstr "準備ができていません"
+
+msgid "Rede entre aparelhos"
+msgstr "デバイス間のネットワーク"
+
+msgid "Modo da conexão"
+msgstr "接続モード"
+
+msgid "Perfil salvo"
+msgstr "保存されたプロファイル"
+
+msgid "Perfil temporário"
+msgstr "一時プロファイル"
+
+msgid "Procura sem proteção"
+msgstr "保護なしの検索"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "アクセス ポイント (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "同じ機器が持つ追加の名前の 1 つ"
+
+msgid "Qualidade do sinal"
+msgstr "信号の品質"
+
+msgid "Autenticação"
+msgstr "認証"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "ユーザーとサーバーによる認証 (802.1X)"
+
+msgid "Força do sinal"
+msgstr "信号の強さ"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 は非常に良好。-75 を下回ると不安定"
+
+msgid "{0} MHz no centro"
+msgstr "中心 {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "同じチャンネルの他のネットワーク"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "このネットワークと通信時間を分け合います"
+
+msgid "Largura do canal"
+msgstr "チャンネルの幅"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "アクセス ポイントのストリーム数"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "同時に使うアンテナの数"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "アクセス ポイントの最大速度"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "アクセス ポイントの公表値。アダプターのアンテナが少ない場合あり"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "このアクセス ポイントのデバイス"
+
+msgid "o que ele anuncia"
+msgstr "アクセス ポイントの公表値"
+
+msgid "Ocupação do canal"
+msgstr "チャンネルの占有率"
+
+msgid "medida pelo ponto de acesso"
+msgstr "アクセス ポイントによる測定値"
+
+msgid "Proteção dos quadros de controle"
+msgstr "制御フレームの保護"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "外部からの接続切断を防止"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "アクセス ポイント切り替えの支援"
+
+msgid "País anunciado"
+msgstr "通知された国"
+
+msgid "define os canais e a potência permitidos"
+msgstr "使用できるチャンネルと出力を決定"
+
+msgid "Intervalo dos anúncios"
+msgstr "ビーコンの間隔"
+
+msgid "Falhas ao combinar a chave"
+msgstr "キー交換の失敗"
+
+msgid "senha errada ou sinal ruim"
+msgstr "パスワードの誤りまたは信号不良"
+
+msgid "Quadros enviados"
+msgstr "送信したフレーム"
+
+msgid "Quadros recebidos"
+msgstr "受信したフレーム"
+
+msgid "Quadros que não se decifraram"
+msgstr "復号できなかったフレーム"
+
+msgid "Envios repetidos"
+msgstr "送信の再試行"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "相手が最初の送信で確認応答せず"
+
+msgid "Envios repetidos várias vezes"
+msgstr "複数回の送信再試行"
+
+msgid "Envios que falharam"
+msgstr "失敗した送信"
+
+msgid "nem repetindo"
+msgstr "再試行しても失敗"
+
+msgid "Confirmações que não chegaram"
+msgstr "届かなかった確認応答"
+
+msgid "Quadros recebidos em dobro"
+msgstr "重複して受信したフレーム"
+
+msgid "Quadros recebidos com defeito"
+msgstr "破損して受信したフレーム"
+
+msgid "interferência ou sinal fraco"
+msgstr "干渉または弱い信号"
+
+msgid "imposta pela empresa"
+msgstr "組織による強制"
+
+msgid "Padrões que a placa entende"
+msgstr "アダプターが対応する規格"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi ボタンと機内モード"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows がネットワークを選択"
+
+msgid "Procura redes em segundo plano"
+msgstr "バックグラウンドでネットワークを検索"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "ゲームや通話が短く途切れることがあります"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "保護された制御フレームを受け付ける"
+
+msgid "Qualidade da transmissão"
+msgstr "伝送の品質"
+
+msgid "Redes por perto"
+msgstr "近くのネットワーク"
+
+msgid "Ponto de acesso deste computador"
+msgstr "このコンピューターのアクセス ポイント"
+
+msgid "Aparelhos ligados a ele"
+msgstr "接続しているデバイス"
+
+msgid "Endereços"
+msgstr "アドレス"
+
+msgid "Uso de dados"
+msgstr "データ使用量"
+
+msgid "Itens da conexão"
+msgstr "接続の項目"
+
+msgid "Redes salvas"
+msgstr "保存されたネットワーク"
+
+msgid "Redes conhecidas"
+msgstr "既知のネットワーク"
+
+msgid "Nomes guardados (DNS)"
+msgstr "保存された名前 (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "hosts ファイル"
+
+msgid "Ajustes do TCP"
+msgstr "TCP の設定"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "ネットワーク ライブラリ (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "記録された障害"
+
+msgid "Este computador"
+msgstr "このコンピューター"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "ネットワークとルーターの応答を測定"
+
+msgid "Por cima dela"
+msgstr "上位"
+
+msgid "interfaces que usam esta"
+msgstr "これを使用するインターフェイス"
+
+msgid "Por baixo dela"
+msgstr "下位"
+
+msgid "interfaces que esta usa"
+msgstr "これが使用するインターフェイス"
+
+msgid "{0} no envio"
+msgstr "送信時 {0}"
+
+msgid "em teste"
+msgstr "テスト中"
+
+msgid "dormente, esperando um evento"
+msgstr "休止中、イベント待ち"
+
+msgid "a interface de baixo está parada"
+msgstr "下位のインターフェイスが停止中"
+
+msgid "Uso do enlace"
+msgstr "リンクの使用率"
+
+msgid "o sentido que está mais cheio"
+msgstr "混んでいる方の方向"
+
+msgid "Fila de saída"
+msgstr "出力キュー"
+
+msgid "esperando a vez de sair"
+msgstr "送信の順番待ち"
+
+msgid "Última mudança de estado"
+msgstr "最後の状態変化"
+
+msgid "vista por este programa"
+msgstr "このプログラムが確認したもの"
+
+msgid "Acompanhada há"
+msgstr "監視時間"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "このプログラムによる監視。ピークと平均はここから計算"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA の一覧の番号 {0}"
+
+msgid "virtual: feita por um programa"
+msgstr "仮想: プログラムが作成"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "Windows のコマンドでの番号"
+
+msgid "Desde que este programa acompanha"
+msgstr "このプログラムの監視開始以降"
+
+msgid "Desde que a interface ligou"
+msgstr "インターフェイスがオンになって以降"
+
+msgid "pico de {0}"
+msgstr "ピーク {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "1 台宛てのパケット"
+
+msgid "Pacotes para várias"
+msgstr "複数宛てのパケット"
+
+msgid "difusão e multidifusão"
+msgstr "ブロードキャストとマルチキャスト"
+
+msgid "Bytes para uma máquina só"
+msgstr "1 台宛てのバイト数"
+
+msgid "Bytes de multidifusão"
+msgstr "マルチキャストのバイト数"
+
+msgid "Bytes de difusão"
+msgstr "ブロードキャストのバイト数"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "出荷時のものではなく、Windows またはプログラムが作成"
+
+msgid "somadas as placas físicas"
+msgstr "物理アダプターの合計"
+
+msgid "Nenhum processo"
+msgstr "プロセスなし"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "測定をオンにしてから通信したプロセスなし"
+
+msgid "não medida"
+msgstr "未測定"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "[オプション] の [全般] タブでオンにできます"
+
+msgid "Respostas da rede e do roteador"
+msgstr "ネットワークとルーターの応答"
+
+msgid "não medidas"
+msgstr "未測定"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "[ネットワーク ツール] (右クリック) または [オプション] の [全般] タブでオンにしてください"
+
+msgid "Respostas da rede"
+msgstr "ネットワークの応答"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "[ネットワーク] ページを開いている間、5 秒ごとにルーターとネーム サーバーへテスト パケットを送り、インターネットの状況をルーターに問い合わせます。"
+
+msgid "Portas redirecionadas"
+msgstr "リダイレクトされたポート"
+
+msgid "Servidores de DNS por domínio"
+msgstr "ドメイン別の DNS サーバー"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "組織または VPN による規則"
+
+msgid "Rede e Internet"
+msgstr "ネットワークとインターネット"
+
+msgid "Nomes (DNS)"
+msgstr "名前 (DNS)"
+
+msgid "Respostas"
+msgstr "応答"
+
+msgid "Enlace"
+msgstr "リンク"
+
+msgid "Rotas"
+msgstr "ルート"
+
+msgid "Vizinhos"
+msgstr "近隣"
+
+msgid "Roteador"
+msgstr "ルーター"
+
+msgid "DNS cifrado (DoH)"
+msgstr "暗号化された DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "共有"
+
+msgid "VPN e discagem"
+msgstr "VPN とダイヤルアップ"
+
+msgid "falta o dispositivo"
+msgstr "デバイスがありません"
+
+msgid "Pico"
+msgstr "ピーク"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "受信 {0}、送信 {1}"
+
+msgid "reservado"
+msgstr "予約済み"
+
+msgid "Em uso"
+msgstr "使用中"
+
+msgid "1 dia e {0} h"
+msgstr "1 日 {0} 時間"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} 日 {1} 時間"
+
+msgid "Prefixo"
+msgstr "プレフィックス"
+
+msgid "Origem"
+msgstr "取得元"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP が要求した場合"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP の指示に従う"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS over TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "{0} の暗号化された DNS (DoH)"
+
+msgid "Servidor DHCP"
+msgstr "DHCP サーバー"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 サーバー"
+
+msgid "Servidor DNS"
+msgstr "DNS サーバー"
+
+msgid "Servidor WINS"
+msgstr "WINS サーバー"
+
+msgid "do Windows"
+msgstr "Windows が作成"
+
+msgid "Procurando"
+msgstr "検索中"
+
+msgid "Confirmando"
+msgstr "確認中"
+
+msgid "A confirmar"
+msgstr "確認待ち"
+
+msgid "Permanente"
+msgstr "永続"
+
+msgid "roteador"
+msgstr "ルーター"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA、古くて脆弱"
+
+msgid "Exigida"
+msgstr "必須"
+
+msgid "Aceita"
+msgstr "対応"
+
+msgid "canal {0} de {1}"
+msgstr "{1} のチャンネル {0}"
+
+msgid "Aberta"
+msgstr "オープン"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 ビット AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 ビット AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 ビット AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 ビット AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "切断中"
+
+msgid "Associando"
+msgstr "アソシエーション中"
+
+msgid "Procurando a rede"
+msgstr "ネットワークを検索中"
+
+msgid "Autenticando"
+msgstr "認証中"
+
+msgid "Perfil"
+msgstr "プロファイル"
+
+msgid "Procura"
+msgstr "検索"
+
+msgid "Cifra"
+msgstr "暗号方式"
+
+msgid "Faixa"
+msgstr "周波数帯"
+
+msgid "A placa"
+msgstr "アダプター"
+
+msgid "Resposta"
+msgstr "応答"
+
+msgid "Perdidas"
+msgstr "損失"
+
+msgid "{0} de {1} perguntas"
+msgstr "要求 {1} 件中 {0} 件"
+
+msgid "Conectando"
+msgstr "接続中"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "受信 {0}、送信 {1}"
+
+msgid "Aceito"
+msgstr "対応"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV の対応"
+
+msgid "Modem a cabo"
+msgstr "ケーブル モデム"
+
+msgid "Infravermelho"
+msgstr "赤外線"
+
+msgid "Pronto"
+msgstr "準備完了"
+
+msgid "Em roaming"
+msgstr "ローミング中"
+
+msgid "Assinante (IMSI)"
+msgstr "加入者 (IMSI)"
+
+msgid "Modem e chip"
+msgstr "モデムと SIM カード"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP と DNS が使用する名前"
+
+msgid "completa o nome"
+msgstr "名前を補完"
+
+msgid "Nada"
+msgstr "なし"
+
+msgid "Particular"
+msgstr "プライベート"
+
+msgid "Ilimitada"
+msgstr "無制限"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (別名)"
+
+msgid "MX (correio)"
+msgstr "MX (メール)"
+
+msgid "TXT (texto)"
+msgstr "TXT (テキスト)"
+
+msgid "Restrita"
+msgstr "制限あり"
+
+msgid "1 = sim"
+msgstr "1 = はい"
+
+msgid "pasta"
+msgstr "フォルダー"
+
+msgid "impressora"
+msgstr "プリンター"
+
+msgid "dispositivo"
+msgstr "デバイス"
+
+msgid "{0} travas"
+msgstr "ロック {0} 個"
+
+msgid "cifrada"
+msgstr "暗号化"
+
+msgid "assinada"
+msgstr "署名済み"
+
+msgid "Abrindo"
+msgstr "オープン処理中"
+
+msgid "Identificando-se"
+msgstr "サインイン中"
+
+msgid "Identificada"
+msgstr "サインイン済み"
+
+msgid "{0} quadros"
+msgstr "{0} フレーム"
+
+msgid "Erros"
+msgstr "エラー"
+
+msgid "Mensagens"
+msgstr "メッセージ"
+
+msgid "comparar"
+msgstr "比較"
+
+msgid "reservar"
+msgstr "予約"
+
+msgid "guardar a hora"
+msgstr "時刻を保存"
+
+msgid "nunca"
+msgstr "なし"
+
+msgid "livres: {0}"
+msgstr "空き: {0}"
+
+msgid "cotas"
+msgstr "クォータ"
+
+msgid "fornecedor"
+msgstr "プロバイダー"
+
+msgid "alerta"
+msgstr "警告"

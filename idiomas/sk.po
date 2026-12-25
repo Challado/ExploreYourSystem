@@ -9216,3 +9216,1845 @@ msgstr "Chladič {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Pomocný vstup {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Požiadavky echo (ping)"
+
+msgid "Respostas de eco"
+msgstr "Odpovede echo"
+
+msgid "Destino inalcançável"
+msgstr "Cieľ nedosiahnuteľný"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Vypršaný čas po ceste"
+
+msgid "Avisos de rota melhor"
+msgstr "Oznámenia o lepšej trase"
+
+msgid "Procura de vizinho"
+msgstr "Hľadanie suseda"
+
+msgid "Resposta de vizinho"
+msgstr "Odpoveď suseda"
+
+msgid "Anúncios de roteador"
+msgstr "Oznámenia smerovača"
+
+msgid "Mensagens com erro"
+msgstr "Správy s chybami"
+
+msgid "Endereços desta máquina"
+msgstr "Adresy tohto počítača"
+
+msgid "Rotas conhecidas"
+msgstr "Známe trasy"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Povolený počet skokov paketu (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Sekundy čakania na fragmenty"
+
+msgid "Conexões na tabela"
+msgstr "Pripojenia v tabuľke"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Najkratšie čakanie pred opakovaním (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Najdlhšie čakanie pred opakovaním (ms)"
+
+msgid "da própria máquina"
+msgstr "samotného tohto počítača"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "automatická: neodpovedal žiadny server DHCP"
+
+msgid "privado, só vale na rede local"
+msgstr "súkromná, platí iba v lokálnej sieti"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "od poskytovateľa, zdieľaná medzi zákazníkmi (CGNAT)"
+
+msgid "multidifusão"
+msgstr "multicast"
+
+msgid "público"
+msgstr "verejná"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "lokálna pre linku, platí iba medzi susedmi"
+
+msgid "público, por túnel Teredo"
+msgstr "verejná, cez tunel Teredo"
+
+msgid "público, por túnel 6to4"
+msgstr "verejná, cez tunel 6to4"
+
+msgid "Fixo, digitado à mão"
+msgstr "Pevná, zadaná ručne"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Smerovač, s náhodným koncom (dočasná, kvôli súkromiu)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Smerovač (automatická konfigurácia)"
+
+msgid "Automático (APIPA)"
+msgstr "Automatická (APIPA)"
+
+msgid "Inválido"
+msgstr "Neplatná"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Duplicitná: rovnakú používa iný počítač"
+
+msgid "Em fim de uso"
+msgstr "Vyraďuje sa"
+
+msgid "sem prazo"
+msgstr "bez časového limitu"
+
+msgid "Máscara"
+msgstr "Maska"
+
+msgid "cabem {0} máquinas"
+msgstr "miesto pre počítače: {0}"
+
+msgid "Endereço de difusão"
+msgstr "Adresa broadcast"
+
+msgid "fala com todas de uma vez"
+msgstr "osloví všetky naraz"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "koľko bitov patrí sieti; zvyšok je počítač"
+
+msgid "Válido por"
+msgstr "Platí ešte"
+
+msgid "Preferido por"
+msgstr "Uprednostňuje sa ešte"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "potom nové pripojenia používajú inú"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "vypočítaná systémom Windows podľa rýchlosti"
+
+msgid "fixada à mão"
+msgstr "nastavená ručne"
+
+msgid "Métrica"
+msgstr "Metrika"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · pri dvoch pripojených adaptéroch platí najnižšia"
+
+msgid "Maior pacote (MTU)"
+msgstr "Najväčší paket (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Preposiela pakety iných počítačov"
+
+msgid "funciona como um roteador"
+msgstr "funguje ako smerovač"
+
+msgid "Rota padrão ignorada"
+msgstr "Predvolená trasa sa ignoruje"
+
+msgid "Procura de roteador"
+msgstr "Hľadanie smerovača"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Adresy cez DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "čo oznamuje smerovač"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Ostatné údaje cez DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "Kontroly duplicitnej adresy"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "otázky pred použitím adresy"
+
+msgid "Vizinho lembrado por"
+msgstr "Sused sa pamätá"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "potom sa fyzická adresa znova overí"
+
+msgid "Endereço obtido em"
+msgstr "Adresa získaná"
+
+msgid "Renova a partir de"
+msgstr "Obnovuje sa od"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "žiada ten istý server DHCP"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Hľadá iný server od"
+
+msgid "Endereço vence em"
+msgstr "Adresa vyprší"
+
+msgid "Fixos, digitados à mão"
+msgstr "Pevné, zadané ručne"
+
+msgid "Origem dos servidores"
+msgstr "Pôvod serverov"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Registruje názov tohto počítača v DNS"
+
+msgid "em redes com domínio"
+msgstr "v sieťach s doménou"
+
+msgid "Domínio digitado à mão"
+msgstr "Doména zadaná ručne"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "Doména pridelená cez DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "starý spôsob hľadania počítačov podľa názvu"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "s ním adresa pochádza zo servera v sieti"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "Identifikátor DHCPv6 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "cesta do ostatných sietí"
+
+msgid "Sufixo desta conexão"
+msgstr "Prípona tohto pripojenia"
+
+msgid "completa os nomes curtos"
+msgstr "dopĺňa krátke názvy"
+
+msgid "Sufixo de pesquisa"
+msgstr "Vyhľadávacia prípona"
+
+msgid "nomes do Windows antigo"
+msgstr "názvy starého systému Windows"
+
+msgid "Ajustes do IPv4"
+msgstr "Nastavenia IPv4"
+
+msgid "Ajustes do IPv6"
+msgstr "Nastavenia IPv6"
+
+msgid "Grupos de multidifusão"
+msgstr "Skupiny multicast"
+
+msgid "todas as máquinas da rede"
+msgstr "všetky počítače v sieti"
+
+msgid "todos os roteadores"
+msgstr "všetky smerovače"
+
+msgid "inscrição nos grupos"
+msgstr "prihlasovanie do skupín"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "názvy v lokálnej sieti (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "názvy v lokálnej sieti (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "zisťovanie zariadení (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "presný čas (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "hľadanie susedov"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "nastavená ručne alebo cez DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "z oznámenia smerovača (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "priamo, bez prechodu cez smerovač"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "predvolená trasa: všetko, čo nemá inú"
+
+msgid "uma máquina só"
+msgstr "jediný počítač"
+
+msgid "rede inteira"
+msgstr "celá sieť"
+
+msgid "métrica {0}"
+msgstr "metrika {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Zapamätaný, v poslednom čase nepoužitý"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "vymyslená fyzická adresa (súkromie alebo virtuálny počítač)"
+
+msgid "O que este driver não informa"
+msgstr "Čo tento ovládač neuvádza"
+
+msgid "Só no envio"
+msgstr "Iba pri odosielaní"
+
+msgid "Só no recebimento"
+msgstr "Iba pri príjme"
+
+msgid "No envio e no recebimento"
+msgstr "Pri odosielaní aj príjme"
+
+msgid "desligado nas configurações do driver"
+msgstr "vypnuté v nastaveniach ovládača"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "bráni tomu nainštalovaný sieťový filter"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "bráni tomu starý ovládač v ceste"
+
+msgid "o computador encaminha pacotes"
+msgstr "počítač preposiela pakety"
+
+msgid "desligado no Windows inteiro"
+msgstr "vypnuté v celom systéme Windows"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Chýba podpora základnej dosky (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Chýba vlastný ovládač"
+
+msgid "Faltam recursos no barramento"
+msgstr "Nedostatok prostriedkov na zbernici"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Chýba ochrana pamäte (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Nedostatok adresného priestoru"
+
+msgid "O Windows não permite"
+msgstr "Systém Windows to nepovoľuje"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Systém Windows ho môže vypnúť kvôli úspore energie"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Prebúdza počítač špeciálnym paketom"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Prebúdza počítač očakávanými paketmi"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Odpočíva, keď nie je prevádzka"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Spí bez kábla alebo siete"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Odpovedá susedom, kým počítač spí"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Odpovedá susedom IPv6, kým počítač spí"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Mení kľúče Wi-Fi, kým počítač spí"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Pred oznámením zhromažďuje pakety broadcast"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Práca, ktorú robí za procesor"
+
+msgid "Soma de verificação do IPv4"
+msgstr "Kontrolný súčet IPv4"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "Kontrolný súčet TCP cez IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "Kontrolný súčet TCP cez IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "Kontrolný súčet UDP cez IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "Kontrolný súčet UDP cez IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Delí veľké odoslania cez IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Delí veľké odoslania cez IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Delí veľké odoslania, verzia 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Spája prijaté pakety cez IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Spája prijaté pakety cez IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Rozdelenie medzi jadrá (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "príjem sa rozdeľuje medzi jadrá procesora"
+
+msgid "Filas de recebimento"
+msgstr "Fronty príjmu"
+
+msgid "Núcleos que pode usar"
+msgstr "Jadrá, ktoré môže použiť"
+
+msgid "Primeiro núcleo"
+msgstr "Prvé jadro"
+
+msgid "Último núcleo"
+msgstr "Posledné jadro"
+
+msgid "Como escolhe os núcleos"
+msgstr "Ako vyberá jadrá"
+
+msgid "O mais próximo"
+msgstr "Najbližšie"
+
+msgid "O mais próximo, fixo"
+msgstr "Najbližšie, pevne"
+
+msgid "Por nó de memória"
+msgstr "Podľa uzla pamäte"
+
+msgid "Por nó de memória, fixo"
+msgstr "Podľa uzla pamäte, pevne"
+
+msgid "Os menos possíveis"
+msgstr "Čo najmenej"
+
+msgid "Interrupções próprias"
+msgstr "Vlastné prerušenia"
+
+msgid "Máquinas virtuais"
+msgstr "Virtuálne počítače"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Fronty pre virtuálne počítače (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Počet frontov"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Prijíma ľubovoľnú VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Adaptér zdieľaný medzi počítačmi (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Časti, na ktoré sa dá rozdeliť"
+
+msgid "Partes em uso"
+msgstr "Používané časti"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Priamy prístup k pamäti (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "kopíruje medzi počítačmi bez účasti procesora"
+
+msgid "Máximo de conexões"
+msgstr "Maximum pripojení"
+
+msgid "Linha telefônica"
+msgstr "Telefónna linka"
+
+msgid "Rede elétrica"
+msgstr "Elektrická sieť"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Rádio s krátkym dosahom (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Sieťový kábel (802.3)"
+
+msgid "Meio físico"
+msgstr "Fyzické médium"
+
+msgid "Versão do NDIS do driver"
+msgstr "Verzia NDIS ovládača"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "sieťové rozhranie Windows, pre ktoré bol napísaný"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "virtuálna sieť v tom istom kábli"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Oba smery naraz"
+
+msgid "Tem conector"
+msgstr "Má konektor"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Skrytý v Sieťových pripojeniach"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Prijíma celú prevádzku na kábli"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "promiskuitný režim: niektorý program odpočúva sieť"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Určený na ukladanie údajov (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Pripojenie k základnej doske"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Najrýchlejšie pripojenie, ktoré podporuje"
+
+msgid "Conexão USB"
+msgstr "Pripojenie USB"
+
+msgid "o estado de energia do dispositivo"
+msgstr "stav napájania zariadenia"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (s oporou v 4G)"
+
+msgid "Modem desligado"
+msgstr "Modem vypnutý"
+
+msgid "Sem chip"
+msgstr "Bez karty SIM"
+
+msgid "Chip com defeito"
+msgstr "Chybná karta SIM"
+
+msgid "Chip sem linha ativada"
+msgstr "Karta SIM bez aktívnej linky"
+
+msgid "pede o PIN do chip"
+msgstr "žiada kód PIN karty SIM"
+
+msgid "Modem bloqueado"
+msgstr "Modem zablokovaný"
+
+msgid "preso a uma operadora"
+msgstr "viazaný na jedného operátora"
+
+msgid "Sem perfil no eSIM"
+msgstr "Žiadny profil v eSIM"
+
+msgid "Fora da rede"
+msgstr "Mimo siete"
+
+msgid "Na rede da operadora"
+msgstr "V sieti operátora"
+
+msgid "Na rede de uma parceira"
+msgstr "V sieti partnera"
+
+msgid "Recusado pela operadora"
+msgstr "Odmietnuté operátorom"
+
+msgid "menos de 0,2 %"
+msgstr "menej ako 0,2 %"
+
+msgid "mais de 12,8 %"
+msgstr "viac ako 12,8 %"
+
+msgid "Operadora do chip"
+msgstr "Operátor karty SIM"
+
+msgid "Operadora em uso"
+msgstr "Používaný operátor"
+
+msgid "Tecnologia em uso"
+msgstr "Používaná technológia"
+
+msgid "Tecnologias da rede"
+msgstr "Technológie siete"
+
+msgid "Aviso da operadora"
+msgstr "Správa operátora"
+
+msgid "Erro ao entrar na rede"
+msgstr "Chyba pri vstupe do siete"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Chyba pri vstupe do dátovej siete"
+
+msgid "Erros no sinal"
+msgstr "Chyby signálu"
+
+msgid "Conexão de dados"
+msgstr "Dátové pripojenie"
+
+msgid "Rádio no Windows"
+msgstr "Rádio v systéme Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "tlačidlo mobilnej siete a režim v lietadle"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Rádio na prepínači zariadenia"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "prepínač alebo kláves notebooku"
+
+msgid "Fabricante do modem"
+msgstr "Výrobca modemu"
+
+msgid "Modelo do modem"
+msgstr "Model modemu"
+
+msgid "Programa interno do modem"
+msgstr "Firmvér modemu"
+
+msgid "Tecnologias do modem"
+msgstr "Technológie modemu"
+
+msgid "Número do modem (IMEI)"
+msgstr "Číslo modemu (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "identifikuje zariadenie: nezverejňujte ho"
+
+msgid "Número do chip (ICCID)"
+msgstr "Číslo karty SIM (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "identifikuje kartu SIM: nezverejňujte ho"
+
+msgid "identifica a linha: não o publique"
+msgstr "identifikuje linku: nezverejňujte ho"
+
+msgid "Telefone da linha"
+msgstr "Telefónne číslo linky"
+
+msgid "Sem resposta"
+msgstr "Bez odpovede"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "nikdy neodpovedal: niektoré zariadenia otázku ignorujú"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Najrýchlejšia a najpomalšia"
+
+msgid "Variação"
+msgstr "Kolísanie"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "čo kazí hovory a hry"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Otvorený port {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Komunikuje s programami (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "v smerovači vypnuté alebo ho nemá"
+
+msgid "Número do modelo"
+msgstr "Číslo modelu"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "programy v sieti môžu otvárať porty v smerovači"
+
+msgid "Endereço na Internet"
+msgstr "Adresa na internete"
+
+msgid "Conexão com o provedor"
+msgstr "Pripojenie k poskytovateľovi"
+
+msgid "Conectado há"
+msgstr "Dĺžka pripojenia"
+
+msgid "Tipo do acesso"
+msgstr "Typ prístupu"
+
+msgid "Cabo do provedor"
+msgstr "Kábel od poskytovateľa"
+
+msgid "Velocidade para receber"
+msgstr "Rýchlosť príjmu"
+
+msgid "a que o roteador informa"
+msgstr "tá, ktorú uvádza smerovač"
+
+msgid "Velocidade para enviar"
+msgstr "Rýchlosť odosielania"
+
+msgid "Recebido pelo roteador"
+msgstr "Prijaté smerovačom"
+
+msgid "Enviado pelo roteador"
+msgstr "Odoslané smerovačom"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "zo všetkých zariadení v sieti; mnohé začínajú od nuly každé 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "Tabuľka portov v prevádzke"
+
+msgid "Nome na rede"
+msgstr "Názov v sieti"
+
+msgid "Domínio do DNS"
+msgstr "Doména DNS"
+
+msgid "Difusão"
+msgstr "Broadcast"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "Pýta sa servera WINS"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Broadcast, potom server WINS"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "Server WINS, potom broadcast"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Hľadanie starých názvov (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Preposiela pakety medzi adaptérmi"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "ak je zapnuté, funguje ako smerovač"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Odovzdáva otázky WINS"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Názov pre starý systém Windows (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "najviac 15 písmen"
+
+msgid "Grupo de trabalho"
+msgstr "Pracovná skupina"
+
+msgid "Domínio do Windows"
+msgstr "Doména Windows"
+
+msgid "o computador é administrado por ele"
+msgstr "počítač je spravovaný doménou"
+
+msgid "Descrição na rede"
+msgstr "Opis v sieti"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "čo vidia ostatní vedľa názvu"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Koncovky skúšané pri krátkych názvoch"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "zoznam nastavený ručne alebo spoločnosťou"
+
+msgid "Rede local, com roteador"
+msgstr "Lokálna sieť, so smerovačom"
+
+msgid "Só os vizinhos"
+msgstr "Iba susedia"
+
+msgid "Ligada, sem tráfego"
+msgstr "Pripojené, bez prevádzky"
+
+msgid "Pública"
+msgstr "Verejná"
+
+msgid "Do domínio"
+msgstr "Doménová"
+
+msgid "Limitada, com franquia"
+msgstr "Meraná, s objemom dát"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Meraná, platená podľa spotreby"
+
+msgid "passou da franquia"
+msgstr "objem dát prekročený"
+
+msgid "rede congestionada"
+msgstr "sieť je preťažená"
+
+msgid "em roaming"
+msgstr "v roamingu"
+
+msgid "perto do fim da franquia"
+msgstr "objem dát je takmer vyčerpaný"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "pripojenie drží prihlasovacia stránka: otvorte prehliadač"
+
+msgid "por um proxy"
+msgstr "cez server proxy"
+
+msgid "este computador fica escondido dos outros"
+msgstr "tento počítač zostáva pred ostatnými skrytý"
+
+msgid "os outros podem ver este computador"
+msgstr "ostatní môžu vidieť tento počítač"
+
+msgid "Tipo da rede"
+msgstr "Typ siete"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Brána Windows Firewall v tejto sieti"
+
+msgid "Alcance em IPv4"
+msgstr "Dosah cez IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "Dosah cez IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "Áno, bez identifikácie"
+
+msgid "Sim, identificado"
+msgstr "Áno, s identifikáciou"
+
+msgid "Rede de um domínio"
+msgstr "Sieť domény"
+
+msgid "Conectada desde"
+msgstr "Pripojená od"
+
+msgid "Conhecida desde"
+msgstr "Známa od"
+
+msgid "Franquia de dados"
+msgstr "Objem dát"
+
+msgid "Gasto da franquia"
+msgstr "Vyčerpaný objem dát"
+
+msgid "Tamanho da franquia"
+msgstr "Veľkosť objemu dát"
+
+msgid "A franquia recomeça em"
+msgstr "Objem dát sa obnoví"
+
+msgid "pela melhor das conexões"
+msgstr "cez najlepšie z pripojení"
+
+msgid "conhecida desde {0}"
+msgstr "známa od {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "toto má internet, ktorý používajú ostatné"
+
+msgid "esta recebe a Internet de outra"
+msgstr "toto dostáva internet od iného"
+
+msgid "Internet repartida com outros"
+msgstr "Internet zdieľaný s ostatnými"
+
+msgid "Usa um servidor proxy"
+msgstr "Používa server proxy"
+
+msgid "a escolha de quem usa este computador"
+msgstr "voľba toho, kto používa tento počítač"
+
+msgid "guardado, sem uso"
+msgstr "uložené, nepoužíva sa"
+
+msgid "Endereços que vão direto"
+msgstr "Adresy pripájané priamo"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Konfiguračný skript (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Sám hľadá server proxy siete"
+
+msgid "vale para os serviços do Windows"
+msgstr "platí pre služby systému Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "Pre služby systému Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "ukazuje na tento počítač: v praxi blokované"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (názvový server)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (vlastník zóny)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (názov adresy)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (služba)"
+
+msgid "registro do tipo {0}"
+msgstr "záznam typu {0}"
+
+msgid "Não existe"
+msgstr "Neexistuje"
+
+msgid "Sem resposta desse tipo"
+msgstr "Žiadna odpoveď tohto typu"
+
+msgid "vale por mais {0}"
+msgstr "platí ešte {0}"
+
+msgid "Nomes guardados"
+msgstr "Uložené názvy"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "služba Klient DNS je zastavená"
+
+msgid "Nomes fixados"
+msgstr "Pevné názvy"
+
+msgid "o arquivo só tem comentários"
+msgstr "súbor obsahuje iba komentáre"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Názvy starého systému Windows (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Použije sa vždy, keď to server podporuje"
+
+msgid "servidor que o Windows conhece"
+msgstr "server, ktorý systém Windows pozná"
+
+msgid "Muito restrita"
+msgstr "Veľmi obmedzené"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Rastúce okno príjmu"
+
+msgid "A mesma, pela empresa"
+msgstr "To isté, nastavené spoločnosťou"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Zmenší okno, ak sieť nestíha"
+
+msgid "Controle de congestionamento"
+msgstr "Riadenie preťaženia"
+
+msgid "O padrão do Windows"
+msgstr "Predvolené systémom Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Oznamovanie preťaženia (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Čas v každom pakete"
+
+msgid "Se o outro lado pedir"
+msgstr "Ak o to požiada druhá strana"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Pakety na začiatku, bez čakania na odpoveď"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Čakanie pred opakovaním, na začiatku"
+
+msgid "Menor espera antes de repetir"
+msgstr "Najkratšie čakanie pred opakovaním"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Pokusy o otvorenie pripojenia"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Znáša premenlivé oneskorenie bez SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Čakanie pred potvrdením príjmu"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Potvrdzuje po toľkých paketoch"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Po prestávke začína pomaly"
+
+msgid "Proteção contra falta de memória"
+msgstr "Ochrana pred nedostatkom pamäte"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Prvý port pre pripojenia odtiaľto"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Počet portov pre pripojenia odtiaľto"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Rozdeľuje príjem medzi jadrá (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Spája prijaté pakety (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Prenecháva adaptéru časť práce"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Odovzdáva adaptéru celé pripojenie"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Priamy prístup medzi rôznymi sieťami"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Sekundy do uvoľnenia zatvoreného portu"
+
+msgid "Última porta para conexões daqui"
+msgstr "Posledný port pre pripojenia odtiaľto"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Čas do kontroly nečinného pripojenia"
+
+msgid "em milissegundos"
+msgstr "v milisekundách"
+
+msgid "Repetições antes de desistir"
+msgstr "Opakovania pred vzdaním sa"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Zisťuje najväčší paket pre cestu"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Veľké okná a čas v paketoch"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Selektívne potvrdzovanie (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Zmenené v registri"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Vypnuté časti IPv6"
+
+msgid "todo ele"
+msgstr "celé"
+
+msgid "Modelo {0}"
+msgstr "Šablóna {0}"
+
+msgid "fala direto com o Windows"
+msgstr "komunikuje priamo so systémom Windows"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "program uprostred: prechádza ním prevádzka ostatných"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS a súbor hosts"
+
+msgid "Domínio e rede local"
+msgstr "Doména a lokálna sieť"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Názvy medzi susedmi (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Kto prenáša prevádzku programov"
+
+msgid "Quem responde pelos nomes"
+msgstr "Kto odpovedá na názvy"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "priečinok, skrytý: vytvorený systémom Windows alebo zámerne"
+
+msgid "comunicação entre programas"
+msgstr "komunikácia medzi programami"
+
+msgid "em uso por {0}"
+msgstr "používa {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "už {0}, nečinná {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "otvorené súbory: {0}"
+
+msgid "O que este computador oferece"
+msgstr "Čo ponúka tento počítač"
+
+msgid "Quem está ligado aqui"
+msgstr "Kto je tu pripojený"
+
+msgid "Arquivos abertos daqui"
+msgstr "Súbory otvorené odtiaľto"
+
+msgid "Unidades de rede"
+msgstr "Sieťové jednotky"
+
+msgid "Servidores em uso"
+msgstr "Používané servery"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Širokopásmové (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Dĺžka pripojenia"
+
+msgid "Compressão"
+msgstr "Kompresia"
+
+msgid "{0} % no envio"
+msgstr "{0} % pri odosielaní"
+
+msgid "de todos os usuários"
+msgstr "pre všetkých používateľov"
+
+msgid "só deste usuário"
+msgstr "iba pre tohto používateľa"
+
+msgid "Conexões guardadas"
+msgstr "Uložené pripojenia"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "siete VPN s vlastným programom sa zobrazujú ako adaptéry"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Duplicitná adresa IP v sieti"
+
+msgid "Portas esgotadas"
+msgstr "Vyčerpané porty"
+
+msgid "Nenhuma vez"
+msgstr "Ani raz"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "Adresa nezískaná z DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "Adresa odmietnutá alebo stratená v DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Názvy bez odpovede z DNS"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Duplicitný názov počítača v sieti"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Výpadky Wi-Fi"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Neúspešné pripojenia k Wi-Fi"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Odmietnuté heslo alebo zabezpečenie Wi-Fi"
+
+msgid "Redes conectadas"
+msgstr "Pripojené siete"
+
+msgid "Redes desconectadas"
+msgstr "Odpojené siete"
+
+msgid "Nas últimas 24 horas"
+msgstr "Za posledných 24 hodín"
+
+msgid "Nos últimos 7 dias"
+msgstr "Za posledných 7 dní"
+
+msgid "Nos últimos 30 dias"
+msgstr "Za posledných 30 dní"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Čas pripojenia za 30 dní"
+
+msgid "{0}, por dia"
+msgstr "{0}, podľa dní"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, podľa programov za 30 dní"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 a WPA3, s heslom"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, s heslom"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA a WPA2, s heslom"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, s heslom"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Otvorená, ale šifrovaná (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "Podnikové WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "Podnikové WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, prelomiteľné za pár minút"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Žiadne: ktokoľvek sa pripojí a počúva"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Výrobca prístupového bodu"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Model prístupového bodu"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Číslo modelu prístupového bodu"
+
+msgid "Nome do ponto de acesso"
+msgstr "Názov prístupového bodu"
+
+msgid "nome escondido"
+msgstr "skrytý názov"
+
+msgid "{0} MHz de largura"
+msgstr "šírka {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP so zdieľaným kľúčom"
+
+msgid "WPA de empresa"
+msgstr "Podnikové WPA"
+
+msgid "WPA com senha"
+msgstr "WPA s heslom"
+
+msgid "WPA sem chave"
+msgstr "WPA bez kľúča"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 s heslom"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "Podnikové WPA3, 192 bitov"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 s heslom (SAE)"
+
+msgid "Não está pronta"
+msgstr "Nepripravené"
+
+msgid "Rede entre aparelhos"
+msgstr "Sieť medzi zariadeniami"
+
+msgid "Modo da conexão"
+msgstr "Režim pripojenia"
+
+msgid "Perfil salvo"
+msgstr "Uložený profil"
+
+msgid "Perfil temporário"
+msgstr "Dočasný profil"
+
+msgid "Procura sem proteção"
+msgstr "Hľadanie bez ochrany"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Prístupový bod (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "jeden z ďalších názvov toho istého zariadenia"
+
+msgid "Qualidade do sinal"
+msgstr "Kvalita signálu"
+
+msgid "Autenticação"
+msgstr "Overovanie"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "s používateľom a serverom (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Sila signálu"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 je vynikajúce; pod -75 začína zlyhávať"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz v strede"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Ďalšie siete na tom istom kanáli"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "delia sa s touto o vysielací čas"
+
+msgid "Largura do canal"
+msgstr "Šírka kanála"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Prúdy prístupového bodu"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "antény, ktoré používa súčasne"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Najvyššia rýchlosť prístupového bodu"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "tá, ktorú oznamuje; adaptér môže mať menej antén"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Zariadenia na tomto prístupovom bode"
+
+msgid "o que ele anuncia"
+msgstr "čo oznamuje"
+
+msgid "Ocupação do canal"
+msgstr "Obsadenosť kanála"
+
+msgid "medida pelo ponto de acesso"
+msgstr "nameraná prístupovým bodom"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Ochrana riadiacich rámcov"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "bráni tomu, aby pripojenie prerušil niekto zvonka"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Pomoc pri zmene prístupového bodu"
+
+msgid "País anunciado"
+msgstr "Oznámená krajina"
+
+msgid "define os canais e a potência permitidos"
+msgstr "určuje povolené kanály a výkon"
+
+msgid "Intervalo dos anúncios"
+msgstr "Interval oznámení"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Zlyhania pri dohode na kľúči"
+
+msgid "senha errada ou sinal ruim"
+msgstr "nesprávne heslo alebo slabý signál"
+
+msgid "Quadros enviados"
+msgstr "Odoslané rámce"
+
+msgid "Quadros recebidos"
+msgstr "Prijaté rámce"
+
+msgid "Quadros que não se decifraram"
+msgstr "Rámce, ktoré sa nepodarilo dešifrovať"
+
+msgid "Envios repetidos"
+msgstr "Opakované odoslania"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "druhá strana nepotvrdila na prvýkrát"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Odoslania opakované viackrát"
+
+msgid "Envios que falharam"
+msgstr "Neúspešné odoslania"
+
+msgid "nem repetindo"
+msgstr "ani po opakovaní"
+
+msgid "Confirmações que não chegaram"
+msgstr "Potvrdenia, ktoré neprišli"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Rámce prijaté dvakrát"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Rámce prijaté poškodené"
+
+msgid "interferência ou sinal fraco"
+msgstr "rušenie alebo slabý signál"
+
+msgid "imposta pela empresa"
+msgstr "vynútené spoločnosťou"
+
+msgid "Padrões que a placa entende"
+msgstr "Štandardy, ktorým adaptér rozumie"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "tlačidlo Wi-Fi a režim v lietadle"
+
+msgid "O Windows escolhe a rede"
+msgstr "Sieť vyberá systém Windows"
+
+msgid "Procura redes em segundo plano"
+msgstr "Hľadá siete na pozadí"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "môže spôsobiť krátke prestávky v hrách a hovoroch"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Prijíma chránené riadiace rámce"
+
+msgid "Qualidade da transmissão"
+msgstr "Kvalita prenosu"
+
+msgid "Redes por perto"
+msgstr "Siete v okolí"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Prístupový bod tohto počítača"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Zariadenia pripojené k nemu"
+
+msgid "Endereços"
+msgstr "Adresy"
+
+msgid "Uso de dados"
+msgstr "Spotreba dát"
+
+msgid "Itens da conexão"
+msgstr "Súčasti pripojenia"
+
+msgid "Redes salvas"
+msgstr "Uložené siete"
+
+msgid "Redes conhecidas"
+msgstr "Známe siete"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Uložené názvy (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Súbor hosts"
+
+msgid "Ajustes do TCP"
+msgstr "Nastavenia TCP"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Sieťová knižnica (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Zaznamenané zlyhania"
+
+msgid "Este computador"
+msgstr "Tento počítač"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Merať odozvy siete a smerovača"
+
+msgid "Por cima dela"
+msgstr "Nad ním"
+
+msgid "interfaces que usam esta"
+msgstr "rozhrania, ktoré používajú toto"
+
+msgid "Por baixo dela"
+msgstr "Pod ním"
+
+msgid "interfaces que esta usa"
+msgstr "rozhrania, ktoré používa toto"
+
+msgid "{0} no envio"
+msgstr "{0} pri odosielaní"
+
+msgid "em teste"
+msgstr "testuje sa"
+
+msgid "dormente, esperando um evento"
+msgstr "spiace, čaká na udalosť"
+
+msgid "a interface de baixo está parada"
+msgstr "rozhranie pod ním je zastavené"
+
+msgid "Uso do enlace"
+msgstr "Využitie linky"
+
+msgid "o sentido que está mais cheio"
+msgstr "vyťaženejší smer"
+
+msgid "Fila de saída"
+msgstr "Výstupný front"
+
+msgid "esperando a vez de sair"
+msgstr "čakajú na odoslanie"
+
+msgid "Última mudança de estado"
+msgstr "Posledná zmena stavu"
+
+msgid "vista por este programa"
+msgstr "videná týmto programom"
+
+msgid "Acompanhada há"
+msgstr "Dĺžka sledovania"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "týmto programom; špičky a priemery sa rátajú odvtedy"
+
+msgid "número {0} na lista da IANA"
+msgstr "číslo {0} v zozname IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "virtuálne: vytvorené programom"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "jeho číslo v príkazoch systému Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "Odkedy ho tento program sleduje"
+
+msgid "Desde que a interface ligou"
+msgstr "Od zapnutia rozhrania"
+
+msgid "pico de {0}"
+msgstr "špička {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Pakety pre jediný počítač"
+
+msgid "Pacotes para várias"
+msgstr "Pakety pre viaceré"
+
+msgid "difusão e multidifusão"
+msgstr "broadcast a multicast"
+
+msgid "Bytes para uma máquina só"
+msgstr "Bajty pre jediný počítač"
+
+msgid "Bytes de multidifusão"
+msgstr "Bajty multicast"
+
+msgid "Bytes de difusão"
+msgstr "Bajty broadcast"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "vymyslená systémom Windows alebo programom, nie z výroby"
+
+msgid "somadas as placas físicas"
+msgstr "súčet fyzických adaptérov"
+
+msgid "Nenhum processo"
+msgstr "Žiadny proces"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "od zapnutia merania nikto nepoužil sieť"
+
+msgid "não medida"
+msgstr "nemeria sa"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "zapína sa v Možnostiach na karte Všeobecné"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Odozvy siete a smerovača"
+
+msgid "não medidas"
+msgstr "nemerajú sa"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "zapnite v Sieťových nástrojoch (pravé tlačidlo) alebo v Možnostiach na karte Všeobecné"
+
+msgid "Respostas da rede"
+msgstr "Odozvy siete"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Kým je otvorená stránka Sieť, každých 5 sekúnd posiela testovací paket smerovaču a názvovému serveru a pýta sa smerovača, čo vie o internete."
+
+msgid "Portas redirecionadas"
+msgstr "Presmerované porty"
+
+msgid "Servidores de DNS por domínio"
+msgstr "Servery DNS podľa domény"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "pravidlo spoločnosti alebo siete VPN"
+
+msgid "Rede e Internet"
+msgstr "Sieť a internet"
+
+msgid "Nomes (DNS)"
+msgstr "Názvy (DNS)"
+
+msgid "Respostas"
+msgstr "Odozvy"
+
+msgid "Enlace"
+msgstr "Linka"
+
+msgid "Rotas"
+msgstr "Trasy"
+
+msgid "Vizinhos"
+msgstr "Susedia"
+
+msgid "Roteador"
+msgstr "Smerovač"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Šifrovaný DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Zdieľané prostriedky"
+
+msgid "VPN e discagem"
+msgstr "VPN a vytáčané pripojenie"
+
+msgid "falta o dispositivo"
+msgstr "zariadenie chýba"
+
+msgid "Pico"
+msgstr "Špička"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "prijaté {0} a odoslané {1}"
+
+msgid "reservado"
+msgstr "vyhradené"
+
+msgid "Em uso"
+msgstr "Používa sa"
+
+msgid "1 dia e {0} h"
+msgstr "1 deň a {0} h"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} dní a {1} h"
+
+msgid "Prefixo"
+msgstr "Predpona"
+
+msgid "Origem"
+msgstr "Pôvod"
+
+msgid "Quando o DHCP pede"
+msgstr "Keď o to požiada DHCP"
+
+msgid "Como o DHCP mandar"
+msgstr "Podľa pokynov DHCP"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS cez TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Šifrovaný DNS (DoH) na {0}"
+
+msgid "Servidor DHCP"
+msgstr "Server DHCP"
+
+msgid "Servidor DHCPv6"
+msgstr "Server DHCPv6"
+
+msgid "Servidor DNS"
+msgstr "Server DNS"
+
+msgid "Servidor WINS"
+msgstr "Server WINS"
+
+msgid "do Windows"
+msgstr "vytvorená systémom Windows"
+
+msgid "Procurando"
+msgstr "Hľadá sa"
+
+msgid "Confirmando"
+msgstr "Potvrdzuje sa"
+
+msgid "A confirmar"
+msgstr "Čaká na potvrdenie"
+
+msgid "Permanente"
+msgstr "Trvalé"
+
+msgid "roteador"
+msgstr "smerovač"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, staré a slabé"
+
+msgid "Exigida"
+msgstr "Vyžaduje sa"
+
+msgid "Aceita"
+msgstr "Prijíma sa"
+
+msgid "canal {0} de {1}"
+msgstr "kanál {0} v pásme {1}"
+
+msgid "Aberta"
+msgstr "Otvorená"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128-bitový AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128-bitový AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256-bitový AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256-bitový AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Odpája sa"
+
+msgid "Associando"
+msgstr "Priraďuje sa"
+
+msgid "Procurando a rede"
+msgstr "Hľadá sa sieť"
+
+msgid "Autenticando"
+msgstr "Overuje sa"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Procura"
+msgstr "Hľadanie"
+
+msgid "Cifra"
+msgstr "Šifra"
+
+msgid "Faixa"
+msgstr "Pásmo"
+
+msgid "A placa"
+msgstr "Adaptér"
+
+msgid "Resposta"
+msgstr "Odozva"
+
+msgid "Perdidas"
+msgstr "Stratené"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} z {1} požiadaviek"
+
+msgid "Conectando"
+msgstr "Pripája sa"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "prijaté: {0}, odoslané: {1}"
+
+msgid "Aceito"
+msgstr "Podporované"
+
+msgid "Suporte a SR-IOV"
+msgstr "Podpora SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "Káblový modem"
+
+msgid "Infravermelho"
+msgstr "Infračervené"
+
+msgid "Pronto"
+msgstr "Pripravený"
+
+msgid "Em roaming"
+msgstr "V roamingu"
+
+msgid "Assinante (IMSI)"
+msgstr "Účastník (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Modem a karta SIM"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "názov, ktorý používa TCP/IP a DNS"
+
+msgid "completa o nome"
+msgstr "dopĺňa názov"
+
+msgid "Nada"
+msgstr "Nič"
+
+msgid "Particular"
+msgstr "Súkromná"
+
+msgid "Ilimitada"
+msgstr "Neobmedzená"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (alias)"
+
+msgid "MX (correio)"
+msgstr "MX (pošta)"
+
+msgid "TXT (texto)"
+msgstr "TXT (text)"
+
+msgid "Restrita"
+msgstr "Obmedzené"
+
+msgid "1 = sim"
+msgstr "1 = áno"
+
+msgid "pasta"
+msgstr "priečinok"
+
+msgid "impressora"
+msgstr "tlačiareň"
+
+msgid "dispositivo"
+msgstr "zariadenie"
+
+msgid "{0} travas"
+msgstr "zámky: {0}"
+
+msgid "cifrada"
+msgstr "šifrované"
+
+msgid "assinada"
+msgstr "podpísané"
+
+msgid "Abrindo"
+msgstr "Otvára sa"
+
+msgid "Identificando-se"
+msgstr "Prihlasuje sa"
+
+msgid "Identificada"
+msgstr "Prihlásené"
+
+msgid "{0} quadros"
+msgstr "rámce: {0}"
+
+msgid "Erros"
+msgstr "Chyby"
+
+msgid "Mensagens"
+msgstr "Správy"
+
+msgid "comparar"
+msgstr "porovnanie"
+
+msgid "reservar"
+msgstr "rezervovanie"
+
+msgid "guardar a hora"
+msgstr "uloženie času"
+
+msgid "nunca"
+msgstr "nikdy"
+
+msgid "livres: {0}"
+msgstr "voľné: {0}"
+
+msgid "cotas"
+msgstr "kvóty"
+
+msgid "fornecedor"
+msgstr "poskytovateľ"
+
+msgid "alerta"
+msgstr "upozornenie"

@@ -9216,3 +9216,1845 @@ msgstr "المشتت الحراري {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "المدخل الإضافي {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "طلبات الصدى (ping)"
+
+msgid "Respostas de eco"
+msgstr "ردود الصدى"
+
+msgid "Destino inalcançável"
+msgstr "تعذر الوصول إلى الوجهة"
+
+msgid "Tempo esgotado no caminho"
+msgstr "انتهى الوقت في الطريق"
+
+msgid "Avisos de rota melhor"
+msgstr "إشعارات بمسار أفضل"
+
+msgid "Procura de vizinho"
+msgstr "البحث عن جار"
+
+msgid "Resposta de vizinho"
+msgstr "رد من جار"
+
+msgid "Anúncios de roteador"
+msgstr "إعلانات الموجّه"
+
+msgid "Mensagens com erro"
+msgstr "رسائل بها أخطاء"
+
+msgid "Endereços desta máquina"
+msgstr "عناوين هذا الجهاز"
+
+msgid "Rotas conhecidas"
+msgstr "المسارات المعروفة"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "القفزات المسموح بها للحزمة (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "ثواني انتظار الأجزاء"
+
+msgid "Conexões na tabela"
+msgstr "الاتصالات في الجدول"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "أقصر انتظار قبل إعادة المحاولة (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "أطول انتظار قبل إعادة المحاولة (ms)"
+
+msgid "da própria máquina"
+msgstr "من هذا الجهاز نفسه"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "تلقائي: لم يرد أي خادم DHCP"
+
+msgid "privado, só vale na rede local"
+msgstr "خاص، صالح على الشبكة المحلية فقط"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "من مزود الخدمة، مشترك بين العملاء (CGNAT)"
+
+msgid "multidifusão"
+msgstr "البث المتعدد"
+
+msgid "público"
+msgstr "عام"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "خاص بالارتباط، صالح بين الجيران فقط"
+
+msgid "público, por túnel Teredo"
+msgstr "عام، عبر نفق Teredo"
+
+msgid "público, por túnel 6to4"
+msgstr "عام، عبر نفق 6to4"
+
+msgid "Fixo, digitado à mão"
+msgstr "ثابت، مكتوب يدويًا"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "الموجّه، بنهاية عشوائية (مؤقت، للخصوصية)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "الموجّه (تكوين تلقائي)"
+
+msgid "Automático (APIPA)"
+msgstr "تلقائي (APIPA)"
+
+msgid "Inválido"
+msgstr "غير صالح"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "مكرر: جهاز آخر يستخدم العنوان نفسه"
+
+msgid "Em fim de uso"
+msgstr "في طريقه إلى الانتهاء"
+
+msgid "sem prazo"
+msgstr "بلا مدة محددة"
+
+msgid "Máscara"
+msgstr "القناع"
+
+msgid "cabem {0} máquinas"
+msgstr "يتسع لعدد {0} من الأجهزة"
+
+msgid "Endereço de difusão"
+msgstr "عنوان البث العام"
+
+msgid "fala com todas de uma vez"
+msgstr "يخاطبها كلها دفعة واحدة"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "عدد البتات الخاصة بالشبكة؛ والباقي للجهاز"
+
+msgid "Válido por"
+msgstr "صالح لمدة"
+
+msgid "Preferido por"
+msgstr "مفضل لمدة"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "بعد ذلك تستخدم الاتصالات الجديدة عنوانًا آخر"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "يحسبها Windows من السرعة"
+
+msgid "fixada à mão"
+msgstr "محددة يدويًا"
+
+msgid "Métrica"
+msgstr "القياس المتري"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · عند اتصال محولين، تكون الأولوية للأقل"
+
+msgid "Maior pacote (MTU)"
+msgstr "أكبر حزمة (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "تمرير حزم الأجهزة الأخرى"
+
+msgid "funciona como um roteador"
+msgstr "يعمل كموجّه"
+
+msgid "Rota padrão ignorada"
+msgstr "تجاهل المسار الافتراضي"
+
+msgid "Procura de roteador"
+msgstr "البحث عن الموجّه"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "العناوين من DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "ما يعلنه الموجّه"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "بيانات أخرى من DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "فحوص العنوان المكرر"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "الأسئلة المطروحة قبل استخدام عنوان"
+
+msgid "Vizinho lembrado por"
+msgstr "تذكّر الجار لمدة"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "بعد ذلك يُؤكَّد العنوان الفعلي من جديد"
+
+msgid "Endereço obtido em"
+msgstr "تاريخ الحصول على العنوان"
+
+msgid "Renova a partir de"
+msgstr "يُجدَّد ابتداءً من"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "يسأل خادم DHCP نفسه"
+
+msgid "Procura outro servidor a partir de"
+msgstr "يبحث عن خادم آخر ابتداءً من"
+
+msgid "Endereço vence em"
+msgstr "تنتهي صلاحية العنوان في"
+
+msgid "Fixos, digitados à mão"
+msgstr "ثابتة، مكتوبة يدويًا"
+
+msgid "Origem dos servidores"
+msgstr "مصدر الخوادم"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "تسجيل اسم هذا الجهاز في DNS"
+
+msgid "em redes com domínio"
+msgstr "على الشبكات ذات المجال"
+
+msgid "Domínio digitado à mão"
+msgstr "مجال مكتوب يدويًا"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "مجال من DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "الطريقة القديمة للعثور على الأجهزة بالاسم"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "به يأتي العنوان من خادم على الشبكة"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "معرّف DHCPv6 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "طريق الخروج إلى الشبكات الأخرى"
+
+msgid "Sufixo desta conexão"
+msgstr "لاحقة هذا الاتصال"
+
+msgid "completa os nomes curtos"
+msgstr "تكمل الأسماء القصيرة"
+
+msgid "Sufixo de pesquisa"
+msgstr "لاحقة البحث"
+
+msgid "nomes do Windows antigo"
+msgstr "أسماء Windows القديم"
+
+msgid "Ajustes do IPv4"
+msgstr "إعدادات IPv4"
+
+msgid "Ajustes do IPv6"
+msgstr "إعدادات IPv6"
+
+msgid "Grupos de multidifusão"
+msgstr "مجموعات البث المتعدد"
+
+msgid "todas as máquinas da rede"
+msgstr "كل الأجهزة على الشبكة"
+
+msgid "todos os roteadores"
+msgstr "كل الموجّهات"
+
+msgid "inscrição nos grupos"
+msgstr "الانضمام إلى المجموعات"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "أسماء على الشبكة المحلية (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "أسماء على الشبكة المحلية (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "اكتشاف الأجهزة (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "ساعة دقيقة (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "البحث عن الجيران"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "محدد يدويًا أو من DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "من إشعار الموجّه (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "مباشر، دون المرور بموجّه"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "المسار الافتراضي: كل ما ليس له مسار آخر"
+
+msgid "uma máquina só"
+msgstr "جهاز واحد فقط"
+
+msgid "rede inteira"
+msgstr "شبكة كاملة"
+
+msgid "métrica {0}"
+msgstr "القياس المتري {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "محفوظ، لم يُستخدم مؤخرًا"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "عنوان فعلي مختلق (للخصوصية أو لجهاز ظاهري)"
+
+msgid "O que este driver não informa"
+msgstr "ما لا يبلغ عنه برنامج التشغيل هذا"
+
+msgid "Só no envio"
+msgstr "عند الإرسال فقط"
+
+msgid "Só no recebimento"
+msgstr "عند الاستلام فقط"
+
+msgid "No envio e no recebimento"
+msgstr "عند الإرسال والاستلام"
+
+msgid "desligado nas configurações do driver"
+msgstr "موقوف في إعدادات برنامج التشغيل"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "يمنعه عامل تصفية شبكة مثبت"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "يمنعه برنامج تشغيل قديم في المسار"
+
+msgid "o computador encaminha pacotes"
+msgstr "الكمبيوتر يمرر الحزم"
+
+msgid "desligado no Windows inteiro"
+msgstr "موقوف في Windows كله"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "دعم اللوحة الأم مفقود (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "برنامج التشغيل الخاص به مفقود"
+
+msgid "Faltam recursos no barramento"
+msgstr "موارد الناقل غير كافية"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "حماية الذاكرة مفقودة (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "مساحة العناوين غير كافية"
+
+msgid "O Windows não permite"
+msgstr "لا يسمح به Windows"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "قد يوقفه Windows لتوفير الطاقة"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "يوقظ الكمبيوتر بحزمة خاصة"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "يوقظ الكمبيوتر بالحزم المتوقعة"
+
+msgid "Descansa quando não há tráfego"
+msgstr "يستريح عند عدم وجود حركة بيانات"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "يسكن عند غياب الكبل أو الشبكة"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "يرد على الجيران أثناء سكون الكمبيوتر"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "يرد على جيران IPv6 أثناء سكون الكمبيوتر"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "يبدّل مفاتيح Wi-Fi أثناء سكون الكمبيوتر"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "يجمع حزم البث العام قبل الإشعار"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "العمل الذي ينجزه عن المعالج"
+
+msgid "Soma de verificação do IPv4"
+msgstr "المجموع الاختباري لـ IPv4"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "المجموع الاختباري لـ TCP عبر IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "المجموع الاختباري لـ TCP عبر IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "المجموع الاختباري لـ UDP عبر IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "المجموع الاختباري لـ UDP عبر IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "تقسيم الإرسالات الكبيرة عبر IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "تقسيم الإرسالات الكبيرة عبر IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "تقسيم الإرسالات الكبيرة، الإصدار 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "دمج الحزم المستلمة عبر IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "دمج الحزم المستلمة عبر IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "التوزيع على المراكز (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "يُوزَّع الاستلام على مراكز المعالج"
+
+msgid "Filas de recebimento"
+msgstr "قوائم انتظار الاستلام"
+
+msgid "Núcleos que pode usar"
+msgstr "المراكز التي يمكنه استخدامها"
+
+msgid "Primeiro núcleo"
+msgstr "المركز الأول"
+
+msgid "Último núcleo"
+msgstr "المركز الأخير"
+
+msgid "Como escolhe os núcleos"
+msgstr "كيف يختار المراكز"
+
+msgid "O mais próximo"
+msgstr "الأقرب"
+
+msgid "O mais próximo, fixo"
+msgstr "الأقرب، ثابت"
+
+msgid "Por nó de memória"
+msgstr "حسب عقدة الذاكرة"
+
+msgid "Por nó de memória, fixo"
+msgstr "حسب عقدة الذاكرة، ثابت"
+
+msgid "Os menos possíveis"
+msgstr "أقل عدد ممكن"
+
+msgid "Interrupções próprias"
+msgstr "مقاطعات خاصة"
+
+msgid "Máquinas virtuais"
+msgstr "الأجهزة الظاهرية"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "قوائم انتظار لكل جهاز ظاهري (VMQ)"
+
+msgid "Quantas filas"
+msgstr "عدد قوائم الانتظار"
+
+msgid "Aceita qualquer VLAN"
+msgstr "يقبل أي شبكة VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "محول مشترك بين الأجهزة (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "الأجزاء التي يمكن تقسيمه إليها"
+
+msgid "Partes em uso"
+msgstr "الأجزاء المستخدمة"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "الوصول المباشر إلى الذاكرة (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "ينسخ بين أجهزة الكمبيوتر دون المرور بالمعالج"
+
+msgid "Máximo de conexões"
+msgstr "الحد الأقصى للاتصالات"
+
+msgid "Linha telefônica"
+msgstr "خط هاتف"
+
+msgid "Rede elétrica"
+msgstr "خط الكهرباء"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "راديو قصير المدى (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "كبل شبكة (802.3)"
+
+msgid "Meio físico"
+msgstr "الوسيط الفعلي"
+
+msgid "Versão do NDIS do driver"
+msgstr "إصدار NDIS لبرنامج التشغيل"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "واجهة شبكة Windows التي كُتب من أجلها"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "شبكة ظاهرية داخل الكبل نفسه"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "الاتجاهان في الوقت نفسه"
+
+msgid "Tem conector"
+msgstr "له موصل"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "مخفي في اتصالات الشبكة"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "يستلم كل حركة البيانات في الكبل"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "الوضع المختلط: برنامج ما يتنصت على الشبكة"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "مخصص للتخزين (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "الاتصال باللوحة الأم"
+
+msgid "A maior conexão que ela aceita"
+msgstr "أسرع اتصال يقبله"
+
+msgid "Conexão USB"
+msgstr "اتصال USB"
+
+msgid "o estado de energia do dispositivo"
+msgstr "حالة طاقة الجهاز"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (بالاعتماد على 4G)"
+
+msgid "Modem desligado"
+msgstr "المودم متوقف"
+
+msgid "Sem chip"
+msgstr "لا توجد بطاقة SIM"
+
+msgid "Chip com defeito"
+msgstr "بطاقة SIM معطلة"
+
+msgid "Chip sem linha ativada"
+msgstr "بطاقة SIM بلا خط مفعّل"
+
+msgid "pede o PIN do chip"
+msgstr "يطلب رمز PIN لبطاقة SIM"
+
+msgid "Modem bloqueado"
+msgstr "المودم مقفل"
+
+msgid "preso a uma operadora"
+msgstr "مقيد بشركة اتصالات واحدة"
+
+msgid "Sem perfil no eSIM"
+msgstr "لا يوجد ملف تعريف في eSIM"
+
+msgid "Fora da rede"
+msgstr "غير مسجل في الشبكة"
+
+msgid "Na rede da operadora"
+msgstr "على شبكة شركة الاتصالات"
+
+msgid "Na rede de uma parceira"
+msgstr "على شبكة شركة شريكة"
+
+msgid "Recusado pela operadora"
+msgstr "رفضته شركة الاتصالات"
+
+msgid "menos de 0,2 %"
+msgstr "أقل من 0.2 %"
+
+msgid "mais de 12,8 %"
+msgstr "أكثر من 12.8 %"
+
+msgid "Operadora do chip"
+msgstr "شركة اتصالات بطاقة SIM"
+
+msgid "Operadora em uso"
+msgstr "شركة الاتصالات المستخدمة"
+
+msgid "Tecnologia em uso"
+msgstr "التقنية المستخدمة"
+
+msgid "Tecnologias da rede"
+msgstr "تقنيات الشبكة"
+
+msgid "Aviso da operadora"
+msgstr "رسالة شركة الاتصالات"
+
+msgid "Erro ao entrar na rede"
+msgstr "خطأ في الانضمام إلى الشبكة"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "خطأ في الانضمام إلى شبكة البيانات"
+
+msgid "Erros no sinal"
+msgstr "أخطاء الإشارة"
+
+msgid "Conexão de dados"
+msgstr "اتصال البيانات"
+
+msgid "Rádio no Windows"
+msgstr "الراديو في Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "زر الشبكة الخلوية ووضع الطيران"
+
+msgid "Rádio na chave do aparelho"
+msgstr "الراديو في مفتاح الجهاز"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "المفتاح أو الزر في الكمبيوتر المحمول"
+
+msgid "Fabricante do modem"
+msgstr "الشركة المصنعة للمودم"
+
+msgid "Modelo do modem"
+msgstr "طراز المودم"
+
+msgid "Programa interno do modem"
+msgstr "البرنامج الثابت للمودم"
+
+msgid "Tecnologias do modem"
+msgstr "تقنيات المودم"
+
+msgid "Número do modem (IMEI)"
+msgstr "رقم المودم (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "يعرّف الجهاز: لا تنشره"
+
+msgid "Número do chip (ICCID)"
+msgstr "رقم بطاقة SIM (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "يعرّف بطاقة SIM: لا تنشره"
+
+msgid "identifica a linha: não o publique"
+msgstr "يعرّف الخط: لا تنشره"
+
+msgid "Telefone da linha"
+msgstr "رقم هاتف الخط"
+
+msgid "Sem resposta"
+msgstr "لا رد"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "لم يرد قط: بعض الأجهزة تتجاهل السؤال"
+
+msgid "Mais rápida e mais lenta"
+msgstr "الأسرع والأبطأ"
+
+msgid "Variação"
+msgstr "التفاوت"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "ما يفسد المكالمات والألعاب"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "منفذ مفتوح {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "يتحدث مع البرامج (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "متوقف في الموجّه، أو غير متوفر فيه"
+
+msgid "Número do modelo"
+msgstr "رقم الطراز"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "يمكن لبرامج الشبكة فتح منافذ في الموجّه"
+
+msgid "Endereço na Internet"
+msgstr "العنوان على الإنترنت"
+
+msgid "Conexão com o provedor"
+msgstr "الاتصال بمزود الخدمة"
+
+msgid "Conectado há"
+msgstr "متصل منذ"
+
+msgid "Tipo do acesso"
+msgstr "نوع الوصول"
+
+msgid "Cabo do provedor"
+msgstr "كبل من مزود الخدمة"
+
+msgid "Velocidade para receber"
+msgstr "سرعة الاستلام"
+
+msgid "a que o roteador informa"
+msgstr "السرعة التي يبلغ عنها الموجّه"
+
+msgid "Velocidade para enviar"
+msgstr "سرعة الإرسال"
+
+msgid "Recebido pelo roteador"
+msgstr "ما استلمه الموجّه"
+
+msgid "Enviado pelo roteador"
+msgstr "ما أرسله الموجّه"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "من كل الأجهزة على الشبكة؛ كثير منها يبدأ من الصفر كل 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "جدول المنافذ يعمل منذ"
+
+msgid "Nome na rede"
+msgstr "الاسم على الشبكة"
+
+msgid "Domínio do DNS"
+msgstr "مجال DNS"
+
+msgid "Difusão"
+msgstr "البث العام"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "يسأل خادم WINS"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "البث العام ثم خادم WINS"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "خادم WINS ثم البث العام"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "البحث عن الأسماء القديمة (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "تمرير الحزم بين المحولات"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "عند تشغيله، يعمل الكمبيوتر كموجّه"
+
+msgid "Repassa perguntas do WINS"
+msgstr "تمرير أسئلة WINS"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "الاسم لـ Windows القديم (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "حتى 15 حرفًا"
+
+msgid "Grupo de trabalho"
+msgstr "مجموعة العمل"
+
+msgid "Domínio do Windows"
+msgstr "مجال Windows"
+
+msgid "o computador é administrado por ele"
+msgstr "هو الذي يدير الكمبيوتر"
+
+msgid "Descrição na rede"
+msgstr "الوصف على الشبكة"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "ما يراه الآخرون بجانب الاسم"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "النهايات المجربة مع الأسماء القصيرة"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "قائمة محددة يدويًا أو من الشركة"
+
+msgid "Rede local, com roteador"
+msgstr "شبكة محلية، مع موجّه"
+
+msgid "Só os vizinhos"
+msgstr "الجيران فقط"
+
+msgid "Ligada, sem tráfego"
+msgstr "متصل، بلا حركة بيانات"
+
+msgid "Pública"
+msgstr "عامة"
+
+msgid "Do domínio"
+msgstr "مجال"
+
+msgid "Limitada, com franquia"
+msgstr "محدودة، بحصة بيانات"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "محدودة، بالدفع حسب الاستخدام"
+
+msgid "passou da franquia"
+msgstr "تجاوزت الحصة"
+
+msgid "rede congestionada"
+msgstr "الشبكة مزدحمة"
+
+msgid "em roaming"
+msgstr "في وضع التجوال"
+
+msgid "perto do fim da franquia"
+msgstr "قرب نهاية الحصة"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "صفحة تسجيل دخول تعيق الاتصال: افتح المتصفح"
+
+msgid "por um proxy"
+msgstr "عبر وكيل"
+
+msgid "este computador fica escondido dos outros"
+msgstr "يبقى هذا الكمبيوتر مخفيًا عن الآخرين"
+
+msgid "os outros podem ver este computador"
+msgstr "يمكن للآخرين رؤية هذا الكمبيوتر"
+
+msgid "Tipo da rede"
+msgstr "نوع الشبكة"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "جدار حماية Windows على هذه الشبكة"
+
+msgid "Alcance em IPv4"
+msgstr "مدى الوصول عبر IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "مدى الوصول عبر IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "نعم، دون التعريف بنفسه"
+
+msgid "Sim, identificado"
+msgstr "نعم، مع التعريف بنفسه"
+
+msgid "Rede de um domínio"
+msgstr "شبكة مجال"
+
+msgid "Conectada desde"
+msgstr "متصلة منذ"
+
+msgid "Conhecida desde"
+msgstr "معروفة منذ"
+
+msgid "Franquia de dados"
+msgstr "حصة البيانات"
+
+msgid "Gasto da franquia"
+msgstr "المستهلك من الحصة"
+
+msgid "Tamanho da franquia"
+msgstr "حجم الحصة"
+
+msgid "A franquia recomeça em"
+msgstr "تتجدد الحصة في"
+
+msgid "pela melhor das conexões"
+msgstr "عبر أفضل الاتصالات"
+
+msgid "conhecida desde {0}"
+msgstr "معروفة منذ {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "هذه لديها الإنترنت الذي تستخدمه الأخرى"
+
+msgid "esta recebe a Internet de outra"
+msgstr "هذه تحصل على الإنترنت من أخرى"
+
+msgid "Internet repartida com outros"
+msgstr "إنترنت مشترك مع الآخرين"
+
+msgid "Usa um servidor proxy"
+msgstr "يستخدم خادم وكيل"
+
+msgid "a escolha de quem usa este computador"
+msgstr "اختيار من يستخدم هذا الكمبيوتر"
+
+msgid "guardado, sem uso"
+msgstr "محفوظ، غير مستخدم"
+
+msgid "Endereços que vão direto"
+msgstr "العناوين التي تمر مباشرة"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "البرنامج النصي للتكوين (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "يعثر على وكيل الشبكة بنفسه"
+
+msgid "vale para os serviços do Windows"
+msgstr "ينطبق على خدمات Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "لخدمات Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "يشير إلى هذا الجهاز: محظور عمليًا"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (خادم الأسماء)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (مالك المنطقة)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (اسم عنوان)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (خدمة)"
+
+msgid "registro do tipo {0}"
+msgstr "سجل من النوع {0}"
+
+msgid "Não existe"
+msgstr "غير موجود"
+
+msgid "Sem resposta desse tipo"
+msgstr "لا رد من هذا النوع"
+
+msgid "vale por mais {0}"
+msgstr "صالح لمدة {0} أخرى"
+
+msgid "Nomes guardados"
+msgstr "الأسماء المحفوظة"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "خدمة عميل DNS متوقفة"
+
+msgid "Nomes fixados"
+msgstr "الأسماء الثابتة"
+
+msgid "o arquivo só tem comentários"
+msgstr "لا يحتوي الملف إلا على تعليقات"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "أسماء Windows القديم (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "يُستخدم دائمًا إذا كان الخادم يدعمه"
+
+msgid "servidor que o Windows conhece"
+msgstr "خادم يعرفه Windows"
+
+msgid "Muito restrita"
+msgstr "مقيدة للغاية"
+
+msgid "Janela de recebimento que cresce"
+msgstr "نافذة استلام تكبر"
+
+msgid "A mesma, pela empresa"
+msgstr "نفسها، محددة من الشركة"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "تصغير النافذة إذا لم تتحمل الشبكة"
+
+msgid "Controle de congestionamento"
+msgstr "التحكم في الازدحام"
+
+msgid "O padrão do Windows"
+msgstr "الافتراضي في Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "إشعار الازدحام (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "الوقت في كل حزمة"
+
+msgid "Se o outro lado pedir"
+msgstr "إذا طلب الطرف الآخر"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "الحزم في البداية، دون انتظار رد"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "الانتظار قبل إعادة المحاولة، في البداية"
+
+msgid "Menor espera antes de repetir"
+msgstr "أقصر انتظار قبل إعادة المحاولة"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "محاولات فتح اتصال"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "يتحمل التأخير المتغير دون SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "الانتظار قبل تأكيد الاستلام"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "عدد الحزم لكل تأكيد"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "يستأنف ببطء بعد التوقف"
+
+msgid "Proteção contra falta de memória"
+msgstr "الحماية من نقص الذاكرة"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "أول منفذ للاتصالات من هنا"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "عدد المنافذ للاتصالات من هنا"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "توزيع الاستلام على المراكز (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "دمج الحزم المستلمة (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "السماح للمحول بإنجاز جزء من العمل"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "تسليم الاتصال كله إلى المحول"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "الوصول المباشر بين شبكات مختلفة"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "الثواني حتى تحرير منفذ مغلق"
+
+msgid "Última porta para conexões daqui"
+msgstr "آخر منفذ للاتصالات من هنا"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "الوقت حتى فحص اتصال خامل"
+
+msgid "em milissegundos"
+msgstr "بالمللي ثانية"
+
+msgid "Repetições antes de desistir"
+msgstr "المحاولات قبل الاستسلام"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "اكتشاف أكبر حزمة للمسار"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "نوافذ كبيرة ووقت في الحزم"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "التأكيد الانتقائي (SACK)"
+
+msgid "Mudado no registro"
+msgstr "تم تغييره في السجل"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "أجزاء IPv6 المتوقفة"
+
+msgid "todo ele"
+msgstr "كله"
+
+msgid "Modelo {0}"
+msgstr "القالب {0}"
+
+msgid "fala direto com o Windows"
+msgstr "يخاطب Windows مباشرة"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "برنامج في منتصف الطريق: تمر عبره حركة بيانات البرامج الأخرى"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS وملف hosts"
+
+msgid "Domínio e rede local"
+msgstr "المجال والشبكة المحلية"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "الأسماء بين الجيران (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "من ينقل حركة بيانات البرامج"
+
+msgid "Quem responde pelos nomes"
+msgstr "من يجيب عن الأسماء"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "مجلد، مخفي: من إنشاء Windows أو عن قصد"
+
+msgid "comunicação entre programas"
+msgstr "الاتصال بين البرامج"
+
+msgid "em uso por {0}"
+msgstr "يستخدمه {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "منذ {0}، خامل منذ {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} من الملفات المفتوحة"
+
+msgid "O que este computador oferece"
+msgstr "ما يقدمه هذا الكمبيوتر"
+
+msgid "Quem está ligado aqui"
+msgstr "من المتصل هنا"
+
+msgid "Arquivos abertos daqui"
+msgstr "الملفات المفتوحة من هنا"
+
+msgid "Unidades de rede"
+msgstr "محركات أقراص الشبكة"
+
+msgid "Servidores em uso"
+msgstr "الخوادم المستخدمة"
+
+msgid "Banda larga (PPPoE)"
+msgstr "النطاق العريض (PPPoE)"
+
+msgid "Conectada há"
+msgstr "متصل منذ"
+
+msgid "Compressão"
+msgstr "الضغط"
+
+msgid "{0} % no envio"
+msgstr "{0} % عند الإرسال"
+
+msgid "de todos os usuários"
+msgstr "لكل المستخدمين"
+
+msgid "só deste usuário"
+msgstr "لهذا المستخدم فقط"
+
+msgid "Conexões guardadas"
+msgstr "الاتصالات المحفوظة"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "شبكات VPN ذات البرامج الخاصة بها تظهر كمحولات"
+
+msgid "Endereço IP repetido na rede"
+msgstr "عنوان IP مكرر على الشبكة"
+
+msgid "Portas esgotadas"
+msgstr "نفاد المنافذ"
+
+msgid "Nenhuma vez"
+msgstr "لم يحدث قط"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "لم يتم الحصول على عنوان من DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "عنوان مرفوض أو مفقود في DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "أسماء بلا رد من DNS"
+
+msgid "Nome de computador repetido na rede"
+msgstr "اسم كمبيوتر مكرر على الشبكة"
+
+msgid "Quedas do Wi-Fi"
+msgstr "انقطاعات Wi-Fi"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "اتصالات Wi-Fi الفاشلة"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "رفض كلمة مرور Wi-Fi أو أمانه"
+
+msgid "Redes conectadas"
+msgstr "شبكات تم الاتصال بها"
+
+msgid "Redes desconectadas"
+msgstr "شبكات انقطع الاتصال بها"
+
+msgid "Nas últimas 24 horas"
+msgstr "خلال آخر 24 ساعة"
+
+msgid "Nos últimos 7 dias"
+msgstr "خلال آخر 7 أيام"
+
+msgid "Nos últimos 30 dias"
+msgstr "خلال آخر 30 يومًا"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "مدة الاتصال خلال 30 يومًا"
+
+msgid "{0}, por dia"
+msgstr "{0}، لكل يوم"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}، لكل برنامج خلال 30 يومًا"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 وWPA3، بكلمة مرور"
+
+msgid "WPA3, com senha"
+msgstr "WPA3، بكلمة مرور"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA وWPA2، بكلمة مرور"
+
+msgid "WPA2, com senha"
+msgstr "WPA2، بكلمة مرور"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "مفتوحة ولكن مشفرة (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 للمؤسسات"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 للمؤسسات"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP، يُكسر خلال دقائق"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "لا شيء: يمكن لأي شخص الدخول والتنصت"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "الشركة المصنعة لنقطة الوصول"
+
+msgid "Modelo do ponto de acesso"
+msgstr "طراز نقطة الوصول"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "رقم طراز نقطة الوصول"
+
+msgid "Nome do ponto de acesso"
+msgstr "اسم نقطة الوصول"
+
+msgid "nome escondido"
+msgstr "اسم مخفي"
+
+msgid "{0} MHz de largura"
+msgstr "بعرض {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP بمفتاح مشترك"
+
+msgid "WPA de empresa"
+msgstr "WPA للمؤسسات"
+
+msgid "WPA com senha"
+msgstr "WPA بكلمة مرور"
+
+msgid "WPA sem chave"
+msgstr "WPA بلا مفتاح"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 بكلمة مرور"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 للمؤسسات، 192 بت"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 بكلمة مرور (SAE)"
+
+msgid "Não está pronta"
+msgstr "غير جاهزة"
+
+msgid "Rede entre aparelhos"
+msgstr "شبكة بين الأجهزة"
+
+msgid "Modo da conexão"
+msgstr "وضع الاتصال"
+
+msgid "Perfil salvo"
+msgstr "ملف تعريف محفوظ"
+
+msgid "Perfil temporário"
+msgstr "ملف تعريف مؤقت"
+
+msgid "Procura sem proteção"
+msgstr "بحث بلا حماية"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "نقطة الوصول (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "أحد الأسماء الإضافية للجهاز نفسه"
+
+msgid "Qualidade do sinal"
+msgstr "جودة الإشارة"
+
+msgid "Autenticação"
+msgstr "المصادقة"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "بمستخدم وخادم (802.1X)"
+
+msgid "Força do sinal"
+msgstr "قوة الإشارة"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "القيمة -50 ممتازة؛ وتحت -75 تبدأ بالتعثر"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz في المركز"
+
+msgid "Outras redes no mesmo canal"
+msgstr "شبكات أخرى على القناة نفسها"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "تتقاسم وقت البث مع هذه الشبكة"
+
+msgid "Largura do canal"
+msgstr "عرض القناة"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "تدفقات نقطة الوصول"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "الهوائيات التي تستخدمها في الوقت نفسه"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "السرعة القصوى لنقطة الوصول"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "السرعة التي تعلنها؛ قد يكون للمحول هوائيات أقل"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "الأجهزة على نقطة الوصول هذه"
+
+msgid "o que ele anuncia"
+msgstr "ما تعلنه"
+
+msgid "Ocupação do canal"
+msgstr "انشغال القناة"
+
+msgid "medida pelo ponto de acesso"
+msgstr "كما تقيسه نقطة الوصول"
+
+msgid "Proteção dos quadros de controle"
+msgstr "حماية إطارات التحكم"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "تمنع الغرباء من قطع الاتصال"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "مساعدات التبديل بين نقاط الوصول"
+
+msgid "País anunciado"
+msgstr "البلد المعلن"
+
+msgid "define os canais e a potência permitidos"
+msgstr "يحدد القنوات والقدرة المسموح بها"
+
+msgid "Intervalo dos anúncios"
+msgstr "الفاصل الزمني للإعلانات"
+
+msgid "Falhas ao combinar a chave"
+msgstr "حالات فشل الاتفاق على المفتاح"
+
+msgid "senha errada ou sinal ruim"
+msgstr "كلمة مرور خاطئة أو إشارة ضعيفة"
+
+msgid "Quadros enviados"
+msgstr "الإطارات المرسلة"
+
+msgid "Quadros recebidos"
+msgstr "الإطارات المستلمة"
+
+msgid "Quadros que não se decifraram"
+msgstr "إطارات تعذر فك تشفيرها"
+
+msgid "Envios repetidos"
+msgstr "إرسالات معادة"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "لم يؤكد الطرف الآخر من المرة الأولى"
+
+msgid "Envios repetidos várias vezes"
+msgstr "إرسالات أعيدت عدة مرات"
+
+msgid "Envios que falharam"
+msgstr "إرسالات فاشلة"
+
+msgid "nem repetindo"
+msgstr "حتى مع الإعادة"
+
+msgid "Confirmações que não chegaram"
+msgstr "تأكيدات لم تصل"
+
+msgid "Quadros recebidos em dobro"
+msgstr "إطارات مستلمة مرتين"
+
+msgid "Quadros recebidos com defeito"
+msgstr "إطارات مستلمة تالفة"
+
+msgid "interferência ou sinal fraco"
+msgstr "تداخل أو إشارة ضعيفة"
+
+msgid "imposta pela empresa"
+msgstr "مفروض من الشركة"
+
+msgid "Padrões que a placa entende"
+msgstr "المعايير التي يفهمها المحول"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "زر Wi-Fi ووضع الطيران"
+
+msgid "O Windows escolhe a rede"
+msgstr "يختار Windows الشبكة"
+
+msgid "Procura redes em segundo plano"
+msgstr "البحث عن الشبكات في الخلفية"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "قد يسبب توقفات قصيرة في الألعاب والمكالمات"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "يقبل إطارات التحكم المحمية"
+
+msgid "Qualidade da transmissão"
+msgstr "جودة الإرسال"
+
+msgid "Redes por perto"
+msgstr "الشبكات القريبة"
+
+msgid "Ponto de acesso deste computador"
+msgstr "نقطة الوصول الخاصة بهذا الكمبيوتر"
+
+msgid "Aparelhos ligados a ele"
+msgstr "الأجهزة المتصلة بها"
+
+msgid "Endereços"
+msgstr "العناوين"
+
+msgid "Uso de dados"
+msgstr "استخدام البيانات"
+
+msgid "Itens da conexão"
+msgstr "عناصر الاتصال"
+
+msgid "Redes salvas"
+msgstr "الشبكات المحفوظة"
+
+msgid "Redes conhecidas"
+msgstr "الشبكات المعروفة"
+
+msgid "Nomes guardados (DNS)"
+msgstr "الأسماء المحفوظة (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "ملف hosts"
+
+msgid "Ajustes do TCP"
+msgstr "إعدادات TCP"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "مكتبة الشبكة (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "حالات الفشل المسجلة"
+
+msgid "Este computador"
+msgstr "هذا الكمبيوتر"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "قياس استجابات الشبكة والموجّه"
+
+msgid "Por cima dela"
+msgstr "فوقها"
+
+msgid "interfaces que usam esta"
+msgstr "الواجهات التي تستخدم هذه"
+
+msgid "Por baixo dela"
+msgstr "تحتها"
+
+msgid "interfaces que esta usa"
+msgstr "الواجهات التي تستخدمها هذه"
+
+msgid "{0} no envio"
+msgstr "{0} عند الإرسال"
+
+msgid "em teste"
+msgstr "قيد الاختبار"
+
+msgid "dormente, esperando um evento"
+msgstr "كامنة، بانتظار حدث"
+
+msgid "a interface de baixo está parada"
+msgstr "الواجهة السفلية متوقفة"
+
+msgid "Uso do enlace"
+msgstr "استخدام الارتباط"
+
+msgid "o sentido que está mais cheio"
+msgstr "الاتجاه الأكثر انشغالاً"
+
+msgid "Fila de saída"
+msgstr "قائمة انتظار الإخراج"
+
+msgid "esperando a vez de sair"
+msgstr "بانتظار دورها في الخروج"
+
+msgid "Última mudança de estado"
+msgstr "آخر تغيير للحالة"
+
+msgid "vista por este programa"
+msgstr "كما رآه هذا البرنامج"
+
+msgid "Acompanhada há"
+msgstr "قيد المتابعة منذ"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "من هذا البرنامج؛ ومن حينها تُحسب القمم والمتوسطات"
+
+msgid "número {0} na lista da IANA"
+msgstr "الرقم {0} في قائمة IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "ظاهرية: من إنشاء برنامج"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "رقمها في أوامر Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "منذ أن بدأ هذا البرنامج متابعتها"
+
+msgid "Desde que a interface ligou"
+msgstr "منذ تشغيل الواجهة"
+
+msgid "pico de {0}"
+msgstr "الذروة {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "حزم لجهاز واحد"
+
+msgid "Pacotes para várias"
+msgstr "حزم لعدة أجهزة"
+
+msgid "difusão e multidifusão"
+msgstr "البث العام والبث المتعدد"
+
+msgid "Bytes para uma máquina só"
+msgstr "بايتات لجهاز واحد"
+
+msgid "Bytes de multidifusão"
+msgstr "بايتات البث المتعدد"
+
+msgid "Bytes de difusão"
+msgstr "بايتات البث العام"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "اختلقه Windows أو برنامج، وليس من المصنع"
+
+msgid "somadas as placas físicas"
+msgstr "مجموع المحولات الفعلية"
+
+msgid "Nenhum processo"
+msgstr "لا توجد عمليات"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "لم يستخدم أحد الشبكة منذ تشغيل القياس"
+
+msgid "não medida"
+msgstr "غير مقاسة"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "شغّله من الخيارات، علامة تبويب عام"
+
+msgid "Respostas da rede e do roteador"
+msgstr "استجابات الشبكة والموجّه"
+
+msgid "não medidas"
+msgstr "غير مقاسة"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "شغّلها من أدوات الشبكة (زر الماوس الأيمن) أو من الخيارات، علامة تبويب عام"
+
+msgid "Respostas da rede"
+msgstr "استجابات الشبكة"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "عندما تكون صفحة الشبكة مفتوحة، يرسل حزمة اختبار إلى الموجّه وخادم الأسماء كل 5 ثوانٍ ويسأل الموجّه عما يعرفه عن الإنترنت."
+
+msgid "Portas redirecionadas"
+msgstr "المنافذ المعاد توجيهها"
+
+msgid "Servidores de DNS por domínio"
+msgstr "خوادم DNS حسب المجال"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "قاعدة من الشركة أو من VPN"
+
+msgid "Rede e Internet"
+msgstr "الشبكة والإنترنت"
+
+msgid "Nomes (DNS)"
+msgstr "الأسماء (DNS)"
+
+msgid "Respostas"
+msgstr "الاستجابات"
+
+msgid "Enlace"
+msgstr "الارتباط"
+
+msgid "Rotas"
+msgstr "المسارات"
+
+msgid "Vizinhos"
+msgstr "الجيران"
+
+msgid "Roteador"
+msgstr "الموجّه"
+
+msgid "DNS cifrado (DoH)"
+msgstr "DNS المشفر (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "المشاركات"
+
+msgid "VPN e discagem"
+msgstr "VPN والطلب الهاتفي"
+
+msgid "falta o dispositivo"
+msgstr "الجهاز غير موجود"
+
+msgid "Pico"
+msgstr "الذروة"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "استلم {0} وأرسل {1}"
+
+msgid "reservado"
+msgstr "محجوز"
+
+msgid "Em uso"
+msgstr "قيد الاستخدام"
+
+msgid "1 dia e {0} h"
+msgstr "يوم واحد و{0} h"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} من الأيام و{1} h"
+
+msgid "Prefixo"
+msgstr "البادئة"
+
+msgid "Origem"
+msgstr "المصدر"
+
+msgid "Quando o DHCP pede"
+msgstr "عندما يطلبه DHCP"
+
+msgid "Como o DHCP mandar"
+msgstr "كما يحدد DHCP"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS عبر TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "DNS المشفر (DoH) على {0}"
+
+msgid "Servidor DHCP"
+msgstr "خادم DHCP"
+
+msgid "Servidor DHCPv6"
+msgstr "خادم DHCPv6"
+
+msgid "Servidor DNS"
+msgstr "خادم DNS"
+
+msgid "Servidor WINS"
+msgstr "خادم WINS"
+
+msgid "do Windows"
+msgstr "أنشأه Windows"
+
+msgid "Procurando"
+msgstr "جارٍ البحث"
+
+msgid "Confirmando"
+msgstr "جارٍ التأكيد"
+
+msgid "A confirmar"
+msgstr "بانتظار التأكيد"
+
+msgid "Permanente"
+msgstr "دائم"
+
+msgid "roteador"
+msgstr "موجّه"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA، قديم وضعيف"
+
+msgid "Exigida"
+msgstr "مطلوبة"
+
+msgid "Aceita"
+msgstr "مقبولة"
+
+msgid "canal {0} de {1}"
+msgstr "القناة {0} على {1}"
+
+msgid "Aberta"
+msgstr "مفتوحة"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "AES بطول 128 بت (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "AES بطول 128 بت (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "AES بطول 256 بت (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "AES بطول 256 بت (GCMP)"
+
+msgid "Desconectando"
+msgstr "جارٍ قطع الاتصال"
+
+msgid "Associando"
+msgstr "جارٍ الاقتران"
+
+msgid "Procurando a rede"
+msgstr "جارٍ البحث عن الشبكة"
+
+msgid "Autenticando"
+msgstr "جارٍ المصادقة"
+
+msgid "Perfil"
+msgstr "ملف التعريف"
+
+msgid "Procura"
+msgstr "بحث"
+
+msgid "Cifra"
+msgstr "التشفير"
+
+msgid "Faixa"
+msgstr "النطاق"
+
+msgid "A placa"
+msgstr "المحول"
+
+msgid "Resposta"
+msgstr "الاستجابة"
+
+msgid "Perdidas"
+msgstr "المفقودة"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} من {1} من الطلبات"
+
+msgid "Conectando"
+msgstr "جارٍ الاتصال"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} مستلمة و{1} مرسلة"
+
+msgid "Aceito"
+msgstr "مدعوم"
+
+msgid "Suporte a SR-IOV"
+msgstr "دعم SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "مودم الكبل"
+
+msgid "Infravermelho"
+msgstr "الأشعة تحت الحمراء"
+
+msgid "Pronto"
+msgstr "جاهز"
+
+msgid "Em roaming"
+msgstr "في وضع التجوال"
+
+msgid "Assinante (IMSI)"
+msgstr "المشترك (IMSI)"
+
+msgid "Modem e chip"
+msgstr "المودم وبطاقة SIM"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "الاسم الذي يستخدمه TCP/IP وDNS"
+
+msgid "completa o nome"
+msgstr "يكمل الاسم"
+
+msgid "Nada"
+msgstr "لا شيء"
+
+msgid "Particular"
+msgstr "خاصة"
+
+msgid "Ilimitada"
+msgstr "غير محدودة"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (اسم مستعار)"
+
+msgid "MX (correio)"
+msgstr "MX (البريد)"
+
+msgid "TXT (texto)"
+msgstr "TXT (نص)"
+
+msgid "Restrita"
+msgstr "مقيدة"
+
+msgid "1 = sim"
+msgstr "1 = نعم"
+
+msgid "pasta"
+msgstr "مجلد"
+
+msgid "impressora"
+msgstr "طابعة"
+
+msgid "dispositivo"
+msgstr "جهاز"
+
+msgid "{0} travas"
+msgstr "الأقفال: {0}"
+
+msgid "cifrada"
+msgstr "مشفر"
+
+msgid "assinada"
+msgstr "موقّع"
+
+msgid "Abrindo"
+msgstr "جارٍ الفتح"
+
+msgid "Identificando-se"
+msgstr "جارٍ تسجيل الدخول"
+
+msgid "Identificada"
+msgstr "تم تسجيل الدخول"
+
+msgid "{0} quadros"
+msgstr "الإطارات: {0}"
+
+msgid "Erros"
+msgstr "الأخطاء"
+
+msgid "Mensagens"
+msgstr "الرسائل"
+
+msgid "comparar"
+msgstr "مقارنة"
+
+msgid "reservar"
+msgstr "حجز"
+
+msgid "guardar a hora"
+msgstr "حفظ الوقت"
+
+msgid "nunca"
+msgstr "أبدًا"
+
+msgid "livres: {0}"
+msgstr "الفارغة: {0}"
+
+msgid "cotas"
+msgstr "الحصص"
+
+msgid "fornecedor"
+msgstr "الموفر"
+
+msgid "alerta"
+msgstr "تحذير"

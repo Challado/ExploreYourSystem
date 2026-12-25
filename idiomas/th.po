@@ -9216,3 +9216,1845 @@ msgstr "ฮีตซิงก์ {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "อินพุตเสริม {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "คำขอเอคโค (ping)"
+
+msgid "Respostas de eco"
+msgstr "การตอบกลับเอคโค"
+
+msgid "Destino inalcançável"
+msgstr "ไปไม่ถึงปลายทาง"
+
+msgid "Tempo esgotado no caminho"
+msgstr "หมดเวลาระหว่างทาง"
+
+msgid "Avisos de rota melhor"
+msgstr "การแจ้งเส้นทางที่ดีกว่า"
+
+msgid "Procura de vizinho"
+msgstr "การค้นหาเพื่อนบ้าน"
+
+msgid "Resposta de vizinho"
+msgstr "การตอบกลับของเพื่อนบ้าน"
+
+msgid "Anúncios de roteador"
+msgstr "ประกาศของเราเตอร์"
+
+msgid "Mensagens com erro"
+msgstr "ข้อความที่มีข้อผิดพลาด"
+
+msgid "Endereços desta máquina"
+msgstr "ที่อยู่ของเครื่องนี้"
+
+msgid "Rotas conhecidas"
+msgstr "เส้นทางที่รู้จัก"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "จำนวนฮอปที่แพ็กเก็ตผ่านได้ (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "วินาทีที่รอส่วนย่อย"
+
+msgid "Conexões na tabela"
+msgstr "การเชื่อมต่อในตาราง"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "เวลารอสั้นที่สุดก่อนส่งซ้ำ (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "เวลารอนานที่สุดก่อนส่งซ้ำ (ms)"
+
+msgid "da própria máquina"
+msgstr "ของเครื่องนี้เอง"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "อัตโนมัติ: ไม่มีเซิร์ฟเวอร์ DHCP ตอบ"
+
+msgid "privado, só vale na rede local"
+msgstr "ส่วนตัว ใช้ได้เฉพาะในเครือข่ายท้องถิ่น"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "จากผู้ให้บริการ ใช้ร่วมกันระหว่างลูกค้า (CGNAT)"
+
+msgid "multidifusão"
+msgstr "มัลติแคสต์"
+
+msgid "público"
+msgstr "สาธารณะ"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "เฉพาะลิงก์ ใช้ได้เฉพาะระหว่างเพื่อนบ้าน"
+
+msgid "público, por túnel Teredo"
+msgstr "สาธารณะ ผ่านอุโมงค์ Teredo"
+
+msgid "público, por túnel 6to4"
+msgstr "สาธารณะ ผ่านอุโมงค์ 6to4"
+
+msgid "Fixo, digitado à mão"
+msgstr "คงที่ พิมพ์เอง"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "เราเตอร์ ส่วนท้ายสุ่ม (ชั่วคราว เพื่อความเป็นส่วนตัว)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "เราเตอร์ (กำหนดค่าอัตโนมัติ)"
+
+msgid "Automático (APIPA)"
+msgstr "อัตโนมัติ (APIPA)"
+
+msgid "Inválido"
+msgstr "ไม่ถูกต้อง"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "ซ้ำ: เครื่องอื่นใช้ที่อยู่เดียวกัน"
+
+msgid "Em fim de uso"
+msgstr "กำลังจะเลิกใช้"
+
+msgid "sem prazo"
+msgstr "ไม่มีกำหนดเวลา"
+
+msgid "Máscara"
+msgstr "มาสก์"
+
+msgid "cabem {0} máquinas"
+msgstr "รองรับได้ {0} เครื่อง"
+
+msgid "Endereço de difusão"
+msgstr "ที่อยู่บรอดแคสต์"
+
+msgid "fala com todas de uma vez"
+msgstr "ส่งถึงทุกเครื่องพร้อมกัน"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "จำนวนบิตที่เป็นของเครือข่าย ที่เหลือเป็นของเครื่อง"
+
+msgid "Válido por"
+msgstr "ใช้ได้อีก"
+
+msgid "Preferido por"
+msgstr "เป็นตัวเลือกหลักอีก"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "หลังจากนั้นการเชื่อมต่อใหม่จะใช้ที่อยู่อื่น"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "Windows คำนวณตามความเร็ว"
+
+msgid "fixada à mão"
+msgstr "กำหนดเอง"
+
+msgid "Métrica"
+msgstr "เมตริก"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · เมื่อต่อสองอะแดปเตอร์ ค่าที่ต่ำกว่าจะถูกใช้"
+
+msgid "Maior pacote (MTU)"
+msgstr "แพ็กเก็ตใหญ่ที่สุด (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "ส่งต่อแพ็กเก็ตของเครื่องอื่น"
+
+msgid "funciona como um roteador"
+msgstr "ทำงานเป็นเราเตอร์"
+
+msgid "Rota padrão ignorada"
+msgstr "ไม่ใช้เส้นทางเริ่มต้น"
+
+msgid "Procura de roteador"
+msgstr "การค้นหาเราเตอร์"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "ที่อยู่จาก DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "สิ่งที่เราเตอร์ประกาศ"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "ข้อมูลอื่นจาก DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "การตรวจที่อยู่ซ้ำ"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "จำนวนครั้งที่ถามก่อนใช้ที่อยู่"
+
+msgid "Vizinho lembrado por"
+msgstr "จำเพื่อนบ้านไว้นาน"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "หลังจากนั้นจะยืนยันที่อยู่กายภาพอีกครั้ง"
+
+msgid "Endereço obtido em"
+msgstr "ได้รับที่อยู่เมื่อ"
+
+msgid "Renova a partir de"
+msgstr "ต่ออายุตั้งแต่"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ขอจากเซิร์ฟเวอร์ DHCP เดิม"
+
+msgid "Procura outro servidor a partir de"
+msgstr "หาเซิร์ฟเวอร์อื่นตั้งแต่"
+
+msgid "Endereço vence em"
+msgstr "ที่อยู่หมดอายุเมื่อ"
+
+msgid "Fixos, digitados à mão"
+msgstr "คงที่ พิมพ์เอง"
+
+msgid "Origem dos servidores"
+msgstr "ที่มาของเซิร์ฟเวอร์"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "ลงทะเบียนชื่อเครื่องนี้ใน DNS"
+
+msgid "em redes com domínio"
+msgstr "ในเครือข่ายที่มีโดเมน"
+
+msgid "Domínio digitado à mão"
+msgstr "โดเมนที่พิมพ์เอง"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "โดเมนที่ได้จาก DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "วิธีเก่าในการหาเครื่องด้วยชื่อ"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "เมื่อใช้ ที่อยู่จะมาจากเซิร์ฟเวอร์ในเครือข่าย"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "ตัวระบุ DHCPv6 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "ทางออกไปยังเครือข่ายอื่น"
+
+msgid "Sufixo desta conexão"
+msgstr "ส่วนต่อท้ายของการเชื่อมต่อนี้"
+
+msgid "completa os nomes curtos"
+msgstr "เติมชื่อสั้นให้สมบูรณ์"
+
+msgid "Sufixo de pesquisa"
+msgstr "ส่วนต่อท้ายสำหรับค้นหา"
+
+msgid "nomes do Windows antigo"
+msgstr "ชื่อแบบ Windows รุ่นเก่า"
+
+msgid "Ajustes do IPv4"
+msgstr "การตั้งค่า IPv4"
+
+msgid "Ajustes do IPv6"
+msgstr "การตั้งค่า IPv6"
+
+msgid "Grupos de multidifusão"
+msgstr "กลุ่มมัลติแคสต์"
+
+msgid "todas as máquinas da rede"
+msgstr "ทุกเครื่องในเครือข่าย"
+
+msgid "todos os roteadores"
+msgstr "เราเตอร์ทั้งหมด"
+
+msgid "inscrição nos grupos"
+msgstr "การเข้าร่วมกลุ่ม"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "ชื่อในเครือข่ายท้องถิ่น (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "ชื่อในเครือข่ายท้องถิ่น (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "การค้นหาอุปกรณ์ (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "นาฬิกาความแม่นยำสูง (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "การค้นหาเพื่อนบ้าน"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "กำหนดเองหรือโดย DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "จากการแจ้งของเราเตอร์ (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "โดยตรง ไม่ผ่านเราเตอร์"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "เส้นทางเริ่มต้น: ทุกอย่างที่ไม่มีเส้นทางอื่น"
+
+msgid "uma máquina só"
+msgstr "เครื่องเดียว"
+
+msgid "rede inteira"
+msgstr "ทั้งเครือข่าย"
+
+msgid "métrica {0}"
+msgstr "เมตริก {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "จำไว้ ไม่ได้ใช้เมื่อเร็ว ๆ นี้"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "ที่อยู่กายภาพที่สร้างขึ้น (ความเป็นส่วนตัวหรือเครื่องเสมือน)"
+
+msgid "O que este driver não informa"
+msgstr "สิ่งที่โปรแกรมควบคุมนี้ไม่ได้รายงาน"
+
+msgid "Só no envio"
+msgstr "เฉพาะขณะส่ง"
+
+msgid "Só no recebimento"
+msgstr "เฉพาะขณะรับ"
+
+msgid "No envio e no recebimento"
+msgstr "ขณะส่งและขณะรับ"
+
+msgid "desligado nas configurações do driver"
+msgstr "ปิดอยู่ในการตั้งค่าโปรแกรมควบคุม"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "ตัวกรองเครือข่ายที่ติดตั้งไว้ไม่ยอม"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "โปรแกรมควบคุมเก่าในเส้นทางไม่ยอม"
+
+msgid "o computador encaminha pacotes"
+msgstr "คอมพิวเตอร์ส่งต่อแพ็กเก็ต"
+
+msgid "desligado no Windows inteiro"
+msgstr "ปิดอยู่ทั้ง Windows"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "เมนบอร์ดไม่รองรับ (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "ขาดโปรแกรมควบคุมเฉพาะ"
+
+msgid "Faltam recursos no barramento"
+msgstr "ทรัพยากรบนบัสไม่พอ"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "ขาดการป้องกันหน่วยความจำ (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "พื้นที่ที่อยู่ไม่พอ"
+
+msgid "O Windows não permite"
+msgstr "Windows ไม่อนุญาต"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows ปิดได้เพื่อประหยัดพลังงาน"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "ปลุกคอมพิวเตอร์ด้วยแพ็กเก็ตพิเศษ"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "ปลุกคอมพิวเตอร์ด้วยแพ็กเก็ตที่คาดไว้"
+
+msgid "Descansa quando não há tráfego"
+msgstr "พักเมื่อไม่มีทราฟฟิก"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "หลับเมื่อไม่มีสายหรือเครือข่าย"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "ตอบเพื่อนบ้านขณะคอมพิวเตอร์หลับ"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "ตอบเพื่อนบ้าน IPv6 ขณะคอมพิวเตอร์หลับ"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "เปลี่ยนคีย์ Wi-Fi ขณะคอมพิวเตอร์หลับ"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "รวมแพ็กเก็ตบรอดแคสต์ก่อนแจ้ง"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "งานที่ทำแทนตัวประมวลผล"
+
+msgid "Soma de verificação do IPv4"
+msgstr "ผลรวมตรวจสอบของ IPv4"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "ผลรวมตรวจสอบของ TCP บน IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "ผลรวมตรวจสอบของ TCP บน IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "ผลรวมตรวจสอบของ UDP บน IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "ผลรวมตรวจสอบของ UDP บน IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "แบ่งการส่งขนาดใหญ่บน IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "แบ่งการส่งขนาดใหญ่บน IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "แบ่งการส่งขนาดใหญ่ เวอร์ชัน 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "รวมแพ็กเก็ตที่รับบน IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "รวมแพ็กเก็ตที่รับบน IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "กระจายไปยังคอร์ต่าง ๆ (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "การรับถูกแบ่งให้คอร์ของตัวประมวลผล"
+
+msgid "Filas de recebimento"
+msgstr "คิวรับ"
+
+msgid "Núcleos que pode usar"
+msgstr "คอร์ที่ใช้ได้"
+
+msgid "Primeiro núcleo"
+msgstr "คอร์แรก"
+
+msgid "Último núcleo"
+msgstr "คอร์สุดท้าย"
+
+msgid "Como escolhe os núcleos"
+msgstr "วิธีเลือกคอร์"
+
+msgid "O mais próximo"
+msgstr "ที่ใกล้ที่สุด"
+
+msgid "O mais próximo, fixo"
+msgstr "ที่ใกล้ที่สุด คงที่"
+
+msgid "Por nó de memória"
+msgstr "ตามโหนดหน่วยความจำ"
+
+msgid "Por nó de memória, fixo"
+msgstr "ตามโหนดหน่วยความจำ คงที่"
+
+msgid "Os menos possíveis"
+msgstr "น้อยที่สุดเท่าที่ทำได้"
+
+msgid "Interrupções próprias"
+msgstr "การขัดจังหวะของตัวเอง"
+
+msgid "Máquinas virtuais"
+msgstr "เครื่องเสมือน"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "คิวต่อเครื่องเสมือน (VMQ)"
+
+msgid "Quantas filas"
+msgstr "จำนวนคิว"
+
+msgid "Aceita qualquer VLAN"
+msgstr "รับ VLAN ใดก็ได้"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "อะแดปเตอร์ที่แบ่งใช้ระหว่างเครื่อง (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "จำนวนส่วนที่แบ่งได้"
+
+msgid "Partes em uso"
+msgstr "ส่วนที่ใช้อยู่"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "การเข้าถึงหน่วยความจำโดยตรง (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "คัดลอกระหว่างคอมพิวเตอร์โดยไม่ผ่านตัวประมวลผล"
+
+msgid "Máximo de conexões"
+msgstr "จำนวนการเชื่อมต่อสูงสุด"
+
+msgid "Linha telefônica"
+msgstr "สายโทรศัพท์"
+
+msgid "Rede elétrica"
+msgstr "สายไฟฟ้า"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "วิทยุระยะใกล้ (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "สายเครือข่าย (802.3)"
+
+msgid "Meio físico"
+msgstr "สื่อทางกายภาพ"
+
+msgid "Versão do NDIS do driver"
+msgstr "เวอร์ชัน NDIS ของโปรแกรมควบคุม"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "อินเทอร์เฟซเครือข่ายของ Windows ที่เขียนขึ้นมารองรับ"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "เครือข่ายเสมือนภายในสายเดียวกัน"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "สองทิศทางพร้อมกัน"
+
+msgid "Tem conector"
+msgstr "มีขั้วต่อ"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "ซ่อนอยู่ในการเชื่อมต่อเครือข่าย"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "รับทราฟฟิกทั้งหมดในสาย"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "โหมด promiscuous: มีโปรแกรมกำลังดักฟังเครือข่าย"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "ทำมาสำหรับที่เก็บข้อมูล (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "การเชื่อมต่อกับเมนบอร์ด"
+
+msgid "A maior conexão que ela aceita"
+msgstr "การเชื่อมต่อเร็วที่สุดที่รับได้"
+
+msgid "Conexão USB"
+msgstr "การเชื่อมต่อ USB"
+
+msgid "o estado de energia do dispositivo"
+msgstr "สถานะพลังงานของอุปกรณ์"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (อาศัย 4G)"
+
+msgid "Modem desligado"
+msgstr "โมเด็มปิดอยู่"
+
+msgid "Sem chip"
+msgstr "ไม่มีซิมการ์ด"
+
+msgid "Chip com defeito"
+msgstr "ซิมการ์ดเสีย"
+
+msgid "Chip sem linha ativada"
+msgstr "ซิมการ์ดที่ยังไม่เปิดเบอร์"
+
+msgid "pede o PIN do chip"
+msgstr "ถาม PIN ของซิมการ์ด"
+
+msgid "Modem bloqueado"
+msgstr "โมเด็มถูกล็อก"
+
+msgid "preso a uma operadora"
+msgstr "ล็อกไว้กับผู้ให้บริการรายเดียว"
+
+msgid "Sem perfil no eSIM"
+msgstr "ไม่มีโปรไฟล์ใน eSIM"
+
+msgid "Fora da rede"
+msgstr "อยู่นอกเครือข่าย"
+
+msgid "Na rede da operadora"
+msgstr "อยู่ในเครือข่ายของผู้ให้บริการ"
+
+msgid "Na rede de uma parceira"
+msgstr "อยู่ในเครือข่ายของพันธมิตร"
+
+msgid "Recusado pela operadora"
+msgstr "ผู้ให้บริการปฏิเสธ"
+
+msgid "menos de 0,2 %"
+msgstr "น้อยกว่า 0.2 %"
+
+msgid "mais de 12,8 %"
+msgstr "มากกว่า 12.8 %"
+
+msgid "Operadora do chip"
+msgstr "ผู้ให้บริการของซิมการ์ด"
+
+msgid "Operadora em uso"
+msgstr "ผู้ให้บริการที่ใช้อยู่"
+
+msgid "Tecnologia em uso"
+msgstr "เทคโนโลยีที่ใช้อยู่"
+
+msgid "Tecnologias da rede"
+msgstr "เทคโนโลยีของเครือข่าย"
+
+msgid "Aviso da operadora"
+msgstr "ข้อความจากผู้ให้บริการ"
+
+msgid "Erro ao entrar na rede"
+msgstr "ข้อผิดพลาดในการเข้าร่วมเครือข่าย"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "ข้อผิดพลาดในการเข้าร่วมเครือข่ายข้อมูล"
+
+msgid "Erros no sinal"
+msgstr "ข้อผิดพลาดของสัญญาณ"
+
+msgid "Conexão de dados"
+msgstr "การเชื่อมต่อข้อมูล"
+
+msgid "Rádio no Windows"
+msgstr "วิทยุใน Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "ปุ่มเครือข่ายมือถือและโหมดเครื่องบิน"
+
+msgid "Rádio na chave do aparelho"
+msgstr "วิทยุที่สวิตช์ของเครื่อง"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "สวิตช์หรือปุ่มบนโน้ตบุ๊ก"
+
+msgid "Fabricante do modem"
+msgstr "ผู้ผลิตโมเด็ม"
+
+msgid "Modelo do modem"
+msgstr "รุ่นของโมเด็ม"
+
+msgid "Programa interno do modem"
+msgstr "เฟิร์มแวร์ของโมเด็ม"
+
+msgid "Tecnologias do modem"
+msgstr "เทคโนโลยีของโมเด็ม"
+
+msgid "Número do modem (IMEI)"
+msgstr "หมายเลขโมเด็ม (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "ระบุตัวอุปกรณ์: อย่าเผยแพร่"
+
+msgid "Número do chip (ICCID)"
+msgstr "หมายเลขซิมการ์ด (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "ระบุตัวซิมการ์ด: อย่าเผยแพร่"
+
+msgid "identifica a linha: não o publique"
+msgstr "ระบุตัวเลขหมาย: อย่าเผยแพร่"
+
+msgid "Telefone da linha"
+msgstr "หมายเลขโทรศัพท์"
+
+msgid "Sem resposta"
+msgstr "ไม่มีการตอบ"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "ไม่เคยตอบ: อุปกรณ์บางอย่างไม่สนใจคำถามนี้"
+
+msgid "Mais rápida e mais lenta"
+msgstr "เร็วที่สุดและช้าที่สุด"
+
+msgid "Variação"
+msgstr "ความแปรผัน"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "สิ่งที่รบกวนการโทรและเกม"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "พอร์ตเปิด {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "คุยกับโปรแกรม (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "ปิดอยู่ที่เราเตอร์ หรือเราเตอร์ไม่มี"
+
+msgid "Número do modelo"
+msgstr "หมายเลขรุ่น"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "โปรแกรมในเครือข่ายเปิดพอร์ตที่เราเตอร์ได้"
+
+msgid "Endereço na Internet"
+msgstr "ที่อยู่บนอินเทอร์เน็ต"
+
+msgid "Conexão com o provedor"
+msgstr "การเชื่อมต่อกับผู้ให้บริการ"
+
+msgid "Conectado há"
+msgstr "เชื่อมต่อมานาน"
+
+msgid "Tipo do acesso"
+msgstr "ประเภทการเข้าถึง"
+
+msgid "Cabo do provedor"
+msgstr "สายจากผู้ให้บริการ"
+
+msgid "Velocidade para receber"
+msgstr "ความเร็วในการรับ"
+
+msgid "a que o roteador informa"
+msgstr "ค่าที่เราเตอร์รายงาน"
+
+msgid "Velocidade para enviar"
+msgstr "ความเร็วในการส่ง"
+
+msgid "Recebido pelo roteador"
+msgstr "เราเตอร์รับแล้ว"
+
+msgid "Enviado pelo roteador"
+msgstr "เราเตอร์ส่งแล้ว"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "จากทุกอุปกรณ์ในเครือข่าย หลายรุ่นเริ่มนับศูนย์ใหม่ทุก 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "ตารางพอร์ตทำงานมานาน"
+
+msgid "Nome na rede"
+msgstr "ชื่อในเครือข่าย"
+
+msgid "Domínio do DNS"
+msgstr "โดเมน DNS"
+
+msgid "Difusão"
+msgstr "บรอดแคสต์"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "ถามเซิร์ฟเวอร์ WINS"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "บรอดแคสต์ แล้วจึงเซิร์ฟเวอร์ WINS"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "เซิร์ฟเวอร์ WINS แล้วจึงบรอดแคสต์"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "การค้นหาชื่อแบบเก่า (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "ส่งต่อแพ็กเก็ตระหว่างอะแดปเตอร์"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "เมื่อเปิดไว้ จะทำงานเป็นเราเตอร์"
+
+msgid "Repassa perguntas do WINS"
+msgstr "ส่งต่อคำถาม WINS"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "ชื่อสำหรับ Windows รุ่นเก่า (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "ไม่เกิน 15 ตัวอักษร"
+
+msgid "Grupo de trabalho"
+msgstr "เวิร์กกรุ๊ป"
+
+msgid "Domínio do Windows"
+msgstr "โดเมน Windows"
+
+msgid "o computador é administrado por ele"
+msgstr "คอมพิวเตอร์ถูกดูแลโดยโดเมนนี้"
+
+msgid "Descrição na rede"
+msgstr "คำอธิบายในเครือข่าย"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "สิ่งที่ผู้อื่นเห็นข้างชื่อ"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "ส่วนท้ายที่ลองกับชื่อสั้น"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "รายการที่กำหนดเองหรือโดยบริษัท"
+
+msgid "Rede local, com roteador"
+msgstr "เครือข่ายท้องถิ่น มีเราเตอร์"
+
+msgid "Só os vizinhos"
+msgstr "เฉพาะเพื่อนบ้าน"
+
+msgid "Ligada, sem tráfego"
+msgstr "เชื่อมต่อแล้ว ไม่มีทราฟฟิก"
+
+msgid "Pública"
+msgstr "สาธารณะ"
+
+msgid "Do domínio"
+msgstr "โดเมน"
+
+msgid "Limitada, com franquia"
+msgstr "จำกัด มีโควตาข้อมูล"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "จำกัด จ่ายตามการใช้งาน"
+
+msgid "passou da franquia"
+msgstr "เกินโควตาแล้ว"
+
+msgid "rede congestionada"
+msgstr "เครือข่ายหนาแน่น"
+
+msgid "em roaming"
+msgstr "กำลังโรมมิ่ง"
+
+msgid "perto do fim da franquia"
+msgstr "โควตาใกล้หมด"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "หน้าลงชื่อเข้าใช้กั้นการเชื่อมต่ออยู่: เปิดเบราว์เซอร์"
+
+msgid "por um proxy"
+msgstr "ผ่านพร็อกซี"
+
+msgid "este computador fica escondido dos outros"
+msgstr "คอมพิวเตอร์นี้ซ่อนจากเครื่องอื่น"
+
+msgid "os outros podem ver este computador"
+msgstr "เครื่องอื่นมองเห็นคอมพิวเตอร์นี้ได้"
+
+msgid "Tipo da rede"
+msgstr "ประเภทเครือข่าย"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "ไฟร์วอลล์ Windows ในเครือข่ายนี้"
+
+msgid "Alcance em IPv4"
+msgstr "ระดับการเชื่อมต่อผ่าน IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "ระดับการเชื่อมต่อผ่าน IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "ใช่ โดยไม่ระบุตัวตน"
+
+msgid "Sim, identificado"
+msgstr "ใช่ ระบุตัวตนแล้ว"
+
+msgid "Rede de um domínio"
+msgstr "เครือข่ายของโดเมน"
+
+msgid "Conectada desde"
+msgstr "เชื่อมต่อตั้งแต่"
+
+msgid "Conhecida desde"
+msgstr "รู้จักตั้งแต่"
+
+msgid "Franquia de dados"
+msgstr "โควตาข้อมูล"
+
+msgid "Gasto da franquia"
+msgstr "โควตาที่ใช้ไป"
+
+msgid "Tamanho da franquia"
+msgstr "ขนาดโควตา"
+
+msgid "A franquia recomeça em"
+msgstr "โควตาเริ่มใหม่เมื่อ"
+
+msgid "pela melhor das conexões"
+msgstr "ผ่านการเชื่อมต่อที่ดีที่สุด"
+
+msgid "conhecida desde {0}"
+msgstr "รู้จักตั้งแต่ {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "การเชื่อมต่อนี้มีอินเทอร์เน็ตที่ตัวอื่นใช้"
+
+msgid "esta recebe a Internet de outra"
+msgstr "การเชื่อมต่อนี้รับอินเทอร์เน็ตจากตัวอื่น"
+
+msgid "Internet repartida com outros"
+msgstr "แชร์อินเทอร์เน็ตกับเครื่องอื่น"
+
+msgid "Usa um servidor proxy"
+msgstr "ใช้พร็อกซีเซิร์ฟเวอร์"
+
+msgid "a escolha de quem usa este computador"
+msgstr "ตามที่ผู้ใช้คอมพิวเตอร์นี้เลือก"
+
+msgid "guardado, sem uso"
+msgstr "บันทึกไว้ ไม่ได้ใช้"
+
+msgid "Endereços que vão direto"
+msgstr "ที่อยู่ที่ไปโดยตรง"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "สคริปต์กำหนดค่า (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "หาพร็อกซีของเครือข่ายเอง"
+
+msgid "vale para os serviços do Windows"
+msgstr "ใช้กับบริการของ Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "สำหรับบริการของ Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "ชี้มาที่เครื่องนี้: ในทางปฏิบัติคือถูกบล็อก"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (เซิร์ฟเวอร์ชื่อ)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (เจ้าของโซน)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (ชื่อของที่อยู่)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (บริการ)"
+
+msgid "registro do tipo {0}"
+msgstr "ระเบียนชนิด {0}"
+
+msgid "Não existe"
+msgstr "ไม่มีอยู่"
+
+msgid "Sem resposta desse tipo"
+msgstr "ไม่มีคำตอบชนิดนี้"
+
+msgid "vale por mais {0}"
+msgstr "ใช้ได้อีก {0}"
+
+msgid "Nomes guardados"
+msgstr "ชื่อที่จำไว้"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "บริการ DNS Client หยุดอยู่"
+
+msgid "Nomes fixados"
+msgstr "ชื่อที่กำหนดตายตัว"
+
+msgid "o arquivo só tem comentários"
+msgstr "ไฟล์มีแต่ความคิดเห็น"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "ชื่อของ Windows รุ่นเก่า (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "ใช้เสมอเมื่อเซิร์ฟเวอร์รองรับ"
+
+msgid "servidor que o Windows conhece"
+msgstr "เซิร์ฟเวอร์ที่ Windows รู้จัก"
+
+msgid "Muito restrita"
+msgstr "จำกัดมาก"
+
+msgid "Janela de recebimento que cresce"
+msgstr "หน้าต่างรับที่ขยายได้"
+
+msgid "A mesma, pela empresa"
+msgstr "เหมือนกัน กำหนดโดยบริษัท"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "ลดหน้าต่างหากเครือข่ายรับไม่ไหว"
+
+msgid "Controle de congestionamento"
+msgstr "การควบคุมความแออัด"
+
+msgid "O padrão do Windows"
+msgstr "ค่าเริ่มต้นของ Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "การแจ้งความแออัด (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "เวลาในทุกแพ็กเก็ต"
+
+msgid "Se o outro lado pedir"
+msgstr "หากอีกฝั่งขอ"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "แพ็กเก็ตช่วงแรกที่ส่งโดยไม่รอคำตอบ"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "เวลารอก่อนส่งซ้ำในช่วงแรก"
+
+msgid "Menor espera antes de repetir"
+msgstr "เวลารอสั้นที่สุดก่อนส่งซ้ำ"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "จำนวนครั้งที่พยายามเปิดการเชื่อมต่อ"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "ทนความหน่วงที่แปรผันโดยไม่มี SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "เวลารอก่อนยืนยันการรับ"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "ยืนยันทุกกี่แพ็กเก็ต"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "เริ่มใหม่อย่างช้า ๆ หลังหยุดพัก"
+
+msgid "Proteção contra falta de memória"
+msgstr "การป้องกันหน่วยความจำไม่พอ"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "พอร์ตแรกสำหรับการเชื่อมต่อจากที่นี่"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "จำนวนพอร์ตสำหรับการเชื่อมต่อจากที่นี่"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "กระจายการรับไปยังคอร์ต่าง ๆ (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "รวมแพ็กเก็ตที่รับ (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "ให้อะแดปเตอร์ทำงานบางส่วน"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "มอบการเชื่อมต่อทั้งหมดให้อะแดปเตอร์"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "การเข้าถึงโดยตรงระหว่างเครือข่ายต่างกัน"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "วินาทีก่อนคืนพอร์ตที่ปิดแล้ว"
+
+msgid "Última porta para conexões daqui"
+msgstr "พอร์ตสุดท้ายสำหรับการเชื่อมต่อจากที่นี่"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "เวลาก่อนตรวจการเชื่อมต่อที่ว่างอยู่"
+
+msgid "em milissegundos"
+msgstr "เป็นมิลลิวินาที"
+
+msgid "Repetições antes de desistir"
+msgstr "จำนวนครั้งที่ส่งซ้ำก่อนเลิก"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "หาแพ็กเก็ตใหญ่ที่สุดของเส้นทาง"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "หน้าต่างขนาดใหญ่และเวลาในแพ็กเก็ต"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "การยืนยันแบบเลือก (SACK)"
+
+msgid "Mudado no registro"
+msgstr "เปลี่ยนไว้ในรีจิสทรี"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "ส่วนของ IPv6 ที่ปิดอยู่"
+
+msgid "todo ele"
+msgstr "ทั้งหมด"
+
+msgid "Modelo {0}"
+msgstr "เทมเพลต {0}"
+
+msgid "fala direto com o Windows"
+msgstr "คุยกับ Windows โดยตรง"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "โปรแกรมที่อยู่ระหว่างทาง: ทราฟฟิกของตัวอื่นผ่านโปรแกรมนี้"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS และไฟล์ hosts"
+
+msgid "Domínio e rede local"
+msgstr "โดเมนและเครือข่ายท้องถิ่น"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "ชื่อระหว่างเพื่อนบ้าน (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "ตัวที่นำส่งทราฟฟิกของโปรแกรม"
+
+msgid "Quem responde pelos nomes"
+msgstr "ตัวที่ตอบเรื่องชื่อ"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "โฟลเดอร์ ซ่อนอยู่: Windows สร้างหรือตั้งใจซ่อน"
+
+msgid "comunicação entre programas"
+msgstr "การสื่อสารระหว่างโปรแกรม"
+
+msgid "em uso por {0}"
+msgstr "ใช้โดย {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "นาน {0}, ว่างมา {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "เปิดอยู่ {0} ไฟล์"
+
+msgid "O que este computador oferece"
+msgstr "สิ่งที่คอมพิวเตอร์นี้แชร์"
+
+msgid "Quem está ligado aqui"
+msgstr "ผู้ที่เชื่อมต่อมาที่นี่"
+
+msgid "Arquivos abertos daqui"
+msgstr "ไฟล์ที่เปิดจากที่นี่"
+
+msgid "Unidades de rede"
+msgstr "ไดรฟ์เครือข่าย"
+
+msgid "Servidores em uso"
+msgstr "เซิร์ฟเวอร์ที่ใช้อยู่"
+
+msgid "Banda larga (PPPoE)"
+msgstr "บรอดแบนด์ (PPPoE)"
+
+msgid "Conectada há"
+msgstr "เชื่อมต่อมานาน"
+
+msgid "Compressão"
+msgstr "การบีบอัด"
+
+msgid "{0} % no envio"
+msgstr "{0} % ขณะส่ง"
+
+msgid "de todos os usuários"
+msgstr "สำหรับผู้ใช้ทุกคน"
+
+msgid "só deste usuário"
+msgstr "เฉพาะผู้ใช้นี้"
+
+msgid "Conexões guardadas"
+msgstr "การเชื่อมต่อที่บันทึกไว้"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPN ที่มีโปรแกรมของตัวเองจะแสดงเป็นอะแดปเตอร์"
+
+msgid "Endereço IP repetido na rede"
+msgstr "ที่อยู่ IP ซ้ำในเครือข่าย"
+
+msgid "Portas esgotadas"
+msgstr "พอร์ตถูกใช้หมด"
+
+msgid "Nenhuma vez"
+msgstr "ไม่เคย"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "ไม่ได้รับที่อยู่จาก DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "ที่อยู่ถูกปฏิเสธหรือหลุดจาก DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "ชื่อที่ DNS ไม่ตอบ"
+
+msgid "Nome de computador repetido na rede"
+msgstr "ชื่อคอมพิวเตอร์ซ้ำในเครือข่าย"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi หลุด"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "การเชื่อมต่อ Wi-Fi ที่ล้มเหลว"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "รหัสผ่านหรือความปลอดภัย Wi-Fi ถูกปฏิเสธ"
+
+msgid "Redes conectadas"
+msgstr "เครือข่ายที่เชื่อมต่อ"
+
+msgid "Redes desconectadas"
+msgstr "เครือข่ายที่ตัดการเชื่อมต่อ"
+
+msgid "Nas últimas 24 horas"
+msgstr "ใน 24 ชั่วโมงที่ผ่านมา"
+
+msgid "Nos últimos 7 dias"
+msgstr "ใน 7 วันที่ผ่านมา"
+
+msgid "Nos últimos 30 dias"
+msgstr "ใน 30 วันที่ผ่านมา"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "เวลาที่เชื่อมต่อใน 30 วัน"
+
+msgid "{0}, por dia"
+msgstr "{0} รายวัน"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0} รายโปรแกรมใน 30 วัน"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 และ WPA3 มีรหัสผ่าน"
+
+msgid "WPA3, com senha"
+msgstr "WPA3 มีรหัสผ่าน"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA และ WPA2 มีรหัสผ่าน"
+
+msgid "WPA2, com senha"
+msgstr "WPA2 มีรหัสผ่าน"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "เปิด แต่เข้ารหัส (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 สำหรับองค์กร"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 สำหรับองค์กร"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP ถูกเจาะได้ในไม่กี่นาที"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "ไม่มี: ใครก็เข้าและดักฟังได้"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "ผู้ผลิตจุดเข้าใช้งาน"
+
+msgid "Modelo do ponto de acesso"
+msgstr "รุ่นของจุดเข้าใช้งาน"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "หมายเลขรุ่นของจุดเข้าใช้งาน"
+
+msgid "Nome do ponto de acesso"
+msgstr "ชื่อจุดเข้าใช้งาน"
+
+msgid "nome escondido"
+msgstr "ชื่อที่ซ่อน"
+
+msgid "{0} MHz de largura"
+msgstr "กว้าง {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP แบบคีย์ร่วม"
+
+msgid "WPA de empresa"
+msgstr "WPA สำหรับองค์กร"
+
+msgid "WPA com senha"
+msgstr "WPA แบบมีรหัสผ่าน"
+
+msgid "WPA sem chave"
+msgstr "WPA แบบไม่มีคีย์"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 แบบมีรหัสผ่าน"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 สำหรับองค์กร 192 บิต"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 แบบมีรหัสผ่าน (SAE)"
+
+msgid "Não está pronta"
+msgstr "ยังไม่พร้อม"
+
+msgid "Rede entre aparelhos"
+msgstr "เครือข่ายระหว่างอุปกรณ์"
+
+msgid "Modo da conexão"
+msgstr "โหมดการเชื่อมต่อ"
+
+msgid "Perfil salvo"
+msgstr "โปรไฟล์ที่บันทึกไว้"
+
+msgid "Perfil temporário"
+msgstr "โปรไฟล์ชั่วคราว"
+
+msgid "Procura sem proteção"
+msgstr "การค้นหาแบบไม่มีการป้องกัน"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "จุดเข้าใช้งาน (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "หนึ่งในชื่อเสริมของอุปกรณ์เดียวกัน"
+
+msgid "Qualidade do sinal"
+msgstr "คุณภาพสัญญาณ"
+
+msgid "Autenticação"
+msgstr "การรับรองความถูกต้อง"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "ใช้ชื่อผู้ใช้และเซิร์ฟเวอร์ (802.1X)"
+
+msgid "Força do sinal"
+msgstr "ความแรงสัญญาณ"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 คือดีเยี่ยม ต่ำกว่า -75 เริ่มมีปัญหา"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz ที่กึ่งกลาง"
+
+msgid "Outras redes no mesmo canal"
+msgstr "เครือข่ายอื่นในช่องสัญญาณเดียวกัน"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "แบ่งเวลาส่งในอากาศกับเครือข่ายนี้"
+
+msgid "Largura do canal"
+msgstr "ความกว้างช่องสัญญาณ"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "สตรีมของจุดเข้าใช้งาน"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "จำนวนเสาอากาศที่ใช้พร้อมกัน"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "ความเร็วสูงสุดของจุดเข้าใช้งาน"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "ค่าที่ประกาศ อะแดปเตอร์อาจมีเสาอากาศน้อยกว่า"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "อุปกรณ์ที่จุดเข้าใช้งานนี้"
+
+msgid "o que ele anuncia"
+msgstr "สิ่งที่จุดเข้าใช้งานประกาศ"
+
+msgid "Ocupação do canal"
+msgstr "ความหนาแน่นของช่องสัญญาณ"
+
+msgid "medida pelo ponto de acesso"
+msgstr "วัดโดยจุดเข้าใช้งาน"
+
+msgid "Proteção dos quadros de controle"
+msgstr "การป้องกันเฟรมควบคุม"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "กันไม่ให้คนนอกตัดการเชื่อมต่อ"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "ตัวช่วยในการเปลี่ยนจุดเข้าใช้งาน"
+
+msgid "País anunciado"
+msgstr "ประเทศที่ประกาศ"
+
+msgid "define os canais e a potência permitidos"
+msgstr "กำหนดช่องสัญญาณและกำลังส่งที่อนุญาต"
+
+msgid "Intervalo dos anúncios"
+msgstr "ช่วงเวลาระหว่างประกาศ"
+
+msgid "Falhas ao combinar a chave"
+msgstr "การตกลงคีย์ที่ล้มเหลว"
+
+msgid "senha errada ou sinal ruim"
+msgstr "รหัสผ่านผิดหรือสัญญาณไม่ดี"
+
+msgid "Quadros enviados"
+msgstr "เฟรมที่ส่ง"
+
+msgid "Quadros recebidos"
+msgstr "เฟรมที่ได้รับ"
+
+msgid "Quadros que não se decifraram"
+msgstr "เฟรมที่ถอดรหัสไม่ได้"
+
+msgid "Envios repetidos"
+msgstr "การส่งซ้ำ"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "อีกฝั่งไม่ได้ยืนยันในครั้งแรก"
+
+msgid "Envios repetidos várias vezes"
+msgstr "การส่งซ้ำหลายครั้ง"
+
+msgid "Envios que falharam"
+msgstr "การส่งที่ล้มเหลว"
+
+msgid "nem repetindo"
+msgstr "แม้จะส่งซ้ำแล้ว"
+
+msgid "Confirmações que não chegaram"
+msgstr "การยืนยันที่ไม่มาถึง"
+
+msgid "Quadros recebidos em dobro"
+msgstr "เฟรมที่ได้รับซ้ำสองครั้ง"
+
+msgid "Quadros recebidos com defeito"
+msgstr "เฟรมที่ได้รับแบบเสียหาย"
+
+msgid "interferência ou sinal fraco"
+msgstr "สัญญาณรบกวนหรือสัญญาณอ่อน"
+
+msgid "imposta pela empresa"
+msgstr "บังคับโดยบริษัท"
+
+msgid "Padrões que a placa entende"
+msgstr "มาตรฐานที่อะแดปเตอร์รองรับ"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "ปุ่ม Wi-Fi และโหมดเครื่องบิน"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows เลือกเครือข่ายให้"
+
+msgid "Procura redes em segundo plano"
+msgstr "ค้นหาเครือข่ายในเบื้องหลัง"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "อาจทำให้เกมและการโทรสะดุดสั้น ๆ"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "รับเฟรมควบคุมที่มีการป้องกัน"
+
+msgid "Qualidade da transmissão"
+msgstr "คุณภาพการส่งข้อมูล"
+
+msgid "Redes por perto"
+msgstr "เครือข่ายใกล้เคียง"
+
+msgid "Ponto de acesso deste computador"
+msgstr "จุดเข้าใช้งานของคอมพิวเตอร์นี้"
+
+msgid "Aparelhos ligados a ele"
+msgstr "อุปกรณ์ที่เชื่อมต่ออยู่"
+
+msgid "Endereços"
+msgstr "ที่อยู่"
+
+msgid "Uso de dados"
+msgstr "การใช้ข้อมูล"
+
+msgid "Itens da conexão"
+msgstr "รายการของการเชื่อมต่อ"
+
+msgid "Redes salvas"
+msgstr "เครือข่ายที่บันทึกไว้"
+
+msgid "Redes conhecidas"
+msgstr "เครือข่ายที่รู้จัก"
+
+msgid "Nomes guardados (DNS)"
+msgstr "ชื่อที่จำไว้ (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "ไฟล์ hosts"
+
+msgid "Ajustes do TCP"
+msgstr "การตั้งค่า TCP"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "ไลบรารีเครือข่าย (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "ความล้มเหลวที่บันทึกไว้"
+
+msgid "Este computador"
+msgstr "คอมพิวเตอร์นี้"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "วัดการตอบสนองของเครือข่ายและเราเตอร์"
+
+msgid "Por cima dela"
+msgstr "อยู่เหนือขึ้นไป"
+
+msgid "interfaces que usam esta"
+msgstr "อินเทอร์เฟซที่ใช้ตัวนี้"
+
+msgid "Por baixo dela"
+msgstr "อยู่ต่ำลงไป"
+
+msgid "interfaces que esta usa"
+msgstr "อินเทอร์เฟซที่ตัวนี้ใช้"
+
+msgid "{0} no envio"
+msgstr "{0} ขณะส่ง"
+
+msgid "em teste"
+msgstr "กำลังทดสอบ"
+
+msgid "dormente, esperando um evento"
+msgstr "พักอยู่ รอเหตุการณ์"
+
+msgid "a interface de baixo está parada"
+msgstr "อินเทอร์เฟซด้านล่างหยุดอยู่"
+
+msgid "Uso do enlace"
+msgstr "การใช้งานลิงก์"
+
+msgid "o sentido que está mais cheio"
+msgstr "ทิศทางที่หนาแน่นกว่า"
+
+msgid "Fila de saída"
+msgstr "คิวขาออก"
+
+msgid "esperando a vez de sair"
+msgstr "กำลังรอคิวส่งออก"
+
+msgid "Última mudança de estado"
+msgstr "การเปลี่ยนสถานะครั้งล่าสุด"
+
+msgid "vista por este programa"
+msgstr "ที่โปรแกรมนี้พบ"
+
+msgid "Acompanhada há"
+msgstr "ติดตามมานาน"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "โดยโปรแกรมนี้ ค่าสูงสุดและค่าเฉลี่ยนับจากตอนนั้น"
+
+msgid "número {0} na lista da IANA"
+msgstr "หมายเลข {0} ในรายการของ IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "เสมือน: สร้างโดยโปรแกรม"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "หมายเลขที่ใช้ในคำสั่งของ Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "ตั้งแต่โปรแกรมนี้เริ่มติดตาม"
+
+msgid "Desde que a interface ligou"
+msgstr "ตั้งแต่เปิดอินเทอร์เฟซ"
+
+msgid "pico de {0}"
+msgstr "สูงสุด {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "แพ็กเก็ตถึงเครื่องเดียว"
+
+msgid "Pacotes para várias"
+msgstr "แพ็กเก็ตถึงหลายเครื่อง"
+
+msgid "difusão e multidifusão"
+msgstr "บรอดแคสต์และมัลติแคสต์"
+
+msgid "Bytes para uma máquina só"
+msgstr "ไบต์ถึงเครื่องเดียว"
+
+msgid "Bytes de multidifusão"
+msgstr "ไบต์มัลติแคสต์"
+
+msgid "Bytes de difusão"
+msgstr "ไบต์บรอดแคสต์"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "สร้างโดย Windows หรือโปรแกรม ไม่ใช่จากโรงงาน"
+
+msgid "somadas as placas físicas"
+msgstr "ผลรวมของอะแดปเตอร์จริง"
+
+msgid "Nenhum processo"
+msgstr "ไม่มีกระบวนการ"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "ยังไม่มีใครใช้เครือข่ายตั้งแต่เปิดการวัด"
+
+msgid "não medida"
+msgstr "ไม่ได้วัด"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "เปิดใช้ได้ในตัวเลือก แท็บทั่วไป"
+
+msgid "Respostas da rede e do roteador"
+msgstr "การตอบสนองของเครือข่ายและเราเตอร์"
+
+msgid "não medidas"
+msgstr "ไม่ได้วัด"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "เปิดใช้ได้ในเครื่องมือเครือข่าย (คลิกขวา) หรือในตัวเลือก แท็บทั่วไป"
+
+msgid "Respostas da rede"
+msgstr "การตอบสนองของเครือข่าย"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "เมื่อเปิดหน้าเครือข่ายไว้ จะส่งแพ็กเก็ตทดสอบไปยังเราเตอร์และเซิร์ฟเวอร์ชื่อทุก 5 วินาที และถามเราเตอร์ว่ารู้อะไรเกี่ยวกับอินเทอร์เน็ตบ้าง"
+
+msgid "Portas redirecionadas"
+msgstr "พอร์ตที่เปลี่ยนเส้นทาง"
+
+msgid "Servidores de DNS por domínio"
+msgstr "เซิร์ฟเวอร์ DNS ตามโดเมน"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "กฎจากบริษัทหรือ VPN"
+
+msgid "Rede e Internet"
+msgstr "เครือข่ายและอินเทอร์เน็ต"
+
+msgid "Nomes (DNS)"
+msgstr "ชื่อ (DNS)"
+
+msgid "Respostas"
+msgstr "การตอบสนอง"
+
+msgid "Enlace"
+msgstr "ลิงก์"
+
+msgid "Rotas"
+msgstr "เส้นทาง"
+
+msgid "Vizinhos"
+msgstr "เพื่อนบ้าน"
+
+msgid "Roteador"
+msgstr "เราเตอร์"
+
+msgid "DNS cifrado (DoH)"
+msgstr "DNS แบบเข้ารหัส (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "รายการที่แชร์"
+
+msgid "VPN e discagem"
+msgstr "VPN และการหมุนโทรศัพท์"
+
+msgid "falta o dispositivo"
+msgstr "ไม่พบอุปกรณ์"
+
+msgid "Pico"
+msgstr "สูงสุด"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "รับ {0} และส่ง {1}"
+
+msgid "reservado"
+msgstr "สงวนไว้"
+
+msgid "Em uso"
+msgstr "ใช้งานอยู่"
+
+msgid "1 dia e {0} h"
+msgstr "1 วัน {0} ชม."
+
+msgid "{0} dias e {1} h"
+msgstr "{0} วัน {1} ชม."
+
+msgid "Prefixo"
+msgstr "คำนำหน้า"
+
+msgid "Origem"
+msgstr "ที่มา"
+
+msgid "Quando o DHCP pede"
+msgstr "เมื่อ DHCP ร้องขอ"
+
+msgid "Como o DHCP mandar"
+msgstr "ตามที่ DHCP กำหนด"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS ผ่าน TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "DNS แบบเข้ารหัส (DoH) ที่ {0}"
+
+msgid "Servidor DHCP"
+msgstr "เซิร์ฟเวอร์ DHCP"
+
+msgid "Servidor DHCPv6"
+msgstr "เซิร์ฟเวอร์ DHCPv6"
+
+msgid "Servidor DNS"
+msgstr "เซิร์ฟเวอร์ DNS"
+
+msgid "Servidor WINS"
+msgstr "เซิร์ฟเวอร์ WINS"
+
+msgid "do Windows"
+msgstr "Windows สร้าง"
+
+msgid "Procurando"
+msgstr "กำลังค้นหา"
+
+msgid "Confirmando"
+msgstr "กำลังยืนยัน"
+
+msgid "A confirmar"
+msgstr "รอการยืนยัน"
+
+msgid "Permanente"
+msgstr "ถาวร"
+
+msgid "roteador"
+msgstr "เราเตอร์"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA เก่าและไม่ปลอดภัย"
+
+msgid "Exigida"
+msgstr "จำเป็น"
+
+msgid "Aceita"
+msgstr "ยอมรับ"
+
+msgid "canal {0} de {1}"
+msgstr "ช่องสัญญาณ {0} บน {1}"
+
+msgid "Aberta"
+msgstr "เปิด"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "AES 128 บิต (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "AES 128 บิต (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "AES 256 บิต (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "AES 256 บิต (GCMP)"
+
+msgid "Desconectando"
+msgstr "กำลังตัดการเชื่อมต่อ"
+
+msgid "Associando"
+msgstr "กำลังเชื่อมโยง"
+
+msgid "Procurando a rede"
+msgstr "กำลังค้นหาเครือข่าย"
+
+msgid "Autenticando"
+msgstr "กำลังรับรองความถูกต้อง"
+
+msgid "Perfil"
+msgstr "โปรไฟล์"
+
+msgid "Procura"
+msgstr "การค้นหา"
+
+msgid "Cifra"
+msgstr "รหัสลับ"
+
+msgid "Faixa"
+msgstr "ย่านความถี่"
+
+msgid "A placa"
+msgstr "การ์ด"
+
+msgid "Resposta"
+msgstr "การตอบสนอง"
+
+msgid "Perdidas"
+msgstr "สูญหาย"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} จาก {1} คำขอ"
+
+msgid "Conectando"
+msgstr "กำลังเชื่อมต่อ"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "รับ {0} และส่ง {1}"
+
+msgid "Aceito"
+msgstr "รองรับ"
+
+msgid "Suporte a SR-IOV"
+msgstr "การรองรับ SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "เคเบิลโมเด็ม"
+
+msgid "Infravermelho"
+msgstr "อินฟราเรด"
+
+msgid "Pronto"
+msgstr "พร้อม"
+
+msgid "Em roaming"
+msgstr "กำลังโรมมิ่ง"
+
+msgid "Assinante (IMSI)"
+msgstr "ผู้ใช้บริการ (IMSI)"
+
+msgid "Modem e chip"
+msgstr "โมเด็มและซิมการ์ด"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "ชื่อที่ TCP/IP และ DNS ใช้"
+
+msgid "completa o nome"
+msgstr "เติมชื่อให้สมบูรณ์"
+
+msgid "Nada"
+msgstr "ไม่มีอะไร"
+
+msgid "Particular"
+msgstr "ส่วนตัว"
+
+msgid "Ilimitada"
+msgstr "ไม่จำกัด"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (นามแฝง)"
+
+msgid "MX (correio)"
+msgstr "MX (อีเมล)"
+
+msgid "TXT (texto)"
+msgstr "TXT (ข้อความ)"
+
+msgid "Restrita"
+msgstr "จำกัด"
+
+msgid "1 = sim"
+msgstr "1 = ใช่"
+
+msgid "pasta"
+msgstr "โฟลเดอร์"
+
+msgid "impressora"
+msgstr "เครื่องพิมพ์"
+
+msgid "dispositivo"
+msgstr "อุปกรณ์"
+
+msgid "{0} travas"
+msgstr "{0} ล็อก"
+
+msgid "cifrada"
+msgstr "เข้ารหัส"
+
+msgid "assinada"
+msgstr "ลงลายเซ็น"
+
+msgid "Abrindo"
+msgstr "กำลังเปิด"
+
+msgid "Identificando-se"
+msgstr "กำลังลงชื่อเข้าใช้"
+
+msgid "Identificada"
+msgstr "ลงชื่อเข้าใช้แล้ว"
+
+msgid "{0} quadros"
+msgstr "{0} เฟรม"
+
+msgid "Erros"
+msgstr "ข้อผิดพลาด"
+
+msgid "Mensagens"
+msgstr "ข้อความ"
+
+msgid "comparar"
+msgstr "เปรียบเทียบ"
+
+msgid "reservar"
+msgstr "จอง"
+
+msgid "guardar a hora"
+msgstr "บันทึกเวลา"
+
+msgid "nunca"
+msgstr "ไม่เคย"
+
+msgid "livres: {0}"
+msgstr "ว่าง: {0}"
+
+msgid "cotas"
+msgstr "โควตา"
+
+msgid "fornecedor"
+msgstr "ผู้จำหน่าย"
+
+msgid "alerta"
+msgstr "เตือน"

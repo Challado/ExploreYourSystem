@@ -9216,3 +9216,1845 @@ msgstr "အပူဖြန့်ပြား {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "အပိုအဝင် {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Echo တောင်းဆိုမှုများ (ping)"
+
+msgid "Respostas de eco"
+msgstr "Echo အဖြေများ"
+
+msgid "Destino inalcançável"
+msgstr "ပန်းတိုင်သို့ မရောက်နိုင်"
+
+msgid "Tempo esgotado no caminho"
+msgstr "လမ်းတွင် အချိန်ကုန်သွား"
+
+msgid "Avisos de rota melhor"
+msgstr "ပိုကောင်းသော လမ်းကြောင်း အသိပေးချက်များ"
+
+msgid "Procura de vizinho"
+msgstr "အိမ်နီးချင်း ရှာဖွေမှု"
+
+msgid "Resposta de vizinho"
+msgstr "အိမ်နီးချင်း အဖြေ"
+
+msgid "Anúncios de roteador"
+msgstr "Router ကြေညာချက်များ"
+
+msgid "Mensagens com erro"
+msgstr "အမှားပါသော မက်ဆေ့ချ်များ"
+
+msgid "Endereços desta máquina"
+msgstr "ဤစက်၏ လိပ်စာများ"
+
+msgid "Rotas conhecidas"
+msgstr "သိထားသော လမ်းကြောင်းများ"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "packet ဖြတ်နိုင်သော hop အရေအတွက် (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "အပိုင်းအစများကို စောင့်သည့် စက္ကန့်"
+
+msgid "Conexões na tabela"
+msgstr "ဇယားရှိ ချိတ်ဆက်မှုများ"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "ထပ်မကြိုးစားမီ အတိုဆုံး စောင့်ချိန် (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "ထပ်မကြိုးစားမီ အရှည်ဆုံး စောင့်ချိန် (ms)"
+
+msgid "da própria máquina"
+msgstr "ဤစက်၏ ကိုယ်ပိုင်"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "အလိုအလျောက်- DHCP ဆာဗာ တစ်ခုမျှ မဖြေပါ"
+
+msgid "privado, só vale na rede local"
+msgstr "သီးသန့်၊ စက်တွင်းကွန်ရက်၌သာ အသုံးဝင်"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "ဝန်ဆောင်မှုပေးသူထံမှ၊ သုံးစွဲသူများ မျှသုံး (CGNAT)"
+
+msgid "multidifusão"
+msgstr "multicast လိပ်စာ"
+
+msgid "público"
+msgstr "အများသုံး"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "link အတွင်းသာ၊ အိမ်နီးချင်းများကြားတွင်သာ အသုံးဝင်"
+
+msgid "público, por túnel Teredo"
+msgstr "အများသုံး၊ Teredo ဥမင်လိုဏ်မှတစ်ဆင့်"
+
+msgid "público, por túnel 6to4"
+msgstr "အများသုံး၊ 6to4 ဥမင်လိုဏ်မှတစ်ဆင့်"
+
+msgid "Fixo, digitado à mão"
+msgstr "ပုံသေ၊ လက်ဖြင့် ရိုက်ထည့်ထား"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Router၊ ကျပန်းအဆုံးသတ်ဖြင့် (ယာယီ၊ ကိုယ်ရေးလုံခြုံမှုအတွက်)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Router (အလိုအလျောက် ပြင်ဆင်မှု)"
+
+msgid "Automático (APIPA)"
+msgstr "အလိုအလျောက် (APIPA)"
+
+msgid "Inválido"
+msgstr "မမှန်ကန်ပါ"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "ထပ်နေသည်- အခြားစက်က တူညီသည်ကို သုံးနေသည်"
+
+msgid "Em fim de uso"
+msgstr "အသုံးပြုမှု ရပ်တော့မည်"
+
+msgid "sem prazo"
+msgstr "အချိန်ကန့်သတ်ချက် မရှိ"
+
+msgid "Máscara"
+msgstr "ကွန်ရက် mask"
+
+msgid "cabem {0} máquinas"
+msgstr "စက် {0} လုံး ဆံ့သည်"
+
+msgid "Endereço de difusão"
+msgstr "Broadcast လိပ်စာ"
+
+msgid "fala com todas de uma vez"
+msgstr "စက်အားလုံးကို တစ်ပြိုင်နက် ဆက်သွယ်သည်"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "ကွန်ရက်ပိုင်သော bit အရေအတွက်၊ ကျန်သည်က စက်အတွက်"
+
+msgid "Válido por"
+msgstr "သက်တမ်း ကျန်ချိန်"
+
+msgid "Preferido por"
+msgstr "ဦးစားပေး ကျန်ချိန်"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "ထို့နောက် ချိတ်ဆက်မှုအသစ်များက အခြားတစ်ခုကို သုံးမည်"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "အမြန်နှုန်းအလိုက် Windows က တွက်ချက်ထား"
+
+msgid "fixada à mão"
+msgstr "လက်ဖြင့် သတ်မှတ်ထား"
+
+msgid "Métrica"
+msgstr "မက်ထရစ်"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · အဒက်ပတာ နှစ်ခု ချိတ်ထားလျှင် အနိမ့်ဆုံးကို သုံးသည်"
+
+msgid "Maior pacote (MTU)"
+msgstr "အကြီးဆုံး packet (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "အခြားစက်များ၏ packet များကို လွှဲပို့သည်"
+
+msgid "funciona como um roteador"
+msgstr "router အဖြစ် အလုပ်လုပ်သည်"
+
+msgid "Rota padrão ignorada"
+msgstr "မူရင်းလမ်းကြောင်း လျစ်လျူရှုထား"
+
+msgid "Procura de roteador"
+msgstr "Router ရှာဖွေမှု"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "DHCPv6 မှ လိပ်စာများ"
+
+msgid "o que o roteador anuncia"
+msgstr "router ကြေညာသောအရာ"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "DHCPv6 မှ အခြားဒေတာ"
+
+msgid "Testes de endereço duplicado"
+msgstr "လိပ်စာထပ်မှု စစ်ဆေးချက်များ"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "လိပ်စာ မသုံးမီ မေးသော မေးခွန်းများ"
+
+msgid "Vizinho lembrado por"
+msgstr "အိမ်နီးချင်းကို မှတ်ထားချိန်"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "ထို့နောက် ရုပ်ပိုင်းလိပ်စာကို ပြန်အတည်ပြုသည်"
+
+msgid "Endereço obtido em"
+msgstr "လိပ်စာ ရရှိချိန်"
+
+msgid "Renova a partir de"
+msgstr "သက်တမ်းတိုး စတင်ချိန်"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ယခင် DHCP ဆာဗာကိုပင် တောင်းသည်"
+
+msgid "Procura outro servidor a partir de"
+msgstr "အခြားဆာဗာ စရှာချိန်"
+
+msgid "Endereço vence em"
+msgstr "လိပ်စာ သက်တမ်းကုန်ချိန်"
+
+msgid "Fixos, digitados à mão"
+msgstr "ပုံသေ၊ လက်ဖြင့် ရိုက်ထည့်ထား"
+
+msgid "Origem dos servidores"
+msgstr "ဆာဗာများ ရရှိရာ ရင်းမြစ်"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "ဤစက်၏ အမည်ကို DNS တွင် မှတ်ပုံတင်သည်"
+
+msgid "em redes com domínio"
+msgstr "ဒိုမိန်းရှိသော ကွန်ရက်များတွင်"
+
+msgid "Domínio digitado à mão"
+msgstr "လက်ဖြင့် ရိုက်ထည့်ထားသော ဒိုမိန်း"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP ပေးသော ဒိုမိန်း"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "စက်များကို အမည်ဖြင့် ရှာသည့် နည်းဟောင်း"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "၎င်းဖြင့် လိပ်စာကို ကွန်ရက်ဆာဗာမှ ရသည်"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 သတ်မှတ်အမှတ်အသား (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "အခြားကွန်ရက်များသို့ ထွက်ပေါက်"
+
+msgid "Sufixo desta conexão"
+msgstr "ဤချိတ်ဆက်မှု၏ နောက်ဆက်"
+
+msgid "completa os nomes curtos"
+msgstr "အမည်တိုများကို ပြည့်စုံစေသည်"
+
+msgid "Sufixo de pesquisa"
+msgstr "ရှာဖွေရေး နောက်ဆက်"
+
+msgid "nomes do Windows antigo"
+msgstr "Windows အဟောင်း၏ အမည်များ"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 ဆက်တင်များ"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 ဆက်တင်များ"
+
+msgid "Grupos de multidifusão"
+msgstr "Multicast အုပ်စုများ"
+
+msgid "todas as máquinas da rede"
+msgstr "ကွန်ရက်ရှိ စက်အားလုံး"
+
+msgid "todos os roteadores"
+msgstr "router အားလုံး"
+
+msgid "inscrição nos grupos"
+msgstr "အုပ်စုများသို့ ဝင်ရောက်ခြင်း"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "စက်တွင်းကွန်ရက်ရှိ အမည်များ (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "စက်တွင်းကွန်ရက်ရှိ အမည်များ (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "စက်ပစ္စည်း ရှာဖွေတွေ့ရှိမှု (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "တိကျနာရီ (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "အိမ်နီးချင်း ရှာဖွေမှု"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "လက်ဖြင့် သို့မဟုတ် DHCP ဖြင့် သတ်မှတ်ထား"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "router အသိပေးချက်မှ (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "တိုက်ရိုက်၊ router မဖြတ်ဘဲ"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "မူရင်းလမ်းကြောင်း- အခြားလမ်း မရှိသမျှ"
+
+msgid "uma máquina só"
+msgstr "စက်တစ်လုံးတည်း"
+
+msgid "rede inteira"
+msgstr "ကွန်ရက်တစ်ခုလုံး"
+
+msgid "métrica {0}"
+msgstr "မက်ထရစ် {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "မှတ်ထားသည်၊ မကြာသေးမီက မသုံးပါ"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "ဖန်တီးထားသော ရုပ်ပိုင်းလိပ်စာ (ကိုယ်ရေးလုံခြုံမှု သို့မဟုတ် ဗာချူယယ်စက်)"
+
+msgid "O que este driver não informa"
+msgstr "ဤဒရိုက်ဗာ မဖော်ပြသည်များ"
+
+msgid "Só no envio"
+msgstr "ပို့ချိန်တွင်သာ"
+
+msgid "Só no recebimento"
+msgstr "လက်ခံချိန်တွင်သာ"
+
+msgid "No envio e no recebimento"
+msgstr "ပို့ချိန်နှင့် လက်ခံချိန်"
+
+msgid "desligado nas configurações do driver"
+msgstr "ဒရိုက်ဗာ ဆက်တင်များတွင် ပိတ်ထား"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "ထည့်သွင်းထားသော ကွန်ရက်စစ်ထုတ်မှုက တားနေသည်"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "လမ်းကြောင်းရှိ ဒရိုက်ဗာအဟောင်းက တားနေသည်"
+
+msgid "o computador encaminha pacotes"
+msgstr "ကွန်ပျူတာက packet များကို လွှဲပို့နေသည်"
+
+msgid "desligado no Windows inteiro"
+msgstr "Windows တစ်ခုလုံးတွင် ပိတ်ထား"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "မားသားဘုတ် ပံ့ပိုးမှု မရှိ (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "၎င်း၏ ကိုယ်ပိုင်ဒရိုက်ဗာ မရှိ"
+
+msgid "Faltam recursos no barramento"
+msgstr "bus အရင်းအမြစ် မလုံလောက်"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "မန်မိုရီ ကာကွယ်မှု မရှိ (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "လိပ်စာနေရာ မလုံလောက်"
+
+msgid "O Windows não permite"
+msgstr "Windows က ခွင့်မပြုပါ"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "ပါဝါချွေတာရန် Windows က ၎င်းကို ပိတ်နိုင်သည်"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "အထူး packet ဖြင့် ကွန်ပျူတာကို နှိုးသည်"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "မျှော်လင့်ထားသော packet များဖြင့် ကွန်ပျူတာကို နှိုးသည်"
+
+msgid "Descansa quando não há tráfego"
+msgstr "အသွားအလာ မရှိလျှင် နားသည်"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "ကြိုး သို့မဟုတ် ကွန်ရက် မရှိလျှင် အိပ်သည်"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "ကွန်ပျူတာ အိပ်နေစဉ် အိမ်နီးချင်းများကို ဖြေသည်"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "ကွန်ပျူတာ အိပ်နေစဉ် IPv6 အိမ်နီးချင်းများကို ဖြေသည်"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "ကွန်ပျူတာ အိပ်နေစဉ် Wi-Fi သော့များကို ပြောင်းသည်"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "အသိမပေးမီ broadcast packet များကို စုထားသည်"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "ပရိုဆက်ဆာအစား ၎င်းလုပ်ပေးသော အလုပ်"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 စစ်ဆေးကိန်း"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4 ပေါ်ရှိ TCP စစ်ဆေးကိန်း"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6 ပေါ်ရှိ TCP စစ်ဆေးကိန်း"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4 ပေါ်ရှိ UDP စစ်ဆေးကိန်း"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6 ပေါ်ရှိ UDP စစ်ဆေးကိန်း"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "IPv4 တွင် အကြီးစား ပို့မှုများကို ခွဲသည် (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "IPv6 တွင် အကြီးစား ပို့မှုများကို ခွဲသည် (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "အကြီးစား ပို့မှုများကို ခွဲသည်၊ ဗားရှင်း 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "IPv4 တွင် လက်ခံ packet များကို ပေါင်းသည် (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "IPv6 တွင် လက်ခံ packet များကို ပေါင်းသည် (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "core များသို့ ဖြန့်ဝေမှု (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "လက်ခံမှုကို ပရိုဆက်ဆာ core များကြား ခွဲဝေသည်"
+
+msgid "Filas de recebimento"
+msgstr "လက်ခံ တန်းစီများ"
+
+msgid "Núcleos que pode usar"
+msgstr "သုံးနိုင်သော core များ"
+
+msgid "Primeiro núcleo"
+msgstr "ပထမဆုံး core"
+
+msgid "Último núcleo"
+msgstr "နောက်ဆုံး core"
+
+msgid "Como escolhe os núcleos"
+msgstr "core များကို ရွေးပုံ"
+
+msgid "O mais próximo"
+msgstr "အနီးဆုံး"
+
+msgid "O mais próximo, fixo"
+msgstr "အနီးဆုံး၊ ပုံသေ"
+
+msgid "Por nó de memória"
+msgstr "မန်မိုရီ node အလိုက်"
+
+msgid "Por nó de memória, fixo"
+msgstr "မန်မိုရီ node အလိုက်၊ ပုံသေ"
+
+msgid "Os menos possíveis"
+msgstr "တတ်နိုင်သမျှ အနည်းဆုံး"
+
+msgid "Interrupções próprias"
+msgstr "ကိုယ်ပိုင် interrupt များ"
+
+msgid "Máquinas virtuais"
+msgstr "ဗာချူယယ်စက်များ"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "ဗာချူယယ်စက်တစ်ခုစီ၏ တန်းစီများ (VMQ)"
+
+msgid "Quantas filas"
+msgstr "တန်းစီ အရေအတွက်"
+
+msgid "Aceita qualquer VLAN"
+msgstr "မည်သည့် VLAN ကိုမဆို လက်ခံသည်"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "စက်များကြား မျှသုံးသော အဒက်ပတာ (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "ခွဲနိုင်သော အပိုင်းများ"
+
+msgid "Partes em uso"
+msgstr "သုံးနေသော အပိုင်းများ"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "မန်မိုရီ တိုက်ရိုက်ဝင်ရောက်မှု (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "ပရိုဆက်ဆာ မဖြတ်ဘဲ ကွန်ပျူတာများကြား ကူးယူသည်"
+
+msgid "Máximo de conexões"
+msgstr "အများဆုံး ချိတ်ဆက်မှု"
+
+msgid "Linha telefônica"
+msgstr "တယ်လီဖုန်းလိုင်း"
+
+msgid "Rede elétrica"
+msgstr "လျှပ်စစ်မီးလိုင်း"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "တာတိုရေဒီယို (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "ကွန်ရက်ကြိုး (802.3)"
+
+msgid "Meio físico"
+msgstr "ရုပ်ပိုင်း ကြားခံ"
+
+msgid "Versão do NDIS do driver"
+msgstr "ဒရိုက်ဗာ၏ NDIS ဗားရှင်း"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "ဒရိုက်ဗာကို ရေးသားရာ၌ အခြေခံသော Windows ကွန်ရက် interface"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "ကြိုးတစ်ချောင်းတည်းအတွင်းရှိ virtual ကွန်ရက်"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "နှစ်ဖက်စလုံး တစ်ပြိုင်နက်"
+
+msgid "Tem conector"
+msgstr "ချိတ်ဆက်ခေါင်း ပါသည်"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "ကွန်ရက်ချိတ်ဆက်မှုများတွင် ဖျောက်ထား"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "ကြိုးပေါ်ရှိ အသွားအလာအားလုံးကို လက်ခံသည်"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "promiscuous မုဒ်- ပရိုဂရမ်တစ်ခုက ကွန်ရက်ကို နားထောင်နေသည်"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "သိုလှောင်မှုအတွက် ပြုလုပ်ထား (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "မားသားဘုတ်နှင့် ချိတ်ဆက်မှု"
+
+msgid "A maior conexão que ela aceita"
+msgstr "လက်ခံနိုင်သော အမြန်ဆုံး ချိတ်ဆက်မှု"
+
+msgid "Conexão USB"
+msgstr "USB ချိတ်ဆက်မှု"
+
+msgid "o estado de energia do dispositivo"
+msgstr "စက်ပစ္စည်း၏ ပါဝါအခြေအနေ"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G ကို မှီခို)"
+
+msgid "Modem desligado"
+msgstr "မိုဒမ် ပိတ်ထား"
+
+msgid "Sem chip"
+msgstr "ဆင်းမ်ကတ် မရှိ"
+
+msgid "Chip com defeito"
+msgstr "ဆင်းမ်ကတ် ချို့ယွင်း"
+
+msgid "Chip sem linha ativada"
+msgstr "ဖွင့်ထားသော လိုင်းမရှိသည့် ဆင်းမ်ကတ်"
+
+msgid "pede o PIN do chip"
+msgstr "ဆင်းမ်ကတ်၏ PIN ကို တောင်းသည်"
+
+msgid "Modem bloqueado"
+msgstr "မိုဒမ် သော့ခတ်ထား"
+
+msgid "preso a uma operadora"
+msgstr "အော်ပရေတာတစ်ခုနှင့်သာ ချည်ထား"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM တွင် ပရိုဖိုင် မရှိ"
+
+msgid "Fora da rede"
+msgstr "ကွန်ရက်ပေါ်တွင် မရှိ"
+
+msgid "Na rede da operadora"
+msgstr "အော်ပရေတာ၏ ကွန်ရက်ပေါ်တွင်"
+
+msgid "Na rede de uma parceira"
+msgstr "မိတ်ဖက်၏ ကွန်ရက်ပေါ်တွင်"
+
+msgid "Recusado pela operadora"
+msgstr "အော်ပရေတာက ငြင်းပယ်"
+
+msgid "menos de 0,2 %"
+msgstr "0.2 % အောက်"
+
+msgid "mais de 12,8 %"
+msgstr "12.8 % အထက်"
+
+msgid "Operadora do chip"
+msgstr "ဆင်းမ်ကတ်၏ အော်ပရေတာ"
+
+msgid "Operadora em uso"
+msgstr "သုံးနေသော အော်ပရေတာ"
+
+msgid "Tecnologia em uso"
+msgstr "သုံးနေသော နည်းပညာ"
+
+msgid "Tecnologias da rede"
+msgstr "ကွန်ရက်၏ နည်းပညာများ"
+
+msgid "Aviso da operadora"
+msgstr "အော်ပရေတာ၏ မက်ဆေ့ချ်"
+
+msgid "Erro ao entrar na rede"
+msgstr "ကွန်ရက်သို့ ဝင်ရာတွင် အမှား"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "ဒေတာကွန်ရက်သို့ ဝင်ရာတွင် အမှား"
+
+msgid "Erros no sinal"
+msgstr "အချက်ပြ အမှားများ"
+
+msgid "Conexão de dados"
+msgstr "ဒေတာ ချိတ်ဆက်မှု"
+
+msgid "Rádio no Windows"
+msgstr "Windows ရှိ ရေဒီယို"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "မိုဘိုင်းကွန်ရက် ခလုတ်နှင့် လေယာဉ်ပျံမုဒ်"
+
+msgid "Rádio na chave do aparelho"
+msgstr "စက်ပစ္စည်း ခလုတ်ရှိ ရေဒီယို"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "လက်ပ်တော့ရှိ ခလုတ် သို့မဟုတ် ကီး"
+
+msgid "Fabricante do modem"
+msgstr "မိုဒမ် ထုတ်လုပ်သူ"
+
+msgid "Modelo do modem"
+msgstr "မိုဒမ် မော်ဒယ်"
+
+msgid "Programa interno do modem"
+msgstr "မိုဒမ် ဖန်းဝဲ"
+
+msgid "Tecnologias do modem"
+msgstr "မိုဒမ်၏ နည်းပညာများ"
+
+msgid "Número do modem (IMEI)"
+msgstr "မိုဒမ် နံပါတ် (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "စက်ပစ္စည်းကို ဖော်ထုတ်သည်- မဖြန့်ပါနှင့်"
+
+msgid "Número do chip (ICCID)"
+msgstr "ဆင်းမ်ကတ် နံပါတ် (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "ဆင်းမ်ကတ်ကို ဖော်ထုတ်သည်- မဖြန့်ပါနှင့်"
+
+msgid "identifica a linha: não o publique"
+msgstr "လိုင်းကို ဖော်ထုတ်သည်- မဖြန့်ပါနှင့်"
+
+msgid "Telefone da linha"
+msgstr "လိုင်း၏ ဖုန်းနံပါတ်"
+
+msgid "Sem resposta"
+msgstr "အဖြေ မရှိ"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "တစ်ခါမျှ မဖြေဖူးပါ- အချို့စက်များက မေးခွန်းကို လျစ်လျူရှုသည်"
+
+msgid "Mais rápida e mais lenta"
+msgstr "အမြန်ဆုံးနှင့် အနှေးဆုံး"
+
+msgid "Variação"
+msgstr "အပြောင်းအလဲ"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "ဖုန်းခေါ်ဆိုမှုနှင့် ဂိမ်းများကို နှောင့်ယှက်သောအရာ"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "ဖွင့်ထားသော port {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "ပရိုဂရမ်များနှင့် ဆက်သွယ်သည် (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "router တွင် ပိတ်ထား သို့မဟုတ် မပါရှိပါ"
+
+msgid "Número do modelo"
+msgstr "မော်ဒယ် နံပါတ်"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "ကွန်ရက်ရှိ ပရိုဂရမ်များက router တွင် port များ ဖွင့်နိုင်သည်"
+
+msgid "Endereço na Internet"
+msgstr "အင်တာနက်ပေါ်ရှိ လိပ်စာ"
+
+msgid "Conexão com o provedor"
+msgstr "ဝန်ဆောင်မှုပေးသူနှင့် ချိတ်ဆက်မှု"
+
+msgid "Conectado há"
+msgstr "ချိတ်ဆက်ထားချိန်"
+
+msgid "Tipo do acesso"
+msgstr "ဝင်ရောက်မှု အမျိုးအစား"
+
+msgid "Cabo do provedor"
+msgstr "ဝန်ဆောင်မှုပေးသူ၏ ကြိုး"
+
+msgid "Velocidade para receber"
+msgstr "လက်ခံ အမြန်နှုန်း"
+
+msgid "a que o roteador informa"
+msgstr "router ဖော်ပြသော အမြန်နှုန်း"
+
+msgid "Velocidade para enviar"
+msgstr "ပို့ အမြန်နှုန်း"
+
+msgid "Recebido pelo roteador"
+msgstr "router လက်ခံရရှိမှု"
+
+msgid "Enviado pelo roteador"
+msgstr "router ပို့မှု"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ကွန်ရက်ရှိ စက်အားလုံးမှ၊ အများစုက 4 GB တိုင်း သုညမှ ပြန်စသည်"
+
+msgid "Tabela de portas em pé há"
+msgstr "port ဇယား အလုပ်လုပ်ချိန်"
+
+msgid "Nome na rede"
+msgstr "ကွန်ရက်ပေါ်ရှိ အမည်"
+
+msgid "Domínio do DNS"
+msgstr "DNS ဒိုမိန်း"
+
+msgid "Difusão"
+msgstr "အားလုံးသို့ ထုတ်လွှင့် (broadcast)"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "WINS ဆာဗာကို မေးသည်"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Broadcast၊ ထို့နောက် WINS ဆာဗာ"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS ဆာဗာ၊ ထို့နောက် broadcast"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "နည်းဟောင်း အမည်ရှာဖွေမှု (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "အဒက်ပတာများကြား packet များကို လွှဲပို့သည်"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "ဖွင့်ထားလျှင် router အဖြစ် အလုပ်လုပ်သည်"
+
+msgid "Repassa perguntas do WINS"
+msgstr "WINS မေးခွန်းများကို လွှဲပို့သည်"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Windows အဟောင်းအတွက် အမည် (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "အက္ခရာ 15 လုံးအထိ"
+
+msgid "Grupo de trabalho"
+msgstr "အလုပ်အဖွဲ့"
+
+msgid "Domínio do Windows"
+msgstr "Windows ဒိုမိန်း"
+
+msgid "o computador é administrado por ele"
+msgstr "ဤကွန်ပျူတာကို ၎င်းက စီမံသည်"
+
+msgid "Descrição na rede"
+msgstr "ကွန်ရက်ပေါ်ရှိ ဖော်ပြချက်"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "အမည်ဘေးတွင် အခြားသူများ မြင်ရသောအရာ"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "အမည်တိုများတွင် စမ်းသော နောက်ဆက်များ"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "လက်ဖြင့် သို့မဟုတ် ကုမ္ပဏီက သတ်မှတ်ထားသော စာရင်း"
+
+msgid "Rede local, com roteador"
+msgstr "စက်တွင်းကွန်ရက်၊ router ပါ"
+
+msgid "Só os vizinhos"
+msgstr "အိမ်နီးချင်းများသာ"
+
+msgid "Ligada, sem tráfego"
+msgstr "ချိတ်ဆက်ထား၊ အသွားအလာ မရှိ"
+
+msgid "Pública"
+msgstr "အများသုံး"
+
+msgid "Do domínio"
+msgstr "ဒိုမိန်း"
+
+msgid "Limitada, com franquia"
+msgstr "ကန့်သတ်ထား၊ ဒေတာခွဲတမ်းဖြင့်"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "ကန့်သတ်ထား၊ သုံးသလောက် ပေးရ"
+
+msgid "passou da franquia"
+msgstr "ခွဲတမ်း ကျော်သွားပြီ"
+
+msgid "rede congestionada"
+msgstr "ကွန်ရက် ပိတ်ဆို့နေ"
+
+msgid "em roaming"
+msgstr "roaming သုံးနေသည်"
+
+msgid "perto do fim da franquia"
+msgstr "ခွဲတမ်း ကုန်ခါနီး"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "အကောင့်ဝင်စာမျက်နှာက ချိတ်ဆက်မှုကို ဆိုင်းငံ့ထားသည်- ဘရောက်ဇာ ဖွင့်ပါ"
+
+msgid "por um proxy"
+msgstr "proxy မှတစ်ဆင့်"
+
+msgid "este computador fica escondido dos outros"
+msgstr "ဤကွန်ပျူတာကို အခြားသူများထံမှ ဖျောက်ထားသည်"
+
+msgid "os outros podem ver este computador"
+msgstr "အခြားသူများက ဤကွန်ပျူတာကို မြင်နိုင်သည်"
+
+msgid "Tipo da rede"
+msgstr "ကွန်ရက် အမျိုးအစား"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "ဤကွန်ရက်ရှိ Windows Firewall"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 ဖြင့် ချိတ်ဆက်ရောက်ရှိနိုင်မှု"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 ဖြင့် ချိတ်ဆက်ရောက်ရှိနိုင်မှု"
+
+msgid "Sim, sem se identificar"
+msgstr "ဟုတ်ကဲ့၊ မိမိကိုယ်ကို မဖော်ပြဘဲ"
+
+msgid "Sim, identificado"
+msgstr "ဟုတ်ကဲ့၊ ဖော်ပြထားသည်"
+
+msgid "Rede de um domínio"
+msgstr "ဒိုမိန်း ကွန်ရက်"
+
+msgid "Conectada desde"
+msgstr "စတင် ချိတ်ဆက်ချိန်"
+
+msgid "Conhecida desde"
+msgstr "စတင် သိရှိချိန်"
+
+msgid "Franquia de dados"
+msgstr "ဒေတာ ခွဲတမ်း"
+
+msgid "Gasto da franquia"
+msgstr "သုံးပြီးသော ခွဲတမ်း"
+
+msgid "Tamanho da franquia"
+msgstr "ခွဲတမ်း ပမာဏ"
+
+msgid "A franquia recomeça em"
+msgstr "ခွဲတမ်း ပြန်စချိန်"
+
+msgid "pela melhor das conexões"
+msgstr "အကောင်းဆုံး ချိတ်ဆက်မှုမှတစ်ဆင့်"
+
+msgid "conhecida desde {0}"
+msgstr "{0} မှစ၍ သိထား"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "အခြားများ သုံးသော အင်တာနက်သည် ဤတစ်ခုတွင် ရှိသည်"
+
+msgid "esta recebe a Internet de outra"
+msgstr "ဤတစ်ခုက အခြားတစ်ခုမှ အင်တာနက် ရသည်"
+
+msgid "Internet repartida com outros"
+msgstr "အခြားသူများနှင့် မျှဝေထားသော အင်တာနက်"
+
+msgid "Usa um servidor proxy"
+msgstr "proxy ဆာဗာ သုံးသည်"
+
+msgid "a escolha de quem usa este computador"
+msgstr "ဤကွန်ပျူတာ သုံးသူ၏ ရွေးချယ်မှု"
+
+msgid "guardado, sem uso"
+msgstr "သိမ်းထား၊ မသုံးပါ"
+
+msgid "Endereços que vão direto"
+msgstr "တိုက်ရိုက်သွားသော လိပ်စာများ"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "ပြင်ဆင်မှု script (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "ကွန်ရက် proxy ကို အလိုအလျောက် ရှာသည်"
+
+msgid "vale para os serviços do Windows"
+msgstr "Windows ဝန်ဆောင်မှုများနှင့် သက်ဆိုင်သည်"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows ဝန်ဆောင်မှုများအတွက်"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "ဤစက်သို့ ညွှန်ပြသည်- လက်တွေ့တွင် ပိတ်ဆို့ထား"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (အမည်ဆာဗာ)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (ဇုန်ပိုင်ရှင်)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (လိပ်စာ၏ အမည်)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (ဝန်ဆောင်မှု)"
+
+msgid "registro do tipo {0}"
+msgstr "{0} အမျိုးအစား မှတ်တမ်း"
+
+msgid "Não existe"
+msgstr "မရှိပါ"
+
+msgid "Sem resposta desse tipo"
+msgstr "ဤအမျိုးအစား အဖြေ မရှိ"
+
+msgid "vale por mais {0}"
+msgstr "နောက်ထပ် {0} အကျုံးဝင်သည်"
+
+msgid "Nomes guardados"
+msgstr "သိမ်းထားသော အမည်များ"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS Client ဝန်ဆောင်မှု ရပ်ထားသည်"
+
+msgid "Nomes fixados"
+msgstr "ပုံသေ အမည်များ"
+
+msgid "o arquivo só tem comentários"
+msgstr "ဖိုင်တွင် မှတ်ချက်များသာ ရှိသည်"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Windows အဟောင်း၏ အမည်များ (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "ဆာဗာက ပံ့ပိုးလျှင် အမြဲသုံးသည်"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows သိသော ဆာဗာ"
+
+msgid "Muito restrita"
+msgstr "အလွန် ကန့်သတ်ထား"
+
+msgid "Janela de recebimento que cresce"
+msgstr "ကြီးထွားနိုင်သော လက်ခံ window"
+
+msgid "A mesma, pela empresa"
+msgstr "အတူတူ၊ ကုမ္ပဏီက သတ်မှတ်ထား"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "ကွန်ရက် မနိုင်လျှင် window ကို ချုံ့သည်"
+
+msgid "Controle de congestionamento"
+msgstr "ပိတ်ဆို့မှု ထိန်းချုပ်ရေး"
+
+msgid "O padrão do Windows"
+msgstr "Windows မူရင်း"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "ပိတ်ဆို့မှု အသိပေးချက် (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "packet တစ်ခုစီရှိ အချိန်"
+
+msgid "Se o outro lado pedir"
+msgstr "တစ်ဖက်က တောင်းဆိုလျှင်"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "အဖြေကို မစောင့်ဘဲ အစတွင် ပို့သော packet"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "အစတွင် ထပ်မကြိုးစားမီ စောင့်ချိန်"
+
+msgid "Menor espera antes de repetir"
+msgstr "ထပ်မကြိုးစားမီ အတိုဆုံး စောင့်ချိန်"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "ချိတ်ဆက်မှုဖွင့်ရန် ကြိုးစားသည့် အကြိမ်"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "SACK မပါဘဲ ပြောင်းလဲသော နှောင့်နှေးမှုကို လက်ခံသည်"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "လက်ခံကြောင်း အတည်မပြုမီ စောင့်ချိန်"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "packet ဘယ်နှစ်ခုတိုင်း အတည်ပြုသည်"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "ခေတ္တရပ်ပြီးနောက် ဖြည်းဖြည်း ပြန်စသည်"
+
+msgid "Proteção contra falta de memória"
+msgstr "မန်မိုရီ နည်းပါးမှုမှ ကာကွယ်ရေး"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "ဤနေရာမှ ချိတ်ဆက်မှုများအတွက် ပထမဆုံး port"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "ဤနေရာမှ ချိတ်ဆက်မှုများအတွက် port အရေအတွက်"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "လက်ခံမှုကို core များကြား ဖြန့်ဝေသည် (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "လက်ခံ packet များကို ပေါင်းသည် (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "အဒက်ပတာကို အလုပ်တစ်စိတ်တစ်ပိုင်း လုပ်စေသည်"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "ချိတ်ဆက်မှုတစ်ခုလုံးကို အဒက်ပတာသို့ လွှဲပေးသည်"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "ကွန်ရက် အမျိုးမျိုးကြား တိုက်ရိုက်ဝင်ရောက်မှု"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "ပိတ်ထားသော port ပြန်လွတ်ရန် စက္ကန့်"
+
+msgid "Última porta para conexões daqui"
+msgstr "ဤနေရာမှ ချိတ်ဆက်မှုများအတွက် နောက်ဆုံး port"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "ငြိမ်နေသော ချိတ်ဆက်မှုကို စစ်ဆေးရန် အချိန်"
+
+msgid "em milissegundos"
+msgstr "မီလီစက္ကန့်ဖြင့်"
+
+msgid "Repetições antes de desistir"
+msgstr "လက်မလျှော့မီ ထပ်ကြိုးစားသည့် အကြိမ်"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "လမ်းကြောင်း၏ အကြီးဆုံး packet ကို ရှာသည်"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "window အကြီးများနှင့် packet ရှိ အချိန်"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "ရွေးချယ် အတည်ပြုချက် (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Registry တွင် ပြောင်းထား"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "ပိတ်ထားသော IPv6 အပိုင်းများ"
+
+msgid "todo ele"
+msgstr "အားလုံး"
+
+msgid "Modelo {0}"
+msgstr "ပုံစံပလိတ် {0}"
+
+msgid "fala direto com o Windows"
+msgstr "Windows နှင့် တိုက်ရိုက် ဆက်သွယ်သည်"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "ကြားခံပရိုဂရမ်- အခြားပရိုဂရမ်များ၏ အသွားအလာ ၎င်းကို ဖြတ်သည်"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS နှင့် hosts ဖိုင်"
+
+msgid "Domínio e rede local"
+msgstr "ဒိုမိန်းနှင့် စက်တွင်းကွန်ရက်"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "အိမ်နီးချင်းများကြား အမည်များ (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "ပရိုဂရမ်များ၏ အသွားအလာကို သယ်ဆောင်သူ"
+
+msgid "Quem responde pelos nomes"
+msgstr "အမည်များအတွက် ဖြေကြားသူ"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "ဖိုဒါ၊ ဖျောက်ထား- Windows က သို့မဟုတ် တမင် ပြုလုပ်ထား"
+
+msgid "comunicação entre programas"
+msgstr "ပရိုဂရမ်များကြား ဆက်သွယ်မှု"
+
+msgid "em uso por {0}"
+msgstr "{0} က သုံးနေသည်"
+
+msgid "há {0}, parada há {1}"
+msgstr "{0} ကြာပြီ၊ {1} ငြိမ်နေသည်"
+
+msgid "{0} arquivos abertos"
+msgstr "ဖွင့်ထားသော ဖိုင် {0} ခု"
+
+msgid "O que este computador oferece"
+msgstr "ဤကွန်ပျူတာ မျှဝေပေးသောအရာ"
+
+msgid "Quem está ligado aqui"
+msgstr "ဤနေရာသို့ ချိတ်ဆက်ထားသူ"
+
+msgid "Arquivos abertos daqui"
+msgstr "ဤနေရာမှ ဖွင့်ထားသော ဖိုင်များ"
+
+msgid "Unidades de rede"
+msgstr "ကွန်ရက် ဒရိုက်များ"
+
+msgid "Servidores em uso"
+msgstr "သုံးနေသော ဆာဗာများ"
+
+msgid "Banda larga (PPPoE)"
+msgstr "ဘရော့ဘန်း (PPPoE)"
+
+msgid "Conectada há"
+msgstr "ချိတ်ဆက်ထားချိန်"
+
+msgid "Compressão"
+msgstr "ချုံ့ခြင်း"
+
+msgid "{0} % no envio"
+msgstr "ပို့ချိန်တွင် {0} %"
+
+msgid "de todos os usuários"
+msgstr "အသုံးပြုသူအားလုံးအတွက်"
+
+msgid "só deste usuário"
+msgstr "ဤအသုံးပြုသူအတွက်သာ"
+
+msgid "Conexões guardadas"
+msgstr "သိမ်းထားသော ချိတ်ဆက်မှုများ"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "ကိုယ်ပိုင်ပရိုဂရမ်ရှိသော VPN များသည် အဒက်ပတာအဖြစ် ပေါ်သည်"
+
+msgid "Endereço IP repetido na rede"
+msgstr "ကွန်ရက်တွင် ထပ်နေသော IP လိပ်စာ"
+
+msgid "Portas esgotadas"
+msgstr "port များ ကုန်သွား"
+
+msgid "Nenhuma vez"
+msgstr "တစ်ခါမျှ မရှိ"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP မှ လိပ်စာ မရပါ"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP တွင် လိပ်စာ ငြင်းပယ်ခံရ သို့မဟုတ် ဆုံးရှုံး"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS မှ အဖြေမရသော အမည်များ"
+
+msgid "Nome de computador repetido na rede"
+msgstr "ကွန်ရက်တွင် ထပ်နေသော ကွန်ပျူတာအမည်"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi ပြတ်တောက်မှုများ"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "မအောင်မြင်သော Wi-Fi ချိတ်ဆက်မှုများ"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi စကားဝှက် သို့မဟုတ် လုံခြုံရေး ငြင်းပယ်ခံရ"
+
+msgid "Redes conectadas"
+msgstr "ချိတ်ဆက်ခဲ့သော ကွန်ရက်များ"
+
+msgid "Redes desconectadas"
+msgstr "ဖြုတ်ခဲ့သော ကွန်ရက်များ"
+
+msgid "Nas últimas 24 horas"
+msgstr "နောက်ဆုံး 24 နာရီအတွင်း"
+
+msgid "Nos últimos 7 dias"
+msgstr "နောက်ဆုံး 7 ရက်အတွင်း"
+
+msgid "Nos últimos 30 dias"
+msgstr "နောက်ဆုံး ရက် 30 အတွင်း"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "ရက် 30 အတွင်း ချိတ်ဆက်ထားချိန်"
+
+msgid "{0}, por dia"
+msgstr "{0}၊ တစ်ရက်ချင်း"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}၊ ရက် 30 အတွင်း ပရိုဂရမ်အလိုက်"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 နှင့် WPA3၊ စကားဝှက်ဖြင့်"
+
+msgid "WPA3, com senha"
+msgstr "WPA3၊ စကားဝှက်ဖြင့်"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA နှင့် WPA2၊ စကားဝှက်ဖြင့်"
+
+msgid "WPA2, com senha"
+msgstr "WPA2၊ စကားဝှက်ဖြင့်"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "အဖွင့်၊ သို့သော် ကုဒ်ဝှက်ထား (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "လုပ်ငန်းသုံး WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "လုပ်ငန်းသုံး WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP၊ မိနစ်ပိုင်းအတွင်း ဖောက်နိုင်"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "မရှိ- မည်သူမဆို ဝင်၍ နားထောင်နိုင်သည်"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Access point ထုတ်လုပ်သူ"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Access point မော်ဒယ်"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Access point မော်ဒယ်နံပါတ်"
+
+msgid "Nome do ponto de acesso"
+msgstr "Access point အမည်"
+
+msgid "nome escondido"
+msgstr "ဖျောက်ထားသော အမည်"
+
+msgid "{0} MHz de largura"
+msgstr "အကျယ် {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP၊ မျှသုံးသော့ဖြင့်"
+
+msgid "WPA de empresa"
+msgstr "လုပ်ငန်းသုံး WPA"
+
+msgid "WPA com senha"
+msgstr "WPA စကားဝှက်ဖြင့်"
+
+msgid "WPA sem chave"
+msgstr "WPA သော့မပါ"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 စကားဝှက်ဖြင့်"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "လုပ်ငန်းသုံး WPA3၊ 192 bit"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 စကားဝှက်ဖြင့် (SAE)"
+
+msgid "Não está pronta"
+msgstr "အဆင်သင့် မဖြစ်သေး"
+
+msgid "Rede entre aparelhos"
+msgstr "စက်ပစ္စည်းများကြား ကွန်ရက်"
+
+msgid "Modo da conexão"
+msgstr "ချိတ်ဆက်မှု မုဒ်"
+
+msgid "Perfil salvo"
+msgstr "သိမ်းထားသော ပရိုဖိုင်"
+
+msgid "Perfil temporário"
+msgstr "ယာယီ ပရိုဖိုင်"
+
+msgid "Procura sem proteção"
+msgstr "အကာအကွယ်မဲ့ ရှာဖွေမှု"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Access point လိပ်စာ (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "စက်တစ်ခုတည်း၏ အပိုအမည်များထဲမှ တစ်ခု"
+
+msgid "Qualidade do sinal"
+msgstr "အချက်ပြ အရည်အသွေး"
+
+msgid "Autenticação"
+msgstr "အထောက်အထား စိစစ်ခြင်း"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "အသုံးပြုသူနှင့် ဆာဗာဖြင့် (802.1X)"
+
+msgid "Força do sinal"
+msgstr "အချက်ပြ အားကောင်းမှု"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 အလွန်ကောင်း၊ -75 အောက်တွင် စတင် ချို့ယွင်းသည်"
+
+msgid "{0} MHz no centro"
+msgstr "အလယ်ဗဟို {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "တူညီသော channel ရှိ အခြားကွန်ရက်များ"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "ဤကွန်ရက်နှင့် လေလှိုင်းချိန် မျှသုံးသည်"
+
+msgid "Largura do canal"
+msgstr "Channel အကျယ်"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Access point ၏ stream များ"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "တစ်ပြိုင်နက် သုံးသော အန်တင်နာများ"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Access point ၏ အမြင့်ဆုံး အမြန်နှုန်း"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "၎င်းကြေညာသော အမြန်နှုန်း၊ အဒက်ပတာတွင် အန်တင်နာ ပိုနည်းနိုင်သည်"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "ဤ access point ရှိ စက်ပစ္စည်းများ"
+
+msgid "o que ele anuncia"
+msgstr "၎င်းကြေညာသောအရာ"
+
+msgid "Ocupação do canal"
+msgstr "Channel အသုံးပြုနှုန်း"
+
+msgid "medida pelo ponto de acesso"
+msgstr "access point က တိုင်းတာထား"
+
+msgid "Proteção dos quadros de controle"
+msgstr "ထိန်းချုပ် frame များ၏ ကာကွယ်မှု"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "ပြင်ပလူများ ချိတ်ဆက်မှု ဖြတ်ချခြင်းကို တားဆီးသည်"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "access point ပြောင်းရန် အကူအညီများ"
+
+msgid "País anunciado"
+msgstr "ကြေညာထားသော နိုင်ငံ"
+
+msgid "define os canais e a potência permitidos"
+msgstr "ခွင့်ပြုထားသော channel နှင့် ပါဝါကို သတ်မှတ်သည်"
+
+msgid "Intervalo dos anúncios"
+msgstr "ကြေညာချက် ကြားကာလ"
+
+msgid "Falhas ao combinar a chave"
+msgstr "သော့ သဘောတူညှိရာတွင် ကျရှုံးမှုများ"
+
+msgid "senha errada ou sinal ruim"
+msgstr "စကားဝှက် မှား သို့မဟုတ် အချက်ပြအား ညံ့"
+
+msgid "Quadros enviados"
+msgstr "ပို့ထားသော frame များ"
+
+msgid "Quadros recebidos"
+msgstr "လက်ခံရရှိသော frame များ"
+
+msgid "Quadros que não se decifraram"
+msgstr "ကုဒ်ဖြည်၍ မရသော frame များ"
+
+msgid "Envios repetidos"
+msgstr "ထပ်ပို့မှုများ"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "တစ်ဖက်က ပထမအကြိမ်တွင် အတည်မပြုခဲ့ပါ"
+
+msgid "Envios repetidos várias vezes"
+msgstr "အကြိမ်ကြိမ် ထပ်ပို့မှုများ"
+
+msgid "Envios que falharam"
+msgstr "မအောင်မြင်သော ပို့မှုများ"
+
+msgid "nem repetindo"
+msgstr "ထပ်ပို့သော်လည်း မရ"
+
+msgid "Confirmações que não chegaram"
+msgstr "မရောက်လာသော အတည်ပြုချက်များ"
+
+msgid "Quadros recebidos em dobro"
+msgstr "နှစ်ကြိမ် လက်ခံရသော frame များ"
+
+msgid "Quadros recebidos com defeito"
+msgstr "ပျက်စီး၍ ရောက်လာသော frame များ"
+
+msgid "interferência ou sinal fraco"
+msgstr "လှိုင်းနှောင့်ယှက်မှု သို့မဟုတ် အချက်ပြအား နည်း"
+
+msgid "imposta pela empresa"
+msgstr "ကုမ္ပဏီက ပြဋ္ဌာန်းထား"
+
+msgid "Padrões que a placa entende"
+msgstr "အဒက်ပတာ နားလည်သော စံနှုန်းများ"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi ခလုတ်နှင့် လေယာဉ်ပျံမုဒ်"
+
+msgid "O Windows escolhe a rede"
+msgstr "ကွန်ရက်ကို Windows က ရွေးသည်"
+
+msgid "Procura redes em segundo plano"
+msgstr "နောက်ခံတွင် ကွန်ရက်များ ရှာသည်"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "ဂိမ်းနှင့် ဖုန်းခေါ်ဆိုမှုတွင် ခဏတာ ရပ်တန့်မှု ဖြစ်စေနိုင်သည်"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "ကာကွယ်ထားသော ထိန်းချုပ် frame များကို လက်ခံသည်"
+
+msgid "Qualidade da transmissão"
+msgstr "ထုတ်လွှင့်မှု အရည်အသွေး"
+
+msgid "Redes por perto"
+msgstr "အနီးရှိ ကွန်ရက်များ"
+
+msgid "Ponto de acesso deste computador"
+msgstr "ဤကွန်ပျူတာ၏ access point"
+
+msgid "Aparelhos ligados a ele"
+msgstr "၎င်းနှင့် ချိတ်ဆက်ထားသော စက်ပစ္စည်းများ"
+
+msgid "Endereços"
+msgstr "လိပ်စာများ"
+
+msgid "Uso de dados"
+msgstr "ဒေတာ အသုံးပြုမှု"
+
+msgid "Itens da conexão"
+msgstr "ချိတ်ဆက်မှု၏ အစိတ်အပိုင်းများ"
+
+msgid "Redes salvas"
+msgstr "သိမ်းထားသော ကွန်ရက်များ"
+
+msgid "Redes conhecidas"
+msgstr "သိထားသော ကွန်ရက်များ"
+
+msgid "Nomes guardados (DNS)"
+msgstr "သိမ်းထားသော အမည်များ (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts ဖိုင်"
+
+msgid "Ajustes do TCP"
+msgstr "TCP ဆက်တင်များ"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "ကွန်ရက် library (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "မှတ်တမ်းတင်ထားသော ချို့ယွင်းမှုများ"
+
+msgid "Este computador"
+msgstr "ဤကွန်ပျူတာ"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "ကွန်ရက်နှင့် router ၏ တုံ့ပြန်မှုကို တိုင်းတာ"
+
+msgid "Por cima dela"
+msgstr "၎င်း၏ အပေါ်တွင်"
+
+msgid "interfaces que usam esta"
+msgstr "ဤတစ်ခုကို သုံးသော interface များ"
+
+msgid "Por baixo dela"
+msgstr "၎င်း၏ အောက်တွင်"
+
+msgid "interfaces que esta usa"
+msgstr "ဤတစ်ခု သုံးသော interface များ"
+
+msgid "{0} no envio"
+msgstr "ပို့ချိန်တွင် {0}"
+
+msgid "em teste"
+msgstr "စမ်းသပ်နေသည်"
+
+msgid "dormente, esperando um evento"
+msgstr "ငုပ်နေသည်၊ ဖြစ်ရပ်ကို စောင့်နေသည်"
+
+msgid "a interface de baixo está parada"
+msgstr "အောက်ရှိ interface ရပ်နေသည်"
+
+msgid "Uso do enlace"
+msgstr "Link အသုံးပြုမှု"
+
+msgid "o sentido que está mais cheio"
+msgstr "ပိုအလုပ်များသော ဘက်"
+
+msgid "Fila de saída"
+msgstr "အထွက်တန်းစီ"
+
+msgid "esperando a vez de sair"
+msgstr "ထွက်ရန် အလှည့်စောင့်နေသည်"
+
+msgid "Última mudança de estado"
+msgstr "နောက်ဆုံး အခြေအနေ ပြောင်းလဲမှု"
+
+msgid "vista por este programa"
+msgstr "ဤပရိုဂရမ် မြင်ခဲ့ရသည့်အတိုင်း"
+
+msgid "Acompanhada há"
+msgstr "စောင့်ကြည့်ထားချိန်"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "ဤပရိုဂရမ်က၊ အမြင့်ဆုံးနှင့် ပျမ်းမျှကို ထိုအချိန်မှ တွက်သည်"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA စာရင်းရှိ နံပါတ် {0}"
+
+msgid "virtual: feita por um programa"
+msgstr "virtual- ပရိုဂရမ်တစ်ခုက ပြုလုပ်ထား"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "Windows command များတွင် ၎င်း၏ နံပါတ်"
+
+msgid "Desde que este programa acompanha"
+msgstr "ဤပရိုဂရမ် စောင့်ကြည့်ချိန်မှစ၍"
+
+msgid "Desde que a interface ligou"
+msgstr "interface ဖွင့်ချိန်မှစ၍"
+
+msgid "pico de {0}"
+msgstr "အမြင့်ဆုံး {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "စက်တစ်လုံးတည်းအတွက် packet များ"
+
+msgid "Pacotes para várias"
+msgstr "စက်များစွာအတွက် packet များ"
+
+msgid "difusão e multidifusão"
+msgstr "broadcast နှင့် multicast"
+
+msgid "Bytes para uma máquina só"
+msgstr "စက်တစ်လုံးတည်းအတွက် byte"
+
+msgid "Bytes de multidifusão"
+msgstr "Multicast byte များ"
+
+msgid "Bytes de difusão"
+msgstr "Broadcast byte များ"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "Windows သို့မဟုတ် ပရိုဂရမ်က ဖန်တီးထား၊ စက်ရုံထုတ် မဟုတ်"
+
+msgid "somadas as placas físicas"
+msgstr "ရုပ်ပိုင်း အဒက်ပတာများ ပေါင်းလဒ်"
+
+msgid "Nenhum processo"
+msgstr "လုပ်ငန်းစဉ် မရှိ"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "တိုင်းတာမှု ဖွင့်ချိန်မှစ၍ ကွန်ရက်ကို မည်သူမျှ မသုံးပါ"
+
+msgid "não medida"
+msgstr "မတိုင်းတာပါ"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "ရွေးချယ်စရာများ၊ အထွေထွေ တဘ်တွင် ဖွင့်ပါ"
+
+msgid "Respostas da rede e do roteador"
+msgstr "ကွန်ရက်နှင့် router ၏ တုံ့ပြန်မှုများ"
+
+msgid "não medidas"
+msgstr "မတိုင်းတာပါ"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "ကွန်ရက်ကိရိယာများ (ညာကလစ်) သို့မဟုတ် ရွေးချယ်စရာများ၊ အထွေထွေ တဘ်တွင် ဖွင့်ပါ"
+
+msgid "Respostas da rede"
+msgstr "ကွန်ရက် တုံ့ပြန်မှုများ"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "ကွန်ရက် စာမျက်နှာ ဖွင့်ထားစဉ် router နှင့် အမည်ဆာဗာသို့ 5 စက္ကန့်တိုင်း စမ်းသပ် packet ပို့ပြီး အင်တာနက်အကြောင်း router သိသည်များကို မေးသည်။"
+
+msgid "Portas redirecionadas"
+msgstr "ပြန်လွှဲထားသော port များ"
+
+msgid "Servidores de DNS por domínio"
+msgstr "ဒိုမိန်းအလိုက် DNS ဆာဗာများ"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "ကုမ္ပဏီ သို့မဟုတ် VPN ၏ စည်းမျဉ်း"
+
+msgid "Rede e Internet"
+msgstr "ကွန်ရက်နှင့် အင်တာနက်"
+
+msgid "Nomes (DNS)"
+msgstr "အမည်များ (DNS)"
+
+msgid "Respostas"
+msgstr "တုံ့ပြန်မှုများ"
+
+msgid "Enlace"
+msgstr "Link"
+
+msgid "Rotas"
+msgstr "လမ်းကြောင်းများ"
+
+msgid "Vizinhos"
+msgstr "အိမ်နီးချင်းများ"
+
+msgid "Roteador"
+msgstr "Router"
+
+msgid "DNS cifrado (DoH)"
+msgstr "ကုဒ်ဝှက်ထားသော DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "မျှဝေမှုများ"
+
+msgid "VPN e discagem"
+msgstr "VPN နှင့် ဖုန်းခေါ်ချိတ်ဆက်မှု"
+
+msgid "falta o dispositivo"
+msgstr "ကိရိယာ မရှိပါ"
+
+msgid "Pico"
+msgstr "အမြင့်ဆုံး"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} လက်ခံပြီး {1} ပို့ခဲ့သည်"
+
+msgid "reservado"
+msgstr "သီးသန့်ထား"
+
+msgid "Em uso"
+msgstr "အသုံးပြုနေသည်"
+
+msgid "1 dia e {0} h"
+msgstr "1 ရက်နှင့် {0} နာရီ"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} ရက်နှင့် {1} နာရီ"
+
+msgid "Prefixo"
+msgstr "ရှေ့ဆက်"
+
+msgid "Origem"
+msgstr "မူလအရင်းအမြစ်"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP က တောင်းသည့်အခါ"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP ညွှန်ကြားသည့်အတိုင်း"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "TCP/IP ပေါ်ရှိ NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "{0} ရှိ ကုဒ်ဝှက်ထားသော DNS (DoH)"
+
+msgid "Servidor DHCP"
+msgstr "DHCP ဆာဗာ"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 ဆာဗာ"
+
+msgid "Servidor DNS"
+msgstr "DNS ဆာဗာ"
+
+msgid "Servidor WINS"
+msgstr "WINS ဆာဗာ"
+
+msgid "do Windows"
+msgstr "Windows က ပြုလုပ်ထား"
+
+msgid "Procurando"
+msgstr "ရှာနေသည်"
+
+msgid "Confirmando"
+msgstr "အတည်ပြုနေသည်"
+
+msgid "A confirmar"
+msgstr "အတည်ပြုရန် ကျန်သည်"
+
+msgid "Permanente"
+msgstr "အမြဲတမ်း"
+
+msgid "roteador"
+msgstr "router"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA၊ ဟောင်းပြီး အားနည်း"
+
+msgid "Exigida"
+msgstr "မဖြစ်မနေ လိုအပ်"
+
+msgid "Aceita"
+msgstr "လက်ခံသည်"
+
+msgid "canal {0} de {1}"
+msgstr "{1} ၏ channel {0}"
+
+msgid "Aberta"
+msgstr "အဖွင့်"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 ဘစ် AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 ဘစ် AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 ဘစ် AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 ဘစ် AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "ချိတ်ဆက်မှု ဖြုတ်နေသည်"
+
+msgid "Associando"
+msgstr "တွဲဖက်နေသည်"
+
+msgid "Procurando a rede"
+msgstr "ကွန်ရက်ကို ရှာနေသည်"
+
+msgid "Autenticando"
+msgstr "အထောက်အထား စိစစ်နေသည်"
+
+msgid "Perfil"
+msgstr "ပရိုဖိုင်"
+
+msgid "Procura"
+msgstr "ရှာဖွေမှု"
+
+msgid "Cifra"
+msgstr "ကုဒ်ဝှက်စနစ်"
+
+msgid "Faixa"
+msgstr "လှိုင်းနှုန်းစဉ်"
+
+msgid "A placa"
+msgstr "အဒက်ပတာ"
+
+msgid "Resposta"
+msgstr "တုံ့ပြန်မှု"
+
+msgid "Perdidas"
+msgstr "ပျောက်ဆုံး"
+
+msgid "{0} de {1} perguntas"
+msgstr "တောင်းဆိုမှု {1} ခုအနက် {0} ခု"
+
+msgid "Conectando"
+msgstr "ချိတ်ဆက်နေသည်"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "လက်ခံ {0} ခုနှင့် ပို့ {1} ခု"
+
+msgid "Aceito"
+msgstr "လက်ခံသည်"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV ပံ့ပိုးမှု"
+
+msgid "Modem a cabo"
+msgstr "ကေဘယ်လ် မိုဒမ်"
+
+msgid "Infravermelho"
+msgstr "အနီအောက်ရောင်ခြည်"
+
+msgid "Pronto"
+msgstr "အဆင်သင့်"
+
+msgid "Em roaming"
+msgstr "Roaming သုံးနေသည်"
+
+msgid "Assinante (IMSI)"
+msgstr "စာရင်းသွင်းသူ (IMSI)"
+
+msgid "Modem e chip"
+msgstr "မိုဒမ်နှင့် ဆင်းမ်ကတ်"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP နှင့် DNS သုံးသော အမည်"
+
+msgid "completa o nome"
+msgstr "အမည်ကို ဖြည့်စွက်ပေးသည်"
+
+msgid "Nada"
+msgstr "ဘာမျှမရှိ"
+
+msgid "Particular"
+msgstr "ကိုယ်ပိုင်"
+
+msgid "Ilimitada"
+msgstr "အကန့်အသတ်မဲ့"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (အမည်ပွား)"
+
+msgid "MX (correio)"
+msgstr "MX (မေးလ်)"
+
+msgid "TXT (texto)"
+msgstr "TXT (စာသား)"
+
+msgid "Restrita"
+msgstr "ကန့်သတ်ထား"
+
+msgid "1 = sim"
+msgstr "1 = ဟုတ်"
+
+msgid "pasta"
+msgstr "ဖိုဒါ"
+
+msgid "impressora"
+msgstr "ပရင်တာ"
+
+msgid "dispositivo"
+msgstr "ကိရိယာ"
+
+msgid "{0} travas"
+msgstr "လော့ခ် {0} ခု"
+
+msgid "cifrada"
+msgstr "ကုဒ်ဝှက်ထား"
+
+msgid "assinada"
+msgstr "လက်မှတ်ထိုးထား"
+
+msgid "Abrindo"
+msgstr "ဖွင့်နေသည်"
+
+msgid "Identificando-se"
+msgstr "လက်မှတ်ထိုးဝင်နေသည်"
+
+msgid "Identificada"
+msgstr "လက်မှတ်ထိုးဝင်ပြီး"
+
+msgid "{0} quadros"
+msgstr "frame {0} ခု"
+
+msgid "Erros"
+msgstr "အမှားများ"
+
+msgid "Mensagens"
+msgstr "မက်ဆေ့ချ်များ"
+
+msgid "comparar"
+msgstr "နှိုင်းယှဉ်"
+
+msgid "reservar"
+msgstr "ကြိုတင်သတ်မှတ်"
+
+msgid "guardar a hora"
+msgstr "အချိန် သိမ်း"
+
+msgid "nunca"
+msgstr "ဘယ်တော့မှ"
+
+msgid "livres: {0}"
+msgstr "လွတ်- {0}"
+
+msgid "cotas"
+msgstr "ခွဲတမ်းများ"
+
+msgid "fornecedor"
+msgstr "ပံ့ပိုးသူ"
+
+msgid "alerta"
+msgstr "သတိပေး"

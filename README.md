@@ -110,7 +110,7 @@ completa para investigar processos e o sistema.
 
 ## Windows clássicos, do 95 ao XP
 
-`exploreyoursystem-classico.exe` é um arquivo só, de menos de 3 MB, que não
+`exploreyoursystem-classico.exe` é um arquivo só, de uns 3 MB, que não
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 

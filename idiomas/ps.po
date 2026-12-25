@@ -9216,3 +9216,1845 @@ msgstr "د تودوخې جذبوونکی {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "مرستندویه ننوت {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "د اېکو غوښتنې (ping)"
+
+msgid "Respostas de eco"
+msgstr "د اېکو ځوابونه"
+
+msgid "Destino inalcançável"
+msgstr "مقصد ته رسېدل نه کېږي"
+
+msgid "Tempo esgotado no caminho"
+msgstr "وخت په لاره کې پای ته ورسېد"
+
+msgid "Avisos de rota melhor"
+msgstr "د غوره لارې خبرتیاوې"
+
+msgid "Procura de vizinho"
+msgstr "د ګاونډي لټون"
+
+msgid "Resposta de vizinho"
+msgstr "د ګاونډي ځواب"
+
+msgid "Anúncios de roteador"
+msgstr "د روټر اعلانونه"
+
+msgid "Mensagens com erro"
+msgstr "خطا لرونکي پیغامونه"
+
+msgid "Endereços desta máquina"
+msgstr "د دې ماشین پتې"
+
+msgid "Rotas conhecidas"
+msgstr "پېژندل شوې لارې"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "هغه ټوپونه چې پاکټ یې وهلی شي (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "د ټوټو لپاره د انتظار ثانیې"
+
+msgid "Conexões na tabela"
+msgstr "په جدول کې اړیکې"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "له تکرار مخکې تر ټولو لنډ انتظار (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "له تکرار مخکې تر ټولو اوږد انتظار (ms)"
+
+msgid "da própria máquina"
+msgstr "د همدې ماشین"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "پخپل سري: هېڅ DHCP سرور ځواب ورنه کړ"
+
+msgid "privado, só vale na rede local"
+msgstr "خصوصي، یوازې په محلي شبکه کې د اعتبار وړ"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "د چمتو کوونکي، د پېرودونکو ترمنځ شریکه (CGNAT)"
+
+msgid "multidifusão"
+msgstr "ملټي کاسټ"
+
+msgid "público"
+msgstr "عامه"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "د لینک محلي، یوازې د ګاونډیانو ترمنځ د اعتبار وړ"
+
+msgid "público, por túnel Teredo"
+msgstr "عامه، د Teredo تونل له لارې"
+
+msgid "público, por túnel 6to4"
+msgstr "عامه، د 6to4 تونل له لارې"
+
+msgid "Fixo, digitado à mão"
+msgstr "ثابته، په لاس لیکل شوې"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "روټر، له ناڅاپي پای سره (لنډمهاله، د محرمیت لپاره)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "روټر (پخپل سري سازونه)"
+
+msgid "Automático (APIPA)"
+msgstr "پخپل سري (APIPA)"
+
+msgid "Inválido"
+msgstr "ناسمه"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "تکراري: بل ماشین همدا پته کاروي"
+
+msgid "Em fim de uso"
+msgstr "د لرې کېدو په حال کې"
+
+msgid "sem prazo"
+msgstr "د وخت حد نه لري"
+
+msgid "Máscara"
+msgstr "ماسک"
+
+msgid "cabem {0} máquinas"
+msgstr "د {0} ماشینونو ځای لري"
+
+msgid "Endereço de difusão"
+msgstr "د براډ کاسټ پته"
+
+msgid "fala com todas de uma vez"
+msgstr "په یو وخت له ټولو سره خبرې کوي"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "څو بېټه د شبکې دي؛ پاتې د ماشین دي"
+
+msgid "Válido por"
+msgstr "د اعتبار موده"
+
+msgid "Preferido por"
+msgstr "د غوره توب موده"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "له هغې وروسته نوې اړیکې بله کاروي"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "د Windows له خوا د سرعت له مخې حساب شوی"
+
+msgid "fixada à mão"
+msgstr "په لاس ټاکل شوی"
+
+msgid "Métrica"
+msgstr "متریک"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · که دوه اډاپټرونه وصل وي، تر ټولو ټیټ یې ګټي"
+
+msgid "Maior pacote (MTU)"
+msgstr "تر ټولو لوی پاکټ (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "د نورو ماشینونو پاکټونه مخکې لېږي"
+
+msgid "funciona como um roteador"
+msgstr "د روټر په توګه کار کوي"
+
+msgid "Rota padrão ignorada"
+msgstr "تلواله لاره له پامه غورځول شوې"
+
+msgid "Procura de roteador"
+msgstr "د روټر لټون"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "د DHCPv6 له لارې پتې"
+
+msgid "o que o roteador anuncia"
+msgstr "هغه څه چې روټر یې اعلانوي"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "د DHCPv6 له لارې نور معلومات"
+
+msgid "Testes de endereço duplicado"
+msgstr "د تکراري پتې ازموینې"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "د پتې له کارولو مخکې پوښتنې"
+
+msgid "Vizinho lembrado por"
+msgstr "د ګاونډي د یادولو موده"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "له هغې وروسته فزیکي پته بیا تاییدېږي"
+
+msgid "Endereço obtido em"
+msgstr "د پتې د ترلاسه کولو نېټه"
+
+msgid "Renova a partir de"
+msgstr "د نوي کولو پیل"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "له هماغه DHCP سرور څخه غواړي"
+
+msgid "Procura outro servidor a partir de"
+msgstr "د بل سرور د لټون پیل"
+
+msgid "Endereço vence em"
+msgstr "د پتې د پای نېټه"
+
+msgid "Fixos, digitados à mão"
+msgstr "ثابت، په لاس لیکل شوي"
+
+msgid "Origem dos servidores"
+msgstr "د سرورونو سرچینه"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "د دې ماشین نوم په DNS کې ثبتوي"
+
+msgid "em redes com domínio"
+msgstr "په ډومین لرونکو شبکو کې"
+
+msgid "Domínio digitado à mão"
+msgstr "په لاس لیکل شوی ډومین"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "د DHCP له خوا ورکړل شوی ډومین"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "د نوم له مخې د ماشینونو د موندلو زوړ ډول"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "له دې سره پته د شبکې له یوه سرور څخه راځي"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "د DHCPv6 پېژندونکی (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "نورو شبکو ته د وتلو لاره"
+
+msgid "Sufixo desta conexão"
+msgstr "د دې اړیکې وروستاړی"
+
+msgid "completa os nomes curtos"
+msgstr "لنډ نومونه بشپړوي"
+
+msgid "Sufixo de pesquisa"
+msgstr "د لټون وروستاړی"
+
+msgid "nomes do Windows antigo"
+msgstr "د زاړه Windows نومونه"
+
+msgid "Ajustes do IPv4"
+msgstr "د IPv4 امستنې"
+
+msgid "Ajustes do IPv6"
+msgstr "د IPv6 امستنې"
+
+msgid "Grupos de multidifusão"
+msgstr "د ملټي کاسټ ډلې"
+
+msgid "todas as máquinas da rede"
+msgstr "د شبکې ټول ماشینونه"
+
+msgid "todos os roteadores"
+msgstr "ټول روټرونه"
+
+msgid "inscrição nos grupos"
+msgstr "په ډلو کې ګډون"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "په محلي شبکه کې نومونه (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "په محلي شبکه کې نومونه (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "د وسیلو موندنه (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "دقیق ساعت (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "د ګاونډیانو لټون"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "په لاس یا د DHCP له خوا ټاکل شوې"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "د روټر له خبرتیا څخه (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "مستقیم، له روټر پرته"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "تلواله لاره: هر هغه څه چې بله لاره نه لري"
+
+msgid "uma máquina só"
+msgstr "یوازې یو ماشین"
+
+msgid "rede inteira"
+msgstr "ټوله شبکه"
+
+msgid "métrica {0}"
+msgstr "متریک {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "په یاد ساتل شوی، نږدې وخت کې نه دی کارول شوی"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "جوړه کړل شوې فزیکي پته (محرمیت یا مجازي ماشین)"
+
+msgid "O que este driver não informa"
+msgstr "هغه څه چې دا ډرایور یې نه وايي"
+
+msgid "Só no envio"
+msgstr "یوازې د لېږلو پر مهال"
+
+msgid "Só no recebimento"
+msgstr "یوازې د ترلاسه کولو پر مهال"
+
+msgid "No envio e no recebimento"
+msgstr "د لېږلو او ترلاسه کولو پر مهال"
+
+msgid "desligado nas configurações do driver"
+msgstr "د ډرایور په امستنو کې بند شوی"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "د شبکې یو نصب شوی فلټر یې نه پرېږدي"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "په لاره کې یو زوړ ډرایور یې نه پرېږدي"
+
+msgid "o computador encaminha pacotes"
+msgstr "کمپیوټر پاکټونه مخکې لېږي"
+
+msgid "desligado no Windows inteiro"
+msgstr "په ټول Windows کې بند شوی"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "د مدر بورډ ملاتړ نشته (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "خپل ډرایور یې نشته"
+
+msgid "Faltam recursos no barramento"
+msgstr "په بس کې سرچینې بسنه نه کوي"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "د حافظې ساتنه نشته (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "د پتو ځای بسنه نه کوي"
+
+msgid "O Windows não permite"
+msgstr "Windows اجازه نه ورکوي"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows یې د برېښنا سپمولو لپاره بندولی شي"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "کمپیوټر په ځانګړي پاکټ راویښوي"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "کمپیوټر په تمه شویو پاکټونو راویښوي"
+
+msgid "Descansa quando não há tráfego"
+msgstr "چې ترافیک نه وي، دمه کوي"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "له کېبل یا شبکې پرته ویده کېږي"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "د کمپیوټر د خوب پر مهال ګاونډیانو ته ځواب ورکوي"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "د کمپیوټر د خوب پر مهال IPv6 ګاونډیانو ته ځواب ورکوي"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "د کمپیوټر د خوب پر مهال د Wi-Fi کیلي بدلوي"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "له خبرولو مخکې د براډ کاسټ پاکټونه راټولوي"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "هغه کار چې د پروسیسر پر ځای یې کوي"
+
+msgid "Soma de verificação do IPv4"
+msgstr "د IPv4 چک سم"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "په IPv4 کې د TCP چک سم"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "په IPv6 کې د TCP چک سم"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "په IPv4 کې د UDP چک سم"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "په IPv6 کې د UDP چک سم"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "په IPv4 کې لوی لېږدونه وېشي (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "په IPv6 کې لوی لېږدونه وېشي (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "لوی لېږدونه وېشي، نسخه 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "په IPv4 کې ترلاسه شوي پاکټونه یوځای کوي (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "په IPv6 کې ترلاسه شوي پاکټونه یوځای کوي (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "د کورونو ترمنځ وېش (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "ترلاسه کول د پروسیسر د کورونو ترمنځ وېشل کېږي"
+
+msgid "Filas de recebimento"
+msgstr "د ترلاسه کولو کتارونه"
+
+msgid "Núcleos que pode usar"
+msgstr "هغه کورونه چې کارولی یې شي"
+
+msgid "Primeiro núcleo"
+msgstr "لومړی کور"
+
+msgid "Último núcleo"
+msgstr "وروستی کور"
+
+msgid "Como escolhe os núcleos"
+msgstr "کورونه څنګه ټاکي"
+
+msgid "O mais próximo"
+msgstr "تر ټولو نږدې"
+
+msgid "O mais próximo, fixo"
+msgstr "تر ټولو نږدې، ثابت"
+
+msgid "Por nó de memória"
+msgstr "د حافظې د نوډ له مخې"
+
+msgid "Por nó de memória, fixo"
+msgstr "د حافظې د نوډ له مخې، ثابت"
+
+msgid "Os menos possíveis"
+msgstr "څومره چې کېدای شي لږ"
+
+msgid "Interrupções próprias"
+msgstr "خپل انټرپټونه"
+
+msgid "Máquinas virtuais"
+msgstr "مجازي ماشینونه"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "د هر مجازي ماشین کتارونه (VMQ)"
+
+msgid "Quantas filas"
+msgstr "څو کتارونه"
+
+msgid "Aceita qualquer VLAN"
+msgstr "هر VLAN مني"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "د ماشینونو ترمنځ شریک اډاپټر (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "هغه برخې چې پرې وېشل کېدای شي"
+
+msgid "Partes em uso"
+msgstr "کارېدونکې برخې"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "حافظې ته مستقیم لاسرسی (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "د کمپیوټرونو ترمنځ له پروسیسر پرته کاپي کوي"
+
+msgid "Máximo de conexões"
+msgstr "د اړیکو اعظمي شمېر"
+
+msgid "Linha telefônica"
+msgstr "د ټیلیفون کرښه"
+
+msgid "Rede elétrica"
+msgstr "د برېښنا کرښه"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "د لنډ واټن راډیو (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "د شبکې کېبل (802.3)"
+
+msgid "Meio físico"
+msgstr "فزیکي رسنۍ"
+
+msgid "Versão do NDIS do driver"
+msgstr "د ډرایور د NDIS نسخه"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "د Windows د شبکې هغه انټرفېس چې دا ورته لیکل شوی"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "په هماغه کېبل کې مجازي شبکه"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "دواړه لوري په یو وخت"
+
+msgid "Tem conector"
+msgstr "نښلوونکی لري"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "د شبکې په اړیکو کې پټ"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "د کېبل ټول ترافیک ترلاسه کوي"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "promiscuous حالت: کوم پروګرام شبکې ته غوږ دی"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "د ذخیرې لپاره جوړ شوی (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "له مدر بورډ سره اړیکه"
+
+msgid "A maior conexão que ela aceita"
+msgstr "تر ټولو چټکه اړیکه چې یې مني"
+
+msgid "Conexão USB"
+msgstr "د USB اړیکه"
+
+msgid "o estado de energia do dispositivo"
+msgstr "د وسیلې د برېښنا حالت"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (پر 4G ولاړ)"
+
+msgid "Modem desligado"
+msgstr "موډم بند دی"
+
+msgid "Sem chip"
+msgstr "سیم کارت نشته"
+
+msgid "Chip com defeito"
+msgstr "خراب سیم کارت"
+
+msgid "Chip sem linha ativada"
+msgstr "سیم کارت له فعالې کرښې پرته"
+
+msgid "pede o PIN do chip"
+msgstr "د سیم کارت PIN غواړي"
+
+msgid "Modem bloqueado"
+msgstr "موډم قلف دی"
+
+msgid "preso a uma operadora"
+msgstr "یوازې له یوه مخابراتي شرکت سره تړلی"
+
+msgid "Sem perfil no eSIM"
+msgstr "په eSIM کې پروفایل نشته"
+
+msgid "Fora da rede"
+msgstr "په شبکه کې نه دی"
+
+msgid "Na rede da operadora"
+msgstr "د مخابراتي شرکت په شبکه کې"
+
+msgid "Na rede de uma parceira"
+msgstr "د ملګري شرکت په شبکه کې"
+
+msgid "Recusado pela operadora"
+msgstr "د مخابراتي شرکت له خوا رد شوی"
+
+msgid "menos de 0,2 %"
+msgstr "له 0.2 % لږ"
+
+msgid "mais de 12,8 %"
+msgstr "له 12.8 % ډېر"
+
+msgid "Operadora do chip"
+msgstr "د سیم کارت مخابراتي شرکت"
+
+msgid "Operadora em uso"
+msgstr "کارېدونکی مخابراتي شرکت"
+
+msgid "Tecnologia em uso"
+msgstr "کارېدونکې ټیکنالوژي"
+
+msgid "Tecnologias da rede"
+msgstr "د شبکې ټیکنالوژۍ"
+
+msgid "Aviso da operadora"
+msgstr "د مخابراتي شرکت پیغام"
+
+msgid "Erro ao entrar na rede"
+msgstr "شبکې ته د ننوتلو خطا"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "د ډیټا شبکې ته د ننوتلو خطا"
+
+msgid "Erros no sinal"
+msgstr "د سیګنال خطاګانې"
+
+msgid "Conexão de dados"
+msgstr "د ډیټا اړیکه"
+
+msgid "Rádio no Windows"
+msgstr "په Windows کې راډیو"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "د ګرځنده شبکې تڼۍ او د الوتکې حالت"
+
+msgid "Rádio na chave do aparelho"
+msgstr "د وسیلې پر سویچ راډیو"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "د لپ‌ټاپ سویچ یا کیلي"
+
+msgid "Fabricante do modem"
+msgstr "د موډم جوړوونکی"
+
+msgid "Modelo do modem"
+msgstr "د موډم ماډل"
+
+msgid "Programa interno do modem"
+msgstr "د موډم فرم‌ویر"
+
+msgid "Tecnologias do modem"
+msgstr "د موډم ټیکنالوژۍ"
+
+msgid "Número do modem (IMEI)"
+msgstr "د موډم شمېره (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "وسیله پېژني: مه یې خپروئ"
+
+msgid "Número do chip (ICCID)"
+msgstr "د سیم کارت شمېره (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "سیم کارت پېژني: مه یې خپروئ"
+
+msgid "identifica a linha: não o publique"
+msgstr "کرښه پېژني: مه یې خپروئ"
+
+msgid "Telefone da linha"
+msgstr "د کرښې د ټیلیفون شمېره"
+
+msgid "Sem resposta"
+msgstr "ځواب نشته"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "هېڅکله یې ځواب نه دی ورکړی: ځینې وسیلې پوښتنه له پامه غورځوي"
+
+msgid "Mais rápida e mais lenta"
+msgstr "تر ټولو چټک او تر ټولو ورو"
+
+msgid "Variação"
+msgstr "بدلون"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "هغه څه چې زنګونه او لوبې خرابوي"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "پرانیستی پورټ {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "له پروګرامونو سره خبرې کوي (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "په روټر کې بند دی، یا یې نه لري"
+
+msgid "Número do modelo"
+msgstr "د ماډل شمېره"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "د شبکې پروګرامونه په روټر کې پورټونه پرانیستلی شي"
+
+msgid "Endereço na Internet"
+msgstr "په انټرنېټ کې پته"
+
+msgid "Conexão com o provedor"
+msgstr "له چمتو کوونکي سره اړیکه"
+
+msgid "Conectado há"
+msgstr "د وصل پاتې کېدو موده"
+
+msgid "Tipo do acesso"
+msgstr "د لاسرسي ډول"
+
+msgid "Cabo do provedor"
+msgstr "د چمتو کوونکي کېبل"
+
+msgid "Velocidade para receber"
+msgstr "د ترلاسه کولو سرعت"
+
+msgid "a que o roteador informa"
+msgstr "هغه چې روټر یې وايي"
+
+msgid "Velocidade para enviar"
+msgstr "د لېږلو سرعت"
+
+msgid "Recebido pelo roteador"
+msgstr "د روټر له خوا ترلاسه شوي"
+
+msgid "Enviado pelo roteador"
+msgstr "د روټر له خوا لېږل شوي"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "د شبکې له ټولو وسیلو؛ ډېر روټرونه هر 4 GB وروسته بیا له صفره پیل کوي"
+
+msgid "Tabela de portas em pé há"
+msgstr "د پورټونو د جدول د فعالیت موده"
+
+msgid "Nome na rede"
+msgstr "په شبکه کې نوم"
+
+msgid "Domínio do DNS"
+msgstr "د DNS ډومین"
+
+msgid "Difusão"
+msgstr "براډ کاسټ"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "له WINS سرور څخه پوښتي"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "براډ کاسټ، بیا د WINS سرور"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "د WINS سرور، بیا براډ کاسټ"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "د زاړه ډول نومونو لټون (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "د اډاپټرونو ترمنځ پاکټونه مخکې لېږي"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "چې دا چالان وي، د روټر په توګه کار کوي"
+
+msgid "Repassa perguntas do WINS"
+msgstr "د WINS پوښتنې مخکې لېږي"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "د زاړه Windows لپاره نوم (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "تر 15 تورو پورې"
+
+msgid "Grupo de trabalho"
+msgstr "کاري ډله"
+
+msgid "Domínio do Windows"
+msgstr "د Windows ډومین"
+
+msgid "o computador é administrado por ele"
+msgstr "کمپیوټر د همدې له خوا اداره کېږي"
+
+msgid "Descrição na rede"
+msgstr "په شبکه کې تشرېح"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "هغه څه چې نور یې د نوم ترڅنګ ویني"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "هغه پایونه چې پر لنډو نومونو ازمویل کېږي"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "لړلیک په لاس یا د شرکت له خوا ټاکل شوی"
+
+msgid "Rede local, com roteador"
+msgstr "محلي شبکه، له روټر سره"
+
+msgid "Só os vizinhos"
+msgstr "یوازې ګاونډیان"
+
+msgid "Ligada, sem tráfego"
+msgstr "وصل، ترافیک نشته"
+
+msgid "Pública"
+msgstr "عامه"
+
+msgid "Do domínio"
+msgstr "د ډومین"
+
+msgid "Limitada, com franquia"
+msgstr "محدوده، د ډیټا له ونډې سره"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "محدوده، د کارونې له مخې تادیه"
+
+msgid "passou da franquia"
+msgstr "د ډیټا له ونډې اوښتې"
+
+msgid "rede congestionada"
+msgstr "شبکه ګڼه ګوڼه لري"
+
+msgid "em roaming"
+msgstr "په رومینګ کې"
+
+msgid "perto do fim da franquia"
+msgstr "د ډیټا ونډه پای ته نږدې ده"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "د ننوتلو یوې پاڼې اړیکه درولې ده: براوزر پرانیزئ"
+
+msgid "por um proxy"
+msgstr "د پروکسي له لارې"
+
+msgid "este computador fica escondido dos outros"
+msgstr "دا کمپیوټر له نورو پټ پاتې کېږي"
+
+msgid "os outros podem ver este computador"
+msgstr "نور دا کمپیوټر لیدلی شي"
+
+msgid "Tipo da rede"
+msgstr "د شبکې ډول"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "په دې شبکه کې د Windows فایروال"
+
+msgid "Alcance em IPv4"
+msgstr "په IPv4 کې رسېدنه"
+
+msgid "Alcance em IPv6"
+msgstr "په IPv6 کې رسېدنه"
+
+msgid "Sim, sem se identificar"
+msgstr "هو، له ځان پېژندنې پرته"
+
+msgid "Sim, identificado"
+msgstr "هو، پېژندل شوی"
+
+msgid "Rede de um domínio"
+msgstr "د ډومین شبکه"
+
+msgid "Conectada desde"
+msgstr "د وصلېدو نېټه"
+
+msgid "Conhecida desde"
+msgstr "د پېژندنې نېټه"
+
+msgid "Franquia de dados"
+msgstr "د ډیټا ونډه"
+
+msgid "Gasto da franquia"
+msgstr "د ونډې کارول شوې برخه"
+
+msgid "Tamanho da franquia"
+msgstr "د ونډې اندازه"
+
+msgid "A franquia recomeça em"
+msgstr "د ونډې د بیا پیل نېټه"
+
+msgid "pela melhor das conexões"
+msgstr "د تر ټولو غوره اړیکې له لارې"
+
+msgid "conhecida desde {0}"
+msgstr "له {0} راهیسې پېژندل شوې"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "دا هغه انټرنېټ لري چې نور یې کاروي"
+
+msgid "esta recebe a Internet de outra"
+msgstr "دا انټرنېټ له بلې څخه ترلاسه کوي"
+
+msgid "Internet repartida com outros"
+msgstr "له نورو سره شریک انټرنېټ"
+
+msgid "Usa um servidor proxy"
+msgstr "پروکسي سرور کاروي"
+
+msgid "a escolha de quem usa este computador"
+msgstr "د دې کمپیوټر د کاروونکي ټاکنه"
+
+msgid "guardado, sem uso"
+msgstr "ساتل شوی، نه کارېږي"
+
+msgid "Endereços que vão direto"
+msgstr "هغه پتې چې مستقیم ځي"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "د سازونې سکرېپټ (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "د شبکې پروکسي پخپله مومي"
+
+msgid "vale para os serviços do Windows"
+msgstr "د Windows پر سروسونو پلې کېږي"
+
+msgid "Dos serviços do Windows"
+msgstr "د Windows د سروسونو لپاره"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "همدې ماشین ته اشاره کوي: په عمل کې بند شوی"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (د نومونو سرور)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (د زون مالک)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (د یوې پتې نوم)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (سروس)"
+
+msgid "registro do tipo {0}"
+msgstr "د {0} ډول ریکارډ"
+
+msgid "Não existe"
+msgstr "شتون نه لري"
+
+msgid "Sem resposta desse tipo"
+msgstr "د دې ډول ځواب نشته"
+
+msgid "vale por mais {0}"
+msgstr "د نورو {0} لپاره د اعتبار وړ"
+
+msgid "Nomes guardados"
+msgstr "ساتل شوي نومونه"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "د DNS Client سروس درېدلی"
+
+msgid "Nomes fixados"
+msgstr "ټاکل شوي نومونه"
+
+msgid "o arquivo só tem comentários"
+msgstr "فایل یوازې تبصرې لري"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "د زاړه Windows نومونه (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "تل کارېږي چې سرور یې ملاتړ وکړي"
+
+msgid "servidor que o Windows conhece"
+msgstr "هغه سرور چې Windows یې پېژني"
+
+msgid "Muito restrita"
+msgstr "ډېر محدود"
+
+msgid "Janela de recebimento que cresce"
+msgstr "د ترلاسه کولو لویېدونکې کړکۍ"
+
+msgid "A mesma, pela empresa"
+msgstr "هماغه، د شرکت له خوا ټاکل شوې"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "که شبکه یې ونه زغمي، کړکۍ کوچنۍ کوي"
+
+msgid "Controle de congestionamento"
+msgstr "د ګڼې ګوڼې کنټرول"
+
+msgid "O padrão do Windows"
+msgstr "د Windows تلواله"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "د ګڼې ګوڼې خبرتیا (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "په هر پاکټ کې وخت"
+
+msgid "Se o outro lado pedir"
+msgstr "که بل لوری وغواړي"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "په پیل کې پاکټونه، د ځواب له انتظار پرته"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "له تکرار مخکې انتظار، په پیل کې"
+
+msgid "Menor espera antes de repetir"
+msgstr "له تکرار مخکې تر ټولو لنډ انتظار"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "د اړیکې د پرانیستلو هڅې"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "له SACK پرته بدلېدونکی ځنډ زغمي"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "د ترلاسه کولو له تایید مخکې انتظار"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "له دومره پاکټونو وروسته تاییدوي"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "له وقفې وروسته ورو بیا پیل کوي"
+
+msgid "Proteção contra falta de memória"
+msgstr "د حافظې د کمښت پر وړاندې ساتنه"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "له دې ځایه د اړیکو لومړی پورټ"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "له دې ځایه د اړیکو لپاره څو پورټونه"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "ترلاسه کول د کورونو ترمنځ وېشي (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "ترلاسه شوي پاکټونه یوځای کوي (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "اډاپټر ته د کار یوه برخه پرېږدي"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "ټوله اړیکه اډاپټر ته سپاري"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "د بېلابېلو شبکو ترمنځ مستقیم لاسرسی"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "د تړل شوي پورټ تر خوشې کېدو پورې ثانیې"
+
+msgid "Última porta para conexões daqui"
+msgstr "له دې ځایه د اړیکو وروستی پورټ"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "د بې کاره اړیکې تر کتلو پورې وخت"
+
+msgid "em milissegundos"
+msgstr "په ملي ثانیو"
+
+msgid "Repetições antes de desistir"
+msgstr "له پرېښودو مخکې تکرارونه"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "د لارې تر ټولو لوی پاکټ مومي"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "لویې کړکۍ او په پاکټونو کې وخت"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "ټاکلی تایید (SACK)"
+
+msgid "Mudado no registro"
+msgstr "په رجسټري کې بدل شوی"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "د IPv6 بندې شوې برخې"
+
+msgid "todo ele"
+msgstr "ټول"
+
+msgid "Modelo {0}"
+msgstr "کینډۍ {0}"
+
+msgid "fala direto com o Windows"
+msgstr "مستقیم له Windows سره خبرې کوي"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "منځنی پروګرام: د نورو ترافیک ترې تېرېږي"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS او د hosts فایل"
+
+msgid "Domínio e rede local"
+msgstr "ډومین او محلي شبکه"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "د ګاونډیانو ترمنځ نومونه (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "د پروګرامونو ترافیک څوک لېږدوي"
+
+msgid "Quem responde pelos nomes"
+msgstr "د نومونو ځواب څوک ورکوي"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "پوښۍ، پټه: د Windows له خوا یا په قصد جوړه شوې"
+
+msgid "comunicação entre programas"
+msgstr "د پروګرامونو ترمنځ اړیکه"
+
+msgid "em uso por {0}"
+msgstr "د {0} له خوا کارېږي"
+
+msgid "há {0}, parada há {1}"
+msgstr "له {0} راهیسې، له {1} راهیسې بې کاره"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} پرانیستي فایلونه"
+
+msgid "O que este computador oferece"
+msgstr "هغه څه چې دا کمپیوټر یې وړاندې کوي"
+
+msgid "Quem está ligado aqui"
+msgstr "دلته څوک وصل دی"
+
+msgid "Arquivos abertos daqui"
+msgstr "له دې ځایه پرانیستي فایلونه"
+
+msgid "Unidades de rede"
+msgstr "د شبکې ډرایوونه"
+
+msgid "Servidores em uso"
+msgstr "کارېدونکي سرورونه"
+
+msgid "Banda larga (PPPoE)"
+msgstr "براډبانډ (PPPoE)"
+
+msgid "Conectada há"
+msgstr "د وصل پاتې کېدو موده"
+
+msgid "Compressão"
+msgstr "زېښل"
+
+msgid "{0} % no envio"
+msgstr "د لېږلو پر مهال {0} %"
+
+msgid "de todos os usuários"
+msgstr "د ټولو کارنانو لپاره"
+
+msgid "só deste usuário"
+msgstr "یوازې د دې کارن لپاره"
+
+msgid "Conexões guardadas"
+msgstr "ساتل شوې اړیکې"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "هغه VPN چې خپل پروګرام لري، د اډاپټرونو په توګه ښکاري"
+
+msgid "Endereço IP repetido na rede"
+msgstr "په شبکه کې تکراري IP پته"
+
+msgid "Portas esgotadas"
+msgstr "پورټونه خلاص شوي"
+
+msgid "Nenhuma vez"
+msgstr "هېڅکله نه"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "له DHCP څخه پته ترلاسه نه شوه"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "په DHCP کې رد شوې یا ورکه شوې پته"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "هغه نومونه چې DNS یې ځواب ورنه کړ"
+
+msgid "Nome de computador repetido na rede"
+msgstr "په شبکه کې د کمپیوټر تکراري نوم"
+
+msgid "Quedas do Wi-Fi"
+msgstr "د Wi-Fi پرې کېدل"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "ناکامې Wi-Fi اړیکې"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "د Wi-Fi پټنوم یا امنیت رد شو"
+
+msgid "Redes conectadas"
+msgstr "وصل شوې شبکې"
+
+msgid "Redes desconectadas"
+msgstr "بېلې شوې شبکې"
+
+msgid "Nas últimas 24 horas"
+msgstr "په تېرو 24 ساعتونو کې"
+
+msgid "Nos últimos 7 dias"
+msgstr "په تېرو 7 ورځو کې"
+
+msgid "Nos últimos 30 dias"
+msgstr "په تېرو 30 ورځو کې"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "په 30 ورځو کې د وصلېدو وخت"
+
+msgid "{0}, por dia"
+msgstr "{0}، د ورځې له مخې"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}، په 30 ورځو کې د پروګرام له مخې"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 او WPA3، له پټنوم سره"
+
+msgid "WPA3, com senha"
+msgstr "WPA3، له پټنوم سره"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA او WPA2، له پټنوم سره"
+
+msgid "WPA2, com senha"
+msgstr "WPA2، له پټنوم سره"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "پرانیستې، خو کوډ شوې (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "د شرکتونو WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "د شرکتونو WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP، په څو دقیقو کې ماتېږي"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "هېڅ: هر څوک وصلېدلی او اورېدلی شي"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "د لاسرسي ټکي جوړوونکی"
+
+msgid "Modelo do ponto de acesso"
+msgstr "د لاسرسي ټکي ماډل"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "د لاسرسي ټکي د ماډل شمېره"
+
+msgid "Nome do ponto de acesso"
+msgstr "د لاسرسي ټکي نوم"
+
+msgid "nome escondido"
+msgstr "پټ نوم"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz پلنوالی"
+
+msgid "WEP com chave repartida"
+msgstr "WEP له شریکې کیلي سره"
+
+msgid "WPA de empresa"
+msgstr "د شرکتونو WPA"
+
+msgid "WPA com senha"
+msgstr "WPA له پټنوم سره"
+
+msgid "WPA sem chave"
+msgstr "WPA له کیلي پرته"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 له پټنوم سره"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "د شرکتونو WPA3، 192 بېټه"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 له پټنوم سره (SAE)"
+
+msgid "Não está pronta"
+msgstr "چمتو نه دی"
+
+msgid "Rede entre aparelhos"
+msgstr "د وسیلو ترمنځ شبکه"
+
+msgid "Modo da conexão"
+msgstr "د اړیکې حالت"
+
+msgid "Perfil salvo"
+msgstr "ساتل شوی پروفایل"
+
+msgid "Perfil temporário"
+msgstr "لنډمهاله پروفایل"
+
+msgid "Procura sem proteção"
+msgstr "له ساتنې پرته لټون"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "د لاسرسي ټکی (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "د هماغې وسیلې یو له اضافي نومونو څخه"
+
+msgid "Qualidade do sinal"
+msgstr "د سیګنال کیفیت"
+
+msgid "Autenticação"
+msgstr "تصدیق"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "له کارن او سرور سره (802.1X)"
+
+msgid "Força do sinal"
+msgstr "د سیګنال ځواک"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 ډېر ښه دی؛ له -75 ښکته ستونزې پیلېږي"
+
+msgid "{0} MHz no centro"
+msgstr "په منځ کې {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "په همدې چینل کې نورې شبکې"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "د خپرونې وخت له دې سره شریکوي"
+
+msgid "Largura do canal"
+msgstr "د چینل پلنوالی"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "د لاسرسي ټکي بهیرونه"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "هغه انټنونه چې په یو وخت یې کاروي"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "د لاسرسي ټکي اعظمي سرعت"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "هغه چې دی یې اعلانوي؛ اډاپټر کېدای شي لږ انټنونه ولري"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "په دې لاسرسي ټکي کې وسیلې"
+
+msgid "o que ele anuncia"
+msgstr "هغه څه چې اعلانوي یې"
+
+msgid "Ocupação do canal"
+msgstr "د چینل بوختیا"
+
+msgid "medida pelo ponto de acesso"
+msgstr "د لاسرسي ټکي له خوا اندازه شوې"
+
+msgid "Proteção dos quadros de controle"
+msgstr "د کنټرول د چوکاټونو ساتنه"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "نه پرېږدي چې له بهره اړیکه پرې شي"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "د لاسرسي ټکي په بدلولو کې مرستې"
+
+msgid "País anunciado"
+msgstr "اعلان شوی هېواد"
+
+msgid "define os canais e a potência permitidos"
+msgstr "اجازه لرونکي چینلونه او ځواک ټاکي"
+
+msgid "Intervalo dos anúncios"
+msgstr "د اعلانونو ترمنځ واټن"
+
+msgid "Falhas ao combinar a chave"
+msgstr "د کیلي پر سر د هوکړې ناکامۍ"
+
+msgid "senha errada ou sinal ruim"
+msgstr "ناسم پټنوم یا کمزوری سیګنال"
+
+msgid "Quadros enviados"
+msgstr "لېږل شوي چوکاټونه"
+
+msgid "Quadros recebidos"
+msgstr "ترلاسه شوي چوکاټونه"
+
+msgid "Quadros que não se decifraram"
+msgstr "هغه چوکاټونه چې کوډ یې خلاص نه شو"
+
+msgid "Envios repetidos"
+msgstr "تکرار شوي لېږدونه"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "بل لوري په لومړي ځل تایید نه کړ"
+
+msgid "Envios repetidos várias vezes"
+msgstr "څو ځله تکرار شوي لېږدونه"
+
+msgid "Envios que falharam"
+msgstr "ناکام لېږدونه"
+
+msgid "nem repetindo"
+msgstr "له تکرار سره هم ونه شول"
+
+msgid "Confirmações que não chegaram"
+msgstr "هغه تاییدونه چې راونه رسېدل"
+
+msgid "Quadros recebidos em dobro"
+msgstr "دوه ځله ترلاسه شوي چوکاټونه"
+
+msgid "Quadros recebidos com defeito"
+msgstr "خراب ترلاسه شوي چوکاټونه"
+
+msgid "interferência ou sinal fraco"
+msgstr "لاسوهنه یا کمزوری سیګنال"
+
+msgid "imposta pela empresa"
+msgstr "د شرکت له خوا لازم شوی"
+
+msgid "Padrões que a placa entende"
+msgstr "هغه معیارونه چې اډاپټر پرې پوهېږي"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "د Wi-Fi تڼۍ او د الوتکې حالت"
+
+msgid "O Windows escolhe a rede"
+msgstr "شبکه Windows ټاکي"
+
+msgid "Procura redes em segundo plano"
+msgstr "په شالید کې شبکې لټوي"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "په لوبو او زنګونو کې لنډې وقفې راوستلی شي"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "د کنټرول خوندي چوکاټونه مني"
+
+msgid "Qualidade da transmissão"
+msgstr "د لېږد کیفیت"
+
+msgid "Redes por perto"
+msgstr "نږدې شبکې"
+
+msgid "Ponto de acesso deste computador"
+msgstr "د دې کمپیوټر د لاسرسي ټکی"
+
+msgid "Aparelhos ligados a ele"
+msgstr "له هغه سره وصل وسیلې"
+
+msgid "Endereços"
+msgstr "پتې"
+
+msgid "Uso de dados"
+msgstr "د ډیټا کارونه"
+
+msgid "Itens da conexão"
+msgstr "د اړیکې توکي"
+
+msgid "Redes salvas"
+msgstr "ساتل شوې شبکې"
+
+msgid "Redes conhecidas"
+msgstr "پېژندل شوې شبکې"
+
+msgid "Nomes guardados (DNS)"
+msgstr "ساتل شوي نومونه (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "د hosts فایل"
+
+msgid "Ajustes do TCP"
+msgstr "د TCP امستنې"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "د شبکې کتابتون (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "ثبت شوې ناکامۍ"
+
+msgid "Este computador"
+msgstr "دا کمپیوټر"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "د شبکې او روټر ځوابونه اندازه کول"
+
+msgid "Por cima dela"
+msgstr "تر دې پورته"
+
+msgid "interfaces que usam esta"
+msgstr "هغه انټرفېسونه چې دا کاروي"
+
+msgid "Por baixo dela"
+msgstr "تر دې لاندې"
+
+msgid "interfaces que esta usa"
+msgstr "هغه انټرفېسونه چې د دې له خوا کارول کېږي"
+
+msgid "{0} no envio"
+msgstr "د لېږلو پر مهال {0}"
+
+msgid "em teste"
+msgstr "تر ازموینې لاندې"
+
+msgid "dormente, esperando um evento"
+msgstr "ویده، د یوې پېښې په تمه"
+
+msgid "a interface de baixo está parada"
+msgstr "لاندینی انټرفېس درېدلی"
+
+msgid "Uso do enlace"
+msgstr "د لینک کارونه"
+
+msgid "o sentido que está mais cheio"
+msgstr "تر ټولو بوخت لوری"
+
+msgid "Fila de saída"
+msgstr "د وتلو کتار"
+
+msgid "esperando a vez de sair"
+msgstr "د وتلو خپل وار ته انتظار باسي"
+
+msgid "Última mudança de estado"
+msgstr "د حالت وروستی بدلون"
+
+msgid "vista por este programa"
+msgstr "د دې پروګرام له خوا لیدل شوی"
+
+msgid "Acompanhada há"
+msgstr "د څارنې موده"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "د دې پروګرام له خوا؛ اوجونه او منځنۍ له هماغه وخته شمېرل کېږي"
+
+msgid "número {0} na lista da IANA"
+msgstr "د IANA په لړلیک کې شمېره {0}"
+
+msgid "virtual: feita por um programa"
+msgstr "مجازي: د یوه پروګرام له خوا جوړ شوی"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "د Windows په کمانډونو کې یې شمېره"
+
+msgid "Desde que este programa acompanha"
+msgstr "له هغه وخته چې دا پروګرام یې څاري"
+
+msgid "Desde que a interface ligou"
+msgstr "له هغه وخته چې انټرفېس چالان شوی"
+
+msgid "pico de {0}"
+msgstr "اوج {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "د یوازې یوه ماشین لپاره پاکټونه"
+
+msgid "Pacotes para várias"
+msgstr "د څو ماشینونو لپاره پاکټونه"
+
+msgid "difusão e multidifusão"
+msgstr "براډ کاسټ او ملټي کاسټ"
+
+msgid "Bytes para uma máquina só"
+msgstr "د یوازې یوه ماشین لپاره بایټونه"
+
+msgid "Bytes de multidifusão"
+msgstr "د ملټي کاسټ بایټونه"
+
+msgid "Bytes de difusão"
+msgstr "د براډ کاسټ بایټونه"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "د Windows یا یوه پروګرام له خوا جوړه شوې، نه د فابریکې"
+
+msgid "somadas as placas físicas"
+msgstr "د فزیکي اډاپټرونو مجموعه"
+
+msgid "Nenhum processo"
+msgstr "هېڅ پروسه نشته"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "د اندازه کولو له چالانېدو راهیسې چا شبکه نه ده کارولې"
+
+msgid "não medida"
+msgstr "نه ده اندازه شوې"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "په غوراوو کې، د عمومي ټب کې چالانېږي"
+
+msgid "Respostas da rede e do roteador"
+msgstr "د شبکې او روټر ځوابونه"
+
+msgid "não medidas"
+msgstr "نه دي اندازه شوي"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "د شبکې په وسایلو کې (ښی کلیک) یا په غوراوو کې، د عمومي ټب کې یې چالان کړئ"
+
+msgid "Respostas da rede"
+msgstr "د شبکې ځوابونه"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "چې د شبکې پاڼه پرانیستې وي، په هرو 5 ثانیو کې روټر او د نومونو سرور ته د ازموینې پاکټ لېږي او له روټر پوښتي چې د انټرنېټ په اړه څه پوهېږي."
+
+msgid "Portas redirecionadas"
+msgstr "بیا لارښوول شوي پورټونه"
+
+msgid "Servidores de DNS por domínio"
+msgstr "د ډومین له مخې DNS سرورونه"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "د شرکت یا VPN قاعده"
+
+msgid "Rede e Internet"
+msgstr "شبکه او انټرنېټ"
+
+msgid "Nomes (DNS)"
+msgstr "نومونه (DNS)"
+
+msgid "Respostas"
+msgstr "ځوابونه"
+
+msgid "Enlace"
+msgstr "لینک"
+
+msgid "Rotas"
+msgstr "لارې"
+
+msgid "Vizinhos"
+msgstr "ګاونډیان"
+
+msgid "Roteador"
+msgstr "روټر"
+
+msgid "DNS cifrado (DoH)"
+msgstr "کوډ شوی DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "شریکې سرچینې"
+
+msgid "VPN e discagem"
+msgstr "VPN او ډایل اپ"
+
+msgid "falta o dispositivo"
+msgstr "وسیله نشته"
+
+msgid "Pico"
+msgstr "اوج"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} یې ترلاسه او {1} یې ولېږل"
+
+msgid "reservado"
+msgstr "ساتل شوی"
+
+msgid "Em uso"
+msgstr "په کارېدو کې"
+
+msgid "1 dia e {0} h"
+msgstr "1 ورځ او {0} ساعته"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} ورځې او {1} ساعته"
+
+msgid "Prefixo"
+msgstr "مختاړی"
+
+msgid "Origem"
+msgstr "سرچینه"
+
+msgid "Quando o DHCP pede"
+msgstr "کله چې DHCP یې وغواړي"
+
+msgid "Como o DHCP mandar"
+msgstr "لکه څنګه چې DHCP وايي"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "د TCP/IP له لارې NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "په {0} کې کوډ شوی DNS (DoH)"
+
+msgid "Servidor DHCP"
+msgstr "د DHCP سرور"
+
+msgid "Servidor DHCPv6"
+msgstr "د DHCPv6 سرور"
+
+msgid "Servidor DNS"
+msgstr "د DNS سرور"
+
+msgid "Servidor WINS"
+msgstr "د WINS سرور"
+
+msgid "do Windows"
+msgstr "د Windows له خوا جوړه شوې"
+
+msgid "Procurando"
+msgstr "لټول کېږي"
+
+msgid "Confirmando"
+msgstr "تاییدېږي"
+
+msgid "A confirmar"
+msgstr "تایید ته په تمه"
+
+msgid "Permanente"
+msgstr "تلپاتې"
+
+msgid "roteador"
+msgstr "روټر"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA، زوړ او کمزوری"
+
+msgid "Exigida"
+msgstr "اړینه"
+
+msgid "Aceita"
+msgstr "منل شوې"
+
+msgid "canal {0} de {1}"
+msgstr "په {1} کې چینل {0}"
+
+msgid "Aberta"
+msgstr "پرانیستې"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 بټه AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 بټه AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 بټه AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 بټه AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "پرې کېږي"
+
+msgid "Associando"
+msgstr "تړل کېږي"
+
+msgid "Procurando a rede"
+msgstr "شبکه لټول کېږي"
+
+msgid "Autenticando"
+msgstr "تصدیق کېږي"
+
+msgid "Perfil"
+msgstr "پروفایل"
+
+msgid "Procura"
+msgstr "لټون"
+
+msgid "Cifra"
+msgstr "سایفر"
+
+msgid "Faixa"
+msgstr "بانډ"
+
+msgid "A placa"
+msgstr "اډاپټر"
+
+msgid "Resposta"
+msgstr "ځواب"
+
+msgid "Perdidas"
+msgstr "ورک شوي"
+
+msgid "{0} de {1} perguntas"
+msgstr "له {1} غوښتنو څخه {0}"
+
+msgid "Conectando"
+msgstr "وصل کېږي"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} ترلاسه شوي او {1} لېږل شوي"
+
+msgid "Aceito"
+msgstr "ملاتړ کېږي"
+
+msgid "Suporte a SR-IOV"
+msgstr "د SR-IOV ملاتړ"
+
+msgid "Modem a cabo"
+msgstr "کېبل موډم"
+
+msgid "Infravermelho"
+msgstr "انفراریډ"
+
+msgid "Pronto"
+msgstr "چمتو"
+
+msgid "Em roaming"
+msgstr "په رومینګ کې"
+
+msgid "Assinante (IMSI)"
+msgstr "ګډونوال (IMSI)"
+
+msgid "Modem e chip"
+msgstr "موډم او سیم کارت"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "هغه نوم چې TCP/IP او DNS یې کاروي"
+
+msgid "completa o nome"
+msgstr "نوم بشپړوي"
+
+msgid "Nada"
+msgstr "هېڅ شی"
+
+msgid "Particular"
+msgstr "خصوصي"
+
+msgid "Ilimitada"
+msgstr "بې حده"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (مستعار نوم)"
+
+msgid "MX (correio)"
+msgstr "MX (برېښنالیک)"
+
+msgid "TXT (texto)"
+msgstr "TXT (متن)"
+
+msgid "Restrita"
+msgstr "محدود"
+
+msgid "1 = sim"
+msgstr "1 = هو"
+
+msgid "pasta"
+msgstr "پوښۍ"
+
+msgid "impressora"
+msgstr "پرنټر"
+
+msgid "dispositivo"
+msgstr "وسیله"
+
+msgid "{0} travas"
+msgstr "{0} قفلونه"
+
+msgid "cifrada"
+msgstr "کوډ شوې"
+
+msgid "assinada"
+msgstr "لاسلیک شوې"
+
+msgid "Abrindo"
+msgstr "پرانیستل کېږي"
+
+msgid "Identificando-se"
+msgstr "ننوځي"
+
+msgid "Identificada"
+msgstr "ننوتلې"
+
+msgid "{0} quadros"
+msgstr "{0} چوکاټونه"
+
+msgid "Erros"
+msgstr "خطاوې"
+
+msgid "Mensagens"
+msgstr "پیغامونه"
+
+msgid "comparar"
+msgstr "پرتله کول"
+
+msgid "reservar"
+msgstr "ځانګړی کول"
+
+msgid "guardar a hora"
+msgstr "د وخت ساتل"
+
+msgid "nunca"
+msgstr "هېڅکله نه"
+
+msgid "livres: {0}"
+msgstr "خالي: {0}"
+
+msgid "cotas"
+msgstr "کوټې"
+
+msgid "fornecedor"
+msgstr "وړاندې کوونکی"
+
+msgid "alerta"
+msgstr "خبرتیا"

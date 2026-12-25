@@ -9216,3 +9216,1845 @@ msgstr "የሙቀት ማስወገጃ {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "ረዳት ግቤት {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "የማሚቶ ጥያቄዎች (ping)"
+
+msgid "Respostas de eco"
+msgstr "የማሚቶ ምላሾች"
+
+msgid "Destino inalcançável"
+msgstr "መድረሻው ሊደረስበት አልቻለም"
+
+msgid "Tempo esgotado no caminho"
+msgstr "በመንገድ ላይ ጊዜው አልቋል"
+
+msgid "Avisos de rota melhor"
+msgstr "የተሻለ መንገድ ማሳወቂያዎች"
+
+msgid "Procura de vizinho"
+msgstr "የጎረቤት ፍለጋ"
+
+msgid "Resposta de vizinho"
+msgstr "የጎረቤት ምላሽ"
+
+msgid "Anúncios de roteador"
+msgstr "የራውተር ማስታወቂያዎች"
+
+msgid "Mensagens com erro"
+msgstr "ስህተት ያለባቸው መልእክቶች"
+
+msgid "Endereços desta máquina"
+msgstr "የዚህ ማሽን አድራሻዎች"
+
+msgid "Rotas conhecidas"
+msgstr "የታወቁ መንገዶች"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "ፓኬት የሚያልፋቸው ዝላዮች (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "ቁርጥራጮችን የመጠበቂያ ሰከንዶች"
+
+msgid "Conexões na tabela"
+msgstr "በሠንጠረዡ ውስጥ ያሉ ግንኙነቶች"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "እንደገና ከመሞከር በፊት አጭሩ ጥበቃ (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "እንደገና ከመሞከር በፊት ረጅሙ ጥበቃ (ms)"
+
+msgid "da própria máquina"
+msgstr "የራሱ የዚህ ማሽን"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "ራስ-ሰር፦ ምንም የDHCP አገልጋይ አልመለሰም"
+
+msgid "privado, só vale na rede local"
+msgstr "የግል፣ በአካባቢያዊ አውታረ መረብ ብቻ የሚሠራ"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "ከአቅራቢው፣ በደንበኞች መካከል የተጋራ (CGNAT)"
+
+msgid "multidifusão"
+msgstr "ብዝሃ-ስርጭት"
+
+msgid "público"
+msgstr "ይፋዊ"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "የአገናኝ፣ በጎረቤቶች መካከል ብቻ የሚሠራ"
+
+msgid "público, por túnel Teredo"
+msgstr "ይፋዊ፣ በTeredo ዋሻ በኩል"
+
+msgid "público, por túnel 6to4"
+msgstr "ይፋዊ፣ በ6to4 ዋሻ በኩል"
+
+msgid "Fixo, digitado à mão"
+msgstr "ቋሚ፣ በእጅ የተተየበ"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "ራውተር፣ በዘፈቀደ መጨረሻ (ጊዜያዊ፣ ለግላዊነት)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "ራውተር (ራስ-ውቅረት)"
+
+msgid "Automático (APIPA)"
+msgstr "ራስ-ሰር (APIPA)"
+
+msgid "Inválido"
+msgstr "ልክ ያልሆነ"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "የተደገመ፦ ሌላ ማሽን ተመሳሳዩን ይጠቀማል"
+
+msgid "Em fim de uso"
+msgstr "አገልግሎቱ እያበቃ ነው"
+
+msgid "sem prazo"
+msgstr "የጊዜ ገደብ የለውም"
+
+msgid "Máscara"
+msgstr "ጭምብል"
+
+msgid "cabem {0} máquinas"
+msgstr "ለ{0} ማሽኖች ቦታ አለ"
+
+msgid "Endereço de difusão"
+msgstr "የጠቅላላ ስርጭት አድራሻ"
+
+msgid "fala com todas de uma vez"
+msgstr "ከሁሉም ጋር በአንዴ ይነጋገራል"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "ስንት ቢቶች የአውታረ መረቡ እንደሆኑ፤ ቀሪው የማሽኑ ነው"
+
+msgid "Válido por"
+msgstr "የሚያገለግልበት ጊዜ"
+
+msgid "Preferido por"
+msgstr "የሚመረጥበት ጊዜ"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "ከዚያ በኋላ አዲስ ግንኙነቶች ሌላ ይጠቀማሉ"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "ከፍጥነቱ በWindows የተሰላ"
+
+msgid "fixada à mão"
+msgstr "በእጅ የተቀመጠ"
+
+msgid "Métrica"
+msgstr "ሜትሪክ"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · ሁለት አስማሚዎች ሲገናኙ ዝቅተኛው ይመረጣል"
+
+msgid "Maior pacote (MTU)"
+msgstr "ትልቁ ፓኬት (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "የሌሎች ማሽኖችን ፓኬቶች ያስተላልፋል"
+
+msgid "funciona como um roteador"
+msgstr "እንደ ራውተር ይሠራል"
+
+msgid "Rota padrão ignorada"
+msgstr "ነባሪው መንገድ ችላ ተብሏል"
+
+msgid "Procura de roteador"
+msgstr "የራውተር ፍለጋ"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "አድራሻዎች ከDHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "ራውተሩ የሚያስታውቀው"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "ሌላ ውሂብ ከDHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "የተደገመ አድራሻ ምርመራዎች"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "አድራሻ ከመጠቀም በፊት የሚቀርቡ ጥያቄዎች"
+
+msgid "Vizinho lembrado por"
+msgstr "ጎረቤት የሚታወስበት ጊዜ"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "ከዚያ በኋላ አካላዊ አድራሻው እንደገና ይረጋገጣል"
+
+msgid "Endereço obtido em"
+msgstr "አድራሻው የተገኘበት ጊዜ"
+
+msgid "Renova a partir de"
+msgstr "ማደስ የሚጀምርበት ጊዜ"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ያንኑ የDHCP አገልጋይ ይጠይቃል"
+
+msgid "Procura outro servidor a partir de"
+msgstr "ሌላ አገልጋይ መፈለግ የሚጀምርበት ጊዜ"
+
+msgid "Endereço vence em"
+msgstr "አድራሻው የሚያበቃበት ጊዜ"
+
+msgid "Fixos, digitados à mão"
+msgstr "ቋሚ፣ በእጅ የተተየቡ"
+
+msgid "Origem dos servidores"
+msgstr "የአገልጋዮቹ ምንጭ"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "የዚህን ማሽን ስም በDNS ይመዘግባል"
+
+msgid "em redes com domínio"
+msgstr "ጎራ ባላቸው አውታረ መረቦች"
+
+msgid "Domínio digitado à mão"
+msgstr "በእጅ የተተየበ ጎራ"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "በDHCP የተሰጠ ጎራ"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "ማሽኖችን በስም የማግኛ የቀድሞ ዘዴ"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "በእሱ አድራሻው በአውታረ መረቡ ካለ አገልጋይ ይመጣል"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "የDHCPv6 መለያ (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "ወደ ሌሎች አውታረ መረቦች መውጫው"
+
+msgid "Sufixo desta conexão"
+msgstr "የዚህ ግንኙነት ቅጥያ"
+
+msgid "completa os nomes curtos"
+msgstr "አጫጭር ስሞችን ያሟላል"
+
+msgid "Sufixo de pesquisa"
+msgstr "የፍለጋ ቅጥያ"
+
+msgid "nomes do Windows antigo"
+msgstr "የቀድሞ Windows ስሞች"
+
+msgid "Ajustes do IPv4"
+msgstr "የIPv4 ቅንብሮች"
+
+msgid "Ajustes do IPv6"
+msgstr "የIPv6 ቅንብሮች"
+
+msgid "Grupos de multidifusão"
+msgstr "የብዝሃ-ስርጭት ቡድኖች"
+
+msgid "todas as máquinas da rede"
+msgstr "በአውታረ መረቡ ያሉ ሁሉም ማሽኖች"
+
+msgid "todos os roteadores"
+msgstr "ሁሉም ራውተሮች"
+
+msgid "inscrição nos grupos"
+msgstr "ቡድኖችን መቀላቀል"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "በአካባቢያዊ አውታረ መረብ ላይ ያሉ ስሞች (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "በአካባቢያዊ አውታረ መረብ ላይ ያሉ ስሞች (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "መሣሪያዎችን ማግኘት (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "ትክክለኛ ሰዓት (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "የጎረቤት ፍለጋ"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "በእጅ ወይም በDHCP የተቀመጠ"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "ከራውተር ማሳወቂያ (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "ቀጥታ፣ በራውተር ሳያልፍ"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "ነባሪ መንገድ፦ ሌላ መንገድ የሌለው ሁሉ"
+
+msgid "uma máquina só"
+msgstr "አንድ ማሽን ብቻ"
+
+msgid "rede inteira"
+msgstr "ሙሉ አውታረ መረብ"
+
+msgid "métrica {0}"
+msgstr "ሜትሪክ {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "የሚታወስ፣ በቅርቡ ጥቅም ላይ ያልዋለ"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "የተፈጠረ አካላዊ አድራሻ (ግላዊነት ወይም ምናባዊ ማሽን)"
+
+msgid "O que este driver não informa"
+msgstr "ይህ ነጂ የማይገልጸው"
+
+msgid "Só no envio"
+msgstr "ሲላክ ብቻ"
+
+msgid "Só no recebimento"
+msgstr "ሲቀበል ብቻ"
+
+msgid "No envio e no recebimento"
+msgstr "ሲላክ እና ሲቀበል"
+
+msgid "desligado nas configurações do driver"
+msgstr "በነጂው ቅንብሮች ውስጥ ጠፍቷል"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "የተጫነ የአውታረ መረብ ማጣሪያ ይከለክለዋል"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "በመንገዱ ያለ የቆየ ነጂ ይከለክለዋል"
+
+msgid "o computador encaminha pacotes"
+msgstr "ኮምፒውተሩ ፓኬቶችን ያስተላልፋል"
+
+msgid "desligado no Windows inteiro"
+msgstr "ለመላው Windows ጠፍቷል"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "የማዘርቦርድ ድጋፍ ይጎድላል (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "የራሱ ነጂ ይጎድላል"
+
+msgid "Faltam recursos no barramento"
+msgstr "በቂ የአውቶብስ ግብዓቶች የሉም"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "የማህደረ ትውስታ ጥበቃ ይጎድላል (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "በቂ የአድራሻ ቦታ የለም"
+
+msgid "O Windows não permite"
+msgstr "Windows አይፈቅድም"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "ኃይል ለመቆጠብ Windows ሊያጠፋው ይችላል"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "ኮምፒውተሩን በልዩ ፓኬት ያነቃል"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "ኮምፒውተሩን በሚጠበቁ ፓኬቶች ያነቃል"
+
+msgid "Descansa quando não há tráfego"
+msgstr "ትራፊክ በማይኖርበት ጊዜ ያርፋል"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "ያለ ገመድ ወይም አውታረ መረብ ይተኛል"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "ኮምፒውተሩ ተኝቶ ሳለ ለጎረቤቶች ይመልሳል"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "ኮምፒውተሩ ተኝቶ ሳለ ለIPv6 ጎረቤቶች ይመልሳል"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "ኮምፒውተሩ ተኝቶ ሳለ የWi-Fi ቁልፎችን ይቀይራል"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "ከማሳወቅ በፊት የጠቅላላ ስርጭት ፓኬቶችን ይሰበስባል"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "ለፕሮሰሰሩ የሚሠራው ሥራ"
+
+msgid "Soma de verificação do IPv4"
+msgstr "የIPv4 ቼክሰም"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "የTCP ቼክሰም በIPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "የTCP ቼክሰም በIPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "የUDP ቼክሰም በIPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "የUDP ቼክሰም በIPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "ትልልቅ መላኮችን በIPv4 ይከፋፍላል (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "ትልልቅ መላኮችን በIPv6 ይከፋፍላል (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "ትልልቅ መላኮችን ይከፋፍላል፣ ስሪት 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "የተቀበሉ ፓኬቶችን በIPv4 ያጣምራል (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "የተቀበሉ ፓኬቶችን በIPv6 ያጣምራል (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "በኮሮች መካከል ማከፋፈል (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "መቀበሉ በፕሮሰሰሩ ኮሮች መካከል ይከፋፈላል"
+
+msgid "Filas de recebimento"
+msgstr "የመቀበያ ወረፋዎች"
+
+msgid "Núcleos que pode usar"
+msgstr "ሊጠቀማቸው የሚችላቸው ኮሮች"
+
+msgid "Primeiro núcleo"
+msgstr "የመጀመሪያው ኮር"
+
+msgid "Último núcleo"
+msgstr "የመጨረሻው ኮር"
+
+msgid "Como escolhe os núcleos"
+msgstr "ኮሮቹን እንዴት እንደሚመርጥ"
+
+msgid "O mais próximo"
+msgstr "በጣም ቅርቡ"
+
+msgid "O mais próximo, fixo"
+msgstr "በጣም ቅርቡ፣ ቋሚ"
+
+msgid "Por nó de memória"
+msgstr "በማህደረ ትውስታ ኖድ"
+
+msgid "Por nó de memória, fixo"
+msgstr "በማህደረ ትውስታ ኖድ፣ ቋሚ"
+
+msgid "Os menos possíveis"
+msgstr "በተቻለ መጠን ጥቂት"
+
+msgid "Interrupções próprias"
+msgstr "የራሱ ማቋረጦች"
+
+msgid "Máquinas virtuais"
+msgstr "ምናባዊ ማሽኖች"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "ወረፋዎች በምናባዊ ማሽን (VMQ)"
+
+msgid "Quantas filas"
+msgstr "ስንት ወረፋዎች"
+
+msgid "Aceita qualquer VLAN"
+msgstr "ማንኛውንም VLAN ይቀበላል"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "በማሽኖች መካከል የተጋራ አስማሚ (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "ሊከፋፈልባቸው የሚችሉ ክፍሎች"
+
+msgid "Partes em uso"
+msgstr "በጥቅም ላይ ያሉ ክፍሎች"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "ቀጥታ የማህደረ ትውስታ መዳረሻ (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "በፕሮሰሰሩ ሳያልፍ በኮምፒውተሮች መካከል ይቀዳል"
+
+msgid "Máximo de conexões"
+msgstr "ከፍተኛ የግንኙነቶች ብዛት"
+
+msgid "Linha telefônica"
+msgstr "የስልክ መስመር"
+
+msgid "Rede elétrica"
+msgstr "የኤሌክትሪክ መስመር"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "የአጭር ርቀት ሬዲዮ (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "የአውታረ መረብ ገመድ (802.3)"
+
+msgid "Meio físico"
+msgstr "አካላዊ ሚዲያ"
+
+msgid "Versão do NDIS do driver"
+msgstr "የነጂው NDIS ስሪት"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "የተጻፈለት የWindows አውታረ መረብ በይነገጽ"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "በዚያው ገመድ ውስጥ ያለ ምናባዊ አውታረ መረብ"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "ሁለቱም አቅጣጫዎች በአንድ ጊዜ"
+
+msgid "Tem conector"
+msgstr "ማገናኛ አለው"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "በአውታረ መረብ ግንኙነቶች ውስጥ የተደበቀ"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "በገመዱ ያለውን ሁሉንም ትራፊክ ይቀበላል"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "ሁሉን ተቀባይ ሁነታ፦ የሆነ ፕሮግራም አውታረ መረቡን እያዳመጠ ነው"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "ለማከማቻ የተሠራ (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "ከማዘርቦርዱ ጋር ያለው ግንኙነት"
+
+msgid "A maior conexão que ela aceita"
+msgstr "የሚቀበለው ፈጣኑ ግንኙነት"
+
+msgid "Conexão USB"
+msgstr "የUSB ግንኙነት"
+
+msgid "o estado de energia do dispositivo"
+msgstr "የመሣሪያው የኃይል ሁኔታ"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (በ4G ላይ የተመሠረተ)"
+
+msgid "Modem desligado"
+msgstr "ሞደሙ ጠፍቷል"
+
+msgid "Sem chip"
+msgstr "ሲም ካርድ የለም"
+
+msgid "Chip com defeito"
+msgstr "የተበላሸ ሲም ካርድ"
+
+msgid "Chip sem linha ativada"
+msgstr "ገቢር መስመር የሌለው ሲም ካርድ"
+
+msgid "pede o PIN do chip"
+msgstr "የሲም ካርዱን PIN ይጠይቃል"
+
+msgid "Modem bloqueado"
+msgstr "ሞደሙ ተቆልፏል"
+
+msgid "preso a uma operadora"
+msgstr "ከአንድ የስልክ ኩባንያ ጋር የታሰረ"
+
+msgid "Sem perfil no eSIM"
+msgstr "በeSIM ላይ መገለጫ የለም"
+
+msgid "Fora da rede"
+msgstr "በአውታረ መረቡ ላይ አይደለም"
+
+msgid "Na rede da operadora"
+msgstr "በስልክ ኩባንያው አውታረ መረብ ላይ"
+
+msgid "Na rede de uma parceira"
+msgstr "በአጋር ኩባንያ አውታረ መረብ ላይ"
+
+msgid "Recusado pela operadora"
+msgstr "በስልክ ኩባንያው ውድቅ ተደርጓል"
+
+msgid "menos de 0,2 %"
+msgstr "ከ0.2 % በታች"
+
+msgid "mais de 12,8 %"
+msgstr "ከ12.8 % በላይ"
+
+msgid "Operadora do chip"
+msgstr "የሲም ካርዱ የስልክ ኩባንያ"
+
+msgid "Operadora em uso"
+msgstr "በጥቅም ላይ ያለው የስልክ ኩባንያ"
+
+msgid "Tecnologia em uso"
+msgstr "በጥቅም ላይ ያለው ቴክኖሎጂ"
+
+msgid "Tecnologias da rede"
+msgstr "የአውታረ መረቡ ቴክኖሎጂዎች"
+
+msgid "Aviso da operadora"
+msgstr "የስልክ ኩባንያው መልእክት"
+
+msgid "Erro ao entrar na rede"
+msgstr "አውታረ መረቡን የመቀላቀል ስህተት"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "የውሂብ አውታረ መረቡን የመቀላቀል ስህተት"
+
+msgid "Erros no sinal"
+msgstr "የምልክት ስህተቶች"
+
+msgid "Conexão de dados"
+msgstr "የውሂብ ግንኙነት"
+
+msgid "Rádio no Windows"
+msgstr "ሬዲዮ በWindows ውስጥ"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "የተንቀሳቃሽ ስልክ አውታረ መረብ አዝራር እና የአውሮፕላን ሁነታ"
+
+msgid "Rádio na chave do aparelho"
+msgstr "ሬዲዮ በመሣሪያው ማብሪያ"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "በላፕቶፑ ላይ ያለው ማብሪያ ወይም ቁልፍ"
+
+msgid "Fabricante do modem"
+msgstr "የሞደም አምራች"
+
+msgid "Modelo do modem"
+msgstr "የሞደም ሞዴል"
+
+msgid "Programa interno do modem"
+msgstr "የሞደም ፈርምዌር"
+
+msgid "Tecnologias do modem"
+msgstr "የሞደም ቴክኖሎጂዎች"
+
+msgid "Número do modem (IMEI)"
+msgstr "የሞደም ቁጥር (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "መሣሪያውን ይለያል፦ ይፋ አያድርጉት"
+
+msgid "Número do chip (ICCID)"
+msgstr "የሲም ካርድ ቁጥር (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "ሲም ካርዱን ይለያል፦ ይፋ አያድርጉት"
+
+msgid "identifica a linha: não o publique"
+msgstr "መስመሩን ይለያል፦ ይፋ አያድርጉት"
+
+msgid "Telefone da linha"
+msgstr "የመስመሩ ስልክ ቁጥር"
+
+msgid "Sem resposta"
+msgstr "ምላሽ የለም"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "መልሶ አያውቅም፦ አንዳንድ መሣሪያዎች ጥያቄውን ችላ ይላሉ"
+
+msgid "Mais rápida e mais lenta"
+msgstr "ፈጣኑ እና ዘገምተኛው"
+
+msgid "Variação"
+msgstr "ልዩነት"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "ጥሪዎችን እና ጨዋታዎችን የሚያበላሸው"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "ክፍት ወደብ {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "ከፕሮግራሞች ጋር ይነጋገራል (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "በራውተሩ ላይ ጠፍቷል ወይም የለውም"
+
+msgid "Número do modelo"
+msgstr "የሞዴል ቁጥር"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "በአውታረ መረቡ ያሉ ፕሮግራሞች በራውተሩ ላይ ወደቦችን መክፈት ይችላሉ"
+
+msgid "Endereço na Internet"
+msgstr "በኢንተርኔት ላይ ያለው አድራሻ"
+
+msgid "Conexão com o provedor"
+msgstr "ከአቅራቢው ጋር ያለው ግንኙነት"
+
+msgid "Conectado há"
+msgstr "ተገናኝቶ የቆየበት ጊዜ"
+
+msgid "Tipo do acesso"
+msgstr "የመዳረሻ ዓይነት"
+
+msgid "Cabo do provedor"
+msgstr "የአቅራቢው ገመድ"
+
+msgid "Velocidade para receber"
+msgstr "የመቀበያ ፍጥነት"
+
+msgid "a que o roteador informa"
+msgstr "ራውተሩ የሚገልጸው"
+
+msgid "Velocidade para enviar"
+msgstr "የመላኪያ ፍጥነት"
+
+msgid "Recebido pelo roteador"
+msgstr "በራውተሩ የተቀበለ"
+
+msgid "Enviado pelo roteador"
+msgstr "በራውተሩ የተላከ"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ከአውታረ መረቡ ሁሉም መሣሪያዎች፤ ብዙዎቹ በየ4 GB ከዜሮ እንደገና ይጀምራሉ"
+
+msgid "Tabela de portas em pé há"
+msgstr "የወደብ ሠንጠረዡ የቆየበት ጊዜ"
+
+msgid "Nome na rede"
+msgstr "በአውታረ መረቡ ላይ ያለው ስም"
+
+msgid "Domínio do DNS"
+msgstr "የDNS ጎራ"
+
+msgid "Difusão"
+msgstr "ጠቅላላ ስርጭት"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "የWINS አገልጋዩን ይጠይቃል"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "ጠቅላላ ስርጭት፣ ከዚያ የWINS አገልጋይ"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "የWINS አገልጋይ፣ ከዚያ ጠቅላላ ስርጭት"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "የቀድሞ ዓይነት የስም ፍለጋ (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "በአስማሚዎች መካከል ፓኬቶችን ያስተላልፋል"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "ይህ ሲበራ እንደ ራውተር ይሠራል"
+
+msgid "Repassa perguntas do WINS"
+msgstr "የWINS ጥያቄዎችን ያስተላልፋል"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "ለቀድሞ Windows የሚያገለግል ስም (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "እስከ 15 ፊደላት"
+
+msgid "Grupo de trabalho"
+msgstr "የሥራ ቡድን"
+
+msgid "Domínio do Windows"
+msgstr "የWindows ጎራ"
+
+msgid "o computador é administrado por ele"
+msgstr "ኮምፒውተሩ በእሱ ይተዳደራል"
+
+msgid "Descrição na rede"
+msgstr "በአውታረ መረቡ ላይ ያለው መግለጫ"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "ሌሎች ከስሙ አጠገብ የሚያዩት"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "በአጫጭር ስሞች ላይ የሚሞከሩ መጨረሻዎች"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "በእጅ ወይም በድርጅቱ የተቀመጠ ዝርዝር"
+
+msgid "Rede local, com roteador"
+msgstr "አካባቢያዊ አውታረ መረብ፣ ራውተር ያለው"
+
+msgid "Só os vizinhos"
+msgstr "ጎረቤቶች ብቻ"
+
+msgid "Ligada, sem tráfego"
+msgstr "ተገናኝቷል፣ ትራፊክ የለም"
+
+msgid "Pública"
+msgstr "ይፋዊ"
+
+msgid "Do domínio"
+msgstr "የጎራ"
+
+msgid "Limitada, com franquia"
+msgstr "የተገደበ፣ የውሂብ ኮታ ያለው"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "የተገደበ፣ በአጠቃቀም የሚከፈልበት"
+
+msgid "passou da franquia"
+msgstr "ኮታው አልፏል"
+
+msgid "rede congestionada"
+msgstr "አውታረ መረቡ ተጨናንቋል"
+
+msgid "em roaming"
+msgstr "በሮሚንግ ላይ"
+
+msgid "perto do fim da franquia"
+msgstr "ኮታው ሊያልቅ ተቃርቧል"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "የመግቢያ ገጽ ግንኙነቱን ይዞታል፦ አሳሹን ይክፈቱ"
+
+msgid "por um proxy"
+msgstr "በፕሮክሲ በኩል"
+
+msgid "este computador fica escondido dos outros"
+msgstr "ይህ ኮምፒውተር ከሌሎቹ ተደብቆ ይቆያል"
+
+msgid "os outros podem ver este computador"
+msgstr "ሌሎቹ ይህን ኮምፒውተር ማየት ይችላሉ"
+
+msgid "Tipo da rede"
+msgstr "የአውታረ መረብ ዓይነት"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "የWindows ፋየርዎል በዚህ አውታረ መረብ ላይ"
+
+msgid "Alcance em IPv4"
+msgstr "ተደራሽነት በIPv4"
+
+msgid "Alcance em IPv6"
+msgstr "ተደራሽነት በIPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "አዎ፣ ማንነቱን ሳይገልጽ"
+
+msgid "Sim, identificado"
+msgstr "አዎ፣ ማንነቱ ታውቋል"
+
+msgid "Rede de um domínio"
+msgstr "የጎራ አውታረ መረብ"
+
+msgid "Conectada desde"
+msgstr "የተገናኘበት ጊዜ"
+
+msgid "Conhecida desde"
+msgstr "የታወቀበት ጊዜ"
+
+msgid "Franquia de dados"
+msgstr "የውሂብ ኮታ"
+
+msgid "Gasto da franquia"
+msgstr "ጥቅም ላይ የዋለ ኮታ"
+
+msgid "Tamanho da franquia"
+msgstr "የኮታው መጠን"
+
+msgid "A franquia recomeça em"
+msgstr "ኮታው እንደገና የሚጀምርበት ቀን"
+
+msgid "pela melhor das conexões"
+msgstr "ከግንኙነቶቹ በምርጡ በኩል"
+
+msgid "conhecida desde {0}"
+msgstr "ከ{0} ጀምሮ የታወቀ"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "ይህኛው ሌሎቹ የሚጠቀሙበት ኢንተርኔት አለው"
+
+msgid "esta recebe a Internet de outra"
+msgstr "ይህኛው ኢንተርኔትን ከሌላ ያገኛል"
+
+msgid "Internet repartida com outros"
+msgstr "ለሌሎች የተጋራ ኢንተርኔት"
+
+msgid "Usa um servidor proxy"
+msgstr "ፕሮክሲ አገልጋይ ይጠቀማል"
+
+msgid "a escolha de quem usa este computador"
+msgstr "የዚህ ኮምፒውተር ተጠቃሚ ምርጫ"
+
+msgid "guardado, sem uso"
+msgstr "ተቀምጧል፣ ጥቅም ላይ አይደለም"
+
+msgid "Endereços que vão direto"
+msgstr "በቀጥታ የሚሄዱ አድራሻዎች"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "የውቅረት ስክሪፕት (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "የአውታረ መረቡን ፕሮክሲ በራሱ ያገኛል"
+
+msgid "vale para os serviços do Windows"
+msgstr "ለWindows አገልግሎቶች ይሠራል"
+
+msgid "Dos serviços do Windows"
+msgstr "ለWindows አገልግሎቶች"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "ወደዚህ ማሽን ያመለክታል፦ በተግባር ታግዷል"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (የስም አገልጋይ)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (የዞን ባለቤት)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (የአድራሻ ስም)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (አገልግሎት)"
+
+msgid "registro do tipo {0}"
+msgstr "የ{0} ዓይነት መዝገብ"
+
+msgid "Não existe"
+msgstr "የለም"
+
+msgid "Sem resposta desse tipo"
+msgstr "የዚህ ዓይነት ምላሽ የለም"
+
+msgid "vale por mais {0}"
+msgstr "ለተጨማሪ {0} ያገለግላል"
+
+msgid "Nomes guardados"
+msgstr "የተቀመጡ ስሞች"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "የDNS ደንበኛ አገልግሎት ቆሟል"
+
+msgid "Nomes fixados"
+msgstr "ቋሚ ስሞች"
+
+msgid "o arquivo só tem comentários"
+msgstr "ፋይሉ አስተያየቶች ብቻ አሉት"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "የቀድሞ Windows ስሞች (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "አገልጋዩ ሲደግፈው ሁልጊዜ ጥቅም ላይ ይውላል"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows የሚያውቀው አገልጋይ"
+
+msgid "Muito restrita"
+msgstr "በጣም የተገደበ"
+
+msgid "Janela de recebimento que cresce"
+msgstr "የሚያድግ የመቀበያ መስኮት"
+
+msgid "A mesma, pela empresa"
+msgstr "ያው፣ በድርጅቱ የተቀመጠ"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "አውታረ መረቡ ካልቻለ መስኮቱን ይቀንሳል"
+
+msgid "Controle de congestionamento"
+msgstr "የመጨናነቅ ቁጥጥር"
+
+msgid "O padrão do Windows"
+msgstr "የWindows ነባሪ"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "የመጨናነቅ ማሳወቂያ (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "በእያንዳንዱ ፓኬት ውስጥ ሰዓት"
+
+msgid "Se o outro lado pedir"
+msgstr "ሌላኛው ወገን ከጠየቀ"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "መጀመሪያ ላይ ምላሽ ሳይጠብቁ የሚላኩ ፓኬቶች"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "እንደገና ከመሞከር በፊት ያለ ጥበቃ፣ መጀመሪያ ላይ"
+
+msgid "Menor espera antes de repetir"
+msgstr "እንደገና ከመሞከር በፊት አጭሩ ጥበቃ"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "ግንኙነት የመክፈት ሙከራዎች"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "ያለ SACK ተለዋዋጭ መዘግየትን ይታገሳል"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "መቀበልን ከማረጋገጥ በፊት ያለ ጥበቃ"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "በየስንት ፓኬቶች እንደሚያረጋግጥ"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "ከቆይታ በኋላ በዝግታ እንደገና ይጀምራል"
+
+msgid "Proteção contra falta de memória"
+msgstr "ከማህደረ ትውስታ እጥረት ጥበቃ"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "ከዚህ ለሚነሱ ግንኙነቶች የመጀመሪያው ወደብ"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "ከዚህ ለሚነሱ ግንኙነቶች ስንት ወደቦች"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "መቀበሉን በኮሮች መካከል ያከፋፍላል (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "የተቀበሉ ፓኬቶችን ያጣምራል (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "አስማሚው የሥራውን ክፍል እንዲሠራ ይፈቅዳል"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "ሙሉውን ግንኙነት ለአስማሚው ያስረክባል"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "በተለያዩ አውታረ መረቦች መካከል ቀጥታ መዳረሻ"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "የተዘጋ ወደብ እስኪለቀቅ ያሉ ሰከንዶች"
+
+msgid "Última porta para conexões daqui"
+msgstr "ከዚህ ለሚነሱ ግንኙነቶች የመጨረሻው ወደብ"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "ሥራ ፈት ግንኙነት እስኪመረመር ያለው ጊዜ"
+
+msgid "em milissegundos"
+msgstr "በሚሊሰከንዶች"
+
+msgid "Repetições antes de desistir"
+msgstr "ተስፋ ከመቁረጥ በፊት ድጋሚ ሙከራዎች"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "ለመንገዱ ትልቁን ፓኬት ያገኛል"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "ትልልቅ መስኮቶች እና በፓኬቶች ውስጥ ሰዓት"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "መራጭ ማረጋገጫ (SACK)"
+
+msgid "Mudado no registro"
+msgstr "በመዝገብ ቤቱ ውስጥ የተለወጠ"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "የጠፉ የIPv6 ክፍሎች"
+
+msgid "todo ele"
+msgstr "ሁሉም"
+
+msgid "Modelo {0}"
+msgstr "አብነት {0}"
+
+msgid "fala direto com o Windows"
+msgstr "በቀጥታ ከWindows ጋር ይነጋገራል"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "መካከል ላይ ያለ ፕሮግራም፦ የሌሎቹ ትራፊክ በእሱ በኩል ያልፋል"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS እና hosts ፋይል"
+
+msgid "Domínio e rede local"
+msgstr "ጎራ እና አካባቢያዊ አውታረ መረብ"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "በጎረቤቶች መካከል ያሉ ስሞች (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "የፕሮግራሞችን ትራፊክ የሚያጓጉዘው"
+
+msgid "Quem responde pelos nomes"
+msgstr "ለስሞች የሚመልሰው"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "አቃፊ፣ የተደበቀ፦ በWindows ወይም ሆን ተብሎ የተሠራ"
+
+msgid "comunicação entre programas"
+msgstr "በፕሮግራሞች መካከል ያለ ግንኙነት"
+
+msgid "em uso por {0}"
+msgstr "በ{0} ጥቅም ላይ ያለ"
+
+msgid "há {0}, parada há {1}"
+msgstr "ለ{0}፣ ለ{1} ሥራ ፈት"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} ክፍት ፋይሎች"
+
+msgid "O que este computador oferece"
+msgstr "ይህ ኮምፒውተር የሚያቀርበው"
+
+msgid "Quem está ligado aqui"
+msgstr "እዚህ የተገናኘው ማን ነው"
+
+msgid "Arquivos abertos daqui"
+msgstr "ከዚህ የተከፈቱ ፋይሎች"
+
+msgid "Unidades de rede"
+msgstr "የአውታረ መረብ ድራይቮች"
+
+msgid "Servidores em uso"
+msgstr "በጥቅም ላይ ያሉ አገልጋዮች"
+
+msgid "Banda larga (PPPoE)"
+msgstr "ብሮድባንድ (PPPoE)"
+
+msgid "Conectada há"
+msgstr "ተገናኝቶ የቆየበት ጊዜ"
+
+msgid "Compressão"
+msgstr "መጭመቅ"
+
+msgid "{0} % no envio"
+msgstr "ሲላክ {0} %"
+
+msgid "de todos os usuários"
+msgstr "ለሁሉም ተጠቃሚዎች"
+
+msgid "só deste usuário"
+msgstr "ለዚህ ተጠቃሚ ብቻ"
+
+msgid "Conexões guardadas"
+msgstr "የተቀመጡ ግንኙነቶች"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "የራሳቸው ፕሮግራም ያላቸው VPNዎች እንደ አስማሚዎች ይታያሉ"
+
+msgid "Endereço IP repetido na rede"
+msgstr "በአውታረ መረቡ ላይ የተደገመ የIP አድራሻ"
+
+msgid "Portas esgotadas"
+msgstr "ወደቦቹ አልቀዋል"
+
+msgid "Nenhuma vez"
+msgstr "በጭራሽ"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "ከDHCP አድራሻ አልተገኘም"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "በDHCP የተከለከለ ወይም የጠፋ አድራሻ"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "ከDNS ምላሽ ያላገኙ ስሞች"
+
+msgid "Nome de computador repetido na rede"
+msgstr "በአውታረ መረቡ ላይ የተደገመ የኮምፒውተር ስም"
+
+msgid "Quedas do Wi-Fi"
+msgstr "የWi-Fi መቋረጦች"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "ያልተሳኩ የWi-Fi ግንኙነቶች"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "የWi-Fi የይለፍ ቃል ወይም ደህንነት ውድቅ ሆኗል"
+
+msgid "Redes conectadas"
+msgstr "የተገናኙ አውታረ መረቦች"
+
+msgid "Redes desconectadas"
+msgstr "የተቋረጡ አውታረ መረቦች"
+
+msgid "Nas últimas 24 horas"
+msgstr "ባለፉት 24 ሰዓታት"
+
+msgid "Nos últimos 7 dias"
+msgstr "ባለፉት 7 ቀናት"
+
+msgid "Nos últimos 30 dias"
+msgstr "ባለፉት 30 ቀናት"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "በ30 ቀናት ውስጥ የተገናኘበት ጊዜ"
+
+msgid "{0}, por dia"
+msgstr "{0}፣ በቀን"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}፣ በፕሮግራም በ30 ቀናት ውስጥ"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 እና WPA3፣ የይለፍ ቃል ያለው"
+
+msgid "WPA3, com senha"
+msgstr "WPA3፣ የይለፍ ቃል ያለው"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA እና WPA2፣ የይለፍ ቃል ያለው"
+
+msgid "WPA2, com senha"
+msgstr "WPA2፣ የይለፍ ቃል ያለው"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "ክፍት፣ ግን የተመሰጠረ (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "የድርጅት WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "የድርጅት WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP፣ በደቂቃዎች ውስጥ የሚሰበር"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "ምንም፦ ማንኛውም ሰው ገብቶ ማዳመጥ ይችላል"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "የመዳረሻ ነጥቡ አምራች"
+
+msgid "Modelo do ponto de acesso"
+msgstr "የመዳረሻ ነጥቡ ሞዴል"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "የመዳረሻ ነጥቡ የሞዴል ቁጥር"
+
+msgid "Nome do ponto de acesso"
+msgstr "የመዳረሻ ነጥቡ ስም"
+
+msgid "nome escondido"
+msgstr "የተደበቀ ስም"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz ስፋት"
+
+msgid "WEP com chave repartida"
+msgstr "የጋራ ቁልፍ ያለው WEP"
+
+msgid "WPA de empresa"
+msgstr "የድርጅት WPA"
+
+msgid "WPA com senha"
+msgstr "WPA ከይለፍ ቃል ጋር"
+
+msgid "WPA sem chave"
+msgstr "WPA ያለ ቁልፍ"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 ከይለፍ ቃል ጋር"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "የድርጅት WPA3፣ 192 ቢት"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 ከይለፍ ቃል ጋር (SAE)"
+
+msgid "Não está pronta"
+msgstr "ዝግጁ አይደለም"
+
+msgid "Rede entre aparelhos"
+msgstr "በመሣሪያዎች መካከል ያለ አውታረ መረብ"
+
+msgid "Modo da conexão"
+msgstr "የግንኙነት ሁነታ"
+
+msgid "Perfil salvo"
+msgstr "የተቀመጠ መገለጫ"
+
+msgid "Perfil temporário"
+msgstr "ጊዜያዊ መገለጫ"
+
+msgid "Procura sem proteção"
+msgstr "ያለ ጥበቃ ፍለጋ"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "የመዳረሻ ነጥብ (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "ከተመሳሳዩ መሣሪያ ተጨማሪ ስሞች አንዱ"
+
+msgid "Qualidade do sinal"
+msgstr "የምልክት ጥራት"
+
+msgid "Autenticação"
+msgstr "ማረጋገጫ"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "ከተጠቃሚ እና አገልጋይ ጋር (802.1X)"
+
+msgid "Força do sinal"
+msgstr "የምልክት ጥንካሬ"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 በጣም ጥሩ ነው፤ ከ-75 በታች መሰናከል ይጀምራል"
+
+msgid "{0} MHz no centro"
+msgstr "በመሃል {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "በተመሳሳዩ ሰርጥ ላይ ያሉ ሌሎች አውታረ መረቦች"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "የአየር ጊዜን ከዚህኛው ጋር ይጋራሉ"
+
+msgid "Largura do canal"
+msgstr "የሰርጥ ስፋት"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "የመዳረሻ ነጥቡ ዥረቶች"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "በአንድ ጊዜ የሚጠቀማቸው አንቴናዎች"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "የመዳረሻ ነጥቡ ከፍተኛ ፍጥነት"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "እሱ የሚያስታውቀው፤ አስማሚው ያነሱ አንቴናዎች ሊኖሩት ይችላል"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "በዚህ የመዳረሻ ነጥብ ላይ ያሉ መሣሪያዎች"
+
+msgid "o que ele anuncia"
+msgstr "እሱ የሚያስታውቀው"
+
+msgid "Ocupação do canal"
+msgstr "የሰርጥ መያዝ"
+
+msgid "medida pelo ponto de acesso"
+msgstr "በመዳረሻ ነጥቡ የተለካ"
+
+msgid "Proteção dos quadros de controle"
+msgstr "የመቆጣጠሪያ ክፈፎች ጥበቃ"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "ከውጭ ያሉ ሰዎች ግንኙነቱን እንዳያቋርጡ ይከላከላል"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "የመዳረሻ ነጥብ ለመቀየር የሚረዱ"
+
+msgid "País anunciado"
+msgstr "የተገለጸ አገር"
+
+msgid "define os canais e a potência permitidos"
+msgstr "የሚፈቀዱትን ሰርጦች እና ኃይል ይወስናል"
+
+msgid "Intervalo dos anúncios"
+msgstr "የማስታወቂያ ክፍተት"
+
+msgid "Falhas ao combinar a chave"
+msgstr "በቁልፉ የመስማማት ውድቀቶች"
+
+msgid "senha errada ou sinal ruim"
+msgstr "የተሳሳተ የይለፍ ቃል ወይም ደካማ ምልክት"
+
+msgid "Quadros enviados"
+msgstr "የተላኩ ክፈፎች"
+
+msgid "Quadros recebidos"
+msgstr "የተቀበሉ ክፈፎች"
+
+msgid "Quadros que não se decifraram"
+msgstr "ሊፈቱ ያልቻሉ ክፈፎች"
+
+msgid "Envios repetidos"
+msgstr "የተደገሙ መላኮች"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "ሌላኛው ወገን በመጀመሪያው ጊዜ አላረጋገጠም"
+
+msgid "Envios repetidos várias vezes"
+msgstr "ብዙ ጊዜ የተደገሙ መላኮች"
+
+msgid "Envios que falharam"
+msgstr "ያልተሳኩ መላኮች"
+
+msgid "nem repetindo"
+msgstr "ተደግሞም እንኳ አልተሳካም"
+
+msgid "Confirmações que não chegaram"
+msgstr "ያልደረሱ ማረጋገጫዎች"
+
+msgid "Quadros recebidos em dobro"
+msgstr "ሁለት ጊዜ የተቀበሉ ክፈፎች"
+
+msgid "Quadros recebidos com defeito"
+msgstr "ተበላሽተው የተቀበሉ ክፈፎች"
+
+msgid "interferência ou sinal fraco"
+msgstr "ጣልቃ ገብነት ወይም ደካማ ምልክት"
+
+msgid "imposta pela empresa"
+msgstr "በድርጅቱ የተጣለ"
+
+msgid "Padrões que a placa entende"
+msgstr "አስማሚው የሚረዳቸው መስፈርቶች"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "የWi-Fi አዝራር እና የአውሮፕላን ሁነታ"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows አውታረ መረቡን ይመርጣል"
+
+msgid "Procura redes em segundo plano"
+msgstr "አውታረ መረቦችን በጀርባ ይፈልጋል"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "በጨዋታዎች እና ጥሪዎች ላይ አጭር መቆራረጥ ሊያስከትል ይችላል"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "የተጠበቁ የመቆጣጠሪያ ክፈፎችን ይቀበላል"
+
+msgid "Qualidade da transmissão"
+msgstr "የማስተላለፍ ጥራት"
+
+msgid "Redes por perto"
+msgstr "በአቅራቢያ ያሉ አውታረ መረቦች"
+
+msgid "Ponto de acesso deste computador"
+msgstr "የዚህ ኮምፒውተር የመዳረሻ ነጥብ"
+
+msgid "Aparelhos ligados a ele"
+msgstr "ከእሱ ጋር የተገናኙ መሣሪያዎች"
+
+msgid "Endereços"
+msgstr "አድራሻዎች"
+
+msgid "Uso de dados"
+msgstr "የውሂብ አጠቃቀም"
+
+msgid "Itens da conexão"
+msgstr "የግንኙነት ንጥሎች"
+
+msgid "Redes salvas"
+msgstr "የተቀመጡ አውታረ መረቦች"
+
+msgid "Redes conhecidas"
+msgstr "የታወቁ አውታረ መረቦች"
+
+msgid "Nomes guardados (DNS)"
+msgstr "የተቀመጡ ስሞች (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts ፋይል"
+
+msgid "Ajustes do TCP"
+msgstr "የTCP ቅንብሮች"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "የአውታረ መረብ ቤተ-መጽሐፍት (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "የተመዘገቡ ውድቀቶች"
+
+msgid "Este computador"
+msgstr "ይህ ኮምፒውተር"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "የአውታረ መረቡን እና የራውተሩን ምላሾች ለካ"
+
+msgid "Por cima dela"
+msgstr "ከእሱ በላይ"
+
+msgid "interfaces que usam esta"
+msgstr "ይህን የሚጠቀሙ በይነገጾች"
+
+msgid "Por baixo dela"
+msgstr "ከእሱ በታች"
+
+msgid "interfaces que esta usa"
+msgstr "ይህኛው የሚጠቀማቸው በይነገጾች"
+
+msgid "{0} no envio"
+msgstr "ሲላክ {0}"
+
+msgid "em teste"
+msgstr "በሙከራ ላይ"
+
+msgid "dormente, esperando um evento"
+msgstr "የተኛ፣ ክስተት እየጠበቀ"
+
+msgid "a interface de baixo está parada"
+msgstr "ከታች ያለው በይነገጽ ቆሟል"
+
+msgid "Uso do enlace"
+msgstr "የአገናኝ አጠቃቀም"
+
+msgid "o sentido que está mais cheio"
+msgstr "ይበልጥ የተጨናነቀው አቅጣጫ"
+
+msgid "Fila de saída"
+msgstr "የውጪ ወረፋ"
+
+msgid "esperando a vez de sair"
+msgstr "ለመውጣት ተራቸውን እየጠበቁ"
+
+msgid "Última mudança de estado"
+msgstr "የመጨረሻው የሁኔታ ለውጥ"
+
+msgid "vista por este programa"
+msgstr "በዚህ ፕሮግራም የታየ"
+
+msgid "Acompanhada há"
+msgstr "ክትትል የተደረገበት ጊዜ"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "በዚህ ፕሮግራም፤ ከፍተኛዎቹ እና አማካዮቹ ከዚያ ጀምሮ ይቆጠራሉ"
+
+msgid "número {0} na lista da IANA"
+msgstr "በIANA ዝርዝር ላይ ቁጥር {0}"
+
+msgid "virtual: feita por um programa"
+msgstr "ምናባዊ፦ በፕሮግራም የተሠራ"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "በWindows ትዕዛዞች ውስጥ ያለው ቁጥሩ"
+
+msgid "Desde que este programa acompanha"
+msgstr "ይህ ፕሮግራም መከታተል ከጀመረ ወዲህ"
+
+msgid "Desde que a interface ligou"
+msgstr "በይነገጹ ከበራ ወዲህ"
+
+msgid "pico de {0}"
+msgstr "ከፍተኛ {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "ለአንድ ማሽን ብቻ የሆኑ ፓኬቶች"
+
+msgid "Pacotes para várias"
+msgstr "ለብዙዎች የሆኑ ፓኬቶች"
+
+msgid "difusão e multidifusão"
+msgstr "ጠቅላላ ስርጭት እና ብዝሃ-ስርጭት"
+
+msgid "Bytes para uma máquina só"
+msgstr "ለአንድ ማሽን ብቻ የሆኑ ባይቶች"
+
+msgid "Bytes de multidifusão"
+msgstr "የብዝሃ-ስርጭት ባይቶች"
+
+msgid "Bytes de difusão"
+msgstr "የጠቅላላ ስርጭት ባይቶች"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "በWindows ወይም በፕሮግራም የተፈጠረ እንጂ ከፋብሪካ ያልሆነ"
+
+msgid "somadas as placas físicas"
+msgstr "የአካላዊ አስማሚዎች ድምር"
+
+msgid "Nenhum processo"
+msgstr "ምንም ሂደት የለም"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "መለካቱ ከበራ ወዲህ ማንም አውታረ መረቡን አልተጠቀመም"
+
+msgid "não medida"
+msgstr "አልተለካም"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "በአማራጮች፣ በአጠቃላይ ትር ውስጥ ያብሩት"
+
+msgid "Respostas da rede e do roteador"
+msgstr "የአውታረ መረቡ እና የራውተሩ ምላሾች"
+
+msgid "não medidas"
+msgstr "አልተለኩም"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "በአውታረ መረብ መሣሪያዎች (ቀኝ-ጠቅ) ወይም በአማራጮች፣ በአጠቃላይ ትር ውስጥ ያብሩት"
+
+msgid "Respostas da rede"
+msgstr "የአውታረ መረብ ምላሾች"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "የአውታረ መረብ ገጹ ክፍት ሲሆን በየ5 ሰከንዱ ወደ ራውተሩ እና ወደ ስም አገልጋዩ የሙከራ ፓኬት ይልካል፣ ራውተሩንም ስለ ኢንተርኔት የሚያውቀውን ይጠይቃል።"
+
+msgid "Portas redirecionadas"
+msgstr "አቅጣጫቸው የተቀየረ ወደቦች"
+
+msgid "Servidores de DNS por domínio"
+msgstr "የDNS አገልጋዮች በጎራ"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "የድርጅቱ ወይም የVPN ደንብ"
+
+msgid "Rede e Internet"
+msgstr "አውታረ መረብ እና ኢንተርኔት"
+
+msgid "Nomes (DNS)"
+msgstr "ስሞች (DNS)"
+
+msgid "Respostas"
+msgstr "ምላሾች"
+
+msgid "Enlace"
+msgstr "አገናኝ"
+
+msgid "Rotas"
+msgstr "መንገዶች"
+
+msgid "Vizinhos"
+msgstr "ጎረቤቶች"
+
+msgid "Roteador"
+msgstr "ራውተር"
+
+msgid "DNS cifrado (DoH)"
+msgstr "የተመሰጠረ DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "የተጋሩ ግብዓቶች"
+
+msgid "VPN e discagem"
+msgstr "VPN እና መደወያ"
+
+msgid "falta o dispositivo"
+msgstr "መሣሪያው ይጎድላል"
+
+msgid "Pico"
+msgstr "ከፍተኛ"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} ተቀብሏል እና {1} ልኳል"
+
+msgid "reservado"
+msgstr "የተጠበቀ ክልል"
+
+msgid "Em uso"
+msgstr "በጥቅም ላይ"
+
+msgid "1 dia e {0} h"
+msgstr "1 ቀን እና {0} ሰ"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} ቀናት እና {1} ሰ"
+
+msgid "Prefixo"
+msgstr "ቅድመ-ቅጥያ"
+
+msgid "Origem"
+msgstr "ምንጭ"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP ሲጠይቅ"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP እንደሚያዘው"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS በTCP/IP ላይ"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "የተመሰጠረ DNS (DoH) በ{0}"
+
+msgid "Servidor DHCP"
+msgstr "የDHCP አገልጋይ"
+
+msgid "Servidor DHCPv6"
+msgstr "የDHCPv6 አገልጋይ"
+
+msgid "Servidor DNS"
+msgstr "የDNS አገልጋይ"
+
+msgid "Servidor WINS"
+msgstr "የWINS አገልጋይ"
+
+msgid "do Windows"
+msgstr "በWindows የተፈጠረ"
+
+msgid "Procurando"
+msgstr "በመፈለግ ላይ"
+
+msgid "Confirmando"
+msgstr "በማረጋገጥ ላይ"
+
+msgid "A confirmar"
+msgstr "ገና የሚረጋገጥ"
+
+msgid "Permanente"
+msgstr "ቋሚ"
+
+msgid "roteador"
+msgstr "ራውተር"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA፣ የቆየ እና ደካማ"
+
+msgid "Exigida"
+msgstr "አስፈላጊ"
+
+msgid "Aceita"
+msgstr "ተቀባይነት ያለው"
+
+msgid "canal {0} de {1}"
+msgstr "ሰርጥ {0} በ{1} ላይ"
+
+msgid "Aberta"
+msgstr "ክፍት"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "ባለ 128 ቢት AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "ባለ 128 ቢት AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "ባለ 256 ቢት AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "ባለ 256 ቢት AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "ግንኙነትን በማቋረጥ ላይ"
+
+msgid "Associando"
+msgstr "በመቆራኘት ላይ"
+
+msgid "Procurando a rede"
+msgstr "አውታረ መረቡን በመፈለግ ላይ"
+
+msgid "Autenticando"
+msgstr "ማንነትን በማረጋገጥ ላይ"
+
+msgid "Perfil"
+msgstr "መገለጫ"
+
+msgid "Procura"
+msgstr "ፍለጋ"
+
+msgid "Cifra"
+msgstr "የምስጠራ ስልት"
+
+msgid "Faixa"
+msgstr "ባንድ"
+
+msgid "A placa"
+msgstr "አስማሚው"
+
+msgid "Resposta"
+msgstr "ምላሽ"
+
+msgid "Perdidas"
+msgstr "የጠፉ"
+
+msgid "{0} de {1} perguntas"
+msgstr "ከ{1} ጥያቄዎች ውስጥ {0}"
+
+msgid "Conectando"
+msgstr "በመገናኘት ላይ"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} የተቀበለ እና {1} የተላከ"
+
+msgid "Aceito"
+msgstr "ይደገፋል"
+
+msgid "Suporte a SR-IOV"
+msgstr "የSR-IOV ድጋፍ"
+
+msgid "Modem a cabo"
+msgstr "የኬብል ሞደም"
+
+msgid "Infravermelho"
+msgstr "ኢንፍራሬድ"
+
+msgid "Pronto"
+msgstr "ዝግጁ"
+
+msgid "Em roaming"
+msgstr "በሮሚንግ ላይ"
+
+msgid "Assinante (IMSI)"
+msgstr "ተመዝጋቢ (IMSI)"
+
+msgid "Modem e chip"
+msgstr "ሞደም እና ሲም ካርድ"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP እና DNS የሚጠቀሙበት"
+
+msgid "completa o nome"
+msgstr "ስሙን ያሟላል"
+
+msgid "Nada"
+msgstr "ምንም"
+
+msgid "Particular"
+msgstr "የግል"
+
+msgid "Ilimitada"
+msgstr "ያልተገደበ"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (ተለዋጭ ስም)"
+
+msgid "MX (correio)"
+msgstr "MX (ደብዳቤ)"
+
+msgid "TXT (texto)"
+msgstr "TXT (ጽሑፍ)"
+
+msgid "Restrita"
+msgstr "የተገደበ"
+
+msgid "1 = sim"
+msgstr "1 = አዎ"
+
+msgid "pasta"
+msgstr "አቃፊ"
+
+msgid "impressora"
+msgstr "አታሚ"
+
+msgid "dispositivo"
+msgstr "መሣሪያ"
+
+msgid "{0} travas"
+msgstr "{0} ቁልፎች"
+
+msgid "cifrada"
+msgstr "የተመሰጠረ"
+
+msgid "assinada"
+msgstr "የተፈረመ"
+
+msgid "Abrindo"
+msgstr "በመክፈት ላይ"
+
+msgid "Identificando-se"
+msgstr "በመግባት ላይ"
+
+msgid "Identificada"
+msgstr "ገብቷል"
+
+msgid "{0} quadros"
+msgstr "{0} ክፈፎች"
+
+msgid "Erros"
+msgstr "ስህተቶች"
+
+msgid "Mensagens"
+msgstr "መልእክቶች"
+
+msgid "comparar"
+msgstr "ማወዳደር"
+
+msgid "reservar"
+msgstr "ማስያዝ"
+
+msgid "guardar a hora"
+msgstr "ሰዓቱን ማስቀመጥ"
+
+msgid "nunca"
+msgstr "በጭራሽ"
+
+msgid "livres: {0}"
+msgstr "ነፃ፦ {0}"
+
+msgid "cotas"
+msgstr "ኮታዎች"
+
+msgid "fornecedor"
+msgstr "አቅራቢ"
+
+msgid "alerta"
+msgstr "ማስጠንቀቂያ"

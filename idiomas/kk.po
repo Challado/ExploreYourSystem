@@ -9216,3 +9216,1845 @@ msgstr "Радиатор {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Қосымша кіріс {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Эхо сұраулары (ping)"
+
+msgid "Respostas de eco"
+msgstr "Эхо жауаптары"
+
+msgid "Destino inalcançável"
+msgstr "Межелі орын қолжетімсіз"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Жолда уақыт таусылды"
+
+msgid "Avisos de rota melhor"
+msgstr "Жақсырақ маршрут туралы хабарландырулар"
+
+msgid "Procura de vizinho"
+msgstr "Көршіні іздеу"
+
+msgid "Resposta de vizinho"
+msgstr "Көршінің жауабы"
+
+msgid "Anúncios de roteador"
+msgstr "Роутер хабарландырулары"
+
+msgid "Mensagens com erro"
+msgstr "Қатесі бар хабарлар"
+
+msgid "Endereços desta máquina"
+msgstr "Осы компьютердің мекенжайлары"
+
+msgid "Rotas conhecidas"
+msgstr "Белгілі маршруттар"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Пакет өте алатын аралықтар саны (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Фрагменттерді күту, секунд"
+
+msgid "Conexões na tabela"
+msgstr "Кестедегі байланыстар"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Қайталау алдындағы ең қысқа күту (мс)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Қайталау алдындағы ең ұзақ күту (мс)"
+
+msgid "da própria máquina"
+msgstr "осы компьютердің өзінікі"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "автоматты: бірде-бір DHCP сервері жауап бермеді"
+
+msgid "privado, só vale na rede local"
+msgstr "жеке, тек жергілікті желіде жарамды"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "провайдердікі, клиенттер арасында ортақ (CGNAT)"
+
+msgid "multidifusão"
+msgstr "мультикаст"
+
+msgid "público"
+msgstr "жалпыға ашық"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "байланыс ішіндегі, тек көршілер арасында жарамды"
+
+msgid "público, por túnel Teredo"
+msgstr "жалпыға ашық, Teredo туннелі арқылы"
+
+msgid "público, por túnel 6to4"
+msgstr "жалпыға ашық, 6to4 туннелі арқылы"
+
+msgid "Fixo, digitado à mão"
+msgstr "Тұрақты, қолмен енгізілген"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Роутер, соңы кездейсоқ (уақытша, құпиялылық үшін)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Роутер (автоматты конфигурация)"
+
+msgid "Automático (APIPA)"
+msgstr "Автоматты (APIPA)"
+
+msgid "Inválido"
+msgstr "Жарамсыз"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Қайталанған: дәл осыны басқа компьютер пайдаланады"
+
+msgid "Em fim de uso"
+msgstr "Қолданыстан шығып жатыр"
+
+msgid "sem prazo"
+msgstr "мерзімсіз"
+
+msgid "Máscara"
+msgstr "Маска"
+
+msgid "cabem {0} máquinas"
+msgstr "{0} компьютер сыяды"
+
+msgid "Endereço de difusão"
+msgstr "Тарату мекенжайы"
+
+msgid "fala com todas de uma vez"
+msgstr "барлығына бірден жібереді"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "неше бит желіге тиесілі; қалғаны компьютердікі"
+
+msgid "Válido por"
+msgstr "Жарамдылық мерзімі"
+
+msgid "Preferido por"
+msgstr "Басымдық мерзімі"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "содан кейін жаңа байланыстар басқасын пайдаланады"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "Windows жылдамдыққа қарай есептеген"
+
+msgid "fixada à mão"
+msgstr "қолмен орнатылған"
+
+msgid "Métrica"
+msgstr "Метрика"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · екі адаптер қосулы болса, ең кішісі қолданылады"
+
+msgid "Maior pacote (MTU)"
+msgstr "Ең үлкен пакет (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Басқа компьютерлердің пакеттерін қайта бағыттайды"
+
+msgid "funciona como um roteador"
+msgstr "роутер ретінде жұмыс істейді"
+
+msgid "Rota padrão ignorada"
+msgstr "Әдепкі маршрут еленбейді"
+
+msgid "Procura de roteador"
+msgstr "Роутерді іздеу"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "DHCPv6 арқылы мекенжайлар"
+
+msgid "o que o roteador anuncia"
+msgstr "роутер хабарлайтын деректер"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "DHCPv6 арқылы басқа деректер"
+
+msgid "Testes de endereço duplicado"
+msgstr "Қайталанған мекенжайды тексерулер"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "мекенжайды пайдаланбас бұрынғы сұраулар"
+
+msgid "Vizinho lembrado por"
+msgstr "Көршіні есте сақтау уақыты"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "содан кейін физикалық мекенжай қайта расталады"
+
+msgid "Endereço obtido em"
+msgstr "Мекенжай алынған уақыт"
+
+msgid "Renova a partir de"
+msgstr "Жаңарту басталатын уақыт"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "сол DHCP серверінен сұрайды"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Басқа сервер ізделетін уақыт"
+
+msgid "Endereço vence em"
+msgstr "Мекенжай мерзімі бітетін уақыт"
+
+msgid "Fixos, digitados à mão"
+msgstr "Тұрақты, қолмен енгізілген"
+
+msgid "Origem dos servidores"
+msgstr "Серверлер қайдан алынған"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Осы компьютердің атын DNS-ке тіркейді"
+
+msgid "em redes com domínio"
+msgstr "домені бар желілерде"
+
+msgid "Domínio digitado à mão"
+msgstr "Қолмен енгізілген домен"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP берген домен"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "компьютерлерді аты бойынша табудың ескі тәсілі"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "онымен мекенжай желідегі серверден келеді"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 идентификаторы (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "басқа желілерге шығатын жол"
+
+msgid "Sufixo desta conexão"
+msgstr "Осы байланыстың жұрнағы"
+
+msgid "completa os nomes curtos"
+msgstr "қысқа атауларды толықтырады"
+
+msgid "Sufixo de pesquisa"
+msgstr "Іздеу жұрнағы"
+
+msgid "nomes do Windows antigo"
+msgstr "ескі Windows атаулары"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 параметрлері"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 параметрлері"
+
+msgid "Grupos de multidifusão"
+msgstr "Мультикаст топтары"
+
+msgid "todas as máquinas da rede"
+msgstr "желідегі барлық компьютерлер"
+
+msgid "todos os roteadores"
+msgstr "барлық роутерлер"
+
+msgid "inscrição nos grupos"
+msgstr "топтарға қосылу"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "жергілікті желідегі атаулар (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "жергілікті желідегі атаулар (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "құрылғыларды табу (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "дәл сағат (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "көршілерді іздеу"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "қолмен немесе DHCP арқылы орнатылған"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "роутер хабарландыруы бойынша (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "тікелей, роутерсіз"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "әдепкі маршрут: басқа маршруты жоқтың бәрі"
+
+msgid "uma máquina só"
+msgstr "жалғыз компьютер"
+
+msgid "rede inteira"
+msgstr "тұтас желі"
+
+msgid "métrica {0}"
+msgstr "метрика {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Есте сақталған, соңғы кезде қолданылмаған"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "ойдан шығарылған физикалық мекенжай (құпиялылық немесе виртуалды машина)"
+
+msgid "O que este driver não informa"
+msgstr "Бұл драйвер хабарламайтын деректер"
+
+msgid "Só no envio"
+msgstr "Тек жіберу кезінде"
+
+msgid "Só no recebimento"
+msgstr "Тек қабылдау кезінде"
+
+msgid "No envio e no recebimento"
+msgstr "Жіберу және қабылдау кезінде"
+
+msgid "desligado nas configurações do driver"
+msgstr "драйвер параметрлерінде өшірілген"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "орнатылған желілік сүзгі кедергі келтіреді"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "жолдағы ескі драйвер кедергі келтіреді"
+
+msgid "o computador encaminha pacotes"
+msgstr "компьютер пакеттерді қайта бағыттайды"
+
+msgid "desligado no Windows inteiro"
+msgstr "бүкіл Windows жүйесінде өшірілген"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Аналық тақта қолдамайды (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Өз драйвері жоқ"
+
+msgid "Faltam recursos no barramento"
+msgstr "Шина ресурстары жеткіліксіз"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Жадты қорғау жоқ (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Мекенжай кеңістігі жеткіліксіз"
+
+msgid "O Windows não permite"
+msgstr "Windows рұқсат етпейді"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Қуат үнемдеу үшін Windows оны өшіре алады"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Компьютерді арнайы пакетпен оятады"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Компьютерді күтілетін пакеттермен оятады"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Трафик жоқ кезде демалады"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Кабель немесе желі болмаса ұйықтайды"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Компьютер ұйықтап тұрғанда көршілерге жауап береді"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Компьютер ұйықтап тұрғанда IPv6 көршілеріне жауап береді"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Компьютер ұйықтап тұрғанда Wi-Fi кілттерін ауыстырады"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Хабарламас бұрын тарату пакеттерін жинайды"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Процессор орнына атқаратын жұмысы"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 бақылау қосындысы"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4 үстіндегі TCP бақылау қосындысы"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6 үстіндегі TCP бақылау қосындысы"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4 үстіндегі UDP бақылау қосындысы"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6 үстіндегі UDP бақылау қосындысы"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Үлкен жіберулерді бөледі, IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Үлкен жіберулерді бөледі, IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Үлкен жіберулерді бөледі, 1-нұсқа"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Қабылданған пакеттерді біріктіреді, IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Қабылданған пакеттерді біріктіреді, IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Ядролар арасында бөлу (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "қабылдау процессор ядролары арасында бөлінеді"
+
+msgid "Filas de recebimento"
+msgstr "Қабылдау кезектері"
+
+msgid "Núcleos que pode usar"
+msgstr "Пайдалана алатын ядролар"
+
+msgid "Primeiro núcleo"
+msgstr "Бірінші ядро"
+
+msgid "Último núcleo"
+msgstr "Соңғы ядро"
+
+msgid "Como escolhe os núcleos"
+msgstr "Ядроларды қалай таңдайды"
+
+msgid "O mais próximo"
+msgstr "Ең жақыны"
+
+msgid "O mais próximo, fixo"
+msgstr "Ең жақыны, тұрақты"
+
+msgid "Por nó de memória"
+msgstr "Жад түйіні бойынша"
+
+msgid "Por nó de memória, fixo"
+msgstr "Жад түйіні бойынша, тұрақты"
+
+msgid "Os menos possíveis"
+msgstr "Мүмкіндігінше аз"
+
+msgid "Interrupções próprias"
+msgstr "Өз үзулері"
+
+msgid "Máquinas virtuais"
+msgstr "Виртуалды машиналар"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Виртуалды машина кезектері (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Неше кезек"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Кез келген VLAN қабылдайды"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Машиналар арасында бөлінген адаптер (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Бөлуге болатын бөліктер саны"
+
+msgid "Partes em uso"
+msgstr "Пайдаланылып жатқан бөліктер"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Жадқа тікелей қатынас (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "компьютерлер арасында процессорсыз көшіреді"
+
+msgid "Máximo de conexões"
+msgstr "Байланыстардың ең көп саны"
+
+msgid "Linha telefônica"
+msgstr "Телефон желісі"
+
+msgid "Rede elétrica"
+msgstr "Электр желісі"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Жақын қашықтықтағы радио (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Желілік кабель (802.3)"
+
+msgid "Meio físico"
+msgstr "Физикалық орта"
+
+msgid "Versão do NDIS do driver"
+msgstr "Драйвердің NDIS нұсқасы"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "драйвер жазылған Windows желілік интерфейсі"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "сол кабель ішіндегі виртуалды желі"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Екі бағытта бір мезгілде"
+
+msgid "Tem conector"
+msgstr "Қосқышы бар"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Желі байланыстарында жасырылған"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Кабельдегі бүкіл трафикті қабылдайды"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "талғамсыз режим (promiscuous): бір бағдарлама желіні тыңдап тұр"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Сақтау жүйесіне арналған (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Аналық тақтамен байланыс"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Қолдайтын ең жылдам байланысы"
+
+msgid "Conexão USB"
+msgstr "USB байланысы"
+
+msgid "o estado de energia do dispositivo"
+msgstr "құрылғының қуат күйі"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G тірегімен)"
+
+msgid "Modem desligado"
+msgstr "Модем өшірулі"
+
+msgid "Sem chip"
+msgstr "SIM картасы жоқ"
+
+msgid "Chip com defeito"
+msgstr "Ақаулы SIM картасы"
+
+msgid "Chip sem linha ativada"
+msgstr "Белсенді желісі жоқ SIM картасы"
+
+msgid "pede o PIN do chip"
+msgstr "SIM картасының PIN кодын сұрайды"
+
+msgid "Modem bloqueado"
+msgstr "Модем құлыпталған"
+
+msgid "preso a uma operadora"
+msgstr "бір операторға байланған"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM ішінде профиль жоқ"
+
+msgid "Fora da rede"
+msgstr "Желіден тыс"
+
+msgid "Na rede da operadora"
+msgstr "Оператор желісінде"
+
+msgid "Na rede de uma parceira"
+msgstr "Серіктес желісінде"
+
+msgid "Recusado pela operadora"
+msgstr "Оператор қабылдамады"
+
+msgid "menos de 0,2 %"
+msgstr "0,2 %-дан аз"
+
+msgid "mais de 12,8 %"
+msgstr "12,8 %-дан көп"
+
+msgid "Operadora do chip"
+msgstr "SIM картасының операторы"
+
+msgid "Operadora em uso"
+msgstr "Қолданыстағы оператор"
+
+msgid "Tecnologia em uso"
+msgstr "Қолданыстағы технология"
+
+msgid "Tecnologias da rede"
+msgstr "Желі технологиялары"
+
+msgid "Aviso da operadora"
+msgstr "Оператор хабары"
+
+msgid "Erro ao entrar na rede"
+msgstr "Желіге кіру қатесі"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Деректер желісіне кіру қатесі"
+
+msgid "Erros no sinal"
+msgstr "Сигнал қателері"
+
+msgid "Conexão de dados"
+msgstr "Деректер байланысы"
+
+msgid "Rádio no Windows"
+msgstr "Windows ішіндегі радио"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "ұялы желі түймесі және ұшақ режимі"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Құрылғы қосқышындағы радио"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "ноутбуктегі қосқыш немесе перне"
+
+msgid "Fabricante do modem"
+msgstr "Модем өндірушісі"
+
+msgid "Modelo do modem"
+msgstr "Модем үлгісі"
+
+msgid "Programa interno do modem"
+msgstr "Модем микробағдарламасы"
+
+msgid "Tecnologias do modem"
+msgstr "Модем технологиялары"
+
+msgid "Número do modem (IMEI)"
+msgstr "Модем нөмірі (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "құрылғыны анықтайды: оны жарияламаңыз"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM картасының нөмірі (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "SIM картасын анықтайды: оны жарияламаңыз"
+
+msgid "identifica a linha: não o publique"
+msgstr "желіні анықтайды: оны жарияламаңыз"
+
+msgid "Telefone da linha"
+msgstr "Желінің телефон нөмірі"
+
+msgid "Sem resposta"
+msgstr "Жауап жоқ"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "ешқашан жауап бермеді: кейбір құрылғылар сұрауды елемейді"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Ең жылдамы және ең баяуы"
+
+msgid "Variação"
+msgstr "Ауытқу"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "қоңыраулар мен ойындарға кедергі келтіретін нәрсе"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Ашық порт {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Бағдарламалармен сөйлеседі (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "роутерде өшірілген немесе онда жоқ"
+
+msgid "Número do modelo"
+msgstr "Үлгі нөмірі"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "желідегі бағдарламалар роутерде порт аша алады"
+
+msgid "Endereço na Internet"
+msgstr "Интернеттегі мекенжай"
+
+msgid "Conexão com o provedor"
+msgstr "Провайдермен байланыс"
+
+msgid "Conectado há"
+msgstr "Қосылу ұзақтығы"
+
+msgid "Tipo do acesso"
+msgstr "Қатынас түрі"
+
+msgid "Cabo do provedor"
+msgstr "Провайдер кабелі"
+
+msgid "Velocidade para receber"
+msgstr "Қабылдау жылдамдығы"
+
+msgid "a que o roteador informa"
+msgstr "роутер хабарлайтыны"
+
+msgid "Velocidade para enviar"
+msgstr "Жіберу жылдамдығы"
+
+msgid "Recebido pelo roteador"
+msgstr "Роутер қабылдаған"
+
+msgid "Enviado pelo roteador"
+msgstr "Роутер жіберген"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "желідегі барлық құрылғылардікі; көбі әр 4 GB сайын нөлден басталады"
+
+msgid "Tabela de portas em pé há"
+msgstr "Порттар кестесінің жұмыс уақыты"
+
+msgid "Nome na rede"
+msgstr "Желідегі аты"
+
+msgid "Domínio do DNS"
+msgstr "DNS домені"
+
+msgid "Difusão"
+msgstr "Тарату"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "WINS серверінен сұрайды"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Тарату, содан кейін WINS сервері"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS сервері, содан кейін тарату"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Ескі атауларды іздеу (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Пакеттерді адаптерлер арасында қайта бағыттайды"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "қосулы кезде роутер ретінде жұмыс істейді"
+
+msgid "Repassa perguntas do WINS"
+msgstr "WINS сұрауларын ары қарай жібереді"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Ескі Windows үшін атауы (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "15 әріпке дейін"
+
+msgid "Grupo de trabalho"
+msgstr "Жұмыс тобы"
+
+msgid "Domínio do Windows"
+msgstr "Windows домені"
+
+msgid "o computador é administrado por ele"
+msgstr "компьютерді сол басқарады"
+
+msgid "Descrição na rede"
+msgstr "Желідегі сипаттама"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "атаудың жанында басқалар көретін мәтін"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Қысқа атауларға қолданылатын жалғаулар"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "қолмен немесе компания орнатқан тізім"
+
+msgid "Rede local, com roteador"
+msgstr "Жергілікті желі, роутермен"
+
+msgid "Só os vizinhos"
+msgstr "Тек көршілер"
+
+msgid "Ligada, sem tráfego"
+msgstr "Қосулы, трафик жоқ"
+
+msgid "Pública"
+msgstr "Жалпыға ашық"
+
+msgid "Do domínio"
+msgstr "Домендік"
+
+msgid "Limitada, com franquia"
+msgstr "Шектеулі, деректер лимитімен"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Шектеулі, пайдалануға қарай төленеді"
+
+msgid "passou da franquia"
+msgstr "лимиттен асып кетті"
+
+msgid "rede congestionada"
+msgstr "желі шамадан тыс жүктелген"
+
+msgid "em roaming"
+msgstr "роумингте"
+
+msgid "perto do fim da franquia"
+msgstr "лимит таусылуға жақын"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "байланысты кіру беті ұстап тұр: браузерді ашыңыз"
+
+msgid "por um proxy"
+msgstr "прокси арқылы"
+
+msgid "este computador fica escondido dos outros"
+msgstr "бұл компьютер басқалардан жасырын"
+
+msgid "os outros podem ver este computador"
+msgstr "басқалар бұл компьютерді көре алады"
+
+msgid "Tipo da rede"
+msgstr "Желі түрі"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Осы желідегі Windows брандмауэрі"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 қолжетімділігі"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 қолжетімділігі"
+
+msgid "Sim, sem se identificar"
+msgstr "Иә, өзін танытпай"
+
+msgid "Sim, identificado"
+msgstr "Иә, танытылған"
+
+msgid "Rede de um domínio"
+msgstr "Домен желісі"
+
+msgid "Conectada desde"
+msgstr "Қосылған уақыты"
+
+msgid "Conhecida desde"
+msgstr "Алғаш қосылған уақыты"
+
+msgid "Franquia de dados"
+msgstr "Деректер лимиті"
+
+msgid "Gasto da franquia"
+msgstr "Лимиттен жұмсалғаны"
+
+msgid "Tamanho da franquia"
+msgstr "Лимит көлемі"
+
+msgid "A franquia recomeça em"
+msgstr "Лимит жаңаратын уақыт"
+
+msgid "pela melhor das conexões"
+msgstr "байланыстардың ең жақсысы арқылы"
+
+msgid "conhecida desde {0}"
+msgstr "белгілі болған күні: {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "интернет осында, басқалары соны пайдаланады"
+
+msgid "esta recebe a Internet de outra"
+msgstr "бұл интернетті басқасынан алады"
+
+msgid "Internet repartida com outros"
+msgstr "Интернет басқалармен бөлісілген"
+
+msgid "Usa um servidor proxy"
+msgstr "Прокси-серверді пайдаланады"
+
+msgid "a escolha de quem usa este computador"
+msgstr "осы компьютерді пайдаланушының таңдауы"
+
+msgid "guardado, sem uso"
+msgstr "сақталған, қолданылмайды"
+
+msgid "Endereços que vão direto"
+msgstr "Тікелей баратын мекенжайлар"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Конфигурация сценарийі (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Желі проксиін өзі табады"
+
+msgid "vale para os serviços do Windows"
+msgstr "Windows қызметтеріне қолданылады"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows қызметтері үшін"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "осы компьютерді көрсетеді: іс жүзінде бұғатталған"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (атаулар сервері)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (аймақ иесі)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (мекенжай атауы)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (қызмет)"
+
+msgid "registro do tipo {0}"
+msgstr "{0} түріндегі жазба"
+
+msgid "Não existe"
+msgstr "Жоқ"
+
+msgid "Sem resposta desse tipo"
+msgstr "Мұндай түрдегі жауап жоқ"
+
+msgid "vale por mais {0}"
+msgstr "тағы {0} жарамды"
+
+msgid "Nomes guardados"
+msgstr "Сақталған атаулар"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS клиенті қызметі тоқтатылған"
+
+msgid "Nomes fixados"
+msgstr "Бекітілген атаулар"
+
+msgid "o arquivo só tem comentários"
+msgstr "файлда тек түсініктемелер бар"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Ескі Windows атаулары (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Сервер қолдаса, әрқашан пайдаланылады"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows білетін сервер"
+
+msgid "Muito restrita"
+msgstr "Қатты шектелген"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Өсетін қабылдау терезесі"
+
+msgid "A mesma, pela empresa"
+msgstr "Дәл сол, компания орнатқан"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Желі көтере алмаса, терезені кішірейтеді"
+
+msgid "Controle de congestionamento"
+msgstr "Кептелісті басқару"
+
+msgid "O padrão do Windows"
+msgstr "Windows әдепкісі"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Кептеліс туралы хабарландыру (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Әр пакеттегі уақыт"
+
+msgid "Se o outro lado pedir"
+msgstr "Екінші жақ сұраса"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Бастапқыда жауап күтпей жіберілетін пакеттер"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Бастапқыда қайталау алдындағы күту"
+
+msgid "Menor espera antes de repetir"
+msgstr "Қайталау алдындағы ең қысқа күту"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Байланыс ашу әрекеттері"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "SACK болмаса да, өзгермелі кідірісті көтереді"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Қабылдауды растау алдындағы күту"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Неше пакет сайын растайды"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Үзілістен кейін баяу басталады"
+
+msgid "Proteção contra falta de memória"
+msgstr "Жад жетіспеуінен қорғау"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Осыдан шығатын байланыстардың бірінші порты"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Осыдан шығатын байланыстар порттарының саны"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Қабылдауды ядролар арасында бөледі (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Қабылданған пакеттерді біріктіреді (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Жұмыстың бір бөлігін адаптерге тапсырады"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Бүкіл байланысты адаптерге тапсырады"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Әртүрлі желілер арасындағы тікелей қатынас"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Жабық порт босағанға дейінгі секундтар"
+
+msgid "Última porta para conexões daqui"
+msgstr "Осыдан шығатын байланыстардың соңғы порты"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Бос тұрған байланыс тексерілгенге дейінгі уақыт"
+
+msgid "em milissegundos"
+msgstr "миллисекундпен"
+
+msgid "Repetições antes de desistir"
+msgstr "Бас тартқанға дейінгі қайталаулар"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Жолға сыятын ең үлкен пакетті табады"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Үлкен терезелер және пакеттердегі уақыт"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Іріктеп растау (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Тізілімде өзгертілген"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6 өшірілген бөліктері"
+
+msgid "todo ele"
+msgstr "толығымен"
+
+msgid "Modelo {0}"
+msgstr "Үлгі {0}"
+
+msgid "fala direto com o Windows"
+msgstr "Windows жүйесімен тікелей сөйлеседі"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "ортада тұрған бағдарлама: басқалардың трафигі ол арқылы өтеді"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS және hosts файлы"
+
+msgid "Domínio e rede local"
+msgstr "Домен және жергілікті желі"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Көршілер арасындағы атаулар (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Бағдарламалардың трафигін кім тасиды"
+
+msgid "Quem responde pelos nomes"
+msgstr "Атауларға кім жауап береді"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "қалта, жасырын: Windows жасаған немесе әдейі"
+
+msgid "comunicação entre programas"
+msgstr "бағдарламалар арасындағы байланыс"
+
+msgid "em uso por {0}"
+msgstr "{0} пайдаланып жатыр"
+
+msgid "há {0}, parada há {1}"
+msgstr "қосулы: {0}, әрекетсіз: {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "ашық файлдар: {0}"
+
+msgid "O que este computador oferece"
+msgstr "Бұл компьютер ұсынатын нәрселер"
+
+msgid "Quem está ligado aqui"
+msgstr "Мұнда кім қосылған"
+
+msgid "Arquivos abertos daqui"
+msgstr "Осыдан ашылған файлдар"
+
+msgid "Unidades de rede"
+msgstr "Желілік дискілер"
+
+msgid "Servidores em uso"
+msgstr "Қолданыстағы серверлер"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Кең жолақты байланыс (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Қосылу ұзақтығы"
+
+msgid "Compressão"
+msgstr "Сығу"
+
+msgid "{0} % no envio"
+msgstr "жіберуде {0} %"
+
+msgid "de todos os usuários"
+msgstr "барлық пайдаланушыларға"
+
+msgid "só deste usuário"
+msgstr "тек осы пайдаланушыға"
+
+msgid "Conexões guardadas"
+msgstr "Сақталған байланыстар"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "өз бағдарламасы бар VPN қосылымдары адаптер болып көрінеді"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Желіде қайталанған IP мекенжайы"
+
+msgid "Portas esgotadas"
+msgstr "Порттар таусылды"
+
+msgid "Nenhuma vez"
+msgstr "Ешқашан"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP мекенжай бермеді"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP кезінде қабылданбаған немесе жоғалған мекенжай"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS жауап бермеген атаулар"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Желіде қайталанған компьютер аты"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi үзілулері"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Сәтсіз Wi-Fi байланыстары"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi құпия сөзі немесе қауіпсіздігі қабылданбады"
+
+msgid "Redes conectadas"
+msgstr "Қосылған желілер"
+
+msgid "Redes desconectadas"
+msgstr "Ажыратылған желілер"
+
+msgid "Nas últimas 24 horas"
+msgstr "Соңғы 24 сағатта"
+
+msgid "Nos últimos 7 dias"
+msgstr "Соңғы 7 күнде"
+
+msgid "Nos últimos 30 dias"
+msgstr "Соңғы 30 күнде"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "30 күндегі қосылу уақыты"
+
+msgid "{0}, por dia"
+msgstr "{0}, күн бойынша"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, 30 күндегі бағдарламалар бойынша"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 және WPA3, құпия сөзбен"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, құпия сөзбен"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA және WPA2, құпия сөзбен"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, құпия сөзбен"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Ашық, бірақ шифрланған (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "Кәсіпорындық WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "Кәсіпорындық WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, бірнеше минутта бұзылады"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Жоқ: кез келген адам кіріп, тыңдай алады"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Қатынас нүктесінің өндірушісі"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Қатынас нүктесінің үлгісі"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Қатынас нүктесі үлгісінің нөмірі"
+
+msgid "Nome do ponto de acesso"
+msgstr "Қатынас нүктесінің атауы"
+
+msgid "nome escondido"
+msgstr "жасырын атау"
+
+msgid "{0} MHz de largura"
+msgstr "ені {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP, ортақ кілтпен"
+
+msgid "WPA de empresa"
+msgstr "Кәсіпорындық WPA"
+
+msgid "WPA com senha"
+msgstr "WPA, құпия сөзбен"
+
+msgid "WPA sem chave"
+msgstr "WPA, кілтсіз"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 құпия сөзбен"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "Кәсіпорындық WPA3, 192 бит"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 құпия сөзбен (SAE)"
+
+msgid "Não está pronta"
+msgstr "Дайын емес"
+
+msgid "Rede entre aparelhos"
+msgstr "Құрылғылар арасындағы желі"
+
+msgid "Modo da conexão"
+msgstr "Қосылу режимі"
+
+msgid "Perfil salvo"
+msgstr "Сақталған профиль"
+
+msgid "Perfil temporário"
+msgstr "Уақытша профиль"
+
+msgid "Procura sem proteção"
+msgstr "Қорғаныссыз іздеу"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Қатынас нүктесі (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "сол құрылғының қосымша атауларының бірі"
+
+msgid "Qualidade do sinal"
+msgstr "Сигнал сапасы"
+
+msgid "Autenticação"
+msgstr "Аутентификация"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "пайдаланушымен және сервермен (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Сигнал күші"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 тамаша; -75-тен төмен болса, іркіле бастайды"
+
+msgid "{0} MHz no centro"
+msgstr "ортасында {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Сол арнадағы басқа желілер"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "эфир уақытын осы желімен бөліседі"
+
+msgid "Largura do canal"
+msgstr "Арна ені"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Қатынас нүктесінің ағындары"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "бір мезгілде пайдаланатын антенналары"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Қатынас нүктесінің ең жоғары жылдамдығы"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "ол хабарлайтыны; адаптер антенналары азырақ болуы мүмкін"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Осы қатынас нүктесіндегі құрылғылар"
+
+msgid "o que ele anuncia"
+msgstr "ол хабарлайтыны"
+
+msgid "Ocupação do canal"
+msgstr "Арнаның бос еместігі"
+
+msgid "medida pelo ponto de acesso"
+msgstr "қатынас нүктесі өлшеген"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Басқару кадрларын қорғау"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "сырттан байланысты үзуге жол бермейді"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Қатынас нүктесін ауыстыруға көмек"
+
+msgid "País anunciado"
+msgstr "Хабарланған ел"
+
+msgid "define os canais e a potência permitidos"
+msgstr "рұқсат етілген арналар мен қуатты белгілейді"
+
+msgid "Intervalo dos anúncios"
+msgstr "Хабарландырулар аралығы"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Кілтті келісу қателері"
+
+msgid "senha errada ou sinal ruim"
+msgstr "құпия сөз қате немесе сигнал нашар"
+
+msgid "Quadros enviados"
+msgstr "Жіберілген кадрлар"
+
+msgid "Quadros recebidos"
+msgstr "Қабылданған кадрлар"
+
+msgid "Quadros que não se decifraram"
+msgstr "Шифры ашылмаған кадрлар"
+
+msgid "Envios repetidos"
+msgstr "Қайталанған жіберулер"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "екінші жақ бірінші ретте растамады"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Бірнеше рет қайталанған жіберулер"
+
+msgid "Envios que falharam"
+msgstr "Сәтсіз жіберулер"
+
+msgid "nem repetindo"
+msgstr "қайталағанда да болмады"
+
+msgid "Confirmações que não chegaram"
+msgstr "Келмеген растаулар"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Екі рет қабылданған кадрлар"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Бүлініп қабылданған кадрлар"
+
+msgid "interferência ou sinal fraco"
+msgstr "кедергі немесе әлсіз сигнал"
+
+msgid "imposta pela empresa"
+msgstr "компания міндеттеген"
+
+msgid "Padrões que a placa entende"
+msgstr "Адаптер түсінетін стандарттар"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi түймесі және ұшақ режимі"
+
+msgid "O Windows escolhe a rede"
+msgstr "Желіні Windows таңдайды"
+
+msgid "Procura redes em segundo plano"
+msgstr "Желілерді фонда іздейді"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "ойындар мен қоңырауларда қысқа үзіліс тудыруы мүмкін"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Қорғалған басқару кадрларын қабылдайды"
+
+msgid "Qualidade da transmissão"
+msgstr "Тасымалдау сапасы"
+
+msgid "Redes por perto"
+msgstr "Жақын маңдағы желілер"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Осы компьютердің қатынас нүктесі"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Оған қосылған құрылғылар"
+
+msgid "Endereços"
+msgstr "Мекенжайлар"
+
+msgid "Uso de dados"
+msgstr "Деректерді пайдалану"
+
+msgid "Itens da conexão"
+msgstr "Байланыс элементтері"
+
+msgid "Redes salvas"
+msgstr "Сақталған желілер"
+
+msgid "Redes conhecidas"
+msgstr "Белгілі желілер"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Сақталған атаулар (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts файлы"
+
+msgid "Ajustes do TCP"
+msgstr "TCP параметрлері"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Желілік кітапхана (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Тіркелген ақаулар"
+
+msgid "Este computador"
+msgstr "Осы компьютер"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Желі мен роутердің жауаптарын өлшеу"
+
+msgid "Por cima dela"
+msgstr "Оның үстінде"
+
+msgid "interfaces que usam esta"
+msgstr "осыны пайдаланатын интерфейстер"
+
+msgid "Por baixo dela"
+msgstr "Оның астында"
+
+msgid "interfaces que esta usa"
+msgstr "осы пайдаланатын интерфейстер"
+
+msgid "{0} no envio"
+msgstr "жіберуде {0}"
+
+msgid "em teste"
+msgstr "сыналуда"
+
+msgid "dormente, esperando um evento"
+msgstr "ұйқыда, оқиға күтуде"
+
+msgid "a interface de baixo está parada"
+msgstr "төмендегі интерфейс тоқтатылған"
+
+msgid "Uso do enlace"
+msgstr "Байланыс жүктемесі"
+
+msgid "o sentido que está mais cheio"
+msgstr "толығырақ бағыт"
+
+msgid "Fila de saída"
+msgstr "Шығыс кезегі"
+
+msgid "esperando a vez de sair"
+msgstr "шығу кезегін күтуде"
+
+msgid "Última mudança de estado"
+msgstr "Күйдің соңғы өзгеруі"
+
+msgid "vista por este programa"
+msgstr "осы бағдарлама көрген"
+
+msgid "Acompanhada há"
+msgstr "Бақылау ұзақтығы"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "осы бағдарлама бақылауы; шыңдар мен орташалар содан бері есептеледі"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA тізіміндегі нөмірі {0}"
+
+msgid "virtual: feita por um programa"
+msgstr "виртуалды: бағдарлама жасаған"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "Windows пәрмендеріндегі нөмірі"
+
+msgid "Desde que este programa acompanha"
+msgstr "Осы бағдарлама бақылағаннан бері"
+
+msgid "Desde que a interface ligou"
+msgstr "Интерфейс қосылғаннан бері"
+
+msgid "pico de {0}"
+msgstr "шыңы {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Бір компьютерге арналған пакеттер"
+
+msgid "Pacotes para várias"
+msgstr "Бірнешеуіне арналған пакеттер"
+
+msgid "difusão e multidifusão"
+msgstr "тарату және мультикаст"
+
+msgid "Bytes para uma máquina só"
+msgstr "Бір компьютерге арналған байттар"
+
+msgid "Bytes de multidifusão"
+msgstr "Мультикаст байттары"
+
+msgid "Bytes de difusão"
+msgstr "Тарату байттары"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "зауыттық емес, Windows немесе бағдарлама ойлап тапқан"
+
+msgid "somadas as placas físicas"
+msgstr "физикалық адаптерлердің қосындысы"
+
+msgid "Nenhum processo"
+msgstr "Процестер жоқ"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "өлшеу қосылғалы ешкім желіні пайдаланған жоқ"
+
+msgid "não medida"
+msgstr "өлшенбейді"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "Параметрлердегі Жалпы қойындысында қосылады"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Желі мен роутердің жауаптары"
+
+msgid "não medidas"
+msgstr "өлшенбейді"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "Желі құралдарында (тінтуірдің оң жағы) немесе Параметрлердегі Жалпы қойындысында қосыңыз"
+
+msgid "Respostas da rede"
+msgstr "Желі жауаптары"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Желі беті ашық тұрғанда, әр 5 секунд сайын роутерге және атаулар серверіне сынақ пакетін жібереді және роутерден интернет туралы не білетінін сұрайды."
+
+msgid "Portas redirecionadas"
+msgstr "Қайта бағытталған порттар"
+
+msgid "Servidores de DNS por domínio"
+msgstr "Домендер бойынша DNS серверлері"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "компания немесе VPN ережесі"
+
+msgid "Rede e Internet"
+msgstr "Желі және интернет"
+
+msgid "Nomes (DNS)"
+msgstr "Атаулар (DNS)"
+
+msgid "Respostas"
+msgstr "Жауаптар"
+
+msgid "Enlace"
+msgstr "Байланыс"
+
+msgid "Rotas"
+msgstr "Маршруттар"
+
+msgid "Vizinhos"
+msgstr "Көршілер"
+
+msgid "Roteador"
+msgstr "Роутер"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Шифрланған DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Ортақ ресурстар"
+
+msgid "VPN e discagem"
+msgstr "VPN және коммутациялы қосылым"
+
+msgid "falta o dispositivo"
+msgstr "құрылғы жоқ"
+
+msgid "Pico"
+msgstr "Шың"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} қабылдады және {1} жіберді"
+
+msgid "reservado"
+msgstr "резервтелген"
+
+msgid "Em uso"
+msgstr "Қолданыста"
+
+msgid "1 dia e {0} h"
+msgstr "1 тәулік және {0} сағ"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} тәулік және {1} сағ"
+
+msgid "Prefixo"
+msgstr "Префикс"
+
+msgid "Origem"
+msgstr "Шығу көзі"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP сұрағанда"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP айтқандай"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "TCP/IP үстіндегі NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Шифрланған DNS (DoH): {0}"
+
+msgid "Servidor DHCP"
+msgstr "DHCP сервері"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 сервері"
+
+msgid "Servidor DNS"
+msgstr "DNS сервері"
+
+msgid "Servidor WINS"
+msgstr "WINS сервері"
+
+msgid "do Windows"
+msgstr "Windows жасаған"
+
+msgid "Procurando"
+msgstr "Ізделуде"
+
+msgid "Confirmando"
+msgstr "Расталуда"
+
+msgid "A confirmar"
+msgstr "Растауды күтуде"
+
+msgid "Permanente"
+msgstr "Тұрақты"
+
+msgid "roteador"
+msgstr "роутер"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, ескі және әлсіз"
+
+msgid "Exigida"
+msgstr "Міндетті"
+
+msgid "Aceita"
+msgstr "Қабылданады"
+
+msgid "canal {0} de {1}"
+msgstr "{0}-арна, {1}"
+
+msgid "Aberta"
+msgstr "Ашық"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 биттік AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 биттік AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 биттік AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 биттік AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Ажыратылуда"
+
+msgid "Associando"
+msgstr "Байланыстырылуда"
+
+msgid "Procurando a rede"
+msgstr "Желі ізделуде"
+
+msgid "Autenticando"
+msgstr "Аутентификациялануда"
+
+msgid "Perfil"
+msgstr "Профиль"
+
+msgid "Procura"
+msgstr "Іздеу"
+
+msgid "Cifra"
+msgstr "Шифр"
+
+msgid "Faixa"
+msgstr "Жиілік ауқымы"
+
+msgid "A placa"
+msgstr "Адаптер"
+
+msgid "Resposta"
+msgstr "Жауап"
+
+msgid "Perdidas"
+msgstr "Жоғалған"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} / {1} сұрау"
+
+msgid "Conectando"
+msgstr "Қосылуда"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} қабылданды және {1} жіберілді"
+
+msgid "Aceito"
+msgstr "Қабылданады"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV қолдауы"
+
+msgid "Modem a cabo"
+msgstr "Кабельдік модем"
+
+msgid "Infravermelho"
+msgstr "Инфрақызыл"
+
+msgid "Pronto"
+msgstr "Дайын"
+
+msgid "Em roaming"
+msgstr "Роумингте"
+
+msgid "Assinante (IMSI)"
+msgstr "Абонент (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Модем және SIM картасы"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP және DNS пайдаланатын атау"
+
+msgid "completa o nome"
+msgstr "атауды толықтырады"
+
+msgid "Nada"
+msgstr "Ештеңе"
+
+msgid "Particular"
+msgstr "Жеке"
+
+msgid "Ilimitada"
+msgstr "Шектеусіз"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (бүркеншік ат)"
+
+msgid "MX (correio)"
+msgstr "MX (пошта)"
+
+msgid "TXT (texto)"
+msgstr "TXT (мәтін)"
+
+msgid "Restrita"
+msgstr "Шектелген"
+
+msgid "1 = sim"
+msgstr "1 = иә"
+
+msgid "pasta"
+msgstr "қалта"
+
+msgid "impressora"
+msgstr "принтер"
+
+msgid "dispositivo"
+msgstr "құрылғы"
+
+msgid "{0} travas"
+msgstr "{0} құлып"
+
+msgid "cifrada"
+msgstr "шифрланған"
+
+msgid "assinada"
+msgstr "қол қойылған"
+
+msgid "Abrindo"
+msgstr "Ашылуда"
+
+msgid "Identificando-se"
+msgstr "Жүйеге кіруде"
+
+msgid "Identificada"
+msgstr "Жүйеге кірді"
+
+msgid "{0} quadros"
+msgstr "{0} кадр"
+
+msgid "Erros"
+msgstr "Қателер"
+
+msgid "Mensagens"
+msgstr "Хабарлар"
+
+msgid "comparar"
+msgstr "салыстыру"
+
+msgid "reservar"
+msgstr "резервтеу"
+
+msgid "guardar a hora"
+msgstr "уақытты сақтау"
+
+msgid "nunca"
+msgstr "ешқашан"
+
+msgid "livres: {0}"
+msgstr "бос: {0}"
+
+msgid "cotas"
+msgstr "квоталар"
+
+msgid "fornecedor"
+msgstr "жеткізуші"
+
+msgid "alerta"
+msgstr "ескерту"

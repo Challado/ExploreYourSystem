@@ -9216,3 +9216,1845 @@ msgstr "Радіатор {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Допоміжний вхід {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Ехо-запити (ping)"
+
+msgid "Respostas de eco"
+msgstr "Ехо-відповіді"
+
+msgid "Destino inalcançável"
+msgstr "Місце призначення недосяжне"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Час вичерпано в дорозі"
+
+msgid "Avisos de rota melhor"
+msgstr "Сповіщення про кращий маршрут"
+
+msgid "Procura de vizinho"
+msgstr "Пошук сусіда"
+
+msgid "Resposta de vizinho"
+msgstr "Відповідь сусіда"
+
+msgid "Anúncios de roteador"
+msgstr "Оголошення маршрутизатора"
+
+msgid "Mensagens com erro"
+msgstr "Повідомлення з помилками"
+
+msgid "Endereços desta máquina"
+msgstr "Адреси цієї машини"
+
+msgid "Rotas conhecidas"
+msgstr "Відомі маршрути"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Переходів, які витримує пакет (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Секунд очікування фрагментів"
+
+msgid "Conexões na tabela"
+msgstr "З’єднань у таблиці"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Найменше очікування перед повтором (мс)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Найбільше очікування перед повтором (мс)"
+
+msgid "da própria máquina"
+msgstr "самої цієї машини"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "автоматична: жоден DHCP-сервер не відповів"
+
+msgid "privado, só vale na rede local"
+msgstr "приватна, діє лише в локальній мережі"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "від провайдера, спільна для клієнтів (CGNAT)"
+
+msgid "multidifusão"
+msgstr "багатоадресна"
+
+msgid "público"
+msgstr "публічна"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "локальна для каналу, діє лише між сусідами"
+
+msgid "público, por túnel Teredo"
+msgstr "публічна, через тунель Teredo"
+
+msgid "público, por túnel 6to4"
+msgstr "публічна, через тунель 6to4"
+
+msgid "Fixo, digitado à mão"
+msgstr "Постійна, введена вручну"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Маршрутизатор, з випадковим закінченням (тимчасова, для приватності)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Маршрутизатор (автоналаштування)"
+
+msgid "Automático (APIPA)"
+msgstr "Автоматична (APIPA)"
+
+msgid "Inválido"
+msgstr "Неприпустима"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Дублюється: таку саму використовує інша машина"
+
+msgid "Em fim de uso"
+msgstr "Виходить з ужитку"
+
+msgid "sem prazo"
+msgstr "безстроково"
+
+msgid "Máscara"
+msgstr "Маска"
+
+msgid "cabem {0} máquinas"
+msgstr "вміщує машин: {0}"
+
+msgid "Endereço de difusão"
+msgstr "Широкомовна адреса"
+
+msgid "fala com todas de uma vez"
+msgstr "звертається до всіх одразу"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "скільки бітів належить мережі; решта — машині"
+
+msgid "Válido por"
+msgstr "Дійсна ще"
+
+msgid "Preferido por"
+msgstr "Пріоритетна ще"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "після цього нові з’єднання використовують іншу"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "обчислена Windows за швидкістю"
+
+msgid "fixada à mão"
+msgstr "задана вручну"
+
+msgid "Métrica"
+msgstr "Метрика"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · коли підключено два адаптери, діє найменша"
+
+msgid "Maior pacote (MTU)"
+msgstr "Найбільший пакет (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Пересилає пакети інших машин"
+
+msgid "funciona como um roteador"
+msgstr "працює як маршрутизатор"
+
+msgid "Rota padrão ignorada"
+msgstr "Типовий маршрут ігнорується"
+
+msgid "Procura de roteador"
+msgstr "Пошук маршрутизатора"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Адреси через DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "те, що оголошує маршрутизатор"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Інші дані через DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "Перевірки на дублювання адреси"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "запити перед використанням адреси"
+
+msgid "Vizinho lembrado por"
+msgstr "Сусіда пам’ятають протягом"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "після цього фізичну адресу підтверджують знову"
+
+msgid "Endereço obtido em"
+msgstr "Адресу отримано"
+
+msgid "Renova a partir de"
+msgstr "Поновлення починається"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "запитує той самий DHCP-сервер"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Пошук іншого сервера починається"
+
+msgid "Endereço vence em"
+msgstr "Адреса спливає"
+
+msgid "Fixos, digitados à mão"
+msgstr "Постійні, введені вручну"
+
+msgid "Origem dos servidores"
+msgstr "Походження серверів"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Реєструє ім’я цієї машини в DNS"
+
+msgid "em redes com domínio"
+msgstr "у мережах із доменом"
+
+msgid "Domínio digitado à mão"
+msgstr "Домен, введений вручну"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "Домен, наданий DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "старий спосіб знаходити машини за ім’ям"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "з ним адресу надає сервер мережі"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "Ідентифікатор DHCPv6 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "вихід до інших мереж"
+
+msgid "Sufixo desta conexão"
+msgstr "Суфікс цього підключення"
+
+msgid "completa os nomes curtos"
+msgstr "доповнює короткі імена"
+
+msgid "Sufixo de pesquisa"
+msgstr "Суфікс пошуку"
+
+msgid "nomes do Windows antigo"
+msgstr "імена старих Windows"
+
+msgid "Ajustes do IPv4"
+msgstr "Налаштування IPv4"
+
+msgid "Ajustes do IPv6"
+msgstr "Налаштування IPv6"
+
+msgid "Grupos de multidifusão"
+msgstr "Багатоадресні групи"
+
+msgid "todas as máquinas da rede"
+msgstr "усі машини мережі"
+
+msgid "todos os roteadores"
+msgstr "усі маршрутизатори"
+
+msgid "inscrição nos grupos"
+msgstr "приєднання до груп"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "імена в локальній мережі (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "імена в локальній мережі (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "виявлення пристроїв (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "точний годинник (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "пошук сусідів"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "заданий вручну або через DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "за сповіщенням маршрутизатора (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "напряму, без маршрутизатора"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "типовий маршрут: усе, що не має іншого"
+
+msgid "uma máquina só"
+msgstr "одна машина"
+
+msgid "rede inteira"
+msgstr "ціла мережа"
+
+msgid "métrica {0}"
+msgstr "метрика {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Запам’ятований, давно не використовувався"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "вигадана фізична адреса (приватність або віртуальна машина)"
+
+msgid "O que este driver não informa"
+msgstr "Чого цей драйвер не повідомляє"
+
+msgid "Só no envio"
+msgstr "Лише під час надсилання"
+
+msgid "Só no recebimento"
+msgstr "Лише під час отримання"
+
+msgid "No envio e no recebimento"
+msgstr "Під час надсилання й отримання"
+
+msgid "desligado nas configurações do driver"
+msgstr "вимкнено в налаштуваннях драйвера"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "не дозволяє встановлений мережний фільтр"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "не дозволяє старий драйвер на шляху"
+
+msgid "o computador encaminha pacotes"
+msgstr "комп’ютер пересилає пакети"
+
+msgid "desligado no Windows inteiro"
+msgstr "вимкнено в усій Windows"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Немає підтримки системної плати (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Немає власного драйвера"
+
+msgid "Faltam recursos no barramento"
+msgstr "Бракує ресурсів шини"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Немає захисту пам’яті (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Бракує адресного простору"
+
+msgid "O Windows não permite"
+msgstr "Windows не дозволяє"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows може вимикати його для енергозбереження"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Пробуджує комп’ютер спеціальним пакетом"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Пробуджує комп’ютер очікуваними пакетами"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Відпочиває, коли немає трафіку"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Засинає без кабелю чи мережі"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Відповідає сусідам, поки комп’ютер спить"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Відповідає сусідам IPv6, поки комп’ютер спить"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Змінює ключі Wi-Fi, поки комп’ютер спить"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Збирає широкомовні пакети, перш ніж сповістити"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Робота, яку він виконує за процесор"
+
+msgid "Soma de verificação do IPv4"
+msgstr "Контрольна сума IPv4"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "Контрольна сума TCP в IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "Контрольна сума TCP в IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "Контрольна сума UDP в IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "Контрольна сума UDP в IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Розбиває великі надсилання в IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Розбиває великі надсилання в IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Розбиває великі надсилання, версія 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Об’єднує отримані пакети в IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Об’єднує отримані пакети в IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Розподіл між ядрами (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "отримання розподілено між ядрами процесора"
+
+msgid "Filas de recebimento"
+msgstr "Черги отримання"
+
+msgid "Núcleos que pode usar"
+msgstr "Ядра, які може використовувати"
+
+msgid "Primeiro núcleo"
+msgstr "Перше ядро"
+
+msgid "Último núcleo"
+msgstr "Останнє ядро"
+
+msgid "Como escolhe os núcleos"
+msgstr "Як обирає ядра"
+
+msgid "O mais próximo"
+msgstr "Найближче"
+
+msgid "O mais próximo, fixo"
+msgstr "Найближче, постійне"
+
+msgid "Por nó de memória"
+msgstr "За вузлом пам’яті"
+
+msgid "Por nó de memória, fixo"
+msgstr "За вузлом пам’яті, постійно"
+
+msgid "Os menos possíveis"
+msgstr "Якомога менше"
+
+msgid "Interrupções próprias"
+msgstr "Власні переривання"
+
+msgid "Máquinas virtuais"
+msgstr "Віртуальні машини"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Черги для кожної віртуальної машини (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Кількість черг"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Приймає будь-яку VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Адаптер, спільний для машин (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Частини, на які ділиться"
+
+msgid "Partes em uso"
+msgstr "Частини у використанні"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Прямий доступ до пам’яті (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "копіює між комп’ютерами, оминаючи процесор"
+
+msgid "Máximo de conexões"
+msgstr "Максимум з’єднань"
+
+msgid "Linha telefônica"
+msgstr "Телефонна лінія"
+
+msgid "Rede elétrica"
+msgstr "Електромережа"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Радіо малого радіуса дії (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Мережний кабель (802.3)"
+
+msgid "Meio físico"
+msgstr "Фізичне середовище"
+
+msgid "Versão do NDIS do driver"
+msgstr "Версія NDIS драйвера"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "мережний інтерфейс Windows, для якого його написано"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "віртуальна мережа в тому самому кабелі"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Обидва напрямки одночасно"
+
+msgid "Tem conector"
+msgstr "Має роз’єм"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Приховано в Мережних підключеннях"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Отримує весь трафік кабелю"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "нерозбірливий режим: якась програма прослуховує мережу"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Призначено для сховищ (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "З’єднання із системною платою"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Найшвидше з’єднання, яке він підтримує"
+
+msgid "Conexão USB"
+msgstr "З’єднання USB"
+
+msgid "o estado de energia do dispositivo"
+msgstr "стан живлення пристрою"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (на основі 4G)"
+
+msgid "Modem desligado"
+msgstr "Модем вимкнено"
+
+msgid "Sem chip"
+msgstr "Немає SIM-картки"
+
+msgid "Chip com defeito"
+msgstr "Несправна SIM-картка"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM-картка без активної лінії"
+
+msgid "pede o PIN do chip"
+msgstr "потрібен PIN-код SIM-картки"
+
+msgid "Modem bloqueado"
+msgstr "Модем заблоковано"
+
+msgid "preso a uma operadora"
+msgstr "прив’язаний до одного оператора"
+
+msgid "Sem perfil no eSIM"
+msgstr "Немає профілю в eSIM"
+
+msgid "Fora da rede"
+msgstr "Не в мережі"
+
+msgid "Na rede da operadora"
+msgstr "У мережі оператора"
+
+msgid "Na rede de uma parceira"
+msgstr "У мережі партнера"
+
+msgid "Recusado pela operadora"
+msgstr "Відхилено оператором"
+
+msgid "menos de 0,2 %"
+msgstr "менше ніж 0,2 %"
+
+msgid "mais de 12,8 %"
+msgstr "понад 12,8 %"
+
+msgid "Operadora do chip"
+msgstr "Оператор SIM-картки"
+
+msgid "Operadora em uso"
+msgstr "Поточний оператор"
+
+msgid "Tecnologia em uso"
+msgstr "Поточна технологія"
+
+msgid "Tecnologias da rede"
+msgstr "Технології мережі"
+
+msgid "Aviso da operadora"
+msgstr "Повідомлення оператора"
+
+msgid "Erro ao entrar na rede"
+msgstr "Помилка входу в мережу"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Помилка входу в мережу даних"
+
+msgid "Erros no sinal"
+msgstr "Помилки сигналу"
+
+msgid "Conexão de dados"
+msgstr "З’єднання для даних"
+
+msgid "Rádio no Windows"
+msgstr "Радіомодуль у Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "кнопка мобільної мережі та режим «у літаку»"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Радіомодуль на перемикачі пристрою"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "перемикач або клавіша ноутбука"
+
+msgid "Fabricante do modem"
+msgstr "Виробник модема"
+
+msgid "Modelo do modem"
+msgstr "Модель модема"
+
+msgid "Programa interno do modem"
+msgstr "Прошивка модема"
+
+msgid "Tecnologias do modem"
+msgstr "Технології модема"
+
+msgid "Número do modem (IMEI)"
+msgstr "Номер модема (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "ідентифікує пристрій: не публікуйте його"
+
+msgid "Número do chip (ICCID)"
+msgstr "Номер SIM-картки (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "ідентифікує SIM-картку: не публікуйте його"
+
+msgid "identifica a linha: não o publique"
+msgstr "ідентифікує лінію: не публікуйте його"
+
+msgid "Telefone da linha"
+msgstr "Телефонний номер лінії"
+
+msgid "Sem resposta"
+msgstr "Немає відповіді"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "жодного разу не відповів: деякі пристрої ігнорують запит"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Найшвидша й найповільніша"
+
+msgid "Variação"
+msgstr "Коливання"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "те, що заважає дзвінкам та іграм"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Відкритий порт {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Спілкується з програмами (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "вимкнено в маршрутизаторі або він цього не має"
+
+msgid "Número do modelo"
+msgstr "Номер моделі"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "програми мережі можуть відкривати порти на маршрутизаторі"
+
+msgid "Endereço na Internet"
+msgstr "Адреса в Інтернеті"
+
+msgid "Conexão com o provedor"
+msgstr "З’єднання з провайдером"
+
+msgid "Conectado há"
+msgstr "На зв’язку вже"
+
+msgid "Tipo do acesso"
+msgstr "Тип доступу"
+
+msgid "Cabo do provedor"
+msgstr "Кабель провайдера"
+
+msgid "Velocidade para receber"
+msgstr "Швидкість отримання"
+
+msgid "a que o roteador informa"
+msgstr "та, яку повідомляє маршрутизатор"
+
+msgid "Velocidade para enviar"
+msgstr "Швидкість надсилання"
+
+msgid "Recebido pelo roteador"
+msgstr "Отримано маршрутизатором"
+
+msgid "Enviado pelo roteador"
+msgstr "Надіслано маршрутизатором"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "від усіх пристроїв мережі; багато хто починає з нуля що 4 ГБ"
+
+msgid "Tabela de portas em pé há"
+msgstr "Таблиця портів працює вже"
+
+msgid "Nome na rede"
+msgstr "Ім’я в мережі"
+
+msgid "Domínio do DNS"
+msgstr "Домен DNS"
+
+msgid "Difusão"
+msgstr "Широкомовно"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "Запитує сервер WINS"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Широкомовно, потім сервер WINS"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "Сервер WINS, потім широкомовно"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Пошук імен старого типу (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Пересилає пакети між адаптерами"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "коли це ввімкнено, працює як маршрутизатор"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Передає далі запити WINS"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Ім’я для старих Windows (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "до 15 літер"
+
+msgid "Grupo de trabalho"
+msgstr "Робоча група"
+
+msgid "Domínio do Windows"
+msgstr "Домен Windows"
+
+msgid "o computador é administrado por ele"
+msgstr "комп’ютером керує цей домен"
+
+msgid "Descrição na rede"
+msgstr "Опис у мережі"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "те, що інші бачать поруч з ім’ям"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Закінчення, які пробують для коротких імен"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "список задано вручну або компанією"
+
+msgid "Rede local, com roteador"
+msgstr "Локальна мережа, з маршрутизатором"
+
+msgid "Só os vizinhos"
+msgstr "Лише сусіди"
+
+msgid "Ligada, sem tráfego"
+msgstr "Підключено, без трафіку"
+
+msgid "Pública"
+msgstr "Загальнодоступна"
+
+msgid "Do domínio"
+msgstr "Доменна"
+
+msgid "Limitada, com franquia"
+msgstr "Обмежене, з пакетом даних"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Обмежене, оплата за використане"
+
+msgid "passou da franquia"
+msgstr "пакет даних перевищено"
+
+msgid "rede congestionada"
+msgstr "мережа перевантажена"
+
+msgid "em roaming"
+msgstr "у роумінгу"
+
+msgid "perto do fim da franquia"
+msgstr "пакет даних майже вичерпано"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "сторінка входу утримує підключення: відкрийте браузер"
+
+msgid "por um proxy"
+msgstr "через проксі-сервер"
+
+msgid "este computador fica escondido dos outros"
+msgstr "цей комп’ютер прихований від інших"
+
+msgid "os outros podem ver este computador"
+msgstr "інші можуть бачити цей комп’ютер"
+
+msgid "Tipo da rede"
+msgstr "Тип мережі"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Брандмауер Windows у цій мережі"
+
+msgid "Alcance em IPv4"
+msgstr "Досяжність через IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "Досяжність через IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "Так, без ідентифікації"
+
+msgid "Sim, identificado"
+msgstr "Так, з ідентифікацією"
+
+msgid "Rede de um domínio"
+msgstr "Мережа домену"
+
+msgid "Conectada desde"
+msgstr "Підключено з"
+
+msgid "Conhecida desde"
+msgstr "Відома з"
+
+msgid "Franquia de dados"
+msgstr "Пакет даних"
+
+msgid "Gasto da franquia"
+msgstr "Використано з пакета"
+
+msgid "Tamanho da franquia"
+msgstr "Обсяг пакета"
+
+msgid "A franquia recomeça em"
+msgstr "Пакет поновлюється"
+
+msgid "pela melhor das conexões"
+msgstr "через найкраще з підключень"
+
+msgid "conhecida desde {0}"
+msgstr "відома з {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "це має Інтернет, яким користуються інші"
+
+msgid "esta recebe a Internet de outra"
+msgstr "це отримує Інтернет від іншого"
+
+msgid "Internet repartida com outros"
+msgstr "Інтернет, спільний з іншими"
+
+msgid "Usa um servidor proxy"
+msgstr "Використовує проксі-сервер"
+
+msgid "a escolha de quem usa este computador"
+msgstr "вибір того, хто користується цим комп’ютером"
+
+msgid "guardado, sem uso"
+msgstr "збережено, не використовується"
+
+msgid "Endereços que vão direto"
+msgstr "Адреси, що йдуть напряму"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Сценарій налаштування (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Сам знаходить проксі-сервер мережі"
+
+msgid "vale para os serviços do Windows"
+msgstr "діє для служб Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "Для служб Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "вказує на цю машину: фактично заблоковано"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (сервер імен)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (власник зони)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (ім’я адреси)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (служба)"
+
+msgid "registro do tipo {0}"
+msgstr "запис типу {0}"
+
+msgid "Não existe"
+msgstr "Не існує"
+
+msgid "Sem resposta desse tipo"
+msgstr "Немає відповіді такого типу"
+
+msgid "vale por mais {0}"
+msgstr "дійсний ще {0}"
+
+msgid "Nomes guardados"
+msgstr "Збережені імена"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "службу «DNS-клієнт» зупинено"
+
+msgid "Nomes fixados"
+msgstr "Закріплені імена"
+
+msgid "o arquivo só tem comentários"
+msgstr "у файлі лише коментарі"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Імена старих Windows (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Використовується завжди, коли сервер це підтримує"
+
+msgid "servidor que o Windows conhece"
+msgstr "сервер, відомий Windows"
+
+msgid "Muito restrita"
+msgstr "Дуже обмежено"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Вікно отримання, що зростає"
+
+msgid "A mesma, pela empresa"
+msgstr "Те саме, задане компанією"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Зменшує вікно, якщо мережа не встигає"
+
+msgid "Controle de congestionamento"
+msgstr "Керування перевантаженням"
+
+msgid "O padrão do Windows"
+msgstr "Типове для Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Сповіщення про перевантаження (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Час у кожному пакеті"
+
+msgid "Se o outro lado pedir"
+msgstr "Якщо попросить інша сторона"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Пакети на початку, без очікування відповіді"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Очікування перед повтором, на початку"
+
+msgid "Menor espera antes de repetir"
+msgstr "Найменше очікування перед повтором"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Спроби відкрити з’єднання"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Терпить змінну затримку без SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Очікування перед підтвердженням отримання"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Підтверджує через кожні стільки пакетів"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Після паузи починає повільно"
+
+msgid "Proteção contra falta de memória"
+msgstr "Захист від нестачі пам’яті"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Перший порт для вихідних з’єднань"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Кількість портів для вихідних з’єднань"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Розподіляє отримання між ядрами (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Об’єднує отримані пакети (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Дозволяє адаптеру виконувати частину роботи"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Передає адаптеру все з’єднання"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Прямий доступ між різними мережами"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Секунд до звільнення закритого порту"
+
+msgid "Última porta para conexões daqui"
+msgstr "Останній порт для вихідних з’єднань"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Час до перевірки бездіяльного з’єднання"
+
+msgid "em milissegundos"
+msgstr "у мілісекундах"
+
+msgid "Repetições antes de desistir"
+msgstr "Повторів, перш ніж здатися"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Визначає найбільший пакет для шляху"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Великі вікна й час у пакетах"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Вибіркове підтвердження (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Змінено в реєстрі"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Вимкнені частини IPv6"
+
+msgid "todo ele"
+msgstr "увесь"
+
+msgid "Modelo {0}"
+msgstr "Шаблон {0}"
+
+msgid "fala direto com o Windows"
+msgstr "звертається напряму до Windows"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "програма посередині: через неї проходить трафік інших"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS і файл hosts"
+
+msgid "Domínio e rede local"
+msgstr "Домен і локальна мережа"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Імена між сусідами (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Хто переносить трафік програм"
+
+msgid "Quem responde pelos nomes"
+msgstr "Хто відповідає за імена"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "папка, прихована: створена Windows або навмисно"
+
+msgid "comunicação entre programas"
+msgstr "зв’язок між програмами"
+
+msgid "em uso por {0}"
+msgstr "використовує {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "триває {0}, бездіяльний {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "відкритих файлів: {0}"
+
+msgid "O que este computador oferece"
+msgstr "Що надає цей комп’ютер"
+
+msgid "Quem está ligado aqui"
+msgstr "Хто тут підключений"
+
+msgid "Arquivos abertos daqui"
+msgstr "Файли, відкриті звідси"
+
+msgid "Unidades de rede"
+msgstr "Мережні диски"
+
+msgid "Servidores em uso"
+msgstr "Використовувані сервери"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Широкосмугове (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Підключено вже"
+
+msgid "Compressão"
+msgstr "Стиснення"
+
+msgid "{0} % no envio"
+msgstr "{0} % під час надсилання"
+
+msgid "de todos os usuários"
+msgstr "для всіх користувачів"
+
+msgid "só deste usuário"
+msgstr "лише для цього користувача"
+
+msgid "Conexões guardadas"
+msgstr "Збережені підключення"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPN із власною програмою показано як адаптери"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Дублювання IP-адреси в мережі"
+
+msgid "Portas esgotadas"
+msgstr "Порти вичерпано"
+
+msgid "Nenhuma vez"
+msgstr "Жодного разу"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "Адресу не отримано від DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "Адресу відхилено або втрачено в DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Імена без відповіді від DNS"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Дублювання імені комп’ютера в мережі"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Розриви Wi-Fi"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Невдалі підключення до Wi-Fi"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Пароль або захист Wi-Fi відхилено"
+
+msgid "Redes conectadas"
+msgstr "Підключені мережі"
+
+msgid "Redes desconectadas"
+msgstr "Відключені мережі"
+
+msgid "Nas últimas 24 horas"
+msgstr "За останні 24 години"
+
+msgid "Nos últimos 7 dias"
+msgstr "За останні 7 днів"
+
+msgid "Nos últimos 30 dias"
+msgstr "За останні 30 днів"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Час на зв’язку за 30 днів"
+
+msgid "{0}, por dia"
+msgstr "{0}, за днями"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, за програмами, 30 днів"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 і WPA3, з паролем"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, з паролем"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA і WPA2, з паролем"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, з паролем"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Відкрита, але зашифрована (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 для підприємств"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 для підприємств"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, зламується за хвилини"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Немає: будь-хто може увійти й слухати"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Виробник точки доступу"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Модель точки доступу"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Номер моделі точки доступу"
+
+msgid "Nome do ponto de acesso"
+msgstr "Ім’я точки доступу"
+
+msgid "nome escondido"
+msgstr "приховане ім’я"
+
+msgid "{0} MHz de largura"
+msgstr "ширина {0} МГц"
+
+msgid "WEP com chave repartida"
+msgstr "WEP зі спільним ключем"
+
+msgid "WPA de empresa"
+msgstr "WPA для підприємств"
+
+msgid "WPA com senha"
+msgstr "WPA з паролем"
+
+msgid "WPA sem chave"
+msgstr "WPA без ключа"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 з паролем"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 для підприємств, 192 біти"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 з паролем (SAE)"
+
+msgid "Não está pronta"
+msgstr "Не готовий"
+
+msgid "Rede entre aparelhos"
+msgstr "Мережа між пристроями"
+
+msgid "Modo da conexão"
+msgstr "Режим підключення"
+
+msgid "Perfil salvo"
+msgstr "Збережений профіль"
+
+msgid "Perfil temporário"
+msgstr "Тимчасовий профіль"
+
+msgid "Procura sem proteção"
+msgstr "Пошук без захисту"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Точка доступу (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "одне з додаткових імен того самого пристрою"
+
+msgid "Qualidade do sinal"
+msgstr "Якість сигналу"
+
+msgid "Autenticação"
+msgstr "Автентифікація"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "з користувачем і сервером (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Потужність сигналу"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 — чудово; нижче -75 починаються збої"
+
+msgid "{0} MHz no centro"
+msgstr "{0} МГц у центрі"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Інші мережі на тому самому каналі"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "ділять ефірний час із цією"
+
+msgid "Largura do canal"
+msgstr "Ширина каналу"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Потоки точки доступу"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "антени, які вона використовує одночасно"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Максимальна швидкість точки доступу"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "та, яку вона оголошує; адаптер може мати менше антен"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Пристрої на цій точці доступу"
+
+msgid "o que ele anuncia"
+msgstr "те, що вона оголошує"
+
+msgid "Ocupação do canal"
+msgstr "Зайнятість каналу"
+
+msgid "medida pelo ponto de acesso"
+msgstr "виміряна точкою доступу"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Захист кадрів керування"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "не дає стороннім розірвати підключення"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Допомога в зміні точки доступу"
+
+msgid "País anunciado"
+msgstr "Оголошена країна"
+
+msgid "define os canais e a potência permitidos"
+msgstr "визначає дозволені канали й потужність"
+
+msgid "Intervalo dos anúncios"
+msgstr "Інтервал оголошень"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Збої узгодження ключа"
+
+msgid "senha errada ou sinal ruim"
+msgstr "неправильний пароль або поганий сигнал"
+
+msgid "Quadros enviados"
+msgstr "Надіслано кадрів"
+
+msgid "Quadros recebidos"
+msgstr "Отримано кадрів"
+
+msgid "Quadros que não se decifraram"
+msgstr "Кадри, які не вдалося розшифрувати"
+
+msgid "Envios repetidos"
+msgstr "Повторні надсилання"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "інша сторона не підтвердила з першого разу"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Надсилання, повторені кілька разів"
+
+msgid "Envios que falharam"
+msgstr "Невдалі надсилання"
+
+msgid "nem repetindo"
+msgstr "навіть із повторами"
+
+msgid "Confirmações que não chegaram"
+msgstr "Підтвердження, що не надійшли"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Кадри, отримані двічі"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Кадри, отримані з дефектом"
+
+msgid "interferência ou sinal fraco"
+msgstr "завади або слабкий сигнал"
+
+msgid "imposta pela empresa"
+msgstr "встановлено компанією"
+
+msgid "Padrões que a placa entende"
+msgstr "Стандарти, які розуміє адаптер"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "кнопка Wi-Fi та режим «у літаку»"
+
+msgid "O Windows escolhe a rede"
+msgstr "Мережу обирає Windows"
+
+msgid "Procura redes em segundo plano"
+msgstr "Шукає мережі у фоні"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "може спричиняти короткі паузи в іграх і дзвінках"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Приймає захищені кадри керування"
+
+msgid "Qualidade da transmissão"
+msgstr "Якість передавання"
+
+msgid "Redes por perto"
+msgstr "Мережі поблизу"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Точка доступу цього комп’ютера"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Підключені до неї пристрої"
+
+msgid "Endereços"
+msgstr "Адреси"
+
+msgid "Uso de dados"
+msgstr "Використання даних"
+
+msgid "Itens da conexão"
+msgstr "Елементи підключення"
+
+msgid "Redes salvas"
+msgstr "Збережені мережі"
+
+msgid "Redes conhecidas"
+msgstr "Відомі мережі"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Збережені імена (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Файл hosts"
+
+msgid "Ajustes do TCP"
+msgstr "Налаштування TCP"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Мережна бібліотека (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Зареєстровані збої"
+
+msgid "Este computador"
+msgstr "Цей комп’ютер"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Вимірювати відповіді мережі та маршрутизатора"
+
+msgid "Por cima dela"
+msgstr "Над ним"
+
+msgid "interfaces que usam esta"
+msgstr "інтерфейси, які використовують цей"
+
+msgid "Por baixo dela"
+msgstr "Під ним"
+
+msgid "interfaces que esta usa"
+msgstr "інтерфейси, які використовує цей"
+
+msgid "{0} no envio"
+msgstr "{0} під час надсилання"
+
+msgid "em teste"
+msgstr "тестується"
+
+msgid "dormente, esperando um evento"
+msgstr "спить, очікує на подію"
+
+msgid "a interface de baixo está parada"
+msgstr "нижчий інтерфейс зупинено"
+
+msgid "Uso do enlace"
+msgstr "Використання каналу"
+
+msgid "o sentido que está mais cheio"
+msgstr "більш завантажений напрямок"
+
+msgid "Fila de saída"
+msgstr "Вихідна черга"
+
+msgid "esperando a vez de sair"
+msgstr "чекають черги на вихід"
+
+msgid "Última mudança de estado"
+msgstr "Остання зміна стану"
+
+msgid "vista por este programa"
+msgstr "помічена цією програмою"
+
+msgid "Acompanhada há"
+msgstr "Спостерігається вже"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "цією програмою; піки й середні рахуються відтоді"
+
+msgid "número {0} na lista da IANA"
+msgstr "номер {0} у списку IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "віртуальний: створений програмою"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "його номер у командах Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "Відколи ця програма спостерігає"
+
+msgid "Desde que a interface ligou"
+msgstr "Відколи інтерфейс увімкнено"
+
+msgid "pico de {0}"
+msgstr "пік {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Пакети для однієї машини"
+
+msgid "Pacotes para várias"
+msgstr "Пакети для кількох машин"
+
+msgid "difusão e multidifusão"
+msgstr "широкомовні та багатоадресні"
+
+msgid "Bytes para uma máquina só"
+msgstr "Байти для однієї машини"
+
+msgid "Bytes de multidifusão"
+msgstr "Багатоадресні байти"
+
+msgid "Bytes de difusão"
+msgstr "Широкомовні байти"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "вигадана Windows або програмою, а не заводська"
+
+msgid "somadas as placas físicas"
+msgstr "сума фізичних адаптерів"
+
+msgid "Nenhum processo"
+msgstr "Немає процесів"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "ніхто не користувався мережею, відколи ввімкнено вимірювання"
+
+msgid "não medida"
+msgstr "не вимірюється"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "увімкніть у Параметрах, вкладка «Загальні»"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Відповіді мережі та маршрутизатора"
+
+msgid "não medidas"
+msgstr "не вимірюються"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "увімкніть у Мережних засобах (права кнопка) або в Параметрах, вкладка «Загальні»"
+
+msgid "Respostas da rede"
+msgstr "Відповіді мережі"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Коли відкрито сторінку «Мережа», кожні 5 секунд надсилає тестовий пакет маршрутизатору й серверу імен і запитує маршрутизатор, що він знає про Інтернет."
+
+msgid "Portas redirecionadas"
+msgstr "Переспрямовані порти"
+
+msgid "Servidores de DNS por domínio"
+msgstr "DNS-сервери за доменами"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "правило компанії або VPN"
+
+msgid "Rede e Internet"
+msgstr "Мережа й Інтернет"
+
+msgid "Nomes (DNS)"
+msgstr "Імена (DNS)"
+
+msgid "Respostas"
+msgstr "Відповіді"
+
+msgid "Enlace"
+msgstr "З’єднання"
+
+msgid "Rotas"
+msgstr "Маршрути"
+
+msgid "Vizinhos"
+msgstr "Сусіди"
+
+msgid "Roteador"
+msgstr "Маршрутизатор"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Зашифрований DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Спільні ресурси"
+
+msgid "VPN e discagem"
+msgstr "VPN і комутовані з’єднання"
+
+msgid "falta o dispositivo"
+msgstr "пристрій відсутній"
+
+msgid "Pico"
+msgstr "Пік"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "отримано {0}, надіслано {1}"
+
+msgid "reservado"
+msgstr "зарезервована"
+
+msgid "Em uso"
+msgstr "Використовується"
+
+msgid "1 dia e {0} h"
+msgstr "1 день і {0} год"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} дн. і {1} год"
+
+msgid "Prefixo"
+msgstr "Префікс"
+
+msgid "Origem"
+msgstr "Походження"
+
+msgid "Quando o DHCP pede"
+msgstr "Коли просить DHCP"
+
+msgid "Como o DHCP mandar"
+msgstr "Як вкаже DHCP"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS через TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Зашифрований DNS (DoH) на {0}"
+
+msgid "Servidor DHCP"
+msgstr "Сервер DHCP"
+
+msgid "Servidor DHCPv6"
+msgstr "Сервер DHCPv6"
+
+msgid "Servidor DNS"
+msgstr "Сервер DNS"
+
+msgid "Servidor WINS"
+msgstr "Сервер WINS"
+
+msgid "do Windows"
+msgstr "створено Windows"
+
+msgid "Procurando"
+msgstr "Пошук"
+
+msgid "Confirmando"
+msgstr "Підтвердження"
+
+msgid "A confirmar"
+msgstr "Очікує підтвердження"
+
+msgid "Permanente"
+msgstr "Постійний"
+
+msgid "roteador"
+msgstr "маршрутизатор"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, старий і слабкий"
+
+msgid "Exigida"
+msgstr "Обов’язковий"
+
+msgid "Aceita"
+msgstr "Приймається"
+
+msgid "canal {0} de {1}"
+msgstr "канал {0} на {1}"
+
+msgid "Aberta"
+msgstr "Відкрита"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128-бітний AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128-бітний AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256-бітний AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256-бітний AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Від’єднання"
+
+msgid "Associando"
+msgstr "Асоціювання"
+
+msgid "Procurando a rede"
+msgstr "Пошук мережі"
+
+msgid "Autenticando"
+msgstr "Автентифікація"
+
+msgid "Perfil"
+msgstr "Профіль"
+
+msgid "Procura"
+msgstr "Пошук"
+
+msgid "Cifra"
+msgstr "Шифр"
+
+msgid "Faixa"
+msgstr "Діапазон"
+
+msgid "A placa"
+msgstr "Адаптер"
+
+msgid "Resposta"
+msgstr "Відповідь"
+
+msgid "Perdidas"
+msgstr "Втрачено"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} з {1} запитів"
+
+msgid "Conectando"
+msgstr "Підключення"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "отримано {0}, надіслано {1}"
+
+msgid "Aceito"
+msgstr "Підтримується"
+
+msgid "Suporte a SR-IOV"
+msgstr "Підтримка SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "Кабельний модем"
+
+msgid "Infravermelho"
+msgstr "Інфрачервоний зв’язок"
+
+msgid "Pronto"
+msgstr "Готовий"
+
+msgid "Em roaming"
+msgstr "У роумінгу"
+
+msgid "Assinante (IMSI)"
+msgstr "Абонент (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Модем і SIM-картка"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "те, яке використовують TCP/IP і DNS"
+
+msgid "completa o nome"
+msgstr "доповнює ім’я"
+
+msgid "Nada"
+msgstr "Нічого"
+
+msgid "Particular"
+msgstr "Приватна"
+
+msgid "Ilimitada"
+msgstr "Безлімітний"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (псевдонім)"
+
+msgid "MX (correio)"
+msgstr "MX (пошта)"
+
+msgid "TXT (texto)"
+msgstr "TXT (текст)"
+
+msgid "Restrita"
+msgstr "Обмежено"
+
+msgid "1 = sim"
+msgstr "1 = так"
+
+msgid "pasta"
+msgstr "папка"
+
+msgid "impressora"
+msgstr "принтер"
+
+msgid "dispositivo"
+msgstr "пристрій"
+
+msgid "{0} travas"
+msgstr "блокувань: {0}"
+
+msgid "cifrada"
+msgstr "зашифровано"
+
+msgid "assinada"
+msgstr "підписано"
+
+msgid "Abrindo"
+msgstr "Відкриття"
+
+msgid "Identificando-se"
+msgstr "Вхід"
+
+msgid "Identificada"
+msgstr "Вхід виконано"
+
+msgid "{0} quadros"
+msgstr "кадрів: {0}"
+
+msgid "Erros"
+msgstr "Помилки"
+
+msgid "Mensagens"
+msgstr "Повідомлення"
+
+msgid "comparar"
+msgstr "порівняння"
+
+msgid "reservar"
+msgstr "резервування"
+
+msgid "guardar a hora"
+msgstr "збереження часу"
+
+msgid "nunca"
+msgstr "жодного разу"
+
+msgid "livres: {0}"
+msgstr "вільних: {0}"
+
+msgid "cotas"
+msgstr "квоти"
+
+msgid "fornecedor"
+msgstr "постачальник"
+
+msgid "alerta"
+msgstr "попередження"

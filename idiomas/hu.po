@@ -9216,3 +9216,1845 @@ msgstr "Hűtőborda {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Segédbemenet {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Visszhangkérések (ping)"
+
+msgid "Respostas de eco"
+msgstr "Visszhangválaszok"
+
+msgid "Destino inalcançável"
+msgstr "A cél nem érhető el"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Útközben lejárt az idő"
+
+msgid "Avisos de rota melhor"
+msgstr "Jobb útvonalra vonatkozó értesítések"
+
+msgid "Procura de vizinho"
+msgstr "Szomszéd keresése"
+
+msgid "Resposta de vizinho"
+msgstr "Szomszéd válasza"
+
+msgid "Anúncios de roteador"
+msgstr "Útválasztó-hirdetések"
+
+msgid "Mensagens com erro"
+msgstr "Hibás üzenetek"
+
+msgid "Endereços desta máquina"
+msgstr "A gép saját címei"
+
+msgid "Rotas conhecidas"
+msgstr "Ismert útvonalak"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Ennyi ugrást bír ki egy csomag (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Várakozás a töredékekre (másodperc)"
+
+msgid "Conexões na tabela"
+msgstr "Kapcsolatok a táblában"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Legrövidebb várakozás ismétlés előtt (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Leghosszabb várakozás ismétlés előtt (ms)"
+
+msgid "da própria máquina"
+msgstr "magáé a gépé"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "automatikus: egyetlen DHCP-kiszolgáló sem válaszolt"
+
+msgid "privado, só vale na rede local"
+msgstr "magán, csak a helyi hálózaton érvényes"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "a szolgáltatóé, több ügyfél osztozik rajta (CGNAT)"
+
+msgid "multidifusão"
+msgstr "csoportos (multicast)"
+
+msgid "público"
+msgstr "nyilvános"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "kapcsolatszintű, csak szomszédok között érvényes"
+
+msgid "público, por túnel Teredo"
+msgstr "nyilvános, Teredo-alagúton át"
+
+msgid "público, por túnel 6to4"
+msgstr "nyilvános, 6to4-alagúton át"
+
+msgid "Fixo, digitado à mão"
+msgstr "Rögzített, kézzel beírt"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Útválasztótól, véletlenszerű végződéssel (ideiglenes, az adatvédelemért)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Útválasztótól (automatikus konfigurálás)"
+
+msgid "Automático (APIPA)"
+msgstr "Automatikus (APIPA)"
+
+msgid "Inválido"
+msgstr "Érvénytelen"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Ismétlődő: másik gép is ezt használja"
+
+msgid "Em fim de uso"
+msgstr "Kivezetés alatt"
+
+msgid "sem prazo"
+msgstr "nincs időkorlát"
+
+msgid "Máscara"
+msgstr "Maszk"
+
+msgid "cabem {0} máquinas"
+msgstr "{0} gép fér el"
+
+msgid "Endereço de difusão"
+msgstr "Szórási cím"
+
+msgid "fala com todas de uma vez"
+msgstr "egyszerre szól mindegyikhez"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "ennyi bit a hálózaté; a többi a gépé"
+
+msgid "Válido por"
+msgstr "Érvényes még"
+
+msgid "Preferido por"
+msgstr "Előnyben részesített még"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "ezután az új kapcsolatok másikat használnak"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "a Windows számítja ki a sebesség alapján"
+
+msgid "fixada à mão"
+msgstr "kézzel rögzített"
+
+msgid "Métrica"
+msgstr "Metrika"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · két csatlakoztatott adapternél a kisebb számít"
+
+msgid "Maior pacote (MTU)"
+msgstr "Legnagyobb csomag (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Továbbítja más gépek csomagjait"
+
+msgid "funciona como um roteador"
+msgstr "útválasztóként működik"
+
+msgid "Rota padrão ignorada"
+msgstr "Alapértelmezett útvonal mellőzve"
+
+msgid "Procura de roteador"
+msgstr "Útválasztó keresése"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Címek DHCPv6-tól"
+
+msgid "o que o roteador anuncia"
+msgstr "amit az útválasztó hirdet"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Egyéb adatok DHCPv6-tól"
+
+msgid "Testes de endereço duplicado"
+msgstr "Címütközés-ellenőrzések"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "kérdések egy cím használata előtt"
+
+msgid "Vizinho lembrado por"
+msgstr "Szomszéd megjegyzésének ideje"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "ezután újra ellenőrzi a fizikai címet"
+
+msgid "Endereço obtido em"
+msgstr "Cím megszerzése"
+
+msgid "Renova a partir de"
+msgstr "Megújítás kezdete"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ugyanattól a DHCP-kiszolgálótól kéri"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Másik kiszolgáló keresésének kezdete"
+
+msgid "Endereço vence em"
+msgstr "Cím lejárata"
+
+msgid "Fixos, digitados à mão"
+msgstr "Rögzítettek, kézzel beírva"
+
+msgid "Origem dos servidores"
+msgstr "A kiszolgálók forrása"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Bejegyzi a gép nevét a DNS-be"
+
+msgid "em redes com domínio"
+msgstr "tartománnyal rendelkező hálózatokon"
+
+msgid "Domínio digitado à mão"
+msgstr "Kézzel beírt tartomány"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP-től kapott tartomány"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "a gépek név szerinti keresésének régi módja"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "ezzel a cím a hálózat egyik kiszolgálójától jön"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6-azonosító (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "a kijárat a többi hálózat felé"
+
+msgid "Sufixo desta conexão"
+msgstr "A kapcsolat utótagja"
+
+msgid "completa os nomes curtos"
+msgstr "kiegészíti a rövid neveket"
+
+msgid "Sufixo de pesquisa"
+msgstr "Keresési utótag"
+
+msgid "nomes do Windows antigo"
+msgstr "a régi Windows nevei"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4-beállítások"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6-beállítások"
+
+msgid "Grupos de multidifusão"
+msgstr "Csoportos címzési csoportok"
+
+msgid "todas as máquinas da rede"
+msgstr "a hálózat összes gépe"
+
+msgid "todos os roteadores"
+msgstr "az összes útválasztó"
+
+msgid "inscrição nos grupos"
+msgstr "csatlakozás a csoportokhoz"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "nevek a helyi hálózaton (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "nevek a helyi hálózaton (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "eszközfelderítés (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "precíziós óra (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "szomszédok keresése"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "kézzel vagy DHCP-vel beállítva"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "az útválasztó értesítése alapján (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "közvetlen, útválasztó nélkül"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "alapértelmezett útvonal: minden, aminek nincs más"
+
+msgid "uma máquina só"
+msgstr "egyetlen gép"
+
+msgid "rede inteira"
+msgstr "egész hálózat"
+
+msgid "métrica {0}"
+msgstr "metrika: {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Megjegyzett, mostanában nem használt"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "kitalált fizikai cím (adatvédelem vagy virtuális gép)"
+
+msgid "O que este driver não informa"
+msgstr "Amit ez az illesztőprogram nem közöl"
+
+msgid "Só no envio"
+msgstr "Csak küldéskor"
+
+msgid "Só no recebimento"
+msgstr "Csak fogadáskor"
+
+msgid "No envio e no recebimento"
+msgstr "Küldéskor és fogadáskor"
+
+msgid "desligado nas configurações do driver"
+msgstr "kikapcsolva az illesztőprogram beállításaiban"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "egy telepített hálózati szűrő nem engedi"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "egy régi illesztőprogram nem engedi"
+
+msgid "o computador encaminha pacotes"
+msgstr "a számítógép csomagokat továbbít"
+
+msgid "desligado no Windows inteiro"
+msgstr "az egész Windowsban kikapcsolva"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Hiányzik az alaplap támogatása (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Hiányzik a saját illesztőprogramja"
+
+msgid "Faltam recursos no barramento"
+msgstr "Nincs elég erőforrás a buszon"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Hiányzik a memóriavédelem (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Nincs elég címtér"
+
+msgid "O Windows não permite"
+msgstr "A Windows nem engedi"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "A Windows kikapcsolhatja energiatakarékosságból"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Különleges csomaggal ébreszti a számítógépet"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Várt csomagokkal ébreszti a számítógépet"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Pihen, ha nincs forgalom"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Kábel vagy hálózat nélkül alszik"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Válaszol a szomszédoknak, amíg a számítógép alszik"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Válaszol az IPv6-szomszédoknak, amíg a számítógép alszik"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Cseréli a Wi-Fi-kulcsokat, amíg a számítógép alszik"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Összegyűjti a szórási csomagokat, mielőtt értesít"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Munka, amelyet a processzor helyett végez"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 ellenőrzőösszege"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "TCP ellenőrzőösszege IPv4-en"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "TCP ellenőrzőösszege IPv6-on"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "UDP ellenőrzőösszege IPv4-en"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "UDP ellenőrzőösszege IPv6-on"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Feldarabolja a nagy küldéseket IPv4-en (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Feldarabolja a nagy küldéseket IPv6-on (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Feldarabolja a nagy küldéseket, 1. verzió"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Összevonja a fogadott csomagokat IPv4-en (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Összevonja a fogadott csomagokat IPv6-on (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Elosztás a magok között (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "a fogadás megoszlik a processzor magjai között"
+
+msgid "Filas de recebimento"
+msgstr "Fogadási sorok"
+
+msgid "Núcleos que pode usar"
+msgstr "Használható magok"
+
+msgid "Primeiro núcleo"
+msgstr "Első mag"
+
+msgid "Último núcleo"
+msgstr "Utolsó mag"
+
+msgid "Como escolhe os núcleos"
+msgstr "Hogyan választja ki a magokat"
+
+msgid "O mais próximo"
+msgstr "A legközelebbi"
+
+msgid "O mais próximo, fixo"
+msgstr "A legközelebbi, rögzítve"
+
+msgid "Por nó de memória"
+msgstr "Memóriacsomópont szerint"
+
+msgid "Por nó de memória, fixo"
+msgstr "Memóriacsomópont szerint, rögzítve"
+
+msgid "Os menos possíveis"
+msgstr "A lehető legkevesebb"
+
+msgid "Interrupções próprias"
+msgstr "Saját megszakítások"
+
+msgid "Máquinas virtuais"
+msgstr "Virtuális gépek"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Sorok virtuális gépenként (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Sorok száma"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Bármilyen VLAN-t elfogad"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Gépek között megosztott adapter (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Ennyi részre osztható"
+
+msgid "Partes em uso"
+msgstr "Használatban lévő részek"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Közvetlen memória-hozzáférés (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "számítógépek között másol a processzor igénybevétele nélkül"
+
+msgid "Máximo de conexões"
+msgstr "Kapcsolatok legnagyobb száma"
+
+msgid "Linha telefônica"
+msgstr "Telefonvonal"
+
+msgid "Rede elétrica"
+msgstr "Elektromos hálózat"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Rövid hatótávú rádió (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Hálózati kábel (802.3)"
+
+msgid "Meio físico"
+msgstr "Fizikai közeg"
+
+msgid "Versão do NDIS do driver"
+msgstr "Az illesztőprogram NDIS-verziója"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "a Windows azon hálózati felülete, amelyhez íródott"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "virtuális hálózat ugyanabban a kábelben"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Mindkét irány egyszerre"
+
+msgid "Tem conector"
+msgstr "Van csatlakozója"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Rejtett a Hálózati kapcsolatok között"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "A kábel teljes forgalmát fogadja"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "válogatás nélküli mód: egy program figyeli a hálózatot"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Tárolásra készült (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Csatlakozás az alaplaphoz"
+
+msgid "A maior conexão que ela aceita"
+msgstr "A leggyorsabb csatlakozás, amelyet elfogad"
+
+msgid "Conexão USB"
+msgstr "USB-csatlakozás"
+
+msgid "o estado de energia do dispositivo"
+msgstr "az eszköz energiaállapota"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G-re támaszkodva)"
+
+msgid "Modem desligado"
+msgstr "A modem ki van kapcsolva"
+
+msgid "Sem chip"
+msgstr "Nincs SIM-kártya"
+
+msgid "Chip com defeito"
+msgstr "Hibás SIM-kártya"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM-kártya aktív előfizetés nélkül"
+
+msgid "pede o PIN do chip"
+msgstr "a SIM-kártya PIN-kódját kéri"
+
+msgid "Modem bloqueado"
+msgstr "A modem zárolva van"
+
+msgid "preso a uma operadora"
+msgstr "egyetlen szolgáltatóhoz kötve"
+
+msgid "Sem perfil no eSIM"
+msgstr "Nincs profil az eSIM-en"
+
+msgid "Fora da rede"
+msgstr "Nincs a hálózaton"
+
+msgid "Na rede da operadora"
+msgstr "A szolgáltató hálózatán"
+
+msgid "Na rede de uma parceira"
+msgstr "Egy partner hálózatán"
+
+msgid "Recusado pela operadora"
+msgstr "A szolgáltató elutasította"
+
+msgid "menos de 0,2 %"
+msgstr "kevesebb mint 0,2 %"
+
+msgid "mais de 12,8 %"
+msgstr "több mint 12,8 %"
+
+msgid "Operadora do chip"
+msgstr "A SIM-kártya szolgáltatója"
+
+msgid "Operadora em uso"
+msgstr "Használt szolgáltató"
+
+msgid "Tecnologia em uso"
+msgstr "Használt technológia"
+
+msgid "Tecnologias da rede"
+msgstr "A hálózat technológiái"
+
+msgid "Aviso da operadora"
+msgstr "A szolgáltató üzenete"
+
+msgid "Erro ao entrar na rede"
+msgstr "Hiba a hálózathoz csatlakozáskor"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Hiba az adathálózathoz csatlakozáskor"
+
+msgid "Erros no sinal"
+msgstr "Jelhibák"
+
+msgid "Conexão de dados"
+msgstr "Adatkapcsolat"
+
+msgid "Rádio no Windows"
+msgstr "Rádió a Windowsban"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "a mobilhálózat gombja és a repülési üzemmód"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Rádió az eszköz kapcsolóján"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "a laptop kapcsolója vagy billentyűje"
+
+msgid "Fabricante do modem"
+msgstr "A modem gyártója"
+
+msgid "Modelo do modem"
+msgstr "A modem modellje"
+
+msgid "Programa interno do modem"
+msgstr "A modem firmware-e"
+
+msgid "Tecnologias do modem"
+msgstr "A modem technológiái"
+
+msgid "Número do modem (IMEI)"
+msgstr "A modem száma (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "az eszközt azonosítja: ne tegye közzé"
+
+msgid "Número do chip (ICCID)"
+msgstr "A SIM-kártya száma (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "a SIM-kártyát azonosítja: ne tegye közzé"
+
+msgid "identifica a linha: não o publique"
+msgstr "az előfizetést azonosítja: ne tegye közzé"
+
+msgid "Telefone da linha"
+msgstr "Az előfizetés telefonszáma"
+
+msgid "Sem resposta"
+msgstr "Nincs válasz"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "sosem válaszolt: egyes eszközök nem reagálnak a kérdésre"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Leggyorsabb és leglassabb"
+
+msgid "Variação"
+msgstr "Ingadozás"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "ez zavarja a hívásokat és a játékokat"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Nyitott port: {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Kommunikáció programokkal (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "ki van kapcsolva az útválasztón, vagy nincs rajta"
+
+msgid "Número do modelo"
+msgstr "Modellszám"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "a hálózat programjai portokat nyithatnak az útválasztón"
+
+msgid "Endereço na Internet"
+msgstr "Cím az interneten"
+
+msgid "Conexão com o provedor"
+msgstr "Kapcsolat a szolgáltatóval"
+
+msgid "Conectado há"
+msgstr "Kapcsolódás időtartama"
+
+msgid "Tipo do acesso"
+msgstr "Hozzáférés típusa"
+
+msgid "Cabo do provedor"
+msgstr "A szolgáltató kábele"
+
+msgid "Velocidade para receber"
+msgstr "Fogadási sebesség"
+
+msgid "a que o roteador informa"
+msgstr "az útválasztó által közölt"
+
+msgid "Velocidade para enviar"
+msgstr "Küldési sebesség"
+
+msgid "Recebido pelo roteador"
+msgstr "Az útválasztó fogadta"
+
+msgid "Enviado pelo roteador"
+msgstr "Az útválasztó küldte"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "a hálózat összes eszközétől; sok 4 GB-onként nulláról indul újra"
+
+msgid "Tabela de portas em pé há"
+msgstr "Porttábla működési ideje"
+
+msgid "Nome na rede"
+msgstr "Név a hálózaton"
+
+msgid "Domínio do DNS"
+msgstr "DNS-tartomány"
+
+msgid "Difusão"
+msgstr "Szórás"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "A WINS-kiszolgálót kérdezi"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Szórás, majd a WINS-kiszolgáló"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS-kiszolgáló, majd szórás"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Régi típusú névkeresés (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Csomagokat továbbít az adapterek között"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "bekapcsolva útválasztóként működik"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Továbbadja a WINS-kérdéseket"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Név a régi Windowsnak (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "legfeljebb 15 betű"
+
+msgid "Grupo de trabalho"
+msgstr "Munkacsoport"
+
+msgid "Domínio do Windows"
+msgstr "Windows-tartomány"
+
+msgid "o computador é administrado por ele"
+msgstr "ez felügyeli a számítógépet"
+
+msgid "Descrição na rede"
+msgstr "Leírás a hálózaton"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "amit mások a név mellett látnak"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Rövid neveknél próbált végződések"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "kézzel vagy a cég által megadott lista"
+
+msgid "Rede local, com roteador"
+msgstr "Helyi hálózat, útválasztóval"
+
+msgid "Só os vizinhos"
+msgstr "Csak a szomszédok"
+
+msgid "Ligada, sem tráfego"
+msgstr "Csatlakoztatva, nincs forgalom"
+
+msgid "Pública"
+msgstr "Nyilvános"
+
+msgid "Do domínio"
+msgstr "Tartományi"
+
+msgid "Limitada, com franquia"
+msgstr "Korlátozott, adatkerettel"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Korlátozott, használat szerint fizetendő"
+
+msgid "passou da franquia"
+msgstr "túllépte az adatkeretet"
+
+msgid "rede congestionada"
+msgstr "túlterhelt hálózat"
+
+msgid "em roaming"
+msgstr "barangolás közben"
+
+msgid "perto do fim da franquia"
+msgstr "az adatkeret végéhez közel"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "egy bejelentkezési oldal tartja fel a kapcsolatot: nyissa meg a böngészőt"
+
+msgid "por um proxy"
+msgstr "proxyn keresztül"
+
+msgid "este computador fica escondido dos outros"
+msgstr "ez a számítógép rejtve marad a többi elől"
+
+msgid "os outros podem ver este computador"
+msgstr "a többiek láthatják ezt a számítógépet"
+
+msgid "Tipo da rede"
+msgstr "Hálózat típusa"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Windows tűzfal ezen a hálózaton"
+
+msgid "Alcance em IPv4"
+msgstr "Elérés IPv4-en"
+
+msgid "Alcance em IPv6"
+msgstr "Elérés IPv6-on"
+
+msgid "Sim, sem se identificar"
+msgstr "Igen, azonosítás nélkül"
+
+msgid "Sim, identificado"
+msgstr "Igen, azonosítva"
+
+msgid "Rede de um domínio"
+msgstr "Tartomány hálózata"
+
+msgid "Conectada desde"
+msgstr "Csatlakoztatás ideje"
+
+msgid "Conhecida desde"
+msgstr "Ismertté válás ideje"
+
+msgid "Franquia de dados"
+msgstr "Adatkeret"
+
+msgid "Gasto da franquia"
+msgstr "Felhasznált adatkeret"
+
+msgid "Tamanho da franquia"
+msgstr "Adatkeret mérete"
+
+msgid "A franquia recomeça em"
+msgstr "Az adatkeret újraindul"
+
+msgid "pela melhor das conexões"
+msgstr "a legjobb kapcsolaton keresztül"
+
+msgid "conhecida desde {0}"
+msgstr "ismert ettől: {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "ezen van az internet, amelyet a többi használ"
+
+msgid "esta recebe a Internet de outra"
+msgstr "ez egy másiktól kapja az internetet"
+
+msgid "Internet repartida com outros"
+msgstr "Másokkal megosztott internet"
+
+msgid "Usa um servidor proxy"
+msgstr "Proxykiszolgálót használ"
+
+msgid "a escolha de quem usa este computador"
+msgstr "a számítógép használójának választása"
+
+msgid "guardado, sem uso"
+msgstr "elmentve, nincs használatban"
+
+msgid "Endereços que vão direto"
+msgstr "Közvetlenül elért címek"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Konfigurációs parancsfájl (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Magától megtalálja a hálózat proxyját"
+
+msgid "vale para os serviços do Windows"
+msgstr "a Windows szolgáltatásaira vonatkozik"
+
+msgid "Dos serviços do Windows"
+msgstr "A Windows szolgáltatásaié"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "erre a gépre mutat: a gyakorlatban letiltva"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (névkiszolgáló)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (a zóna gazdája)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (egy cím neve)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (szolgáltatás)"
+
+msgid "registro do tipo {0}"
+msgstr "{0} típusú rekord"
+
+msgid "Não existe"
+msgstr "Nem létezik"
+
+msgid "Sem resposta desse tipo"
+msgstr "Nincs ilyen típusú válasz"
+
+msgid "vale por mais {0}"
+msgstr "még ennyi ideig érvényes: {0}"
+
+msgid "Nomes guardados"
+msgstr "Elmentett nevek"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "a DNS-ügyfél szolgáltatás le van állítva"
+
+msgid "Nomes fixados"
+msgstr "Rögzített nevek"
+
+msgid "o arquivo só tem comentários"
+msgstr "a fájlban csak megjegyzések vannak"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "A régi Windows nevei (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Mindig, ha a kiszolgáló támogatja"
+
+msgid "servidor que o Windows conhece"
+msgstr "a Windows által ismert kiszolgáló"
+
+msgid "Muito restrita"
+msgstr "Erősen korlátozott"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Növekvő fogadási ablak"
+
+msgid "A mesma, pela empresa"
+msgstr "Ugyanaz, a cég beállítása szerint"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Szűkíti az ablakot, ha a hálózat nem bírja"
+
+msgid "Controle de congestionamento"
+msgstr "Torlódásvezérlés"
+
+msgid "O padrão do Windows"
+msgstr "A Windows alapértelmezése"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Torlódásjelzés (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Időbélyeg minden csomagban"
+
+msgid "Se o outro lado pedir"
+msgstr "Ha a másik oldal kéri"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Csomagok az elején, válaszra várás nélkül"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Várakozás ismétlés előtt, az elején"
+
+msgid "Menor espera antes de repetir"
+msgstr "Legrövidebb várakozás ismétlés előtt"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Kapcsolat megnyitási kísérletei"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "SACK nélkül is tűri a változó késést"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Várakozás a fogadás visszaigazolása előtt"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Ennyi csomagonként igazol vissza"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Szünet után lassan indul újra"
+
+msgid "Proteção contra falta de memória"
+msgstr "Védelem memóriahiány ellen"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Az innen induló kapcsolatok első portja"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Az innen induló kapcsolatok portjainak száma"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Elosztja a fogadást a magok között (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Összevonja a fogadott csomagokat (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "A munka egy részét az adapterre bízza"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "A teljes kapcsolatot átadja az adapternek"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Közvetlen hozzáférés különböző hálózatok között"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Másodpercek egy lezárt port felszabadításáig"
+
+msgid "Última porta para conexões daqui"
+msgstr "Az innen induló kapcsolatok utolsó portja"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Tétlen kapcsolat ellenőrzéséig eltelő idő"
+
+msgid "em milissegundos"
+msgstr "ezredmásodpercben"
+
+msgid "Repetições antes de desistir"
+msgstr "Ismétlések feladás előtt"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Megkeresi az útvonal legnagyobb csomagját"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Nagy ablakok és időbélyeg a csomagokban"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Szelektív visszaigazolás (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Módosítva a beállításjegyzékben"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Az IPv6 kikapcsolt részei"
+
+msgid "todo ele"
+msgstr "a teljes IPv6"
+
+msgid "Modelo {0}"
+msgstr "{0} sablon"
+
+msgid "fala direto com o Windows"
+msgstr "közvetlenül a Windowszal kommunikál"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "közbeiktatott program: a többi forgalma rajta halad át"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS és hosts fájl"
+
+msgid "Domínio e rede local"
+msgstr "Tartomány és helyi hálózat"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Nevek szomszédok között (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Ki továbbítja a programok forgalmát"
+
+msgid "Quem responde pelos nomes"
+msgstr "Ki válaszol a nevekre"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "mappa, rejtett: a Windows hozta létre, vagy szándékos"
+
+msgid "comunicação entre programas"
+msgstr "programok közötti kommunikáció"
+
+msgid "em uso por {0}"
+msgstr "használja: {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "ideje: {0}, tétlen: {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} megnyitott fájl"
+
+msgid "O que este computador oferece"
+msgstr "Amit ez a számítógép kínál"
+
+msgid "Quem está ligado aqui"
+msgstr "Ki csatlakozik ide"
+
+msgid "Arquivos abertos daqui"
+msgstr "Innen megnyitott fájlok"
+
+msgid "Unidades de rede"
+msgstr "Hálózati meghajtók"
+
+msgid "Servidores em uso"
+msgstr "Használt kiszolgálók"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Széles sáv (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Csatlakozás időtartama"
+
+msgid "Compressão"
+msgstr "Tömörítés"
+
+msgid "{0} % no envio"
+msgstr "{0} % küldéskor"
+
+msgid "de todos os usuários"
+msgstr "minden felhasználóé"
+
+msgid "só deste usuário"
+msgstr "csak ezé a felhasználóé"
+
+msgid "Conexões guardadas"
+msgstr "Elmentett kapcsolatok"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "a saját programmal rendelkező VPN-ek adapterként jelennek meg"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Ismétlődő IP-cím a hálózaton"
+
+msgid "Portas esgotadas"
+msgstr "Elfogytak a portok"
+
+msgid "Nenhuma vez"
+msgstr "Soha"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "Nem érkezett cím a DHCP-től"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "A DHCP elutasította a címet, vagy elveszett"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Nevek DNS-válasz nélkül"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Ismétlődő számítógépnév a hálózaton"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi-megszakadások"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Sikertelen Wi-Fi-csatlakozások"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Elutasított Wi-Fi-jelszó vagy -biztonság"
+
+msgid "Redes conectadas"
+msgstr "Csatlakoztatott hálózatok"
+
+msgid "Redes desconectadas"
+msgstr "Leválasztott hálózatok"
+
+msgid "Nas últimas 24 horas"
+msgstr "Az elmúlt 24 órában"
+
+msgid "Nos últimos 7 dias"
+msgstr "Az elmúlt 7 napban"
+
+msgid "Nos últimos 30 dias"
+msgstr "Az elmúlt 30 napban"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Csatlakozva töltött idő 30 nap alatt"
+
+msgid "{0}, por dia"
+msgstr "{0}, naponta"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, programonként 30 nap alatt"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 és WPA3, jelszóval"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, jelszóval"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA és WPA2, jelszóval"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, jelszóval"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Nyílt, de titkosított (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "Vállalati WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "Vállalati WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, percek alatt feltörhető"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Nincs: bárki beléphet és hallgatózhat"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "A hozzáférési pont gyártója"
+
+msgid "Modelo do ponto de acesso"
+msgstr "A hozzáférési pont modellje"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "A hozzáférési pont modellszáma"
+
+msgid "Nome do ponto de acesso"
+msgstr "A hozzáférési pont neve"
+
+msgid "nome escondido"
+msgstr "rejtett név"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz széles"
+
+msgid "WEP com chave repartida"
+msgstr "WEP megosztott kulccsal"
+
+msgid "WPA de empresa"
+msgstr "Vállalati WPA"
+
+msgid "WPA com senha"
+msgstr "WPA jelszóval"
+
+msgid "WPA sem chave"
+msgstr "WPA kulcs nélkül"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 jelszóval"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "Vállalati WPA3, 192 bites"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 jelszóval (SAE)"
+
+msgid "Não está pronta"
+msgstr "Nem áll készen"
+
+msgid "Rede entre aparelhos"
+msgstr "Eszközök közötti hálózat"
+
+msgid "Modo da conexão"
+msgstr "Kapcsolódási mód"
+
+msgid "Perfil salvo"
+msgstr "Mentett profil"
+
+msgid "Perfil temporário"
+msgstr "Ideiglenes profil"
+
+msgid "Procura sem proteção"
+msgstr "Keresés védelem nélkül"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Hozzáférési pont (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "ugyanannak az eszköznek az egyik további neve"
+
+msgid "Qualidade do sinal"
+msgstr "Jelminőség"
+
+msgid "Autenticação"
+msgstr "Hitelesítés"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "felhasználóval és kiszolgálóval (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Jelerősség"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "a -50 kiváló; -75 alatt hibázni kezd"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz középen"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Más hálózatok ugyanazon a csatornán"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "ezzel osztoznak az adásidőn"
+
+msgid "Largura do canal"
+msgstr "Csatornaszélesség"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "A hozzáférési pont adatfolyamai"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "az egyszerre használt antennái"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "A hozzáférési pont legnagyobb sebessége"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "az általa hirdetett; az adapternek kevesebb antennája lehet"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Eszközök ezen a hozzáférési ponton"
+
+msgid "o que ele anuncia"
+msgstr "amit hirdet"
+
+msgid "Ocupação do canal"
+msgstr "Csatorna foglaltsága"
+
+msgid "medida pelo ponto de acesso"
+msgstr "a hozzáférési pont mérése szerint"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Vezérlőkeretek védelme"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "megakadályozza, hogy kívülről megszakítsák a kapcsolatot"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Segítség a hozzáférési pontok közti váltáshoz"
+
+msgid "País anunciado"
+msgstr "Hirdetett ország"
+
+msgid "define os canais e a potência permitidos"
+msgstr "meghatározza az engedélyezett csatornákat és teljesítményt"
+
+msgid "Intervalo dos anúncios"
+msgstr "Hirdetések időköze"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Sikertelen kulcsegyeztetések"
+
+msgid "senha errada ou sinal ruim"
+msgstr "hibás jelszó vagy gyenge jel"
+
+msgid "Quadros enviados"
+msgstr "Küldött keretek"
+
+msgid "Quadros recebidos"
+msgstr "Fogadott keretek"
+
+msgid "Quadros que não se decifraram"
+msgstr "Visszafejthetetlen keretek"
+
+msgid "Envios repetidos"
+msgstr "Ismételt küldések"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "a másik oldal elsőre nem igazolta vissza"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Többször ismételt küldések"
+
+msgid "Envios que falharam"
+msgstr "Sikertelen küldések"
+
+msgid "nem repetindo"
+msgstr "ismétléssel sem sikerült"
+
+msgid "Confirmações que não chegaram"
+msgstr "Meg nem érkezett visszaigazolások"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Kétszer fogadott keretek"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Sérülten fogadott keretek"
+
+msgid "interferência ou sinal fraco"
+msgstr "interferencia vagy gyenge jel"
+
+msgid "imposta pela empresa"
+msgstr "a cég írja elő"
+
+msgid "Padrões que a placa entende"
+msgstr "Az adapter által ismert szabványok"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "a Wi-Fi gombja és a repülési üzemmód"
+
+msgid "O Windows escolhe a rede"
+msgstr "A Windows választja ki a hálózatot"
+
+msgid "Procura redes em segundo plano"
+msgstr "Hálózatokat keres a háttérben"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "rövid akadásokat okozhat játékokban és hívásokban"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Elfogadja a védett vezérlőkereteket"
+
+msgid "Qualidade da transmissão"
+msgstr "Az átvitel minősége"
+
+msgid "Redes por perto"
+msgstr "Közeli hálózatok"
+
+msgid "Ponto de acesso deste computador"
+msgstr "E számítógép hozzáférési pontja"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Hozzá csatlakozó eszközök"
+
+msgid "Endereços"
+msgstr "Címek"
+
+msgid "Uso de dados"
+msgstr "Adathasználat"
+
+msgid "Itens da conexão"
+msgstr "A kapcsolat elemei"
+
+msgid "Redes salvas"
+msgstr "Mentett hálózatok"
+
+msgid "Redes conhecidas"
+msgstr "Ismert hálózatok"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Elmentett nevek (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts fájl"
+
+msgid "Ajustes do TCP"
+msgstr "TCP-beállítások"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Hálózati könyvtár (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Naplózott hibák"
+
+msgid "Este computador"
+msgstr "Ez a számítógép"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "A hálózat és az útválasztó válaszainak mérése"
+
+msgid "Por cima dela"
+msgstr "Fölötte"
+
+msgid "interfaces que usam esta"
+msgstr "felületek, amelyek ezt használják"
+
+msgid "Por baixo dela"
+msgstr "Alatta"
+
+msgid "interfaces que esta usa"
+msgstr "felületek, amelyeket ez használ"
+
+msgid "{0} no envio"
+msgstr "{0} küldéskor"
+
+msgid "em teste"
+msgstr "tesztelés alatt"
+
+msgid "dormente, esperando um evento"
+msgstr "szunnyad, eseményre vár"
+
+msgid "a interface de baixo está parada"
+msgstr "az alatta lévő felület leállt"
+
+msgid "Uso do enlace"
+msgstr "A kapcsolat kihasználtsága"
+
+msgid "o sentido que está mais cheio"
+msgstr "a leterheltebb irány"
+
+msgid "Fila de saída"
+msgstr "Kimeneti sor"
+
+msgid "esperando a vez de sair"
+msgstr "kiküldésre vár"
+
+msgid "Última mudança de estado"
+msgstr "Utolsó állapotváltozás"
+
+msgid "vista por este programa"
+msgstr "amelyet ez a program látott"
+
+msgid "Acompanhada há"
+msgstr "Figyelés időtartama"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "e program által; a csúcsok és az átlagok innentől számítanak"
+
+msgid "número {0} na lista da IANA"
+msgstr "{0}. szám az IANA listáján"
+
+msgid "virtual: feita por um programa"
+msgstr "virtuális: program hozta létre"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "a száma a Windows parancsaiban"
+
+msgid "Desde que este programa acompanha"
+msgstr "Amióta ez a program figyeli"
+
+msgid "Desde que a interface ligou"
+msgstr "Amióta a felület be van kapcsolva"
+
+msgid "pico de {0}"
+msgstr "csúcs: {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Egyetlen gépnek szóló csomagok"
+
+msgid "Pacotes para várias"
+msgstr "Több gépnek szóló csomagok"
+
+msgid "difusão e multidifusão"
+msgstr "szórás és csoportos küldés"
+
+msgid "Bytes para uma máquina só"
+msgstr "Egyetlen gépnek szóló bájtok"
+
+msgid "Bytes de multidifusão"
+msgstr "Csoportos küldés bájtjai"
+
+msgid "Bytes de difusão"
+msgstr "Szórás bájtjai"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "a Windows vagy egy program találta ki, nem gyári"
+
+msgid "somadas as placas físicas"
+msgstr "a fizikai adapterek összesítve"
+
+msgid "Nenhum processo"
+msgstr "Nincs folyamat"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "a mérés bekapcsolása óta senki sem forgalmazott"
+
+msgid "não medida"
+msgstr "nincs mérve"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "bekapcsolható a Beállítások Általános lapján"
+
+msgid "Respostas da rede e do roteador"
+msgstr "A hálózat és az útválasztó válaszai"
+
+msgid "não medidas"
+msgstr "nincsenek mérve"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "kapcsolja be a Hálózati eszközök menüben (jobb gomb) vagy a Beállítások Általános lapján"
+
+msgid "Respostas da rede"
+msgstr "A hálózat válaszai"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Ha nyitva van a Hálózat oldal, 5 másodpercenként tesztcsomagot küld az útválasztónak és a névkiszolgálónak, és megkérdezi az útválasztót, mit tud az internetről."
+
+msgid "Portas redirecionadas"
+msgstr "Átirányított portok"
+
+msgid "Servidores de DNS por domínio"
+msgstr "DNS-kiszolgálók tartományonként"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "a cég vagy egy VPN szabálya"
+
+msgid "Rede e Internet"
+msgstr "Hálózat és internet"
+
+msgid "Nomes (DNS)"
+msgstr "Nevek (DNS)"
+
+msgid "Respostas"
+msgstr "Válaszok"
+
+msgid "Enlace"
+msgstr "Kapcsolat"
+
+msgid "Rotas"
+msgstr "Útvonalak"
+
+msgid "Vizinhos"
+msgstr "Szomszédok"
+
+msgid "Roteador"
+msgstr "Útválasztó"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Titkosított DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Megosztások"
+
+msgid "VPN e discagem"
+msgstr "VPN és betárcsázás"
+
+msgid "falta o dispositivo"
+msgstr "hiányzik az eszköz"
+
+msgid "Pico"
+msgstr "Csúcs"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "fogadott: {0}, küldött: {1}"
+
+msgid "reservado"
+msgstr "fenntartott"
+
+msgid "Em uso"
+msgstr "Használatban"
+
+msgid "1 dia e {0} h"
+msgstr "1 nap és {0} óra"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} nap és {1} óra"
+
+msgid "Prefixo"
+msgstr "Előtag"
+
+msgid "Origem"
+msgstr "Forrás"
+
+msgid "Quando o DHCP pede"
+msgstr "Ha a DHCP kéri"
+
+msgid "Como o DHCP mandar"
+msgstr "A DHCP utasítása szerint"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS TCP/IP felett"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Titkosított DNS (DoH) itt: {0}"
+
+msgid "Servidor DHCP"
+msgstr "DHCP-kiszolgáló"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6-kiszolgáló"
+
+msgid "Servidor DNS"
+msgstr "DNS-kiszolgáló"
+
+msgid "Servidor WINS"
+msgstr "WINS-kiszolgáló"
+
+msgid "do Windows"
+msgstr "a Windows hozta létre"
+
+msgid "Procurando"
+msgstr "Keresés folyamatban"
+
+msgid "Confirmando"
+msgstr "Megerősítés folyamatban"
+
+msgid "A confirmar"
+msgstr "Megerősítésre vár"
+
+msgid "Permanente"
+msgstr "Állandó"
+
+msgid "roteador"
+msgstr "útválasztó"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, régi és gyenge"
+
+msgid "Exigida"
+msgstr "Kötelező"
+
+msgid "Aceita"
+msgstr "Elfogadott"
+
+msgid "canal {0} de {1}"
+msgstr "{0}. csatorna, {1}"
+
+msgid "Aberta"
+msgstr "Nyílt"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 bites AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 bites AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 bites AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 bites AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Leválasztás folyamatban"
+
+msgid "Associando"
+msgstr "Társítás folyamatban"
+
+msgid "Procurando a rede"
+msgstr "Hálózat keresése"
+
+msgid "Autenticando"
+msgstr "Hitelesítés folyamatban"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Procura"
+msgstr "Keresés"
+
+msgid "Cifra"
+msgstr "Titkosító algoritmus"
+
+msgid "Faixa"
+msgstr "Sáv"
+
+msgid "A placa"
+msgstr "Az adapter"
+
+msgid "Resposta"
+msgstr "Válasz"
+
+msgid "Perdidas"
+msgstr "Elveszett"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} / {1} kérés"
+
+msgid "Conectando"
+msgstr "Csatlakozás folyamatban"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} fogadva és {1} elküldve"
+
+msgid "Aceito"
+msgstr "Elfogadott"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV támogatása"
+
+msgid "Modem a cabo"
+msgstr "Kábelmodem"
+
+msgid "Infravermelho"
+msgstr "Infravörös"
+
+msgid "Pronto"
+msgstr "Kész"
+
+msgid "Em roaming"
+msgstr "Barangolás közben"
+
+msgid "Assinante (IMSI)"
+msgstr "Előfizető (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Modem és SIM-kártya"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "ezt használja a TCP/IP és a DNS"
+
+msgid "completa o nome"
+msgstr "kiegészíti a nevet"
+
+msgid "Nada"
+msgstr "Semmi"
+
+msgid "Particular"
+msgstr "Magán"
+
+msgid "Ilimitada"
+msgstr "Korlátlan"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (álnév)"
+
+msgid "MX (correio)"
+msgstr "MX (levelezés)"
+
+msgid "TXT (texto)"
+msgstr "TXT (szöveg)"
+
+msgid "Restrita"
+msgstr "Korlátozott"
+
+msgid "1 = sim"
+msgstr "1 = igen"
+
+msgid "pasta"
+msgstr "mappa"
+
+msgid "impressora"
+msgstr "nyomtató"
+
+msgid "dispositivo"
+msgstr "eszköz"
+
+msgid "{0} travas"
+msgstr "{0} zárolás"
+
+msgid "cifrada"
+msgstr "titkosított"
+
+msgid "assinada"
+msgstr "aláírt"
+
+msgid "Abrindo"
+msgstr "Megnyitás folyamatban"
+
+msgid "Identificando-se"
+msgstr "Bejelentkezés folyamatban"
+
+msgid "Identificada"
+msgstr "Bejelentkezve"
+
+msgid "{0} quadros"
+msgstr "{0} keret"
+
+msgid "Erros"
+msgstr "Hibák"
+
+msgid "Mensagens"
+msgstr "Üzenetek"
+
+msgid "comparar"
+msgstr "összehasonlítás"
+
+msgid "reservar"
+msgstr "lefoglalás"
+
+msgid "guardar a hora"
+msgstr "időpont tárolása"
+
+msgid "nunca"
+msgstr "soha"
+
+msgid "livres: {0}"
+msgstr "szabad: {0}"
+
+msgid "cotas"
+msgstr "kvóták"
+
+msgid "fornecedor"
+msgstr "szolgáltató"
+
+msgid "alerta"
+msgstr "riasztás"

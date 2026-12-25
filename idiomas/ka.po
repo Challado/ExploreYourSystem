@@ -9216,3 +9216,1845 @@ msgstr "რადიატორი {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "დამხმარე შესასვლელი {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "ექო-მოთხოვნები (ping)"
+
+msgid "Respostas de eco"
+msgstr "ექო-პასუხები"
+
+msgid "Destino inalcançável"
+msgstr "დანიშნულების ადგილი მიუწვდომელია"
+
+msgid "Tempo esgotado no caminho"
+msgstr "გზაში დრო ამოიწურა"
+
+msgid "Avisos de rota melhor"
+msgstr "შეტყობინებები უკეთესი მარშრუტის შესახებ"
+
+msgid "Procura de vizinho"
+msgstr "მეზობლის ძებნა"
+
+msgid "Resposta de vizinho"
+msgstr "მეზობლის პასუხი"
+
+msgid "Anúncios de roteador"
+msgstr "როუტერის განცხადებები"
+
+msgid "Mensagens com erro"
+msgstr "შეტყობინებები შეცდომებით"
+
+msgid "Endereços desta máquina"
+msgstr "ამ კომპიუტერის მისამართები"
+
+msgid "Rotas conhecidas"
+msgstr "ცნობილი მარშრუტები"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "რამდენ გადასვლას უძლებს პაკეტი (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "ფრაგმენტების მოლოდინი წამებში"
+
+msgid "Conexões na tabela"
+msgstr "კავშირები ცხრილში"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "უმცირესი ლოდინი გამეორებამდე (მწმ)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "უდიდესი ლოდინი გამეორებამდე (მწმ)"
+
+msgid "da própria máquina"
+msgstr "თავად ამ კომპიუტერის"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "ავტომატური: არცერთმა DHCP სერვერმა არ უპასუხა"
+
+msgid "privado, só vale na rede local"
+msgstr "კერძო, მოქმედებს მხოლოდ ლოკალურ ქსელში"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "პროვაიდერის, კლიენტებს შორის გაზიარებული (CGNAT)"
+
+msgid "multidifusão"
+msgstr "მულტიკასტი"
+
+msgid "público"
+msgstr "საჯარო"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "კავშირის ლოკალური, მოქმედებს მხოლოდ მეზობლებს შორის"
+
+msgid "público, por túnel Teredo"
+msgstr "საჯარო, Teredo გვირაბით"
+
+msgid "público, por túnel 6to4"
+msgstr "საჯარო, 6to4 გვირაბით"
+
+msgid "Fixo, digitado à mão"
+msgstr "ფიქსირებული, ხელით შეყვანილი"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "როუტერი, შემთხვევითი დაბოლოებით (დროებითი, კონფიდენციალურობისთვის)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "როუტერი (ავტოკონფიგურაცია)"
+
+msgid "Automático (APIPA)"
+msgstr "ავტომატური (APIPA)"
+
+msgid "Inválido"
+msgstr "არასწორი"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "გამეორებული: იმავეს სხვა კომპიუტერი იყენებს"
+
+msgid "Em fim de uso"
+msgstr "გამოყენებიდან გადის"
+
+msgid "sem prazo"
+msgstr "ვადის გარეშე"
+
+msgid "Máscara"
+msgstr "ნიღაბი"
+
+msgid "cabem {0} máquinas"
+msgstr "ეტევა {0} კომპიუტერი"
+
+msgid "Endereço de difusão"
+msgstr "ბროდკასტის მისამართი"
+
+msgid "fala com todas de uma vez"
+msgstr "ყველას ერთდროულად მიმართავს"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "რამდენი ბიტი ეკუთვნის ქსელს; დანარჩენი კომპიუტერისაა"
+
+msgid "Válido por"
+msgstr "მოქმედებს კიდევ"
+
+msgid "Preferido por"
+msgstr "უპირატესია კიდევ"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "ამის შემდეგ ახალი კავშირები სხვას იყენებს"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "გამოთვლილია Windows-ის მიერ სიჩქარის მიხედვით"
+
+msgid "fixada à mão"
+msgstr "დაყენებულია ხელით"
+
+msgid "Métrica"
+msgstr "მეტრიკა"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · ორი მიერთებული ადაპტერიდან მოქმედებს უმცირესი"
+
+msgid "Maior pacote (MTU)"
+msgstr "უდიდესი პაკეტი (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "გადაამისამართებს სხვა კომპიუტერების პაკეტებს"
+
+msgid "funciona como um roteador"
+msgstr "მუშაობს როგორც როუტერი"
+
+msgid "Rota padrão ignorada"
+msgstr "ნაგულისხმევი მარშრუტი უგულებელყოფილია"
+
+msgid "Procura de roteador"
+msgstr "როუტერის ძებნა"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "მისამართები DHCPv6-ით"
+
+msgid "o que o roteador anuncia"
+msgstr "რასაც როუტერი აცხადებს"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "სხვა მონაცემები DHCPv6-ით"
+
+msgid "Testes de endereço duplicado"
+msgstr "გამეორებული მისამართის შემოწმებები"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "შეკითხვები მისამართის გამოყენებამდე"
+
+msgid "Vizinho lembrado por"
+msgstr "მეზობლის დამახსოვრების დრო"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "ამის შემდეგ ფიზიკური მისამართი ხელახლა დასტურდება"
+
+msgid "Endereço obtido em"
+msgstr "მისამართის მიღების დრო"
+
+msgid "Renova a partir de"
+msgstr "განახლების დასაწყისი"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ეკითხება იმავე DHCP სერვერს"
+
+msgid "Procura outro servidor a partir de"
+msgstr "სხვა სერვერის ძებნის დასაწყისი"
+
+msgid "Endereço vence em"
+msgstr "მისამართის ვადის ამოწურვა"
+
+msgid "Fixos, digitados à mão"
+msgstr "ფიქსირებული, ხელით შეყვანილი"
+
+msgid "Origem dos servidores"
+msgstr "საიდან არის სერვერები"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "არეგისტრირებს ამ კომპიუტერის სახელს DNS-ში"
+
+msgid "em redes com domínio"
+msgstr "დომენიან ქსელებში"
+
+msgid "Domínio digitado à mão"
+msgstr "ხელით შეყვანილი დომენი"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP-ის მიერ მოცემული დომენი"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "კომპიუტერების სახელით პოვნის ძველი ხერხი"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "მისით მისამართი ქსელის სერვერიდან მოდის"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6-ის იდენტიფიკატორი (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "გასასვლელი სხვა ქსელებისკენ"
+
+msgid "Sufixo desta conexão"
+msgstr "ამ კავშირის სუფიქსი"
+
+msgid "completa os nomes curtos"
+msgstr "ავსებს მოკლე სახელებს"
+
+msgid "Sufixo de pesquisa"
+msgstr "ძებნის სუფიქსი"
+
+msgid "nomes do Windows antigo"
+msgstr "ძველი Windows-ის სახელები"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4-ის პარამეტრები"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6-ის პარამეტრები"
+
+msgid "Grupos de multidifusão"
+msgstr "მულტიკასტის ჯგუფები"
+
+msgid "todas as máquinas da rede"
+msgstr "ქსელის ყველა კომპიუტერი"
+
+msgid "todos os roteadores"
+msgstr "ყველა როუტერი"
+
+msgid "inscrição nos grupos"
+msgstr "ჯგუფებში გაწევრიანება"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "სახელები ლოკალურ ქსელში (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "სახელები ლოკალურ ქსელში (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "მოწყობილობების აღმოჩენა (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "ზუსტი საათი (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "მეზობლების ძებნა"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "დაყენებულია ხელით ან DHCP-ით"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "როუტერის შეტყობინებით (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "პირდაპირ, როუტერის გარეშე"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "ნაგულისხმევი მარშრუტი: ყველაფერი, რასაც სხვა არ აქვს"
+
+msgid "uma máquina só"
+msgstr "მხოლოდ ერთი კომპიუტერი"
+
+msgid "rede inteira"
+msgstr "მთელი ქსელი"
+
+msgid "métrica {0}"
+msgstr "მეტრიკა {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "დამახსოვრებული, ბოლო დროს გამოუყენებელი"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "გამოგონილი ფიზიკური მისამართი (კონფიდენციალურობა ან ვირტუალური მანქანა)"
+
+msgid "O que este driver não informa"
+msgstr "რას არ აწვდის ეს დრაივერი"
+
+msgid "Só no envio"
+msgstr "მხოლოდ გაგზავნისას"
+
+msgid "Só no recebimento"
+msgstr "მხოლოდ მიღებისას"
+
+msgid "No envio e no recebimento"
+msgstr "გაგზავნისას და მიღებისას"
+
+msgid "desligado nas configurações do driver"
+msgstr "გამორთულია დრაივერის პარამეტრებში"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "ხელს უშლის დაყენებული ქსელური ფილტრი"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "ხელს უშლის გზაში მდგარი ძველი დრაივერი"
+
+msgid "o computador encaminha pacotes"
+msgstr "კომპიუტერი გადაამისამართებს პაკეტებს"
+
+msgid "desligado no Windows inteiro"
+msgstr "გამორთულია მთელ Windows-ში"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "აკლია დედაპლატის მხარდაჭერა (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "აკლია საკუთარი დრაივერი"
+
+msgid "Faltam recursos no barramento"
+msgstr "სალტეზე რესურსები არ კმარა"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "აკლია მეხსიერების დაცვა (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "მისამართების სივრცე არ კმარა"
+
+msgid "O Windows não permite"
+msgstr "Windows ამის უფლებას არ იძლევა"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows-ს შეუძლია მისი გამორთვა ენერგიის დასაზოგად"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "აღვიძებს კომპიუტერს სპეციალური პაკეტით"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "აღვიძებს კომპიუტერს მოსალოდნელი პაკეტებით"
+
+msgid "Descansa quando não há tráfego"
+msgstr "ისვენებს, როცა ტრაფიკი არ არის"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "იძინებს კაბელის ან ქსელის გარეშე"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "პასუხობს მეზობლებს, როცა კომპიუტერს სძინავს"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "პასუხობს IPv6 მეზობლებს, როცა კომპიუტერს სძინავს"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "ცვლის Wi-Fi-ს გასაღებებს, როცა კომპიუტერს სძინავს"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "აგროვებს ბროდკასტ პაკეტებს შეტყობინებამდე"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "რას აკეთებს პროცესორის ნაცვლად"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4-ის საკონტროლო ჯამი"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "TCP-ის საკონტროლო ჯამი IPv4-ში"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "TCP-ის საკონტროლო ჯამი IPv6-ში"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "UDP-ის საკონტროლო ჯამი IPv4-ში"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "UDP-ის საკონტროლო ჯამი IPv6-ში"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "ყოფს დიდ გაგზავნებს IPv4-ში (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "ყოფს დიდ გაგზავნებს IPv6-ში (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "ყოფს დიდ გაგზავნებს, ვერსია 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "აერთიანებს მიღებულ პაკეტებს IPv4-ში (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "აერთიანებს მიღებულ პაკეტებს IPv6-ში (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "განაწილება ბირთვებს შორის (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "მიღება ნაწილდება პროცესორის ბირთვებს შორის"
+
+msgid "Filas de recebimento"
+msgstr "მიღების რიგები"
+
+msgid "Núcleos que pode usar"
+msgstr "ბირთვები, რომელთა გამოყენებაც შეუძლია"
+
+msgid "Primeiro núcleo"
+msgstr "პირველი ბირთვი"
+
+msgid "Último núcleo"
+msgstr "ბოლო ბირთვი"
+
+msgid "Como escolhe os núcleos"
+msgstr "როგორ ირჩევს ბირთვებს"
+
+msgid "O mais próximo"
+msgstr "უახლოესი"
+
+msgid "O mais próximo, fixo"
+msgstr "უახლოესი, ფიქსირებული"
+
+msgid "Por nó de memória"
+msgstr "მეხსიერების კვანძის მიხედვით"
+
+msgid "Por nó de memória, fixo"
+msgstr "მეხსიერების კვანძის მიხედვით, ფიქსირებული"
+
+msgid "Os menos possíveis"
+msgstr "რაც შეიძლება ნაკლები"
+
+msgid "Interrupções próprias"
+msgstr "საკუთარი წყვეტები"
+
+msgid "Máquinas virtuais"
+msgstr "ვირტუალური მანქანები"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "რიგები თითო ვირტუალურ მანქანაზე (VMQ)"
+
+msgid "Quantas filas"
+msgstr "რამდენი რიგი"
+
+msgid "Aceita qualquer VLAN"
+msgstr "იღებს ნებისმიერ VLAN-ს"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "მანქანებს შორის გაყოფილი ადაპტერი (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "რამდენ ნაწილად იყოფა"
+
+msgid "Partes em uso"
+msgstr "გამოყენებული ნაწილები"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "მეხსიერებაზე პირდაპირი წვდომა (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "კომპიუტერებს შორის კოპირება პროცესორის გვერდის ავლით"
+
+msgid "Máximo de conexões"
+msgstr "კავშირების მაქსიმუმი"
+
+msgid "Linha telefônica"
+msgstr "სატელეფონო ხაზი"
+
+msgid "Rede elétrica"
+msgstr "ელექტროქსელი"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "მცირე მანძილის რადიო (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "ქსელის კაბელი (802.3)"
+
+msgid "Meio físico"
+msgstr "ფიზიკური გარემო"
+
+msgid "Versão do NDIS do driver"
+msgstr "დრაივერის NDIS ვერსია"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "Windows-ის ქსელური ინტერფეისი, რომლისთვისაც დაიწერა"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "ვირტუალური ქსელი იმავე კაბელში"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "ორივე მიმართულებით ერთდროულად"
+
+msgid "Tem conector"
+msgstr "აქვს კონექტორი"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "დამალულია ქსელურ კავშირებში"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "იღებს კაბელის მთელ ტრაფიკს"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "უწესრიგო რეჟიმი (promiscuous): რომელიღაც პროგრამა ქსელს უსმენს"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "შექმნილია საცავისთვის (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "კავშირი დედაპლატასთან"
+
+msgid "A maior conexão que ela aceita"
+msgstr "უსწრაფესი კავშირი, რომელსაც იღებს"
+
+msgid "Conexão USB"
+msgstr "USB კავშირი"
+
+msgid "o estado de energia do dispositivo"
+msgstr "მოწყობილობის კვების მდგომარეობა"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G-ზე დაყრდნობით)"
+
+msgid "Modem desligado"
+msgstr "მოდემი გამორთულია"
+
+msgid "Sem chip"
+msgstr "SIM ბარათი არ არის"
+
+msgid "Chip com defeito"
+msgstr "დაზიანებული SIM ბარათი"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM ბარათი აქტიური ხაზის გარეშე"
+
+msgid "pede o PIN do chip"
+msgstr "ითხოვს SIM ბარათის PIN-ს"
+
+msgid "Modem bloqueado"
+msgstr "მოდემი დაბლოკილია"
+
+msgid "preso a uma operadora"
+msgstr "მიბმულია ერთ ოპერატორზე"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM-ში პროფილი არ არის"
+
+msgid "Fora da rede"
+msgstr "ქსელში არ არის"
+
+msgid "Na rede da operadora"
+msgstr "ოპერატორის ქსელში"
+
+msgid "Na rede de uma parceira"
+msgstr "პარტნიორის ქსელში"
+
+msgid "Recusado pela operadora"
+msgstr "უარყოფილია ოპერატორის მიერ"
+
+msgid "menos de 0,2 %"
+msgstr "0,2 %-ზე ნაკლები"
+
+msgid "mais de 12,8 %"
+msgstr "12,8 %-ზე მეტი"
+
+msgid "Operadora do chip"
+msgstr "SIM ბარათის ოპერატორი"
+
+msgid "Operadora em uso"
+msgstr "გამოყენებული ოპერატორი"
+
+msgid "Tecnologia em uso"
+msgstr "გამოყენებული ტექნოლოგია"
+
+msgid "Tecnologias da rede"
+msgstr "ქსელის ტექნოლოგიები"
+
+msgid "Aviso da operadora"
+msgstr "ოპერატორის შეტყობინება"
+
+msgid "Erro ao entrar na rede"
+msgstr "ქსელში შესვლის შეცდომა"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "მონაცემთა ქსელში შესვლის შეცდომა"
+
+msgid "Erros no sinal"
+msgstr "სიგნალის შეცდომები"
+
+msgid "Conexão de dados"
+msgstr "მონაცემთა კავშირი"
+
+msgid "Rádio no Windows"
+msgstr "რადიო Windows-ში"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "ფიჭური ქსელის ღილაკი და თვითმფრინავის რეჟიმი"
+
+msgid "Rádio na chave do aparelho"
+msgstr "რადიო მოწყობილობის გადამრთველზე"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "ლეპტოპის გადამრთველი ან კლავიში"
+
+msgid "Fabricante do modem"
+msgstr "მოდემის მწარმოებელი"
+
+msgid "Modelo do modem"
+msgstr "მოდემის მოდელი"
+
+msgid "Programa interno do modem"
+msgstr "მოდემის ჩაშენებული პროგრამა"
+
+msgid "Tecnologias do modem"
+msgstr "მოდემის ტექნოლოგიები"
+
+msgid "Número do modem (IMEI)"
+msgstr "მოდემის ნომერი (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "მოწყობილობის იდენტიფიკატორია: ნუ გამოაქვეყნებთ"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM ბარათის ნომერი (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "SIM ბარათის იდენტიფიკატორია: ნუ გამოაქვეყნებთ"
+
+msgid "identifica a linha: não o publique"
+msgstr "ხაზის იდენტიფიკატორია: ნუ გამოაქვეყნებთ"
+
+msgid "Telefone da linha"
+msgstr "ხაზის ტელეფონის ნომერი"
+
+msgid "Sem resposta"
+msgstr "პასუხი არ არის"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "არასოდეს უპასუხია: ზოგი მოწყობილობა შეკითხვას არ ითვალისწინებს"
+
+msgid "Mais rápida e mais lenta"
+msgstr "უსწრაფესი და უნელესი"
+
+msgid "Variação"
+msgstr "ცვალებადობა"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "რაც ზარებსა და თამაშებს უშლის ხელს"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "ღია პორტი {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "ურთიერთობა პროგრამებთან (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "გამორთულია როუტერში, ან მას ეს არ აქვს"
+
+msgid "Número do modelo"
+msgstr "მოდელის ნომერი"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "ქსელის პროგრამებს შეუძლია პორტების გახსნა როუტერში"
+
+msgid "Endereço na Internet"
+msgstr "მისამართი ინტერნეტში"
+
+msgid "Conexão com o provedor"
+msgstr "კავშირი პროვაიდერთან"
+
+msgid "Conectado há"
+msgstr "კავშირის ხანგრძლივობა"
+
+msgid "Tipo do acesso"
+msgstr "წვდომის ტიპი"
+
+msgid "Cabo do provedor"
+msgstr "პროვაიდერის კაბელი"
+
+msgid "Velocidade para receber"
+msgstr "მიღების სიჩქარე"
+
+msgid "a que o roteador informa"
+msgstr "როუტერის მიერ მოწოდებული"
+
+msgid "Velocidade para enviar"
+msgstr "გაგზავნის სიჩქარე"
+
+msgid "Recebido pelo roteador"
+msgstr "მიღებულია როუტერის მიერ"
+
+msgid "Enviado pelo roteador"
+msgstr "გაგზავნილია როუტერის მიერ"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ქსელის ყველა მოწყობილობის; ბევრი ყოველ 4 GB-ზე ნულიდან იწყებს"
+
+msgid "Tabela de portas em pé há"
+msgstr "პორტების ცხრილის მუშაობის დრო"
+
+msgid "Nome na rede"
+msgstr "სახელი ქსელში"
+
+msgid "Domínio do DNS"
+msgstr "DNS დომენი"
+
+msgid "Difusão"
+msgstr "ბროდკასტი"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "ეკითხება WINS სერვერს"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "ბროდკასტი, შემდეგ WINS სერვერი"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS სერვერი, შემდეგ ბროდკასტი"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "ძველი სახელების ძებნა (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "გადაამისამართებს პაკეტებს ადაპტერებს შორის"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "ჩართვისას მუშაობს როგორც როუტერი"
+
+msgid "Repassa perguntas do WINS"
+msgstr "გადასცემს WINS-ის შეკითხვებს"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "სახელი ძველი Windows-ისთვის (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "15 ასომდე"
+
+msgid "Grupo de trabalho"
+msgstr "სამუშაო ჯგუფი"
+
+msgid "Domínio do Windows"
+msgstr "Windows დომენი"
+
+msgid "o computador é administrado por ele"
+msgstr "კომპიუტერს ის მართავს"
+
+msgid "Descrição na rede"
+msgstr "აღწერა ქსელში"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "რასაც სხვები სახელის გვერდით ხედავენ"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "მოკლე სახელებზე ნაცადი დაბოლოებები"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "ხელით ან კომპანიის მიერ დაყენებული სია"
+
+msgid "Rede local, com roteador"
+msgstr "ლოკალური ქსელი, როუტერით"
+
+msgid "Só os vizinhos"
+msgstr "მხოლოდ მეზობლები"
+
+msgid "Ligada, sem tráfego"
+msgstr "მიერთებული, ტრაფიკის გარეშე"
+
+msgid "Pública"
+msgstr "საჯარო"
+
+msgid "Do domínio"
+msgstr "დომენის"
+
+msgid "Limitada, com franquia"
+msgstr "შეზღუდული, მონაცემთა ლიმიტით"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "შეზღუდული, გადახდა მოხმარებით"
+
+msgid "passou da franquia"
+msgstr "ლიმიტი გადაჭარბებულია"
+
+msgid "rede congestionada"
+msgstr "ქსელი გადატვირთულია"
+
+msgid "em roaming"
+msgstr "როუმინგში"
+
+msgid "perto do fim da franquia"
+msgstr "ლიმიტი მალე ამოიწურება"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "კავშირს შესვლის გვერდი აკავებს: გახსენით ბრაუზერი"
+
+msgid "por um proxy"
+msgstr "პროქსით"
+
+msgid "este computador fica escondido dos outros"
+msgstr "ეს კომპიუტერი სხვებისთვის დამალულია"
+
+msgid "os outros podem ver este computador"
+msgstr "სხვებს შეუძლიათ ამ კომპიუტერის დანახვა"
+
+msgid "Tipo da rede"
+msgstr "ქსელის ტიპი"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Windows-ის ბრანდმაუერი ამ ქსელში"
+
+msgid "Alcance em IPv4"
+msgstr "წვდომა IPv4-ით"
+
+msgid "Alcance em IPv6"
+msgstr "წვდომა IPv6-ით"
+
+msgid "Sim, sem se identificar"
+msgstr "დიახ, იდენტიფიკაციის გარეშე"
+
+msgid "Sim, identificado"
+msgstr "დიახ, იდენტიფიცირებული"
+
+msgid "Rede de um domínio"
+msgstr "დომენის ქსელი"
+
+msgid "Conectada desde"
+msgstr "მიერთების დრო"
+
+msgid "Conhecida desde"
+msgstr "პირველად მიერთების დრო"
+
+msgid "Franquia de dados"
+msgstr "მონაცემთა ლიმიტი"
+
+msgid "Gasto da franquia"
+msgstr "ლიმიტიდან დახარჯული"
+
+msgid "Tamanho da franquia"
+msgstr "ლიმიტის ზომა"
+
+msgid "A franquia recomeça em"
+msgstr "ლიმიტის განახლების დრო"
+
+msgid "pela melhor das conexões"
+msgstr "საუკეთესო კავშირით"
+
+msgid "conhecida desde {0}"
+msgstr "ცნობილია ამ დროიდან: {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "ამას აქვს ინტერნეტი, რომელსაც სხვები იყენებს"
+
+msgid "esta recebe a Internet de outra"
+msgstr "ეს ინტერნეტს სხვისგან იღებს"
+
+msgid "Internet repartida com outros"
+msgstr "ინტერნეტი გაზიარებულია სხვებთან"
+
+msgid "Usa um servidor proxy"
+msgstr "იყენებს პროქსი სერვერს"
+
+msgid "a escolha de quem usa este computador"
+msgstr "ამ კომპიუტერის მომხმარებლის არჩევანი"
+
+msgid "guardado, sem uso"
+msgstr "შენახული, გამოუყენებელი"
+
+msgid "Endereços que vão direto"
+msgstr "მისამართები, რომლებიც პირდაპირ მიდის"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "კონფიგურაციის სკრიპტი (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "თავად პოულობს ქსელის პროქსის"
+
+msgid "vale para os serviços do Windows"
+msgstr "მოქმედებს Windows-ის სერვისებისთვის"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows-ის სერვისებისთვის"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "მიუთითებს ამ კომპიუტერზე: პრაქტიკულად დაბლოკილია"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (სახელების სერვერი)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (ზონის მფლობელი)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (მისამართის სახელი)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (სერვისი)"
+
+msgid "registro do tipo {0}"
+msgstr "ჩანაწერი, ტიპი {0}"
+
+msgid "Não existe"
+msgstr "არ არსებობს"
+
+msgid "Sem resposta desse tipo"
+msgstr "ამ ტიპის პასუხი არ არის"
+
+msgid "vale por mais {0}"
+msgstr "მოქმედებს კიდევ {0}"
+
+msgid "Nomes guardados"
+msgstr "შენახული სახელები"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS კლიენტის სერვისი გაჩერებულია"
+
+msgid "Nomes fixados"
+msgstr "ფიქსირებული სახელები"
+
+msgid "o arquivo só tem comentários"
+msgstr "ფაილში მხოლოდ კომენტარებია"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "ძველი Windows-ის სახელები (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "ყოველთვის გამოიყენება, თუ სერვერს აქვს მხარდაჭერა"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows-ისთვის ცნობილი სერვერი"
+
+msgid "Muito restrita"
+msgstr "მკაცრად შეზღუდული"
+
+msgid "Janela de recebimento que cresce"
+msgstr "მზარდი მიღების ფანჯარა"
+
+msgid "A mesma, pela empresa"
+msgstr "იგივე, კომპანიის მიერ დაყენებული"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "ამცირებს ფანჯარას, თუ ქსელი ვერ უძლებს"
+
+msgid "Controle de congestionamento"
+msgstr "გადატვირთვის კონტროლი"
+
+msgid "O padrão do Windows"
+msgstr "Windows-ის ნაგულისხმევი"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "შეტყობინება გადატვირთვის შესახებ (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "დრო თითოეულ პაკეტში"
+
+msgid "Se o outro lado pedir"
+msgstr "თუ მეორე მხარე მოითხოვს"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "პაკეტები დასაწყისში, პასუხის მოლოდინის გარეშე"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "ლოდინი გამეორებამდე, დასაწყისში"
+
+msgid "Menor espera antes de repetir"
+msgstr "უმცირესი ლოდინი გამეორებამდე"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "კავშირის გახსნის მცდელობები"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "იტანს ცვალებად დაყოვნებას SACK-ის გარეშე"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "ლოდინი მიღების დადასტურებამდე"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "რამდენ პაკეტში ერთხელ ადასტურებს"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "პაუზის შემდეგ ნელა იწყებს"
+
+msgid "Proteção contra falta de memória"
+msgstr "დაცვა მეხსიერების ნაკლებობისგან"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "პირველი პორტი აქედან წასული კავშირებისთვის"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "პორტების რაოდენობა აქედან წასული კავშირებისთვის"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "ანაწილებს მიღებას ბირთვებს შორის (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "აერთიანებს მიღებულ პაკეტებს (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "სამუშაოს ნაწილს ადაპტერს ანდობს"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "მთელ კავშირს ადაპტერს გადასცემს"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "პირდაპირი წვდომა სხვადასხვა ქსელს შორის"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "წამები დახურული პორტის გათავისუფლებამდე"
+
+msgid "Última porta para conexões daqui"
+msgstr "ბოლო პორტი აქედან წასული კავშირებისთვის"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "დრო უმოქმედო კავშირის შემოწმებამდე"
+
+msgid "em milissegundos"
+msgstr "მილიწამებში"
+
+msgid "Repetições antes de desistir"
+msgstr "გამეორებები შეწყვეტამდე"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "პოულობს გზის უდიდეს პაკეტს"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "დიდი ფანჯრები და დრო პაკეტებში"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "შერჩევითი დადასტურება (SACK)"
+
+msgid "Mudado no registro"
+msgstr "შეცვლილია რეესტრში"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6-ის გამორთული ნაწილები"
+
+msgid "todo ele"
+msgstr "მთლიანად"
+
+msgid "Modelo {0}"
+msgstr "შაბლონი {0}"
+
+msgid "fala direto com o Windows"
+msgstr "პირდაპირ Windows-ს ელაპარაკება"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "შუაში მდგარი პროგრამა: სხვების ტრაფიკი მასში გადის"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS და hosts ფაილი"
+
+msgid "Domínio e rede local"
+msgstr "დომენი და ლოკალური ქსელი"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "სახელები მეზობლებს შორის (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "ვის გადააქვს პროგრამების ტრაფიკი"
+
+msgid "Quem responde pelos nomes"
+msgstr "ვინ პასუხობს სახელებზე"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "საქაღალდე, დამალული: შექმნილია Windows-ის მიერ ან განზრახ"
+
+msgid "comunicação entre programas"
+msgstr "კომუნიკაცია პროგრამებს შორის"
+
+msgid "em uso por {0}"
+msgstr "იყენებს {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "{0}, უმოქმედოა {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "ღია ფაილები: {0}"
+
+msgid "O que este computador oferece"
+msgstr "რას სთავაზობს ეს კომპიუტერი"
+
+msgid "Quem está ligado aqui"
+msgstr "ვინ არის აქ მიერთებული"
+
+msgid "Arquivos abertos daqui"
+msgstr "აქედან გახსნილი ფაილები"
+
+msgid "Unidades de rede"
+msgstr "ქსელური დისკები"
+
+msgid "Servidores em uso"
+msgstr "გამოყენებული სერვერები"
+
+msgid "Banda larga (PPPoE)"
+msgstr "ფართოზოლოვანი კავშირი (PPPoE)"
+
+msgid "Conectada há"
+msgstr "კავშირის ხანგრძლივობა"
+
+msgid "Compressão"
+msgstr "შეკუმშვა"
+
+msgid "{0} % no envio"
+msgstr "{0} % გაგზავნისას"
+
+msgid "de todos os usuários"
+msgstr "ყველა მომხმარებლისთვის"
+
+msgid "só deste usuário"
+msgstr "მხოლოდ ამ მომხმარებლისთვის"
+
+msgid "Conexões guardadas"
+msgstr "შენახული კავშირები"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPN-ები საკუთარი პროგრამით ადაპტერებად ჩანს"
+
+msgid "Endereço IP repetido na rede"
+msgstr "გამეორებული IP მისამართი ქსელში"
+
+msgid "Portas esgotadas"
+msgstr "პორტები ამოიწურა"
+
+msgid "Nenhuma vez"
+msgstr "არასოდეს"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP-ისგან მისამართი ვერ მიიღო"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP-ში უარყოფილი ან დაკარგული მისამართი"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "სახელები DNS-ის პასუხის გარეშე"
+
+msgid "Nome de computador repetido na rede"
+msgstr "კომპიუტერის გამეორებული სახელი ქსელში"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi-ს გაწყვეტები"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Wi-Fi-სთან წარუმატებელი კავშირები"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi-ს პაროლი ან უსაფრთხოება უარყოფილია"
+
+msgid "Redes conectadas"
+msgstr "მიერთებული ქსელები"
+
+msgid "Redes desconectadas"
+msgstr "გათიშული ქსელები"
+
+msgid "Nas últimas 24 horas"
+msgstr "ბოლო 24 საათში"
+
+msgid "Nos últimos 7 dias"
+msgstr "ბოლო 7 დღეში"
+
+msgid "Nos últimos 30 dias"
+msgstr "ბოლო 30 დღეში"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "მიერთების დრო 30 დღეში"
+
+msgid "{0}, por dia"
+msgstr "{0}, დღეების მიხედვით"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, პროგრამების მიხედვით 30 დღეში"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 და WPA3, პაროლით"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, პაროლით"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA და WPA2, პაროლით"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, პაროლით"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "ღია, მაგრამ დაშიფრული (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "კორპორაციული WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "კორპორაციული WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, წუთებში ტყდება"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "არანაირი: ნებისმიერს შეუძლია შესვლა და მოსმენა"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "წვდომის წერტილის მწარმოებელი"
+
+msgid "Modelo do ponto de acesso"
+msgstr "წვდომის წერტილის მოდელი"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "წვდომის წერტილის მოდელის ნომერი"
+
+msgid "Nome do ponto de acesso"
+msgstr "წვდომის წერტილის სახელი"
+
+msgid "nome escondido"
+msgstr "დამალული სახელი"
+
+msgid "{0} MHz de largura"
+msgstr "სიგანე {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP საერთო გასაღებით"
+
+msgid "WPA de empresa"
+msgstr "კორპორაციული WPA"
+
+msgid "WPA com senha"
+msgstr "WPA პაროლით"
+
+msgid "WPA sem chave"
+msgstr "WPA გასაღების გარეშე"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 პაროლით"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "კორპორაციული WPA3, 192 ბიტი"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 პაროლით (SAE)"
+
+msgid "Não está pronta"
+msgstr "მზად არ არის"
+
+msgid "Rede entre aparelhos"
+msgstr "ქსელი მოწყობილობებს შორის"
+
+msgid "Modo da conexão"
+msgstr "კავშირის რეჟიმი"
+
+msgid "Perfil salvo"
+msgstr "შენახული პროფილი"
+
+msgid "Perfil temporário"
+msgstr "დროებითი პროფილი"
+
+msgid "Procura sem proteção"
+msgstr "ძებნა დაცვის გარეშე"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "წვდომის წერტილი (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "იმავე მოწყობილობის ერთ-ერთი დამატებითი სახელი"
+
+msgid "Qualidade do sinal"
+msgstr "სიგნალის ხარისხი"
+
+msgid "Autenticação"
+msgstr "ავთენტიფიკაცია"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "მომხმარებლითა და სერვერით (802.1X)"
+
+msgid "Força do sinal"
+msgstr "სიგნალის სიძლიერე"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 შესანიშნავია; -75-ის ქვემოთ წყვეტა იწყება"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz ცენტრში"
+
+msgid "Outras redes no mesmo canal"
+msgstr "სხვა ქსელები იმავე არხზე"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "ეთერის დროს ამ ქსელს უყოფენ"
+
+msgid "Largura do canal"
+msgstr "არხის სიგანე"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "წვდომის წერტილის ნაკადები"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "ანტენები, რომლებსაც ერთდროულად იყენებს"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "წვდომის წერტილის მაქსიმალური სიჩქარე"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "მის მიერ გამოცხადებული; ადაპტერს შეიძლება ნაკლები ანტენა ჰქონდეს"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "მოწყობილობები ამ წვდომის წერტილზე"
+
+msgid "o que ele anuncia"
+msgstr "რასაც ის აცხადებს"
+
+msgid "Ocupação do canal"
+msgstr "არხის დატვირთვა"
+
+msgid "medida pelo ponto de acesso"
+msgstr "გაზომილია წვდომის წერტილის მიერ"
+
+msgid "Proteção dos quadros de controle"
+msgstr "მართვის კადრების დაცვა"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "არ აძლევს გარეშეებს კავშირის გაწყვეტის საშუალებას"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "დახმარება წვდომის წერტილის შეცვლისას"
+
+msgid "País anunciado"
+msgstr "გამოცხადებული ქვეყანა"
+
+msgid "define os canais e a potência permitidos"
+msgstr "განსაზღვრავს დაშვებულ არხებსა და სიმძლავრეს"
+
+msgid "Intervalo dos anúncios"
+msgstr "განცხადებების ინტერვალი"
+
+msgid "Falhas ao combinar a chave"
+msgstr "გასაღების შეთანხმების შეცდომები"
+
+msgid "senha errada ou sinal ruim"
+msgstr "არასწორი პაროლი ან ცუდი სიგნალი"
+
+msgid "Quadros enviados"
+msgstr "გაგზავნილი კადრები"
+
+msgid "Quadros recebidos"
+msgstr "მიღებული კადრები"
+
+msgid "Quadros que não se decifraram"
+msgstr "კადრები, რომელთა გაშიფვრაც ვერ მოხერხდა"
+
+msgid "Envios repetidos"
+msgstr "განმეორებითი გაგზავნები"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "მეორე მხარემ პირველად არ დაადასტურა"
+
+msgid "Envios repetidos várias vezes"
+msgstr "რამდენჯერმე გამეორებული გაგზავნები"
+
+msgid "Envios que falharam"
+msgstr "წარუმატებელი გაგზავნები"
+
+msgid "nem repetindo"
+msgstr "გამეორებითაც კი ვერა"
+
+msgid "Confirmações que não chegaram"
+msgstr "დადასტურებები, რომლებმაც ვერ მოაღწია"
+
+msgid "Quadros recebidos em dobro"
+msgstr "ორჯერ მიღებული კადრები"
+
+msgid "Quadros recebidos com defeito"
+msgstr "დაზიანებული მიღებული კადრები"
+
+msgid "interferência ou sinal fraco"
+msgstr "ხელშეშლა ან სუსტი სიგნალი"
+
+msgid "imposta pela empresa"
+msgstr "დაწესებულია კომპანიის მიერ"
+
+msgid "Padrões que a placa entende"
+msgstr "სტანდარტები, რომლებიც ადაპტერს ესმის"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi-ს ღილაკი და თვითმფრინავის რეჟიმი"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows ირჩევს ქსელს"
+
+msgid "Procura redes em segundo plano"
+msgstr "ეძებს ქსელებს ფონურად"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "შეიძლება თამაშებსა და ზარებში მოკლე პაუზები გამოიწვიოს"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "იღებს დაცულ მართვის კადრებს"
+
+msgid "Qualidade da transmissão"
+msgstr "გადაცემის ხარისხი"
+
+msgid "Redes por perto"
+msgstr "ახლომდებარე ქსელები"
+
+msgid "Ponto de acesso deste computador"
+msgstr "ამ კომპიუტერის წვდომის წერტილი"
+
+msgid "Aparelhos ligados a ele"
+msgstr "მასთან მიერთებული მოწყობილობები"
+
+msgid "Endereços"
+msgstr "მისამართები"
+
+msgid "Uso de dados"
+msgstr "მონაცემთა მოხმარება"
+
+msgid "Itens da conexão"
+msgstr "კავშირის ელემენტები"
+
+msgid "Redes salvas"
+msgstr "შენახული ქსელები"
+
+msgid "Redes conhecidas"
+msgstr "ცნობილი ქსელები"
+
+msgid "Nomes guardados (DNS)"
+msgstr "შენახული სახელები (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "ფაილი hosts"
+
+msgid "Ajustes do TCP"
+msgstr "TCP-ის პარამეტრები"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "ქსელის ბიბლიოთეკა (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "აღრიცხული შეფერხებები"
+
+msgid "Este computador"
+msgstr "ეს კომპიუტერი"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "ქსელისა და როუტერის პასუხების გაზომვა"
+
+msgid "Por cima dela"
+msgstr "მის ზემოთ"
+
+msgid "interfaces que usam esta"
+msgstr "ინტერფეისები, რომლებიც ამას იყენებს"
+
+msgid "Por baixo dela"
+msgstr "მის ქვემოთ"
+
+msgid "interfaces que esta usa"
+msgstr "ინტერფეისები, რომლებსაც ეს იყენებს"
+
+msgid "{0} no envio"
+msgstr "{0} გაგზავნისას"
+
+msgid "em teste"
+msgstr "მოწმდება"
+
+msgid "dormente, esperando um evento"
+msgstr "მიძინებული, ელოდება მოვლენას"
+
+msgid "a interface de baixo está parada"
+msgstr "ქვედა ინტერფეისი გაჩერებულია"
+
+msgid "Uso do enlace"
+msgstr "კავშირის დატვირთვა"
+
+msgid "o sentido que está mais cheio"
+msgstr "უფრო დატვირთული მიმართულება"
+
+msgid "Fila de saída"
+msgstr "გამავალი რიგი"
+
+msgid "esperando a vez de sair"
+msgstr "გასვლის რიგს ელოდება"
+
+msgid "Última mudança de estado"
+msgstr "მდგომარეობის ბოლო ცვლილება"
+
+msgid "vista por este programa"
+msgstr "ამ პროგრამის მიერ დანახული"
+
+msgid "Acompanhada há"
+msgstr "დაკვირვების დრო"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "ამ პროგრამის მიერ; პიკები და საშუალოები აქედან ითვლება"
+
+msgid "número {0} na lista da IANA"
+msgstr "ნომერი {0} IANA-ს სიაში"
+
+msgid "virtual: feita por um programa"
+msgstr "ვირტუალური: შექმნილია პროგრამის მიერ"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "მისი ნომერი Windows-ის ბრძანებებში"
+
+msgid "Desde que este programa acompanha"
+msgstr "მას შემდეგ, რაც ამ პროგრამამ დაკვირვება დაიწყო"
+
+msgid "Desde que a interface ligou"
+msgstr "მას შემდეგ, რაც ინტერფეისი ჩაირთო"
+
+msgid "pico de {0}"
+msgstr "პიკი {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "პაკეტები ერთი კომპიუტერისთვის"
+
+msgid "Pacotes para várias"
+msgstr "პაკეტები რამდენიმესთვის"
+
+msgid "difusão e multidifusão"
+msgstr "ბროდკასტი და მულტიკასტი"
+
+msgid "Bytes para uma máquina só"
+msgstr "ბაიტები ერთი კომპიუტერისთვის"
+
+msgid "Bytes de multidifusão"
+msgstr "მულტიკასტის ბაიტები"
+
+msgid "Bytes de difusão"
+msgstr "ბროდკასტის ბაიტები"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "გამოგონილია Windows-ის ან პროგრამის მიერ, ქარხნული არ არის"
+
+msgid "somadas as placas físicas"
+msgstr "ფიზიკური ადაპტერების ჯამი"
+
+msgid "Nenhum processo"
+msgstr "პროცესები არ არის"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "გაზომვის ჩართვის შემდეგ ქსელი არავის გამოუყენებია"
+
+msgid "não medida"
+msgstr "არ არის გაზომილი"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "ირთვება პარამეტრებში, ჩანართზე „ზოგადი“"
+
+msgid "Respostas da rede e do roteador"
+msgstr "ქსელისა და როუტერის პასუხები"
+
+msgid "não medidas"
+msgstr "არ არის გაზომილი"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "ჩართეთ ქსელის ხელსაწყოებში (მარჯვენა ღილაკი) ან პარამეტრებში, ჩანართზე „ზოგადი“"
+
+msgid "Respostas da rede"
+msgstr "ქსელის პასუხები"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "როცა გვერდი „ქსელი“ ღიაა, ყოველ 5 წამში უგზავნის სატესტო პაკეტს როუტერსა და სახელების სერვერს და ეკითხება როუტერს, რა იცის ინტერნეტის შესახებ."
+
+msgid "Portas redirecionadas"
+msgstr "გადამისამართებული პორტები"
+
+msgid "Servidores de DNS por domínio"
+msgstr "DNS სერვერები დომენების მიხედვით"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "კომპანიის ან VPN-ის წესი"
+
+msgid "Rede e Internet"
+msgstr "ქსელი და ინტერნეტი"
+
+msgid "Nomes (DNS)"
+msgstr "სახელები (DNS)"
+
+msgid "Respostas"
+msgstr "პასუხები"
+
+msgid "Enlace"
+msgstr "კავშირი"
+
+msgid "Rotas"
+msgstr "მარშრუტები"
+
+msgid "Vizinhos"
+msgstr "მეზობლები"
+
+msgid "Roteador"
+msgstr "როუტერი"
+
+msgid "DNS cifrado (DoH)"
+msgstr "დაშიფრული DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "საზიარო რესურსები"
+
+msgid "VPN e discagem"
+msgstr "VPN და dial-up"
+
+msgid "falta o dispositivo"
+msgstr "მოწყობილობა აკლია"
+
+msgid "Pico"
+msgstr "პიკი"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "მიიღო {0} და გაგზავნა {1}"
+
+msgid "reservado"
+msgstr "რეზერვირებული"
+
+msgid "Em uso"
+msgstr "გამოიყენება"
+
+msgid "1 dia e {0} h"
+msgstr "1 დღე და {0} სთ"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} დღე და {1} სთ"
+
+msgid "Prefixo"
+msgstr "პრეფიქსი"
+
+msgid "Origem"
+msgstr "წყარო"
+
+msgid "Quando o DHCP pede"
+msgstr "როცა DHCP მოითხოვს"
+
+msgid "Como o DHCP mandar"
+msgstr "როგორც DHCP განსაზღვრავს"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS TCP/IP-ზე"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "დაშიფრული DNS (DoH): {0}"
+
+msgid "Servidor DHCP"
+msgstr "DHCP სერვერი"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 სერვერი"
+
+msgid "Servidor DNS"
+msgstr "DNS სერვერი"
+
+msgid "Servidor WINS"
+msgstr "WINS სერვერი"
+
+msgid "do Windows"
+msgstr "შექმნილია Windows-ის მიერ"
+
+msgid "Procurando"
+msgstr "მიმდინარეობს ძებნა"
+
+msgid "Confirmando"
+msgstr "დასტურდება"
+
+msgid "A confirmar"
+msgstr "დასადასტურებელი"
+
+msgid "Permanente"
+msgstr "მუდმივი"
+
+msgid "roteador"
+msgstr "როუტერი"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, ძველი და სუსტი"
+
+msgid "Exigida"
+msgstr "სავალდებულო"
+
+msgid "Aceita"
+msgstr "მიიღება"
+
+msgid "canal {0} de {1}"
+msgstr "არხი {0}, {1}"
+
+msgid "Aberta"
+msgstr "ღია"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128-ბიტიანი AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128-ბიტიანი AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256-ბიტიანი AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256-ბიტიანი AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "ითიშება"
+
+msgid "Associando"
+msgstr "მიმდინარეობს ასოცირება"
+
+msgid "Procurando a rede"
+msgstr "იძებნება ქსელი"
+
+msgid "Autenticando"
+msgstr "მიმდინარეობს ავთენტიფიკაცია"
+
+msgid "Perfil"
+msgstr "პროფილი"
+
+msgid "Procura"
+msgstr "ძებნა"
+
+msgid "Cifra"
+msgstr "შიფრი"
+
+msgid "Faixa"
+msgstr "დიაპაზონი"
+
+msgid "A placa"
+msgstr "ადაპტერი"
+
+msgid "Resposta"
+msgstr "პასუხი"
+
+msgid "Perdidas"
+msgstr "დაკარგული"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} / {1} მოთხოვნა"
+
+msgid "Conectando"
+msgstr "უერთდება"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} მიღებული და {1} გაგზავნილი"
+
+msgid "Aceito"
+msgstr "მიიღება"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV-ის მხარდაჭერა"
+
+msgid "Modem a cabo"
+msgstr "საკაბელო მოდემი"
+
+msgid "Infravermelho"
+msgstr "ინფრაწითელი"
+
+msgid "Pronto"
+msgstr "მზადაა"
+
+msgid "Em roaming"
+msgstr "როუმინგში"
+
+msgid "Assinante (IMSI)"
+msgstr "აბონენტი (IMSI)"
+
+msgid "Modem e chip"
+msgstr "მოდემი და SIM ბარათი"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "რომელსაც TCP/IP და DNS იყენებს"
+
+msgid "completa o nome"
+msgstr "ავსებს სახელს"
+
+msgid "Nada"
+msgstr "არაფერი"
+
+msgid "Particular"
+msgstr "კერძო"
+
+msgid "Ilimitada"
+msgstr "შეუზღუდავი"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (მეტსახელი)"
+
+msgid "MX (correio)"
+msgstr "MX (ფოსტა)"
+
+msgid "TXT (texto)"
+msgstr "TXT (ტექსტი)"
+
+msgid "Restrita"
+msgstr "შეზღუდული"
+
+msgid "1 = sim"
+msgstr "1 = დიახ"
+
+msgid "pasta"
+msgstr "საქაღალდე"
+
+msgid "impressora"
+msgstr "პრინტერი"
+
+msgid "dispositivo"
+msgstr "მოწყობილობა"
+
+msgid "{0} travas"
+msgstr "ბლოკირებები: {0}"
+
+msgid "cifrada"
+msgstr "დაშიფრული"
+
+msgid "assinada"
+msgstr "ხელმოწერილი"
+
+msgid "Abrindo"
+msgstr "იხსნება"
+
+msgid "Identificando-se"
+msgstr "მიმდინარეობს შესვლა"
+
+msgid "Identificada"
+msgstr "შესულია"
+
+msgid "{0} quadros"
+msgstr "{0} კადრი"
+
+msgid "Erros"
+msgstr "შეცდომები"
+
+msgid "Mensagens"
+msgstr "შეტყობინებები"
+
+msgid "comparar"
+msgstr "შედარება"
+
+msgid "reservar"
+msgstr "რეზერვირება"
+
+msgid "guardar a hora"
+msgstr "დროის შენახვა"
+
+msgid "nunca"
+msgstr "არასოდეს"
+
+msgid "livres: {0}"
+msgstr "თავისუფალია: {0}"
+
+msgid "cotas"
+msgstr "კვოტები"
+
+msgid "fornecedor"
+msgstr "მომწოდებელი"
+
+msgid "alerta"
+msgstr "გაფრთხილება"

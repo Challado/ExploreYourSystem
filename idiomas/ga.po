@@ -9216,3 +9216,1845 @@ msgstr "Doirteal teasa {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Ionchur cúnta {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Iarratais mhacalla (ping)"
+
+msgid "Respostas de eco"
+msgstr "Freagraí macalla"
+
+msgid "Destino inalcançável"
+msgstr "Ceann scríbe nach féidir a shroicheadh"
+
+msgid "Tempo esgotado no caminho"
+msgstr "D'éag an t-am ar an mbealach"
+
+msgid "Avisos de rota melhor"
+msgstr "Fógraí faoi bhealach níos fearr"
+
+msgid "Procura de vizinho"
+msgstr "Cuardach comharsan"
+
+msgid "Resposta de vizinho"
+msgstr "Freagra comharsan"
+
+msgid "Anúncios de roteador"
+msgstr "Fógraí ródaire"
+
+msgid "Mensagens com erro"
+msgstr "Teachtaireachtaí le hearráidí"
+
+msgid "Endereços desta máquina"
+msgstr "Seoltaí an mheaisín seo"
+
+msgid "Rotas conhecidas"
+msgstr "Bealaí aitheanta"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Léimeanna a cheadaítear do phaicéad (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Soicindí ag fanacht le blúirí"
+
+msgid "Conexões na tabela"
+msgstr "Ceangail sa tábla"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "An feitheamh is giorra roimh atriail (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "An feitheamh is faide roimh atriail (ms)"
+
+msgid "da própria máquina"
+msgstr "de chuid an mheaisín féin"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "uathoibríoch: níor fhreagair aon fhreastalaí DHCP"
+
+msgid "privado, só vale na rede local"
+msgstr "príobháideach, bailí ar an líonra logánta amháin"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "ón soláthraí, roinnte idir custaiméirí (CGNAT)"
+
+msgid "multidifusão"
+msgstr "ilchraoladh"
+
+msgid "público"
+msgstr "poiblí"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "don nasc amháin, bailí idir comharsana amháin"
+
+msgid "público, por túnel Teredo"
+msgstr "poiblí, trí thollán Teredo"
+
+msgid "público, por túnel 6to4"
+msgstr "poiblí, trí thollán 6to4"
+
+msgid "Fixo, digitado à mão"
+msgstr "Seasta, clóscríofa de láimh"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Ródaire, le deireadh randamach (sealadach, ar mhaithe le príobháideachas)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Ródaire (uathchumraíocht)"
+
+msgid "Automático (APIPA)"
+msgstr "Uathoibríoch (APIPA)"
+
+msgid "Inválido"
+msgstr "Neamhbhailí"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Dúblach: tá meaisín eile ag úsáid an tseolta chéanna"
+
+msgid "Em fim de uso"
+msgstr "Ag dul as úsáid"
+
+msgid "sem prazo"
+msgstr "gan teorainn ama"
+
+msgid "Máscara"
+msgstr "Masc"
+
+msgid "cabem {0} máquinas"
+msgstr "tá áit do {0} meaisín"
+
+msgid "Endereço de difusão"
+msgstr "Seoladh craolta"
+
+msgid "fala com todas de uma vez"
+msgstr "labhraíonn sé leo go léir in éineacht"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "cé mhéad giotán a bhaineann leis an líonra; is leis an meaisín an chuid eile"
+
+msgid "Válido por"
+msgstr "Bailí ar feadh"
+
+msgid "Preferido por"
+msgstr "Tosaíocht ar feadh"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "ina dhiaidh sin úsáideann ceangail nua ceann eile"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "ríofa ag Windows de réir an luais"
+
+msgid "fixada à mão"
+msgstr "socraithe de láimh"
+
+msgid "Métrica"
+msgstr "Méadrach"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · le dhá chuibheoir ceangailte, is é an ceann is ísle a bhuann"
+
+msgid "Maior pacote (MTU)"
+msgstr "An paicéad is mó (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Cuireann sé paicéid ó mheaisíní eile ar aghaidh"
+
+msgid "funciona como um roteador"
+msgstr "oibríonn sé mar ródaire"
+
+msgid "Rota padrão ignorada"
+msgstr "Tugtar neamhaird ar an mbealach réamhshocraithe"
+
+msgid "Procura de roteador"
+msgstr "Cuardach ródaire"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Seoltaí ó DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "an méid a fhógraíonn an ródaire"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Sonraí eile ó DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "Seiceálacha ar sheoladh dúblach"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "ceisteanna a chuirtear sula n-úsáidtear seoladh"
+
+msgid "Vizinho lembrado por"
+msgstr "Cuimhnítear ar chomharsa ar feadh"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "ina dhiaidh sin deimhnítear an seoladh fisiceach arís"
+
+msgid "Endereço obtido em"
+msgstr "Seoladh faighte ar"
+
+msgid "Renova a partir de"
+msgstr "Athnuaitear ó"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "iarrann sé ar an bhfreastalaí DHCP céanna"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Lorgaíonn sé freastalaí eile ó"
+
+msgid "Endereço vence em"
+msgstr "Rachaidh an seoladh in éag ar"
+
+msgid "Fixos, digitados à mão"
+msgstr "Seasta, clóscríofa de láimh"
+
+msgid "Origem dos servidores"
+msgstr "Cá as a dtáinig na freastalaithe"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Cláraíonn sé ainm an mheaisín seo in DNS"
+
+msgid "em redes com domínio"
+msgstr "ar líonraí le fearann"
+
+msgid "Domínio digitado à mão"
+msgstr "Fearann clóscríofa de láimh"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "Fearann tugtha ag DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "an seanbhealach chun meaisíní a aimsiú de réir ainm"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "leis, tagann an seoladh ó fhreastalaí ar an líonra"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "Aitheantóir DHCPv6 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "an bealach amach chuig na líonraí eile"
+
+msgid "Sufixo desta conexão"
+msgstr "Iarmhír an cheangail seo"
+
+msgid "completa os nomes curtos"
+msgstr "comhlánaíonn sé ainmneacha gearra"
+
+msgid "Sufixo de pesquisa"
+msgstr "Iarmhír chuardaigh"
+
+msgid "nomes do Windows antigo"
+msgstr "ainmneacha an tsean-Windows"
+
+msgid "Ajustes do IPv4"
+msgstr "Socruithe IPv4"
+
+msgid "Ajustes do IPv6"
+msgstr "Socruithe IPv6"
+
+msgid "Grupos de multidifusão"
+msgstr "Grúpaí ilchraolta"
+
+msgid "todas as máquinas da rede"
+msgstr "gach meaisín ar an líonra"
+
+msgid "todos os roteadores"
+msgstr "gach ródaire"
+
+msgid "inscrição nos grupos"
+msgstr "clárú sna grúpaí"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "ainmneacha ar an líonra logánta (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "ainmneacha ar an líonra logánta (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "aimsiú gléasanna (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "clog beachtais (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "cuardach comharsan"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "socraithe de láimh nó ag DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "trí fhógra ón ródaire (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "díreach, gan dul trí ródaire"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "bealach réamhshocraithe: gach rud nach bhfuil bealach eile aige"
+
+msgid "uma máquina só"
+msgstr "meaisín amháin"
+
+msgid "rede inteira"
+msgstr "líonra iomlán"
+
+msgid "métrica {0}"
+msgstr "méadrach {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "I gcuimhne, gan úsáid le déanaí"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "seoladh fisiceach cumtha (príobháideachas nó meaisín fíorúil)"
+
+msgid "O que este driver não informa"
+msgstr "An rud nach dtuairiscíonn an tiománaí seo"
+
+msgid "Só no envio"
+msgstr "Agus é ag seoladh amháin"
+
+msgid "Só no recebimento"
+msgstr "Agus é ag glacadh amháin"
+
+msgid "No envio e no recebimento"
+msgstr "Agus é ag seoladh agus ag glacadh"
+
+msgid "desligado nas configurações do driver"
+msgstr "casta as i socruithe an tiománaí"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "cuireann scagaire líonra suiteáilte cosc air"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "cuireann seantiománaí ar an gconair cosc air"
+
+msgid "o computador encaminha pacotes"
+msgstr "cuireann an ríomhaire paicéid ar aghaidh"
+
+msgid "desligado no Windows inteiro"
+msgstr "casta as do Windows ar fad"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Tacaíocht an mháthairchláir in easnamh (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Tá a thiománaí féin in easnamh"
+
+msgid "Faltam recursos no barramento"
+msgstr "Níl dóthain acmhainní ar an mbus"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Cosaint chuimhne in easnamh (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Níl dóthain spáis seoltaí ann"
+
+msgid "O Windows não permite"
+msgstr "Ní cheadaíonn Windows é"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Is féidir le Windows é a chasadh as chun cumhacht a shábháil"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Dúisíonn sé an ríomhaire le paicéad speisialta"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Dúisíonn sé an ríomhaire le paicéid a bhfuiltear ag súil leo"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Ligeann sé a scíth nuair nach bhfuil trácht ann"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Codlaíonn sé gan chábla ná líonra"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Freagraíonn sé comharsana agus an ríomhaire ina chodladh"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Freagraíonn sé comharsana IPv6 agus an ríomhaire ina chodladh"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Athraíonn sé eochracha Wi-Fi agus an ríomhaire ina chodladh"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Bailíonn sé na paicéid chraolta sula dtugann sé fógra"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Obair a dhéanann sé ar son an phróiseálaí"
+
+msgid "Soma de verificação do IPv4"
+msgstr "Suim seiceála IPv4"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "Suim seiceála TCP ar IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "Suim seiceála TCP ar IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "Suim seiceála UDP ar IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "Suim seiceála UDP ar IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Roinneann sé seoltaí móra ar IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Roinneann sé seoltaí móra ar IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Roinneann sé seoltaí móra, leagan 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Nascann sé paicéid faighte ar IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Nascann sé paicéid faighte ar IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Roinnt idir na croíleacáin (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "roinntear an glacadh idir croíleacáin an phróiseálaí"
+
+msgid "Filas de recebimento"
+msgstr "Scuainí glactha"
+
+msgid "Núcleos que pode usar"
+msgstr "Croíleacáin is féidir leis a úsáid"
+
+msgid "Primeiro núcleo"
+msgstr "An chéad chroílár"
+
+msgid "Último núcleo"
+msgstr "An croílár deireanach"
+
+msgid "Como escolhe os núcleos"
+msgstr "Conas a roghnaíonn sé na croíleacáin"
+
+msgid "O mais próximo"
+msgstr "An ceann is gaire"
+
+msgid "O mais próximo, fixo"
+msgstr "An ceann is gaire, seasta"
+
+msgid "Por nó de memória"
+msgstr "De réir nód cuimhne"
+
+msgid "Por nó de memória, fixo"
+msgstr "De réir nód cuimhne, seasta"
+
+msgid "Os menos possíveis"
+msgstr "A laghad agus is féidir"
+
+msgid "Interrupções próprias"
+msgstr "Idirbhristeacha dá chuid féin"
+
+msgid "Máquinas virtuais"
+msgstr "Meaisíní fíorúla"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Scuainí in aghaidh an mheaisín fhíorúil (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Líon na scuainí"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Glacann sé le haon VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Cuibheoir roinnte idir meaisíní (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Codanna inar féidir é a roinnt"
+
+msgid "Partes em uso"
+msgstr "Codanna in úsáid"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Rochtain dhíreach ar an gcuimhne (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "cóipeálann sé idir ríomhairí gan dul tríd an bpróiseálaí"
+
+msgid "Máximo de conexões"
+msgstr "Uaslíon ceangal"
+
+msgid "Linha telefônica"
+msgstr "Líne theileafóin"
+
+msgid "Rede elétrica"
+msgstr "Líne chumhachta"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Raidió gearr-raoin (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Cábla líonra (802.3)"
+
+msgid "Meio físico"
+msgstr "Meán fisiceach"
+
+msgid "Versão do NDIS do driver"
+msgstr "Leagan NDIS an tiománaí"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "an comhéadan líonra Windows ar scríobhadh dó é"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "líonra fíorúil laistigh den chábla céanna"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "An dá threo ag an am céanna"
+
+msgid "Tem conector"
+msgstr "Tá cónascaire air"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "I bhfolach sna Ceangail Líonra"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Glacann sé an trácht uile ar an gcábla"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "mód ilghlactha: tá ríomhchlár éigin ag éisteacht leis an líonra"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Déanta le haghaidh stórála (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Ceangal leis an máthairchlár"
+
+msgid "A maior conexão que ela aceita"
+msgstr "An ceangal is tapúla a nglacann sé leis"
+
+msgid "Conexão USB"
+msgstr "Ceangal USB"
+
+msgid "o estado de energia do dispositivo"
+msgstr "staid chumhachta an ghléis"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (ag brath ar 4G)"
+
+msgid "Modem desligado"
+msgstr "Móideim casta as"
+
+msgid "Sem chip"
+msgstr "Gan chárta SIM"
+
+msgid "Chip com defeito"
+msgstr "Cárta SIM lochtach"
+
+msgid "Chip sem linha ativada"
+msgstr "Cárta SIM gan líne ghníomhach"
+
+msgid "pede o PIN do chip"
+msgstr "iarrann sé PIN an chárta SIM"
+
+msgid "Modem bloqueado"
+msgstr "Móideim faoi ghlas"
+
+msgid "preso a uma operadora"
+msgstr "ceangailte le hoibreoir amháin"
+
+msgid "Sem perfil no eSIM"
+msgstr "Gan phróifíl ar an eSIM"
+
+msgid "Fora da rede"
+msgstr "Lasmuigh den líonra"
+
+msgid "Na rede da operadora"
+msgstr "Ar líonra an oibreora"
+
+msgid "Na rede de uma parceira"
+msgstr "Ar líonra comhpháirtí"
+
+msgid "Recusado pela operadora"
+msgstr "Diúltaithe ag an oibreoir"
+
+msgid "menos de 0,2 %"
+msgstr "níos lú ná 0.2 %"
+
+msgid "mais de 12,8 %"
+msgstr "níos mó ná 12.8 %"
+
+msgid "Operadora do chip"
+msgstr "Oibreoir an chárta SIM"
+
+msgid "Operadora em uso"
+msgstr "Oibreoir in úsáid"
+
+msgid "Tecnologia em uso"
+msgstr "Teicneolaíocht in úsáid"
+
+msgid "Tecnologias da rede"
+msgstr "Teicneolaíochtaí an líonra"
+
+msgid "Aviso da operadora"
+msgstr "Teachtaireacht ón oibreoir"
+
+msgid "Erro ao entrar na rede"
+msgstr "Earráid agus an líonra á rochtain"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Earráid agus an líonra sonraí á rochtain"
+
+msgid "Erros no sinal"
+msgstr "Earráidí comhartha"
+
+msgid "Conexão de dados"
+msgstr "Ceangal sonraí"
+
+msgid "Rádio no Windows"
+msgstr "Raidió in Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "cnaipe an líonra shoghluaiste agus an mód eitleáin"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Raidió ar lasc an ghléis"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "an lasc nó an eochair ar an ríomhaire glúine"
+
+msgid "Fabricante do modem"
+msgstr "Déantúsóir an mhóideim"
+
+msgid "Modelo do modem"
+msgstr "Múnla an mhóideim"
+
+msgid "Programa interno do modem"
+msgstr "Dochtearraí an mhóideim"
+
+msgid "Tecnologias do modem"
+msgstr "Teicneolaíochtaí an mhóideim"
+
+msgid "Número do modem (IMEI)"
+msgstr "Uimhir an mhóideim (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "aithníonn sí an gléas: ná foilsigh í"
+
+msgid "Número do chip (ICCID)"
+msgstr "Uimhir an chárta SIM (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "aithníonn sí an cárta SIM: ná foilsigh í"
+
+msgid "identifica a linha: não o publique"
+msgstr "aithníonn sí an líne: ná foilsigh í"
+
+msgid "Telefone da linha"
+msgstr "Uimhir theileafóin na líne"
+
+msgid "Sem resposta"
+msgstr "Gan freagra"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "níor fhreagair sé riamh: tugann roinnt gléasanna neamhaird ar an gceist"
+
+msgid "Mais rápida e mais lenta"
+msgstr "An ceann is tapúla agus an ceann is moille"
+
+msgid "Variação"
+msgstr "Athrúchán"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "an rud a mhilleann glaonna agus cluichí"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Port oscailte {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Labhraíonn sé le ríomhchláir (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "casta as ar an ródaire, nó níl sé aige"
+
+msgid "Número do modelo"
+msgstr "Uimhir an mhúnla"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "is féidir le ríomhchláir ar an líonra poirt a oscailt ar an ródaire"
+
+msgid "Endereço na Internet"
+msgstr "Seoladh ar an Idirlíon"
+
+msgid "Conexão com o provedor"
+msgstr "Ceangal leis an soláthraí"
+
+msgid "Conectado há"
+msgstr "Ceangailte le"
+
+msgid "Tipo do acesso"
+msgstr "Cineál rochtana"
+
+msgid "Cabo do provedor"
+msgstr "Cábla ón soláthraí"
+
+msgid "Velocidade para receber"
+msgstr "Luas glactha"
+
+msgid "a que o roteador informa"
+msgstr "an ceann a thuairiscíonn an ródaire"
+
+msgid "Velocidade para enviar"
+msgstr "Luas seolta"
+
+msgid "Recebido pelo roteador"
+msgstr "Faighte ag an ródaire"
+
+msgid "Enviado pelo roteador"
+msgstr "Seolta ag an ródaire"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ó gach gléas ar an líonra; tosaíonn go leor acu ó nialas arís gach 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "Tábla na bport ar siúl le"
+
+msgid "Nome na rede"
+msgstr "Ainm ar an líonra"
+
+msgid "Domínio do DNS"
+msgstr "Fearann DNS"
+
+msgid "Difusão"
+msgstr "Craoladh"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "Fiafraíonn sé den fhreastalaí WINS"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Craoladh, ansin an freastalaí WINS"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "An freastalaí WINS, ansin craoladh"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Cuardach ainmneacha ar an seanbhealach (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Cuireann sé paicéid ar aghaidh idir na cuibheoirí"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "agus é seo ar siúl, oibríonn sé mar ródaire"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Cuireann sé ceisteanna WINS ar aghaidh"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Ainm don tsean-Windows (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "suas le 15 litir"
+
+msgid "Grupo de trabalho"
+msgstr "Grúpa oibre"
+
+msgid "Domínio do Windows"
+msgstr "Fearann Windows"
+
+msgid "o computador é administrado por ele"
+msgstr "is é a bhainistíonn an ríomhaire"
+
+msgid "Descrição na rede"
+msgstr "Cur síos ar an líonra"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "an rud a fheiceann daoine eile in aice leis an ainm"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Deirí a thriailtear ar ainmneacha gearra"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "liosta socraithe de láimh nó ag an gcuideachta"
+
+msgid "Rede local, com roteador"
+msgstr "Líonra logánta, le ródaire"
+
+msgid "Só os vizinhos"
+msgstr "Na comharsana amháin"
+
+msgid "Ligada, sem tráfego"
+msgstr "Ceangailte, gan trácht"
+
+msgid "Pública"
+msgstr "Poiblí"
+
+msgid "Do domínio"
+msgstr "Fearainn"
+
+msgid "Limitada, com franquia"
+msgstr "Teoranta, le liúntas sonraí"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Teoranta, íoctar de réir úsáide"
+
+msgid "passou da franquia"
+msgstr "thar an liúntas"
+
+msgid "rede congestionada"
+msgstr "líonra plódaithe"
+
+msgid "em roaming"
+msgstr "ar fánaíocht"
+
+msgid "perto do fim da franquia"
+msgstr "gar do dheireadh an liúntais"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "tá leathanach sínithe isteach ag coinneáil an cheangail: oscail an brabhsálaí"
+
+msgid "por um proxy"
+msgstr "trí sheachfhreastalaí"
+
+msgid "este computador fica escondido dos outros"
+msgstr "fanann an ríomhaire seo i bhfolach ar na cinn eile"
+
+msgid "os outros podem ver este computador"
+msgstr "feiceann na cinn eile an ríomhaire seo"
+
+msgid "Tipo da rede"
+msgstr "Cineál an líonra"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Balla Dóiteáin Windows ar an líonra seo"
+
+msgid "Alcance em IPv4"
+msgstr "Raon ar IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "Raon ar IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "Tá, gan é féin a aithint"
+
+msgid "Sim, identificado"
+msgstr "Tá, aitheanta"
+
+msgid "Rede de um domínio"
+msgstr "Líonra fearainn"
+
+msgid "Conectada desde"
+msgstr "Ceangailte ó"
+
+msgid "Conhecida desde"
+msgstr "Aitheanta ó"
+
+msgid "Franquia de dados"
+msgstr "Liúntas sonraí"
+
+msgid "Gasto da franquia"
+msgstr "Liúntas úsáidte"
+
+msgid "Tamanho da franquia"
+msgstr "Méid an liúntais"
+
+msgid "A franquia recomeça em"
+msgstr "Atosaíonn an liúntas ar"
+
+msgid "pela melhor das conexões"
+msgstr "tríd an gceangal is fearr"
+
+msgid "conhecida desde {0}"
+msgstr "aitheanta ó {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "is aige seo atá an tIdirlíon a úsáideann na cinn eile"
+
+msgid "esta recebe a Internet de outra"
+msgstr "faigheann sé seo an tIdirlíon ó cheann eile"
+
+msgid "Internet repartida com outros"
+msgstr "Idirlíon roinnte le daoine eile"
+
+msgid "Usa um servidor proxy"
+msgstr "Úsáideann sé seachfhreastalaí"
+
+msgid "a escolha de quem usa este computador"
+msgstr "rogha an té a úsáideann an ríomhaire seo"
+
+msgid "guardado, sem uso"
+msgstr "sábháilte, gan úsáid"
+
+msgid "Endereços que vão direto"
+msgstr "Seoltaí a théann díreach"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Script chumraíochta (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Aimsíonn sé seachfhreastalaí an líonra uaidh féin"
+
+msgid "vale para os serviços do Windows"
+msgstr "baineann sé le seirbhísí Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "De chuid sheirbhísí Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "díríonn sé ar an meaisín seo: go praiticiúil, blocáilte"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (freastalaí ainmneacha)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (úinéir an chreasa)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (ainm seolta)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (seirbhís)"
+
+msgid "registro do tipo {0}"
+msgstr "taifead den chineál {0}"
+
+msgid "Não existe"
+msgstr "Níl sé ann"
+
+msgid "Sem resposta desse tipo"
+msgstr "Gan freagra den chineál seo"
+
+msgid "vale por mais {0}"
+msgstr "bailí ar feadh {0} eile"
+
+msgid "Nomes guardados"
+msgstr "Ainmneacha sábháilte"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "tá an tseirbhís Cliant DNS stoptha"
+
+msgid "Nomes fixados"
+msgstr "Ainmneacha seasta"
+
+msgid "o arquivo só tem comentários"
+msgstr "níl sa chomhad ach nótaí tráchta"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Ainmneacha an tsean-Windows (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Úsáidtear i gcónaí é má thacaíonn an freastalaí leis"
+
+msgid "servidor que o Windows conhece"
+msgstr "freastalaí atá ar eolas ag Windows"
+
+msgid "Muito restrita"
+msgstr "An-srianta"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Fuinneog ghlactha a fhásann"
+
+msgid "A mesma, pela empresa"
+msgstr "An ceann céanna, socraithe ag an gcuideachta"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Laghdaíonn sé an fhuinneog mura féidir leis an líonra coinneáil suas"
+
+msgid "Controle de congestionamento"
+msgstr "Rialú plódaithe"
+
+msgid "O padrão do Windows"
+msgstr "Réamhshocrú Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Fógra plódaithe (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Am i ngach paicéad"
+
+msgid "Se o outro lado pedir"
+msgstr "Má iarrann an taobh eile é"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Paicéid ag an tús, gan fanacht le freagra"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Feitheamh roimh atriail, ag an tús"
+
+msgid "Menor espera antes de repetir"
+msgstr "An feitheamh is giorra roimh atriail"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Iarrachtaí chun ceangal a oscailt"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Fulaingíonn sé moill athraitheach gan SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Feitheamh sula ndeimhnítear an glacadh"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Deimhníonn sé tar éis an méid seo paicéad"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Atosaíonn sé go mall tar éis sosa"
+
+msgid "Proteção contra falta de memória"
+msgstr "Cosaint ar ghanntanas cuimhne"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "An chéad phort do cheangail ón taobh seo"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Líon na bport do cheangail ón taobh seo"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Roinneann sé an glacadh idir na croíleacáin (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Nascann sé paicéid faighte (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Ligeann sé don chuibheoir cuid den obair a dhéanamh"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Tugann sé an ceangal iomlán don chuibheoir"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Rochtain dhíreach idir líonraí éagsúla"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Soicindí go saortar port dúnta"
+
+msgid "Última porta para conexões daqui"
+msgstr "An port deireanach do cheangail ón taobh seo"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Am go seiceáiltear ceangal díomhaoin"
+
+msgid "em milissegundos"
+msgstr "i milleasoicindí"
+
+msgid "Repetições antes de desistir"
+msgstr "Atrialacha sula ngéilltear"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Aimsíonn sé an paicéad is mó don chonair"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Fuinneoga móra agus am sna paicéid"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Admháil roghnach (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Athraithe sa chlárlann"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Codanna de IPv6 casta as"
+
+msgid "todo ele"
+msgstr "an t-iomlán"
+
+msgid "Modelo {0}"
+msgstr "Teimpléad {0}"
+
+msgid "fala direto com o Windows"
+msgstr "labhraíonn sé go díreach le Windows"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "ríomhchlár sa lár: téann trácht na ríomhchlár eile tríd"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS agus an comhad hosts"
+
+msgid "Domínio e rede local"
+msgstr "Fearann agus líonra logánta"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Ainmneacha idir comharsana (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Cé a iompraíonn trácht na ríomhchlár"
+
+msgid "Quem responde pelos nomes"
+msgstr "Cé a fhreagraíonn do na hainmneacha"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "fillteán, i bhfolach: déanta ag Windows nó d'aon ghnó"
+
+msgid "comunicação entre programas"
+msgstr "cumarsáid idir ríomhchláir"
+
+msgid "em uso por {0}"
+msgstr "in úsáid ag {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "le {0}, díomhaoin le {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "comhaid oscailte: {0}"
+
+msgid "O que este computador oferece"
+msgstr "An méid a thairgeann an ríomhaire seo"
+
+msgid "Quem está ligado aqui"
+msgstr "Cé atá ceangailte anseo"
+
+msgid "Arquivos abertos daqui"
+msgstr "Comhaid oscailte ón taobh seo"
+
+msgid "Unidades de rede"
+msgstr "Tiomántáin líonra"
+
+msgid "Servidores em uso"
+msgstr "Freastalaithe in úsáid"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Leathanbhanda (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Ceangailte le"
+
+msgid "Compressão"
+msgstr "Comhbhrú"
+
+msgid "{0} % no envio"
+msgstr "{0} % agus é ag seoladh"
+
+msgid "de todos os usuários"
+msgstr "do gach úsáideoir"
+
+msgid "só deste usuário"
+msgstr "don úsáideoir seo amháin"
+
+msgid "Conexões guardadas"
+msgstr "Ceangail shábháilte"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "feictear VPNanna a bhfuil a ríomhchlár féin acu mar chuibheoirí"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Seoladh IP dúblach ar an líonra"
+
+msgid "Portas esgotadas"
+msgstr "Poirt ídithe"
+
+msgid "Nenhuma vez"
+msgstr "Riamh"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "Ní bhfuarthas seoladh ó DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "Seoladh diúltaithe nó caillte ag DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Ainmneacha gan freagra ó DNS"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Ainm ríomhaire dúblach ar an líonra"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Titim an Wi-Fi"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Ceangail Wi-Fi ar theip orthu"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Pasfhocal nó slándáil Wi-Fi diúltaithe"
+
+msgid "Redes conectadas"
+msgstr "Líonraí ceangailte"
+
+msgid "Redes desconectadas"
+msgstr "Líonraí dícheangailte"
+
+msgid "Nas últimas 24 horas"
+msgstr "Le 24 uair an chloig anuas"
+
+msgid "Nos últimos 7 dias"
+msgstr "Le 7 lá anuas"
+
+msgid "Nos últimos 30 dias"
+msgstr "Le 30 lá anuas"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Am ceangailte i 30 lá"
+
+msgid "{0}, por dia"
+msgstr "{0}, in aghaidh an lae"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, de réir ríomhchláir i 30 lá"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 agus WPA3, le pasfhocal"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, le pasfhocal"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA agus WPA2, le pasfhocal"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, le pasfhocal"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Oscailte, ach criptithe (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 fiontair"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 fiontair"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, briste i gceann nóiméad"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Dada: is féidir le duine ar bith dul isteach agus éisteacht"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Déantúsóir an phointe rochtana"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Múnla an phointe rochtana"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Uimhir mhúnla an phointe rochtana"
+
+msgid "Nome do ponto de acesso"
+msgstr "Ainm an phointe rochtana"
+
+msgid "nome escondido"
+msgstr "ainm i bhfolach"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz ar leithead"
+
+msgid "WEP com chave repartida"
+msgstr "WEP le heochair roinnte"
+
+msgid "WPA de empresa"
+msgstr "WPA fiontair"
+
+msgid "WPA com senha"
+msgstr "WPA le pasfhocal"
+
+msgid "WPA sem chave"
+msgstr "WPA gan eochair"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 le pasfhocal"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 fiontair, 192 giotán"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 le pasfhocal (SAE)"
+
+msgid "Não está pronta"
+msgstr "Níl sé réidh"
+
+msgid "Rede entre aparelhos"
+msgstr "Líonra idir gléasanna"
+
+msgid "Modo da conexão"
+msgstr "Mód an cheangail"
+
+msgid "Perfil salvo"
+msgstr "Próifíl shábháilte"
+
+msgid "Perfil temporário"
+msgstr "Próifíl shealadach"
+
+msgid "Procura sem proteção"
+msgstr "Cuardach gan chosaint"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Pointe rochtana (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "ceann d'ainmneacha breise an ghléis chéanna"
+
+msgid "Qualidade do sinal"
+msgstr "Cáilíocht an chomhartha"
+
+msgid "Autenticação"
+msgstr "Fíordheimhniú"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "le húsáideoir agus freastalaí (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Neart an chomhartha"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "tá -50 ar fheabhas; faoi bhun -75 tosaíonn sé ag teip"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz sa lár"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Líonraí eile ar an gcainéal céanna"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "roinneann siad an t-am craolta leis an gceann seo"
+
+msgid "Largura do canal"
+msgstr "Leithead an chainéil"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Sruthanna an phointe rochtana"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "aintéiní a úsáideann sé ag an am céanna"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Uasluas an phointe rochtana"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "an ceann a fhógraíonn sé; d'fhéadfadh níos lú aintéiní a bheith ag an gcuibheoir"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Gléasanna ar an bpointe rochtana seo"
+
+msgid "o que ele anuncia"
+msgstr "an méid a fhógraíonn sé"
+
+msgid "Ocupação do canal"
+msgstr "Áitiú an chainéil"
+
+msgid "medida pelo ponto de acesso"
+msgstr "tomhaiste ag an bpointe rochtana"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Cosaint na bhfrámaí rialaithe"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "cuireann sé cosc ar dhaoine ón taobh amuigh an ceangal a bhriseadh"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Cúnamh chun pointe rochtana a athrú"
+
+msgid "País anunciado"
+msgstr "Tír fhógartha"
+
+msgid "define os canais e a potência permitidos"
+msgstr "leagann sé amach na cainéil agus an chumhacht cheadaithe"
+
+msgid "Intervalo dos anúncios"
+msgstr "Eatramh na bhfógraí"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Teipeanna agus an eochair á comhaontú"
+
+msgid "senha errada ou sinal ruim"
+msgstr "pasfhocal mícheart nó drochchomhartha"
+
+msgid "Quadros enviados"
+msgstr "Frámaí seolta"
+
+msgid "Quadros recebidos"
+msgstr "Frámaí faighte"
+
+msgid "Quadros que não se decifraram"
+msgstr "Frámaí nárbh fhéidir a dhíchriptiú"
+
+msgid "Envios repetidos"
+msgstr "Seoltaí athdhéanta"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "níor dheimhnigh an taobh eile an chéad uair"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Seoltaí athdhéanta roinnt uaireanta"
+
+msgid "Envios que falharam"
+msgstr "Seoltaí ar theip orthu"
+
+msgid "nem repetindo"
+msgstr "fiú le hathdhéanamh"
+
+msgid "Confirmações que não chegaram"
+msgstr "Deimhnithe nár tháinig"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Frámaí faighte faoi dhó"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Frámaí faighte lochtach"
+
+msgid "interferência ou sinal fraco"
+msgstr "trasnaíocht nó comhartha lag"
+
+msgid "imposta pela empresa"
+msgstr "curtha i bhfeidhm ag an gcuideachta"
+
+msgid "Padrões que a placa entende"
+msgstr "Caighdeáin a thuigeann an cuibheoir"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "an cnaipe Wi-Fi agus an mód eitleáin"
+
+msgid "O Windows escolhe a rede"
+msgstr "Roghnaíonn Windows an líonra"
+
+msgid "Procura redes em segundo plano"
+msgstr "Cuardaíonn sé líonraí sa chúlra"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "d'fhéadfadh sé sosanna beaga a chur faoi deara i gcluichí agus i nglaonna"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Glacann sé le frámaí rialaithe cosanta"
+
+msgid "Qualidade da transmissão"
+msgstr "Cáilíocht an tarchuir"
+
+msgid "Redes por perto"
+msgstr "Líonraí in aice láimhe"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Pointe rochtana an ríomhaire seo"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Gléasanna ceangailte leis"
+
+msgid "Endereços"
+msgstr "Seoltaí"
+
+msgid "Uso de dados"
+msgstr "Úsáid sonraí"
+
+msgid "Itens da conexão"
+msgstr "Míreanna an cheangail"
+
+msgid "Redes salvas"
+msgstr "Líonraí sábháilte"
+
+msgid "Redes conhecidas"
+msgstr "Líonraí aitheanta"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Ainmneacha sábháilte (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Comhad hosts"
+
+msgid "Ajustes do TCP"
+msgstr "Socruithe TCP"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Leabharlann líonra (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Teipeanna taifeadta"
+
+msgid "Este computador"
+msgstr "An ríomhaire seo"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Tomhais freagraí an líonra agus an ródaire"
+
+msgid "Por cima dela"
+msgstr "Os a chionn"
+
+msgid "interfaces que usam esta"
+msgstr "comhéadain atá ag brath ar an gceann seo"
+
+msgid "Por baixo dela"
+msgstr "Faoina bhun"
+
+msgid "interfaces que esta usa"
+msgstr "comhéadain a bhfuil an ceann seo ag brath orthu"
+
+msgid "{0} no envio"
+msgstr "{0} agus é ag seoladh"
+
+msgid "em teste"
+msgstr "á thástáil"
+
+msgid "dormente, esperando um evento"
+msgstr "díomhaoin, ag fanacht le himeacht"
+
+msgid "a interface de baixo está parada"
+msgstr "tá an comhéadan thíos stoptha"
+
+msgid "Uso do enlace"
+msgstr "Úsáid an naisc"
+
+msgid "o sentido que está mais cheio"
+msgstr "an treo is gnóthaí"
+
+msgid "Fila de saída"
+msgstr "Scuaine aschuir"
+
+msgid "esperando a vez de sair"
+msgstr "ag fanacht lena seal chun imeacht"
+
+msgid "Última mudança de estado"
+msgstr "An t-athrú staide is déanaí"
+
+msgid "vista por este programa"
+msgstr "feicthe ag an ríomhchlár seo"
+
+msgid "Acompanhada há"
+msgstr "Á leanúint le"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "ag an ríomhchlár seo; áirítear na buaicphointí agus na meáin ón uair sin"
+
+msgid "número {0} na lista da IANA"
+msgstr "uimhir {0} ar liosta IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "fíorúil: déanta ag ríomhchlár"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "a uimhir in orduithe Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "Ó thosaigh an ríomhchlár seo á leanúint"
+
+msgid "Desde que a interface ligou"
+msgstr "Ó cuireadh an comhéadan ar siúl"
+
+msgid "pico de {0}"
+msgstr "buaic {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Paicéid do mheaisín amháin"
+
+msgid "Pacotes para várias"
+msgstr "Paicéid do roinnt meaisíní"
+
+msgid "difusão e multidifusão"
+msgstr "craoladh agus ilchraoladh"
+
+msgid "Bytes para uma máquina só"
+msgstr "Bearta do mheaisín amháin"
+
+msgid "Bytes de multidifusão"
+msgstr "Bearta ilchraolta"
+
+msgid "Bytes de difusão"
+msgstr "Bearta craolta"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "cumtha ag Windows nó ag ríomhchlár, ní ón monarcha"
+
+msgid "somadas as placas físicas"
+msgstr "suim na gcuibheoirí fisiceacha"
+
+msgid "Nenhum processo"
+msgstr "Gan aon phróiseas"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "níor úsáid aon duine an líonra ó cuireadh an tomhas ar siúl"
+
+msgid "não medida"
+msgstr "gan tomhas"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "cuir ar siúl é sna Roghanna, cluaisín Ginearálta"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Freagraí an líonra agus an ródaire"
+
+msgid "não medidas"
+msgstr "gan tomhas"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "cuir ar siúl é in Uirlisí líonra (deaschliceáil) nó sna Roghanna, cluaisín Ginearálta"
+
+msgid "Respostas da rede"
+msgstr "Freagraí an líonra"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Agus an leathanach Líonra oscailte, seolann sé paicéad tástála chuig an ródaire agus chuig an bhfreastalaí ainmneacha gach 5 shoicind agus fiafraíonn sé den ródaire cad atá ar eolas aige faoin Idirlíon."
+
+msgid "Portas redirecionadas"
+msgstr "Poirt atreoraithe"
+
+msgid "Servidores de DNS por domínio"
+msgstr "Freastalaithe DNS de réir fearainn"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "riail ón gcuideachta nó ó VPN"
+
+msgid "Rede e Internet"
+msgstr "Líonra agus Idirlíon"
+
+msgid "Nomes (DNS)"
+msgstr "Ainmneacha (DNS)"
+
+msgid "Respostas"
+msgstr "Freagraí"
+
+msgid "Enlace"
+msgstr "Nasc"
+
+msgid "Rotas"
+msgstr "Bealaí"
+
+msgid "Vizinhos"
+msgstr "Comharsana"
+
+msgid "Roteador"
+msgstr "Ródaire"
+
+msgid "DNS cifrado (DoH)"
+msgstr "DNS criptithe (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Comhranna"
+
+msgid "VPN e discagem"
+msgstr "VPN agus diailiú"
+
+msgid "falta o dispositivo"
+msgstr "tá an gléas ar iarraidh"
+
+msgid "Pico"
+msgstr "Buaic"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} faighte agus {1} seolta"
+
+msgid "reservado"
+msgstr "in áirithe"
+
+msgid "Em uso"
+msgstr "In úsáid"
+
+msgid "1 dia e {0} h"
+msgstr "1 lá agus {0} u"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} lá agus {1} u"
+
+msgid "Prefixo"
+msgstr "Réimír"
+
+msgid "Origem"
+msgstr "Foinse"
+
+msgid "Quando o DHCP pede"
+msgstr "Nuair a iarrann DHCP é"
+
+msgid "Como o DHCP mandar"
+msgstr "De réir mar a deir DHCP"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS thar TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "DNS criptithe (DoH) ag {0}"
+
+msgid "Servidor DHCP"
+msgstr "Freastalaí DHCP"
+
+msgid "Servidor DHCPv6"
+msgstr "Freastalaí DHCPv6"
+
+msgid "Servidor DNS"
+msgstr "Freastalaí DNS"
+
+msgid "Servidor WINS"
+msgstr "Freastalaí WINS"
+
+msgid "do Windows"
+msgstr "déanta ag Windows"
+
+msgid "Procurando"
+msgstr "Ag cuardach"
+
+msgid "Confirmando"
+msgstr "Á dheimhniú"
+
+msgid "A confirmar"
+msgstr "Le deimhniú"
+
+msgid "Permanente"
+msgstr "Buan"
+
+msgid "roteador"
+msgstr "ródaire"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, sean agus lag"
+
+msgid "Exigida"
+msgstr "Riachtanach"
+
+msgid "Aceita"
+msgstr "Glactar léi"
+
+msgid "canal {0} de {1}"
+msgstr "cainéal {0} ar {1}"
+
+msgid "Aberta"
+msgstr "Oscailte"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "AES 128 giotán (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "AES 128 giotán (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "AES 256 giotán (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "AES 256 giotán (GCMP)"
+
+msgid "Desconectando"
+msgstr "Ag dícheangal"
+
+msgid "Associando"
+msgstr "Ag comhcheangal"
+
+msgid "Procurando a rede"
+msgstr "Ag cuardach an líonra"
+
+msgid "Autenticando"
+msgstr "Ag fíordheimhniú"
+
+msgid "Perfil"
+msgstr "Próifíl"
+
+msgid "Procura"
+msgstr "Cuardach"
+
+msgid "Cifra"
+msgstr "Sifear"
+
+msgid "Faixa"
+msgstr "Banda"
+
+msgid "A placa"
+msgstr "An cuibheoir"
+
+msgid "Resposta"
+msgstr "Freagra"
+
+msgid "Perdidas"
+msgstr "Caillte"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} as {1} iarratas"
+
+msgid "Conectando"
+msgstr "Ag ceangal"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} faighte agus {1} seolta"
+
+msgid "Aceito"
+msgstr "Glactar leis"
+
+msgid "Suporte a SR-IOV"
+msgstr "Tacaíocht SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "Móideim cábla"
+
+msgid "Infravermelho"
+msgstr "Infridhearg"
+
+msgid "Pronto"
+msgstr "Réidh"
+
+msgid "Em roaming"
+msgstr "Ar fánaíocht"
+
+msgid "Assinante (IMSI)"
+msgstr "Suibscríobhaí (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Móideim agus cárta SIM"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "an ceann a úsáideann TCP/IP agus DNS"
+
+msgid "completa o nome"
+msgstr "críochnaíonn sé an t-ainm"
+
+msgid "Nada"
+msgstr "Dada"
+
+msgid "Particular"
+msgstr "Príobháideach"
+
+msgid "Ilimitada"
+msgstr "Gan teorainn"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (ailias)"
+
+msgid "MX (correio)"
+msgstr "MX (ríomhphost)"
+
+msgid "TXT (texto)"
+msgstr "TXT (téacs)"
+
+msgid "Restrita"
+msgstr "Srianta"
+
+msgid "1 = sim"
+msgstr "1 = tá"
+
+msgid "pasta"
+msgstr "fillteán"
+
+msgid "impressora"
+msgstr "printéir"
+
+msgid "dispositivo"
+msgstr "gléas"
+
+msgid "{0} travas"
+msgstr "{0} glas"
+
+msgid "cifrada"
+msgstr "criptithe"
+
+msgid "assinada"
+msgstr "sínithe"
+
+msgid "Abrindo"
+msgstr "Ag oscailt"
+
+msgid "Identificando-se"
+msgstr "Ag síniú isteach"
+
+msgid "Identificada"
+msgstr "Sínithe isteach"
+
+msgid "{0} quadros"
+msgstr "{0} fráma"
+
+msgid "Erros"
+msgstr "Earráidí"
+
+msgid "Mensagens"
+msgstr "Teachtaireachtaí"
+
+msgid "comparar"
+msgstr "cuir i gcomparáid"
+
+msgid "reservar"
+msgstr "cuir in áirithe"
+
+msgid "guardar a hora"
+msgstr "stóráil an t-am"
+
+msgid "nunca"
+msgstr "riamh"
+
+msgid "livres: {0}"
+msgstr "saor: {0}"
+
+msgid "cotas"
+msgstr "cuótaí"
+
+msgid "fornecedor"
+msgstr "soláthraí"
+
+msgid "alerta"
+msgstr "rabhadh"

@@ -378,7 +378,7 @@ fn live_system(m: &Metrics) -> Vec<Entry> {
         out.extend(facts(PROGRAMS, "", vec![line("Rede por processo", "não medida", "liga-se em Opções, aba Geral")]));
     }
     for (title, rows) in &m.net.protocols {
-        let two = |v4: u64, v6: u64| (thousands(v4), format!("em IPv4 · {} em IPv6", thousands(v6)));
+        let two = |v4: u64, v6: u64| (thousands(v4), format!("IPv4 · IPv6: {}", thousands(v6)));
         for (item, v4, v6) in rows {
             let (value, detail) = two(*v4, *v6);
             out.push((PROTOCOLS, title.to_string(), line(*item, value, detail)));

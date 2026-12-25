@@ -9216,3 +9216,1845 @@ msgstr "ຕົວລະບາຍຄວາມຮ້ອນ {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "ອິນພຸດເສີມ {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "ຄຳຂໍເອັກໂກ (ping)"
+
+msgid "Respostas de eco"
+msgstr "ການຕອບເອັກໂກ"
+
+msgid "Destino inalcançável"
+msgstr "ໄປບໍ່ເຖິງປາຍທາງ"
+
+msgid "Tempo esgotado no caminho"
+msgstr "ໝົດເວລາລະຫວ່າງທາງ"
+
+msgid "Avisos de rota melhor"
+msgstr "ການແຈ້ງເສັ້ນທາງທີ່ດີກວ່າ"
+
+msgid "Procura de vizinho"
+msgstr "ການຊອກຫາເພື່ອນບ້ານ"
+
+msgid "Resposta de vizinho"
+msgstr "ການຕອບຂອງເພື່ອນບ້ານ"
+
+msgid "Anúncios de roteador"
+msgstr "ການປະກາດຂອງເຣົາເຕີ"
+
+msgid "Mensagens com erro"
+msgstr "ຂໍ້ຄວາມທີ່ມີຂໍ້ຜິດພາດ"
+
+msgid "Endereços desta máquina"
+msgstr "ທີ່ຢູ່ຂອງເຄື່ອງນີ້"
+
+msgid "Rotas conhecidas"
+msgstr "ເສັ້ນທາງທີ່ຮູ້ຈັກ"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "ຈຳນວນຮັອບທີ່ແພັກເກັດຜ່ານໄດ້ (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "ວິນາທີທີ່ລໍຖ້າຊິ້ນສ່ວນ"
+
+msgid "Conexões na tabela"
+msgstr "ການເຊື່ອມຕໍ່ໃນຕາຕະລາງ"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "ເວລາລໍສັ້ນສຸດກ່ອນລອງໃໝ່ (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "ເວລາລໍດົນສຸດກ່ອນລອງໃໝ່ (ms)"
+
+msgid "da própria máquina"
+msgstr "ຂອງເຄື່ອງນີ້ເອງ"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "ອັດຕະໂນມັດ: ບໍ່ມີເຊີເວີ DHCP ໃດຕອບ"
+
+msgid "privado, só vale na rede local"
+msgstr "ສ່ວນຕົວ, ໃຊ້ໄດ້ສະເພາະໃນເຄືອຂ່າຍທ້ອງຖິ່ນ"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "ຂອງຜູ້ໃຫ້ບໍລິການ, ແບ່ງກັນໃຊ້ລະຫວ່າງລູກຄ້າ (CGNAT)"
+
+msgid "multidifusão"
+msgstr "ມັນຕິຄາສ"
+
+msgid "público"
+msgstr "ສາທາລະນະ"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "ຂອງລິ້ງ, ໃຊ້ໄດ້ສະເພາະລະຫວ່າງເພື່ອນບ້ານ"
+
+msgid "público, por túnel Teredo"
+msgstr "ສາທາລະນະ, ຜ່ານອຸໂມງ Teredo"
+
+msgid "público, por túnel 6to4"
+msgstr "ສາທາລະນະ, ຜ່ານອຸໂມງ 6to4"
+
+msgid "Fixo, digitado à mão"
+msgstr "ຄົງທີ່, ພິມດ້ວຍມື"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "ເຣົາເຕີ, ທ້າຍແບບສຸ່ມ (ຊົ່ວຄາວ, ເພື່ອຄວາມເປັນສ່ວນຕົວ)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "ເຣົາເຕີ (ຕັ້ງຄ່າອັດຕະໂນມັດ)"
+
+msgid "Automático (APIPA)"
+msgstr "ອັດຕະໂນມັດ (APIPA)"
+
+msgid "Inválido"
+msgstr "ບໍ່ຖືກຕ້ອງ"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "ຊ້ຳກັນ: ເຄື່ອງອື່ນໃຊ້ທີ່ຢູ່ດຽວກັນ"
+
+msgid "Em fim de uso"
+msgstr "ໃກ້ເລີກໃຊ້"
+
+msgid "sem prazo"
+msgstr "ບໍ່ມີກຳນົດເວລາ"
+
+msgid "Máscara"
+msgstr "ມາສ"
+
+msgid "cabem {0} máquinas"
+msgstr "ຮອງຮັບໄດ້ {0} ເຄື່ອງ"
+
+msgid "Endereço de difusão"
+msgstr "ທີ່ຢູ່ບຣອດຄາສ"
+
+msgid "fala com todas de uma vez"
+msgstr "ສົ່ງຫາທຸກເຄື່ອງພ້ອມກັນ"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "ຈຳນວນບິດທີ່ເປັນຂອງເຄືອຂ່າຍ; ສ່ວນທີ່ເຫຼືອແມ່ນຂອງເຄື່ອງ"
+
+msgid "Válido por"
+msgstr "ໃຊ້ໄດ້ອີກ"
+
+msgid "Preferido por"
+msgstr "ເປັນທີ່ຕ້ອງການອີກ"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "ຫຼັງຈາກນັ້ນ ການເຊື່ອມຕໍ່ໃໝ່ຈະໃຊ້ທີ່ຢູ່ອື່ນ"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "Windows ຄຳນວນຕາມຄວາມໄວ"
+
+msgid "fixada à mão"
+msgstr "ກຳນົດດ້ວຍມື"
+
+msgid "Métrica"
+msgstr "ເມຕຣິກ"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · ເມື່ອເຊື່ອມຕໍ່ສອງອະແດັບເຕີ, ຄ່ານ້ອຍສຸດຈະຖືກໃຊ້"
+
+msgid "Maior pacote (MTU)"
+msgstr "ແພັກເກັດໃຫຍ່ສຸດ (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "ສົ່ງຕໍ່ແພັກເກັດຂອງເຄື່ອງອື່ນ"
+
+msgid "funciona como um roteador"
+msgstr "ເຮັດວຽກຄືເຣົາເຕີ"
+
+msgid "Rota padrão ignorada"
+msgstr "ບໍ່ສົນໃຈເສັ້ນທາງເລີ່ມຕົ້ນ"
+
+msgid "Procura de roteador"
+msgstr "ການຊອກຫາເຣົາເຕີ"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "ທີ່ຢູ່ຈາກ DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "ສິ່ງທີ່ເຣົາເຕີປະກາດ"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "ຂໍ້ມູນອື່ນຈາກ DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "ການກວດທີ່ຢູ່ຊ້ຳກັນ"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "ຈຳນວນການຖາມກ່ອນໃຊ້ທີ່ຢູ່"
+
+msgid "Vizinho lembrado por"
+msgstr "ຈື່ເພື່ອນບ້ານໄວ້"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "ຫຼັງຈາກນັ້ນ ທີ່ຢູ່ກາຍະພາບຈະຖືກຢືນຢັນໃໝ່"
+
+msgid "Endereço obtido em"
+msgstr "ໄດ້ທີ່ຢູ່ມາເມື່ອ"
+
+msgid "Renova a partir de"
+msgstr "ຕໍ່ອາຍຸຕັ້ງແຕ່"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ຂໍຈາກເຊີເວີ DHCP ເດີມ"
+
+msgid "Procura outro servidor a partir de"
+msgstr "ຊອກຫາເຊີເວີອື່ນຕັ້ງແຕ່"
+
+msgid "Endereço vence em"
+msgstr "ທີ່ຢູ່ໝົດອາຍຸເມື່ອ"
+
+msgid "Fixos, digitados à mão"
+msgstr "ຄົງທີ່, ພິມດ້ວຍມື"
+
+msgid "Origem dos servidores"
+msgstr "ທີ່ມາຂອງເຊີເວີ"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "ລົງທະບຽນຊື່ເຄື່ອງນີ້ໃນ DNS"
+
+msgid "em redes com domínio"
+msgstr "ໃນເຄືອຂ່າຍທີ່ມີໂດເມນ"
+
+msgid "Domínio digitado à mão"
+msgstr "ໂດເມນທີ່ພິມດ້ວຍມື"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "ໂດເມນທີ່ DHCP ໃຫ້ມາ"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "ວິທີເກົ່າໃນການຊອກຫາເຄື່ອງດ້ວຍຊື່"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "ເມື່ອເປີດໃຊ້, ທີ່ຢູ່ຈະມາຈາກເຊີເວີໃນເຄືອຂ່າຍ"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "ຕົວລະບຸ DHCPv6 (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "ທາງອອກໄປຫາເຄືອຂ່າຍອື່ນ"
+
+msgid "Sufixo desta conexão"
+msgstr "ຄຳຕໍ່ທ້າຍຂອງການເຊື່ອມຕໍ່ນີ້"
+
+msgid "completa os nomes curtos"
+msgstr "ຕື່ມຊື່ສັ້ນໃຫ້ເຕັມ"
+
+msgid "Sufixo de pesquisa"
+msgstr "ຄຳຕໍ່ທ້າຍສຳລັບຄົ້ນຫາ"
+
+msgid "nomes do Windows antigo"
+msgstr "ຊື່ຂອງ Windows ຮຸ່ນເກົ່າ"
+
+msgid "Ajustes do IPv4"
+msgstr "ການຕັ້ງຄ່າ IPv4"
+
+msgid "Ajustes do IPv6"
+msgstr "ການຕັ້ງຄ່າ IPv6"
+
+msgid "Grupos de multidifusão"
+msgstr "ກຸ່ມມັນຕິຄາສ"
+
+msgid "todas as máquinas da rede"
+msgstr "ທຸກເຄື່ອງໃນເຄືອຂ່າຍ"
+
+msgid "todos os roteadores"
+msgstr "ທຸກເຣົາເຕີ"
+
+msgid "inscrição nos grupos"
+msgstr "ການເຂົ້າຮ່ວມກຸ່ມ"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "ຊື່ໃນເຄືອຂ່າຍທ້ອງຖິ່ນ (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "ຊື່ໃນເຄືອຂ່າຍທ້ອງຖິ່ນ (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "ການຄົ້ນຫາອຸປະກອນ (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "ໂມງຄວາມແມ່ນຍຳສູງ (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "ການຊອກຫາເພື່ອນບ້ານ"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "ກຳນົດດ້ວຍມື ຫຼື ໂດຍ DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "ຈາກການແຈ້ງຂອງເຣົາເຕີ (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "ໂດຍກົງ, ບໍ່ຜ່ານເຣົາເຕີ"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "ເສັ້ນທາງເລີ່ມຕົ້ນ: ທຸກຢ່າງທີ່ບໍ່ມີເສັ້ນທາງອື່ນ"
+
+msgid "uma máquina só"
+msgstr "ເຄື່ອງດຽວ"
+
+msgid "rede inteira"
+msgstr "ທັງເຄືອຂ່າຍ"
+
+msgid "métrica {0}"
+msgstr "ເມຕຣິກ {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "ຍັງຈື່ໄວ້, ບໍ່ໄດ້ໃຊ້ໃນໄລຍະນີ້"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "ທີ່ຢູ່ກາຍະພາບທີ່ສ້າງຂຶ້ນ (ຄວາມເປັນສ່ວນຕົວ ຫຼື ເຄື່ອງສະເໝືອນ)"
+
+msgid "O que este driver não informa"
+msgstr "ສິ່ງທີ່ໄດເວີນີ້ບໍ່ໄດ້ລາຍງານ"
+
+msgid "Só no envio"
+msgstr "ສະເພາະຕອນສົ່ງ"
+
+msgid "Só no recebimento"
+msgstr "ສະເພາະຕອນຮັບ"
+
+msgid "No envio e no recebimento"
+msgstr "ທັງຕອນສົ່ງ ແລະ ຕອນຮັບ"
+
+msgid "desligado nas configurações do driver"
+msgstr "ປິດຢູ່ໃນການຕັ້ງຄ່າໄດເວີ"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "ຕົວກອງເຄືອຂ່າຍທີ່ຕິດຕັ້ງໄວ້ບໍ່ອະນຸຍາດ"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "ໄດເວີເກົ່າໃນເສັ້ນທາງບໍ່ອະນຸຍາດ"
+
+msgid "o computador encaminha pacotes"
+msgstr "ຄອມພິວເຕີສົ່ງຕໍ່ແພັກເກັດ"
+
+msgid "desligado no Windows inteiro"
+msgstr "ປິດຢູ່ໃນ Windows ທັງໝົດ"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "ເມນບອດບໍ່ຮອງຮັບ (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "ຂາດໄດເວີສະເພາະຂອງມັນ"
+
+msgid "Faltam recursos no barramento"
+msgstr "ຊັບພະຍາກອນໃນບັດບໍ່ພໍ"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "ຂາດການປ້ອງກັນໜ່ວຍຄວາມຈຳ (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "ພື້ນທີ່ທີ່ຢູ່ບໍ່ພໍ"
+
+msgid "O Windows não permite"
+msgstr "Windows ບໍ່ອະນຸຍາດ"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows ປິດມັນໄດ້ເພື່ອປະຢັດໄຟ"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "ປຸກຄອມພິວເຕີດ້ວຍແພັກເກັດສະເພາະ"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "ປຸກຄອມພິວເຕີດ້ວຍແພັກເກັດທີ່ລໍຖ້າຢູ່"
+
+msgid "Descansa quando não há tráfego"
+msgstr "ພັກເມື່ອບໍ່ມີການຮັບສົ່ງ"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "ນອນເມື່ອບໍ່ມີສາຍ ຫຼື ເຄືອຂ່າຍ"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "ຕອບເພື່ອນບ້ານໃນຂະນະທີ່ຄອມພິວເຕີນອນ"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "ຕອບເພື່ອນບ້ານ IPv6 ໃນຂະນະທີ່ຄອມພິວເຕີນອນ"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "ປ່ຽນກະແຈ Wi-Fi ໃນຂະນະທີ່ຄອມພິວເຕີນອນ"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "ລວມແພັກເກັດບຣອດຄາສກ່ອນແຈ້ງ"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "ວຽກທີ່ມັນເຮັດແທນຕົວປະມວນຜົນ"
+
+msgid "Soma de verificação do IPv4"
+msgstr "ຜົນລວມກວດສອບຂອງ IPv4"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "ຜົນລວມກວດສອບ TCP ຜ່ານ IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "ຜົນລວມກວດສອບ TCP ຜ່ານ IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "ຜົນລວມກວດສອບ UDP ຜ່ານ IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "ຜົນລວມກວດສອບ UDP ຜ່ານ IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "ແບ່ງການສົ່ງຂະໜາດໃຫຍ່ຜ່ານ IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "ແບ່ງການສົ່ງຂະໜາດໃຫຍ່ຜ່ານ IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "ແບ່ງການສົ່ງຂະໜາດໃຫຍ່, ເວີຊັນ 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "ລວມສິ່ງທີ່ໄດ້ຮັບຜ່ານ IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "ລວມສິ່ງທີ່ໄດ້ຮັບຜ່ານ IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "ການແບ່ງລະຫວ່າງຄໍ (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "ການຮັບຖືກແບ່ງລະຫວ່າງຄໍຂອງຕົວປະມວນຜົນ"
+
+msgid "Filas de recebimento"
+msgstr "ຄິວຮັບ"
+
+msgid "Núcleos que pode usar"
+msgstr "ຄໍທີ່ໃຊ້ໄດ້"
+
+msgid "Primeiro núcleo"
+msgstr "ຄໍທຳອິດ"
+
+msgid "Último núcleo"
+msgstr "ຄໍສຸດທ້າຍ"
+
+msgid "Como escolhe os núcleos"
+msgstr "ວິທີເລືອກຄໍ"
+
+msgid "O mais próximo"
+msgstr "ໃກ້ທີ່ສຸດ"
+
+msgid "O mais próximo, fixo"
+msgstr "ໃກ້ທີ່ສຸດ, ຄົງທີ່"
+
+msgid "Por nó de memória"
+msgstr "ຕາມໂນດໜ່ວຍຄວາມຈຳ"
+
+msgid "Por nó de memória, fixo"
+msgstr "ຕາມໂນດໜ່ວຍຄວາມຈຳ, ຄົງທີ່"
+
+msgid "Os menos possíveis"
+msgstr "ໜ້ອຍທີ່ສຸດເທົ່າທີ່ເປັນໄປໄດ້"
+
+msgid "Interrupções próprias"
+msgstr "ການຂັດຈັງຫວະຂອງຕົນເອງ"
+
+msgid "Máquinas virtuais"
+msgstr "ເຄື່ອງສະເໝືອນ"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "ຄິວຕໍ່ເຄື່ອງສະເໝືອນ (VMQ)"
+
+msgid "Quantas filas"
+msgstr "ຈຳນວນຄິວ"
+
+msgid "Aceita qualquer VLAN"
+msgstr "ຍອມຮັບທຸກ VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "ອະແດັບເຕີທີ່ແບ່ງກັນລະຫວ່າງເຄື່ອງ (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "ຈຳນວນສ່ວນທີ່ແບ່ງໄດ້"
+
+msgid "Partes em uso"
+msgstr "ສ່ວນທີ່ກຳລັງໃຊ້"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "ການເຂົ້າເຖິງໜ່ວຍຄວາມຈຳໂດຍກົງ (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "ສຳເນົາລະຫວ່າງຄອມພິວເຕີໂດຍບໍ່ຜ່ານຕົວປະມວນຜົນ"
+
+msgid "Máximo de conexões"
+msgstr "ການເຊື່ອມຕໍ່ສູງສຸດ"
+
+msgid "Linha telefônica"
+msgstr "ສາຍໂທລະສັບ"
+
+msgid "Rede elétrica"
+msgstr "ສາຍໄຟຟ້າ"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "ວິທະຍຸໄລຍະໃກ້ (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "ສາຍເຄືອຂ່າຍ (802.3)"
+
+msgid "Meio físico"
+msgstr "ສື່ກາຍະພາບ"
+
+msgid "Versão do NDIS do driver"
+msgstr "ເວີຊັນ NDIS ຂອງໄດເວີ"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "ອິນເຕີເຟສເຄືອຂ່າຍຂອງ Windows ທີ່ໄດເວີຖືກຂຽນໃຫ້"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "ເຄືອຂ່າຍສະເໝືອນພາຍໃນສາຍດຽວກັນ"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "ທັງສອງທິດທາງພ້ອມກັນ"
+
+msgid "Tem conector"
+msgstr "ມີຂົ້ວຕໍ່"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "ເຊື່ອງຢູ່ໃນການເຊື່ອມຕໍ່ເຄືອຂ່າຍ"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "ຮັບຂໍ້ມູນທັງໝົດໃນສາຍ"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "ໂໝດໂພຣມິສຄິວອັດ: ມີບາງໂປຣແກຣມກຳລັງດັກຟັງເຄືອຂ່າຍ"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "ສ້າງມາເພື່ອການຈັດເກັບ (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "ການເຊື່ອມຕໍ່ກັບເມນບອດ"
+
+msgid "A maior conexão que ela aceita"
+msgstr "ການເຊື່ອມຕໍ່ໄວສຸດທີ່ມັນຮອງຮັບ"
+
+msgid "Conexão USB"
+msgstr "ການເຊື່ອມຕໍ່ USB"
+
+msgid "o estado de energia do dispositivo"
+msgstr "ສະຖານະພະລັງງານຂອງອຸປະກອນ"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (ອາໄສ 4G)"
+
+msgid "Modem desligado"
+msgstr "ໂມເດັມປິດຢູ່"
+
+msgid "Sem chip"
+msgstr "ບໍ່ມີຊິມ"
+
+msgid "Chip com defeito"
+msgstr "ຊິມເສຍ"
+
+msgid "Chip sem linha ativada"
+msgstr "ຊິມທີ່ບໍ່ມີເບີເປີດໃຊ້"
+
+msgid "pede o PIN do chip"
+msgstr "ຖາມຫາ PIN ຂອງຊິມ"
+
+msgid "Modem bloqueado"
+msgstr "ໂມເດັມຖືກລັອກ"
+
+msgid "preso a uma operadora"
+msgstr "ຜູກກັບເຄືອຂ່າຍມືຖືດຽວ"
+
+msgid "Sem perfil no eSIM"
+msgstr "ບໍ່ມີໂປຣໄຟລ໌ໃນ eSIM"
+
+msgid "Fora da rede"
+msgstr "ບໍ່ໄດ້ຢູ່ໃນເຄືອຂ່າຍ"
+
+msgid "Na rede da operadora"
+msgstr "ຢູ່ໃນເຄືອຂ່າຍຂອງຜູ້ໃຫ້ບໍລິການ"
+
+msgid "Na rede de uma parceira"
+msgstr "ຢູ່ໃນເຄືອຂ່າຍຂອງຄູ່ຮ່ວມງານ"
+
+msgid "Recusado pela operadora"
+msgstr "ຖືກຜູ້ໃຫ້ບໍລິການປະຕິເສດ"
+
+msgid "menos de 0,2 %"
+msgstr "ໜ້ອຍກວ່າ 0,2 %"
+
+msgid "mais de 12,8 %"
+msgstr "ຫຼາຍກວ່າ 12,8 %"
+
+msgid "Operadora do chip"
+msgstr "ຜູ້ໃຫ້ບໍລິການຂອງຊິມ"
+
+msgid "Operadora em uso"
+msgstr "ຜູ້ໃຫ້ບໍລິການທີ່ກຳລັງໃຊ້"
+
+msgid "Tecnologia em uso"
+msgstr "ເຕັກໂນໂລຊີທີ່ກຳລັງໃຊ້"
+
+msgid "Tecnologias da rede"
+msgstr "ເຕັກໂນໂລຊີຂອງເຄືອຂ່າຍ"
+
+msgid "Aviso da operadora"
+msgstr "ຂໍ້ຄວາມຈາກຜູ້ໃຫ້ບໍລິການ"
+
+msgid "Erro ao entrar na rede"
+msgstr "ຂໍ້ຜິດພາດໃນການເຂົ້າເຄືອຂ່າຍ"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "ຂໍ້ຜິດພາດໃນການເຂົ້າເຄືອຂ່າຍຂໍ້ມູນ"
+
+msgid "Erros no sinal"
+msgstr "ຂໍ້ຜິດພາດຂອງສັນຍານ"
+
+msgid "Conexão de dados"
+msgstr "ການເຊື່ອມຕໍ່ຂໍ້ມູນ"
+
+msgid "Rádio no Windows"
+msgstr "ວິທະຍຸໃນ Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "ປຸ່ມເຄືອຂ່າຍມືຖື ແລະ ໂໝດຢູ່ໃນຍົນ"
+
+msgid "Rádio na chave do aparelho"
+msgstr "ວິທະຍຸທີ່ສະວິດຂອງອຸປະກອນ"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "ສະວິດ ຫຼື ປຸ່ມຂອງໂນ້ດບຸກ"
+
+msgid "Fabricante do modem"
+msgstr "ຜູ້ຜະລິດໂມເດັມ"
+
+msgid "Modelo do modem"
+msgstr "ຮຸ່ນຂອງໂມເດັມ"
+
+msgid "Programa interno do modem"
+msgstr "ເຟີມແວຂອງໂມເດັມ"
+
+msgid "Tecnologias do modem"
+msgstr "ເຕັກໂນໂລຊີຂອງໂມເດັມ"
+
+msgid "Número do modem (IMEI)"
+msgstr "ໝາຍເລກໂມເດັມ (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "ລະບຸຕົວອຸປະກອນ: ຢ່າເຜີຍແຜ່"
+
+msgid "Número do chip (ICCID)"
+msgstr "ໝາຍເລກຊິມ (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "ລະບຸຕົວຊິມ: ຢ່າເຜີຍແຜ່"
+
+msgid "identifica a linha: não o publique"
+msgstr "ລະບຸຕົວເບີ: ຢ່າເຜີຍແຜ່"
+
+msgid "Telefone da linha"
+msgstr "ເບີໂທລະສັບ"
+
+msgid "Sem resposta"
+msgstr "ບໍ່ມີການຕອບ"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "ບໍ່ເຄີຍຕອບ: ບາງອຸປະກອນບໍ່ສົນໃຈຄຳຖາມ"
+
+msgid "Mais rápida e mais lenta"
+msgstr "ໄວສຸດ ແລະ ຊ້າສຸດ"
+
+msgid "Variação"
+msgstr "ຄວາມແປປວນ"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "ສິ່ງທີ່ລົບກວນການໂທ ແລະ ເກມ"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "ພອດເປີດ {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "ສື່ສານກັບໂປຣແກຣມ (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "ປິດຢູ່ໃນເຣົາເຕີ, ຫຼື ເຣົາເຕີບໍ່ມີ"
+
+msgid "Número do modelo"
+msgstr "ໝາຍເລກຮຸ່ນ"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "ໂປຣແກຣມໃນເຄືອຂ່າຍສາມາດເປີດພອດໃນເຣົາເຕີໄດ້"
+
+msgid "Endereço na Internet"
+msgstr "ທີ່ຢູ່ໃນອິນເຕີເນັດ"
+
+msgid "Conexão com o provedor"
+msgstr "ການເຊື່ອມຕໍ່ກັບຜູ້ໃຫ້ບໍລິການ"
+
+msgid "Conectado há"
+msgstr "ເຊື່ອມຕໍ່ມາແລ້ວ"
+
+msgid "Tipo do acesso"
+msgstr "ປະເພດການເຂົ້າເຖິງ"
+
+msgid "Cabo do provedor"
+msgstr "ສາຍຈາກຜູ້ໃຫ້ບໍລິການ"
+
+msgid "Velocidade para receber"
+msgstr "ຄວາມໄວຮັບ"
+
+msgid "a que o roteador informa"
+msgstr "ຄ່າທີ່ເຣົາເຕີລາຍງານ"
+
+msgid "Velocidade para enviar"
+msgstr "ຄວາມໄວສົ່ງ"
+
+msgid "Recebido pelo roteador"
+msgstr "ເຣົາເຕີໄດ້ຮັບ"
+
+msgid "Enviado pelo roteador"
+msgstr "ເຣົາເຕີໄດ້ສົ່ງ"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ຂອງທຸກອຸປະກອນໃນເຄືອຂ່າຍ; ຫຼາຍເຄື່ອງເລີ່ມຈາກສູນໃໝ່ທຸກ 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "ຕາຕະລາງພອດເຮັດວຽກມາແລ້ວ"
+
+msgid "Nome na rede"
+msgstr "ຊື່ໃນເຄືອຂ່າຍ"
+
+msgid "Domínio do DNS"
+msgstr "ໂດເມນ DNS"
+
+msgid "Difusão"
+msgstr "ບຣອດຄາສ"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "ຖາມເຊີເວີ WINS"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "ບຣອດຄາສ ແລ້ວຈຶ່ງເຊີເວີ WINS"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "ເຊີເວີ WINS ແລ້ວຈຶ່ງບຣອດຄາສ"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "ການຊອກຫາຊື່ແບບເກົ່າ (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "ສົ່ງຕໍ່ແພັກເກັດລະຫວ່າງອະແດັບເຕີ"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "ເມື່ອເປີດໃຊ້, ມັນເຮັດວຽກຄືເຣົາເຕີ"
+
+msgid "Repassa perguntas do WINS"
+msgstr "ສົ່ງຕໍ່ຄຳຖາມ WINS"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "ຊື່ສຳລັບ Windows ຮຸ່ນເກົ່າ (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "ບໍ່ເກີນ 15 ຕົວອັກສອນ"
+
+msgid "Grupo de trabalho"
+msgstr "ກຸ່ມວຽກ"
+
+msgid "Domínio do Windows"
+msgstr "ໂດເມນ Windows"
+
+msgid "o computador é administrado por ele"
+msgstr "ຄອມພິວເຕີຖືກຄຸ້ມຄອງໂດຍໂດເມນນີ້"
+
+msgid "Descrição na rede"
+msgstr "ຄຳອະທິບາຍໃນເຄືອຂ່າຍ"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "ສິ່ງທີ່ຜູ້ອື່ນເຫັນຢູ່ຂ້າງຊື່"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "ຄຳຕໍ່ທ້າຍທີ່ລອງກັບຊື່ສັ້ນ"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "ລາຍການກຳນົດດ້ວຍມື ຫຼື ໂດຍບໍລິສັດ"
+
+msgid "Rede local, com roteador"
+msgstr "ເຄືອຂ່າຍທ້ອງຖິ່ນ, ມີເຣົາເຕີ"
+
+msgid "Só os vizinhos"
+msgstr "ສະເພາະເພື່ອນບ້ານ"
+
+msgid "Ligada, sem tráfego"
+msgstr "ເຊື່ອມຕໍ່ແລ້ວ, ບໍ່ມີການຮັບສົ່ງ"
+
+msgid "Pública"
+msgstr "ສາທາລະນະ"
+
+msgid "Do domínio"
+msgstr "ໂດເມນ"
+
+msgid "Limitada, com franquia"
+msgstr "ຈຳກັດ, ມີໂຄຕ້າຂໍ້ມູນ"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "ຈຳກັດ, ຈ່າຍຕາມການໃຊ້"
+
+msgid "passou da franquia"
+msgstr "ເກີນໂຄຕ້າແລ້ວ"
+
+msgid "rede congestionada"
+msgstr "ເຄືອຂ່າຍແອອັດ"
+
+msgid "em roaming"
+msgstr "ກຳລັງໂຣມມິງ"
+
+msgid "perto do fim da franquia"
+msgstr "ໃກ້ໝົດໂຄຕ້າ"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "ໜ້າເຂົ້າສູ່ລະບົບກຳລັງກັ້ນການເຊື່ອມຕໍ່: ເປີດໂປຣແກຣມທ່ອງເວັບ"
+
+msgid "por um proxy"
+msgstr "ຜ່ານພຣັອກຊີ"
+
+msgid "este computador fica escondido dos outros"
+msgstr "ຄອມພິວເຕີນີ້ຖືກເຊື່ອງຈາກເຄື່ອງອື່ນ"
+
+msgid "os outros podem ver este computador"
+msgstr "ເຄື່ອງອື່ນເຫັນຄອມພິວເຕີນີ້ໄດ້"
+
+msgid "Tipo da rede"
+msgstr "ປະເພດເຄືອຂ່າຍ"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "ໄຟວໍ Windows ໃນເຄືອຂ່າຍນີ້"
+
+msgid "Alcance em IPv4"
+msgstr "ການເຂົ້າເຖິງຜ່ານ IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "ການເຂົ້າເຖິງຜ່ານ IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "ແມ່ນ, ໂດຍບໍ່ລະບຸຕົວຕົນ"
+
+msgid "Sim, identificado"
+msgstr "ແມ່ນ, ລະບຸຕົວຕົນແລ້ວ"
+
+msgid "Rede de um domínio"
+msgstr "ເຄືອຂ່າຍໂດເມນ"
+
+msgid "Conectada desde"
+msgstr "ເຊື່ອມຕໍ່ຕັ້ງແຕ່"
+
+msgid "Conhecida desde"
+msgstr "ຮູ້ຈັກຕັ້ງແຕ່"
+
+msgid "Franquia de dados"
+msgstr "ໂຄຕ້າຂໍ້ມູນ"
+
+msgid "Gasto da franquia"
+msgstr "ໂຄຕ້າທີ່ໃຊ້ໄປ"
+
+msgid "Tamanho da franquia"
+msgstr "ຂະໜາດໂຄຕ້າ"
+
+msgid "A franquia recomeça em"
+msgstr "ໂຄຕ້າເລີ່ມໃໝ່ເມື່ອ"
+
+msgid "pela melhor das conexões"
+msgstr "ຜ່ານການເຊື່ອມຕໍ່ທີ່ດີທີ່ສຸດ"
+
+msgid "conhecida desde {0}"
+msgstr "ຮູ້ຈັກຕັ້ງແຕ່ {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "ອັນນີ້ມີອິນເຕີເນັດທີ່ອັນອື່ນໃຊ້"
+
+msgid "esta recebe a Internet de outra"
+msgstr "ອັນນີ້ໄດ້ອິນເຕີເນັດຈາກອັນອື່ນ"
+
+msgid "Internet repartida com outros"
+msgstr "ອິນເຕີເນັດທີ່ແບ່ງປັນກັບຜູ້ອື່ນ"
+
+msgid "Usa um servidor proxy"
+msgstr "ໃຊ້ເຊີເວີພຣັອກຊີ"
+
+msgid "a escolha de quem usa este computador"
+msgstr "ການເລືອກຂອງຜູ້ທີ່ໃຊ້ຄອມພິວເຕີນີ້"
+
+msgid "guardado, sem uso"
+msgstr "ບັນທຶກໄວ້, ບໍ່ໄດ້ໃຊ້"
+
+msgid "Endereços que vão direto"
+msgstr "ທີ່ຢູ່ທີ່ໄປໂດຍກົງ"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "ສະຄຣິບຕັ້ງຄ່າ (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "ຊອກຫາພຣັອກຊີຂອງເຄືອຂ່າຍເອງ"
+
+msgid "vale para os serviços do Windows"
+msgstr "ໃຊ້ກັບບໍລິການຂອງ Windows"
+
+msgid "Dos serviços do Windows"
+msgstr "ສຳລັບບໍລິການຂອງ Windows"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "ຊີ້ມາທີ່ເຄື່ອງນີ້: ໃນທາງປະຕິບັດ, ຖືກບລັອກ"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (ເຊີເວີຊື່)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (ເຈົ້າຂອງໂຊນ)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (ຊື່ຂອງທີ່ຢູ່)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (ບໍລິການ)"
+
+msgid "registro do tipo {0}"
+msgstr "ບັນທຶກປະເພດ {0}"
+
+msgid "Não existe"
+msgstr "ບໍ່ມີຢູ່"
+
+msgid "Sem resposta desse tipo"
+msgstr "ບໍ່ມີຄຳຕອບປະເພດນີ້"
+
+msgid "vale por mais {0}"
+msgstr "ໃຊ້ໄດ້ອີກ {0}"
+
+msgid "Nomes guardados"
+msgstr "ຊື່ທີ່ບັນທຶກໄວ້"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "ບໍລິການ DNS Client ຢຸດຢູ່"
+
+msgid "Nomes fixados"
+msgstr "ຊື່ທີ່ກຳນົດຄົງທີ່"
+
+msgid "o arquivo só tem comentários"
+msgstr "ໄຟລ໌ມີແຕ່ຄຳເຫັນ"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "ຊື່ຂອງ Windows ເກົ່າ (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "ໃຊ້ສະເໝີເມື່ອເຊີເວີຮອງຮັບ"
+
+msgid "servidor que o Windows conhece"
+msgstr "ເຊີເວີທີ່ Windows ຮູ້ຈັກ"
+
+msgid "Muito restrita"
+msgstr "ຈຳກັດຫຼາຍ"
+
+msgid "Janela de recebimento que cresce"
+msgstr "ໜ້າຕ່າງຮັບທີ່ຂະຫຍາຍໄດ້"
+
+msgid "A mesma, pela empresa"
+msgstr "ຄືກັນ, ກຳນົດໂດຍບໍລິສັດ"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "ຫຼຸດໜ້າຕ່າງລົງຖ້າເຄືອຂ່າຍຮັບບໍ່ໄຫວ"
+
+msgid "Controle de congestionamento"
+msgstr "ການຄວບຄຸມຄວາມແອອັດ"
+
+msgid "O padrão do Windows"
+msgstr "ຄ່າເລີ່ມຕົ້ນຂອງ Windows"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "ການແຈ້ງຄວາມແອອັດ (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "ເວລາໃນແຕ່ລະແພັກເກັດ"
+
+msgid "Se o outro lado pedir"
+msgstr "ຖ້າອີກຝ່າຍຮ້ອງຂໍ"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "ແພັກເກັດຕອນເລີ່ມ, ໂດຍບໍ່ລໍການຕອບ"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "ເວລາລໍກ່ອນລອງໃໝ່, ຕອນເລີ່ມ"
+
+msgid "Menor espera antes de repetir"
+msgstr "ເວລາລໍສັ້ນສຸດກ່ອນລອງໃໝ່"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "ຈຳນວນຄັ້ງທີ່ພະຍາຍາມເປີດການເຊື່ອມຕໍ່"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "ທົນຕໍ່ຄວາມຊ້າທີ່ບໍ່ຄົງທີ່ໂດຍບໍ່ມີ SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "ເວລາລໍກ່ອນຢືນຢັນການຮັບ"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "ຢືນຢັນທຸກຈຳນວນແພັກເກັດ"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "ເລີ່ມໃໝ່ຊ້າໆຫຼັງຢຸດພັກ"
+
+msgid "Proteção contra falta de memória"
+msgstr "ການປ້ອງກັນໜ່ວຍຄວາມຈຳບໍ່ພໍ"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "ພອດທຳອິດສຳລັບການເຊື່ອມຕໍ່ຈາກເຄື່ອງນີ້"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "ຈຳນວນພອດສຳລັບການເຊື່ອມຕໍ່ຈາກເຄື່ອງນີ້"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "ແບ່ງການຮັບລະຫວ່າງຄໍ (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "ລວມສິ່ງທີ່ໄດ້ຮັບ (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "ໃຫ້ອະແດັບເຕີເຮັດວຽກບາງສ່ວນ"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "ມອບການເຊື່ອມຕໍ່ທັງໝົດໃຫ້ອະແດັບເຕີ"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "ການເຂົ້າເຖິງໂດຍກົງລະຫວ່າງເຄືອຂ່າຍທີ່ຕ່າງກັນ"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "ວິນາທີຈົນກວ່າພອດທີ່ປິດຈະຖືກປ່ອຍ"
+
+msgid "Última porta para conexões daqui"
+msgstr "ພອດສຸດທ້າຍສຳລັບການເຊື່ອມຕໍ່ຈາກເຄື່ອງນີ້"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "ເວລາກ່ອນກວດການເຊື່ອມຕໍ່ທີ່ຢູ່ລ້າໆ"
+
+msgid "em milissegundos"
+msgstr "ເປັນມິນລິວິນາທີ"
+
+msgid "Repetições antes de desistir"
+msgstr "ຈຳນວນຄັ້ງທີ່ລອງໃໝ່ກ່ອນເລີກ"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "ຊອກຫາແພັກເກັດໃຫຍ່ສຸດຂອງເສັ້ນທາງ"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "ໜ້າຕ່າງໃຫຍ່ ແລະ ເວລາໃນແພັກເກັດ"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "ການຢືນຢັນແບບເລືອກ (SACK)"
+
+msgid "Mudado no registro"
+msgstr "ປ່ຽນໃນຣີຈິສທຣີ"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "ສ່ວນຂອງ IPv6 ທີ່ປິດຢູ່"
+
+msgid "todo ele"
+msgstr "ທັງໝົດຂອງມັນ"
+
+msgid "Modelo {0}"
+msgstr "ແມ່ແບບ {0}"
+
+msgid "fala direto com o Windows"
+msgstr "ສື່ສານກັບ Windows ໂດຍກົງ"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "ໂປຣແກຣມທີ່ຢູ່ກາງທາງ: ການຮັບສົ່ງຂອງໂປຣແກຣມອື່ນຜ່ານມັນ"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS ແລະ ໄຟລ໌ hosts"
+
+msgid "Domínio e rede local"
+msgstr "ໂດເມນ ແລະ ເຄືອຂ່າຍທ້ອງຖິ່ນ"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "ຊື່ລະຫວ່າງເພື່ອນບ້ານ (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "ຜູ້ນຳສົ່ງຂໍ້ມູນຂອງໂປຣແກຣມ"
+
+msgid "Quem responde pelos nomes"
+msgstr "ຜູ້ຕອບເລື່ອງຊື່"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "ໂຟນເດີ, ເຊື່ອງຢູ່: ສ້າງໂດຍ Windows ຫຼື ໂດຍຕັ້ງໃຈ"
+
+msgid "comunicação entre programas"
+msgstr "ການສື່ສານລະຫວ່າງໂປຣແກຣມ"
+
+msgid "em uso por {0}"
+msgstr "ກຳລັງໃຊ້ໂດຍ {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "ມາແລ້ວ {0}, ຢູ່ລ້າໆ {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "ໄຟລ໌ທີ່ເປີດຢູ່ {0} ໄຟລ໌"
+
+msgid "O que este computador oferece"
+msgstr "ສິ່ງທີ່ຄອມພິວເຕີນີ້ແບ່ງປັນໃຫ້"
+
+msgid "Quem está ligado aqui"
+msgstr "ໃຜເຊື່ອມຕໍ່ຢູ່ບ່ອນນີ້"
+
+msgid "Arquivos abertos daqui"
+msgstr "ໄຟລ໌ຂອງເຄື່ອງນີ້ທີ່ເປີດຢູ່"
+
+msgid "Unidades de rede"
+msgstr "ໄດຣຟ໌ເຄືອຂ່າຍ"
+
+msgid "Servidores em uso"
+msgstr "ເຊີເວີທີ່ກຳລັງໃຊ້"
+
+msgid "Banda larga (PPPoE)"
+msgstr "ບຣອດແບນ (PPPoE)"
+
+msgid "Conectada há"
+msgstr "ເຊື່ອມຕໍ່ມາແລ້ວ"
+
+msgid "Compressão"
+msgstr "ການບີບອັດ"
+
+msgid "{0} % no envio"
+msgstr "{0} % ຕອນສົ່ງ"
+
+msgid "de todos os usuários"
+msgstr "ສຳລັບຜູ້ໃຊ້ທັງໝົດ"
+
+msgid "só deste usuário"
+msgstr "ສະເພາະຜູ້ໃຊ້ນີ້"
+
+msgid "Conexões guardadas"
+msgstr "ການເຊື່ອມຕໍ່ທີ່ບັນທຶກໄວ້"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPN ທີ່ມີໂປຣແກຣມຂອງຕົນເອງຈະປາກົດເປັນອະແດັບເຕີ"
+
+msgid "Endereço IP repetido na rede"
+msgstr "ທີ່ຢູ່ IP ຊ້ຳກັນໃນເຄືອຂ່າຍ"
+
+msgid "Portas esgotadas"
+msgstr "ພອດໝົດ"
+
+msgid "Nenhuma vez"
+msgstr "ບໍ່ເຄີຍ"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "ບໍ່ໄດ້ທີ່ຢູ່ຈາກ DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "ທີ່ຢູ່ຖືກປະຕິເສດ ຫຼື ເສຍໄປໃນ DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "ຊື່ທີ່ DNS ບໍ່ຕອບ"
+
+msgid "Nome de computador repetido na rede"
+msgstr "ຊື່ຄອມພິວເຕີຊ້ຳກັນໃນເຄືອຂ່າຍ"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi ຫຼຸດ"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "ການເຊື່ອມຕໍ່ Wi-Fi ທີ່ລົ້ມເຫຼວ"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "ລະຫັດຜ່ານ ຫຼື ຄວາມປອດໄພ Wi-Fi ຖືກປະຕິເສດ"
+
+msgid "Redes conectadas"
+msgstr "ເຄືອຂ່າຍທີ່ເຊື່ອມຕໍ່"
+
+msgid "Redes desconectadas"
+msgstr "ເຄືອຂ່າຍທີ່ຕັດການເຊື່ອມຕໍ່"
+
+msgid "Nas últimas 24 horas"
+msgstr "ໃນ 24 ຊົ່ວໂມງຫຼ້າສຸດ"
+
+msgid "Nos últimos 7 dias"
+msgstr "ໃນ 7 ມື້ຫຼ້າສຸດ"
+
+msgid "Nos últimos 30 dias"
+msgstr "ໃນ 30 ມື້ຫຼ້າສຸດ"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "ເວລາທີ່ເຊື່ອມຕໍ່ໃນ 30 ມື້"
+
+msgid "{0}, por dia"
+msgstr "{0}, ຕໍ່ມື້"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, ຕໍ່ໂປຣແກຣມໃນ 30 ມື້"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 ແລະ WPA3, ມີລະຫັດຜ່ານ"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, ມີລະຫັດຜ່ານ"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA ແລະ WPA2, ມີລະຫັດຜ່ານ"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, ມີລະຫັດຜ່ານ"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "ເປີດ, ແຕ່ເຂົ້າລະຫັດ (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "WPA3 ສຳລັບອົງກອນ"
+
+msgid "WPA2 de empresa"
+msgstr "WPA2 ສຳລັບອົງກອນ"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, ຖືກເຈາະໄດ້ໃນບໍ່ເທົ່າໃດນາທີ"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "ບໍ່ມີ: ໃຜກໍເຂົ້າ ແລະ ດັກຟັງໄດ້"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "ຜູ້ຜະລິດຈຸດເຂົ້າເຖິງ"
+
+msgid "Modelo do ponto de acesso"
+msgstr "ຮຸ່ນຂອງຈຸດເຂົ້າເຖິງ"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "ໝາຍເລກຮຸ່ນຂອງຈຸດເຂົ້າເຖິງ"
+
+msgid "Nome do ponto de acesso"
+msgstr "ຊື່ຂອງຈຸດເຂົ້າເຖິງ"
+
+msgid "nome escondido"
+msgstr "ຊື່ເຊື່ອງຢູ່"
+
+msgid "{0} MHz de largura"
+msgstr "ກວ້າງ {0} MHz"
+
+msgid "WEP com chave repartida"
+msgstr "WEP ແບບກະແຈຮ່ວມ"
+
+msgid "WPA de empresa"
+msgstr "WPA ສຳລັບອົງກອນ"
+
+msgid "WPA com senha"
+msgstr "WPA ມີລະຫັດຜ່ານ"
+
+msgid "WPA sem chave"
+msgstr "WPA ບໍ່ມີກະແຈ"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 ມີລະຫັດຜ່ານ"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "WPA3 ສຳລັບອົງກອນ, 192 ບິດ"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 ມີລະຫັດຜ່ານ (SAE)"
+
+msgid "Não está pronta"
+msgstr "ຍັງບໍ່ພ້ອມ"
+
+msgid "Rede entre aparelhos"
+msgstr "ເຄືອຂ່າຍລະຫວ່າງອຸປະກອນ"
+
+msgid "Modo da conexão"
+msgstr "ໂໝດການເຊື່ອມຕໍ່"
+
+msgid "Perfil salvo"
+msgstr "ໂປຣໄຟລ໌ທີ່ບັນທຶກໄວ້"
+
+msgid "Perfil temporário"
+msgstr "ໂປຣໄຟລ໌ຊົ່ວຄາວ"
+
+msgid "Procura sem proteção"
+msgstr "ການຄົ້ນຫາແບບບໍ່ມີການປ້ອງກັນ"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "ຈຸດເຂົ້າເຖິງ (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "ໜຶ່ງໃນຊື່ເພີ່ມເຕີມຂອງອຸປະກອນດຽວກັນ"
+
+msgid "Qualidade do sinal"
+msgstr "ຄຸນນະພາບສັນຍານ"
+
+msgid "Autenticação"
+msgstr "ການພິສູດຕົວຕົນ"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "ດ້ວຍຜູ້ໃຊ້ ແລະ ເຊີເວີ (802.1X)"
+
+msgid "Força do sinal"
+msgstr "ຄວາມແຮງສັນຍານ"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 ແມ່ນດີເລີດ; ຕ່ຳກວ່າ -75 ເລີ່ມມີບັນຫາ"
+
+msgid "{0} MHz no centro"
+msgstr "ສູນກາງທີ່ {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "ເຄືອຂ່າຍອື່ນໃນຊ່ອງສັນຍານດຽວກັນ"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "ແບ່ງເວລາໃຊ້ຄື້ນຮ່ວມກັບເຄືອຂ່າຍນີ້"
+
+msgid "Largura do canal"
+msgstr "ຄວາມກວ້າງຊ່ອງສັນຍານ"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "ສະຕຣີມຂອງຈຸດເຂົ້າເຖິງ"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "ຈຳນວນເສົາອາກາດທີ່ມັນໃຊ້ພ້ອມກັນ"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "ຄວາມໄວສູງສຸດຂອງຈຸດເຂົ້າເຖິງ"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "ຄ່າທີ່ມັນປະກາດ; ອະແດັບເຕີອາດມີເສົາອາກາດໜ້ອຍກວ່າ"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "ອຸປະກອນໃນຈຸດເຂົ້າເຖິງນີ້"
+
+msgid "o que ele anuncia"
+msgstr "ຄ່າທີ່ມັນປະກາດ"
+
+msgid "Ocupação do canal"
+msgstr "ການໃຊ້ຊ່ອງສັນຍານ"
+
+msgid "medida pelo ponto de acesso"
+msgstr "ວັດແທກໂດຍຈຸດເຂົ້າເຖິງ"
+
+msgid "Proteção dos quadros de controle"
+msgstr "ການປ້ອງກັນເຟຣມຄວບຄຸມ"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "ປ້ອງກັນບໍ່ໃຫ້ຄົນນອກຕັດການເຊື່ອມຕໍ່"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "ຕົວຊ່ວຍໃນການປ່ຽນຈຸດເຂົ້າເຖິງ"
+
+msgid "País anunciado"
+msgstr "ປະເທດທີ່ປະກາດ"
+
+msgid "define os canais e a potência permitidos"
+msgstr "ກຳນົດຊ່ອງສັນຍານ ແລະ ກຳລັງສົ່ງທີ່ອະນຸຍາດ"
+
+msgid "Intervalo dos anúncios"
+msgstr "ໄລຍະຫ່າງຂອງການປະກາດ"
+
+msgid "Falhas ao combinar a chave"
+msgstr "ການຕົກລົງກະແຈທີ່ລົ້ມເຫຼວ"
+
+msgid "senha errada ou sinal ruim"
+msgstr "ລະຫັດຜ່ານຜິດ ຫຼື ສັນຍານບໍ່ດີ"
+
+msgid "Quadros enviados"
+msgstr "ເຟຣມທີ່ສົ່ງ"
+
+msgid "Quadros recebidos"
+msgstr "ເຟຣມທີ່ໄດ້ຮັບ"
+
+msgid "Quadros que não se decifraram"
+msgstr "ເຟຣມທີ່ຖອດລະຫັດບໍ່ໄດ້"
+
+msgid "Envios repetidos"
+msgstr "ການສົ່ງຊ້ຳ"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "ອີກຝ່າຍບໍ່ໄດ້ຢືນຢັນໃນຄັ້ງທຳອິດ"
+
+msgid "Envios repetidos várias vezes"
+msgstr "ການສົ່ງຊ້ຳຫຼາຍຄັ້ງ"
+
+msgid "Envios que falharam"
+msgstr "ການສົ່ງທີ່ລົ້ມເຫຼວ"
+
+msgid "nem repetindo"
+msgstr "ເຖິງສົ່ງຊ້ຳກໍບໍ່ໄດ້"
+
+msgid "Confirmações que não chegaram"
+msgstr "ການຢືນຢັນທີ່ບໍ່ມາຮອດ"
+
+msgid "Quadros recebidos em dobro"
+msgstr "ເຟຣມທີ່ໄດ້ຮັບຊ້ຳສອງຄັ້ງ"
+
+msgid "Quadros recebidos com defeito"
+msgstr "ເຟຣມທີ່ໄດ້ຮັບແບບເສຍຫາຍ"
+
+msgid "interferência ou sinal fraco"
+msgstr "ມີການລົບກວນ ຫຼື ສັນຍານອ່ອນ"
+
+msgid "imposta pela empresa"
+msgstr "ບັງຄັບໂດຍບໍລິສັດ"
+
+msgid "Padrões que a placa entende"
+msgstr "ມາດຕະຖານທີ່ອະແດັບເຕີເຂົ້າໃຈ"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "ປຸ່ມ Wi-Fi ແລະ ໂໝດຢູ່ໃນຍົນ"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows ເປັນຜູ້ເລືອກເຄືອຂ່າຍ"
+
+msgid "Procura redes em segundo plano"
+msgstr "ຄົ້ນຫາເຄືອຂ່າຍໃນພື້ນຫຼັງ"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "ອາດເຮັດໃຫ້ເກມ ແລະ ການໂທສະດຸດສັ້ນໆ"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "ຍອມຮັບເຟຣມຄວບຄຸມທີ່ມີການປ້ອງກັນ"
+
+msgid "Qualidade da transmissão"
+msgstr "ຄຸນນະພາບການສົ່ງ"
+
+msgid "Redes por perto"
+msgstr "ເຄືອຂ່າຍໃກ້ຄຽງ"
+
+msgid "Ponto de acesso deste computador"
+msgstr "ຈຸດເຂົ້າເຖິງຂອງຄອມພິວເຕີນີ້"
+
+msgid "Aparelhos ligados a ele"
+msgstr "ອຸປະກອນທີ່ເຊື່ອມຕໍ່ກັບມັນ"
+
+msgid "Endereços"
+msgstr "ທີ່ຢູ່"
+
+msgid "Uso de dados"
+msgstr "ການໃຊ້ຂໍ້ມູນ"
+
+msgid "Itens da conexão"
+msgstr "ລາຍການຂອງການເຊື່ອມຕໍ່"
+
+msgid "Redes salvas"
+msgstr "ເຄືອຂ່າຍທີ່ບັນທຶກໄວ້"
+
+msgid "Redes conhecidas"
+msgstr "ເຄືອຂ່າຍທີ່ຮູ້ຈັກ"
+
+msgid "Nomes guardados (DNS)"
+msgstr "ຊື່ທີ່ບັນທຶກໄວ້ (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "ໄຟລ໌ hosts"
+
+msgid "Ajustes do TCP"
+msgstr "ການຕັ້ງຄ່າ TCP"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "ໄລບຣາຣີເຄືອຂ່າຍ (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "ຄວາມລົ້ມເຫຼວທີ່ບັນທຶກໄວ້"
+
+msgid "Este computador"
+msgstr "ຄອມພິວເຕີນີ້"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "ວັດແທກການຕອບສະໜອງຂອງເຄືອຂ່າຍ ແລະ ເຣົາເຕີ"
+
+msgid "Por cima dela"
+msgstr "ຢູ່ເທິງມັນ"
+
+msgid "interfaces que usam esta"
+msgstr "ອິນເຕີເຟສທີ່ໃຊ້ອັນນີ້"
+
+msgid "Por baixo dela"
+msgstr "ຢູ່ລຸ່ມມັນ"
+
+msgid "interfaces que esta usa"
+msgstr "ອິນເຕີເຟສທີ່ອັນນີ້ໃຊ້"
+
+msgid "{0} no envio"
+msgstr "{0} ຕອນສົ່ງ"
+
+msgid "em teste"
+msgstr "ກຳລັງທົດສອບ"
+
+msgid "dormente, esperando um evento"
+msgstr "ຫຼັບຢູ່, ລໍເຫດການ"
+
+msgid "a interface de baixo está parada"
+msgstr "ອິນເຕີເຟສຂ້າງລຸ່ມຢຸດຢູ່"
+
+msgid "Uso do enlace"
+msgstr "ການໃຊ້ລິ້ງ"
+
+msgid "o sentido que está mais cheio"
+msgstr "ທິດທາງທີ່ໜາແໜ້ນກວ່າ"
+
+msgid "Fila de saída"
+msgstr "ຄິວຂາອອກ"
+
+msgid "esperando a vez de sair"
+msgstr "ລໍຄິວອອກ"
+
+msgid "Última mudança de estado"
+msgstr "ການປ່ຽນສະຖານະຄັ້ງຫຼ້າສຸດ"
+
+msgid "vista por este programa"
+msgstr "ໂປຣແກຣມນີ້ເຫັນ"
+
+msgid "Acompanhada há"
+msgstr "ຕິດຕາມມາແລ້ວ"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "ໂດຍໂປຣແກຣມນີ້; ຄ່າສູງສຸດ ແລະ ຄ່າສະເລ່ຍນັບຈາກນັ້ນ"
+
+msgid "número {0} na lista da IANA"
+msgstr "ໝາຍເລກ {0} ໃນລາຍການ IANA"
+
+msgid "virtual: feita por um programa"
+msgstr "ສະເໝືອນ: ສ້າງໂດຍໂປຣແກຣມ"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "ໝາຍເລກຂອງມັນໃນຄຳສັ່ງ Windows"
+
+msgid "Desde que este programa acompanha"
+msgstr "ຕັ້ງແຕ່ໂປຣແກຣມນີ້ຕິດຕາມ"
+
+msgid "Desde que a interface ligou"
+msgstr "ຕັ້ງແຕ່ອິນເຕີເຟສເປີດ"
+
+msgid "pico de {0}"
+msgstr "ສູງສຸດ {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "ແພັກເກັດສຳລັບເຄື່ອງດຽວ"
+
+msgid "Pacotes para várias"
+msgstr "ແພັກເກັດສຳລັບຫຼາຍເຄື່ອງ"
+
+msgid "difusão e multidifusão"
+msgstr "ບຣອດຄາສ ແລະ ມັນຕິຄາສ"
+
+msgid "Bytes para uma máquina só"
+msgstr "ໄບຕ໌ສຳລັບເຄື່ອງດຽວ"
+
+msgid "Bytes de multidifusão"
+msgstr "ໄບຕ໌ມັນຕິຄາສ"
+
+msgid "Bytes de difusão"
+msgstr "ໄບຕ໌ບຣອດຄາສ"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "ສ້າງໂດຍ Windows ຫຼື ໂປຣແກຣມ, ບໍ່ແມ່ນມາຈາກໂຮງງານ"
+
+msgid "somadas as placas físicas"
+msgstr "ອະແດັບເຕີກາຍະພາບລວມກັນ"
+
+msgid "Nenhum processo"
+msgstr "ບໍ່ມີຂະບວນການ"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "ບໍ່ມີໃຜຮັບສົ່ງຂໍ້ມູນຕັ້ງແຕ່ເປີດການວັດແທກ"
+
+msgid "não medida"
+msgstr "ບໍ່ໄດ້ວັດແທກ"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "ເປີດໃຊ້ໄດ້ໃນຕົວເລືອກ, ແຖບທົ່ວໄປ"
+
+msgid "Respostas da rede e do roteador"
+msgstr "ການຕອບສະໜອງຂອງເຄືອຂ່າຍ ແລະ ເຣົາເຕີ"
+
+msgid "não medidas"
+msgstr "ບໍ່ໄດ້ວັດແທກ"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "ເປີດໃຊ້ໃນເຄື່ອງມືເຄືອຂ່າຍ (ຄລິກຂວາ) ຫຼື ໃນຕົວເລືອກ, ແຖບທົ່ວໄປ"
+
+msgid "Respostas da rede"
+msgstr "ການຕອບສະໜອງຂອງເຄືອຂ່າຍ"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "ເມື່ອເປີດໜ້າເຄືອຂ່າຍ, ຈະສົ່ງແພັກເກັດທົດສອບໄປຫາເຣົາເຕີ ແລະ ເຊີເວີຊື່ທຸກ 5 ວິນາທີ ແລະ ຖາມເຣົາເຕີວ່າຮູ້ຫຍັງກ່ຽວກັບອິນເຕີເນັດ."
+
+msgid "Portas redirecionadas"
+msgstr "ພອດທີ່ຖືກປ່ຽນເສັ້ນທາງ"
+
+msgid "Servidores de DNS por domínio"
+msgstr "ເຊີເວີ DNS ຕາມໂດເມນ"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "ກົດຂອງບໍລິສັດ ຫຼື ຂອງ VPN"
+
+msgid "Rede e Internet"
+msgstr "ເຄືອຂ່າຍ ແລະ ອິນເຕີເນັດ"
+
+msgid "Nomes (DNS)"
+msgstr "ຊື່ (DNS)"
+
+msgid "Respostas"
+msgstr "ການຕອບສະໜອງ"
+
+msgid "Enlace"
+msgstr "ລິ້ງ"
+
+msgid "Rotas"
+msgstr "ເສັ້ນທາງ"
+
+msgid "Vizinhos"
+msgstr "ເພື່ອນບ້ານ"
+
+msgid "Roteador"
+msgstr "ເຣົາເຕີ"
+
+msgid "DNS cifrado (DoH)"
+msgstr "DNS ທີ່ເຂົ້າລະຫັດ (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "ການແບ່ງປັນ"
+
+msgid "VPN e discagem"
+msgstr "VPN ແລະ ໂທເຊື່ອມຕໍ່"
+
+msgid "falta o dispositivo"
+msgstr "ບໍ່ມີອຸປະກອນ"
+
+msgid "Pico"
+msgstr "ສູງສຸດ"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "ຮັບ {0} ແລະ ສົ່ງ {1}"
+
+msgid "reservado"
+msgstr "ສະຫງວນໄວ້"
+
+msgid "Em uso"
+msgstr "ກຳລັງໃຊ້"
+
+msgid "1 dia e {0} h"
+msgstr "1 ມື້ ແລະ {0} ຊມ"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} ມື້ ແລະ {1} ຊມ"
+
+msgid "Prefixo"
+msgstr "ພຣີຟິກ"
+
+msgid "Origem"
+msgstr "ທີ່ມາ"
+
+msgid "Quando o DHCP pede"
+msgstr "ເມື່ອ DHCP ຮ້ອງຂໍ"
+
+msgid "Como o DHCP mandar"
+msgstr "ຕາມທີ່ DHCP ກຳນົດ"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS ຜ່ານ TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "DNS ທີ່ເຂົ້າລະຫັດ (DoH) ທີ່ {0}"
+
+msgid "Servidor DHCP"
+msgstr "ເຊີເວີ DHCP"
+
+msgid "Servidor DHCPv6"
+msgstr "ເຊີເວີ DHCPv6"
+
+msgid "Servidor DNS"
+msgstr "ເຊີເວີ DNS"
+
+msgid "Servidor WINS"
+msgstr "ເຊີເວີ WINS"
+
+msgid "do Windows"
+msgstr "ສ້າງໂດຍ Windows"
+
+msgid "Procurando"
+msgstr "ກຳລັງຄົ້ນຫາ"
+
+msgid "Confirmando"
+msgstr "ກຳລັງຢືນຢັນ"
+
+msgid "A confirmar"
+msgstr "ລໍການຢືນຢັນ"
+
+msgid "Permanente"
+msgstr "ຖາວອນ"
+
+msgid "roteador"
+msgstr "ເຣົາເຕີ"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, ເກົ່າ ແລະ ອ່ອນແອ"
+
+msgid "Exigida"
+msgstr "ບັງຄັບ"
+
+msgid "Aceita"
+msgstr "ຍອມຮັບ"
+
+msgid "canal {0} de {1}"
+msgstr "ຊ່ອງສັນຍານ {0} ຄື້ນ {1}"
+
+msgid "Aberta"
+msgstr "ເປີດ"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "AES 128 ບິດ (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "AES 128 ບິດ (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "AES 256 ບິດ (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "AES 256 ບິດ (GCMP)"
+
+msgid "Desconectando"
+msgstr "ກຳລັງຕັດການເຊື່ອມຕໍ່"
+
+msgid "Associando"
+msgstr "ກຳລັງເຊື່ອມໂຍງ"
+
+msgid "Procurando a rede"
+msgstr "ກຳລັງຄົ້ນຫາເຄືອຂ່າຍ"
+
+msgid "Autenticando"
+msgstr "ກຳລັງພິສູດຕົວຕົນ"
+
+msgid "Perfil"
+msgstr "ໂປຣໄຟລ໌"
+
+msgid "Procura"
+msgstr "ການຄົ້ນຫາ"
+
+msgid "Cifra"
+msgstr "ຊຸດເຂົ້າລະຫັດ"
+
+msgid "Faixa"
+msgstr "ຄື້ນຄວາມຖີ່"
+
+msgid "A placa"
+msgstr "ອະແດັບເຕີ"
+
+msgid "Resposta"
+msgstr "ການຕອບສະໜອງ"
+
+msgid "Perdidas"
+msgstr "ສູນເສຍ"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} ຈາກ {1} ຄຳຂໍ"
+
+msgid "Conectando"
+msgstr "ກຳລັງເຊື່ອມຕໍ່"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "ຮັບ {0} ແລະ ສົ່ງ {1}"
+
+msgid "Aceito"
+msgstr "ຮອງຮັບ"
+
+msgid "Suporte a SR-IOV"
+msgstr "ການຮອງຮັບ SR-IOV"
+
+msgid "Modem a cabo"
+msgstr "ເຄເບິນໂມເດັມ"
+
+msgid "Infravermelho"
+msgstr "ອິນຟຣາເຣດ"
+
+msgid "Pronto"
+msgstr "ພ້ອມ"
+
+msgid "Em roaming"
+msgstr "ກຳລັງໂຣມມິງ"
+
+msgid "Assinante (IMSI)"
+msgstr "ຜູ້ໃຊ້ບໍລິການ (IMSI)"
+
+msgid "Modem e chip"
+msgstr "ໂມເດັມ ແລະ ຊິມ"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "ຊື່ທີ່ TCP/IP ແລະ DNS ໃຊ້"
+
+msgid "completa o nome"
+msgstr "ຕື່ມຊື່ໃຫ້ເຕັມ"
+
+msgid "Nada"
+msgstr "ບໍ່ມີຫຍັງ"
+
+msgid "Particular"
+msgstr "ສ່ວນຕົວ"
+
+msgid "Ilimitada"
+msgstr "ບໍ່ຈຳກັດ"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (ຊື່ແທນ)"
+
+msgid "MX (correio)"
+msgstr "MX (ເມລ)"
+
+msgid "TXT (texto)"
+msgstr "TXT (ຂໍ້ຄວາມ)"
+
+msgid "Restrita"
+msgstr "ຈຳກັດ"
+
+msgid "1 = sim"
+msgstr "1 = ແມ່ນ"
+
+msgid "pasta"
+msgstr "ໂຟນເດີ"
+
+msgid "impressora"
+msgstr "ເຄື່ອງພິມ"
+
+msgid "dispositivo"
+msgstr "ອຸປະກອນ"
+
+msgid "{0} travas"
+msgstr "ລັອກ {0} ອັນ"
+
+msgid "cifrada"
+msgstr "ເຂົ້າລະຫັດ"
+
+msgid "assinada"
+msgstr "ມີລາຍເຊັນ"
+
+msgid "Abrindo"
+msgstr "ກຳລັງເປີດ"
+
+msgid "Identificando-se"
+msgstr "ກຳລັງເຂົ້າສູ່ລະບົບ"
+
+msgid "Identificada"
+msgstr "ເຂົ້າສູ່ລະບົບແລ້ວ"
+
+msgid "{0} quadros"
+msgstr "{0} ເຟຣມ"
+
+msgid "Erros"
+msgstr "ຂໍ້ຜິດພາດ"
+
+msgid "Mensagens"
+msgstr "ຂໍ້ຄວາມ"
+
+msgid "comparar"
+msgstr "ປຽບທຽບ"
+
+msgid "reservar"
+msgstr "ຈອງ"
+
+msgid "guardar a hora"
+msgstr "ເກັບເວລາ"
+
+msgid "nunca"
+msgstr "ບໍ່ເຄີຍ"
+
+msgid "livres: {0}"
+msgstr "ວ່າງ: {0}"
+
+msgid "cotas"
+msgstr "ໂຄຕາ"
+
+msgid "fornecedor"
+msgstr "ຜູ້ໃຫ້ບໍລິການ"
+
+msgid "alerta"
+msgstr "ເຕືອນ"

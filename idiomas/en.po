@@ -9216,3 +9216,1845 @@ msgstr "Heat sink {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Auxiliary input {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Echo requests (ping)"
+
+msgid "Respostas de eco"
+msgstr "Echo replies"
+
+msgid "Destino inalcançável"
+msgstr "Destination unreachable"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Time ran out on the way"
+
+msgid "Avisos de rota melhor"
+msgstr "Better route notices"
+
+msgid "Procura de vizinho"
+msgstr "Neighbor search"
+
+msgid "Resposta de vizinho"
+msgstr "Neighbor reply"
+
+msgid "Anúncios de roteador"
+msgstr "Router announcements"
+
+msgid "Mensagens com erro"
+msgstr "Messages with errors"
+
+msgid "Endereços desta máquina"
+msgstr "Addresses of this machine"
+
+msgid "Rotas conhecidas"
+msgstr "Known routes"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Hops a packet may take (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Seconds waiting for fragments"
+
+msgid "Conexões na tabela"
+msgstr "Connections in the table"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Shortest wait before retrying (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Longest wait before retrying (ms)"
+
+msgid "da própria máquina"
+msgstr "of this very machine"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "automatic: no DHCP server answered"
+
+msgid "privado, só vale na rede local"
+msgstr "private, only valid on the local network"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "from the provider, shared among customers (CGNAT)"
+
+msgid "multidifusão"
+msgstr "multicast"
+
+msgid "público"
+msgstr "public"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "link-local, only valid among neighbors"
+
+msgid "público, por túnel Teredo"
+msgstr "public, through a Teredo tunnel"
+
+msgid "público, por túnel 6to4"
+msgstr "public, through a 6to4 tunnel"
+
+msgid "Fixo, digitado à mão"
+msgstr "Fixed, typed by hand"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Router, with a random ending (temporary, for privacy)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Router (autoconfiguration)"
+
+msgid "Automático (APIPA)"
+msgstr "Automatic (APIPA)"
+
+msgid "Inválido"
+msgstr "Invalid"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Duplicated: another machine uses the same one"
+
+msgid "Em fim de uso"
+msgstr "Being retired"
+
+msgid "sem prazo"
+msgstr "no time limit"
+
+msgid "Máscara"
+msgstr "Mask"
+
+msgid "cabem {0} máquinas"
+msgstr "room for {0} machines"
+
+msgid "Endereço de difusão"
+msgstr "Broadcast address"
+
+msgid "fala com todas de uma vez"
+msgstr "speaks to all of them at once"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "how many bits belong to the network; the rest is the machine"
+
+msgid "Válido por"
+msgstr "Valid for"
+
+msgid "Preferido por"
+msgstr "Preferred for"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "after that, new connections use another one"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "calculated by Windows from the speed"
+
+msgid "fixada à mão"
+msgstr "set by hand"
+
+msgid "Métrica"
+msgstr "Metric"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · with two adapters connected, the lowest one wins"
+
+msgid "Maior pacote (MTU)"
+msgstr "Largest packet (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Forwards packets from other machines"
+
+msgid "funciona como um roteador"
+msgstr "works as a router"
+
+msgid "Rota padrão ignorada"
+msgstr "Default route ignored"
+
+msgid "Procura de roteador"
+msgstr "Router search"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "Addresses from DHCPv6"
+
+msgid "o que o roteador anuncia"
+msgstr "what the router announces"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "Other data from DHCPv6"
+
+msgid "Testes de endereço duplicado"
+msgstr "Duplicate address checks"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "questions asked before using an address"
+
+msgid "Vizinho lembrado por"
+msgstr "Neighbor remembered for"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "after that, the physical address is confirmed again"
+
+msgid "Endereço obtido em"
+msgstr "Address obtained on"
+
+msgid "Renova a partir de"
+msgstr "Renews from"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "asks the same DHCP server"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Looks for another server from"
+
+msgid "Endereço vence em"
+msgstr "Address expires on"
+
+msgid "Fixos, digitados à mão"
+msgstr "Fixed, typed by hand"
+
+msgid "Origem dos servidores"
+msgstr "Where the servers came from"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Registers this machine's name in DNS"
+
+msgid "em redes com domínio"
+msgstr "on networks with a domain"
+
+msgid "Domínio digitado à mão"
+msgstr "Domain typed by hand"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "Domain given by DHCP"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "the old way of finding machines by name"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "with it, the address comes from a server on the network"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 identifier (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "the way out to other networks"
+
+msgid "Sufixo desta conexão"
+msgstr "Suffix of this connection"
+
+msgid "completa os nomes curtos"
+msgstr "completes short names"
+
+msgid "Sufixo de pesquisa"
+msgstr "Search suffix"
+
+msgid "nomes do Windows antigo"
+msgstr "names of old Windows"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 settings"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 settings"
+
+msgid "Grupos de multidifusão"
+msgstr "Multicast groups"
+
+msgid "todas as máquinas da rede"
+msgstr "all machines on the network"
+
+msgid "todos os roteadores"
+msgstr "all routers"
+
+msgid "inscrição nos grupos"
+msgstr "joining groups"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "names on the local network (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "names on the local network (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "device discovery (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "precision clock (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "neighbor search"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "set by hand or by DHCP"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "from a router notice (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "direct, without going through a router"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "default route: everything that has no other"
+
+msgid "uma máquina só"
+msgstr "a single machine"
+
+msgid "rede inteira"
+msgstr "a whole network"
+
+msgid "métrica {0}"
+msgstr "metric {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Remembered, not used recently"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "made-up physical address (privacy or virtual machine)"
+
+msgid "O que este driver não informa"
+msgstr "What this driver does not report"
+
+msgid "Só no envio"
+msgstr "Only when sending"
+
+msgid "Só no recebimento"
+msgstr "Only when receiving"
+
+msgid "No envio e no recebimento"
+msgstr "When sending and receiving"
+
+msgid "desligado nas configurações do driver"
+msgstr "turned off in the driver settings"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "an installed network filter prevents it"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "an old driver in the path prevents it"
+
+msgid "o computador encaminha pacotes"
+msgstr "the computer forwards packets"
+
+msgid "desligado no Windows inteiro"
+msgstr "turned off for all of Windows"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Motherboard support missing (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Its own driver is missing"
+
+msgid "Faltam recursos no barramento"
+msgstr "Not enough bus resources"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Memory protection missing (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Not enough address space"
+
+msgid "O Windows não permite"
+msgstr "Windows does not allow it"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows may turn it off to save power"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Wakes the computer with a special packet"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Wakes the computer with expected packets"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Rests when there is no traffic"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Sleeps without a cable or network"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Answers neighbors while the computer sleeps"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Answers IPv6 neighbors while the computer sleeps"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Changes the Wi-Fi keys while the computer sleeps"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Gathers broadcast packets before notifying"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Work it does for the processor"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 checksum"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "TCP checksum over IPv4"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "TCP checksum over IPv6"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "UDP checksum over IPv4"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "UDP checksum over IPv6"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "Splits large sends over IPv4 (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "Splits large sends over IPv6 (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Splits large sends, version 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "Joins received packets over IPv4 (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "Joins received packets over IPv6 (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Spread across cores (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "receiving is shared among the processor cores"
+
+msgid "Filas de recebimento"
+msgstr "Receive queues"
+
+msgid "Núcleos que pode usar"
+msgstr "Cores it may use"
+
+msgid "Primeiro núcleo"
+msgstr "First core"
+
+msgid "Último núcleo"
+msgstr "Last core"
+
+msgid "Como escolhe os núcleos"
+msgstr "How it chooses the cores"
+
+msgid "O mais próximo"
+msgstr "The closest"
+
+msgid "O mais próximo, fixo"
+msgstr "The closest, fixed"
+
+msgid "Por nó de memória"
+msgstr "By memory node"
+
+msgid "Por nó de memória, fixo"
+msgstr "By memory node, fixed"
+
+msgid "Os menos possíveis"
+msgstr "As few as possible"
+
+msgid "Interrupções próprias"
+msgstr "Own interrupts"
+
+msgid "Máquinas virtuais"
+msgstr "Virtual machines"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Queues per virtual machine (VMQ)"
+
+msgid "Quantas filas"
+msgstr "How many queues"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Accepts any VLAN"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Adapter shared among machines (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Parts it can be split into"
+
+msgid "Partes em uso"
+msgstr "Parts in use"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Direct memory access (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "copies between computers without going through the processor"
+
+msgid "Máximo de conexões"
+msgstr "Maximum connections"
+
+msgid "Linha telefônica"
+msgstr "Telephone line"
+
+msgid "Rede elétrica"
+msgstr "Power line"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Short-range radio (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Network cable (802.3)"
+
+msgid "Meio físico"
+msgstr "Physical medium"
+
+msgid "Versão do NDIS do driver"
+msgstr "NDIS version of the driver"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "the Windows network interface it was written for"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "virtual network inside the same cable"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Both directions at the same time"
+
+msgid "Tem conector"
+msgstr "Has a connector"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Hidden in Network Connections"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Receives all traffic on the cable"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "promiscuous mode: some program is listening to the network"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Made for storage (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Connection to the motherboard"
+
+msgid "A maior conexão que ela aceita"
+msgstr "The fastest connection it accepts"
+
+msgid "Conexão USB"
+msgstr "USB connection"
+
+msgid "o estado de energia do dispositivo"
+msgstr "the power state of the device"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (relying on 4G)"
+
+msgid "Modem desligado"
+msgstr "Modem turned off"
+
+msgid "Sem chip"
+msgstr "No SIM card"
+
+msgid "Chip com defeito"
+msgstr "Faulty SIM card"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM card without an active line"
+
+msgid "pede o PIN do chip"
+msgstr "asks for the SIM card PIN"
+
+msgid "Modem bloqueado"
+msgstr "Modem locked"
+
+msgid "preso a uma operadora"
+msgstr "tied to one carrier"
+
+msgid "Sem perfil no eSIM"
+msgstr "No profile on the eSIM"
+
+msgid "Fora da rede"
+msgstr "Not on the network"
+
+msgid "Na rede da operadora"
+msgstr "On the carrier's network"
+
+msgid "Na rede de uma parceira"
+msgstr "On a partner's network"
+
+msgid "Recusado pela operadora"
+msgstr "Refused by the carrier"
+
+msgid "menos de 0,2 %"
+msgstr "less than 0.2 %"
+
+msgid "mais de 12,8 %"
+msgstr "more than 12.8 %"
+
+msgid "Operadora do chip"
+msgstr "Carrier of the SIM card"
+
+msgid "Operadora em uso"
+msgstr "Carrier in use"
+
+msgid "Tecnologia em uso"
+msgstr "Technology in use"
+
+msgid "Tecnologias da rede"
+msgstr "Network technologies"
+
+msgid "Aviso da operadora"
+msgstr "Carrier message"
+
+msgid "Erro ao entrar na rede"
+msgstr "Error joining the network"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Error joining the data network"
+
+msgid "Erros no sinal"
+msgstr "Signal errors"
+
+msgid "Conexão de dados"
+msgstr "Data connection"
+
+msgid "Rádio no Windows"
+msgstr "Radio in Windows"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "the mobile network button and airplane mode"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Radio on the device switch"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "the switch or key on the notebook"
+
+msgid "Fabricante do modem"
+msgstr "Modem manufacturer"
+
+msgid "Modelo do modem"
+msgstr "Modem model"
+
+msgid "Programa interno do modem"
+msgstr "Modem firmware"
+
+msgid "Tecnologias do modem"
+msgstr "Modem technologies"
+
+msgid "Número do modem (IMEI)"
+msgstr "Modem number (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "identifies the device: do not publish it"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM card number (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "identifies the SIM card: do not publish it"
+
+msgid "identifica a linha: não o publique"
+msgstr "identifies the line: do not publish it"
+
+msgid "Telefone da linha"
+msgstr "Phone number of the line"
+
+msgid "Sem resposta"
+msgstr "No answer"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "never answered: some devices ignore the question"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Fastest and slowest"
+
+msgid "Variação"
+msgstr "Variation"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "what spoils calls and games"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Open port {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Talks to programs (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "turned off on the router, or it has none"
+
+msgid "Número do modelo"
+msgstr "Model number"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "programs on the network can open ports on the router"
+
+msgid "Endereço na Internet"
+msgstr "Address on the Internet"
+
+msgid "Conexão com o provedor"
+msgstr "Connection to the provider"
+
+msgid "Conectado há"
+msgstr "Connected for"
+
+msgid "Tipo do acesso"
+msgstr "Access type"
+
+msgid "Cabo do provedor"
+msgstr "Cable from the provider"
+
+msgid "Velocidade para receber"
+msgstr "Receiving speed"
+
+msgid "a que o roteador informa"
+msgstr "the one the router reports"
+
+msgid "Velocidade para enviar"
+msgstr "Sending speed"
+
+msgid "Recebido pelo roteador"
+msgstr "Received by the router"
+
+msgid "Enviado pelo roteador"
+msgstr "Sent by the router"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "from all devices on the network; many start again from zero every 4 GB"
+
+msgid "Tabela de portas em pé há"
+msgstr "Port table up for"
+
+msgid "Nome na rede"
+msgstr "Name on the network"
+
+msgid "Domínio do DNS"
+msgstr "DNS domain"
+
+msgid "Difusão"
+msgstr "Broadcast"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "Asks the WINS server"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Broadcast, then the WINS server"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS server, then broadcast"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Old-style name search (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Forwards packets between adapters"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "with this on, it works as a router"
+
+msgid "Repassa perguntas do WINS"
+msgstr "Passes on WINS questions"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Name for old Windows (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "up to 15 letters"
+
+msgid "Grupo de trabalho"
+msgstr "Workgroup"
+
+msgid "Domínio do Windows"
+msgstr "Windows domain"
+
+msgid "o computador é administrado por ele"
+msgstr "the computer is managed by it"
+
+msgid "Descrição na rede"
+msgstr "Description on the network"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "what others see next to the name"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Endings tried on short names"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "list set by hand or by the company"
+
+msgid "Rede local, com roteador"
+msgstr "Local network, with a router"
+
+msgid "Só os vizinhos"
+msgstr "Only the neighbors"
+
+msgid "Ligada, sem tráfego"
+msgstr "Connected, no traffic"
+
+msgid "Pública"
+msgstr "Public"
+
+msgid "Do domínio"
+msgstr "Domain"
+
+msgid "Limitada, com franquia"
+msgstr "Limited, with a data allowance"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Limited, paid by use"
+
+msgid "passou da franquia"
+msgstr "over the allowance"
+
+msgid "rede congestionada"
+msgstr "network congested"
+
+msgid "em roaming"
+msgstr "roaming"
+
+msgid "perto do fim da franquia"
+msgstr "near the end of the allowance"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "a sign-in page is holding the connection: open the browser"
+
+msgid "por um proxy"
+msgstr "through a proxy"
+
+msgid "este computador fica escondido dos outros"
+msgstr "this computer stays hidden from the others"
+
+msgid "os outros podem ver este computador"
+msgstr "the others can see this computer"
+
+msgid "Tipo da rede"
+msgstr "Network type"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Windows Firewall on this network"
+
+msgid "Alcance em IPv4"
+msgstr "Reach over IPv4"
+
+msgid "Alcance em IPv6"
+msgstr "Reach over IPv6"
+
+msgid "Sim, sem se identificar"
+msgstr "Yes, without identifying itself"
+
+msgid "Sim, identificado"
+msgstr "Yes, identified"
+
+msgid "Rede de um domínio"
+msgstr "Domain network"
+
+msgid "Conectada desde"
+msgstr "Connected since"
+
+msgid "Conhecida desde"
+msgstr "Known since"
+
+msgid "Franquia de dados"
+msgstr "Data allowance"
+
+msgid "Gasto da franquia"
+msgstr "Allowance used"
+
+msgid "Tamanho da franquia"
+msgstr "Allowance size"
+
+msgid "A franquia recomeça em"
+msgstr "The allowance restarts on"
+
+msgid "pela melhor das conexões"
+msgstr "through the best of the connections"
+
+msgid "conhecida desde {0}"
+msgstr "known since {0}"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "this one has the Internet that the others use"
+
+msgid "esta recebe a Internet de outra"
+msgstr "this one gets the Internet from another"
+
+msgid "Internet repartida com outros"
+msgstr "Internet shared with others"
+
+msgid "Usa um servidor proxy"
+msgstr "Uses a proxy server"
+
+msgid "a escolha de quem usa este computador"
+msgstr "the choice of whoever uses this computer"
+
+msgid "guardado, sem uso"
+msgstr "saved, not in use"
+
+msgid "Endereços que vão direto"
+msgstr "Addresses that go direct"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Configuration script (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Finds the network proxy by itself"
+
+msgid "vale para os serviços do Windows"
+msgstr "applies to Windows services"
+
+msgid "Dos serviços do Windows"
+msgstr "For Windows services"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "points to this machine: in practice, blocked"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (name server)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (zone owner)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (name of an address)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (service)"
+
+msgid "registro do tipo {0}"
+msgstr "record of type {0}"
+
+msgid "Não existe"
+msgstr "Does not exist"
+
+msgid "Sem resposta desse tipo"
+msgstr "No answer of this type"
+
+msgid "vale por mais {0}"
+msgstr "valid for another {0}"
+
+msgid "Nomes guardados"
+msgstr "Saved names"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "the DNS Client service is stopped"
+
+msgid "Nomes fixados"
+msgstr "Fixed names"
+
+msgid "o arquivo só tem comentários"
+msgstr "the file only has comments"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Old Windows names (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Always used when the server supports it"
+
+msgid "servidor que o Windows conhece"
+msgstr "server known to Windows"
+
+msgid "Muito restrita"
+msgstr "Highly restricted"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Receive window that grows"
+
+msgid "A mesma, pela empresa"
+msgstr "The same, set by the company"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Shrinks the window if the network cannot keep up"
+
+msgid "Controle de congestionamento"
+msgstr "Congestion control"
+
+msgid "O padrão do Windows"
+msgstr "The Windows default"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Congestion notification (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Time in each packet"
+
+msgid "Se o outro lado pedir"
+msgstr "If the other side asks"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Packets at the start, without waiting for an answer"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Wait before retrying, at the start"
+
+msgid "Menor espera antes de repetir"
+msgstr "Shortest wait before retrying"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Attempts to open a connection"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Tolerates variable delay without SACK"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Wait before confirming receipt"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Confirms every so many packets"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Restarts slowly after a pause"
+
+msgid "Proteção contra falta de memória"
+msgstr "Protection against low memory"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "First port for connections from here"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "How many ports for connections from here"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Spreads receiving across cores (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Joins received packets (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Lets the adapter do part of the work"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Hands the whole connection to the adapter"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Direct access between different networks"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Seconds until a closed port is freed"
+
+msgid "Última porta para conexões daqui"
+msgstr "Last port for connections from here"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Time until an idle connection is checked"
+
+msgid "em milissegundos"
+msgstr "in milliseconds"
+
+msgid "Repetições antes de desistir"
+msgstr "Retries before giving up"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Finds the largest packet for the path"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Large windows and time in packets"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Selective acknowledgment (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Changed in the registry"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Parts of IPv6 turned off"
+
+msgid "todo ele"
+msgstr "all of it"
+
+msgid "Modelo {0}"
+msgstr "Template {0}"
+
+msgid "fala direto com o Windows"
+msgstr "talks directly to Windows"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "a program in the middle: the traffic of the others goes through it"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS and hosts file"
+
+msgid "Domínio e rede local"
+msgstr "Domain and local network"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Names among neighbors (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Who carries the traffic of programs"
+
+msgid "Quem responde pelos nomes"
+msgstr "Who answers for names"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "folder, hidden: made by Windows or on purpose"
+
+msgid "comunicação entre programas"
+msgstr "communication between programs"
+
+msgid "em uso por {0}"
+msgstr "in use by {0}"
+
+msgid "há {0}, parada há {1}"
+msgstr "for {0}, idle for {1}"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} open files"
+
+msgid "O que este computador oferece"
+msgstr "What this computer offers"
+
+msgid "Quem está ligado aqui"
+msgstr "Who is connected here"
+
+msgid "Arquivos abertos daqui"
+msgstr "Files open from here"
+
+msgid "Unidades de rede"
+msgstr "Network drives"
+
+msgid "Servidores em uso"
+msgstr "Servers in use"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Broadband (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Connected for"
+
+msgid "Compressão"
+msgstr "Compression"
+
+msgid "{0} % no envio"
+msgstr "{0} % when sending"
+
+msgid "de todos os usuários"
+msgstr "for all users"
+
+msgid "só deste usuário"
+msgstr "only for this user"
+
+msgid "Conexões guardadas"
+msgstr "Saved connections"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "VPNs with their own program appear as adapters"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Duplicate IP address on the network"
+
+msgid "Portas esgotadas"
+msgstr "Ports used up"
+
+msgid "Nenhuma vez"
+msgstr "Never"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "No address obtained from DHCP"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "Address refused or lost with DHCP"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "Names with no answer from DNS"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Duplicate computer name on the network"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi drops"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Failed Wi-Fi connections"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi password or security refused"
+
+msgid "Redes conectadas"
+msgstr "Networks connected"
+
+msgid "Redes desconectadas"
+msgstr "Networks disconnected"
+
+msgid "Nas últimas 24 horas"
+msgstr "In the last 24 hours"
+
+msgid "Nos últimos 7 dias"
+msgstr "In the last 7 days"
+
+msgid "Nos últimos 30 dias"
+msgstr "In the last 30 days"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "Time connected in 30 days"
+
+msgid "{0}, por dia"
+msgstr "{0}, per day"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, per program in 30 days"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 and WPA3, with password"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, with password"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA and WPA2, with password"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, with password"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Open, but encrypted (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "Enterprise WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "Enterprise WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, broken in minutes"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "None: anyone can join and listen"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Access point manufacturer"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Access point model"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Access point model number"
+
+msgid "Nome do ponto de acesso"
+msgstr "Access point name"
+
+msgid "nome escondido"
+msgstr "hidden name"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz wide"
+
+msgid "WEP com chave repartida"
+msgstr "WEP with a shared key"
+
+msgid "WPA de empresa"
+msgstr "Enterprise WPA"
+
+msgid "WPA com senha"
+msgstr "WPA with password"
+
+msgid "WPA sem chave"
+msgstr "WPA without a key"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 with password"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "Enterprise WPA3, 192 bits"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 with password (SAE)"
+
+msgid "Não está pronta"
+msgstr "Not ready"
+
+msgid "Rede entre aparelhos"
+msgstr "Network between devices"
+
+msgid "Modo da conexão"
+msgstr "Connection mode"
+
+msgid "Perfil salvo"
+msgstr "Saved profile"
+
+msgid "Perfil temporário"
+msgstr "Temporary profile"
+
+msgid "Procura sem proteção"
+msgstr "Search without protection"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Access point (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "one of the extra names of the same device"
+
+msgid "Qualidade do sinal"
+msgstr "Signal quality"
+
+msgid "Autenticação"
+msgstr "Authentication"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "with user and server (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Signal strength"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 is excellent; below -75 it starts to fail"
+
+msgid "{0} MHz no centro"
+msgstr "{0} MHz at the center"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Other networks on the same channel"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "they share air time with this one"
+
+msgid "Largura do canal"
+msgstr "Channel width"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Access point streams"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "antennas it uses at the same time"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Top speed of the access point"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "the one it announces; the adapter may have fewer antennas"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Devices on this access point"
+
+msgid "o que ele anuncia"
+msgstr "what it announces"
+
+msgid "Ocupação do canal"
+msgstr "Channel occupancy"
+
+msgid "medida pelo ponto de acesso"
+msgstr "measured by the access point"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Protection of control frames"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "keeps outsiders from dropping the connection"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Help for switching access points"
+
+msgid "País anunciado"
+msgstr "Announced country"
+
+msgid "define os canais e a potência permitidos"
+msgstr "sets the channels and power allowed"
+
+msgid "Intervalo dos anúncios"
+msgstr "Announcement interval"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Failures agreeing on the key"
+
+msgid "senha errada ou sinal ruim"
+msgstr "wrong password or poor signal"
+
+msgid "Quadros enviados"
+msgstr "Frames sent"
+
+msgid "Quadros recebidos"
+msgstr "Frames received"
+
+msgid "Quadros que não se decifraram"
+msgstr "Frames that could not be decrypted"
+
+msgid "Envios repetidos"
+msgstr "Repeated sends"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "the other side did not confirm the first time"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Sends repeated several times"
+
+msgid "Envios que falharam"
+msgstr "Sends that failed"
+
+msgid "nem repetindo"
+msgstr "not even by repeating"
+
+msgid "Confirmações que não chegaram"
+msgstr "Confirmations that did not arrive"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Frames received twice"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Frames received damaged"
+
+msgid "interferência ou sinal fraco"
+msgstr "interference or weak signal"
+
+msgid "imposta pela empresa"
+msgstr "imposed by the company"
+
+msgid "Padrões que a placa entende"
+msgstr "Standards the adapter understands"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "the Wi-Fi button and airplane mode"
+
+msgid "O Windows escolhe a rede"
+msgstr "Windows chooses the network"
+
+msgid "Procura redes em segundo plano"
+msgstr "Searches for networks in the background"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "may cause short pauses in games and calls"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Accepts protected control frames"
+
+msgid "Qualidade da transmissão"
+msgstr "Transmission quality"
+
+msgid "Redes por perto"
+msgstr "Nearby networks"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Access point of this computer"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Devices connected to it"
+
+msgid "Endereços"
+msgstr "Addresses"
+
+msgid "Uso de dados"
+msgstr "Data usage"
+
+msgid "Itens da conexão"
+msgstr "Connection items"
+
+msgid "Redes salvas"
+msgstr "Saved networks"
+
+msgid "Redes conhecidas"
+msgstr "Known networks"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Saved names (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts file"
+
+msgid "Ajustes do TCP"
+msgstr "TCP settings"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Network library (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Recorded failures"
+
+msgid "Este computador"
+msgstr "This computer"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Measure the responses of the network and the router"
+
+msgid "Por cima dela"
+msgstr "Above it"
+
+msgid "interfaces que usam esta"
+msgstr "interfaces that use this one"
+
+msgid "Por baixo dela"
+msgstr "Below it"
+
+msgid "interfaces que esta usa"
+msgstr "interfaces this one uses"
+
+msgid "{0} no envio"
+msgstr "{0} when sending"
+
+msgid "em teste"
+msgstr "being tested"
+
+msgid "dormente, esperando um evento"
+msgstr "dormant, waiting for an event"
+
+msgid "a interface de baixo está parada"
+msgstr "the interface below is stopped"
+
+msgid "Uso do enlace"
+msgstr "Link usage"
+
+msgid "o sentido que está mais cheio"
+msgstr "the busier direction"
+
+msgid "Fila de saída"
+msgstr "Output queue"
+
+msgid "esperando a vez de sair"
+msgstr "waiting their turn to leave"
+
+msgid "Última mudança de estado"
+msgstr "Last change of state"
+
+msgid "vista por este programa"
+msgstr "seen by this program"
+
+msgid "Acompanhada há"
+msgstr "Followed for"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "by this program; peaks and averages count from then"
+
+msgid "número {0} na lista da IANA"
+msgstr "number {0} on the IANA list"
+
+msgid "virtual: feita por um programa"
+msgstr "virtual: made by a program"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "its number in Windows commands"
+
+msgid "Desde que este programa acompanha"
+msgstr "Since this program has been following it"
+
+msgid "Desde que a interface ligou"
+msgstr "Since the interface was turned on"
+
+msgid "pico de {0}"
+msgstr "peak of {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Packets for a single machine"
+
+msgid "Pacotes para várias"
+msgstr "Packets for several"
+
+msgid "difusão e multidifusão"
+msgstr "broadcast and multicast"
+
+msgid "Bytes para uma máquina só"
+msgstr "Bytes for a single machine"
+
+msgid "Bytes de multidifusão"
+msgstr "Multicast bytes"
+
+msgid "Bytes de difusão"
+msgstr "Broadcast bytes"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "made up by Windows or by a program, not from the factory"
+
+msgid "somadas as placas físicas"
+msgstr "physical adapters added up"
+
+msgid "Nenhum processo"
+msgstr "No processes"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "nobody has used the network since measuring was turned on"
+
+msgid "não medida"
+msgstr "not measured"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "turn it on in Options, General tab"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Responses of the network and the router"
+
+msgid "não medidas"
+msgstr "not measured"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "turn it on in Network tools (right-click) or in Options, General tab"
+
+msgid "Respostas da rede"
+msgstr "Network responses"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "With the Network page open, sends a test packet to the router and to the name server every 5 seconds and asks the router what it knows about the Internet."
+
+msgid "Portas redirecionadas"
+msgstr "Redirected ports"
+
+msgid "Servidores de DNS por domínio"
+msgstr "DNS servers by domain"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "rule from the company or a VPN"
+
+msgid "Rede e Internet"
+msgstr "Network and Internet"
+
+msgid "Nomes (DNS)"
+msgstr "Names (DNS)"
+
+msgid "Respostas"
+msgstr "Responses"
+
+msgid "Enlace"
+msgstr "Link"
+
+msgid "Rotas"
+msgstr "Routes"
+
+msgid "Vizinhos"
+msgstr "Neighbors"
+
+msgid "Roteador"
+msgstr "Router"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Encrypted DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Shares"
+
+msgid "VPN e discagem"
+msgstr "VPN and dial-up"
+
+msgid "falta o dispositivo"
+msgstr "the device is missing"
+
+msgid "Pico"
+msgstr "Peak"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "received {0} and sent {1}"
+
+msgid "reservado"
+msgstr "reserved"
+
+msgid "Em uso"
+msgstr "In use"
+
+msgid "1 dia e {0} h"
+msgstr "1 day and {0} h"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} days and {1} h"
+
+msgid "Prefixo"
+msgstr "Prefix"
+
+msgid "Origem"
+msgstr "Origin"
+
+msgid "Quando o DHCP pede"
+msgstr "When DHCP asks for it"
+
+msgid "Como o DHCP mandar"
+msgstr "As DHCP says"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "NetBIOS over TCP/IP"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "Encrypted DNS (DoH) at {0}"
+
+msgid "Servidor DHCP"
+msgstr "DHCP server"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 server"
+
+msgid "Servidor DNS"
+msgstr "DNS server"
+
+msgid "Servidor WINS"
+msgstr "WINS server"
+
+msgid "do Windows"
+msgstr "made by Windows"
+
+msgid "Procurando"
+msgstr "Searching"
+
+msgid "Confirmando"
+msgstr "Confirming"
+
+msgid "A confirmar"
+msgstr "To be confirmed"
+
+msgid "Permanente"
+msgstr "Permanent"
+
+msgid "roteador"
+msgstr "router"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, old and weak"
+
+msgid "Exigida"
+msgstr "Required"
+
+msgid "Aceita"
+msgstr "Accepted"
+
+msgid "canal {0} de {1}"
+msgstr "channel {0} on {1}"
+
+msgid "Aberta"
+msgstr "Open"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128-bit AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128-bit AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256-bit AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256-bit AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Disconnecting"
+
+msgid "Associando"
+msgstr "Associating"
+
+msgid "Procurando a rede"
+msgstr "Searching for the network"
+
+msgid "Autenticando"
+msgstr "Authenticating"
+
+msgid "Perfil"
+msgstr "Profile"
+
+msgid "Procura"
+msgstr "Search"
+
+msgid "Cifra"
+msgstr "Cipher"
+
+msgid "Faixa"
+msgstr "Band"
+
+msgid "A placa"
+msgstr "The adapter"
+
+msgid "Resposta"
+msgstr "Response"
+
+msgid "Perdidas"
+msgstr "Lost"
+
+msgid "{0} de {1} perguntas"
+msgstr "{0} of {1} requests"
+
+msgid "Conectando"
+msgstr "Connecting"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} received and {1} sent"
+
+msgid "Aceito"
+msgstr "Accepted"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV support"
+
+msgid "Modem a cabo"
+msgstr "Cable modem"
+
+msgid "Infravermelho"
+msgstr "Infrared"
+
+msgid "Pronto"
+msgstr "Ready"
+
+msgid "Em roaming"
+msgstr "Roaming"
+
+msgid "Assinante (IMSI)"
+msgstr "Subscriber (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Modem and SIM card"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "the one used by TCP/IP and DNS"
+
+msgid "completa o nome"
+msgstr "completes the name"
+
+msgid "Nada"
+msgstr "Nothing"
+
+msgid "Particular"
+msgstr "Private"
+
+msgid "Ilimitada"
+msgstr "Unlimited"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (alias)"
+
+msgid "MX (correio)"
+msgstr "MX (mail)"
+
+msgid "TXT (texto)"
+msgstr "TXT (text)"
+
+msgid "Restrita"
+msgstr "Restricted"
+
+msgid "1 = sim"
+msgstr "1 = yes"
+
+msgid "pasta"
+msgstr "folder"
+
+msgid "impressora"
+msgstr "printer"
+
+msgid "dispositivo"
+msgstr "device"
+
+msgid "{0} travas"
+msgstr "{0} locks"
+
+msgid "cifrada"
+msgstr "encrypted"
+
+msgid "assinada"
+msgstr "signed"
+
+msgid "Abrindo"
+msgstr "Opening"
+
+msgid "Identificando-se"
+msgstr "Signing in"
+
+msgid "Identificada"
+msgstr "Signed in"
+
+msgid "{0} quadros"
+msgstr "{0} frames"
+
+msgid "Erros"
+msgstr "Errors"
+
+msgid "Mensagens"
+msgstr "Messages"
+
+msgid "comparar"
+msgstr "compare"
+
+msgid "reservar"
+msgstr "reserve"
+
+msgid "guardar a hora"
+msgstr "store the time"
+
+msgid "nunca"
+msgstr "never"
+
+msgid "livres: {0}"
+msgstr "free: {0}"
+
+msgid "cotas"
+msgstr "quotas"
+
+msgid "fornecedor"
+msgstr "vendor"
+
+msgid "alerta"
+msgstr "warning"

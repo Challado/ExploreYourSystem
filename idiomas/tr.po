@@ -9216,3 +9216,1845 @@ msgstr "Soğutucu {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Yardımcı giriş {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Yankı istekleri (ping)"
+
+msgid "Respostas de eco"
+msgstr "Yankı yanıtları"
+
+msgid "Destino inalcançável"
+msgstr "Hedefe ulaşılamıyor"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Yolda süre doldu"
+
+msgid "Avisos de rota melhor"
+msgstr "Daha iyi yol bildirimleri"
+
+msgid "Procura de vizinho"
+msgstr "Komşu araması"
+
+msgid "Resposta de vizinho"
+msgstr "Komşu yanıtı"
+
+msgid "Anúncios de roteador"
+msgstr "Yönlendirici duyuruları"
+
+msgid "Mensagens com erro"
+msgstr "Hatalı iletiler"
+
+msgid "Endereços desta máquina"
+msgstr "Bu makinenin adresleri"
+
+msgid "Rotas conhecidas"
+msgstr "Bilinen yollar"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Bir paketin geçebileceği atlama (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Parçaları bekleme süresi (saniye)"
+
+msgid "Conexões na tabela"
+msgstr "Tablodaki bağlantılar"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Yinelemeden önceki en kısa bekleme (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Yinelemeden önceki en uzun bekleme (ms)"
+
+msgid "da própria máquina"
+msgstr "bu makinenin kendisine ait"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "otomatik: hiçbir DHCP sunucusu yanıt vermedi"
+
+msgid "privado, só vale na rede local"
+msgstr "özel, yalnızca yerel ağda geçerli"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "sağlayıcıdan, müşteriler arasında paylaşılıyor (CGNAT)"
+
+msgid "multidifusão"
+msgstr "çok noktaya yayın"
+
+msgid "público"
+msgstr "genel"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "bağlantı yerel, yalnızca komşular arasında geçerli"
+
+msgid "público, por túnel Teredo"
+msgstr "genel, Teredo tüneliyle"
+
+msgid "público, por túnel 6to4"
+msgstr "genel, 6to4 tüneliyle"
+
+msgid "Fixo, digitado à mão"
+msgstr "Sabit, elle yazılmış"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Yönlendirici, rastgele sonlu (gizlilik için geçici)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Yönlendirici (otomatik yapılandırma)"
+
+msgid "Automático (APIPA)"
+msgstr "Otomatik (APIPA)"
+
+msgid "Inválido"
+msgstr "Geçersiz"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Yinelenen: aynısını başka bir makine kullanıyor"
+
+msgid "Em fim de uso"
+msgstr "Kullanımdan kalkıyor"
+
+msgid "sem prazo"
+msgstr "süresiz"
+
+msgid "Máscara"
+msgstr "Maske"
+
+msgid "cabem {0} máquinas"
+msgstr "{0} makine sığar"
+
+msgid "Endereço de difusão"
+msgstr "Yayın adresi"
+
+msgid "fala com todas de uma vez"
+msgstr "hepsine aynı anda seslenir"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "kaç bitin ağa ait olduğu; kalanı makinenindir"
+
+msgid "Válido por"
+msgstr "Geçerlilik süresi"
+
+msgid "Preferido por"
+msgstr "Tercih edilme süresi"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "bundan sonra yeni bağlantılar başka bir adres kullanır"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "Windows tarafından hıza göre hesaplanır"
+
+msgid "fixada à mão"
+msgstr "elle belirlenmiş"
+
+msgid "Métrica"
+msgstr "Metrik"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · iki bağdaştırıcı bağlıyken en düşük olan geçerlidir"
+
+msgid "Maior pacote (MTU)"
+msgstr "En büyük paket (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Başka makinelerin paketlerini iletir"
+
+msgid "funciona como um roteador"
+msgstr "yönlendirici gibi çalışır"
+
+msgid "Rota padrão ignorada"
+msgstr "Varsayılan yol yok sayılıyor"
+
+msgid "Procura de roteador"
+msgstr "Yönlendirici araması"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "DHCPv6 ile adresler"
+
+msgid "o que o roteador anuncia"
+msgstr "yönlendiricinin duyurduğu"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "DHCPv6 ile diğer veriler"
+
+msgid "Testes de endereço duplicado"
+msgstr "Yinelenen adres denetimleri"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "bir adresi kullanmadan önce sorulan sorular"
+
+msgid "Vizinho lembrado por"
+msgstr "Komşuyu hatırlama süresi"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "bundan sonra fiziksel adres yeniden doğrulanır"
+
+msgid "Endereço obtido em"
+msgstr "Adresin alındığı tarih"
+
+msgid "Renova a partir de"
+msgstr "Yenilemeye başlama tarihi"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "aynı DHCP sunucusundan ister"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Başka sunucu aramaya başlama tarihi"
+
+msgid "Endereço vence em"
+msgstr "Adresin bitiş tarihi"
+
+msgid "Fixos, digitados à mão"
+msgstr "Sabit, elle yazılmış"
+
+msgid "Origem dos servidores"
+msgstr "Sunucuların kaynağı"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Bu makinenin adını DNS'e kaydeder"
+
+msgid "em redes com domínio"
+msgstr "etki alanı olan ağlarda"
+
+msgid "Domínio digitado à mão"
+msgstr "Elle yazılan etki alanı"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP'nin verdiği etki alanı"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "makineleri adıyla bulmanın eski yolu"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "bununla adres ağdaki bir sunucudan gelir"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 tanımlayıcısı (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "diğer ağlara çıkış yolu"
+
+msgid "Sufixo desta conexão"
+msgstr "Bu bağlantının soneki"
+
+msgid "completa os nomes curtos"
+msgstr "kısa adları tamamlar"
+
+msgid "Sufixo de pesquisa"
+msgstr "Arama soneki"
+
+msgid "nomes do Windows antigo"
+msgstr "eski Windows adları"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 ayarları"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 ayarları"
+
+msgid "Grupos de multidifusão"
+msgstr "Çok noktaya yayın grupları"
+
+msgid "todas as máquinas da rede"
+msgstr "ağdaki tüm makineler"
+
+msgid "todos os roteadores"
+msgstr "tüm yönlendiriciler"
+
+msgid "inscrição nos grupos"
+msgstr "gruplara katılım"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "yerel ağdaki adlar (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "yerel ağdaki adlar (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "aygıt bulma (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "hassas saat (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "komşu araması"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "elle veya DHCP ile belirlenmiş"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "yönlendirici bildirimiyle (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "doğrudan, yönlendiriciden geçmeden"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "varsayılan yol: başka yolu olmayan her şey"
+
+msgid "uma máquina só"
+msgstr "tek bir makine"
+
+msgid "rede inteira"
+msgstr "bütün bir ağ"
+
+msgid "métrica {0}"
+msgstr "metrik {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Hatırlanıyor, yakın zamanda kullanılmadı"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "uydurma fiziksel adres (gizlilik veya sanal makine)"
+
+msgid "O que este driver não informa"
+msgstr "Bu sürücünün bildirmedikleri"
+
+msgid "Só no envio"
+msgstr "Yalnızca gönderirken"
+
+msgid "Só no recebimento"
+msgstr "Yalnızca alırken"
+
+msgid "No envio e no recebimento"
+msgstr "Gönderirken ve alırken"
+
+msgid "desligado nas configurações do driver"
+msgstr "sürücü ayarlarında kapatılmış"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "yüklü bir ağ filtresi izin vermiyor"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "yol üzerindeki eski bir sürücü izin vermiyor"
+
+msgid "o computador encaminha pacotes"
+msgstr "bilgisayar paket iletiyor"
+
+msgid "desligado no Windows inteiro"
+msgstr "Windows'un tamamında kapatılmış"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Anakart desteği yok (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Kendi sürücüsü eksik"
+
+msgid "Faltam recursos no barramento"
+msgstr "Veri yolunda yeterli kaynak yok"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Bellek koruması yok (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Yeterli adres alanı yok"
+
+msgid "O Windows não permite"
+msgstr "Windows izin vermiyor"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Windows güç tasarrufu için kapatabilir"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Bilgisayarı özel bir paketle uyandırır"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Bilgisayarı beklenen paketlerle uyandırır"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Trafik yokken dinlenir"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Kablo veya ağ yokken uyur"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Bilgisayar uyurken komşulara yanıt verir"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Bilgisayar uyurken IPv6 komşularına yanıt verir"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Bilgisayar uyurken Wi-Fi anahtarlarını değiştirir"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Haber vermeden önce yayın paketlerini toplar"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "İşlemci yerine yaptığı işler"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4 sağlama toplamı"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4 üzerinde TCP sağlama toplamı"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6 üzerinde TCP sağlama toplamı"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4 üzerinde UDP sağlama toplamı"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6 üzerinde UDP sağlama toplamı"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "IPv4'te büyük gönderimleri böler (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "IPv6'da büyük gönderimleri böler (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Büyük gönderimleri böler, sürüm 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "IPv4'te alınan paketleri birleştirir (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "IPv6'da alınan paketleri birleştirir (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Çekirdekler arasında dağıtım (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "alım, işlemci çekirdekleri arasında paylaştırılır"
+
+msgid "Filas de recebimento"
+msgstr "Alma kuyrukları"
+
+msgid "Núcleos que pode usar"
+msgstr "Kullanabileceği çekirdekler"
+
+msgid "Primeiro núcleo"
+msgstr "İlk çekirdek"
+
+msgid "Último núcleo"
+msgstr "Son çekirdek"
+
+msgid "Como escolhe os núcleos"
+msgstr "Çekirdekleri seçme yöntemi"
+
+msgid "O mais próximo"
+msgstr "En yakın"
+
+msgid "O mais próximo, fixo"
+msgstr "En yakın, sabit"
+
+msgid "Por nó de memória"
+msgstr "Bellek düğümüne göre"
+
+msgid "Por nó de memória, fixo"
+msgstr "Bellek düğümüne göre, sabit"
+
+msgid "Os menos possíveis"
+msgstr "Olabildiğince az"
+
+msgid "Interrupções próprias"
+msgstr "Kendi kesmeleri"
+
+msgid "Máquinas virtuais"
+msgstr "Sanal makineler"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Sanal makine başına kuyruk (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Kuyruk sayısı"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Her VLAN'ı kabul eder"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Makineler arasında paylaşılan bağdaştırıcı (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Bölünebileceği parça sayısı"
+
+msgid "Partes em uso"
+msgstr "Kullanımdaki parçalar"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Doğrudan bellek erişimi (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "işlemciden geçmeden bilgisayarlar arasında kopyalar"
+
+msgid "Máximo de conexões"
+msgstr "En fazla bağlantı"
+
+msgid "Linha telefônica"
+msgstr "Telefon hattı"
+
+msgid "Rede elétrica"
+msgstr "Elektrik hattı"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Kısa mesafeli radyo (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Ağ kablosu (802.3)"
+
+msgid "Meio físico"
+msgstr "Fiziksel ortam"
+
+msgid "Versão do NDIS do driver"
+msgstr "Sürücünün NDIS sürümü"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "sürücünün yazıldığı Windows ağ arabirimi"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "aynı kablo içinde sanal ağ"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "İki yön aynı anda"
+
+msgid "Tem conector"
+msgstr "Bağlantı noktası var"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Ağ Bağlantıları'nda gizli"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Kablodaki tüm trafiği alır"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "karışık kip: bir program ağı dinliyor"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Depolama için yapılmış (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Anakartla bağlantı"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Kabul ettiği en hızlı bağlantı"
+
+msgid "Conexão USB"
+msgstr "USB bağlantısı"
+
+msgid "o estado de energia do dispositivo"
+msgstr "aygıtın güç durumu"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G'ye dayalı)"
+
+msgid "Modem desligado"
+msgstr "Modem kapalı"
+
+msgid "Sem chip"
+msgstr "SIM kart yok"
+
+msgid "Chip com defeito"
+msgstr "Arızalı SIM kart"
+
+msgid "Chip sem linha ativada"
+msgstr "Etkin hattı olmayan SIM kart"
+
+msgid "pede o PIN do chip"
+msgstr "SIM kartın PIN'ini ister"
+
+msgid "Modem bloqueado"
+msgstr "Modem kilitli"
+
+msgid "preso a uma operadora"
+msgstr "tek bir operatöre bağlı"
+
+msgid "Sem perfil no eSIM"
+msgstr "eSIM'de profil yok"
+
+msgid "Fora da rede"
+msgstr "Ağda değil"
+
+msgid "Na rede da operadora"
+msgstr "Operatörün ağında"
+
+msgid "Na rede de uma parceira"
+msgstr "Bir iş ortağının ağında"
+
+msgid "Recusado pela operadora"
+msgstr "Operatör reddetti"
+
+msgid "menos de 0,2 %"
+msgstr "%0,2'den az"
+
+msgid "mais de 12,8 %"
+msgstr "%12,8'den fazla"
+
+msgid "Operadora do chip"
+msgstr "SIM kartın operatörü"
+
+msgid "Operadora em uso"
+msgstr "Kullanılan operatör"
+
+msgid "Tecnologia em uso"
+msgstr "Kullanılan teknoloji"
+
+msgid "Tecnologias da rede"
+msgstr "Ağın teknolojileri"
+
+msgid "Aviso da operadora"
+msgstr "Operatör iletisi"
+
+msgid "Erro ao entrar na rede"
+msgstr "Ağa katılma hatası"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Veri ağına katılma hatası"
+
+msgid "Erros no sinal"
+msgstr "Sinyal hataları"
+
+msgid "Conexão de dados"
+msgstr "Veri bağlantısı"
+
+msgid "Rádio no Windows"
+msgstr "Windows'taki radyo"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "hücresel ağ düğmesi ve uçak modu"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Aygıt anahtarındaki radyo"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "dizüstü bilgisayarın anahtarı veya tuşu"
+
+msgid "Fabricante do modem"
+msgstr "Modem üreticisi"
+
+msgid "Modelo do modem"
+msgstr "Modem modeli"
+
+msgid "Programa interno do modem"
+msgstr "Modem donanım yazılımı"
+
+msgid "Tecnologias do modem"
+msgstr "Modemin teknolojileri"
+
+msgid "Número do modem (IMEI)"
+msgstr "Modem numarası (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "aygıtı tanımlar: paylaşmayın"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM kart numarası (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "SIM kartı tanımlar: paylaşmayın"
+
+msgid "identifica a linha: não o publique"
+msgstr "hattı tanımlar: paylaşmayın"
+
+msgid "Telefone da linha"
+msgstr "Hattın telefon numarası"
+
+msgid "Sem resposta"
+msgstr "Yanıt yok"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "hiç yanıt vermedi: bazı aygıtlar soruyu yok sayar"
+
+msgid "Mais rápida e mais lenta"
+msgstr "En hızlı ve en yavaş"
+
+msgid "Variação"
+msgstr "Değişkenlik"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "görüşmeleri ve oyunları bozan şey"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Açık bağlantı noktası {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Programlarla konuşur (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "yönlendiricide kapalı veya onda yok"
+
+msgid "Número do modelo"
+msgstr "Model numarası"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "ağdaki programlar yönlendiricide bağlantı noktası açabilir"
+
+msgid "Endereço na Internet"
+msgstr "İnternetteki adres"
+
+msgid "Conexão com o provedor"
+msgstr "Sağlayıcıyla bağlantı"
+
+msgid "Conectado há"
+msgstr "Bağlı kalma süresi"
+
+msgid "Tipo do acesso"
+msgstr "Erişim türü"
+
+msgid "Cabo do provedor"
+msgstr "Sağlayıcının kablosu"
+
+msgid "Velocidade para receber"
+msgstr "Alma hızı"
+
+msgid "a que o roteador informa"
+msgstr "yönlendiricinin bildirdiği"
+
+msgid "Velocidade para enviar"
+msgstr "Gönderme hızı"
+
+msgid "Recebido pelo roteador"
+msgstr "Yönlendiricinin aldığı"
+
+msgid "Enviado pelo roteador"
+msgstr "Yönlendiricinin gönderdiği"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "ağdaki tüm aygıtlardan; çoğu her 4 GB'de sıfırdan başlar"
+
+msgid "Tabela de portas em pé há"
+msgstr "Bağlantı noktası tablosunun açık kalma süresi"
+
+msgid "Nome na rede"
+msgstr "Ağdaki ad"
+
+msgid "Domínio do DNS"
+msgstr "DNS etki alanı"
+
+msgid "Difusão"
+msgstr "Yayın"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "WINS sunucusuna sorar"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Yayın, ardından WINS sunucusu"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS sunucusu, ardından yayın"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Eski tarz ad araması (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Bağdaştırıcılar arasında paket iletir"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "bu açıkken yönlendirici gibi çalışır"
+
+msgid "Repassa perguntas do WINS"
+msgstr "WINS sorularını aktarır"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Eski Windows için ad (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "en çok 15 harf"
+
+msgid "Grupo de trabalho"
+msgstr "Çalışma grubu"
+
+msgid "Domínio do Windows"
+msgstr "Windows etki alanı"
+
+msgid "o computador é administrado por ele"
+msgstr "bilgisayar bu etki alanı tarafından yönetiliyor"
+
+msgid "Descrição na rede"
+msgstr "Ağdaki açıklama"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "başkalarının adın yanında gördüğü"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Kısa adlarda denenen sonlar"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "elle veya şirket tarafından belirlenen liste"
+
+msgid "Rede local, com roteador"
+msgstr "Yerel ağ, yönlendiricili"
+
+msgid "Só os vizinhos"
+msgstr "Yalnızca komşular"
+
+msgid "Ligada, sem tráfego"
+msgstr "Bağlı, trafik yok"
+
+msgid "Pública"
+msgstr "Ortak"
+
+msgid "Do domínio"
+msgstr "Etki alanı"
+
+msgid "Limitada, com franquia"
+msgstr "Sınırlı, veri kotalı"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Sınırlı, kullandıkça öde"
+
+msgid "passou da franquia"
+msgstr "kota aşıldı"
+
+msgid "rede congestionada"
+msgstr "ağ tıkanık"
+
+msgid "em roaming"
+msgstr "dolaşımda"
+
+msgid "perto do fim da franquia"
+msgstr "kotanın sonuna yakın"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "bir oturum açma sayfası bağlantıyı tutuyor: tarayıcıyı açın"
+
+msgid "por um proxy"
+msgstr "bir ara sunucu üzerinden"
+
+msgid "este computador fica escondido dos outros"
+msgstr "bu bilgisayar diğerlerinden gizli kalır"
+
+msgid "os outros podem ver este computador"
+msgstr "diğerleri bu bilgisayarı görebilir"
+
+msgid "Tipo da rede"
+msgstr "Ağ türü"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Bu ağda Windows Güvenlik Duvarı"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 erişimi"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 erişimi"
+
+msgid "Sim, sem se identificar"
+msgstr "Evet, kimlik bildirmeden"
+
+msgid "Sim, identificado"
+msgstr "Evet, kimliği belli"
+
+msgid "Rede de um domínio"
+msgstr "Etki alanı ağı"
+
+msgid "Conectada desde"
+msgstr "Bağlandığı tarih"
+
+msgid "Conhecida desde"
+msgstr "İlk görüldüğü tarih"
+
+msgid "Franquia de dados"
+msgstr "Veri kotası"
+
+msgid "Gasto da franquia"
+msgstr "Kullanılan kota"
+
+msgid "Tamanho da franquia"
+msgstr "Kotanın boyutu"
+
+msgid "A franquia recomeça em"
+msgstr "Kotanın yenilendiği tarih"
+
+msgid "pela melhor das conexões"
+msgstr "bağlantıların en iyisi üzerinden"
+
+msgid "conhecida desde {0}"
+msgstr "{0} tarihinden beri biliniyor"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "diğerlerinin kullandığı İnternet bunda"
+
+msgid "esta recebe a Internet de outra"
+msgstr "bu, İnternet'i bir başkasından alıyor"
+
+msgid "Internet repartida com outros"
+msgstr "Başkalarıyla paylaşılan İnternet"
+
+msgid "Usa um servidor proxy"
+msgstr "Ara sunucu kullanır"
+
+msgid "a escolha de quem usa este computador"
+msgstr "bu bilgisayarı kullanan kişinin seçimi"
+
+msgid "guardado, sem uso"
+msgstr "kayıtlı, kullanılmıyor"
+
+msgid "Endereços que vão direto"
+msgstr "Doğrudan giden adresler"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Yapılandırma betiği (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Ağın ara sunucusunu kendisi bulur"
+
+msgid "vale para os serviços do Windows"
+msgstr "Windows hizmetleri için geçerlidir"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows hizmetleri için"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "bu makineyi gösteriyor: fiilen engellenmiş"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (ad sunucusu)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (bölgenin sahibi)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (bir adresin adı)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (hizmet)"
+
+msgid "registro do tipo {0}"
+msgstr "{0} türünde kayıt"
+
+msgid "Não existe"
+msgstr "Yok"
+
+msgid "Sem resposta desse tipo"
+msgstr "Bu türde yanıt yok"
+
+msgid "vale por mais {0}"
+msgstr "{0} daha geçerli"
+
+msgid "Nomes guardados"
+msgstr "Kayıtlı adlar"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS İstemcisi hizmeti durdurulmuş"
+
+msgid "Nomes fixados"
+msgstr "Sabitlenmiş adlar"
+
+msgid "o arquivo só tem comentários"
+msgstr "dosyada yalnızca açıklamalar var"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Eski Windows adları (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Sunucu desteklediğinde her zaman kullanılır"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows'un tanıdığı sunucu"
+
+msgid "Muito restrita"
+msgstr "Çok kısıtlı"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Büyüyen alma penceresi"
+
+msgid "A mesma, pela empresa"
+msgstr "Aynısı, şirket tarafından"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Ağ yetişemezse pencereyi küçültür"
+
+msgid "Controle de congestionamento"
+msgstr "Tıkanıklık denetimi"
+
+msgid "O padrão do Windows"
+msgstr "Windows varsayılanı"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Tıkanıklık bildirimi (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Her pakette saat"
+
+msgid "Se o outro lado pedir"
+msgstr "Karşı taraf isterse"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Başta yanıt beklemeden gönderilen paketler"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Başta, yinelemeden önceki bekleme"
+
+msgid "Menor espera antes de repetir"
+msgstr "Yinelemeden önceki en kısa bekleme"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Bağlantı açma denemeleri"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "SACK olmadan değişken gecikmeye dayanır"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Alındıyı onaylamadan önceki bekleme"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Kaç pakette bir onaylar"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Duraklamadan sonra yavaş başlar"
+
+msgid "Proteção contra falta de memória"
+msgstr "Bellek yetersizliğine karşı koruma"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Buradan bağlantılar için ilk bağlantı noktası"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Buradan bağlantılar için bağlantı noktası sayısı"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Alımı çekirdeklere dağıtır (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Alınan paketleri birleştirir (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "İşin bir kısmını bağdaştırıcıya bırakır"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Bağlantının tamamını bağdaştırıcıya verir"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Farklı ağlar arasında doğrudan erişim"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Kapanan bağlantı noktası boşalana dek saniye"
+
+msgid "Última porta para conexões daqui"
+msgstr "Buradan bağlantılar için son bağlantı noktası"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Boştaki bağlantı denetlenene dek süre"
+
+msgid "em milissegundos"
+msgstr "milisaniye cinsinden"
+
+msgid "Repetições antes de desistir"
+msgstr "Vazgeçmeden önceki yinelemeler"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Yoldaki en büyük paketi bulur"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Büyük pencereler ve paketlerde saat"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Seçmeli onay (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Kayıt defterinde değiştirilmiş"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "IPv6'nın kapatılmış bölümleri"
+
+msgid "todo ele"
+msgstr "tamamı"
+
+msgid "Modelo {0}"
+msgstr "{0} şablonu"
+
+msgid "fala direto com o Windows"
+msgstr "Windows ile doğrudan konuşur"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "aradaki bir program: diğerlerinin trafiği ondan geçer"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS ve hosts dosyası"
+
+msgid "Domínio e rede local"
+msgstr "Etki alanı ve yerel ağ"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Komşular arasında adlar (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Programların trafiğini kim taşıyor"
+
+msgid "Quem responde pelos nomes"
+msgstr "Adlara kim yanıt veriyor"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "klasör, gizli: Windows tarafından veya bilerek yapılmış"
+
+msgid "comunicação entre programas"
+msgstr "programlar arası iletişim"
+
+msgid "em uso por {0}"
+msgstr "{0} tarafından kullanılıyor"
+
+msgid "há {0}, parada há {1}"
+msgstr "{0} süredir, {1} süredir boşta"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} açık dosya"
+
+msgid "O que este computador oferece"
+msgstr "Bu bilgisayarın sundukları"
+
+msgid "Quem está ligado aqui"
+msgstr "Buraya kimler bağlı"
+
+msgid "Arquivos abertos daqui"
+msgstr "Buradan açılan dosyalar"
+
+msgid "Unidades de rede"
+msgstr "Ağ sürücüleri"
+
+msgid "Servidores em uso"
+msgstr "Kullanılan sunucular"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Geniş bant (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Bağlı kalma süresi"
+
+msgid "Compressão"
+msgstr "Sıkıştırma"
+
+msgid "{0} % no envio"
+msgstr "gönderirken %{0}"
+
+msgid "de todos os usuários"
+msgstr "tüm kullanıcılar için"
+
+msgid "só deste usuário"
+msgstr "yalnızca bu kullanıcı için"
+
+msgid "Conexões guardadas"
+msgstr "Kayıtlı bağlantılar"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "kendi programı olan VPN'ler bağdaştırıcı olarak görünür"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Ağda yinelenen IP adresi"
+
+msgid "Portas esgotadas"
+msgstr "Bağlantı noktaları tükendi"
+
+msgid "Nenhuma vez"
+msgstr "Hiçbir zaman"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP'den alınamayan adres"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP'de reddedilen veya kaybedilen adres"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS'ten yanıt alınamayan adlar"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Ağda yinelenen bilgisayar adı"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi kopmaları"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Başarısız Wi-Fi bağlantıları"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Reddedilen Wi-Fi parolası veya güvenliği"
+
+msgid "Redes conectadas"
+msgstr "Bağlanan ağlar"
+
+msgid "Redes desconectadas"
+msgstr "Bağlantısı kesilen ağlar"
+
+msgid "Nas últimas 24 horas"
+msgstr "Son 24 saatte"
+
+msgid "Nos últimos 7 dias"
+msgstr "Son 7 günde"
+
+msgid "Nos últimos 30 dias"
+msgstr "Son 30 günde"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "30 günde bağlı kalınan süre"
+
+msgid "{0}, por dia"
+msgstr "{0}, gün başına"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, 30 günde program başına"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 ve WPA3, parolalı"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, parolalı"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA ve WPA2, parolalı"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, parolalı"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Açık ama şifreli (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "Kurumsal WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "Kurumsal WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, dakikalar içinde kırılır"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Yok: herkes girip dinleyebilir"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Erişim noktasının üreticisi"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Erişim noktasının modeli"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Erişim noktasının model numarası"
+
+msgid "Nome do ponto de acesso"
+msgstr "Erişim noktasının adı"
+
+msgid "nome escondido"
+msgstr "gizli ad"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz genişlik"
+
+msgid "WEP com chave repartida"
+msgstr "Paylaşılan anahtarlı WEP"
+
+msgid "WPA de empresa"
+msgstr "Kurumsal WPA"
+
+msgid "WPA com senha"
+msgstr "Parolalı WPA"
+
+msgid "WPA sem chave"
+msgstr "Anahtarsız WPA"
+
+msgid "WPA2 com senha"
+msgstr "Parolalı WPA2"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "Kurumsal WPA3, 192 bit"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "Parolalı WPA3 (SAE)"
+
+msgid "Não está pronta"
+msgstr "Hazır değil"
+
+msgid "Rede entre aparelhos"
+msgstr "Aygıtlar arası ağ"
+
+msgid "Modo da conexão"
+msgstr "Bağlantı kipi"
+
+msgid "Perfil salvo"
+msgstr "Kayıtlı profil"
+
+msgid "Perfil temporário"
+msgstr "Geçici profil"
+
+msgid "Procura sem proteção"
+msgstr "Korumasız arama"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Erişim noktası (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "aynı aygıtın ek adlarından biri"
+
+msgid "Qualidade do sinal"
+msgstr "Sinyal kalitesi"
+
+msgid "Autenticação"
+msgstr "Kimlik doğrulama"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "kullanıcı ve sunucuyla (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Sinyal gücü"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 çok iyi; -75'in altında aksamaya başlar"
+
+msgid "{0} MHz no centro"
+msgstr "merkezde {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Aynı kanaldaki diğer ağlar"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "yayın süresini bununla paylaşırlar"
+
+msgid "Largura do canal"
+msgstr "Kanal genişliği"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Erişim noktasının akışları"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "aynı anda kullandığı antenler"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Erişim noktasının en yüksek hızı"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "kendi duyurduğu; bağdaştırıcının anteni daha az olabilir"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Bu erişim noktasındaki aygıtlar"
+
+msgid "o que ele anuncia"
+msgstr "kendi duyurduğu"
+
+msgid "Ocupação do canal"
+msgstr "Kanal doluluğu"
+
+msgid "medida pelo ponto de acesso"
+msgstr "erişim noktası tarafından ölçülmüş"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Denetim çerçevelerinin koruması"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "bağlantının dışarıdan düşürülmesini önler"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Erişim noktası değiştirme yardımları"
+
+msgid "País anunciado"
+msgstr "Duyurulan ülke"
+
+msgid "define os canais e a potência permitidos"
+msgstr "izin verilen kanalları ve gücü belirler"
+
+msgid "Intervalo dos anúncios"
+msgstr "Duyuru aralığı"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Anahtar anlaşması hataları"
+
+msgid "senha errada ou sinal ruim"
+msgstr "yanlış parola veya kötü sinyal"
+
+msgid "Quadros enviados"
+msgstr "Gönderilen çerçeveler"
+
+msgid "Quadros recebidos"
+msgstr "Alınan çerçeveler"
+
+msgid "Quadros que não se decifraram"
+msgstr "Şifresi çözülemeyen çerçeveler"
+
+msgid "Envios repetidos"
+msgstr "Yinelenen gönderimler"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "karşı taraf ilk seferde onaylamadı"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Birkaç kez yinelenen gönderimler"
+
+msgid "Envios que falharam"
+msgstr "Başarısız gönderimler"
+
+msgid "nem repetindo"
+msgstr "yinelemeyle bile olmadı"
+
+msgid "Confirmações que não chegaram"
+msgstr "Gelmeyen onaylar"
+
+msgid "Quadros recebidos em dobro"
+msgstr "İki kez alınan çerçeveler"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Bozuk alınan çerçeveler"
+
+msgid "interferência ou sinal fraco"
+msgstr "parazit veya zayıf sinyal"
+
+msgid "imposta pela empresa"
+msgstr "şirketin zorunlu kıldığı"
+
+msgid "Padrões que a placa entende"
+msgstr "Bağdaştırıcının anladığı standartlar"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi düğmesi ve uçak modu"
+
+msgid "O Windows escolhe a rede"
+msgstr "Ağı Windows seçer"
+
+msgid "Procura redes em segundo plano"
+msgstr "Arka planda ağ arar"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "oyunlarda ve görüşmelerde kısa duraklamalar yapabilir"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Korumalı denetim çerçevelerini kabul eder"
+
+msgid "Qualidade da transmissão"
+msgstr "İletim kalitesi"
+
+msgid "Redes por perto"
+msgstr "Yakındaki ağlar"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Bu bilgisayarın erişim noktası"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Ona bağlı aygıtlar"
+
+msgid "Endereços"
+msgstr "Adresler"
+
+msgid "Uso de dados"
+msgstr "Veri kullanımı"
+
+msgid "Itens da conexão"
+msgstr "Bağlantının öğeleri"
+
+msgid "Redes salvas"
+msgstr "Kayıtlı ağlar"
+
+msgid "Redes conhecidas"
+msgstr "Bilinen ağlar"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Kayıtlı adlar (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts dosyası"
+
+msgid "Ajustes do TCP"
+msgstr "TCP ayarları"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Ağ kitaplığı (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Kaydedilen hatalar"
+
+msgid "Este computador"
+msgstr "Bu bilgisayar"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Ağın ve yönlendiricinin yanıtlarını ölç"
+
+msgid "Por cima dela"
+msgstr "Üstünde"
+
+msgid "interfaces que usam esta"
+msgstr "bunu kullanan arabirimler"
+
+msgid "Por baixo dela"
+msgstr "Altında"
+
+msgid "interfaces que esta usa"
+msgstr "bunun kullandığı arabirimler"
+
+msgid "{0} no envio"
+msgstr "gönderirken {0}"
+
+msgid "em teste"
+msgstr "sınanıyor"
+
+msgid "dormente, esperando um evento"
+msgstr "uykuda, bir olay bekliyor"
+
+msgid "a interface de baixo está parada"
+msgstr "alttaki arabirim durmuş"
+
+msgid "Uso do enlace"
+msgstr "Bağlantı kullanımı"
+
+msgid "o sentido que está mais cheio"
+msgstr "daha dolu olan yön"
+
+msgid "Fila de saída"
+msgstr "Çıkış kuyruğu"
+
+msgid "esperando a vez de sair"
+msgstr "çıkış sırasını bekliyor"
+
+msgid "Última mudança de estado"
+msgstr "Son durum değişikliği"
+
+msgid "vista por este programa"
+msgstr "bu programın gördüğü"
+
+msgid "Acompanhada há"
+msgstr "İzlenme süresi"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "bu program tarafından; en yüksek ve ortalama değerler o andan sayılır"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA listesindeki {0} numara"
+
+msgid "virtual: feita por um programa"
+msgstr "sanal: bir program tarafından yapılmış"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "Windows komutlarındaki numarası"
+
+msgid "Desde que este programa acompanha"
+msgstr "Bu program izlemeye başladığından beri"
+
+msgid "Desde que a interface ligou"
+msgstr "Arabirim açıldığından beri"
+
+msgid "pico de {0}"
+msgstr "en yüksek {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Tek bir makineye giden paketler"
+
+msgid "Pacotes para várias"
+msgstr "Birden çok makineye giden paketler"
+
+msgid "difusão e multidifusão"
+msgstr "yayın ve çok noktaya yayın"
+
+msgid "Bytes para uma máquina só"
+msgstr "Tek bir makineye giden baytlar"
+
+msgid "Bytes de multidifusão"
+msgstr "Çok noktaya yayın baytları"
+
+msgid "Bytes de difusão"
+msgstr "Yayın baytları"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "fabrikadan değil, Windows veya bir program tarafından uydurulmuş"
+
+msgid "somadas as placas físicas"
+msgstr "fiziksel bağdaştırıcıların toplamı"
+
+msgid "Nenhum processo"
+msgstr "İşlem yok"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "ölçüm açıldığından beri kimse ağı kullanmadı"
+
+msgid "não medida"
+msgstr "ölçülmüyor"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "Seçenekler'de Genel sekmesinden açın"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Ağın ve yönlendiricinin yanıtları"
+
+msgid "não medidas"
+msgstr "ölçülmüyor"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "Ağ araçları'ndan (sağ tıklayın) veya Seçenekler'de Genel sekmesinden açın"
+
+msgid "Respostas da rede"
+msgstr "Ağ yanıtları"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Ağ sayfası açıkken yönlendiriciye ve ad sunucusuna 5 saniyede bir sınama paketi gönderir ve yönlendiriciye İnternet hakkında ne bildiğini sorar."
+
+msgid "Portas redirecionadas"
+msgstr "Yönlendirilen bağlantı noktaları"
+
+msgid "Servidores de DNS por domínio"
+msgstr "Etki alanına göre DNS sunucuları"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "şirketin veya bir VPN'in kuralı"
+
+msgid "Rede e Internet"
+msgstr "Ağ ve İnternet"
+
+msgid "Nomes (DNS)"
+msgstr "Adlar (DNS)"
+
+msgid "Respostas"
+msgstr "Yanıtlar"
+
+msgid "Enlace"
+msgstr "Bağlantı"
+
+msgid "Rotas"
+msgstr "Yollar"
+
+msgid "Vizinhos"
+msgstr "Komşular"
+
+msgid "Roteador"
+msgstr "Yönlendirici"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Şifreli DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Paylaşımlar"
+
+msgid "VPN e discagem"
+msgstr "VPN ve çevirmeli"
+
+msgid "falta o dispositivo"
+msgstr "aygıt yok"
+
+msgid "Pico"
+msgstr "En yüksek"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} aldı, {1} gönderdi"
+
+msgid "reservado"
+msgstr "ayrılmış"
+
+msgid "Em uso"
+msgstr "Kullanımda"
+
+msgid "1 dia e {0} h"
+msgstr "1 gün {0} sa"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} gün {1} sa"
+
+msgid "Prefixo"
+msgstr "Önek"
+
+msgid "Origem"
+msgstr "Kaynak"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP istediğinde"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP nasıl derse"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "TCP/IP üzerinden NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "{0} üzerinde şifreli DNS (DoH)"
+
+msgid "Servidor DHCP"
+msgstr "DHCP sunucusu"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 sunucusu"
+
+msgid "Servidor DNS"
+msgstr "DNS sunucusu"
+
+msgid "Servidor WINS"
+msgstr "WINS sunucusu"
+
+msgid "do Windows"
+msgstr "Windows tarafından oluşturuldu"
+
+msgid "Procurando"
+msgstr "Aranıyor"
+
+msgid "Confirmando"
+msgstr "Onaylanıyor"
+
+msgid "A confirmar"
+msgstr "Onaylanacak"
+
+msgid "Permanente"
+msgstr "Kalıcı"
+
+msgid "roteador"
+msgstr "yönlendirici"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, eski ve zayıf"
+
+msgid "Exigida"
+msgstr "Zorunlu"
+
+msgid "Aceita"
+msgstr "Kabul ediliyor"
+
+msgid "canal {0} de {1}"
+msgstr "{1} üzerinde kanal {0}"
+
+msgid "Aberta"
+msgstr "Açık"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 bit AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 bit AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 bit AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 bit AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Bağlantı kesiliyor"
+
+msgid "Associando"
+msgstr "İlişkilendiriliyor"
+
+msgid "Procurando a rede"
+msgstr "Ağ aranıyor"
+
+msgid "Autenticando"
+msgstr "Kimlik doğrulanıyor"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Procura"
+msgstr "Arama"
+
+msgid "Cifra"
+msgstr "Şifreleme yöntemi"
+
+msgid "Faixa"
+msgstr "Bant"
+
+msgid "A placa"
+msgstr "Bağdaştırıcı"
+
+msgid "Resposta"
+msgstr "Yanıt"
+
+msgid "Perdidas"
+msgstr "Kayıp"
+
+msgid "{0} de {1} perguntas"
+msgstr "{1} istekten {0}"
+
+msgid "Conectando"
+msgstr "Bağlanıyor"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} alındı, {1} gönderildi"
+
+msgid "Aceito"
+msgstr "Kabul edildi"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV desteği"
+
+msgid "Modem a cabo"
+msgstr "Kablo modem"
+
+msgid "Infravermelho"
+msgstr "Kızılötesi"
+
+msgid "Pronto"
+msgstr "Hazır"
+
+msgid "Em roaming"
+msgstr "Dolaşımda"
+
+msgid "Assinante (IMSI)"
+msgstr "Abone (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Modem ve SIM kart"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP ve DNS'in kullandığı"
+
+msgid "completa o nome"
+msgstr "adı tamamlar"
+
+msgid "Nada"
+msgstr "Hiçbir şey"
+
+msgid "Particular"
+msgstr "Özel"
+
+msgid "Ilimitada"
+msgstr "Sınırsız"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (takma ad)"
+
+msgid "MX (correio)"
+msgstr "MX (posta)"
+
+msgid "TXT (texto)"
+msgstr "TXT (metin)"
+
+msgid "Restrita"
+msgstr "Kısıtlı"
+
+msgid "1 = sim"
+msgstr "1 = evet"
+
+msgid "pasta"
+msgstr "klasör"
+
+msgid "impressora"
+msgstr "yazıcı"
+
+msgid "dispositivo"
+msgstr "aygıt"
+
+msgid "{0} travas"
+msgstr "{0} kilit"
+
+msgid "cifrada"
+msgstr "şifreli"
+
+msgid "assinada"
+msgstr "imzalı"
+
+msgid "Abrindo"
+msgstr "Açılıyor"
+
+msgid "Identificando-se"
+msgstr "Oturum açılıyor"
+
+msgid "Identificada"
+msgstr "Oturum açıldı"
+
+msgid "{0} quadros"
+msgstr "{0} çerçeve"
+
+msgid "Erros"
+msgstr "Hatalar"
+
+msgid "Mensagens"
+msgstr "İletiler"
+
+msgid "comparar"
+msgstr "karşılaştırma"
+
+msgid "reservar"
+msgstr "ayırma"
+
+msgid "guardar a hora"
+msgstr "saati saklama"
+
+msgid "nunca"
+msgstr "hiçbir zaman"
+
+msgid "livres: {0}"
+msgstr "boş: {0}"
+
+msgid "cotas"
+msgstr "kotalar"
+
+msgid "fornecedor"
+msgstr "sağlayıcı"
+
+msgid "alerta"
+msgstr "uyarı"

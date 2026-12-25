@@ -9216,3 +9216,1845 @@ msgstr "Дулаан сарниулагч {0}"
 
 msgid "Entrada auxiliar {0}"
 msgstr "Туслах оролт {0}"
+
+msgid "Pedidos de eco (ping)"
+msgstr "Цуурай хүсэлт (ping)"
+
+msgid "Respostas de eco"
+msgstr "Цуурайн хариу"
+
+msgid "Destino inalcançável"
+msgstr "Очих газарт хүрэх боломжгүй"
+
+msgid "Tempo esgotado no caminho"
+msgstr "Замд хугацаа дууссан"
+
+msgid "Avisos de rota melhor"
+msgstr "Илүү сайн чиглэлийн мэдэгдэл"
+
+msgid "Procura de vizinho"
+msgstr "Хөршийн хайлт"
+
+msgid "Resposta de vizinho"
+msgstr "Хөршийн хариу"
+
+msgid "Anúncios de roteador"
+msgstr "Чиглүүлэгчийн зарлал"
+
+msgid "Mensagens com erro"
+msgstr "Алдаатай мессеж"
+
+msgid "Endereços desta máquina"
+msgstr "Энэ машины хаягууд"
+
+msgid "Rotas conhecidas"
+msgstr "Мэдэгдэж буй чиглэлүүд"
+
+msgid "Saltos que um pacote aguenta (TTL)"
+msgstr "Пакетын туулж чадах үсрэлт (TTL)"
+
+msgid "Segundos à espera dos fragmentos"
+msgstr "Хэсгүүдийг хүлээх секунд"
+
+msgid "Conexões na tabela"
+msgstr "Хүснэгт дэх холболтууд"
+
+msgid "Menor espera antes de repetir (ms)"
+msgstr "Дахин оролдохын өмнөх хамгийн бага хүлээлт (ms)"
+
+msgid "Maior espera antes de repetir (ms)"
+msgstr "Дахин оролдохын өмнөх хамгийн их хүлээлт (ms)"
+
+msgid "da própria máquina"
+msgstr "энэ машины өөрийнх"
+
+msgid "automático: nenhum servidor DHCP respondeu"
+msgstr "автомат: нэг ч DHCP сервер хариулаагүй"
+
+msgid "privado, só vale na rede local"
+msgstr "хувийн, зөвхөн дотоод сүлжээнд хүчинтэй"
+
+msgid "do provedor, repartido entre clientes (CGNAT)"
+msgstr "үйлчилгээ үзүүлэгчийнх, хэрэглэгчид хуваан ашигладаг (CGNAT)"
+
+msgid "multidifusão"
+msgstr "мультикаст"
+
+msgid "público"
+msgstr "нийтийн"
+
+msgid "do enlace, só vale entre vizinhos"
+msgstr "шугамын, зөвхөн хөршүүдийн хооронд хүчинтэй"
+
+msgid "público, por túnel Teredo"
+msgstr "нийтийн, Teredo туннелиэр"
+
+msgid "público, por túnel 6to4"
+msgstr "нийтийн, 6to4 туннелиэр"
+
+msgid "Fixo, digitado à mão"
+msgstr "Тогтмол, гараар бичсэн"
+
+msgid "Roteador, com final aleatório (temporário, por privacidade)"
+msgstr "Чиглүүлэгч, санамсаргүй төгсгөлтэй (түр, нууцлалын тулд)"
+
+msgid "Roteador (autoconfiguração)"
+msgstr "Чиглүүлэгч (автомат тохируулга)"
+
+msgid "Automático (APIPA)"
+msgstr "Автомат (APIPA)"
+
+msgid "Inválido"
+msgstr "Хүчингүй"
+
+msgid "Duplicado: outra máquina usa o mesmo"
+msgstr "Давхардсан: өөр машин ижлийг ашиглаж байна"
+
+msgid "Em fim de uso"
+msgstr "Ашиглалтаас гарч байна"
+
+msgid "sem prazo"
+msgstr "хугацаагүй"
+
+msgid "Máscara"
+msgstr "Маск"
+
+msgid "cabem {0} máquinas"
+msgstr "{0} машин багтана"
+
+msgid "Endereço de difusão"
+msgstr "Broadcast хаяг"
+
+msgid "fala com todas de uma vez"
+msgstr "бүх машинд зэрэг хандана"
+
+msgid "quantos bits são da rede; o resto é da máquina"
+msgstr "хэдэн бит нь сүлжээнийх вэ; үлдсэн нь машиных"
+
+msgid "Válido por"
+msgstr "Хүчинтэй хугацаа"
+
+msgid "Preferido por"
+msgstr "Давуу эрхтэй хугацаа"
+
+msgid "depois disso as conexões novas usam outro"
+msgstr "үүний дараа шинэ холболтууд өөрийг ашиглана"
+
+msgid "calculada pelo Windows, conforme a velocidade"
+msgstr "Windows хурднаас нь тооцоолсон"
+
+msgid "fixada à mão"
+msgstr "гараар тогтоосон"
+
+msgid "Métrica"
+msgstr "Метрик"
+
+msgid "{0} · com duas placas ligadas, vale a menor"
+msgstr "{0} · хоёр адаптер холбогдсон үед бага нь давуу"
+
+msgid "Maior pacote (MTU)"
+msgstr "Хамгийн том пакет (MTU)"
+
+msgid "Encaminha pacotes de outras máquinas"
+msgstr "Бусад машины пакетыг дамжуулна"
+
+msgid "funciona como um roteador"
+msgstr "чиглүүлэгч шиг ажиллана"
+
+msgid "Rota padrão ignorada"
+msgstr "Үндсэн чиглэлийг үл тоосон"
+
+msgid "Procura de roteador"
+msgstr "Чиглүүлэгчийн хайлт"
+
+msgid "Endereços pelo DHCPv6"
+msgstr "DHCPv6-аас авсан хаяг"
+
+msgid "o que o roteador anuncia"
+msgstr "чиглүүлэгчийн зарладаг зүйл"
+
+msgid "Outros dados pelo DHCPv6"
+msgstr "DHCPv6-аас авсан бусад өгөгдөл"
+
+msgid "Testes de endereço duplicado"
+msgstr "Давхардсан хаягийн шалгалт"
+
+msgid "perguntas antes de usar um endereço"
+msgstr "хаягийг ашиглахын өмнөх асуулт"
+
+msgid "Vizinho lembrado por"
+msgstr "Хөршийг санах хугацаа"
+
+msgid "depois disso o endereço físico é confirmado de novo"
+msgstr "үүний дараа физик хаягийг дахин баталгаажуулна"
+
+msgid "Endereço obtido em"
+msgstr "Хаяг авсан"
+
+msgid "Renova a partir de"
+msgstr "Шинэчилж эхлэх"
+
+msgid "pede ao mesmo servidor DHCP"
+msgstr "ижил DHCP серверээс хүснэ"
+
+msgid "Procura outro servidor a partir de"
+msgstr "Өөр сервер хайж эхлэх"
+
+msgid "Endereço vence em"
+msgstr "Хаягийн хугацаа дуусах"
+
+msgid "Fixos, digitados à mão"
+msgstr "Тогтмол, гараар бичсэн"
+
+msgid "Origem dos servidores"
+msgstr "Серверүүдийн эх сурвалж"
+
+msgid "Registra o nome desta máquina no DNS"
+msgstr "Энэ машины нэрийг DNS-д бүртгэнэ"
+
+msgid "em redes com domínio"
+msgstr "домэйнтэй сүлжээнд"
+
+msgid "Domínio digitado à mão"
+msgstr "Гараар бичсэн домэйн"
+
+msgid "Domínio dado pelo DHCP"
+msgstr "DHCP-ээс өгсөн домэйн"
+
+msgid "o jeito antigo de achar máquinas pelo nome"
+msgstr "машиныг нэрээр нь олох хуучин арга"
+
+msgid "com ele, o endereço vem de um servidor da rede"
+msgstr "үүнтэй бол хаягийг сүлжээний серверээс авна"
+
+msgid "Identificador no DHCPv6 (DUID)"
+msgstr "DHCPv6 танигч (DUID)"
+
+msgid "por onde se sai para as outras redes"
+msgstr "бусад сүлжээ рүү гарах зам"
+
+msgid "Sufixo desta conexão"
+msgstr "Энэ холболтын дагавар"
+
+msgid "completa os nomes curtos"
+msgstr "богино нэрийг гүйцээнэ"
+
+msgid "Sufixo de pesquisa"
+msgstr "Хайлтын дагавар"
+
+msgid "nomes do Windows antigo"
+msgstr "хуучин Windows-ийн нэрс"
+
+msgid "Ajustes do IPv4"
+msgstr "IPv4 тохиргоо"
+
+msgid "Ajustes do IPv6"
+msgstr "IPv6 тохиргоо"
+
+msgid "Grupos de multidifusão"
+msgstr "Мультикаст бүлгүүд"
+
+msgid "todas as máquinas da rede"
+msgstr "сүлжээний бүх машин"
+
+msgid "todos os roteadores"
+msgstr "бүх чиглүүлэгч"
+
+msgid "inscrição nos grupos"
+msgstr "бүлэгт нэгдэх"
+
+msgid "nomes na rede local (mDNS)"
+msgstr "дотоод сүлжээний нэрс (mDNS)"
+
+msgid "nomes na rede local (LLMNR)"
+msgstr "дотоод сүлжээний нэрс (LLMNR)"
+
+msgid "descoberta de aparelhos (SSDP)"
+msgstr "төхөөрөмж илрүүлэх (SSDP)"
+
+msgid "relógio de precisão (PTP)"
+msgstr "нарийвчлалтай цаг (PTP)"
+
+msgid "procura de vizinhos"
+msgstr "хөршийн хайлт"
+
+msgid "fixada à mão ou pelo DHCP"
+msgstr "гараар эсвэл DHCP-ээр тогтоосон"
+
+msgid "por aviso do roteador (ICMP)"
+msgstr "чиглүүлэгчийн мэдэгдлээс (ICMP)"
+
+msgid "direto, sem passar por roteador"
+msgstr "шууд, чиглүүлэгчээр дамжихгүй"
+
+msgid "rota padrão: tudo o que não tem outra"
+msgstr "үндсэн чиглэл: өөр чиглэлгүй бүхэн"
+
+msgid "uma máquina só"
+msgstr "ганц машин"
+
+msgid "rede inteira"
+msgstr "бүхэл сүлжээ"
+
+msgid "métrica {0}"
+msgstr "метрик {0}"
+
+msgid "Lembrado, sem uso recente"
+msgstr "Санасан, саяхан ашиглаагүй"
+
+msgid "endereço físico inventado (privacidade ou máquina virtual)"
+msgstr "зохиомол физик хаяг (нууцлал эсвэл виртуал машин)"
+
+msgid "O que este driver não informa"
+msgstr "Энэ драйверын мэдээлдэггүй зүйл"
+
+msgid "Só no envio"
+msgstr "Зөвхөн илгээхэд"
+
+msgid "Só no recebimento"
+msgstr "Зөвхөн хүлээн авахад"
+
+msgid "No envio e no recebimento"
+msgstr "Илгээх ба хүлээн авахад"
+
+msgid "desligado nas configurações do driver"
+msgstr "драйверын тохиргоонд унтраасан"
+
+msgid "um filtro de rede instalado não deixa"
+msgstr "суулгасан сүлжээний шүүлтүүр зөвшөөрөхгүй байна"
+
+msgid "um driver antigo no caminho não deixa"
+msgstr "зам дахь хуучин драйвер зөвшөөрөхгүй байна"
+
+msgid "o computador encaminha pacotes"
+msgstr "компьютер пакет дамжуулж байна"
+
+msgid "desligado no Windows inteiro"
+msgstr "Windows даяар унтраасан"
+
+msgid "Falta suporte da placa-mãe (ACS)"
+msgstr "Эх хавтангийн дэмжлэг дутуу (ACS)"
+
+msgid "Falta o driver próprio"
+msgstr "Тусгай драйвер нь дутуу"
+
+msgid "Faltam recursos no barramento"
+msgstr "Шины нөөц хүрэлцэхгүй"
+
+msgid "Falta a proteção de memória (IOMMU)"
+msgstr "Санах ойн хамгаалалт дутуу (IOMMU)"
+
+msgid "Falta espaço de endereços"
+msgstr "Хаягийн зай хүрэлцэхгүй"
+
+msgid "O Windows não permite"
+msgstr "Windows зөвшөөрөхгүй"
+
+msgid "O Windows pode desligá-la para economizar"
+msgstr "Эрчим хүч хэмнэхийн тулд Windows унтрааж болно"
+
+msgid "Acorda o computador com um pacote próprio"
+msgstr "Компьютерыг тусгай пакетаар сэрээнэ"
+
+msgid "Acorda o computador com pacotes esperados"
+msgstr "Компьютерыг хүлээж буй пакетаар сэрээнэ"
+
+msgid "Descansa quando não há tráfego"
+msgstr "Урсгалгүй үед амарна"
+
+msgid "Dorme sem cabo ou rede"
+msgstr "Кабель эсвэл сүлжээгүй үед унтана"
+
+msgid "Responde a vizinhos com o computador dormindo"
+msgstr "Компьютер унтаж байхад хөршүүдэд хариулна"
+
+msgid "Responde a vizinhos IPv6 com o computador dormindo"
+msgstr "Компьютер унтаж байхад IPv6 хөршүүдэд хариулна"
+
+msgid "Troca as chaves do Wi-Fi com o computador dormindo"
+msgstr "Компьютер унтаж байхад Wi-Fi түлхүүрийг солино"
+
+msgid "Junta os pacotes de difusão antes de avisar"
+msgstr "Мэдэгдэхээс өмнө broadcast пакетыг цуглуулна"
+
+msgid "Trabalho que ela faz pelo processador"
+msgstr "Процессорын өмнөөс хийдэг ажил"
+
+msgid "Soma de verificação do IPv4"
+msgstr "IPv4-ийн шалгах нийлбэр"
+
+msgid "Soma de verificação do TCP em IPv4"
+msgstr "IPv4 дээрх TCP-ийн шалгах нийлбэр"
+
+msgid "Soma de verificação do TCP em IPv6"
+msgstr "IPv6 дээрх TCP-ийн шалгах нийлбэр"
+
+msgid "Soma de verificação do UDP em IPv4"
+msgstr "IPv4 дээрх UDP-ийн шалгах нийлбэр"
+
+msgid "Soma de verificação do UDP em IPv6"
+msgstr "IPv6 дээрх UDP-ийн шалгах нийлбэр"
+
+msgid "Corta os envios grandes em IPv4 (LSO)"
+msgstr "IPv4 дээр том илгээлтийг хуваана (LSO)"
+
+msgid "Corta os envios grandes em IPv6 (LSO)"
+msgstr "IPv6 дээр том илгээлтийг хуваана (LSO)"
+
+msgid "Corta os envios grandes, versão 1"
+msgstr "Том илгээлтийг хуваана, хувилбар 1"
+
+msgid "Junta os recebimentos em IPv4 (RSC)"
+msgstr "IPv4 дээр хүлээн авсан пакетыг нэгтгэнэ (RSC)"
+
+msgid "Junta os recebimentos em IPv6 (RSC)"
+msgstr "IPv6 дээр хүлээн авсан пакетыг нэгтгэнэ (RSC)"
+
+msgid "Divisão entre os núcleos (RSS)"
+msgstr "Цөмүүдэд хуваарилах (RSS)"
+
+msgid "o recebimento é repartido entre os núcleos do processador"
+msgstr "хүлээн авалтыг процессорын цөмүүдэд хуваарилна"
+
+msgid "Filas de recebimento"
+msgstr "Хүлээн авах дараалал"
+
+msgid "Núcleos que pode usar"
+msgstr "Ашиглаж болох цөм"
+
+msgid "Primeiro núcleo"
+msgstr "Эхний цөм"
+
+msgid "Último núcleo"
+msgstr "Сүүлийн цөм"
+
+msgid "Como escolhe os núcleos"
+msgstr "Цөмийг хэрхэн сонгодог"
+
+msgid "O mais próximo"
+msgstr "Хамгийн ойр"
+
+msgid "O mais próximo, fixo"
+msgstr "Хамгийн ойр, тогтмол"
+
+msgid "Por nó de memória"
+msgstr "Санах ойн зангилаагаар"
+
+msgid "Por nó de memória, fixo"
+msgstr "Санах ойн зангилаагаар, тогтмол"
+
+msgid "Os menos possíveis"
+msgstr "Аль болох цөөн"
+
+msgid "Interrupções próprias"
+msgstr "Өөрийн тасалдал"
+
+msgid "Máquinas virtuais"
+msgstr "Виртуал машинууд"
+
+msgid "Filas por máquina virtual (VMQ)"
+msgstr "Виртуал машин бүрийн дараалал (VMQ)"
+
+msgid "Quantas filas"
+msgstr "Хэдэн дараалал"
+
+msgid "Aceita qualquer VLAN"
+msgstr "Дурын VLAN хүлээн авна"
+
+msgid "Placa repartida entre máquinas (SR-IOV)"
+msgstr "Машинууд хуваалцдаг адаптер (SR-IOV)"
+
+msgid "Partes em que se divide"
+msgstr "Хувааж болох хэсгийн тоо"
+
+msgid "Partes em uso"
+msgstr "Ашиглаж буй хэсэг"
+
+msgid "Acesso direto à memória (RDMA)"
+msgstr "Санах ойд шууд хандах (RDMA)"
+
+msgid "copia entre computadores sem passar pelo processador"
+msgstr "процессороор дамжихгүйгээр компьютер хооронд хуулна"
+
+msgid "Máximo de conexões"
+msgstr "Холболтын дээд тоо"
+
+msgid "Linha telefônica"
+msgstr "Утасны шугам"
+
+msgid "Rede elétrica"
+msgstr "Цахилгааны шугам"
+
+msgid "Rádio de curta distância (UWB)"
+msgstr "Ойрын зайн радио (UWB)"
+
+msgid "Cabo de rede (802.3)"
+msgstr "Сүлжээний кабель (802.3)"
+
+msgid "Meio físico"
+msgstr "Физик орчин"
+
+msgid "Versão do NDIS do driver"
+msgstr "Драйверын NDIS хувилбар"
+
+msgid "a interface de rede do Windows para que ele foi escrito"
+msgstr "драйверыг бичсэн Windows сүлжээний интерфейс"
+
+msgid "rede virtual dentro do mesmo cabo"
+msgstr "нэг кабель доторх виртуал сүлжээ"
+
+msgid "Os dois sentidos ao mesmo tempo"
+msgstr "Хоёр чиглэл зэрэг"
+
+msgid "Tem conector"
+msgstr "Холбогчтой"
+
+msgid "Escondida nas Conexões de rede"
+msgstr "Сүлжээний холболтуудад нуусан"
+
+msgid "Recebe todo o tráfego do cabo"
+msgstr "Кабель дээрх бүх урсгалыг хүлээн авна"
+
+msgid "modo promíscuo: algum programa está escutando a rede"
+msgstr "промискуитет горим: ямар нэг програм сүлжээг чагнаж байна"
+
+msgid "Feita para armazenamento (iSCSI)"
+msgstr "Хадгалалтад зориулсан (iSCSI)"
+
+msgid "Conexão com a placa-mãe"
+msgstr "Эх хавтантай холбогдсон холболт"
+
+msgid "A maior conexão que ela aceita"
+msgstr "Дэмждэг хамгийн хурдан холболт"
+
+msgid "Conexão USB"
+msgstr "USB холболт"
+
+msgid "o estado de energia do dispositivo"
+msgstr "төхөөрөмжийн тэжээлийн төлөв"
+
+msgid "5G (apoiado no 4G)"
+msgstr "5G (4G дээр тулгуурласан)"
+
+msgid "Modem desligado"
+msgstr "Модем унтраалттай"
+
+msgid "Sem chip"
+msgstr "SIM карт алга"
+
+msgid "Chip com defeito"
+msgstr "SIM карт гэмтэлтэй"
+
+msgid "Chip sem linha ativada"
+msgstr "SIM картад идэвхтэй дугаар алга"
+
+msgid "pede o PIN do chip"
+msgstr "SIM картын PIN асууж байна"
+
+msgid "Modem bloqueado"
+msgstr "Модем түгжээтэй"
+
+msgid "preso a uma operadora"
+msgstr "нэг оператортой уягдсан"
+
+msgid "Sem perfil no eSIM"
+msgstr "Профайл eSIM дээр алга"
+
+msgid "Fora da rede"
+msgstr "Сүлжээнд бүртгэгдээгүй"
+
+msgid "Na rede da operadora"
+msgstr "Операторын сүлжээнд"
+
+msgid "Na rede de uma parceira"
+msgstr "Түншийн сүлжээнд"
+
+msgid "Recusado pela operadora"
+msgstr "Оператор татгалзсан"
+
+msgid "menos de 0,2 %"
+msgstr "0,2 %-иас бага"
+
+msgid "mais de 12,8 %"
+msgstr "12,8 %-иас их"
+
+msgid "Operadora do chip"
+msgstr "SIM картын оператор"
+
+msgid "Operadora em uso"
+msgstr "Ашиглаж буй оператор"
+
+msgid "Tecnologia em uso"
+msgstr "Ашиглаж буй технологи"
+
+msgid "Tecnologias da rede"
+msgstr "Сүлжээний технологи"
+
+msgid "Aviso da operadora"
+msgstr "Операторын мэдэгдэл"
+
+msgid "Erro ao entrar na rede"
+msgstr "Сүлжээнд нэвтрэх алдаа"
+
+msgid "Erro ao entrar na rede de dados"
+msgstr "Өгөгдлийн сүлжээнд нэвтрэх алдаа"
+
+msgid "Erros no sinal"
+msgstr "Дохионы алдаа"
+
+msgid "Conexão de dados"
+msgstr "Өгөгдлийн холболт"
+
+msgid "Rádio no Windows"
+msgstr "Windows дахь радио"
+
+msgid "o botão da rede celular e o modo avião"
+msgstr "үүрэн сүлжээний товч ба онгоцны горим"
+
+msgid "Rádio na chave do aparelho"
+msgstr "Төхөөрөмжийн унтраалга дахь радио"
+
+msgid "a chave ou a tecla do notebook"
+msgstr "зөөврийн компьютерын унтраалга эсвэл товч"
+
+msgid "Fabricante do modem"
+msgstr "Модемын үйлдвэрлэгч"
+
+msgid "Modelo do modem"
+msgstr "Модемын загвар"
+
+msgid "Programa interno do modem"
+msgstr "Модемын суулгамал програм"
+
+msgid "Tecnologias do modem"
+msgstr "Модемын технологи"
+
+msgid "Número do modem (IMEI)"
+msgstr "Модемын дугаар (IMEI)"
+
+msgid "identifica o aparelho: não o publique"
+msgstr "төхөөрөмжийг таниулна: бүү нийтэл"
+
+msgid "Número do chip (ICCID)"
+msgstr "SIM картын дугаар (ICCID)"
+
+msgid "identifica o chip: não o publique"
+msgstr "SIM картыг таниулна: бүү нийтэл"
+
+msgid "identifica a linha: não o publique"
+msgstr "шугамыг таниулна: бүү нийтэл"
+
+msgid "Telefone da linha"
+msgstr "Шугамын утасны дугаар"
+
+msgid "Sem resposta"
+msgstr "Хариугүй"
+
+msgid "nunca respondeu: há aparelhos que ignoram a pergunta"
+msgstr "хэзээ ч хариулаагүй: зарим төхөөрөмж асуултыг үл тоодог"
+
+msgid "Mais rápida e mais lenta"
+msgstr "Хамгийн хурдан ба хамгийн удаан"
+
+msgid "Variação"
+msgstr "Хэлбэлзэл"
+
+msgid "o que atrapalha chamadas e jogos"
+msgstr "дуудлага, тоглоомд саад болдог зүйл"
+
+msgid "Porta aberta {0} ({1})"
+msgstr "Нээлттэй порт {0} ({1})"
+
+msgid "Conversa com programas (UPnP)"
+msgstr "Програмуудтай харилцана (UPnP)"
+
+msgid "desligada no roteador, ou ele não tem"
+msgstr "чиглүүлэгч дээр унтраалттай, эсвэл түүнд байхгүй"
+
+msgid "Número do modelo"
+msgstr "Загварын дугаар"
+
+msgid "programas da rede podem abrir portas no roteador"
+msgstr "сүлжээний програмууд чиглүүлэгч дээр порт нээж чадна"
+
+msgid "Endereço na Internet"
+msgstr "Интернэт дэх хаяг"
+
+msgid "Conexão com o provedor"
+msgstr "Үйлчилгээ үзүүлэгчтэй холбогдсон холболт"
+
+msgid "Conectado há"
+msgstr "Холбогдсон хугацаа"
+
+msgid "Tipo do acesso"
+msgstr "Хандалтын төрөл"
+
+msgid "Cabo do provedor"
+msgstr "Үйлчилгээ үзүүлэгчийн кабель"
+
+msgid "Velocidade para receber"
+msgstr "Хүлээн авах хурд"
+
+msgid "a que o roteador informa"
+msgstr "чиглүүлэгчийн мэдээлсэн хурд"
+
+msgid "Velocidade para enviar"
+msgstr "Илгээх хурд"
+
+msgid "Recebido pelo roteador"
+msgstr "Чиглүүлэгчийн хүлээн авсан"
+
+msgid "Enviado pelo roteador"
+msgstr "Чиглүүлэгчийн илгээсэн"
+
+msgid "de todos os aparelhos da rede; muitos recomeçam do zero a cada 4 GB"
+msgstr "сүлжээний бүх төхөөрөмжийнх; олонх нь 4 GB тутамд тэгээс дахин эхэлдэг"
+
+msgid "Tabela de portas em pé há"
+msgstr "Портын хүснэгт ажилласан хугацаа"
+
+msgid "Nome na rede"
+msgstr "Сүлжээ дэх нэр"
+
+msgid "Domínio do DNS"
+msgstr "DNS домэйн"
+
+msgid "Difusão"
+msgstr "Нийтэд цацах"
+
+msgid "Pergunta ao servidor WINS"
+msgstr "WINS серверээс асууна"
+
+msgid "Difusão e depois o servidor WINS"
+msgstr "Нийтэд цацаад, дараа нь WINS сервер"
+
+msgid "Servidor WINS e depois a difusão"
+msgstr "WINS сервер, дараа нь нийтэд цацах"
+
+msgid "Procura de nomes antigos (NetBIOS)"
+msgstr "Хуучин маягийн нэрийн хайлт (NetBIOS)"
+
+msgid "Encaminha pacotes entre as placas"
+msgstr "Адаптеруудын хооронд пакет дамжуулна"
+
+msgid "com isso ligado, funciona como um roteador"
+msgstr "үүнийг асаасан үед чиглүүлэгч шиг ажиллана"
+
+msgid "Repassa perguntas do WINS"
+msgstr "WINS асуултыг дамжуулна"
+
+msgid "Nome para o Windows antigo (NetBIOS)"
+msgstr "Хуучин Windows-д зориулсан нэр (NetBIOS)"
+
+msgid "até 15 letras"
+msgstr "15 хүртэл үсэг"
+
+msgid "Grupo de trabalho"
+msgstr "Ажлын бүлэг"
+
+msgid "Domínio do Windows"
+msgstr "Windows домэйн"
+
+msgid "o computador é administrado por ele"
+msgstr "компьютерыг энэ удирддаг"
+
+msgid "Descrição na rede"
+msgstr "Сүлжээ дэх тайлбар"
+
+msgid "o que os outros veem ao lado do nome"
+msgstr "бусад хүмүүсийн нэрийн хажууд хардаг зүйл"
+
+msgid "Finais tentados nos nomes curtos"
+msgstr "Богино нэрэнд туршдаг төгсгөл"
+
+msgid "lista fixada à mão ou pela empresa"
+msgstr "гараар эсвэл компаниас тогтоосон жагсаалт"
+
+msgid "Rede local, com roteador"
+msgstr "Дотоод сүлжээ, чиглүүлэгчтэй"
+
+msgid "Só os vizinhos"
+msgstr "Зөвхөн хөршүүд"
+
+msgid "Ligada, sem tráfego"
+msgstr "Холбогдсон, урсгалгүй"
+
+msgid "Pública"
+msgstr "Нийтийн"
+
+msgid "Do domínio"
+msgstr "Домэйны"
+
+msgid "Limitada, com franquia"
+msgstr "Хязгаартай, өгөгдлийн багцтай"
+
+msgid "Limitada, paga pelo que usa"
+msgstr "Хязгаартай, хэрэглээгээр төлнө"
+
+msgid "passou da franquia"
+msgstr "багц хэтэрсэн"
+
+msgid "rede congestionada"
+msgstr "сүлжээ ачаалалтай"
+
+msgid "em roaming"
+msgstr "роумингд байна"
+
+msgid "perto do fim da franquia"
+msgstr "багц дуусах дөхсөн"
+
+msgid "uma página de entrada segura a conexão: abra o navegador"
+msgstr "нэвтрэх хуудас холболтыг саатуулж байна: хөтчөө нээнэ үү"
+
+msgid "por um proxy"
+msgstr "прокси дамжсан"
+
+msgid "este computador fica escondido dos outros"
+msgstr "энэ компьютер бусдаас нууцлагдсан"
+
+msgid "os outros podem ver este computador"
+msgstr "бусад нь энэ компьютерыг харж чадна"
+
+msgid "Tipo da rede"
+msgstr "Сүлжээний төрөл"
+
+msgid "Firewall do Windows nesta rede"
+msgstr "Энэ сүлжээн дэх Windows галт хана"
+
+msgid "Alcance em IPv4"
+msgstr "IPv4 хүртээмж"
+
+msgid "Alcance em IPv6"
+msgstr "IPv6 хүртээмж"
+
+msgid "Sim, sem se identificar"
+msgstr "Тийм, өөрийгөө таниулаагүй"
+
+msgid "Sim, identificado"
+msgstr "Тийм, танигдсан"
+
+msgid "Rede de um domínio"
+msgstr "Домэйны сүлжээ"
+
+msgid "Conectada desde"
+msgstr "Холбогдсон огноо"
+
+msgid "Conhecida desde"
+msgstr "Мэдэгдсэн огноо"
+
+msgid "Franquia de dados"
+msgstr "Өгөгдлийн багц"
+
+msgid "Gasto da franquia"
+msgstr "Багцаас хэрэглэсэн"
+
+msgid "Tamanho da franquia"
+msgstr "Багцын хэмжээ"
+
+msgid "A franquia recomeça em"
+msgstr "Багц шинэчлэгдэх"
+
+msgid "pela melhor das conexões"
+msgstr "хамгийн сайн холболтоор"
+
+msgid "conhecida desde {0}"
+msgstr "{0}-оос хойш мэдэгдсэн"
+
+msgid "esta tem a Internet, que as outras usam"
+msgstr "бусдын ашигладаг интернэт үүнд байна"
+
+msgid "esta recebe a Internet de outra"
+msgstr "энэ нь интернэтийг өөр холболтоос авдаг"
+
+msgid "Internet repartida com outros"
+msgstr "Бусадтай хуваалцсан интернэт"
+
+msgid "Usa um servidor proxy"
+msgstr "Прокси сервер ашиглана"
+
+msgid "a escolha de quem usa este computador"
+msgstr "энэ компьютерын хэрэглэгчийн сонголт"
+
+msgid "guardado, sem uso"
+msgstr "хадгалсан, ашиглаагүй"
+
+msgid "Endereços que vão direto"
+msgstr "Шууд хандах хаягууд"
+
+msgid "Roteiro de configuração (PAC)"
+msgstr "Тохируулгын скрипт (PAC)"
+
+msgid "Procura o proxy da rede sozinho"
+msgstr "Сүлжээний проксиг өөрөө олно"
+
+msgid "vale para os serviços do Windows"
+msgstr "Windows үйлчилгээнд үйлчилнэ"
+
+msgid "Dos serviços do Windows"
+msgstr "Windows үйлчилгээнд"
+
+msgid "aponta para esta máquina: na prática, bloqueado"
+msgstr "энэ машин руу заадаг: бодит байдалд хаасан"
+
+msgid "NS (servidor de nomes)"
+msgstr "NS (нэрийн сервер)"
+
+msgid "SOA (dono da zona)"
+msgstr "SOA (бүсийн эзэн)"
+
+msgid "PTR (nome de um endereço)"
+msgstr "PTR (хаягийн нэр)"
+
+msgid "SRV (serviço)"
+msgstr "SRV (үйлчилгээ)"
+
+msgid "registro do tipo {0}"
+msgstr "{0} төрлийн бичлэг"
+
+msgid "Não existe"
+msgstr "Байхгүй"
+
+msgid "Sem resposta desse tipo"
+msgstr "Энэ төрлийн хариу алга"
+
+msgid "vale por mais {0}"
+msgstr "дахиад {0} хүчинтэй"
+
+msgid "Nomes guardados"
+msgstr "Хадгалсан нэрс"
+
+msgid "o serviço Cliente DNS está parado"
+msgstr "DNS Client үйлчилгээ зогссон"
+
+msgid "Nomes fixados"
+msgstr "Тогтоосон нэрс"
+
+msgid "o arquivo só tem comentários"
+msgstr "файлд зөвхөн тайлбар байна"
+
+msgid "Nomes do Windows antigo (lmhosts)"
+msgstr "Хуучин Windows-ийн нэрс (lmhosts)"
+
+msgid "Usa sempre que o servidor souber"
+msgstr "Сервер дэмждэг бол үргэлж ашиглана"
+
+msgid "servidor que o Windows conhece"
+msgstr "Windows-д танигдсан сервер"
+
+msgid "Muito restrita"
+msgstr "Маш хязгаарлагдмал"
+
+msgid "Janela de recebimento que cresce"
+msgstr "Томордог хүлээн авах цонх"
+
+msgid "A mesma, pela empresa"
+msgstr "Ижил, компаниас тогтоосон"
+
+msgid "Diminui a janela se a rede não aguenta"
+msgstr "Сүлжээ дийлэхгүй бол цонхыг багасгана"
+
+msgid "Controle de congestionamento"
+msgstr "Түгжрэлийн хяналт"
+
+msgid "O padrão do Windows"
+msgstr "Windows-ийн үндсэн утга"
+
+msgid "Aviso de congestionamento (ECN)"
+msgstr "Түгжрэлийн мэдэгдэл (ECN)"
+
+msgid "Hora em cada pacote"
+msgstr "Пакет бүр дэх цаг"
+
+msgid "Se o outro lado pedir"
+msgstr "Нөгөө тал хүсвэл"
+
+msgid "Pacotes no começo, sem esperar resposta"
+msgstr "Эхэнд хариу хүлээлгүй илгээх пакет"
+
+msgid "Espera antes de repetir, no começo"
+msgstr "Дахин оролдохын өмнөх хүлээлт, эхэнд"
+
+msgid "Menor espera antes de repetir"
+msgstr "Дахин оролдохын өмнөх хамгийн бага хүлээлт"
+
+msgid "Tentativas de abrir uma conexão"
+msgstr "Холболт нээх оролдлого"
+
+msgid "Tolera atraso variável sem SACK"
+msgstr "Хувьсах саатлыг SACK-гүйгээр тэвчинэ"
+
+msgid "Espera para confirmar o recebimento"
+msgstr "Хүлээн авснаа батлахын өмнөх хүлээлт"
+
+msgid "Confirma a cada tantos pacotes"
+msgstr "Хэдэн пакет тутамд батална"
+
+msgid "Recomeça devagar depois de parado"
+msgstr "Завсарласны дараа удаанаар эхэлнэ"
+
+msgid "Proteção contra falta de memória"
+msgstr "Санах ойн дутагдлаас хамгаалах"
+
+msgid "Primeira porta para conexões daqui"
+msgstr "Эндээс гарах холболтын эхний порт"
+
+msgid "Quantas portas para conexões daqui"
+msgstr "Эндээс гарах холболтын портын тоо"
+
+msgid "Reparte o recebimento entre os núcleos (RSS)"
+msgstr "Хүлээн авалтыг цөмүүдэд хуваарилна (RSS)"
+
+msgid "Junta os recebimentos (RSC)"
+msgstr "Хүлээн авсан пакетыг нэгтгэнэ (RSC)"
+
+msgid "Deixa a placa fazer parte do trabalho"
+msgstr "Адаптерт ажлын нэг хэсгийг хийлгэнэ"
+
+msgid "Entrega a conexão inteira à placa"
+msgstr "Холболтыг бүхэлд нь адаптерт өгнө"
+
+msgid "Acesso direto entre redes diferentes"
+msgstr "Өөр сүлжээнүүдийн хооронд шууд хандах"
+
+msgid "Segundos até liberar uma porta fechada"
+msgstr "Хаасан порт чөлөөлөгдөх хүртэлх секунд"
+
+msgid "Última porta para conexões daqui"
+msgstr "Эндээс гарах холболтын сүүлийн порт"
+
+msgid "Tempo até conferir uma conexão parada"
+msgstr "Идэвхгүй холболтыг шалгах хүртэлх хугацаа"
+
+msgid "em milissegundos"
+msgstr "миллисекундээр"
+
+msgid "Repetições antes de desistir"
+msgstr "Больхоос өмнөх давталт"
+
+msgid "Descobre o maior pacote do caminho"
+msgstr "Замын хамгийн том пакетыг олно"
+
+msgid "Janelas grandes e hora nos pacotes"
+msgstr "Том цонх ба пакет дахь цаг"
+
+msgid "Confirmação seletiva (SACK)"
+msgstr "Сонгомол баталгаажуулалт (SACK)"
+
+msgid "Mudado no registro"
+msgstr "Регистрт өөрчилсөн"
+
+msgid "Partes do IPv6 desligadas"
+msgstr "Унтраасан IPv6 хэсгүүд"
+
+msgid "todo ele"
+msgstr "бүхэлдээ"
+
+msgid "Modelo {0}"
+msgstr "Загвар {0}"
+
+msgid "fala direto com o Windows"
+msgstr "Windows-той шууд харилцана"
+
+msgid "um programa no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "завсрын програм: бусдын урсгал түүгээр дамжина"
+
+msgid "DNS e arquivo hosts"
+msgstr "DNS ба hosts файл"
+
+msgid "Domínio e rede local"
+msgstr "Домэйн ба дотоод сүлжээ"
+
+msgid "Nomes entre vizinhos (PNRP)"
+msgstr "Хөршүүдийн хоорондын нэрс (PNRP)"
+
+msgid "Quem leva o tráfego dos programas"
+msgstr "Програмын урсгалыг хэн зөөдөг"
+
+msgid "Quem responde pelos nomes"
+msgstr "Нэрийг хэн хариуцдаг"
+
+msgid "pasta, escondida: feita pelo Windows ou de propósito"
+msgstr "хавтас, нуусан: Windows эсвэл зориуд үүсгэсэн"
+
+msgid "comunicação entre programas"
+msgstr "програм хоорондын харилцаа"
+
+msgid "em uso por {0}"
+msgstr "{0} ашиглаж байна"
+
+msgid "há {0}, parada há {1}"
+msgstr "{0} болсон, {1} идэвхгүй"
+
+msgid "{0} arquivos abertos"
+msgstr "{0} нээлттэй файл"
+
+msgid "O que este computador oferece"
+msgstr "Энэ компьютерын санал болгодог зүйл"
+
+msgid "Quem está ligado aqui"
+msgstr "Энд хэн холбогдсон"
+
+msgid "Arquivos abertos daqui"
+msgstr "Эндээс нээсэн файлууд"
+
+msgid "Unidades de rede"
+msgstr "Сүлжээний дискүүд"
+
+msgid "Servidores em uso"
+msgstr "Ашиглаж буй серверүүд"
+
+msgid "Banda larga (PPPoE)"
+msgstr "Өргөн зурвас (PPPoE)"
+
+msgid "Conectada há"
+msgstr "Холбогдсон хугацаа"
+
+msgid "Compressão"
+msgstr "Шахалт"
+
+msgid "{0} % no envio"
+msgstr "илгээхэд {0} %"
+
+msgid "de todos os usuários"
+msgstr "бүх хэрэглэгчид"
+
+msgid "só deste usuário"
+msgstr "зөвхөн энэ хэрэглэгчид"
+
+msgid "Conexões guardadas"
+msgstr "Хадгалсан холболтууд"
+
+msgid "as VPNs com programa próprio aparecem como placas"
+msgstr "өөрийн програмтай VPN адаптер хэлбэрээр харагдана"
+
+msgid "Endereço IP repetido na rede"
+msgstr "Сүлжээнд давхардсан IP хаяг"
+
+msgid "Portas esgotadas"
+msgstr "Порт дууссан"
+
+msgid "Nenhuma vez"
+msgstr "Хэзээ ч үгүй"
+
+msgid "Endereço não obtido do DHCP"
+msgstr "DHCP-ээс хаяг аваагүй"
+
+msgid "Endereço recusado ou perdido no DHCP"
+msgstr "DHCP-д татгалзсан эсвэл алдсан хаяг"
+
+msgid "Nomes sem resposta do DNS"
+msgstr "DNS хариулаагүй нэрс"
+
+msgid "Nome de computador repetido na rede"
+msgstr "Сүлжээнд давхардсан компьютерын нэр"
+
+msgid "Quedas do Wi-Fi"
+msgstr "Wi-Fi тасралт"
+
+msgid "Conexões ao Wi-Fi que falharam"
+msgstr "Амжилтгүй Wi-Fi холболт"
+
+msgid "Senha ou segurança do Wi-Fi recusada"
+msgstr "Wi-Fi нууц үг эсвэл хамгаалалт татгалзагдсан"
+
+msgid "Redes conectadas"
+msgstr "Холбогдсон сүлжээнүүд"
+
+msgid "Redes desconectadas"
+msgstr "Салсан сүлжээнүүд"
+
+msgid "Nas últimas 24 horas"
+msgstr "Сүүлийн 24 цагт"
+
+msgid "Nos últimos 7 dias"
+msgstr "Сүүлийн 7 хоногт"
+
+msgid "Nos últimos 30 dias"
+msgstr "Сүүлийн 30 хоногт"
+
+msgid "Tempo conectada em 30 dias"
+msgstr "30 хоногт холбогдсон хугацаа"
+
+msgid "{0}, por dia"
+msgstr "{0}, өдрөөр"
+
+msgid "{0}, por programa em 30 dias"
+msgstr "{0}, 30 хоногт програмаар"
+
+msgid "WPA2 e WPA3, com senha"
+msgstr "WPA2 ба WPA3, нууц үгтэй"
+
+msgid "WPA3, com senha"
+msgstr "WPA3, нууц үгтэй"
+
+msgid "WPA e WPA2, com senha"
+msgstr "WPA ба WPA2, нууц үгтэй"
+
+msgid "WPA2, com senha"
+msgstr "WPA2, нууц үгтэй"
+
+msgid "Aberta, mas cifrada (OWE)"
+msgstr "Нээлттэй боловч шифрлэсэн (OWE)"
+
+msgid "WPA3 de empresa"
+msgstr "Байгууллагын WPA3"
+
+msgid "WPA2 de empresa"
+msgstr "Байгууллагын WPA2"
+
+msgid "WEP, quebrada em minutos"
+msgstr "WEP, хэдхэн минутад эвдэгдэнэ"
+
+msgid "Nenhuma: qualquer um entra e ouve"
+msgstr "Байхгүй: хэн ч нэвтэрч, чагнаж чадна"
+
+msgid "Fabricante do ponto de acesso"
+msgstr "Хандах цэгийн үйлдвэрлэгч"
+
+msgid "Modelo do ponto de acesso"
+msgstr "Хандах цэгийн загвар"
+
+msgid "Número do modelo do ponto de acesso"
+msgstr "Хандах цэгийн загварын дугаар"
+
+msgid "Nome do ponto de acesso"
+msgstr "Хандах цэгийн нэр"
+
+msgid "nome escondido"
+msgstr "нуусан нэр"
+
+msgid "{0} MHz de largura"
+msgstr "{0} MHz өргөн"
+
+msgid "WEP com chave repartida"
+msgstr "WEP, хуваалцсан түлхүүртэй"
+
+msgid "WPA de empresa"
+msgstr "Байгууллагын WPA"
+
+msgid "WPA com senha"
+msgstr "WPA нууц үгтэй"
+
+msgid "WPA sem chave"
+msgstr "WPA түлхүүргүй"
+
+msgid "WPA2 com senha"
+msgstr "WPA2 нууц үгтэй"
+
+msgid "WPA3 de empresa, 192 bits"
+msgstr "Байгууллагын WPA3, 192 бит"
+
+msgid "WPA3 com senha (SAE)"
+msgstr "WPA3 нууц үгтэй (SAE)"
+
+msgid "Não está pronta"
+msgstr "Бэлэн биш"
+
+msgid "Rede entre aparelhos"
+msgstr "Төхөөрөмж хоорондын сүлжээ"
+
+msgid "Modo da conexão"
+msgstr "Холболтын горим"
+
+msgid "Perfil salvo"
+msgstr "Хадгалсан профайл"
+
+msgid "Perfil temporário"
+msgstr "Түр профайл"
+
+msgid "Procura sem proteção"
+msgstr "Хамгаалалтгүй хайлт"
+
+msgid "Ponto de acesso (BSSID)"
+msgstr "Хандах цэг (BSSID)"
+
+msgid "um dos nomes extras do mesmo aparelho"
+msgstr "ижил төхөөрөмжийн нэмэлт нэрсийн нэг"
+
+msgid "Qualidade do sinal"
+msgstr "Дохионы чанар"
+
+msgid "Autenticação"
+msgstr "Баталгаажуулалт"
+
+msgid "com usuário e servidor (802.1X)"
+msgstr "хэрэглэгч ба сервертэй (802.1X)"
+
+msgid "Força do sinal"
+msgstr "Дохионы хүч"
+
+msgid "-50 é ótimo; abaixo de -75 começa a falhar"
+msgstr "-50 маш сайн; -75-аас доош тасалдаж эхэлнэ"
+
+msgid "{0} MHz no centro"
+msgstr "төвдөө {0} MHz"
+
+msgid "Outras redes no mesmo canal"
+msgstr "Ижил сувгийн бусад сүлжээ"
+
+msgid "repartem o tempo do ar com esta"
+msgstr "үүнтэй эфирийн цагийг хуваалцана"
+
+msgid "Largura do canal"
+msgstr "Сувгийн өргөн"
+
+msgid "Fluxos do ponto de acesso"
+msgstr "Хандах цэгийн урсгалын тоо"
+
+msgid "antenas que ele usa ao mesmo tempo"
+msgstr "зэрэг ашигладаг антенны тоо"
+
+msgid "Velocidade máxima do ponto de acesso"
+msgstr "Хандах цэгийн дээд хурд"
+
+msgid "a que ele anuncia; a placa pode ter menos antenas"
+msgstr "түүний зарласан хурд; адаптер цөөн антентай байж болно"
+
+msgid "Aparelhos nesse ponto de acesso"
+msgstr "Энэ хандах цэг дээрх төхөөрөмж"
+
+msgid "o que ele anuncia"
+msgstr "түүний зарласан тоо"
+
+msgid "Ocupação do canal"
+msgstr "Сувгийн ачаалал"
+
+msgid "medida pelo ponto de acesso"
+msgstr "хандах цэгийн хэмжсэн"
+
+msgid "Proteção dos quadros de controle"
+msgstr "Удирдлагын кадрын хамгаалалт"
+
+msgid "impede que derrubem a conexão de fora"
+msgstr "гадны хүн холболтыг таслахаас сэргийлнэ"
+
+msgid "Ajudas para trocar de ponto de acesso"
+msgstr "Хандах цэг солиход туслах"
+
+msgid "País anunciado"
+msgstr "Зарласан улс"
+
+msgid "define os canais e a potência permitidos"
+msgstr "зөвшөөрөгдсөн суваг ба чадлыг тогтооно"
+
+msgid "Intervalo dos anúncios"
+msgstr "Зарлалын завсар"
+
+msgid "Falhas ao combinar a chave"
+msgstr "Түлхүүр тохирох үеийн алдаа"
+
+msgid "senha errada ou sinal ruim"
+msgstr "буруу нууц үг эсвэл муу дохио"
+
+msgid "Quadros enviados"
+msgstr "Илгээсэн кадр"
+
+msgid "Quadros recebidos"
+msgstr "Хүлээн авсан кадр"
+
+msgid "Quadros que não se decifraram"
+msgstr "Тайлж чадаагүй кадр"
+
+msgid "Envios repetidos"
+msgstr "Давтан илгээлт"
+
+msgid "o outro lado não confirmou da primeira vez"
+msgstr "нөгөө тал анхны удаад батлаагүй"
+
+msgid "Envios repetidos várias vezes"
+msgstr "Олон удаа давтсан илгээлт"
+
+msgid "Envios que falharam"
+msgstr "Амжилтгүй илгээлт"
+
+msgid "nem repetindo"
+msgstr "давтаад ч болоогүй"
+
+msgid "Confirmações que não chegaram"
+msgstr "Ирээгүй баталгаа"
+
+msgid "Quadros recebidos em dobro"
+msgstr "Хоёр удаа хүлээн авсан кадр"
+
+msgid "Quadros recebidos com defeito"
+msgstr "Гэмтэлтэй хүлээн авсан кадр"
+
+msgid "interferência ou sinal fraco"
+msgstr "саад эсвэл сул дохио"
+
+msgid "imposta pela empresa"
+msgstr "компаниас тулгасан"
+
+msgid "Padrões que a placa entende"
+msgstr "Адаптерын ойлгодог стандарт"
+
+msgid "o botão de Wi-Fi e o modo avião"
+msgstr "Wi-Fi товч ба онгоцны горим"
+
+msgid "O Windows escolhe a rede"
+msgstr "Сүлжээг Windows сонгоно"
+
+msgid "Procura redes em segundo plano"
+msgstr "Ард талд сүлжээ хайна"
+
+msgid "pode dar pequenas pausas em jogos e chamadas"
+msgstr "тоглоом, дуудлагад богино саатал үүсгэж болно"
+
+msgid "Aceita quadros de controle protegidos"
+msgstr "Хамгаалсан удирдлагын кадрыг хүлээн авна"
+
+msgid "Qualidade da transmissão"
+msgstr "Дамжуулалтын чанар"
+
+msgid "Redes por perto"
+msgstr "Ойролцоох сүлжээнүүд"
+
+msgid "Ponto de acesso deste computador"
+msgstr "Энэ компьютерын хандах цэг"
+
+msgid "Aparelhos ligados a ele"
+msgstr "Түүнд холбогдсон төхөөрөмж"
+
+msgid "Endereços"
+msgstr "Хаягууд"
+
+msgid "Uso de dados"
+msgstr "Өгөгдлийн хэрэглээ"
+
+msgid "Itens da conexão"
+msgstr "Холболтын бүрдэл"
+
+msgid "Redes salvas"
+msgstr "Хадгалсан сүлжээнүүд"
+
+msgid "Redes conhecidas"
+msgstr "Мэдэгдэж буй сүлжээнүүд"
+
+msgid "Nomes guardados (DNS)"
+msgstr "Хадгалсан нэрс (DNS)"
+
+msgid "Arquivo hosts"
+msgstr "Hosts файл"
+
+msgid "Ajustes do TCP"
+msgstr "TCP тохиргоо"
+
+msgid "Biblioteca de rede (Winsock)"
+msgstr "Сүлжээний сан (Winsock)"
+
+msgid "Falhas registradas"
+msgstr "Бүртгэгдсэн алдаа"
+
+msgid "Este computador"
+msgstr "Энэ компьютер"
+
+msgid "Medir as respostas da rede e do roteador"
+msgstr "Сүлжээ ба чиглүүлэгчийн хариуг хэмжих"
+
+msgid "Por cima dela"
+msgstr "Түүний дээр"
+
+msgid "interfaces que usam esta"
+msgstr "үүнийг ашигладаг интерфейсүүд"
+
+msgid "Por baixo dela"
+msgstr "Түүний доор"
+
+msgid "interfaces que esta usa"
+msgstr "үүний ашигладаг интерфейсүүд"
+
+msgid "{0} no envio"
+msgstr "илгээхэд {0}"
+
+msgid "em teste"
+msgstr "туршиж байна"
+
+msgid "dormente, esperando um evento"
+msgstr "унтаа, үйл явдал хүлээж байна"
+
+msgid "a interface de baixo está parada"
+msgstr "доод интерфейс зогссон"
+
+msgid "Uso do enlace"
+msgstr "Шугамын ашиглалт"
+
+msgid "o sentido que está mais cheio"
+msgstr "илүү ачаалалтай чиглэл"
+
+msgid "Fila de saída"
+msgstr "Гаралтын дараалал"
+
+msgid "esperando a vez de sair"
+msgstr "гарах ээлжээ хүлээж байна"
+
+msgid "Última mudança de estado"
+msgstr "Төлөв сүүлд өөрчлөгдсөн"
+
+msgid "vista por este programa"
+msgstr "энэ програмын харсан"
+
+msgid "Acompanhada há"
+msgstr "Ажигласан хугацаа"
+
+msgid "por este programa; os picos e as médias contam daí"
+msgstr "энэ програмаар; оргил ба дундаж тэр үеэс тооцогдоно"
+
+msgid "número {0} na lista da IANA"
+msgstr "IANA жагсаалтын {0} дугаар"
+
+msgid "virtual: feita por um programa"
+msgstr "виртуал: програмаар үүсгэсэн"
+
+msgid "o número dela nos comandos do Windows"
+msgstr "Windows командад ашиглах дугаар нь"
+
+msgid "Desde que este programa acompanha"
+msgstr "Энэ програм ажиглаж эхэлснээс хойш"
+
+msgid "Desde que a interface ligou"
+msgstr "Интерфейс ассанаас хойш"
+
+msgid "pico de {0}"
+msgstr "оргил {0}"
+
+msgid "Pacotes para uma máquina só"
+msgstr "Нэг машинд зориулсан пакет"
+
+msgid "Pacotes para várias"
+msgstr "Олон машинд зориулсан пакет"
+
+msgid "difusão e multidifusão"
+msgstr "broadcast ба мультикаст"
+
+msgid "Bytes para uma máquina só"
+msgstr "Нэг машинд зориулсан байт"
+
+msgid "Bytes de multidifusão"
+msgstr "Мультикаст байт"
+
+msgid "Bytes de difusão"
+msgstr "Нийтэд цацсан байт (broadcast)"
+
+msgid "inventado pelo Windows ou por um programa, e não de fábrica"
+msgstr "Windows эсвэл програмын зохиосон, үйлдвэрийнх биш"
+
+msgid "somadas as placas físicas"
+msgstr "физик адаптеруудын нийлбэр"
+
+msgid "Nenhum processo"
+msgstr "Процесс алга"
+
+msgid "ninguém trafegou desde que a medição foi ligada"
+msgstr "хэмжилт асаснаас хойш хэн ч сүлжээ ашиглаагүй"
+
+msgid "não medida"
+msgstr "хэмжээгүй"
+
+msgid "liga-se em Opções, aba Geral"
+msgstr "Сонголтуудын Ерөнхий таб дээр асаана уу"
+
+msgid "Respostas da rede e do roteador"
+msgstr "Сүлжээ ба чиглүүлэгчийн хариу"
+
+msgid "não medidas"
+msgstr "хэмжээгүй"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
+msgstr "Сүлжээний хэрэгсэл (баруун товч) эсвэл Сонголтуудын Ерөнхий таб дээр асаана уу"
+
+msgid "Respostas da rede"
+msgstr "Сүлжээний хариу"
+
+msgid "Com a página Rede aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet."
+msgstr "Сүлжээ хуудас нээлттэй үед чиглүүлэгч ба нэрийн сервер рүү 5 секунд тутамд туршилтын пакет илгээж, интернэтийн талаар юу мэддэгийг чиглүүлэгчээс асууна."
+
+msgid "Portas redirecionadas"
+msgstr "Дахин чиглүүлсэн портууд"
+
+msgid "Servidores de DNS por domínio"
+msgstr "Домэйнээр ялгасан DNS серверүүд"
+
+msgid "regra da empresa ou de uma VPN"
+msgstr "компанийн эсвэл VPN-ий дүрэм"
+
+msgid "Rede e Internet"
+msgstr "Сүлжээ ба интернэт"
+
+msgid "Nomes (DNS)"
+msgstr "Нэрс (DNS)"
+
+msgid "Respostas"
+msgstr "Хариунууд"
+
+msgid "Enlace"
+msgstr "Шугам"
+
+msgid "Rotas"
+msgstr "Чиглэлүүд"
+
+msgid "Vizinhos"
+msgstr "Хөршүүд"
+
+msgid "Roteador"
+msgstr "Чиглүүлэгч"
+
+msgid "DNS cifrado (DoH)"
+msgstr "Шифрлэсэн DNS (DoH)"
+
+msgid "Compartilhamentos"
+msgstr "Хуваалцсан нөөц"
+
+msgid "VPN e discagem"
+msgstr "VPN ба залгах холболт"
+
+msgid "falta o dispositivo"
+msgstr "төхөөрөмж алга"
+
+msgid "Pico"
+msgstr "Оргил"
+
+msgid "recebeu {0} e enviou {1}"
+msgstr "{0} хүлээн авч, {1} илгээсэн"
+
+msgid "reservado"
+msgstr "нөөцөлсөн"
+
+msgid "Em uso"
+msgstr "Ашиглагдаж байна"
+
+msgid "1 dia e {0} h"
+msgstr "1 өдөр {0} ц"
+
+msgid "{0} dias e {1} h"
+msgstr "{0} өдөр {1} ц"
+
+msgid "Prefixo"
+msgstr "Угтвар"
+
+msgid "Origem"
+msgstr "Гарал үүсэл"
+
+msgid "Quando o DHCP pede"
+msgstr "DHCP хүсэх үед"
+
+msgid "Como o DHCP mandar"
+msgstr "DHCP-ийн заасны дагуу"
+
+msgid "NetBIOS sobre TCP/IP"
+msgstr "TCP/IP дээгүүрх NetBIOS"
+
+msgid "DNS cifrado (DoH) em {0}"
+msgstr "{0} дээрх шифрлэсэн DNS (DoH)"
+
+msgid "Servidor DHCP"
+msgstr "DHCP сервер"
+
+msgid "Servidor DHCPv6"
+msgstr "DHCPv6 сервер"
+
+msgid "Servidor DNS"
+msgstr "DNS сервер"
+
+msgid "Servidor WINS"
+msgstr "WINS сервер"
+
+msgid "do Windows"
+msgstr "Windows үүсгэсэн"
+
+msgid "Procurando"
+msgstr "Хайж байна"
+
+msgid "Confirmando"
+msgstr "Баталж байна"
+
+msgid "A confirmar"
+msgstr "Батлах шаардлагатай"
+
+msgid "Permanente"
+msgstr "Байнгын"
+
+msgid "roteador"
+msgstr "чиглүүлэгч"
+
+msgid "WPA, antiga e fraca"
+msgstr "WPA, хуучин бөгөөд сул"
+
+msgid "Exigida"
+msgstr "Заавал шаардана"
+
+msgid "Aceita"
+msgstr "Хүлээн зөвшөөрнө"
+
+msgid "canal {0} de {1}"
+msgstr "{1} дээрх {0}-р суваг"
+
+msgid "Aberta"
+msgstr "Нээлттэй"
+
+msgid "AES de 128 bits (CCMP)"
+msgstr "128 битийн AES (CCMP)"
+
+msgid "AES de 128 bits (GCMP)"
+msgstr "128 битийн AES (GCMP)"
+
+msgid "AES de 256 bits (CCMP)"
+msgstr "256 битийн AES (CCMP)"
+
+msgid "AES de 256 bits (GCMP)"
+msgstr "256 битийн AES (GCMP)"
+
+msgid "Desconectando"
+msgstr "Салгаж байна"
+
+msgid "Associando"
+msgstr "Холбогдож бүртгүүлж байна"
+
+msgid "Procurando a rede"
+msgstr "Сүлжээг хайж байна"
+
+msgid "Autenticando"
+msgstr "Баталгаажуулж байна"
+
+msgid "Perfil"
+msgstr "Профайл"
+
+msgid "Procura"
+msgstr "Хайлт"
+
+msgid "Cifra"
+msgstr "Шифр"
+
+msgid "Faixa"
+msgstr "Давтамжийн зурвас"
+
+msgid "A placa"
+msgstr "Адаптер"
+
+msgid "Resposta"
+msgstr "Хариу"
+
+msgid "Perdidas"
+msgstr "Алдагдсан"
+
+msgid "{0} de {1} perguntas"
+msgstr "{1} хүсэлтээс {0}"
+
+msgid "Conectando"
+msgstr "Холбогдож байна"
+
+msgid "{0} recebidos e {1} enviados"
+msgstr "{0} хүлээн авсан, {1} илгээсэн"
+
+msgid "Aceito"
+msgstr "Дэмждэг"
+
+msgid "Suporte a SR-IOV"
+msgstr "SR-IOV дэмжлэг"
+
+msgid "Modem a cabo"
+msgstr "Кабелийн модем"
+
+msgid "Infravermelho"
+msgstr "Хэт улаан туяа"
+
+msgid "Pronto"
+msgstr "Бэлэн"
+
+msgid "Em roaming"
+msgstr "Роумингд байна"
+
+msgid "Assinante (IMSI)"
+msgstr "Захиалагч (IMSI)"
+
+msgid "Modem e chip"
+msgstr "Модем ба SIM карт"
+
+msgid "o do TCP/IP e do DNS"
+msgstr "TCP/IP болон DNS-ийн ашигладаг нэр"
+
+msgid "completa o nome"
+msgstr "нэрийг гүйцээнэ"
+
+msgid "Nada"
+msgstr "Юу ч алга"
+
+msgid "Particular"
+msgstr "Хувийн"
+
+msgid "Ilimitada"
+msgstr "Хязгааргүй"
+
+msgid "CNAME (apelido)"
+msgstr "CNAME (хоч нэр)"
+
+msgid "MX (correio)"
+msgstr "MX (шуудан)"
+
+msgid "TXT (texto)"
+msgstr "TXT (текст)"
+
+msgid "Restrita"
+msgstr "Хязгаарлагдмал"
+
+msgid "1 = sim"
+msgstr "1 = тийм"
+
+msgid "pasta"
+msgstr "хавтас"
+
+msgid "impressora"
+msgstr "принтер"
+
+msgid "dispositivo"
+msgstr "төхөөрөмж"
+
+msgid "{0} travas"
+msgstr "{0} түгжээ"
+
+msgid "cifrada"
+msgstr "шифрлэсэн"
+
+msgid "assinada"
+msgstr "гарын үсэгтэй"
+
+msgid "Abrindo"
+msgstr "Нээж байна"
+
+msgid "Identificando-se"
+msgstr "Нэвтэрч байна"
+
+msgid "Identificada"
+msgstr "Нэвтэрсэн"
+
+msgid "{0} quadros"
+msgstr "{0} кадр"
+
+msgid "Erros"
+msgstr "Алдаа"
+
+msgid "Mensagens"
+msgstr "Мессеж"
+
+msgid "comparar"
+msgstr "харьцуулах"
+
+msgid "reservar"
+msgstr "нөөцлөх"
+
+msgid "guardar a hora"
+msgstr "цагийг хадгалах"
+
+msgid "nunca"
+msgstr "хэзээ ч үгүй"
+
+msgid "livres: {0}"
+msgstr "сул: {0}"
+
+msgid "cotas"
+msgstr "квот"
+
+msgid "fornecedor"
+msgstr "нийлүүлэгч"
+
+msgid "alerta"
+msgstr "сэрэмжлүүлэг"

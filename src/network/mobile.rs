@@ -57,7 +57,7 @@ fn register(state: i32) -> &'static str {
 
 /// A taxa de erros da telefonia, de 0 a 7: até quantos por cento dos bits.
 fn errors(level: u32) -> &'static str {
-    ["menos de 0,2 %", "de 0,2 a 0,4 %", "de 0,4 a 0,8 %", "de 0,8 a 1,6 %", "de 1,6 a 3,2 %", "de 3,2 a 6,4 %", "de 6,4 a 12,8 %", "mais de 12,8 %"].get(level as usize).copied().unwrap_or("")
+    ["menos de 0,2 %", "0,2–0,4 %", "0,4–0,8 %", "0,8–1,6 %", "1,6–3,2 %", "3,2–6,4 %", "6,4–12,8 %", "mais de 12,8 %"].get(level as usize).copied().unwrap_or("")
 }
 
 fn text(asked: windows::core::Result<BSTR>) -> String {

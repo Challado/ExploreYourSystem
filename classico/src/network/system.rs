@@ -281,16 +281,16 @@ fn port_of(place: &str) -> String {
 
 // --- Protocolos ---------------------------------------------------------------------------
 
-/// O nome de um grupo e, de cada linha, a posição no que o Windows devolve e o nome.
-type Group = (&'static str, &'static [(usize, &'static str)]);
+/// O protocolo, o sentido (se separa os dois) e, de cada linha, a posição no que o Windows devolve e o nome.
+type Group = ((&'static str, &'static str), &'static [(usize, &'static str)]);
 
 const IP: [Group; 2] = [
     (
-        "IP — recebimento",
+        ("IP", "Recebimento"),
         &[(2, "Datagramas recebidos"), (8, "Entregues aos protocolos"), (3, "Erros de cabeçalho"), (4, "Erros de endereço"), (6, "Protocolo desconhecido"), (7, "Descartados"), (14, "Remontagens pedidas"), (15, "Remontagens feitas"), (16, "Remontagens falhas")],
     ),
     (
-        "IP — envio",
+        ("IP", "Envio"),
         &[
             (9, "Datagramas pedidos para envio"),
             (5, "Encaminhados"),
@@ -309,7 +309,7 @@ const IP: [Group; 2] = [
     ),
 ];
 const OF_TCP: [Group; 1] = [(
-    "TCP",
+    ("TCP", ""),
     &[
         (8, "Conexões estabelecidas agora"),
         (4, "Conexões abertas por nós (ativas)"),
@@ -326,14 +326,14 @@ const OF_TCP: [Group; 1] = [(
         (2, "Maior espera antes de repetir (ms)"),
     ],
 )];
-const UDP: [Group; 1] = [("UDP", &[(0, "Datagramas recebidos"), (3, "Datagramas enviados"), (1, "Recebidos sem porta aberta"), (2, "Recebidos com erro"), (4, "Portas em escuta")])];
+const UDP: [Group; 1] = [(("UDP", ""), &[(0, "Datagramas recebidos"), (3, "Datagramas enviados"), (1, "Recebidos sem porta aberta"), (2, "Recebidos com erro"), (4, "Portas em escuta")])];
 const ICMP: [Group; 2] = [
     (
-        "ICMP — recebimento",
+        ("ICMP", "Recebimento"),
         &[(7, "Pedidos de eco (ping)"), (8, "Respostas de eco"), (2, "Destino inalcançável"), (3, "Tempo esgotado no caminho"), (6, "Avisos de rota melhor"), (0, "Mensagens"), (1, "Mensagens com erro")],
     ),
     (
-        "ICMP — envio",
+        ("ICMP", "Envio"),
         &[(20, "Pedidos de eco (ping)"), (21, "Respostas de eco"), (15, "Destino inalcançável"), (16, "Tempo esgotado no caminho"), (19, "Avisos de rota melhor"), (13, "Mensagens"), (14, "Mensagens com erro")],
     ),
 ];
@@ -344,8 +344,9 @@ pub fn protocols() -> Vec<Entry> {
     let mut add = |call: unsafe fn(*mut u32) -> u32, groups: &[Group]| {
         let mut data = [0u32; 32];
         if unsafe { call(data.as_mut_ptr()) } == 0 {
-            for (title, rows) in groups {
-                out.extend(facts(&tr(title), rows.iter().map(|(at, name)| line(PROTOCOLS, name, thousands(data[*at] as u64), "")).collect()));
+            for ((protocol, way), rows) in groups {
+                let title = if way.is_empty() { protocol.to_string() } else { format!("{protocol} — {}", tr(way)) };
+                out.extend(facts(&title, rows.iter().map(|(at, name)| line(PROTOCOLS, name, thousands(data[*at] as u64), "")).collect()));
             }
         }
     };
