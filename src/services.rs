@@ -705,6 +705,8 @@ pub struct File {
     pub info: FileInfo,
     pub found: bool,
     pub date: String,
+    /// Quando apareceu neste disco (FILETIME; 0 = não se sabe).
+    pub created: i64,
     pub size: u64,
     /// Quem mais pode trocar o arquivo.
     pub writers: String,
@@ -740,6 +742,7 @@ pub fn files(paths: &[&str]) -> Vec<File> {
             info: process::file_info(path),
             found: meta.is_some(),
             date: meta.as_ref().and_then(|m| m.modified().ok()).map_or(String::new(), |time| local_time(filetime(time))),
+            created: meta.as_ref().and_then(|m| m.created().ok()).map_or(0, filetime),
             size: meta.as_ref().map_or(0, |m| m.len()),
             writers: if meta.is_some() { named(file_writers(path)) } else { String::new() },
             header: if meta.is_some() { crate::pe::read(path).header } else { None },

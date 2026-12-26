@@ -54,7 +54,7 @@ pub fn rows() -> Vec<Row> {
 }
 
 /// Quem entrou por este teclado ou de longe, e quando: a sessão, o nome e a hora. Só no XP.
-fn logons() -> Vec<(u32, String, u64)> {
+pub fn logons() -> Vec<(u32, String, u64)> {
     let (mut count, mut list, mut out) = (0, 0usize, Vec::new());
     unsafe {
         if LsaEnumerateLogonSessions(&mut count, &mut list) != 0 || list == 0 {

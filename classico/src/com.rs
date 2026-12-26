@@ -41,6 +41,11 @@ impl Library {
     pub fn open() -> Option<Self> {
         (unsafe { CoInitialize(0) } >= 0).then_some(Self(()))
     }
+    /// O mesmo, de um objeto que vive em outro processo.
+    fn make_local(&self, class: &Id, face: &Id) -> Option<Object> {
+        let mut out = 0;
+        (unsafe { CoCreateInstance(class.as_ptr(), 0, 4, face.as_ptr(), &mut out) } >= 0 && out != 0).then_some(Object(out))
+    }
     fn make(&self, class: &Id, face: &Id) -> Option<Object> {
         let mut out = 0;
         (unsafe { CoCreateInstance(class.as_ptr(), 0, 1, face.as_ptr(), &mut out) } >= 0 && out != 0).then_some(Object(out))
@@ -211,6 +216,63 @@ pub fn shortcut(library: &Library, path: &str) -> Option<(String, String)> {
         });
         (!target.is_empty()).then_some((target, arguments))
     }
+}
+
+/// Grava um atalho para um programa.
+pub fn make_shortcut(library: &Library, path: &str, program: &str, arguments: &str, folder: &str) -> bool {
+    let wide = crate::text::wide();
+    let Some(link) = library.make(&id(0x2_1401, 0, 0, SHELL), &id(if wide { 0x2_14F9 } else { 0x2_14EE }, 0, 0, SHELL)) else { return false };
+    // SAFETY: as posições são as da interface publicada, e os textos vivem até o fim da chamada.
+    unsafe {
+        // O caminho, os parâmetros e a pasta em que o programa começa.
+        for (at, value) in [(20, program), (11, arguments), (9, folder)] {
+            let value = crate::text::z(value);
+            if call!(link, at, value.at()) < 0 {
+                return false;
+            }
+        }
+        let mut file = 0;
+        if call!(link, 0, id(0x10B, 0, 0, SHELL).as_ptr(), &mut file as *mut usize) < 0 || file == 0 {
+            return false;
+        }
+        let file = Object(file);
+        call!(file, 6, utf16(path).as_ptr(), 1) >= 0
+    }
+}
+
+// --- Transferências em segundo plano ----------------------------------------------------------
+
+/// O nome, o programa que roda no fim e os argumentos dele, de cada transferência de todos.
+pub fn jobs(library: &Library) -> Vec<(String, String, String)> {
+    let mut out = Vec::new();
+    let class = id(0x4991_D34B, 0x80A1, 0x4291, [0x83, 0xB6, 0x33, 0x28, 0x36, 0x6B, 0x90, 0x97]);
+    let face = id(0x5CE3_4C0D, 0x0DC9, 0x4C1F, [0x89, 0x7C, 0xDA, 0xA1, 0xB7, 0x8C, 0xEE, 0x7C]);
+    let Some(manager) = library.make_local(&class, &face) else { return out };
+    // SAFETY: como acima; cada texto devolvido é lido e liberado por `given`.
+    unsafe {
+        let mut list = 0;
+        // 1 = de todas as contas: só para o administrador.
+        if (call!(manager, 5, 1, &mut list as *mut usize) < 0 || list == 0) && (call!(manager, 5, 0, &mut list as *mut usize) < 0 || list == 0) {
+            return out;
+        }
+        let list = Object(list);
+        loop {
+            let (mut job, mut count) = (0usize, 0u32);
+            if call!(list, 3, 1, &mut job as *mut usize, &mut count as *mut u32) != 0 || job == 0 {
+                break;
+            }
+            let (job, mut second) = (Object(job), 0);
+            // Só do BITS 1.5 em diante uma transferência sabe rodar um programa.
+            if call!(job, 0, id(0x54B5_0739, 0x686F, 0x45EB, [0x9D, 0xFF, 0xD6, 0xA9, 0xA0, 0xFA, 0xA9, 0xAF]).as_ptr(), &mut second as *mut usize) < 0 || second == 0 {
+                continue;
+            }
+            let (second, mut name, mut program, mut arguments) = (Object(second), 0usize, 0usize, 0usize);
+            call!(second, 17, &mut name as *mut usize);
+            call!(second, 35, &mut program as *mut usize, &mut arguments as *mut usize);
+            out.push((given(name), given(program), given(arguments)));
+        }
+    }
+    out
 }
 
 // --- WMI ---------------------------------------------------------------------------------------

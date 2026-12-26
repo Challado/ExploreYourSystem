@@ -22887,3 +22887,501 @@ msgstr "Szukaj"
 
 msgid "O que não foi salvo nele se perde."
 msgstr "Niezapisane w nim dane przepadną."
+
+msgid "Programas com que as extensões conversam"
+msgstr "Programy, z którymi komunikują się rozszerzenia"
+
+msgid "Quando a extensão pede"
+msgstr "Gdy zażąda tego rozszerzenie"
+
+msgid "O Agendador sabe quando, mas não diz"
+msgstr "Harmonogram zadań wie kiedy, ale tego nie podaje"
+
+msgid "Escondida do Agendador"
+msgstr "Ukryte przed Harmonogramem zadań"
+
+msgid "sem descritor de segurança: ninguém consegue vê-la nem apagá-la pelo Agendador"
+msgstr "brak deskryptora zabezpieczeń: nikt nie może go zobaczyć ani usunąć w Harmonogramie zadań"
+
+msgid "Uma vez, na próxima partida"
+msgstr "Raz, przy następnym rozruchu"
+
+msgid "Subsistemas do Windows"
+msgstr "Podsystemy systemu Windows"
+
+msgid "Arquivos a trocar ou apagar na próxima partida"
+msgstr "Pliki do podmiany lub usunięcia przy następnym rozruchu"
+
+msgid "Programa que o fabricante guardou no BIOS"
+msgstr "Program zapisany przez producenta w BIOS-ie"
+
+msgid "Rede — por onde passa o tráfego dos programas (Winsock)"
+msgstr "Sieć — którędy przechodzi ruch programów (Winsock)"
+
+msgid "Rede — quem responde pelos nomes (Winsock)"
+msgstr "Sieć — kto rozpoznaje nazwy (Winsock)"
+
+msgid "Ao carregar o Windows"
+msgstr "Podczas ładowania systemu Windows"
+
+msgid "Ao iniciar o núcleo do Windows"
+msgstr "Podczas uruchamiania jądra systemu Windows"
+
+msgid "Na inicialização, uns dois minutos depois"
+msgstr "Przy uruchomieniu, około dwóch minut później"
+
+msgid "Drivers que carregam junto com o Windows"
+msgstr "Sterowniki ładowane razem z systemem Windows"
+
+msgid "Drivers do começo da partida"
+msgstr "Sterowniki z początku rozruchu"
+
+msgid "Drivers automáticos"
+msgstr "Sterowniki automatyczne"
+
+msgid "Serviços automáticos"
+msgstr "Usługi automatyczne"
+
+msgid "Serviços e drivers"
+msgstr "Usługi i sterowniki"
+
+msgid "vai ser apagado"
+msgstr "zostanie usunięty"
+
+msgid "vai para {0}"
+msgstr "trafi do {0}"
+
+msgid "Desligado neste Windows"
+msgstr "Wyłączone w tej wersji systemu Windows"
+
+msgid "Em cada programa que usa a rede"
+msgstr "W każdym programie korzystającym z sieci"
+
+msgid "no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "w środku drogi: przechodzi przez niego ruch pozostałych"
+
+msgid "Ao procurar um nome na rede"
+msgstr "Podczas wyszukiwania nazwy w sieci"
+
+msgid "Em cada programa em .NET Framework"
+msgstr "W każdym programie .NET Framework"
+
+msgid "Em cada programa em .NET"
+msgstr "W każdym programie .NET"
+
+msgid "Em cada programa em Java"
+msgstr "W każdym programie Java"
+
+msgid "Em cada programa em Node.js"
+msgstr "W każdym programie Node.js"
+
+msgid "Em cada janela do Python"
+msgstr "W każdym oknie języka Python"
+
+msgid "Perfilador desligado"
+msgstr "Profiler wyłączony"
+
+msgid "Novo item na inicialização…"
+msgstr "Nowy element autostartu…"
+
+msgid "Abrir com atraso…"
+msgstr "Otwieraj z opóźnieniem…"
+
+msgid "Abrir junto com o Windows…"
+msgstr "Otwieraj razem z systemem Windows…"
+
+msgid "Registro (chave Run)"
+msgstr "Rejestr (klucz Run)"
+
+msgid "Atalho na pasta Inicializar"
+msgstr "Skrót w folderze Autostart"
+
+msgid "Por onde:"
+msgstr "Sposób:"
+
+msgid "Esperar depois do logon:"
+msgstr "Czekaj po zalogowaniu:"
+
+msgid "segundos"
+msgstr "sekund"
+
+msgid "Programa:"
+msgstr "Program:"
+
+msgid "Argumentos:"
+msgstr "Argumenty:"
+
+msgid "Nome:"
+msgstr "Nazwa:"
+
+msgid "Abrir como administrador, sem o Windows perguntar"
+msgstr "Otwieraj jako administrator, bez pytania ze strony systemu Windows"
+
+msgid "A tarefa abre o programa depois da espera, e o item de agora fica desativado, sem ser apagado. Para voltar atrás, ative o item e exclua a tarefa."
+msgstr "Zadanie otwiera program po odczekaniu, a obecny element zostaje wyłączony, ale nie usunięty. Aby to cofnąć, włącz element i usuń zadanie."
+
+msgid "Só a tarefa agendada sabe esperar e abrir como administrador."
+msgstr "Tylko zaplanowane zadanie potrafi czekać i otwierać jako administrator."
+
+msgid "Só a tarefa agendada sabe esperar e abrir como administrador; pelas outras duas, o Windows não abre um programa que peça administrador."
+msgstr "Tylko zaplanowane zadanie potrafi czekać i otwierać jako administrator; w pozostałych dwóch przypadkach system Windows nie otworzy programu wymagającego uprawnień administratora."
+
+msgid "Escolha o programa."
+msgstr "Wybierz program."
+
+msgid "O arquivo não existe: {0}"
+msgstr "Plik nie istnieje: {0}"
+
+msgid "Escreva um nome sem \\ / : * ? \" < > |"
+msgstr "Wpisz nazwę bez znaków \\ / : * ? \" < > |"
+
+msgid "Já existe um item com este nome."
+msgstr "Element o tej nazwie już istnieje."
+
+msgid "Não foi possível criar o atalho: {0}"
+msgstr "Nie można utworzyć skrótu: {0}"
+
+msgid "Acesso negado: criar uma tarefa que roda no logon pede administrador."
+msgstr "Odmowa dostępu: utworzenie zadania uruchamianego przy logowaniu wymaga uprawnień administratora."
+
+msgid "O Agendador de Tarefas recusou: {0}"
+msgstr "Harmonogram zadań odmówił: {0}"
+
+msgid "Bibliotecas que o Windows deixa prontas para todos (KnownDLLs)"
+msgstr "Biblioteki, które system Windows trzyma gotowe dla wszystkich (KnownDLLs)"
+
+msgid "Drivers de fonte"
+msgstr "Sterowniki czcionek"
+
+msgid "Relatório de erros — quem ajuda quando um programa trava"
+msgstr "Raportowanie błędów — kto pomaga po awarii programu"
+
+msgid "Telemetria de compatibilidade"
+msgstr "Telemetria zgodności"
+
+msgid "Com a tarefa de compatibilidade do Windows"
+msgstr "Z zadaniem zgodności systemu Windows"
+
+msgid "Rede — métodos de entrada (EAP)"
+msgstr "Sieć — metody uwierzytelniania (EAP)"
+
+msgid "Rede — métodos de entrada de outras empresas (EAP)"
+msgstr "Sieć — metody uwierzytelniania innych firm (EAP)"
+
+msgid "Ao entrar numa rede com senha"
+msgstr "Podczas łączenia z siecią z hasłem"
+
+msgid "Criptografia — provedores"
+msgstr "Kryptografia — dostawcy"
+
+msgid "Criptografia — provedores antigos (CryptoAPI)"
+msgstr "Kryptografia — starsi dostawcy (CryptoAPI)"
+
+msgid "Em cada programa que usa criptografia"
+msgstr "W każdym programie korzystającym z kryptografii"
+
+msgid "Criptografia — quem diz se uma assinatura vale"
+msgstr "Kryptografia — kto decyduje, czy podpis jest ważny"
+
+msgid "Ao conferir uma assinatura"
+msgstr "Podczas sprawdzania podpisu"
+
+msgid "Criptografia — quem lê a assinatura de cada tipo de arquivo"
+msgstr "Kryptografia — kto odczytuje podpis każdego typu pliku"
+
+msgid "Serviços de texto e teclados"
+msgstr "Usługi tekstowe i klawiatury"
+
+msgid "Ao digitar com ele"
+msgstr "Podczas pisania z jego użyciem"
+
+msgid "Métodos de entrada antigos (IME)"
+msgstr "Starsze metody wprowadzania (IME)"
+
+msgid "Acessibilidade — recursos que o Windows sabe abrir"
+msgstr "Ułatwienia dostępu — funkcje, które system Windows potrafi otworzyć"
+
+msgid "Acessibilidade — recursos ligados"
+msgstr "Ułatwienia dostępu — włączone funkcje"
+
+msgid "Ao ser ligado na acessibilidade"
+msgstr "Po włączeniu w ułatwieniach dostępu"
+
+msgid "Pesquisa do Windows — idiomas trocados"
+msgstr "Wyszukiwanie systemu Windows — podmienione języki"
+
+msgid "Com a pesquisa do Windows"
+msgstr "Z wyszukiwaniem systemu Windows"
+
+msgid "Sessão remota — programas copiados para cada conta"
+msgstr "Sesja zdalna — programy kopiowane do każdego konta"
+
+msgid "Sessão remota — programas copiados para cada conta, uma vez"
+msgstr "Sesja zdalna — programy kopiowane do każdego konta, raz"
+
+msgid "Conexão remota — suplementos do programa de conexão"
+msgstr "Połączenie zdalne — dodatki programu do łączenia"
+
+msgid "Ao conectar a outro computador"
+msgstr "Podczas łączenia z innym komputerem"
+
+msgid "Aparelho portátil — ao conectar"
+msgstr "Urządzenie przenośne — przy podłączeniu"
+
+msgid "Ao conectar o aparelho"
+msgstr "Po podłączeniu urządzenia"
+
+msgid "Aparelho portátil — ao desconectar"
+msgstr "Urządzenie przenośne — przy odłączeniu"
+
+msgid "Ao desconectar o aparelho"
+msgstr "Po odłączeniu urządzenia"
+
+msgid "Logon do Windows — outros shells"
+msgstr "Logowanie systemu Windows — inne powłoki"
+
+msgid "Painel de controle — itens de programas"
+msgstr "Panel sterowania — elementy programów"
+
+msgid "Ao abrir o Painel de Controle"
+msgstr "Podczas otwierania Panelu sterowania"
+
+msgid "Limpeza de disco"
+msgstr "Oczyszczanie dysku"
+
+msgid "Ao limpar um disco"
+msgstr "Podczas oczyszczania dysku"
+
+msgid "Ferramentas das propriedades de um disco"
+msgstr "Narzędzia we właściwościach dysku"
+
+msgid "Ao abrir a ferramenta"
+msgstr "Podczas otwierania narzędzia"
+
+msgid "Visualização de arquivos"
+msgstr "Podgląd plików"
+
+msgid "Ao mostrar um arquivo no painel do Explorer"
+msgstr "Podczas wyświetlania pliku w okienku Eksploratora"
+
+msgid "Reprodução automática — quem se oferece"
+msgstr "Autoodtwarzanie — kto się zgłasza"
+
+msgid "Ao colocar um disco ou pendrive"
+msgstr "Po włożeniu płyty lub dysku USB"
+
+msgid "Codecs e drivers de som e de vídeo (Drivers32)"
+msgstr "Kodeki oraz sterowniki dźwięku i wideo (Drivers32)"
+
+msgid "Leitores de imagem"
+msgstr "Dekodery obrazów"
+
+msgid "Ao abrir uma imagem"
+msgstr "Podczas otwierania obrazu"
+
+msgid "Gravadores de imagem"
+msgstr "Kodery obrazów"
+
+msgid "Ao gravar uma imagem"
+msgstr "Podczas zapisywania obrazu"
+
+msgid "Conversores de imagem"
+msgstr "Konwertery obrazów"
+
+msgid "Efeitos de som"
+msgstr "Efekty dźwiękowe"
+
+msgid "Com o serviço de som"
+msgstr "Z usługą dźwięku"
+
+msgid "Pesquisas do Explorer"
+msgstr "Wyszukiwania w Eksploratorze"
+
+msgid "Variáveis de ambiente que carregam código"
+msgstr "Zmienne środowiskowe ładujące kod"
+
+msgid "Extensões do Windows de um arquivo só"
+msgstr "Jednoplikowe rozszerzenia systemu Windows"
+
+msgid "Contadores de desempenho"
+msgstr "Liczniki wydajności"
+
+msgid "Classes que uma conta trocou pelas do computador"
+msgstr "Klasy komputera podmienione przez konto"
+
+msgid "Compatibilidade — consertos instalados para programas"
+msgstr "Zgodność — poprawki zainstalowane dla programów"
+
+msgid "Transferências que rodam um programa ao terminar (BITS)"
+msgstr "Transfery uruchamiające program po zakończeniu (BITS)"
+
+msgid "Tarefas agendadas que o Agendador não mostra"
+msgstr "Zaplanowane zadania, których Harmonogram zadań nie pokazuje"
+
+msgid "Propriedades de arquivos"
+msgstr "Właściwości plików"
+
+msgid "Discos e pendrives — o que cada um manda abrir"
+msgstr "Dyski i pamięci USB — co każdy każe otworzyć"
+
+msgid "Gadgets da área de trabalho"
+msgstr "Gadżety pulpitu"
+
+msgid "Office — modelos e suplementos das pastas de inicialização"
+msgstr "Office — szablony i dodatki w folderach startowych"
+
+msgid "Quando um programa em .NET trava"
+msgstr "Gdy program .NET ulegnie awarii"
+
+msgid "Quando um programa para de responder"
+msgstr "Gdy program przestanie odpowiadać"
+
+msgid "Em cada programa do Office"
+msgstr "W każdym programie pakietu Office"
+
+msgid "Com o Word"
+msgstr "Z programem Word"
+
+msgid "Com o Excel"
+msgstr "Z programem Excel"
+
+msgid "Com o PowerPoint"
+msgstr "Z programem PowerPoint"
+
+msgid "Com o servidor de DNS"
+msgstr "Z serwerem DNS"
+
+msgid "Com o controlador de domínio"
+msgstr "Z kontrolerem domeny"
+
+msgid "Com o gerenciador do servidor"
+msgstr "Z Menedżerem serwera"
+
+msgid "Com as pastas da Web"
+msgstr "Z folderami sieci Web"
+
+msgid "Com o servidor de DHCP"
+msgstr "Z serwerem DHCP"
+
+msgid "Ao ler os contadores de desempenho"
+msgstr "Podczas odczytu liczników wydajności"
+
+msgid "no núcleo do Windows"
+msgstr "w jądrze systemu Windows"
+
+msgid "Em cada programa que pede esta classe"
+msgstr "W każdym programie, który żąda tej klasy"
+
+msgid "no lugar de {0}"
+msgstr "zamiast {0}"
+
+msgid "entra em {0}"
+msgstr "wchodzi do {0}"
+
+msgid "Ao terminar a transferência"
+msgstr "Po zakończeniu transferu"
+
+msgid "Ao mostrar os detalhes de um arquivo"
+msgstr "Podczas wyświetlania szczegółów pliku"
+
+msgid "Ao abrir o disco"
+msgstr "Podczas otwierania dysku"
+
+msgid "{0} para abrir, em {1}"
+msgstr "{0} na otwarcie, {1}"
+
+msgid "{0} para abrir, em {1}: {2} além do normal"
+msgstr "{0} na otwarcie, {1}: {2} dłużej niż zwykle"
+
+msgid "{0} depois do logon"
+msgstr "{0} po zalogowaniu"
+
+msgid "{0} depois de ligar"
+msgstr "{0} po włączeniu"
+
+msgid "marcado para rodar como administrador: o Windows não o abre no logon; use uma tarefa agendada"
+msgstr "oznaczony do uruchamiania jako administrator: system Windows nie otwiera go przy logowaniu; użyj zaplanowanego zadania"
+
+msgid "está numa pasta temporária"
+msgstr "jest w folderze tymczasowym"
+
+msgid "outras contas podem trocar o arquivo"
+msgstr "inne konta mogą podmienić plik"
+
+msgid "iniciado também por outro item"
+msgstr "uruchamiany także przez inny element"
+
+msgid "iniciado também por outros {0} itens"
+msgstr "uruchamiany także przez inne elementy: {0}"
+
+msgid "Um serviço ou driver se desliga pelo tipo de inicialização dele, no botão direito."
+msgstr "Usługę lub sterownik wyłącza się, zmieniając typ uruchamiania pod prawym przyciskiem myszy."
+
+msgid "Só com observações"
+msgstr "Tylko z uwagami"
+
+msgid "Só as novas desta semana"
+msgstr "Tylko nowe z tego tygodnia"
+
+msgid "Só as que atrasaram a partida"
+msgstr "Tylko te, które opóźniły uruchomienie"
+
+msgid "Abertas a outras contas ou vindas da Internet"
+msgstr "Otwarte dla innych kont lub pobrane z Internetu"
+
+msgid "Atraso na partida"
+msgstr "Opóźnienie uruchamiania"
+
+msgid "Depois do logon"
+msgstr "Po zalogowaniu"
+
+msgid "Onde está registrado"
+msgstr "Gdzie zarejestrowano"
+
+msgid "Acessibilidade"
+msgstr "Ułatwienia dostępu"
+
+msgid "Aparelho portátil"
+msgstr "Urządzenie przenośne"
+
+msgid "Compatibilidade"
+msgstr "Zgodność"
+
+msgid "Conexão remota"
+msgstr "Połączenie zdalne"
+
+msgid "Depuradores de imagem"
+msgstr "Debugery obrazu"
+
+msgid "Diretiva de grupo"
+msgstr "Zasady grupy"
+
+msgid "Discos e pendrives"
+msgstr "Dyski i pamięci USB"
+
+msgid "Eventos do WMI"
+msgstr "Zdarzenia WMI"
+
+msgid "Filtros de vídeo e de som"
+msgstr "Filtry wideo i dźwięku"
+
+msgid "Logon do Windows"
+msgstr "Logowanie systemu Windows"
+
+msgid "Painel de controle"
+msgstr "Panel sterowania"
+
+msgid "Partida do sistema"
+msgstr "Rozruch systemu"
+
+msgid "Pesquisa do Windows"
+msgstr "Wyszukiwanie systemu Windows"
+
+msgid "Relatório de erros"
+msgstr "Raportowanie błędów"
+
+msgid "Reprodução automática"
+msgstr "Autoodtwarzanie"
+
+msgid "Tela de entrada"
+msgstr "Ekran logowania"

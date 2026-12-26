@@ -121,6 +121,23 @@ fn ask_session<T>(session: u32, class: WTS_INFO_CLASS, least: usize, read: impl 
     }
 }
 
+/// Quando cada sessão com alguém entrou (FILETIME).
+pub fn entries() -> Vec<(u32, i64)> {
+    let mut out = Vec::new();
+    // SAFETY: a lista é do Windows, lida até `count` e devolvida.
+    unsafe {
+        let (mut sessions, mut count) = (std::ptr::null_mut::<WTS_SESSION_INFOW>(), 0u32);
+        if WTSEnumerateSessionsW(None, 0, 1, &mut sessions, &mut count).is_ok() {
+            for session in std::slice::from_raw_parts(sessions, count as usize) {
+                let info = ask_session(session.SessionId, WTSSessionInfo, size_of::<WTSINFOW>(), |data| std::ptr::read_unaligned(data as *const WTSINFOW));
+                out.extend(info.map(|info| (session.SessionId, info.LogonTime)));
+            }
+            WTSFreeMemory(sessions as *mut c_void);
+        }
+    }
+    out
+}
+
 /// O endereço de quem se conectou: o IPv4 vem dois bytes adiante, o IPv6 desde o começo.
 fn client_address(family: u32, address: &[u8; 20]) -> String {
     match family {

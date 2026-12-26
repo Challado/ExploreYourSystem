@@ -3,6 +3,36 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.17.0
+
+**Novo**
+- Execuções automáticas passou a mostrar também o que não está na pasta Inicializar nem na chave Run, em dezenas de lugares novos:
+  - os serviços e os drivers que partem com o Windows, com o tipo de inicialização no botão direito
+  - as tarefas agendadas que o próprio Agendador não mostra, e as transferências que rodam um programa ao terminar
+  - o programa que o fabricante guardou no BIOS, e os arquivos que o Windows vai trocar ou apagar na próxima partida
+  - variáveis de ambiente que carregam código, por onde passa o tráfego da rede, criptografia, idiomas e teclados, acessibilidade,
+    imagens, som, sessão remota, limpeza de disco, relatório de erros, pastas de inicialização do Office e os programas com que as
+    extensões do navegador conversam
+- 18 colunas novas:
+  - observações: o que merece atenção em cada item (outras contas podem trocar o arquivo, está numa pasta temporária, é iniciado
+    também por outro item, pede administrador e por isso não abre no logon)
+  - quanto cada um atrasou a partida, segundo o próprio Windows, e quanto tempo depois do logon ele abriu
+  - quando foi visto pela primeira vez, onde está registrado, de onde o arquivo foi baixado, quem mais pode trocá-lo e o último uso
+  - do processo que está aberto agora: quando iniciou, a memória e o tempo de CPU
+  - do arquivo: tamanho, criação, arquitetura, proteções, versão mínima do Windows e modo de compatibilidade
+- Criar um item: "Novo item na inicialização" (em "Utilitários do sistema" e no botão direito) põe um programa para abrir com o
+  Windows, pela chave Run, por um atalho ou por uma tarefa agendada, para uma conta ou para todas
+- "Abrir com atraso", no botão direito: o programa espera alguns segundos depois do logon, e o item antigo fica desativado, sem ser
+  apagado. "Abrir junto com o Windows", no menu de cada processo, já preenche a caixa
+- Filtros novos: só com observações, só as novas desta semana, só as que atrasaram a partida e as abertas a outras contas ou vindas
+  da Internet
+- O aviso de algo novo no início do Windows cobre também os serviços e os drivers
+- Windows clássicos: os mesmos assuntos (os que existem lá), 13 colunas, a caixa do item novo, "Abrir junto com o Windows", ativar e
+  desativar sem apagar, e executar agora. Esperar depois do logon não há: o Agendador desses Windows não sabe fazer isso
+
+**Corrigido**
+- Execuções automáticas: no filtro "Onde", vários nomes saíam em português em qualquer idioma
+
 ## 0.16.0
 
 **Novo**

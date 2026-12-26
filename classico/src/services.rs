@@ -157,7 +157,7 @@ fn joined(one: &str, other: &str) -> String {
 }
 
 /// Quem mais pode trocar o conteúdo de um arquivo.
-fn writers(path: &str) -> String {
+pub fn writers(path: &str) -> String {
     let mut name = utf16(path);
     name.push(0);
     let (mut data, mut needed) = (vec![0u8; 4096], 0);
@@ -312,7 +312,7 @@ fn exit(entry: &[u32]) -> Cell {
 }
 
 /// O caminho do driver; sem nenhum, vale o de costume.
-fn driver_path(path: &str, name: &str) -> String {
+pub fn driver_path(path: &str, name: &str) -> String {
     if path.is_empty() { format!("{}\\system32\\drivers\\{name}.sys", sys::windows_folder()) } else { executable(path) }
 }
 
@@ -379,7 +379,7 @@ fn safe_boot() -> [Vec<String>; 2] {
 }
 
 /// O caminho tem espaços e não tem aspas? O Windows tenta antes "C:\Arquivos.exe".
-fn unquoted(command: &str) -> bool {
+pub fn unquoted(command: &str) -> bool {
     let command = command.trim();
     !command.starts_with('"') && command.contains('\\') && executable(command).contains(' ')
 }
@@ -398,6 +398,25 @@ fn notes(kind: u32, service: bool, setup: &Setup, names: [&str; 3], safe: &[Vec<
     .filter(|(is, _)| *is)
     .map(|(_, text)| tr(text))
     .collect()
+}
+
+/// O serviço está rodando agora? Perguntar não o liga.
+pub fn is_running(name: &str) -> bool {
+    let (name, mut status) = (utf16(name), [0u32; 7]);
+    unsafe {
+        let manager = OpenSCManagerA(0, 0, 1);
+        let service = if manager == 0 { 0 } else { OpenServiceW(manager, name.as_ptr(), 4) };
+        let asked = service != 0 && QueryServiceStatus(service, status.as_mut_ptr()) != 0;
+        CloseServiceHandle(service);
+        CloseServiceHandle(manager);
+        asked && status[1] == 4
+    }
+}
+
+/// O tipo de inicialização de agora, como a página Serviços o escreve.
+pub fn start_of(name: &str) -> String {
+    let start = Key::open(HKLM, &format!("{ROOT}\\{name}")).and_then(|key| key.number("Start"));
+    start.and_then(|start| START.get(start as usize)).map_or(String::new(), |text| tr(text))
 }
 
 pub fn rows(page: usize) -> Vec<Row> {

@@ -4,8 +4,9 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use crate::connections::owners;
 use crate::app::with;
+use crate::autoruns::newitem;
+use crate::connections::owners;
 use crate::handles::{shell, who};
 use crate::pages::{self, *};
 use crate::reg::Key;
@@ -49,6 +50,11 @@ const CLOSE_HANDLE: usize = 28;
 const MEASURE: usize = 29;
 /// Quem está com o arquivo da linha: ver, pedir que feche, finalizar o dela, finalizar todos.
 const WHO: usize = 78;
+/// Execuções automáticas: um item novo (ou o do processo), ligar ou desligar, e abrir agora.
+const NEW_ENTRY: usize = 84;
+const START_WITH: usize = 85;
+const SWITCH_ENTRY: usize = 86;
+const RUN_ENTRY: usize = 87;
 const ASK_HOLDER: usize = 79;
 const END_HOLDER: usize = 80;
 const END_HOLDERS: usize = 81;
@@ -121,8 +127,11 @@ pub fn menu(main: H, at: Point) {
             CONNECTIONS if row.target != Target::Nothing => {
                 menu.item(CLOSE_CONNECTION, "Encerrar conexão").line();
             }
-            AUTORUNS if row.target != Target::Nothing => {
-                menu.item(REMOVE_ENTRY, "Excluir a entrada…").line();
+            AUTORUNS if matches!(row.target, Target::Value(..) | Target::File(_)) => {
+                if let Some(on) = newitem::state(&row.target) {
+                    menu.item(SWITCH_ENTRY, if on { "Desativar na inicialização" } else { "Ativar na inicialização" });
+                }
+                menu.item(RUN_ENTRY, "Executar agora").item(REMOVE_ENTRY, "Excluir a entrada…").line();
             }
             UNINSTALL if !row.command.is_empty() => {
                 menu.item(UNINSTALL_IT, "Desinstalar…");
@@ -162,11 +171,12 @@ pub fn menu(main: H, at: Point) {
             Target::Task16(..) => {
                 menu.item(KILL, "Encerrar tarefa").line();
             }
-            Target::Service(_) => {
+            Target::Service(service) => {
                 menu.item(START_SERVICE, "Iniciar serviço").item(STOP_SERVICE, "Parar serviço").item(RESTART_SERVICE, "Reiniciar serviço");
                 let kinds = Menu::popup();
-                let now = row.cells[2].text.as_str();
-                for (i, name) in START.iter().enumerate().filter(|(i, _)| *i > 1 || page == DRIVERS) {
+                let now = if page == AUTORUNS { crate::services::start_of(service) } else { row.cells[2].text.clone() };
+                // Os dois primeiros só servem aos drivers: um serviço já automático nunca está neles.
+                for (i, name) in START.iter().enumerate().filter(|(i, name)| *i > 1 || page == DRIVERS || tr(name) == now) {
                     kinds.check(START_TYPE + i, name, tr(name) == now);
                 }
                 menu.sub("Tipo de inicialização", kinds).line();
@@ -202,7 +212,11 @@ pub fn menu(main: H, at: Point) {
         }
         menu.item(DETAILS, "Detalhes…");
         if pages::folder(&row.path).is_some() {
-            menu.item(FOLDER, "Explorar pasta do arquivo").item(PROPERTIES, "Propriedades do arquivo").item(WHO, who::LABEL).line();
+            menu.item(FOLDER, "Explorar pasta do arquivo").item(PROPERTIES, "Propriedades do arquivo").item(WHO, who::LABEL);
+            if page == PROCESSES && row.path.to_ascii_lowercase().ends_with(".exe") {
+                menu.item(START_WITH, newitem::PROCESS_LABEL);
+            }
+            menu.line();
         }
         menu.with_key(COPY, "Copiar linha", "Ctrl+C");
     }
@@ -232,6 +246,9 @@ pub fn menu(main: H, at: Point) {
     if page == CONNECTIONS {
         menu.check(OWNERS, owners::LABEL, owners::on());
         menu.check(REPLIES, "Medir as respostas da rede e do roteador", crate::network::asks());
+    }
+    if page == AUTORUNS {
+        menu.item(NEW_ENTRY, newitem::LABEL);
     }
     if page == FILES {
         menu.check(IN_EXPLORER, shell::LABEL, shell::on());
@@ -275,6 +292,9 @@ pub fn act(main: H, action: usize) {
     }
     if action == IN_EXPLORER {
         return shell::set(main, !shell::on());
+    }
+    if action == NEW_ENTRY {
+        return newitem::open(main, "");
     }
     if action == ALL_LIMITS {
         return limitbox::choose(main);
@@ -376,6 +396,9 @@ pub fn act(main: H, action: usize) {
             return;
         }
         WHO => return who::open(main, &row.path),
+        START_WITH => return newitem::open(main, &row.path),
+        RUN_ENTRY => return run(main, &executable(&row.command), arguments(&row.command)),
+        SWITCH_ENTRY => newitem::switch(&row.target),
         ASK_HOLDER | END_HOLDER | END_HOLDERS => {
             let holders = crate::handles::holders(&row);
             let holders = if action == END_HOLDERS { &holders[..] } else { &holders[..holders.len().min(1)] };

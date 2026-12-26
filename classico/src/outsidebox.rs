@@ -118,7 +118,7 @@ impl Maker {
         self.add("STATIC", &tr(text), 0x80, 0, x, y, w, h)
     }
     /// O nome de um campo.
-    fn name(&self, text: &str, x: i32, y: i32, w: i32) -> H {
+    pub fn name(&self, text: &str, x: i32, y: i32, w: i32) -> H {
         // O que não cabe numa linha usa duas, no mesmo lugar.
         let text = format!("{}:", tr(text));
         let twice = self.span(&text) > w;
@@ -152,7 +152,7 @@ impl Maker {
         send(made, 0xF1, on as usize, 0);
         made
     }
-    fn combo(&self, id: usize, items: &[String], chosen: usize, x: i32, y: i32, w: i32) -> H {
+    pub fn combo(&self, id: usize, items: &[String], chosen: usize, x: i32, y: i32, w: i32) -> H {
         let made = self.add("COMBOBOX", "", DROP, id, x, y, w, 200);
         items.iter().for_each(|item| add_text(made, item));
         send(made, 0x14E, chosen.min(items.len().max(1) - 1), 0);

@@ -14,7 +14,12 @@ use crate::sys::{self, windows};
 use crate::text::*;
 use crate::win::*;
 
+mod early;
+pub mod newitem;
 mod points;
+mod told;
+
+pub use early::is_started;
 
 const CURRENT: &str = "Software\\Microsoft\\Windows\\CurrentVersion";
 const NT: &str = "Software\\Microsoft\\Windows NT\\CurrentVersion";
@@ -28,6 +33,8 @@ struct Entry {
     command: String,
     path: String,
     details: String,
+    /// A chave ou o arquivo em que o item está, quando o alvo não o diz.
+    place: String,
     /// Não é o que o Windows traz de fábrica.
     odd: bool,
     target: Target,
@@ -51,13 +58,18 @@ fn library(file: &str) -> String {
 }
 
 #[derive(Default)]
-struct List(Vec<Row>, Vec<(u32, String)>, Option<Vec<Starter>>);
+struct List(Vec<Row>, Vec<(u32, String)>, Option<Vec<Starter>>, told::Around, Vec<(String, usize)>);
 
 /// O que inicia sozinho, para quem só quer saber se há algo novo: o que o identifica entre
 /// uma leitura e outra; e o nome, o comando e o arquivo.
 pub type Starter = (String, [String; 3]);
 
 impl List {
+    /// O mesmo que `add`, dizendo a chave em que todos estão.
+    fn at(&mut self, home: &str, category: &str, place: &str, entries: Vec<Entry>) {
+        self.add(category, place, entries.into_iter().map(|entry| if entry.place.is_empty() { Entry { place: home.to_string(), ..entry } } else { entry }).collect());
+    }
+
     /// Um lugar, sob a categoria dele, que nasce com o primeiro.
     fn add(&mut self, category: &str, place: &str, entries: Vec<Entry>) {
         if entries.is_empty() {
@@ -67,10 +79,11 @@ impl List {
             // O que roda uma vez só é de uma instalação que terminou, não de quem fica.
             if !place.contains("Once") {
                 let own = |entry: &Entry| entry.name == crate::ui::TITLE && entry.path.eq_ignore_ascii_case(&crate::config::program());
-                found.extend(entries.into_iter().filter(|entry| !own(entry)).map(|entry| (format!("{place}|{}|{}", entry.name, entry.command).to_lowercase(), [entry.name, entry.command, entry.path])));
+                found.extend(entries.into_iter().filter(|entry| !own(entry)).map(|entry| (starter_key(place, &entry), [entry.name, entry.command, entry.path])));
             }
             return;
         }
+        let source = place;
         let (category, place, columns) = (tr(category), tr(place), PAGES[AUTORUNS].columns.len());
         if !self.0.iter().any(|row| row.key == category) {
             self.0.push(group(category.clone(), columns));
@@ -81,19 +94,67 @@ impl List {
         for entry in entries {
             let file = sys::file(&entry.path);
             let gone = missing(&entry.path);
-            let running = if entry.path.is_empty() { Vec::new() } else { self.1.iter().filter(|(_, path)| path.eq_ignore_ascii_case(&entry.path)).map(|(pid, _)| pid.to_string()).collect::<Vec<_>>() };
+            let pids: Vec<u32> = if entry.path.is_empty() { Vec::new() } else { self.1.iter().filter(|(_, path)| path.eq_ignore_ascii_case(&entry.path)).map(|(pid, _)| *pid).collect() };
+            let others = if counts(&entry) { self.others(&entry.path) } else { 0 };
+            let more = self.3.cells(&entry, &starter_key(source, &entry), &file, pids.first().copied().unwrap_or(0), others);
             let problem = if gone.is_empty() && entry.odd { tr(ODD) } else { gone };
-            self.0.push(Row {
+            let mut row = Row {
                 key: format!("{place}|{}|{}", entry.name, self.0.len()),
                 parent: Some(place.clone()),
-                cells: vec![t(entry.name), t(&entry.command), t(file.company), t(file.description), t(entry.details), t(file.version), when(file.modified), t(problem), t(running.join(", ")), t(""), t(""), t(tr(crate::image::downloaded(&entry.path)))],
+                cells: vec![t(entry.name), t(&entry.command), t(file.company), t(file.description), t(entry.details), t(file.version), when(file.modified), t(problem), t(pids.iter().map(u32::to_string).collect::<Vec<_>>().join(", ")), t(""), t(""), t(tr(crate::image::downloaded(&entry.path)))],
                 path: entry.path,
                 command: entry.command,
                 target: entry.target,
                 ..Row::default()
-            });
+            };
+            row.cells.extend(more);
+            self.0.push(row);
         }
     }
+
+    /// Quantos outros itens abrem o mesmo programa no logon. Só se sabe no fim: por isso a conta
+    /// é a de uma leitura das partes que contam, feita antes.
+    fn others(&self, path: &str) -> usize {
+        let path = path.to_uppercase();
+        self.4.iter().find(|(known, _)| *known == path).map_or(0, |(_, count)| count.saturating_sub(1))
+    }
+}
+
+/// O que identifica um item entre uma leitura e outra.
+fn starter_key(place: &str, entry: &Entry) -> String {
+    format!("{place}|{}|{}", entry.name, entry.command).to_lowercase()
+}
+
+/// Abre um programa da pessoa no logon: só esses, se repetidos, são de estranhar.
+fn counts(entry: &Entry) -> bool {
+    let on = match &entry.target {
+        Target::Value(_, path, _) => path.ends_with("\\Run") || path.ends_with("\\RunServices"),
+        Target::File(_) => newitem::state(&entry.target) == Some(true),
+        _ => false,
+    };
+    on && repeats(&entry.path)
+}
+
+/// Um programa que só abre outros aparece muitas vezes sem ser o mesmo.
+fn repeats(path: &str) -> bool {
+    const SHARED: [&str; 8] = ["rundll32.exe", "rundll.exe", "cmd.exe", "wscript.exe", "cscript.exe", "explorer.exe", "msiexec.exe", "command.com"];
+    path.to_ascii_lowercase().ends_with(".exe") && !SHARED.iter().any(|name| name_of(path).eq_ignore_ascii_case(name))
+}
+
+/// Quantos itens do logon abrem cada programa.
+fn repeated(library: Option<&com::Library>) -> Vec<(String, usize)> {
+    let mut list = List(Vec::new(), Vec::new(), Some(Vec::new()), told::Around::default(), Vec::new());
+    registry(&mut list);
+    folders(&mut list, library);
+    let mut out: Vec<(String, usize)> = Vec::new();
+    for (_, [_, _, path]) in list.2.unwrap_or_default().into_iter().filter(|(_, [_, _, path])| repeats(path)) {
+        let path = path.to_uppercase();
+        match out.iter_mut().find(|(known, _)| *known == path) {
+            Some((_, count)) => *count += 1,
+            None => out.push((path, 1)),
+        }
+    }
+    out
 }
 
 fn text(root: H, path: &str, name: &str) -> String {
@@ -105,28 +166,32 @@ fn keys(root: H, path: &str) -> Vec<String> {
 }
 
 pub fn rows() -> Vec<Row> {
-    let mut list = List(Vec::new(), sys::running(), None);
     let library = com::Library::open();
+    let mut list = List(Vec::new(), sys::running(), None, told::Around::read(), repeated(library.as_ref()));
     registry(&mut list);
     folders(&mut list, library.as_ref());
+    newitem::set_aside(&mut list, library.as_ref());
     scheduled(&mut list, library.as_ref());
+    early::started(&mut list);
     old_files(&mut list);
     if windows().nt {
         nt_only(&mut list);
     }
     extensions(&mut list);
     associations(&mut list);
+    early::read(&mut list);
     points::read(&mut list);
     list.0
 }
 
-/// O que inicia com o Windows pelo registro, pelas pastas de inicialização e pelas tarefas.
+/// O que inicia com o Windows: o registro, as pastas, as tarefas, os serviços e os drivers.
 pub fn starters() -> Vec<Starter> {
-    let mut list = List(Vec::new(), Vec::new(), Some(Vec::new()));
+    let mut list = List(Vec::new(), Vec::new(), Some(Vec::new()), told::Around::default(), Vec::new());
     let library = com::Library::open();
     registry(&mut list);
     folders(&mut list, library.as_ref());
     scheduled(&mut list, library.as_ref());
+    early::started(&mut list);
     list.2.unwrap_or_default()
 }
 
@@ -149,22 +214,29 @@ fn registry(list: &mut List) {
     }
 }
 
-fn folders(list: &mut List, com: Option<&com::Library>) {
+/// As pastas "Inicializar", de quem está usando e de todos.
+fn startup_folders() -> Vec<(H, String)> {
     let folders = format!("{CURRENT}\\Explorer\\Shell Folders");
-    for (root, value) in [(HKCU, "Startup"), (HKLM, "Common Startup")] {
-        let folder = text(root, &folders, value);
-        let files = if folder.is_empty() { Vec::new() } else { files_in(&folder) };
-        let entries = files.into_iter().filter(|file| !file.eq_ignore_ascii_case("desktop.ini")).map(|file| {
-            let path = format!("{folder}\\{file}");
-            let to = com.filter(|_| file.to_ascii_lowercase().ends_with(".lnk")).and_then(|com| com::shortcut(com, &path));
-            let target = Target::File(path.clone());
-            match to {
-                Some((to, arguments)) => Entry { name: file, command: format!("\"{to}\" {arguments}").trim().to_string(), path: to, target, ..Entry::default() },
-                None => Entry { name: file, command: format!("\"{path}\""), path, target, ..Entry::default() },
-            }
-        });
-        list.add("Pastas de inicialização", &folder, entries.collect());
+    [(HKCU, "Startup"), (HKLM, "Common Startup")].into_iter().map(|(root, value)| (root, text(root, &folders, value).trim_end_matches('\\').to_string())).filter(|(_, folder)| !folder.is_empty()).collect()
+}
+
+fn folders(list: &mut List, com: Option<&com::Library>) {
+    for (_, folder) in startup_folders() {
+        in_folder(list, com, &folder, false);
     }
+}
+
+fn in_folder(list: &mut List, com: Option<&com::Library>, folder: &str, off: bool) {
+    let entries = files_in(folder).into_iter().filter(|file| !file.eq_ignore_ascii_case("desktop.ini")).map(|file| {
+        let path = format!("{folder}\\{file}");
+        let to = com.filter(|_| file.to_ascii_lowercase().ends_with(".lnk")).and_then(|com| com::shortcut(com, &path));
+        let (target, details) = (Target::File(path.clone()), if off { tr("Desativada") } else { String::new() });
+        match to {
+            Some((to, arguments)) => Entry { name: file, command: format!("\"{to}\" {arguments}").trim().to_string(), path: to, details, target, ..Entry::default() },
+            None => Entry { name: file, command: format!("\"{path}\""), path, details, target, ..Entry::default() },
+        }
+    });
+    list.add("Pastas de inicialização", folder, entries.collect());
 }
 
 /// Uma data e hora locais, ou `None` se está vazia.
@@ -288,20 +360,20 @@ fn old_files(list: &mut List) {
     let folder = sys::windows_folder();
     let ini = |name: &str, section: &str| ini_values(&read_text(&format!("{folder}\\{name}")), section).into_iter().filter(|(_, value)| !value.is_empty());
     let named = |names: &'static [&'static str]| move |(key, _): &(String, String)| names.iter().any(|name| key.eq_ignore_ascii_case(name));
-    list.add("Sistema", "win.ini", ini("win.ini", "windows").filter(named(&["load", "run"])).map(|(name, value)| Entry::new(name, value)).collect());
+    list.at(&format!("{folder}\\win.ini"), "Sistema", "win.ini", ini("win.ini", "windows").filter(named(&["load", "run"])).map(|(name, value)| Entry::new(name, value)).collect());
     if windows().nt {
         return;
     }
     let mut system: Vec<Entry> = ini("system.ini", "boot").filter(named(&["shell", "drivers", "scrnsave.exe"])).map(|(name, value)| Entry { odd: name.eq_ignore_ascii_case("shell") && !value.eq_ignore_ascii_case("explorer.exe"), ..Entry::new(name, value) }).collect();
     // Com asterisco, é uma parte do próprio VMM32.
     system.extend(ini("system.ini", "386enh").filter(named(&["device"])).filter(|(_, value)| !value.starts_with('*')).map(|(name, value)| Entry::new(name, value)));
-    list.add("Sistema", "system.ini", system);
+    list.at(&format!("{folder}\\system.ini"), "Sistema", "system.ini", system);
     // O que se troca na próxima partida: o destino e de onde ele vem ("NUL" apaga).
-    list.add("Sistema", "wininit.ini", ini("wininit.ini", "rename").map(|(name, value)| Entry { name, path: value.clone(), command: value, ..Entry::default() }).collect());
+    list.at(&format!("{folder}\\wininit.ini"), "Sistema", "wininit.ini", ini("wininit.ini", "rename").map(|(name, value)| Entry { name, path: value.clone(), command: value, ..Entry::default() }).collect());
     let boot = text(HKLM, &format!("{CURRENT}\\Setup"), "BootDir");
     let boot = if boot.is_empty() { "C:\\".to_string() } else { boot };
     for (name, path) in [("autoexec.bat", format!("{boot}autoexec.bat")), ("config.sys", format!("{boot}config.sys")), ("winstart.bat", format!("{folder}\\winstart.bat")), ("dosstart.bat", format!("{folder}\\dosstart.bat"))] {
-        list.add("Sistema", name, batch(&read_text(&path)).into_iter().map(|(name, command)| Entry::new(name, command)).collect());
+        list.at(&path, "Sistema", name, batch(&read_text(&path)).into_iter().map(|(name, command)| Entry::new(name, command)).collect());
     }
 }
 
@@ -335,24 +407,24 @@ fn nt_only(list: &mut List) {
                 _ => true,
             };
             if !command.is_empty() {
-                logon.push(Entry { details: tr(whose), odd: !normal, ..Entry::new(value, command) });
+                logon.push(Entry { details: tr(whose), odd: !normal, place: format!("{}\\{winlogon}", if root == HKLM { "HKLM" } else { "HKCU" }), ..Entry::new(value, command) });
             }
         }
     }
     // O equivalente do win.ini, que o NT guarda no registro de cada um.
     let old = format!("{NT}\\Windows");
-    logon.extend(["Load", "Run"].into_iter().map(|value| (value, text(HKCU, &old, value))).filter(|(_, command)| !command.is_empty()).map(|(value, command)| Entry::new(value, command)));
-    list.add("Sistema", "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows", logon);
+    logon.extend(["Load", "Run"].into_iter().map(|value| (value, text(HKCU, &old, value))).filter(|(_, command)| !command.is_empty()).map(|(value, command)| Entry { place: format!("HKCU\\{old}"), ..Entry::new(value, command) }));
+    list.at(&format!("HKLM\\{winlogon}"), "Sistema", "Logon do Windows — Winlogon e Windows NT\\CurrentVersion\\Windows", logon);
 
     let notify = format!("{winlogon}\\Notify");
-    list.add("Sistema", "Avisados a cada logon — Winlogon\\Notify", keys(HKLM, &notify).into_iter().map(|name| (text(HKLM, &format!("{notify}\\{name}"), "DLLName"), name)).filter(|(dll, _)| !dll.is_empty()).map(|(dll, name)| Entry::dll(name, &dll)).collect());
+    list.at(&format!("HKLM\\{notify}"), "Sistema", "Avisados a cada logon — Winlogon\\Notify", keys(HKLM, &notify).into_iter().map(|name| (text(HKLM, &format!("{notify}\\{name}"), "DLLName"), name)).filter(|(dll, _)| !dll.is_empty()).map(|(dll, name)| Entry::dll(name, &dll)).collect());
     let libraries = text(HKLM, &old, "AppInit_DLLs");
-    list.add("Sistema", "AppInit_DLLs — carregadas em todos os programas", libraries.split([',', ' ']).filter(|dll| !dll.is_empty()).map(|dll| Entry { odd: true, ..Entry::dll(dll, dll) }).collect());
+    list.at(&format!("HKLM\\{old}"), "Sistema", "AppInit_DLLs — carregadas em todos os programas", libraries.split([',', ' ']).filter(|dll| !dll.is_empty()).map(|dll| Entry { odd: true, ..Entry::dll(dll, dll) }).collect());
 
     let options = format!("{NT}\\Image File Execution Options");
     let debugged = keys(HKLM, &options).into_iter().map(|name| (text(HKLM, &format!("{options}\\{name}"), "Debugger"), name)).filter(|(command, _)| !command.is_empty());
     // O exemplo que o Windows traz ("Your Image File Name Here without a path") não vale.
-    list.add("Sistema", "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)", debugged.filter(|(_, name)| !name.contains(' ')).map(|(command, name)| Entry { odd: true, ..Entry::new(name, command) }).collect());
+    list.at(&format!("HKLM\\{options}"), "Sistema", "Depuradores de imagem — rodam no lugar do programa (Image File Execution Options)", debugged.filter(|(_, name)| !name.contains(' ')).map(|(command, name)| Entry { odd: true, ..Entry::new(name, command) }).collect());
 
     let mut boot = Vec::new();
     if let Some(session) = Key::open(HKLM, &format!("{CONTROL}\\Session Manager")) {
@@ -364,7 +436,7 @@ fn nt_only(list: &mut List) {
             }));
         }
     }
-    list.add("Sistema", "Partida do sistema — gerenciador de sessão", boot);
+    list.at(&format!("HKLM\\{CONTROL}\\Session Manager"), "Sistema", "Partida do sistema — gerenciador de sessão", boot);
 
     let mut lsa = Vec::new();
     if let Some(key) = Key::open(HKLM, &format!("{CONTROL}\\Lsa")) {
@@ -372,12 +444,12 @@ fn nt_only(list: &mut List) {
             lsa.extend(key.list(value).into_iter().map(|package| Entry { details: value.to_string(), ..Entry::dll(&package, &package) }));
         }
     }
-    list.add("Sistema", "LSA — pacotes de autenticação, de segurança e de aviso de senha", lsa);
+    list.at(&format!("HKLM\\{CONTROL}\\Lsa"), "Sistema", "LSA — pacotes de autenticação, de segurança e de aviso de senha", lsa);
     let monitors = format!("{CONTROL}\\Print\\Monitors");
-    list.add("Sistema", "Monitores de impressão", keys(HKLM, &monitors).into_iter().map(|name| (text(HKLM, &format!("{monitors}\\{name}"), "Driver"), name)).filter(|(dll, _)| !dll.is_empty()).map(|(dll, name)| Entry::dll(name, &dll)).collect());
+    list.at(&format!("HKLM\\{monitors}"), "Sistema", "Monitores de impressão", keys(HKLM, &monitors).into_iter().map(|name| (text(HKLM, &format!("{monitors}\\{name}"), "Driver"), name)).filter(|(dll, _)| !dll.is_empty()).map(|(dll, name)| Entry::dll(name, &dll)).collect());
     let saver = text(HKCU, "Control Panel\\Desktop", "SCRNSAVE.EXE");
     if !saver.is_empty() {
-        list.add("Sistema", "Protetor de tela", vec![Entry::new(name_of(&saver), &saver)]);
+        list.at("HKCU\\Control Panel\\Desktop", "Sistema", "Protetor de tela", vec![Entry::new(name_of(&saver), &saver)]);
     }
 }
 
@@ -398,18 +470,18 @@ fn extensions(list: &mut List) {
         let (command, name) = (text(HKLM, &path, "StubPath"), text(HKLM, &path, ""));
         (!command.is_empty()).then(|| Entry::new(if name.is_empty() { id } else { name }, command))
     });
-    list.add("Sistema", "Active Setup — componentes instalados", components.collect());
+    list.at(&format!("HKLM\\{setup}"), "Sistema", "Active Setup — componentes instalados", components.collect());
 
     let mut browser: Vec<Entry> = keys(HKLM, &format!("{CURRENT}\\Explorer\\Browser Helper Objects")).iter().map(|id| class("Objeto auxiliar", id)).collect();
     let names = |path: &str| Key::open(HKLM, path).map(|key| key.values()).unwrap_or_default();
     browser.extend(names("Software\\Microsoft\\Internet Explorer\\Toolbar").iter().filter(|(id, _)| id.starts_with('{')).map(|(id, _)| class("Barra de ferramentas", id)));
-    list.add("Internet Explorer", "Internet Explorer — objetos auxiliares, barras e extensões", browser);
+    list.at(&format!("HKLM\\{CURRENT}\\Explorer\\Browser Helper Objects"), "Internet Explorer", "Internet Explorer — objetos auxiliares, barras e extensões", browser);
 
     let mut shell: Vec<Entry> = names(&format!("{CURRENT}\\ShellServiceObjectDelayLoad")).iter().filter(|(_, id)| id.starts_with('{')).map(|(name, id)| Entry { name: name.clone(), ..class("Objeto de serviço", id) }).collect();
     for (key, kind) in [("ShellExecuteHooks", "Gancho de execução"), ("SharedTaskScheduler", "Agendador compartilhado")] {
         shell.extend(names(&format!("{CURRENT}\\Explorer\\{key}")).iter().filter(|(id, _)| id.starts_with('{')).map(|(id, _)| class(kind, id)));
     }
-    list.add("Explorer", "Explorer — objetos carregados com a área de trabalho", shell);
+    list.at(&format!("HKLM\\{CURRENT}\\ShellServiceObjectDelayLoad"), "Explorer", "Explorer — objetos carregados com a área de trabalho", shell);
 }
 
 /// O comando que abre cada tipo de programa. Trocado, roda antes de tudo o que se abrir.
@@ -426,7 +498,7 @@ fn associations(list: &mut List) {
         let path = if command.starts_with(['"', '%']) && command.contains("%1") && !odd { String::new() } else { search(&executable(&command)) };
         out.push(Entry { name: extension.to_string(), path, command, details: used, odd, ..Entry::default() });
     }
-    list.add("Sistema", "O que abre cada tipo de programa", out);
+    list.at("HKEY_CLASSES_ROOT", "Sistema", "O que abre cada tipo de programa", out);
 }
 
 /// O comando de fábrica de cada tipo de programa.

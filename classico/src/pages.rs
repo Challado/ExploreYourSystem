@@ -455,7 +455,7 @@ pub static PAGES: [Page; 20] = [
         branch: 2,
         every: 0,
         sort: -1,
-        columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160), col("Detalhes", 220), more(col("Versão", 90)), more(num("Modificado em", 130)), col("Problema", 130), col("Em execução", 80), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Baixado da Internet", 110))],
+        columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160), col("Detalhes", 220), more(col("Versão", 90)), more(num("Modificado em", 130)), col("Problema", 130), col("Em execução", 80), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Baixado da Internet", 110)), col("Observações", 240), more(num("Horário de inicialização", 130)), more(col("Depois do logon", 150)), more(num("Mem usada (K)", 100)), more(num("Tempo CPU", 80)), more(num("Visto pela primeira vez", 150)), more(col("Onde está registrado", 300)), more(col("Quem mais pode trocar o arquivo", 190)), more(num("No disco (K)", 80)), more(num("Compilado em", 130)), more(col("Versão mínima do Windows", 160)), more(col("Modo de compatibilidade", 160)), more(num("Usado pela última vez", 130))],
     },
     Page {
         key: "uninstall",

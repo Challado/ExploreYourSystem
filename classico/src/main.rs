@@ -159,6 +159,7 @@ fn run() {
     ui::class(limitbox::LIST_CLASS, limitbox::list_call, icon, 16);
     ui::class(keeplist::CLASS, keeplist::call, icon, 16);
     ui::class(handles::who::CLASS, handles::who::call, icon, 16);
+    ui::class(autoruns::newitem::CLASS, autoruns::newitem::call, icon, 16);
     ui::class(outsidebox::CLASS, outsidebox::call, icon, 16);
     ui::class(outsidebox::SOURCE_CLASS, outsidebox::source_call, icon, 16);
     ui::class(outsidebox::ITEM_CLASS, outsidebox::item_call, icon, 16);

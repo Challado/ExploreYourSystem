@@ -135,6 +135,11 @@ pub fn compatibility_now(path: &str) -> String {
     LAYERS.wait().get(&path.to_lowercase()).map_or(String::new(), |words| layers(words))
 }
 
+/// Marcado, na aba "Compatibilidade", para rodar como administrador.
+pub fn raised(path: &str) -> bool {
+    LAYERS.wait().get(&path.to_lowercase()).is_some_and(|words| words.split_whitespace().any(|word| word.eq_ignore_ascii_case("RUNASADMIN")))
+}
+
 fn layers(words: &str) -> String {
     const KNOWN: [(&str, &str); 27] = [
         ("WIN95", "Windows 95"),

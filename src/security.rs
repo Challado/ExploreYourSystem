@@ -10,6 +10,8 @@ mod shield;
 mod trust;
 mod update;
 
+pub use update::pending as pending_renames;
+
 pub use defender::barred;
 
 use std::time::Duration;

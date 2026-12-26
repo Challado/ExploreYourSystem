@@ -113,6 +113,9 @@ pub fn run(tool: &Tool, subject: &Subject) -> windows::core::Result<()> {
 
 // --- A caixa de cadastro ----------------------------------------------------------
 
+/// O que se escolhe numa janela de arquivos, quando se quer um programa.
+pub const FILTER: &str = "Programas e scripts\0*.exe;*.cmd;*.bat;*.ps1;*.vbs\0Todos os arquivos\0*.*\0";
+
 const ID_CLOSE: usize = 2;
 const ID_LIST: usize = 10;
 const ID_NAME: usize = 11;
@@ -221,7 +224,7 @@ fn warn(dialog: HWND, text: &str) {
 /// "Procurar…": escolhe um programa e o põe, entre aspas, no comando.
 fn browse(dialog: HWND) {
     let mut file = [0u16; 1024];
-    let filter = localized("Programas e scripts\0*.exe;*.cmd;*.bat;*.ps1;*.vbs\0Todos os arquivos\0*.*\0");
+    let filter = localized(FILTER);
     let mut open = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: dialog,

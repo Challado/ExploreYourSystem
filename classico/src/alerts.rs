@@ -261,7 +261,7 @@ static WORK: Job<Vec<[String; 3]>> = Job::new(|_| {
     let found = crate::autoruns::starters();
     let before = config::read_file(&path).map(|bytes| String::from_utf8_lossy(&bytes).to_string());
     let keys: Vec<String> = found.iter().map(|(key, _)| key.clone()).collect();
-    let (new, text) = compare(before.as_deref(), &keys);
+    let (new, text) = compare(before.as_deref(), &keys, crate::text::present());
     if let Some(text) = text {
         config::write_file(&path, text.as_bytes());
     }
@@ -273,11 +273,16 @@ pub fn startup(config: &Config) -> Vec<(Alert, String)> {
     let found = WORK.take().unwrap_or_default();
     let now = unsafe { crate::win::GetTickCount() };
     NEXT.with(|next| {
+        // O arquivo também diz quando cada um apareceu, mesmo com o aviso desligado.
+        FILE.with(|path| {
+            if path.is_empty() {
+                *path = config::beside(config.path(), "startup.txt");
+            }
+        });
         if !config.on(STARTUP_KEY, true) {
             *next = None;
         } else if now.wrapping_sub(*next.get_or_insert(now.wrapping_add(FIRST))) < 1 << 31 {
             *next = Some(now.wrapping_add(EVERY));
-            FILE.with(|path| *path = config::beside(config.path(), "startup.txt"));
             WORK.start(Vec::new());
         }
     });
@@ -292,20 +297,33 @@ pub fn startup(config: &Config) -> Vec<(Alert, String)> {
     out
 }
 
+/// Uma linha da lista: a chave e, nos que apareceram depois dela, a hora (`FILETIME`).
+fn known(line: &str) -> (&str, Option<u64>) {
+    line.rsplit_once('\t').and_then(|(key, at)| Some((key, Some(at.parse().ok()?)))).unwrap_or((line, None))
+}
+
+/// Quando cada item apareceu: só os que surgiram com o programa já acompanhando.
+pub fn seen() -> Vec<(String, u64)> {
+    let bytes = config::read_file(&FILE.with(|path| path.clone())).unwrap_or_default();
+    String::from_utf8_lossy(&bytes).lines().map(known).filter_map(|(key, at)| Some((key.to_string(), at?))).collect()
+}
+
 /// As chaves que não estavam na lista gravada, e a lista a gravar (se mudou). Sem lista, tudo o
-/// que há é o ponto de partida. O que sai continua conhecido: um programa que se tira e se põe
+/// que há é o ponto de partida; o mesmo para os serviços, numa lista de antes de eles entrarem. O que sai continua conhecido: um programa que se tira e se põe
 /// a cada atualização não é novidade.
-fn compare(before: Option<&str>, keys: &[String]) -> (Vec<String>, Option<String>) {
-    let known: Vec<&str> = before.unwrap_or_default().lines().filter(|key| !key.is_empty()).collect();
-    let new: Vec<String> = keys.iter().filter(|key| !known.contains(&key.as_str())).cloned().collect();
-    if new.is_empty() && before.is_some() {
-        return (new, None);
+fn compare(before: Option<&str>, keys: &[String], now: u64) -> (Vec<String>, Option<String>) {
+    let lines: Vec<&str> = before.unwrap_or_default().lines().filter(|line| !line.is_empty()).collect();
+    let found: Vec<&str> = lines.iter().map(|line| known(line).0).collect();
+    let fresh: Vec<&String> = keys.iter().filter(|key| !found.contains(&key.as_str())).collect();
+    if fresh.is_empty() && before.is_some() {
+        return (Vec::new(), None);
     }
-    let mut all: Vec<&str> = known.into_iter().chain(new.iter().map(String::as_str)).collect();
+    let services = found.iter().any(|key| crate::autoruns::is_started(key));
+    let news: Vec<String> = fresh.iter().filter(|key| before.is_some() && (services || !crate::autoruns::is_started(key))).map(|key| key.to_string()).collect();
+    let mut all: Vec<String> = lines.into_iter().map(String::from).chain(fresh.into_iter().map(|key| if news.contains(key) { format!("{key}\t{now}") } else { key.clone() })).collect();
     all.sort_unstable();
     all.dedup();
-    let text = all.join("\r\n") + "\r\n";
-    (if before.is_some() { new } else { Vec::new() }, Some(text))
+    (news, Some(all.join("\r\n") + "\r\n"))
 }
 
 #[cfg(test)]
@@ -350,11 +368,17 @@ mod tests {
     #[test]
     fn so_o_novo_avisa() {
         let keys = |list: &[&str]| list.iter().map(|key| key.to_string()).collect::<Vec<_>>();
-        let (new, text) = compare(None, &keys(&["b", "a"]));
+        let (new, text) = compare(None, &keys(&["b", "a"]), 7);
         assert_eq!((new.len(), text.as_deref()), (0, Some("a\r\nb\r\n")));
-        let (new, text) = compare(text.as_deref(), &keys(&["b", "c"]));
-        assert_eq!((new, text.as_deref()), (keys(&["c"]), Some("a\r\nb\r\nc\r\n")));
-        assert_eq!(compare(text.as_deref(), &keys(&["a"])), (Vec::new(), None));
+        // O que apareceu depois leva a hora, e continua conhecido se sair.
+        let (new, text) = compare(text.as_deref(), &keys(&["b", "c"]), 7);
+        assert_eq!((new, text.as_deref()), (keys(&["c"]), Some("a\r\nb\r\nc\t7\r\n")));
+        assert_eq!(compare(text.as_deref(), &keys(&["a", "c"]), 8), (Vec::new(), None));
+        // Os primeiros serviços não são novidade; os seguintes, sim.
+        let (one, two) = ("serviços automáticos|x|x", "serviços automáticos|y|y");
+        let (new, text) = compare(text.as_deref(), &keys(&["d", one]), 9);
+        assert_eq!(new, keys(&["d"]));
+        assert_eq!(compare(text.as_deref(), &keys(&[one, two]), 9).0, keys(&[two]));
     }
 
     #[test]

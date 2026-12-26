@@ -352,8 +352,17 @@ fn sync(dialog: HWND) {
 
 /// Um arquivo pela janela do Windows.
 fn pick_file(dialog: HWND) -> Option<String> {
+    pick(dialog, "Todos os arquivos\0*.*\0")
+}
+
+/// O mesmo, começando pelos programas.
+pub fn pick_program(dialog: HWND) -> Option<String> {
+    pick(dialog, crate::tools::FILTER)
+}
+
+fn pick(dialog: HWND, filter: &str) -> Option<String> {
     let mut file = vec![0u16; 32_768];
-    let filter = localized("Todos os arquivos\0*.*\0");
+    let filter = localized(filter);
     let mut open = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: dialog,

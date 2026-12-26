@@ -59,6 +59,12 @@ pub fn seen(path: &str) -> i64 {
     date
 }
 
+/// A data mais antiga entre os que começam assim: quando se olhou para eles pela primeira vez.
+pub fn first(start: &str) -> i64 {
+    let guard = STATE.lock();
+    guard.ok().and_then(|state| state.as_ref()?.seen.iter().filter(|(key, _)| key.starts_with(start)).map(|(_, date)| *date).min()).unwrap_or(0)
+}
+
 /// Grava o que mudou: no máximo uma vez por minuto, ou já com `force`.
 pub fn save(force: bool) {
     let Ok(mut guard) = STATE.lock() else { return };

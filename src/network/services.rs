@@ -11,7 +11,7 @@ use windows::Networking::NetworkOperators::{INetworkOperatorTetheringManagerStat
 use windows::Win32::Foundation::{HLOCAL, LocalFree};
 use windows::Win32::Globalization::GetUserDefaultLangID;
 use windows::Win32::NetworkManagement::IpHelper::{FreeMibTable, GetIpPathTable};
-use windows::Win32::Networking::BackgroundIntelligentTransferService::{BG_JOB_ENUM_ALL_USERS, BG_JOB_PROGRESS, BackgroundCopyManager, IBackgroundCopyJob, IBackgroundCopyManager};
+use windows::Win32::Networking::BackgroundIntelligentTransferService::{BG_JOB_ENUM_ALL_USERS, BG_JOB_PROGRESS, BackgroundCopyManager, IBackgroundCopyJob, IBackgroundCopyJob2, IBackgroundCopyManager};
 use windows::Win32::Networking::HttpServer::{
     HTTP_INITIALIZE_CONFIG, HTTP_SERVICE_CONFIG_ID, HTTP_SERVICE_CONFIG_SSL_QUERY, HTTP_SERVICE_CONFIG_SSL_SET, HTTP_SERVICE_CONFIG_URLACL_QUERY, HTTP_SERVICE_CONFIG_URLACL_SET, HTTPAPI_VERSION, HttpInitialize,
     HttpQueryServiceConfiguration, HttpServiceConfigQueryNext, HttpServiceConfigSSLCertInfo, HttpServiceConfigUrlAclInfo, HttpTerminate,
@@ -426,6 +426,45 @@ fn job(job: &IBackgroundCopyJob) -> Line {
         let detail = [if known { progress(done.BytesTransferred, done.BytesTotal) } else { String::new() }, if who.is_empty() { who } else { account(&who) }, priority.to_string(), failed];
         line(taken(job.GetDisplayName()), job_state(state), detail.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · "))
     }
+}
+
+/// Uma transferência que chama um programa ao terminar ou ao falhar.
+pub struct Job {
+    pub name: String,
+    pub owner: String,
+    pub state: &'static str,
+    pub program: String,
+    pub arguments: String,
+}
+
+/// As que chamam um programa. O serviço parado não é ligado por isto.
+pub fn jobs() -> Vec<Job> {
+    let mut out = Vec::new();
+    if !running("BITS") {
+        return out;
+    }
+    // SAFETY: só perguntas ao serviço, na thread que iniciou o COM; os textos são soltos por `taken`.
+    unsafe {
+        let Ok(jobs) = CoCreateInstance::<_, IBackgroundCopyManager>(&BackgroundCopyManager, None, CLSCTX_LOCAL_SERVER).and_then(|manager| manager.EnumJobs(BG_JOB_ENUM_ALL_USERS)) else { return out };
+        for _ in 0..500 {
+            let (mut next, mut got) = ([None], 0);
+            if jobs.Next(&mut next, &mut got).is_err() || got == 0 {
+                break;
+            }
+            let Some(job) = next[0].as_ref() else { continue };
+            let Ok(second) = job.cast::<IBackgroundCopyJob2>() else { continue };
+            let (mut program, mut arguments) = (PWSTR::null(), PWSTR::null());
+            if second.GetNotifyCmdLine(&mut program, &mut arguments).is_err() {
+                continue;
+            }
+            let own = |text: PWSTR| if text.is_null() { String::new() } else { taken(Ok(text)) };
+            let (program, arguments) = (own(program), own(arguments));
+            if !program.is_empty() {
+                out.push(Job { name: taken(job.GetDisplayName()), owner: account(&taken(job.GetOwner())), state: job_state(job.GetState().map_or(-1, |state| state.0)), program, arguments });
+            }
+        }
+    }
+    out
 }
 
 fn transfers() -> Vec<Entry> {

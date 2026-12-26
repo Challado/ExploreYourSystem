@@ -22887,3 +22887,501 @@ msgstr "搜尋"
 
 msgid "O que não foi salvo nele se perde."
 msgstr "其中未儲存的內容將丟失。"
+
+msgid "Programas com que as extensões conversam"
+msgstr "與擴充功能通訊的程式"
+
+msgid "Quando a extensão pede"
+msgstr "擴充功能要求時"
+
+msgid "O Agendador sabe quando, mas não diz"
+msgstr "任務計劃程式知道何時執行，但不顯示"
+
+msgid "Escondida do Agendador"
+msgstr "在任務計劃程式中隱藏"
+
+msgid "sem descritor de segurança: ninguém consegue vê-la nem apagá-la pelo Agendador"
+msgstr "沒有安全性描述元：任何人都無法在任務計劃程式中看到或刪除它"
+
+msgid "Uma vez, na próxima partida"
+msgstr "下次啟動時執行一次"
+
+msgid "Subsistemas do Windows"
+msgstr "Windows 子系統"
+
+msgid "Arquivos a trocar ou apagar na próxima partida"
+msgstr "下次啟動時要取代或刪除的檔案"
+
+msgid "Programa que o fabricante guardou no BIOS"
+msgstr "製造商存放在 BIOS 中的程式"
+
+msgid "Rede — por onde passa o tráfego dos programas (Winsock)"
+msgstr "網路 — 程式流量經過的元件 (Winsock)"
+
+msgid "Rede — quem responde pelos nomes (Winsock)"
+msgstr "網路 — 負責解析名稱的元件 (Winsock)"
+
+msgid "Ao carregar o Windows"
+msgstr "載入 Windows 時"
+
+msgid "Ao iniciar o núcleo do Windows"
+msgstr "Windows 核心啟動時"
+
+msgid "Na inicialização, uns dois minutos depois"
+msgstr "啟動後約兩分鐘"
+
+msgid "Drivers que carregam junto com o Windows"
+msgstr "隨 Windows 一起載入的驅動程式"
+
+msgid "Drivers do começo da partida"
+msgstr "啟動初期的驅動程式"
+
+msgid "Drivers automáticos"
+msgstr "自動啟動的驅動程式"
+
+msgid "Serviços automáticos"
+msgstr "自動啟動的服務"
+
+msgid "Serviços e drivers"
+msgstr "服務和驅動程式"
+
+msgid "vai ser apagado"
+msgstr "將被刪除"
+
+msgid "vai para {0}"
+msgstr "將移至 {0}"
+
+msgid "Desligado neste Windows"
+msgstr "在此 Windows 中已關閉"
+
+msgid "Em cada programa que usa a rede"
+msgstr "在每個使用網路的程式中"
+
+msgid "no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "位於通訊路徑中間：其他元件的流量會經過它"
+
+msgid "Ao procurar um nome na rede"
+msgstr "在網路上查詢名稱時"
+
+msgid "Em cada programa em .NET Framework"
+msgstr "在每個 .NET Framework 程式中"
+
+msgid "Em cada programa em .NET"
+msgstr "在每個 .NET 程式中"
+
+msgid "Em cada programa em Java"
+msgstr "在每個 Java 程式中"
+
+msgid "Em cada programa em Node.js"
+msgstr "在每個 Node.js 程式中"
+
+msgid "Em cada janela do Python"
+msgstr "在每個 Python 視窗中"
+
+msgid "Perfilador desligado"
+msgstr "分析工具已關閉"
+
+msgid "Novo item na inicialização…"
+msgstr "新增啟動項目…"
+
+msgid "Abrir com atraso…"
+msgstr "延遲開啟…"
+
+msgid "Abrir junto com o Windows…"
+msgstr "隨 Windows 一起開啟…"
+
+msgid "Registro (chave Run)"
+msgstr "登錄檔（Run 機碼）"
+
+msgid "Atalho na pasta Inicializar"
+msgstr "「啟動」資料夾中的捷徑"
+
+msgid "Por onde:"
+msgstr "啟動方式:"
+
+msgid "Esperar depois do logon:"
+msgstr "登入後等待:"
+
+msgid "segundos"
+msgstr "秒"
+
+msgid "Programa:"
+msgstr "程式:"
+
+msgid "Argumentos:"
+msgstr "引數:"
+
+msgid "Nome:"
+msgstr "名稱:"
+
+msgid "Abrir como administrador, sem o Windows perguntar"
+msgstr "以管理員身分開啟，Windows 不再詢問"
+
+msgid "A tarefa abre o programa depois da espera, e o item de agora fica desativado, sem ser apagado. Para voltar atrás, ative o item e exclua a tarefa."
+msgstr "排程工作會在等待後開啟程式，目前的項目會停用，但不會刪除。若要復原，請啟用該項目並刪除排程工作。"
+
+msgid "Só a tarefa agendada sabe esperar e abrir como administrador."
+msgstr "只有排程工作才能等待並以管理員身分開啟。"
+
+msgid "Só a tarefa agendada sabe esperar e abrir como administrador; pelas outras duas, o Windows não abre um programa que peça administrador."
+msgstr "只有排程工作才能等待並以管理員身分開啟；使用另外兩種方式時，Windows 不會開啟需要管理員權限的程式。"
+
+msgid "Escolha o programa."
+msgstr "請選擇程式。"
+
+msgid "O arquivo não existe: {0}"
+msgstr "檔案不存在: {0}"
+
+msgid "Escreva um nome sem \\ / : * ? \" < > |"
+msgstr "請輸入不含下列字元的名稱: \\ / : * ? \" < > |"
+
+msgid "Já existe um item com este nome."
+msgstr "已有相同名稱的項目。"
+
+msgid "Não foi possível criar o atalho: {0}"
+msgstr "無法建立捷徑: {0}"
+
+msgid "Acesso negado: criar uma tarefa que roda no logon pede administrador."
+msgstr "存取被拒：建立登入時執行的工作需要管理員權限。"
+
+msgid "O Agendador de Tarefas recusou: {0}"
+msgstr "任務計劃程式已拒絕: {0}"
+
+msgid "Bibliotecas que o Windows deixa prontas para todos (KnownDLLs)"
+msgstr "Windows 為所有程式預先準備的程式庫 (KnownDLLs)"
+
+msgid "Drivers de fonte"
+msgstr "字型驅動程式"
+
+msgid "Relatório de erros — quem ajuda quando um programa trava"
+msgstr "錯誤報告 — 程式當機時提供協助的元件"
+
+msgid "Telemetria de compatibilidade"
+msgstr "相容性遙測"
+
+msgid "Com a tarefa de compatibilidade do Windows"
+msgstr "隨 Windows 相容性工作執行"
+
+msgid "Rede — métodos de entrada (EAP)"
+msgstr "網路 — 登入方法 (EAP)"
+
+msgid "Rede — métodos de entrada de outras empresas (EAP)"
+msgstr "網路 — 其他公司的登入方法 (EAP)"
+
+msgid "Ao entrar numa rede com senha"
+msgstr "加入有密碼的網路時"
+
+msgid "Criptografia — provedores"
+msgstr "加密 — 提供者"
+
+msgid "Criptografia — provedores antigos (CryptoAPI)"
+msgstr "加密 — 舊版提供者 (CryptoAPI)"
+
+msgid "Em cada programa que usa criptografia"
+msgstr "在每個使用加密的程式中"
+
+msgid "Criptografia — quem diz se uma assinatura vale"
+msgstr "加密 — 判斷簽章是否有效的元件"
+
+msgid "Ao conferir uma assinatura"
+msgstr "驗證簽章時"
+
+msgid "Criptografia — quem lê a assinatura de cada tipo de arquivo"
+msgstr "加密 — 讀取各類檔案簽章的元件"
+
+msgid "Serviços de texto e teclados"
+msgstr "文字服務和鍵盤"
+
+msgid "Ao digitar com ele"
+msgstr "用它輸入時"
+
+msgid "Métodos de entrada antigos (IME)"
+msgstr "舊版輸入法 (IME)"
+
+msgid "Acessibilidade — recursos que o Windows sabe abrir"
+msgstr "協助工具 — Windows 可以開啟的功能"
+
+msgid "Acessibilidade — recursos ligados"
+msgstr "協助工具 — 已開啟的功能"
+
+msgid "Ao ser ligado na acessibilidade"
+msgstr "在協助工具中開啟時"
+
+msgid "Pesquisa do Windows — idiomas trocados"
+msgstr "Windows 搜尋 — 被取代的語言"
+
+msgid "Com a pesquisa do Windows"
+msgstr "隨 Windows 搜尋執行"
+
+msgid "Sessão remota — programas copiados para cada conta"
+msgstr "遠端工作階段 — 複製到每個帳戶的程式"
+
+msgid "Sessão remota — programas copiados para cada conta, uma vez"
+msgstr "遠端工作階段 — 複製到每個帳戶的程式（僅一次）"
+
+msgid "Conexão remota — suplementos do programa de conexão"
+msgstr "遠端連線 — 連線程式的增益集"
+
+msgid "Ao conectar a outro computador"
+msgstr "連線到其他電腦時"
+
+msgid "Aparelho portátil — ao conectar"
+msgstr "可攜式裝置 — 連線時"
+
+msgid "Ao conectar o aparelho"
+msgstr "裝置連線時"
+
+msgid "Aparelho portátil — ao desconectar"
+msgstr "可攜式裝置 — 中斷連線時"
+
+msgid "Ao desconectar o aparelho"
+msgstr "裝置中斷連線時"
+
+msgid "Logon do Windows — outros shells"
+msgstr "Windows 登入 — 其他殼層"
+
+msgid "Painel de controle — itens de programas"
+msgstr "控制面板 — 程式加入的項目"
+
+msgid "Ao abrir o Painel de Controle"
+msgstr "開啟控制面板時"
+
+msgid "Limpeza de disco"
+msgstr "磁碟清理"
+
+msgid "Ao limpar um disco"
+msgstr "清理磁碟時"
+
+msgid "Ferramentas das propriedades de um disco"
+msgstr "磁碟內容中的工具"
+
+msgid "Ao abrir a ferramenta"
+msgstr "開啟該工具時"
+
+msgid "Visualização de arquivos"
+msgstr "檔案預覽"
+
+msgid "Ao mostrar um arquivo no painel do Explorer"
+msgstr "在檔案總管窗格中顯示檔案時"
+
+msgid "Reprodução automática — quem se oferece"
+msgstr "自動播放 — 提供選項的程式"
+
+msgid "Ao colocar um disco ou pendrive"
+msgstr "插入光碟或隨身碟時"
+
+msgid "Codecs e drivers de som e de vídeo (Drivers32)"
+msgstr "音訊和視訊編解碼器及驅動程式 (Drivers32)"
+
+msgid "Leitores de imagem"
+msgstr "影像讀取器"
+
+msgid "Ao abrir uma imagem"
+msgstr "開啟影像時"
+
+msgid "Gravadores de imagem"
+msgstr "影像寫入器"
+
+msgid "Ao gravar uma imagem"
+msgstr "儲存影像時"
+
+msgid "Conversores de imagem"
+msgstr "影像轉換器"
+
+msgid "Efeitos de som"
+msgstr "音效"
+
+msgid "Com o serviço de som"
+msgstr "隨音效服務執行"
+
+msgid "Pesquisas do Explorer"
+msgstr "檔案總管搜尋"
+
+msgid "Variáveis de ambiente que carregam código"
+msgstr "會載入程式碼的環境變數"
+
+msgid "Extensões do Windows de um arquivo só"
+msgstr "單一檔案的 Windows 擴充功能"
+
+msgid "Contadores de desempenho"
+msgstr "效能計數器"
+
+msgid "Classes que uma conta trocou pelas do computador"
+msgstr "帳戶用來取代電腦所設類別的類別"
+
+msgid "Compatibilidade — consertos instalados para programas"
+msgstr "相容性 — 為程式安裝的修正"
+
+msgid "Transferências que rodam um programa ao terminar (BITS)"
+msgstr "完成後執行程式的傳輸 (BITS)"
+
+msgid "Tarefas agendadas que o Agendador não mostra"
+msgstr "任務計劃程式未顯示的計劃任務"
+
+msgid "Propriedades de arquivos"
+msgstr "檔案內容"
+
+msgid "Discos e pendrives — o que cada um manda abrir"
+msgstr "磁碟和隨身碟 — 各自要求開啟的內容"
+
+msgid "Gadgets da área de trabalho"
+msgstr "桌面小工具"
+
+msgid "Office — modelos e suplementos das pastas de inicialização"
+msgstr "Office — 啟動資料夾中的範本和增益集"
+
+msgid "Quando um programa em .NET trava"
+msgstr ".NET 程式當機時"
+
+msgid "Quando um programa para de responder"
+msgstr "程式停止回應時"
+
+msgid "Em cada programa do Office"
+msgstr "在每個 Office 程式中"
+
+msgid "Com o Word"
+msgstr "隨 Word 啟動"
+
+msgid "Com o Excel"
+msgstr "隨 Excel 啟動"
+
+msgid "Com o PowerPoint"
+msgstr "隨 PowerPoint 啟動"
+
+msgid "Com o servidor de DNS"
+msgstr "隨 DNS 伺服器啟動"
+
+msgid "Com o controlador de domínio"
+msgstr "隨網域控制站啟動"
+
+msgid "Com o gerenciador do servidor"
+msgstr "隨伺服器管理員啟動"
+
+msgid "Com as pastas da Web"
+msgstr "隨 Web 資料夾載入"
+
+msgid "Com o servidor de DHCP"
+msgstr "隨 DHCP 伺服器啟動"
+
+msgid "Ao ler os contadores de desempenho"
+msgstr "讀取效能計數器時"
+
+msgid "no núcleo do Windows"
+msgstr "在 Windows 核心中"
+
+msgid "Em cada programa que pede esta classe"
+msgstr "在每個要求此類別的程式中"
+
+msgid "no lugar de {0}"
+msgstr "取代 {0}"
+
+msgid "entra em {0}"
+msgstr "套用到 {0}"
+
+msgid "Ao terminar a transferência"
+msgstr "傳輸完成時"
+
+msgid "Ao mostrar os detalhes de um arquivo"
+msgstr "顯示檔案詳細資料時"
+
+msgid "Ao abrir o disco"
+msgstr "開啟磁碟時"
+
+msgid "{0} para abrir, em {1}"
+msgstr "開啟耗時 {0}，{1}"
+
+msgid "{0} para abrir, em {1}: {2} além do normal"
+msgstr "開啟耗時 {0}，{1}: 比平常多 {2}"
+
+msgid "{0} depois do logon"
+msgstr "登入後 {0}"
+
+msgid "{0} depois de ligar"
+msgstr "開機後 {0}"
+
+msgid "marcado para rodar como administrador: o Windows não o abre no logon; use uma tarefa agendada"
+msgstr "已標記為以管理員身分執行：Windows 不會在登入時開啟它；請使用排程工作"
+
+msgid "está numa pasta temporária"
+msgstr "位於暫存資料夾中"
+
+msgid "outras contas podem trocar o arquivo"
+msgstr "其他帳戶可以取代該檔案"
+
+msgid "iniciado também por outro item"
+msgstr "另一個項目也會啟動它"
+
+msgid "iniciado também por outros {0} itens"
+msgstr "另有 {0} 個項目也會啟動它"
+
+msgid "Um serviço ou driver se desliga pelo tipo de inicialização dele, no botão direito."
+msgstr "服務或驅動程式需透過啟動類型關閉：請按右鍵。"
+
+msgid "Só com observações"
+msgstr "僅有備註的"
+
+msgid "Só as novas desta semana"
+msgstr "僅本週新增的"
+
+msgid "Só as que atrasaram a partida"
+msgstr "僅拖慢啟動的"
+
+msgid "Abertas a outras contas ou vindas da Internet"
+msgstr "其他帳戶可變更或來自網際網路"
+
+msgid "Atraso na partida"
+msgstr "啟動延遲"
+
+msgid "Depois do logon"
+msgstr "登入後"
+
+msgid "Onde está registrado"
+msgstr "登錄位置"
+
+msgid "Acessibilidade"
+msgstr "協助工具"
+
+msgid "Aparelho portátil"
+msgstr "可攜式裝置"
+
+msgid "Compatibilidade"
+msgstr "相容性"
+
+msgid "Conexão remota"
+msgstr "遠端連線"
+
+msgid "Depuradores de imagem"
+msgstr "映像偵錯程式"
+
+msgid "Diretiva de grupo"
+msgstr "群組原則"
+
+msgid "Discos e pendrives"
+msgstr "磁碟和隨身碟"
+
+msgid "Eventos do WMI"
+msgstr "WMI 事件"
+
+msgid "Filtros de vídeo e de som"
+msgstr "影音篩選器"
+
+msgid "Logon do Windows"
+msgstr "Windows 登入"
+
+msgid "Painel de controle"
+msgstr "控制面板"
+
+msgid "Partida do sistema"
+msgstr "系統啟動"
+
+msgid "Pesquisa do Windows"
+msgstr "Windows 搜尋"
+
+msgid "Relatório de erros"
+msgstr "錯誤報告"
+
+msgid "Reprodução automática"
+msgstr "自動播放"
+
+msgid "Tela de entrada"
+msgstr "登入畫面"

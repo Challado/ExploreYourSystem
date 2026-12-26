@@ -197,6 +197,13 @@ fn pairs(data: &[u8]) -> Vec<String> {
     out
 }
 
+/// O que será trocado ou apagado na próxima partida: de onde e para onde ("" = apagar).
+pub fn pending() -> Vec<(String, String)> {
+    let session = r"SYSTEM\CurrentControlSet\Control\Session Manager";
+    let raw = local(session).and_then(|key| key.values().into_iter().find(|(name, ..)| name.eq_ignore_ascii_case("PendingFileRenameOperations")));
+    raw.map_or(Vec::new(), |(_, kind, data)| if kind == 7 { renames(&pairs(&data)) } else { renames(&reg_list(kind, &data)) })
+}
+
 fn restart() -> Vec<Line> {
     let windows = r"SOFTWARE\Microsoft\Windows\CurrentVersion";
     let mut reasons = Vec::new();
@@ -205,9 +212,7 @@ fn restart() -> Vec<Line> {
             reasons.push(why);
         }
     }
-    let session = r"SYSTEM\CurrentControlSet\Control\Session Manager";
-    let raw = local(session).and_then(|key| key.values().into_iter().find(|(name, ..)| name.eq_ignore_ascii_case("PendingFileRenameOperations")));
-    let files = raw.map_or(Vec::new(), |(_, kind, data)| if kind == 7 { renames(&pairs(&data)) } else { renames(&reg_list(kind, &data)) });
+    let files = pending();
     let mut out = vec![line("Reinício pendente", if reasons.is_empty() { "Não" } else { "Sim" }, reasons.join(" · ")).alert(!reasons.is_empty())];
     // Um arquivo temporário para apagar não pede reinício: só fica dito.
     let count = files.len();

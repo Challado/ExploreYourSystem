@@ -24,8 +24,13 @@ use crate::ui::wide;
 use crate::{person, process};
 
 mod browsers;
+mod cached;
+mod early;
 mod explorer;
+pub mod newitem;
 mod points;
+mod seldom;
+mod told;
 
 /// As colunas da seção, na ordem de `sections::SECTIONS`.
 pub const CELL_ACTIVE: usize = 1;
@@ -38,10 +43,15 @@ const CELL_DETAILS: usize = 19;
 /// Os PIDs de quem roda o arquivo da linha, separados por vírgula.
 pub const CELL_RUNNING: usize = 22;
 pub const CELL_IMPACT: usize = 23;
+pub const CELL_NOTES: usize = 24;
+pub const CELL_DELAY: usize = 25;
+pub const CELL_SEEN: usize = 30;
+const CELL_WRITERS: usize = 32;
+pub const CELL_ORIGIN: usize = 33;
 #[cfg(test)]
-pub const CELLS: usize = 24;
-/// As que começam escondidas: a versão, a data e o caminho do arquivo.
-pub const TUCKED: [usize; 4] = [14, 15, 18, 21];
+pub const CELLS: usize = 42;
+/// As que começam escondidas: o que é do arquivo e do processo, e onde o item mora.
+pub const TUCKED: [usize; 19] = [14, 15, 18, 21, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41];
 
 /// O estado de quem aponta para um arquivo que já não existe.
 pub const MISSING: &str = "Arquivo não encontrado";
@@ -75,6 +85,8 @@ struct Item {
     details: Vec<String>,
     /// "" = a que o arquivo declara.
     version: String,
+    /// O processo dele, se já se sabe qual (o de um serviço); 0 = se procura pelo arquivo.
+    pid: u32,
     /// De quem é o tempo gasto na partida ("" = quem usa o computador); `None` = não se mede.
     weighs: Option<String>,
 }
@@ -129,59 +141,183 @@ fn add_group(data: &mut Data, items: &mut Vec<(usize, Item)>, category: &[&str],
     items.extend(new.into_iter().map(|item| (group, item)));
 }
 
-/// Lê os arquivos citados (de uma vez, que é o demorado) e monta as linhas.
-fn finish(data: &mut Data, items: Vec<(usize, Item)>, running: &HashMap<String, Vec<u32>>) {
+/// Lê os arquivos citados (de uma vez, que é o demorado) e monta as linhas. Sem `around`, só o
+/// que o aviso de item novo precisa.
+fn finish(data: &mut Data, items: Vec<(usize, Item)>, running: &HashMap<String, Vec<u32>>, around: Option<&Around>) {
     let mut files: Vec<String> = items.iter().map(|(_, item)| item.found.file.clone()).filter(|file| !file.is_empty() && !is_network(file)).collect();
     files.sort_unstable();
     files.dedup();
     let paths: Vec<&str> = files.iter().map(String::as_str).collect();
-    let known: HashMap<&str, process::FileInfo> = paths.iter().copied().zip(process::file_infos(&paths)).collect();
+    let known: HashMap<&str, crate::services::File> = match around {
+        Some(_) => paths.iter().copied().zip(crate::services::files(&paths)).collect(),
+        None => paths.iter().copied().zip(process::file_infos(&paths).into_iter().map(|info| crate::services::File { info, ..Default::default() })).collect(),
+    };
     let weights = weights();
+    let places = same(&items);
     for (group, item) in items {
-        let info = known.get(item.found.file.as_str()).cloned().unwrap_or_default();
+        let file = known.get(item.found.file.as_str()).cloned().unwrap_or_default();
         let weight = item.weighs.as_deref().and_then(|sid| {
             let sid = if sid.is_empty() { crate::elevate::person_sid() } else { sid.to_string() };
             weights.get(&sid)?.get(&item.found.file.to_lowercase()).copied()
         });
-        let state = if item.found.missing && item.state.is_empty() { MISSING.to_string() } else { item.state };
-        let dated = if info_is_local(&item.found) { file_date(&item.found.file) } else { String::new() };
-        let mut details = item.details;
+        let state = if item.found.missing && item.state.is_empty() { MISSING.to_string() } else { item.state.clone() };
+        let mut details = item.details.clone();
         if item.found.missing && state != MISSING {
             details.insert(0, "arquivo não encontrado".to_string());
         }
-        data.rows.push(Row {
-            key: item.key,
-            cells: vec![
-                item.name,
-                if item.off { "Não" } else { "Sim" }.to_string(),
-                info.product,
-                if info.company.is_empty() { item.company } else { info.company },
-                item.command,
-                if item.description.is_empty() { info.description } else { item.description },
-                state,
-                item.when,
-                item.last,
-                item.next,
-                item.result,
-                item.account,
-                item.disabled,
-                item.changed,
-                if item.version.is_empty() { info.version } else { item.version },
-                dated,
-                weight.map_or(String::new(), |(micros, _)| thousands(micros / 1000)),
-                weight.map_or(String::new(), |(_, bytes)| thousands(bytes / 1024)),
-                item.found.file.clone(),
-                details.join(" · "),
-                // A assinatura e quem assinou: `sections::SIGNED`.
-                String::new(),
-                String::new(),
-                running.get(&item.found.file.to_lowercase()).map_or(String::new(), |pids| pids_text(pids)),
-                weight.map_or("", |(micros, bytes)| impact(micros, bytes)).to_string(),
-            ],
-            icon: item.found.file,
-            group,
-        });
+        let more = around.map_or_else(Default::default, |around| around.cells(&item, &file, running, &places));
+        let last = if item.last.is_empty() { around.map_or(String::new(), |around| crate::facts::when(around.told.opened(&item))) } else { item.last };
+        let pids = if item.pid != 0 { item.pid.to_string() } else { running.get(&item.found.file.to_lowercase()).map_or(String::new(), |pids| pids_text(pids)) };
+        let info = file.info;
+        let mut cells = vec![
+            item.name,
+            if item.off { "Não" } else { "Sim" }.to_string(),
+            info.product,
+            if info.company.is_empty() { item.company } else { info.company },
+            item.command,
+            if item.description.is_empty() { info.description } else { item.description },
+            state,
+            item.when,
+            last,
+            item.next,
+            item.result,
+            item.account,
+            item.disabled,
+            item.changed,
+            if item.version.is_empty() { info.version } else { item.version },
+            file.date,
+            weight.map_or(String::new(), |(micros, _)| thousands(micros / 1000)),
+            weight.map_or(String::new(), |(_, bytes)| thousands(bytes / 1024)),
+            item.found.file.clone(),
+            details.join(" · "),
+            // A assinatura e quem assinou: `sections::SIGNED`.
+            String::new(),
+            String::new(),
+            pids,
+            weight.map_or("", |(micros, bytes)| impact(micros, bytes)).to_string(),
+        ];
+        cells.extend(more);
+        data.rows.push(Row { key: item.key, cells, icon: item.found.file, group });
     }
+}
+
+/// Quantas linhas do logon rodam o mesmo programa com os mesmos argumentos: por arquivo.
+fn same(items: &[(usize, Item)]) -> HashMap<String, usize> {
+    let mut out: HashMap<String, usize> = HashMap::new();
+    for (_, item) in items.iter().filter(|(_, item)| counts(item)) {
+        *out.entry(item.found.file.to_lowercase()).or_default() += 1;
+    }
+    out
+}
+
+/// Abre um programa da pessoa no logon: só esses, se repetidos, são de estranhar.
+fn counts(item: &Item) -> bool {
+    let shared = ["\\cmd.exe", "\\wscript.exe", "\\cscript.exe", "\\powershell.exe", "\\pwsh.exe", "\\explorer.exe", "\\msiexec.exe", "\\conhost.exe", "\\mshta.exe"];
+    let file = item.found.file.to_lowercase();
+    !item.off && !file.is_empty() && file.ends_with(".exe") && item.when.contains(LOGON) && matches!(origin(&item.key), Origin::Registry | Origin::Folder | Origin::Task | Origin::Store) && !shared.iter().any(|end| file.ends_with(end))
+}
+
+/// O que se pergunta uma vez só para completar todas as linhas.
+struct Around {
+    told: told::Told,
+    logons: HashMap<u32, i64>,
+    boot: i64,
+    /// O último uso de cada programa, anotado pelo Explorer e pelo Windows.
+    used: HashMap<String, i64>,
+}
+
+/// As colunas depois do impacto.
+const MORE: usize = 18;
+
+impl Around {
+    fn read() -> Self {
+        let mut used: HashMap<String, i64> = HashMap::new();
+        for one in crate::used::read() {
+            let last = used.entry(one.path.to_lowercase()).or_default();
+            *last = (*last).max(one.last);
+        }
+        Self { told: told::Told::read(), logons: told::logons(), boot: told::boot(), used }
+    }
+
+    fn cells(&self, item: &Item, file: &crate::services::File, running: &HashMap<String, Vec<u32>>, places: &HashMap<String, usize>) -> [String; MORE] {
+        let path = item.found.file.to_lowercase();
+        let pid = if item.pid != 0 { item.pid } else { running.get(&path).and_then(|pids| pids.first().copied()).unwrap_or(0) };
+        let live = if pid == 0 { Default::default() } else { told::live(pid) };
+        let others = if counts(item) { places.get(&path).map_or(0, |count| count - 1) } else { 0 };
+        let there = |text: String| if file.found { text } else { String::new() };
+        let program = path.ends_with(".exe");
+        [
+            told::notes(item, file, others),
+            self.told.delay(&item.found.file),
+            crate::facts::when(live.started),
+            told::after(&live, &self.logons, self.boot),
+            if live.memory == 0 { String::new() } else { thousands(live.memory / 1024) },
+            if live.started == 0 { String::new() } else { crate::window::clock(live.cpu) },
+            crate::facts::when(crate::discovered::seen(&format!("inicio:{}", item.key))),
+            whereabouts(&item.key),
+            file.writers.clone(),
+            there(if file.found { crate::origin::of(&item.found.file).text() } else { String::new() }),
+            there(thousands(file.size.div_ceil(1024))),
+            crate::facts::when(file.created),
+            file.machine(),
+            file.built(),
+            file.oldest(),
+            file.guards(),
+            if program { crate::facts::when(self.used.get(&path).copied().unwrap_or(0)) } else { String::new() },
+            if program && file.found { crate::origin::compatibility_now(&item.found.file) } else { String::new() },
+        ]
+    }
+}
+
+/// Onde o item está guardado: a chave do registro, a pasta, o Agendador, o arquivo.
+fn whereabouts(key: &str) -> String {
+    let (_, _, source, name) = parts(key);
+    match origin(key) {
+        Origin::Folder => link_file(key).unwrap_or_default(),
+        Origin::Task => format!("{}\\System32\\Tasks{name}", windows_directory()),
+        Origin::Service => format!("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\{name}"),
+        _ => registry_path(key).unwrap_or_else(|| source.split_once(':').filter(|(kind, _)| kind.len() > 1).map_or("", |(_, place)| place).to_string()),
+    }
+}
+
+/// O item chama a atenção.
+pub fn noted(row: &Row) -> bool {
+    row.cells.get(CELL_NOTES).is_some_and(|notes| !notes.is_empty())
+}
+
+/// Apareceu na lista nos últimos sete dias (e não quando a lista toda foi vista pela primeira vez).
+pub fn recent(row: &Row) -> bool {
+    const WEEK: i64 = 7 * 24 * 3600 * 10_000_000;
+    let since = crate::metrics::filetime_now() - WEEK;
+    row.cells.get(CELL_SEEN).is_some_and(|cell| !cell.is_empty()) && {
+        let seen = crate::discovered::seen(&format!("inicio:{}", row.key));
+        seen > since.max(crate::discovered::first("inicio:") + 10 * 60 * 10_000_000)
+    }
+}
+
+/// O Windows anotou que ele atrasou a partida: o que passou do normal vem depois dos dois-pontos.
+pub fn delayed(row: &Row) -> bool {
+    row.cells.get(CELL_DELAY).is_some_and(|cell| cell.contains(": "))
+}
+
+pub fn is_driver(key: &str) -> bool {
+    matches!(parts(key), ("servico", _, "driver", _))
+}
+
+/// O tipo de inicialização de agora, como nas páginas Serviços e Drivers.
+pub fn service_start(key: &str) -> &'static str {
+    let Some(entry) = service_name(key).and_then(|name| open("HKLM", &format!("SYSTEM\\CurrentControlSet\\Services\\{name}"), KEY_WOW64_64KEY)) else { return "" };
+    crate::services::start_type(entry.dword("Start").unwrap_or(u32::MAX), entry.dword("DelayedAutostart") == Some(1))
+}
+
+/// Outras contas podem trocar o arquivo, ou ele veio da Internet.
+pub fn exposed(row: &Row) -> bool {
+    [CELL_WRITERS, CELL_ORIGIN].iter().any(|cell| row.cells.get(*cell).is_some_and(|text| !text.is_empty()))
+}
+
+/// O serviço ou driver de uma linha.
+pub fn service_name(key: &str) -> Option<&str> {
+    matches!(origin(key), Origin::Service).then(|| parts(key).3)
 }
 
 /// Os processos abertos agora, pelo arquivo deles em minúsculas.
@@ -223,10 +359,6 @@ fn impact(micros: u64, bytes: u64) -> &'static str {
     }
 }
 
-fn info_is_local(found: &Found) -> bool {
-    !found.file.is_empty() && !found.missing && !is_network(&found.file)
-}
-
 /// Quando o arquivo mudou ("" se não dá para saber).
 fn file_date(file: &str) -> String {
     use std::os::windows::fs::MetadataExt;
@@ -239,23 +371,33 @@ pub fn section(pids: Vec<u32>) -> Data {
     let finder = Finder::new();
     let apps = crate::programs::packages();
 
+    // Os registros de eventos demoram: são lidos enquanto o resto é procurado.
+    let around = std::thread::spawn(Around::read);
+
     folders(&mut data, &mut items, &finder);
     run_keys(&mut data, &mut items, &finder);
     tasks(&mut data, &mut items, &finder);
     store_tasks(&mut data, &mut items, &apps);
+    early::read(&mut data, &mut items, &finder);
     explorer::read(&mut data, &mut items, &finder);
     points::read(&mut data, &mut items, &finder);
     subscriptions(&mut data, &mut items, &finder);
-    browsers::read(&mut data, &mut items);
+    // Fala com o serviço de transferências, que pede o COM.
+    let com = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) }.is_ok();
+    seldom::read(&mut data, &mut items, &finder);
+    if com {
+        unsafe { CoUninitialize() };
+    }
+    browsers::read(&mut data, &mut items, &finder);
     others(&mut data, &mut items, &finder);
 
-    finish(&mut data, items, &running(&pids));
+    finish(&mut data, items, &running(&pids), Some(&around.join().unwrap_or_else(|_| Around { told: Default::default(), logons: HashMap::new(), boot: 0, used: HashMap::new() })));
     data.rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
     data
 }
 
 /// O que o Windows abre sozinho a cada vez: as pastas de inicialização, o registro, as tarefas
-/// agendadas e os aplicativos da Loja. Sem o que roda uma vez só, que some depois.
+/// agendadas, os aplicativos da Loja, os serviços e os drivers automáticos. Sem o que roda uma vez só, que some depois.
 pub fn starters() -> Vec<Row> {
     let mut data = Data::default();
     let mut items = Vec::new();
@@ -264,8 +406,9 @@ pub fn starters() -> Vec<Row> {
     run_keys(&mut data, &mut items, &finder);
     tasks(&mut data, &mut items, &finder);
     store_tasks(&mut data, &mut items, &crate::programs::packages());
+    early::started(&mut data, &mut items);
     items.retain(|(_, item)| item.when != ONCE && item.when != "");
-    finish(&mut data, items, &HashMap::new());
+    finish(&mut data, items, &HashMap::new(), None);
     data.rows
 }
 
@@ -1024,6 +1167,8 @@ pub enum Origin {
     /// Ponto de partida só de leitura (Winlogon, Internet Explorer, LSA…):
     /// a origem da chave é o caminho do registro.
     Fixed,
+    /// Serviço ou driver automático: muda-se o tipo de inicialização dele.
+    Service,
 }
 
 pub fn origin(key: &str) -> Origin {
@@ -1032,6 +1177,7 @@ pub fn origin(key: &str) -> Origin {
         ("shellext", ..) => Origin::Extension,
         ("loja", ..) => Origin::Store,
         ("fixo", ..) => Origin::Fixed,
+        ("servico", ..) => Origin::Service,
         (_, _, "pasta", _) => Origin::Folder,
         _ => Origin::Registry,
     }
@@ -1053,6 +1199,7 @@ pub fn registry_path(key: &str) -> Option<String> {
         Origin::Fixed => source.starts_with("HKEY_").then(|| source.to_string()),
         // As da lista de aprovação têm só o nome dela; as outras, a chave que as registra.
         Origin::Extension => Some(source.trim_start_matches(NARROW).to_string()).filter(|path| path.starts_with("HKEY_")),
+        Origin::Service => Some(format!("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\{name}")),
         Origin::Store => Some(person::shown("HKCU", &format!("{APPS}\\{source}\\{name}"))),
         Origin::Registry => {
             let (node, name) = source.strip_prefix("Wow6432Node\\").map_or(("", source), |name| ("Wow6432Node\\", name));
@@ -1119,6 +1266,7 @@ pub fn set(key: &str, enabled: bool) -> Result<(), String> {
                 _ => Ok(()),
             };
         }
+        Origin::Service => return Err("Um serviço ou driver se desliga pelo tipo de inicialização dele, no botão direito.".to_string()),
         Origin::Folder | Origin::Registry if !list.is_empty() && !name.is_empty() => {}
         _ => return Err("Os itens de RunOnce rodam uma única vez; não há como desativá-los por aqui.".to_string()),
     }
@@ -1162,7 +1310,7 @@ pub fn delete(key: &str) -> Result<(), String> {
     let (label, list, source, name) = parts(key);
     match origin(key) {
         Origin::Extension => Err("Extensões do shell não são excluídas por aqui: desative-a, ou desinstale o programa que a registrou.".to_string()),
-        Origin::Store | Origin::Fixed => Err("Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro.".to_string()),
+        Origin::Store | Origin::Fixed | Origin::Service => Err("Este ponto de partida não é excluído por aqui: o Windows ou o programa dono depende da entrada. Abra-o no Editor do Registro.".to_string()),
         Origin::Task => match crate::actions::run_hidden(&format!("schtasks.exe /delete /tn \"{name}\" /f"), 20)? {
             0 => Ok(()),
             _ => Err("O Agendador de Tarefas recusou a exclusão: a tarefa pede permissão de administrador ou não existe mais.".to_string()),
@@ -1192,7 +1340,7 @@ pub fn run(key: &str, command: &str) -> Result<(), String> {
         // O atalho em si, para valerem os parâmetros e a pasta dele.
         Origin::Folder => crate::actions::open_path(&link_file(key).ok_or("A pasta Inicializar não foi encontrada.")?),
         Origin::Registry => crate::sections::launch(command),
-        Origin::Extension | Origin::Fixed | Origin::Store => Ok(()),
+        Origin::Extension | Origin::Fixed | Origin::Store | Origin::Service => Ok(()),
     }
 }
 

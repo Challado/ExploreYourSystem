@@ -26,16 +26,16 @@ pub(super) fn read(list: &mut List) {
                 }
             }
         }
-        list.add("Explorer", title, found.into_iter().map(|(id, name, places)| mark(named(name, &id), &id, &places)).collect());
+        list.at("HKEY_CLASSES_ROOT", "Explorer", title, found.into_iter().map(|(id, name, places)| mark(named(name, &id), &id, &places)).collect());
     }
-    list.add("Explorer", "Comandos dos menus de contexto", commands());
+    list.at("HKEY_CLASSES_ROOT", "Explorer", "Comandos dos menus de contexto", commands());
     let overlays = format!("{CURRENT}\\Explorer\\ShellIconOverlayIdentifiers");
-    list.add("Explorer", "Sobreposições dos ícones", keys(HKLM, &overlays).into_iter().map(|name| (text(HKLM, &format!("{overlays}\\{name}"), ""), name)).filter(|(id, _)| id.starts_with('{')).map(|(id, name)| mark(named(name, &id), &id, &[])).collect());
+    list.at(&format!("HKLM\\{overlays}"), "Explorer", "Sobreposições dos ícones", keys(HKLM, &overlays).into_iter().map(|name| (text(HKLM, &format!("{overlays}\\{name}"), ""), name)).filter(|(id, _)| id.starts_with('{')).map(|(id, name)| mark(named(name, &id), &id, &[])).collect());
     for (root, short) in [(HKLM, "HKLM"), (HKCU, "HKCU")] {
         let approved = Key::open(root, &format!("{CURRENT}\\Shell Extensions\\Approved")).map(|key| key.values()).unwrap_or_default();
-        list.add("Explorer", &fill("Extensões do shell — {0}\\{1}\\Approved", &[short, "…\\Shell Extensions"]), approved.into_iter().filter(|(id, _)| id.starts_with('{')).map(|(id, name)| mark(named(name, &id), &id, &[])).collect());
+        list.at(&format!("{short}\\{CURRENT}\\Shell Extensions\\Approved"), "Explorer", &fill("Extensões do shell — {0}\\{1}\\Approved", &[short, "…\\Shell Extensions"]), approved.into_iter().filter(|(id, _)| id.starts_with('{')).map(|(id, name)| mark(named(name, &id), &id, &[])).collect());
     }
-    list.add("Internet Explorer", "Controles ActiveX baixados da Internet", downloaded());
+    list.at("HKLM\\Software\\Microsoft\\Code Store Database\\Distribution Units", "Internet Explorer", "Controles ActiveX baixados da Internet", downloaded());
 
     let mut prompt = Vec::new();
     for (root, whose) in [(HKLM, "todos os usuários"), (HKCU, "este usuário")] {
@@ -44,16 +44,16 @@ pub(super) fn read(list: &mut List) {
             prompt.push(Entry { details: tr(whose), odd: true, ..Entry::new("AutoRun", command) });
         }
     }
-    list.add("Sistema", "A cada prompt de comando", prompt);
+    list.at("Software\\Microsoft\\Command Processor", "Sistema", "A cada prompt de comando", prompt);
     if windows().nt {
-        list.add("Sistema", "Rede — provedores, na ordem em que são perguntados", providers());
+        list.at(&format!("HKLM\\{CONTROL}\\NetworkProvider\\Order"), "Sistema", "Rede — provedores, na ordem em que são perguntados", providers());
         list.add("Sistema", "Diretiva de grupo — scripts e extensões", scripts());
         let helpers = Key::open(HKLM, "Software\\Microsoft\\NetSh").map(|key| key.values()).unwrap_or_default();
-        list.add("Sistema", "Netsh — auxiliares", helpers.into_iter().filter(|(_, dll)| !dll.is_empty()).map(|(name, dll)| Entry::dll(name, &dll)).collect());
+        list.at("HKLM\\Software\\Microsoft\\NetSh", "Sistema", "Netsh — auxiliares", helpers.into_iter().filter(|(_, dll)| !dll.is_empty()).map(|(name, dll)| Entry::dll(name, &dll)).collect());
     } else {
         // As bibliotecas que o cliente de rede do 95 ao Me carrega antes do logon.
         let services = format!("{CONTROL}\\MPRServices");
-        list.add("Sistema", "Carregadas com a rede, antes do logon — MPRServices", keys(HKLM, &services).into_iter().map(|name| (text(HKLM, &format!("{services}\\{name}"), "DllName"), name)).filter(|(dll, _)| !dll.is_empty()).map(|(dll, name)| Entry::dll(name, &dll)).collect());
+        list.at(&format!("HKLM\\{services}"), "Sistema", "Carregadas com a rede, antes do logon — MPRServices", keys(HKLM, &services).into_iter().map(|name| (text(HKLM, &format!("{services}\\{name}"), "DllName"), name)).filter(|(dll, _)| !dll.is_empty()).map(|(dll, name)| Entry::dll(name, &dll)).collect());
     }
 }
 
@@ -124,7 +124,7 @@ fn disabled(list: &mut List) {
             out.push(Entry { details: [tr("Desativada"), place].join(" · "), ..Entry::new(name, get("command")) });
         }
     }
-    list.add("Registro", "Desligados pelo msconfig", out);
+    list.at(&format!("HKLM\\{root}"), "Registro", "Desligados pelo msconfig", out);
 }
 
 /// Os controles que o navegador baixou de um site e instalou.

@@ -210,6 +210,10 @@ fn check(path: &std::path::Path) -> Vec<Alert> {
 /// tira e se põe a cada atualização não é novidade.
 fn compare(before: Option<&str>, keys: &[String]) -> (HashSet<String>, Option<String>) {
     let known: HashSet<&str> = before.unwrap_or_default().lines().collect();
+    // De um assunto que a lista gravada ainda não tinha (os serviços, numa versão nova), o que há é
+    // ponto de partida, como na primeira vez.
+    const SERVICE: &str = "servico|";
+    let first = before.is_some() && !known.iter().any(|key| key.starts_with(SERVICE));
     let new: HashSet<String> = keys.iter().filter(|key| !known.contains(key.as_str())).cloned().collect();
     if new.is_empty() && before.is_some() {
         return (new, None);
@@ -217,7 +221,7 @@ fn compare(before: Option<&str>, keys: &[String]) -> (HashSet<String>, Option<St
     let mut all: Vec<&str> = known.into_iter().chain(new.iter().map(String::as_str)).filter(|key| !key.is_empty()).collect();
     all.sort_unstable();
     let text = all.join("\n") + "\n";
-    (if before.is_some() { new } else { HashSet::new() }, Some(text))
+    (if before.is_some() { new.into_iter().filter(|key| !(first && key.starts_with(SERVICE))).collect() } else { HashSet::new() }, Some(text))
 }
 
 #[cfg(test)]
@@ -266,6 +270,11 @@ mod tests {
         let (new, text) = compare(text.as_deref(), &keys(&["b", "c"]));
         assert_eq!((new.into_iter().collect::<Vec<_>>(), text.as_deref()), (keys(&["c"]), Some("a\nb\nc\n")));
         assert_eq!(compare(text.as_deref(), &keys(&["a"])), (HashSet::new(), None));
+        // Os primeiros serviços não são novidade; os seguintes, sim.
+        let (new, text) = compare(text.as_deref(), &keys(&["d", "servico||servico|x"]));
+        assert_eq!(new.into_iter().collect::<Vec<_>>(), keys(&["d"]));
+        let (new, _) = compare(text.as_deref(), &keys(&["servico||servico|x", "servico||servico|y"]));
+        assert_eq!(new.into_iter().collect::<Vec<_>>(), keys(&["servico||servico|y"]));
     }
 
     #[test]

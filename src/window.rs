@@ -429,6 +429,8 @@ const CMD_THREADS: usize = 1012;
 const CMD_WAITING: usize = 1014;
 /// Quem está com o arquivo do programa.
 const CMD_WHO: usize = 1015;
+/// Pôr o programa do processo para abrir com o Windows.
+const CMD_START: usize = 1016;
 // Os "sinais" que o Windows tem e os despejos de memória.
 const CMD_SIGNAL_CLOSE: usize = 1020;
 const CMD_SIGNAL_QUIT: usize = 1021;
@@ -2748,6 +2750,7 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
     item(menu, CMD_EXPLORE, "Explorar pasta do arquivo", false, !target.path.is_empty());
     item(menu, CMD_PROPERTIES, "Propriedades do arquivo", false, !target.path.is_empty());
     item(menu, CMD_WHO, crate::openfiles::who::LABEL, false, !target.path.is_empty());
+    item(menu, CMD_START, crate::autoruns::newitem::PROCESS_LABEL, false, target.path.to_lowercase().ends_with(".exe"));
     plain(menu, CMD_WEB, "Pesquisar na web");
     plain(menu, CMD_COPY, "Copiar linha");
     item(menu, CMD_COPY_PATH, "Copiar caminho do arquivo", false, !target.path.is_empty());
@@ -3008,6 +3011,10 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         }
         CMD_WHO if !t.path.is_empty() => {
             crate::openfiles::who::open(Some(hwnd), &t.path);
+            Ok(())
+        }
+        CMD_START if !t.path.is_empty() => {
+            crate::autoruns::newitem::open(hwnd, &t.path);
             Ok(())
         }
         CMD_EXPLORE if !t.path.is_empty() => {

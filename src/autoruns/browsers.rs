@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 use windows::Win32::System::Registry::KEY_WOW64_64KEY;
 
-use super::{Found, Item, add_group, open, person, reg_text};
+use super::{Finder, Found, Item, add_group, open, person, reg_text};
 use crate::json;
 use crate::sections::Data;
 
@@ -29,7 +29,7 @@ struct Extension {
     folder: String,
 }
 
-pub(super) fn read(data: &mut Data, items: &mut Vec<(usize, Item)>) {
+pub(super) fn read(data: &mut Data, items: &mut Vec<(usize, Item)>, finder: &Finder) {
     let own = (person::folder("Local AppData"), person::folder("AppData"), crate::elevate::owner_name(), true);
     let others = person::others().into_iter().filter(|(_, profile)| !profile.is_empty()).map(|(sid, profile)| (Some(PathBuf::from(format!("{profile}\\AppData\\Local"))), Some(PathBuf::from(format!("{profile}\\AppData\\Roaming"))), person::account(&sid), false));
     for (local, roaming, who, mine) in std::iter::once(own).chain(others) {
@@ -41,6 +41,56 @@ pub(super) fn read(data: &mut Data, items: &mut Vec<(usize, Item)>) {
         }
     }
     add_group(data, items, &[NODE], "Impostas por política", forced());
+    add_group(data, items, &[NODE], "Programas com que as extensões conversam", helpers(finder));
+}
+
+/// Os programas que uma extensão pode abrir no computador: cada um tem um arquivo que diz qual é e
+/// quais extensões podem. São achados onde qualquer navegador os procura: `Empresa\\Programa`.
+fn helpers(finder: &Finder) -> Vec<Item> {
+    const SOFTWARE: &str = "SOFTWARE";
+    const LIST: &str = "NativeMessagingHosts";
+    let mut out: Vec<Item> = Vec::new();
+    for label in ["HKLM", "HKCU"] {
+        for (view, node) in super::points::VIEWS.into_iter().take(if label == "HKLM" { 2 } else { 1 }) {
+            let subkeys = |path: &str| open(label, path, view).map(|key| key.subkeys()).unwrap_or_default();
+            for company in subkeys(SOFTWARE).into_iter().filter(|name| !name.eq_ignore_ascii_case("Classes") && !name.eq_ignore_ascii_case("WOW6432Node")) {
+                let base = format!("{SOFTWARE}\\{company}");
+                // Há quem ponha a lista direto na empresa, sem o programa.
+                let places = subkeys(&base).into_iter().map(|program| if program.eq_ignore_ascii_case(LIST) { base.clone() } else { format!("{base}\\{program}") });
+                for place in places.collect::<Vec<_>>() {
+                    for name in subkeys(&format!("{place}\\{LIST}")) {
+                        let path = format!("{place}\\{LIST}\\{name}");
+                        let Some(key) = open(label, &path, view) else { continue };
+                        let file = person::expand(&key.text(""));
+                        let text = if file.is_empty() || super::is_network(&file) { String::new() } else { read_small(&file) };
+                        let (command, allowed) = helper(&text, &file);
+                        let found = if command.is_empty() { Found { missing: !file.is_empty() && text.is_empty(), file: file.clone() } } else { finder.program(&format!("\"{command}\"")) };
+                        let registry = if label == "HKLM" { super::points::shown(&path, node) } else { person::shown(label, &path) };
+                        let item = Item::fixed(&registry, &name, name.as_str(), if command.is_empty() { file } else { command }, found, "Quando a extensão pede").note(place.trim_start_matches("SOFTWARE\\")).note(json::text(&text, &["description"]));
+                        let item = item.note(allowed.join(", ")).changed(key.written());
+                        out.push(Item { weighs: None, ..super::own(super::points::bits(item, node), label) });
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+fn read_small(file: &str) -> String {
+    let small = std::fs::metadata(file).is_ok_and(|data| data.len() < 1 << 20);
+    if small { std::fs::read(file).map_or(String::new(), |bytes| super::decode(&bytes)) } else { String::new() }
+}
+
+/// O programa que o arquivo cita (sem pasta, o da pasta do próprio arquivo) e as extensões que podem chamá-lo.
+fn helper(text: &str, file: &str) -> (String, Vec<String>) {
+    let program = json::text(text, &["path"]).replace('/', "\\");
+    let folder = file.rsplit_once('\\').map_or("", |(folder, _)| folder);
+    let program = if program.is_empty() || program.get(1..2) == Some(":") || program.starts_with('\\') { program } else { format!("{folder}\\{program}") };
+    let list = |name: &str| json::at(text, &[name]).map_or(Vec::new(), |list| json::items(list).into_iter().filter_map(json::string).collect::<Vec<_>>());
+    let who = list("allowed_origins").into_iter().chain(list("allowed_extensions"));
+    // "chrome-extension://identificador/": o que interessa é o identificador.
+    (program, who.map(|one| one.split_once("://").map_or(one.as_str(), |(_, id)| id).trim_end_matches('/').to_string()).collect())
 }
 
 fn item(extension: Extension, profile: &Path, who: &str) -> Item {
@@ -257,6 +307,14 @@ mod tests {
         assert_eq!((found[0].origin, found[0].folder.as_str(), found[0].version.as_str()), ("instalada pela loja do navegador", "aaaa\\1.0_0", "1.0"));
         assert_eq!((found[1].origin, found[2].origin, found[3].origin), ("carregada de uma pasta, sem passar pela loja", "imposta por política", "faz parte do navegador"));
         assert!(settings("{}").is_empty() && settings("").is_empty() && settings("{\"extensions\":{\"settings\":").is_empty());
+    }
+
+    #[test]
+    fn programa_de_uma_extensao() {
+        let (program, who) = helper(r#"{"name":"a","path":"bin/x.exe","allowed_origins":["chrome-extension://abc/"],"allowed_extensions":["a@b"]}"#, "C:\\P\\m.json");
+        assert_eq!((program.as_str(), who), ("C:\\P\\bin\\x.exe", vec!["abc".to_string(), "a@b".to_string()]));
+        assert_eq!(helper(r#"{"path":"C:\\y.exe"}"#, "C:\\m.json").0, "C:\\y.exe");
+        assert_eq!(helper("", "C:\\m.json"), (String::new(), Vec::new()));
     }
 
     #[test]

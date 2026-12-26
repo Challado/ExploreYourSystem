@@ -255,6 +255,10 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("", Source::Toggle("Só com o arquivo faltando", crate::autoruns::lost)),
             facet("", Source::Toggle("Só as que falharam", crate::autoruns::failed)),
             facet("", Source::Toggle("Em execução agora", crate::autoruns::is_running)),
+            facet("", Source::Toggle("Só com observações", crate::autoruns::noted)),
+            facet("", Source::Toggle("Só as novas desta semana", crate::autoruns::recent)),
+            facet("", Source::Toggle("Só as que atrasaram a partida", crate::autoruns::delayed)),
+            facet("", Source::Toggle("Abertas a outras contas ou vindas da Internet", crate::autoruns::exposed)),
             facet("Ativo:", Source::Column(crate::autoruns::CELL_ACTIVE)),
             facet("Estado:", Source::Column(crate::autoruns::CELL_STATE)),
             facet("Onde:", Source::Group(autorun_place)),
@@ -449,7 +453,7 @@ fn store_key(section: usize, facet: usize) -> String {
         (5, _) => [3, 7, 14, 0, 1, 2, 15, 16, 4, 5, 6, 8, 17, 18, 9, 10, 12, 13, 11][facet],
         (6, _) => [0, 11, 1, 2, 3, 12, 4, 5, 6, 7, 8, 13, 14, 9, 10][facet],
         (7, _) => [0, 2, 3, 4, 6, 5, 7, 8, 9, 10, 11, 1][facet],
-        (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
+        (8, _) => [0, 4, 5, 9, 11, 12, 13, 14, 1, 6, 2, 7, 3, 8, 10][facet],
         (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],
         (14, _) => [2, 4, 5, 3, 6, 0, 7, 8, 1, 9, 10][facet],
         (crate::sections::PROCESSES, _) => [0, 1, 2, 3, 11, 12, 4, 5, 6, 7, 8, 9, 10][facet],
@@ -576,6 +580,18 @@ mod tests {
         assert_eq!(autorun_place(r"Extensões do shell — HKLM\Software\Approved"), "Extensões do shell");
     }
 
+    /// O filtro "Onde" mostra só o começo do título: ele também precisa de tradução.
+    #[test]
+    fn o_comeco_de_cada_lugar_tem_traducao() {
+        let known: std::collections::HashSet<&str> = include_str!("../idiomas/en.po").lines().filter_map(|line| line.strip_prefix("msgid \"")?.strip_suffix('"')).collect();
+        // Nomes próprios: iguais em todo idioma.
+        let names = ["AMSI", "Active Setup", "AppCertDlls", "AppInit_DLLs", "Explorer", "Internet Explorer", "LSA", "Netsh", "Office", "PowerShell"];
+        let sources = [include_str!("autoruns.rs"), include_str!("autoruns/points.rs"), include_str!("autoruns/early.rs"), include_str!("autoruns/seldom.rs"), include_str!("autoruns/cached.rs"), include_str!("autoruns/browsers.rs")];
+        let titles = sources.iter().flat_map(|source| source.lines()).flat_map(|line| line.split('"').skip(1).step_by(2)).filter(|text| text.contains(" — ") && known.contains(text));
+        let missing: Vec<String> = titles.map(autorun_place).filter(|place| !known.contains(place.as_str()) && !names.contains(&place.as_str())).collect();
+        assert!(missing.is_empty(), "{missing:?}");
+    }
+
     /// Uma escolha gravada antes de entrarem facetas novas segue valendo.
     #[test]
     fn numeros_gravados() {
@@ -585,7 +601,7 @@ mod tests {
         assert!((0..keys.len()).all(|i| !keys[i + 1..].contains(&keys[i])));
         assert_eq!((store_key(6, 3), store_key(15, 2)), ("filters.6.2".to_string(), "filters.15.2".to_string()));
         // "Onde" e "Empresa" continuam com o número de antes das novas.
-        assert_eq!((store_key(8, 6), store_key(8, 8), store_key(9, 9)), ("filters.8.2".to_string(), "filters.8.3".to_string(), "filters.9.1".to_string()));
+        assert_eq!((store_key(8, 10), store_key(8, 12), store_key(9, 9)), ("filters.8.2".to_string(), "filters.8.3".to_string(), "filters.9.1".to_string()));
         for section in [crate::sections::PROCESSES, 5, 6, 7, 8, 9, 14] {
             let mut keys: Vec<String> = (0..facets(section).len()).map(|facet| store_key(section, facet)).collect();
             keys.sort_unstable();

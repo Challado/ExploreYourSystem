@@ -18,7 +18,7 @@ use windows::Win32::Security::{
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx};
 use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
 use windows::Win32::System::TaskScheduler::{
-    ITaskFolder, ITaskService, TASK_CREATE_OR_UPDATE, TASK_LOGON_INTERACTIVE_TOKEN, TaskScheduler,
+    ITaskFolder, ITaskService, TASK_CREATE, TASK_CREATE_OR_UPDATE, TASK_LOGON_GROUP, TASK_LOGON_INTERACTIVE_TOKEN, TaskScheduler,
 };
 use windows::Win32::System::Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows::Win32::System::Variant::VARIANT;
@@ -275,6 +275,62 @@ fn task_xml(autostart: bool) -> String {
     )
 }
 
+/// A tarefa que abre um programa no logon: de uma conta (o SID dela) ou de todas, depois de uma
+/// espera, com o poder comum ou o de administrador.
+fn start_xml(program: &str, arguments: &str, folder: &str, wait: u32, raised: bool, person: Option<&str>) -> String {
+    let (who, whose) = match person {
+        Some(sid) => (format!("<UserId>{sid}</UserId>\n      <LogonType>InteractiveToken</LogonType>"), format!("<UserId>{sid}</UserId>")),
+        // O grupo "Usuários": roda na sessão de quem entrar.
+        None => ("<GroupId>S-1-5-32-545</GroupId>".to_string(), String::new()),
+    };
+    let level = if raised { "HighestAvailable" } else { "LeastPrivilege" };
+    let delay = if wait > 0 { format!("<Delay>PT{wait}S</Delay>") } else { String::new() };
+    let [program, arguments, folder] = [program, arguments, folder].map(xml_escape);
+    let optional = |name: &str, text: String| if text.is_empty() { String::new() } else { format!("\n      <{name}>{text}</{name}>") };
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <Triggers><LogonTrigger><Enabled>true</Enabled>{whose}{delay}</LogonTrigger></Triggers>
+  <Principals>
+    <Principal id="Author">
+      {who}
+      <RunLevel>{level}</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+    <Priority>5</Priority>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>{program}</Command>{}{}
+    </Exec>
+  </Actions>
+</Task>"#,
+        optional("Arguments", arguments),
+        optional("WorkingDirectory", folder)
+    )
+}
+
+/// Cria a tarefa que abre um programa no logon. Se o nome já existe, não mexe nela.
+pub fn start_task(name: &str, program: &str, arguments: &str, folder: &str, wait: u32, raised: bool, everyone: bool) -> Result<()> {
+    let sid = person_sid();
+    let xml = start_xml(program, arguments, folder, wait, raised, (!everyone).then_some(sid.as_str()));
+    let (none, way) = (VARIANT::default(), if everyone { TASK_LOGON_GROUP } else { TASK_LOGON_INTERACTIVE_TOKEN });
+    unsafe { root()?.RegisterTask(&BSTR::from(name), &BSTR::from(xml), TASK_CREATE.0, &none, &none, way, &none)? };
+    Ok(())
+}
+
+/// Desfaz a de `start_task`.
+pub fn drop_start_task(name: &str) -> Result<()> {
+    unsafe { root()?.DeleteTask(&BSTR::from(name), 0) }
+}
+
 fn service() -> Result<ITaskService> {
     unsafe {
         // Pode já estar iniciado nesta thread; qualquer resultado serve.
@@ -465,6 +521,33 @@ mod tests {
         assert_eq!(content("<Arguments/>", "Command"), None);
         assert_eq!(content(xml, "Arguments").as_deref(), Some("--task"));
         assert_eq!(quoted(&["--task".into(), "--config".into(), "D:\\a b.ini".into()]), "--task --config \"D:\\a b.ini\"");
+    }
+
+    #[test]
+    fn a_tarefa_que_abre_um_programa() {
+        let xml = start_xml("C:\\A & B\\x.exe", "/s \"a\"", "C:\\A & B", 60, true, Some("S-1-5-21-1"));
+        assert_eq!(content(&xml, "Command").as_deref(), Some("C:\\A & B\\x.exe"));
+        assert_eq!((content(&xml, "Delay").as_deref(), content(&xml, "RunLevel").as_deref(), content(&xml, "UserId").as_deref()), (Some("PT60S"), Some("HighestAvailable"), Some("S-1-5-21-1")));
+        assert!(at_logon(&xml));
+        let everyone = start_xml("x.exe", "", "", 0, false, None);
+        assert!(!["Delay", "UserId", "Arguments", "WorkingDirectory", "LogonType"].iter().any(|name| everyone.contains(&format!("<{name}>"))) && everyone.contains("<GroupId>"));
+    }
+
+    /// O Agendador aceita a definição, e não troca uma tarefa que já existe: só a do próprio teste.
+    #[test]
+    fn a_tarefa_de_verdade() {
+        let name = format!("ExploreTeste{}", std::process::id());
+        let program = exe_path();
+        for (everyone, wait, raised) in [(false, 60, false), (true, 0, true)] {
+            let made = start_task(&name, &program, "/x", "", wait, raised, everyone);
+            if let Err(error) = &made {
+                // Sem o serviço, ou sem poder de administrador, não há o que conferir.
+                assert_ne!(error.code().0 as u32 >> 8, 0x80_0413, "o XML não serve: {error}");
+                continue;
+            }
+            assert!(start_task(&name, &program, "/x", "", wait, raised, everyone).is_err(), "o nome já existe");
+            drop_start_task(&name).unwrap();
+        }
     }
 
     /// A definição que gravamos é a que depois reconhecemos como nossa.

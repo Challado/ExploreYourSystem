@@ -22887,3 +22887,501 @@ msgstr "Որոնել"
 
 msgid "O que não foi salvo nele se perde."
 msgstr "Դրանում չպահպանվածը կկորչի։"
+
+msgid "Programas com que as extensões conversam"
+msgstr "Ծրագրեր, որոնց հետ հաղորդակցվում են ընդլայնումները"
+
+msgid "Quando a extensão pede"
+msgstr "Երբ ընդլայնումը պահանջում է"
+
+msgid "O Agendador sabe quando, mas não diz"
+msgstr "Առաջադրանքների պլանավորիչը գիտի՝ երբ, բայց չի ասում"
+
+msgid "Escondida do Agendador"
+msgstr "Թաքցված է Առաջադրանքների պլանավորիչից"
+
+msgid "sem descritor de segurança: ninguém consegue vê-la nem apagá-la pelo Agendador"
+msgstr "անվտանգության նկարագրիչ չկա. ոչ ոք չի կարող այն տեսնել կամ ջնջել Առաջադրանքների պլանավորիչում"
+
+msgid "Uma vez, na próxima partida"
+msgstr "Մեկ անգամ՝ հաջորդ բեռնման ժամանակ"
+
+msgid "Subsistemas do Windows"
+msgstr "Windows-ի ենթահամակարգեր"
+
+msgid "Arquivos a trocar ou apagar na próxima partida"
+msgstr "Հաջորդ բեռնման ժամանակ փոխարինվող կամ ջնջվող ֆայլեր"
+
+msgid "Programa que o fabricante guardou no BIOS"
+msgstr "Ծրագիր, որն արտադրողը պահել է BIOS-ում"
+
+msgid "Rede — por onde passa o tráfego dos programas (Winsock)"
+msgstr "Ցանց — ինչի միջով է անցնում ծրագրերի տրաֆիկը (Winsock)"
+
+msgid "Rede — quem responde pelos nomes (Winsock)"
+msgstr "Ցանց — ով է որոշում անունների հասցեները (Winsock)"
+
+msgid "Ao carregar o Windows"
+msgstr "Windows-ը բեռնվելիս"
+
+msgid "Ao iniciar o núcleo do Windows"
+msgstr "Windows-ի միջուկի մեկնարկին"
+
+msgid "Na inicialização, uns dois minutos depois"
+msgstr "Համակարգի մեկնարկից մոտ երկու րոպե անց"
+
+msgid "Drivers que carregam junto com o Windows"
+msgstr "Windows-ի հետ բեռնվող դրայվերներ"
+
+msgid "Drivers do começo da partida"
+msgstr "Բեռնման սկզբի դրայվերներ"
+
+msgid "Drivers automáticos"
+msgstr "Ավտոմատ դրայվերներ"
+
+msgid "Serviços automáticos"
+msgstr "Ավտոմատ ծառայություններ"
+
+msgid "Serviços e drivers"
+msgstr "Ծառայություններ և դրայվերներ"
+
+msgid "vai ser apagado"
+msgstr "կջնջվի"
+
+msgid "vai para {0}"
+msgstr "կտեղափոխվի՝ {0}"
+
+msgid "Desligado neste Windows"
+msgstr "Անջատված է այս Windows-ում"
+
+msgid "Em cada programa que usa a rede"
+msgstr "Ցանցն օգտագործող յուրաքանչյուր ծրագրում"
+
+msgid "no meio do caminho: o tráfego dos outros passa por ele"
+msgstr "ճանապարհի մեջտեղում. մյուսների տրաֆիկն անցնում է դրա միջով"
+
+msgid "Ao procurar um nome na rede"
+msgstr "Ցանցում անուն որոնելիս"
+
+msgid "Em cada programa em .NET Framework"
+msgstr ".NET Framework-ի յուրաքանչյուր ծրագրում"
+
+msgid "Em cada programa em .NET"
+msgstr ".NET-ի յուրաքանչյուր ծրագրում"
+
+msgid "Em cada programa em Java"
+msgstr "Java-ի յուրաքանչյուր ծրագրում"
+
+msgid "Em cada programa em Node.js"
+msgstr "Node.js-ի յուրաքանչյուր ծրագրում"
+
+msgid "Em cada janela do Python"
+msgstr "Python-ի յուրաքանչյուր պատուհանում"
+
+msgid "Perfilador desligado"
+msgstr "Պրոֆիլավորիչն անջատված է"
+
+msgid "Novo item na inicialização…"
+msgstr "Ինքնամեկնարկի նոր տարր…"
+
+msgid "Abrir com atraso…"
+msgstr "Բացել հապաղումով…"
+
+msgid "Abrir junto com o Windows…"
+msgstr "Բացել Windows-ի հետ միասին…"
+
+msgid "Registro (chave Run)"
+msgstr "Ռեեստր (Run բանալի)"
+
+msgid "Atalho na pasta Inicializar"
+msgstr "Դյուրանցում Ինքնամեկնարկի թղթապանակում"
+
+msgid "Por onde:"
+msgstr "Ինչպես:"
+
+msgid "Esperar depois do logon:"
+msgstr "Սպասել մուտքից հետո:"
+
+msgid "segundos"
+msgstr "վայրկյան"
+
+msgid "Programa:"
+msgstr "Ծրագիր:"
+
+msgid "Argumentos:"
+msgstr "Արգումենտներ:"
+
+msgid "Nome:"
+msgstr "Անուն:"
+
+msgid "Abrir como administrador, sem o Windows perguntar"
+msgstr "Բացել որպես ադմինիստրատոր՝ առանց Windows-ի հարցման"
+
+msgid "A tarefa abre o programa depois da espera, e o item de agora fica desativado, sem ser apagado. Para voltar atrás, ative o item e exclua a tarefa."
+msgstr "Առաջադրանքը բացում է ծրագիրը սպասելուց հետո, իսկ ներկայիս տարրն անջատվում է, բայց չի ջնջվում։ Նախկին վիճակին վերադառնալու համար միացրեք տարրը և ջնջեք առաջադրանքը։"
+
+msgid "Só a tarefa agendada sabe esperar e abrir como administrador."
+msgstr "Միայն պլանավորված առաջադրանքը կարող է սպասել և բացել որպես ադմինիստրատոր։"
+
+msgid "Só a tarefa agendada sabe esperar e abrir como administrador; pelas outras duas, o Windows não abre um programa que peça administrador."
+msgstr "Միայն պլանավորված առաջադրանքը կարող է սպասել և բացել որպես ադմինիստրատոր. մյուս երկու եղանակներով Windows-ը չի բացում ադմինիստրատոր պահանջող ծրագիր։"
+
+msgid "Escolha o programa."
+msgstr "Ընտրեք ծրագիրը։"
+
+msgid "O arquivo não existe: {0}"
+msgstr "Ֆայլը գոյություն չունի՝ {0}"
+
+msgid "Escreva um nome sem \\ / : * ? \" < > |"
+msgstr "Մուտքագրեք անուն առանց \\ / : * ? \" < > |"
+
+msgid "Já existe um item com este nome."
+msgstr "Այս անունով տարր արդեն կա։"
+
+msgid "Não foi possível criar o atalho: {0}"
+msgstr "Չհաջողվեց ստեղծել դյուրանցումը՝ {0}"
+
+msgid "Acesso negado: criar uma tarefa que roda no logon pede administrador."
+msgstr "Մուտքն արգելված է. մուտք գործելիս աշխատող առաջադրանք ստեղծելու համար պահանջվում է ադմինիստրատոր։"
+
+msgid "O Agendador de Tarefas recusou: {0}"
+msgstr "Առաջադրանքների պլանավորիչը մերժեց՝ {0}"
+
+msgid "Bibliotecas que o Windows deixa prontas para todos (KnownDLLs)"
+msgstr "Գրադարաններ, որոնք Windows-ը պատրաստ է պահում բոլորի համար (KnownDLLs)"
+
+msgid "Drivers de fonte"
+msgstr "Տառատեսակների դրայվերներ"
+
+msgid "Relatório de erros — quem ajuda quando um programa trava"
+msgstr "Սխալների հաղորդում — ով է օգնում, երբ ծրագիրը խափանվում է"
+
+msgid "Telemetria de compatibilidade"
+msgstr "Համատեղելիության հեռաչափություն"
+
+msgid "Com a tarefa de compatibilidade do Windows"
+msgstr "Windows-ի համատեղելիության առաջադրանքի հետ"
+
+msgid "Rede — métodos de entrada (EAP)"
+msgstr "Ցանց — մուտքի եղանակներ (EAP)"
+
+msgid "Rede — métodos de entrada de outras empresas (EAP)"
+msgstr "Ցանց — այլ ընկերությունների մուտքի եղանակներ (EAP)"
+
+msgid "Ao entrar numa rede com senha"
+msgstr "Գաղտնաբառով ցանցին միանալիս"
+
+msgid "Criptografia — provedores"
+msgstr "Գաղտնագրում — մատակարարներ"
+
+msgid "Criptografia — provedores antigos (CryptoAPI)"
+msgstr "Գաղտնագրում — հին մատակարարներ (CryptoAPI)"
+
+msgid "Em cada programa que usa criptografia"
+msgstr "Գաղտնագրում օգտագործող յուրաքանչյուր ծրագրում"
+
+msgid "Criptografia — quem diz se uma assinatura vale"
+msgstr "Գաղտնագրում — ով է որոշում՝ արդյոք ստորագրությունը վավեր է"
+
+msgid "Ao conferir uma assinatura"
+msgstr "Ստորագրությունը ստուգելիս"
+
+msgid "Criptografia — quem lê a assinatura de cada tipo de arquivo"
+msgstr "Գաղտնագրում — ով է կարդում ֆայլի յուրաքանչյուր տեսակի ստորագրությունը"
+
+msgid "Serviços de texto e teclados"
+msgstr "Տեքստային ծառայություններ և ստեղնաշարեր"
+
+msgid "Ao digitar com ele"
+msgstr "Դրանով մուտքագրելիս"
+
+msgid "Métodos de entrada antigos (IME)"
+msgstr "Մուտքագրման հին եղանակներ (IME)"
+
+msgid "Acessibilidade — recursos que o Windows sabe abrir"
+msgstr "Հատուկ հնարավորություններ — ինչ կարող է բացել Windows-ը"
+
+msgid "Acessibilidade — recursos ligados"
+msgstr "Հատուկ հնարավորություններ — միացվածները"
+
+msgid "Ao ser ligado na acessibilidade"
+msgstr "Հատուկ հնարավորություններում միացնելիս"
+
+msgid "Pesquisa do Windows — idiomas trocados"
+msgstr "Windows-ի որոնում — փոխարինված լեզուներ"
+
+msgid "Com a pesquisa do Windows"
+msgstr "Windows-ի որոնման հետ"
+
+msgid "Sessão remota — programas copiados para cada conta"
+msgstr "Հեռակա աշխատաշրջան — յուրաքանչյուր հաշիվ պատճենվող ծրագրեր"
+
+msgid "Sessão remota — programas copiados para cada conta, uma vez"
+msgstr "Հեռակա աշխատաշրջան — յուրաքանչյուր հաշիվ մեկ անգամ պատճենվող ծրագրեր"
+
+msgid "Conexão remota — suplementos do programa de conexão"
+msgstr "Հեռակա կապ — միացման ծրագրի հավելումներ"
+
+msgid "Ao conectar a outro computador"
+msgstr "Մեկ այլ համակարգչի միանալիս"
+
+msgid "Aparelho portátil — ao conectar"
+msgstr "Դյուրակիր սարք — միացնելիս"
+
+msgid "Ao conectar o aparelho"
+msgstr "Սարքը միացնելիս"
+
+msgid "Aparelho portátil — ao desconectar"
+msgstr "Դյուրակիր սարք — անջատելիս"
+
+msgid "Ao desconectar o aparelho"
+msgstr "Սարքն անջատելիս"
+
+msgid "Logon do Windows — outros shells"
+msgstr "Windows-ի մուտք — այլ shell-եր"
+
+msgid "Painel de controle — itens de programas"
+msgstr "Կառավարման վահանակ — ծրագրերի տարրեր"
+
+msgid "Ao abrir o Painel de Controle"
+msgstr "Կառավարման վահանակը բացելիս"
+
+msgid "Limpeza de disco"
+msgstr "Սկավառակի մաքրում"
+
+msgid "Ao limpar um disco"
+msgstr "Սկավառակը մաքրելիս"
+
+msgid "Ferramentas das propriedades de um disco"
+msgstr "Գործիքներ սկավառակի հատկություններում"
+
+msgid "Ao abrir a ferramenta"
+msgstr "Գործիքը բացելիս"
+
+msgid "Visualização de arquivos"
+msgstr "Ֆայլերի նախադիտում"
+
+msgid "Ao mostrar um arquivo no painel do Explorer"
+msgstr "Ֆայլը Explorer-ի վահանակում ցուցադրելիս"
+
+msgid "Reprodução automática — quem se oferece"
+msgstr "Ավտոնվագարկում — ով է առաջարկվում"
+
+msgid "Ao colocar um disco ou pendrive"
+msgstr "Սկավառակ կամ USB կրիչ տեղադրելիս"
+
+msgid "Codecs e drivers de som e de vídeo (Drivers32)"
+msgstr "Ձայնի և տեսանյութի կոդեկներ ու դրայվերներ (Drivers32)"
+
+msgid "Leitores de imagem"
+msgstr "Պատկերների ընթերցիչներ"
+
+msgid "Ao abrir uma imagem"
+msgstr "Պատկեր բացելիս"
+
+msgid "Gravadores de imagem"
+msgstr "Պատկերների գրանցիչներ"
+
+msgid "Ao gravar uma imagem"
+msgstr "Պատկեր պահպանելիս"
+
+msgid "Conversores de imagem"
+msgstr "Պատկերների փոխարկիչներ"
+
+msgid "Efeitos de som"
+msgstr "Ձայնային էֆեկտներ"
+
+msgid "Com o serviço de som"
+msgstr "Ձայնի ծառայության հետ"
+
+msgid "Pesquisas do Explorer"
+msgstr "Explorer-ի որոնումներ"
+
+msgid "Variáveis de ambiente que carregam código"
+msgstr "Կոդ բեռնող միջավայրի փոփոխականներ"
+
+msgid "Extensões do Windows de um arquivo só"
+msgstr "Մեկ ֆայլից բաղկացած Windows-ի ընդլայնումներ"
+
+msgid "Contadores de desempenho"
+msgstr "Արտադրողականության հաշվիչներ"
+
+msgid "Classes que uma conta trocou pelas do computador"
+msgstr "Դասեր, որոնցով հաշիվը փոխարինել է համակարգչի դասերը"
+
+msgid "Compatibilidade — consertos instalados para programas"
+msgstr "Համատեղելիություն — ծրագրերի համար տեղադրված շտկումներ"
+
+msgid "Transferências que rodam um programa ao terminar (BITS)"
+msgstr "Փոխանցումներ, որոնք ավարտվելիս ծրագիր են գործարկում (BITS)"
+
+msgid "Tarefas agendadas que o Agendador não mostra"
+msgstr "Պլանավորված առաջադրանքներ, որոնք Պլանավորիչը ցույց չի տալիս"
+
+msgid "Propriedades de arquivos"
+msgstr "Ֆայլերի հատկություններ"
+
+msgid "Discos e pendrives — o que cada um manda abrir"
+msgstr "Սկավառակներ և USB կրիչներ — ինչ է պահանջում բացել յուրաքանչյուրը"
+
+msgid "Gadgets da área de trabalho"
+msgstr "Աշխատասեղանի գաջեթներ"
+
+msgid "Office — modelos e suplementos das pastas de inicialização"
+msgstr "Office — ձևանմուշներ և հավելումներ մեկնարկային թղթապանակներում"
+
+msgid "Quando um programa em .NET trava"
+msgstr "Երբ .NET ծրագիրը խափանվում է"
+
+msgid "Quando um programa para de responder"
+msgstr "Երբ ծրագիրը դադարում է արձագանքել"
+
+msgid "Em cada programa do Office"
+msgstr "Office-ի յուրաքանչյուր ծրագրում"
+
+msgid "Com o Word"
+msgstr "Word-ի հետ"
+
+msgid "Com o Excel"
+msgstr "Excel-ի հետ"
+
+msgid "Com o PowerPoint"
+msgstr "PowerPoint-ի հետ"
+
+msgid "Com o servidor de DNS"
+msgstr "DNS սերվերի հետ"
+
+msgid "Com o controlador de domínio"
+msgstr "Տիրույթի կարգավորիչի հետ"
+
+msgid "Com o gerenciador do servidor"
+msgstr "Սերվերի կառավարիչի հետ"
+
+msgid "Com as pastas da Web"
+msgstr "Վեբ պանակների հետ"
+
+msgid "Com o servidor de DHCP"
+msgstr "DHCP սերվերի հետ"
+
+msgid "Ao ler os contadores de desempenho"
+msgstr "Արտադրողականության հաշվիչները կարդալիս"
+
+msgid "no núcleo do Windows"
+msgstr "Windows-ի միջուկում"
+
+msgid "Em cada programa que pede esta classe"
+msgstr "Այս դասը պահանջող յուրաքանչյուր ծրագրում"
+
+msgid "no lugar de {0}"
+msgstr "փոխարինում է՝ {0}"
+
+msgid "entra em {0}"
+msgstr "մտնում է՝ {0}"
+
+msgid "Ao terminar a transferência"
+msgstr "Փոխանցումն ավարտվելիս"
+
+msgid "Ao mostrar os detalhes de um arquivo"
+msgstr "Ֆայլի մանրամասները ցուցադրելիս"
+
+msgid "Ao abrir o disco"
+msgstr "Սկավառակը բացելիս"
+
+msgid "{0} para abrir, em {1}"
+msgstr "{0} բացվելու համար, {1}"
+
+msgid "{0} para abrir, em {1}: {2} além do normal"
+msgstr "{0} բացվելու համար, {1}. սովորականից {2} ավելի"
+
+msgid "{0} depois do logon"
+msgstr "{0} մուտքից հետո"
+
+msgid "{0} depois de ligar"
+msgstr "{0} միացնելուց հետո"
+
+msgid "marcado para rodar como administrador: o Windows não o abre no logon; use uma tarefa agendada"
+msgstr "նշված է որպես ադմինիստրատոր աշխատելու համար. Windows-ը մուտք գործելիս այն չի բացում, օգտագործեք պլանավորված առաջադրանք"
+
+msgid "está numa pasta temporária"
+msgstr "ժամանակավոր թղթապանակում է"
+
+msgid "outras contas podem trocar o arquivo"
+msgstr "այլ հաշիվներ կարող են փոխարինել ֆայլը"
+
+msgid "iniciado também por outro item"
+msgstr "գործարկվում է նաև մեկ այլ տարրի կողմից"
+
+msgid "iniciado também por outros {0} itens"
+msgstr "գործարկվում է նաև {0} այլ տարրի կողմից"
+
+msgid "Um serviço ou driver se desliga pelo tipo de inicialização dele, no botão direito."
+msgstr "Ծառայությունը կամ դրայվերն անջատվում է իր մեկնարկի տեսակով՝ աջ սեղմումով։"
+
+msgid "Só com observações"
+msgstr "Միայն նշումներ ունեցողները"
+
+msgid "Só as novas desta semana"
+msgstr "Միայն այս շաբաթվա նորերը"
+
+msgid "Só as que atrasaram a partida"
+msgstr "Միայն մեկնարկը հապաղեցնողները"
+
+msgid "Abertas a outras contas ou vindas da Internet"
+msgstr "Այլ հաշիվների համար բաց կամ համացանցից եկած"
+
+msgid "Atraso na partida"
+msgstr "Մեկնարկի հապաղում"
+
+msgid "Depois do logon"
+msgstr "Մուտքից հետո"
+
+msgid "Onde está registrado"
+msgstr "Որտեղ է գրանցված"
+
+msgid "Acessibilidade"
+msgstr "Հատուկ հնարավորություններ"
+
+msgid "Aparelho portátil"
+msgstr "Դյուրակիր սարք"
+
+msgid "Compatibilidade"
+msgstr "Համատեղելիություն"
+
+msgid "Conexão remota"
+msgstr "Հեռակա կապ"
+
+msgid "Depuradores de imagem"
+msgstr "Պատկերի կարգաբերիչներ"
+
+msgid "Diretiva de grupo"
+msgstr "Խմբային քաղաքականություն"
+
+msgid "Discos e pendrives"
+msgstr "Սկավառակներ և USB կրիչներ"
+
+msgid "Eventos do WMI"
+msgstr "WMI իրադարձություններ"
+
+msgid "Filtros de vídeo e de som"
+msgstr "Տեսանյութի և ձայնի զտիչներ"
+
+msgid "Logon do Windows"
+msgstr "Windows-ի մուտք"
+
+msgid "Painel de controle"
+msgstr "Կառավարման վահանակ"
+
+msgid "Partida do sistema"
+msgstr "Համակարգի բեռնում"
+
+msgid "Pesquisa do Windows"
+msgstr "Windows-ի որոնում"
+
+msgid "Relatório de erros"
+msgstr "Սխալների հաղորդում"
+
+msgid "Reprodução automática"
+msgstr "Ավտոնվագարկում"
+
+msgid "Tela de entrada"
+msgstr "Մուտքի էկրան"

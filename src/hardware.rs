@@ -44,10 +44,10 @@ use crate::sensors::{self, Class, Kind, Reading, Value};
 use crate::{compat, kernel};
 
 #[derive(Clone, Debug, Default, PartialEq)]
-struct Line {
+pub struct Line {
     item: String,
-    value: String,
-    detail: String,
+    pub value: String,
+    pub detail: String,
 }
 
 fn line(item: impl Into<String>, value: impl ToString, detail: impl Into<String>) -> Line {
@@ -274,6 +274,11 @@ fn acpi_table(name: [u8; 4]) -> Vec<u8> {
     let got = unsafe { GetSystemFirmwareTable(ACPI, id, Some(&mut buffer)) } as usize;
     buffer.truncate(got.min(size));
     buffer
+}
+
+/// O programa que o fabricante guardou no BIOS, se há.
+pub fn planted() -> Line {
+    declared::planted(&if acpi_tables().iter().any(|name| name == "WPBT") { acpi_table(*b"WPBT") } else { Vec::new() })
 }
 
 /// A tabela SMBIOS e a versão dela.
@@ -765,7 +770,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
         let has = |name: &str| tables.iter().any(|known| known == name);
         add(BIOS, line("Isolamento de dispositivos (VT-d, AMD-Vi)", yes_no(has("DMAR") || has("IVRS")), "ligado no BIOS, cada dispositivo só alcança a memória que é dele"));
         add(BIOS, line("Licença do Windows no BIOS", yes_no(has("MSDM")), "a chave que veio com o computador"));
-        add(BIOS, declared::planted(&if has("WPBT") { acpi_table(*b"WPBT") } else { Vec::new() }));
+        add(BIOS, planted());
         add(BIOS, line("Tabelas ACPI", tables.len(), tables.join(", ")));
     }
     if !version.is_empty() {

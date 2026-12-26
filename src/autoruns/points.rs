@@ -7,12 +7,12 @@ use windows::Win32::System::Registry::{KEY_WOW64_32KEY, KEY_WOW64_64KEY, REG_SAM
 use super::{Finder, Found, Item, LOGON, add_group, class_item, open, own, person, reg_text, text_of};
 use crate::sections::{Data, reg_list};
 
-const NT: &str = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion";
-const CURRENT: &str = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion";
-const CONTROL: &str = "SYSTEM\\CurrentControlSet\\Control";
-const SERVICES: &str = "SYSTEM\\CurrentControlSet\\Services";
+pub(super) const NT: &str = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion";
+pub(super) const CURRENT: &str = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion";
+pub(super) const CONTROL: &str = "SYSTEM\\CurrentControlSet\\Control";
+pub(super) const SERVICES: &str = "SYSTEM\\CurrentControlSet\\Services";
 
-const BOOT: &str = "Na inicialização";
+pub(super) const BOOT: &str = "Na inicialização";
 const ENTRY: &str = "Na tela de entrada";
 const PRINTING: &str = "Ao iniciar o serviço de impressão";
 

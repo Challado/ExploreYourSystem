@@ -85,6 +85,11 @@ impl Key {
         let (name, value) = (z(name), z(value));
         aw!(RegSetValueExA / RegSetValueExW(self.0, name.ptr(), 0, 1, value.ptr() as *const u8, value.bytes())) == 0
     }
+    /// Grava os bytes como vieram de `bytes`.
+    pub fn set(&self, name: &str, kind: u32, data: &[u8]) -> bool {
+        let name = z(name);
+        aw!(RegSetValueExA / RegSetValueExW(self.0, name.ptr(), 0, kind, data.as_ptr(), data.len() as u32)) == 0
+    }
     pub fn delete(&self, name: &str) -> bool {
         let name = z(name);
         aw!(RegDeleteValueA / RegDeleteValueW(self.0, name.ptr())) == 0

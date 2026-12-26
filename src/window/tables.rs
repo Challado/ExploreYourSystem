@@ -136,6 +136,9 @@ const T_HOLDER_END: usize = CMD_LATE + 12;
 const T_HOLDERS_END: usize = CMD_LATE + 13;
 /// O item no menu do Explorer.
 const T_SHELL: usize = CMD_LATE + 14;
+/// Execuções automáticas: acrescentar um item, e trocar o da linha por uma tarefa que espera.
+const T_AUTORUN_NEW: usize = CMD_LATE + 15;
+const T_AUTORUN_DELAY: usize = CMD_LATE + 16;
 /// Mais duas vezes a posição do ícone acrescentado, mais o lugar.
 const T_SENSOR_MORE_ICON: usize = CMD_LATE + 60;
 /// Perguntar de quem são os endereços das conexões.
@@ -1694,6 +1697,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 }
                 SECTION_AUTORUNS => {
                     // RunOnce não tem lista de aprovação: fica cinza.
+                    let service = crate::autoruns::service_name(&row.key).is_some();
                     let state = crate::autoruns::state(&row.key, &row.cells);
                     let (can, enabled) = (state.is_some(), state == Some(true));
                     let (on, off) = if row.key.starts_with("task|") {
@@ -1703,13 +1707,19 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     } else {
                         ("Ativar na inicialização", "Desativar na inicialização")
                     };
-                    add(T_ENABLE, on, can && !enabled);
-                    add(T_DISABLE, off, can && enabled);
+                    if service {
+                        let when = crate::autoruns::service_start(&row.key);
+                        start_types(when, crate::autoruns::is_driver(&row.key));
+                    } else {
+                        add(T_ENABLE, on, can && !enabled);
+                        add(T_DISABLE, off, can && enabled);
+                        add(T_AUTORUN_DELAY, crate::autoruns::newitem::DELAY_LABEL, crate::autoruns::newitem::delayable(&row.key, &row.cells));
+                    }
                     separator();
                     use crate::autoruns::Origin;
                     let kind = crate::autoruns::origin(&row.key);
                     // Extensões e pontos fixos (Winlogon, LSA…) são só de leitura.
-                    let editable = !matches!(kind, Origin::Extension | Origin::Fixed | Origin::Store);
+                    let editable = !matches!(kind, Origin::Extension | Origin::Fixed | Origin::Store | Origin::Service);
                     add(T_AUTORUN_RUN, if kind == Origin::Task { "Executar a tarefa agora" } else { "Executar agora" }, editable);
                     let delete = match kind {
                         Origin::Task => "Excluir a tarefa…",
@@ -1836,6 +1846,10 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         if page == sections::USAGE {
             add(T_USAGE_CLEAR, "Limpar o que foi guardado…", true);
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
+            separator();
+        }
+        if page == SECTION_AUTORUNS {
+            add(T_AUTORUN_NEW, crate::autoruns::newitem::LABEL, true);
             separator();
         }
         if page == SECTION_FILES {
@@ -2030,6 +2044,9 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         with_app(|app| app.set_option(crate::connections::DELAY_KEY, on));
         return reload();
     }
+    if command == T_AUTORUN_NEW {
+        return crate::autoruns::newitem::open(hwnd, "");
+    }
     if command == T_SHELL {
         crate::openfiles::shell::choose(hwnd, !crate::openfiles::shell::on());
         return;
@@ -2139,16 +2156,16 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             Ok(()) => reload(),
             Err(error) => warn(&error),
         },
-        c if (T_START_TYPE..T_START_TYPE + START_TYPES.len()).contains(&c) && matches!(row.section, SECTION_SERVICES | SECTION_DRIVERS) => {
+        c if (T_START_TYPE..T_START_TYPE + START_TYPES.len()).contains(&c) && (matches!(row.section, SECTION_SERVICES | SECTION_DRIVERS) || crate::autoruns::service_name(&row.key).is_some()) => {
             let (label, start, delayed) = START_TYPES[c - T_START_TYPE];
             let name = row.cells.first().cloned().unwrap_or_default();
             // Driver, ou desativar: pergunta antes — o sistema pode depender dele.
-            let risky = row.section == SECTION_DRIVERS || start == 4;
+            let risky = row.section == SECTION_DRIVERS || crate::autoruns::is_driver(&row.key) || start == 4;
             let question = format!(
                 "Mudar a inicialização de \"{name}\" para {label}?\n\nO Windows ou outros programas podem depender dele; a mudança vale a partir da próxima partida."
             );
             if !risky || confirm(&question) {
-                match crate::actions::service_start_type(&row.key, start, delayed) {
+                match crate::actions::service_start_type(crate::autoruns::service_name(&row.key).unwrap_or(&row.key), start, delayed) {
                     Ok(()) => reload(),
                     Err(error) => warn(&error),
                 }
@@ -2274,6 +2291,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 Err(error) => warn(&format!("Não foi possível executar \"{name}\".\n\n{error}")),
             }
         }
+        T_AUTORUN_DELAY if row.section == SECTION_AUTORUNS => {
+            if crate::autoruns::newitem::delayable(&row.key, &row.cells) {
+                let cell = |column: usize| row.cells.get(column).map_or("", String::as_str);
+                crate::autoruns::newitem::delay(hwnd, &row.key, cell(crate::autoruns::CELL_COMMAND), cell(0));
+            }
+        }
         T_AUTORUN_DELETE if row.section == SECTION_AUTORUNS => {
             use crate::autoruns::Origin;
             let name = row.cells.first().cloned().unwrap_or_default();
@@ -2284,7 +2307,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                     "Excluir \"{name}\" da inicialização?\n\n{}\n\nO programa continua instalado, mas a entrada não volta sozinha. Para só impedir que rode, use Desativar.",
                     row.cells.get(crate::autoruns::CELL_COMMAND).map_or("", String::as_str)
                 ),
-                Origin::Extension | Origin::Fixed | Origin::Store => return,
+                Origin::Extension | Origin::Fixed | Origin::Store | Origin::Service => return,
             };
             if confirm(&question) {
                 match crate::autoruns::delete(&row.key) {
