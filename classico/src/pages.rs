@@ -305,7 +305,7 @@ pub static PAGES: [Page; 19] = [
         sort: 0,
         columns: &[col("Nome do produto", 260), col("Nome da empresa", 140), col("Versão", 90), col("Linha de comando", 260), num("Instalado em", 130), num("Tamanho", 80), more(col("Pasta", 220)), more(col("Para quem", 110)), more(col("Tipo", 110)), more(col("Origem", 180)), more(col("Detalhes", 220)), num("Usado pela última vez", 130), more(num("Vezes aberto", 80)), more(num("Frequência de uso", 80))],
     },
-    Page { key: "users", name: "Usuários", branch: 2, every: 0, sort: -1, columns: &[col("Usuário", 170), num("ID", 50), col("Estado", 110), col("Sessão", 100), col("Nome do cliente", 100), col("Domínio", 100), num("Logon em", 130), col("Detalhes", 320)] },
+    Page { key: "users", name: "Usuários", branch: 2, every: 0, sort: -1, columns: &[col("Usuário", 210), num("ID", 50), col("Estado", 110), col("Sessão", 100), col("Nome do cliente", 100), col("Domínio", 100), num("Logon em", 130), col("Detalhes", 320)] },
     Page { key: "info", name: "Informações adicionais", branch: 2, every: 0, sort: -1, columns: &[col("Item", 220), col("Valor", 260), col("Detalhes", 320)] },
     Page { key: "history", name: "Histórico", branch: 2, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300), col("Detalhes", 220)] },
     Page {
