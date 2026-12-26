@@ -10756,9 +10756,6 @@ msgstr "Antwoorden van het netwerk en de router"
 msgid "não medidas"
 msgstr "niet gemeten"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "schakel dit in bij Netwerkhulpprogramma's (rechtsklik) of in Opties, tabblad Algemeen"
-
 msgid "Respostas da rede"
 msgstr "Antwoorden van het netwerk"
 
@@ -17764,9 +17761,6 @@ msgstr "Blokkeert"
 msgid "Só este computador chega"
 msgstr "Alleen deze computer kan erbij"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Vertraging van elke TCP-verbinding meten"
-
 msgid "Passando para a placa"
 msgstr "Gaat over naar de kaart"
 
@@ -17805,9 +17799,6 @@ msgstr "Vertraging"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Schakelt, zolang de pagina Verbindingen open is, een teller in die Windows in elke verbinding bijhoudt. Verzendt niets over het netwerk."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} tot {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Manier van verwijderen"
 
 msgid "Desligar para poupar energia"
 msgstr "Uitschakelen om energie te besparen"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Vertraging en prestaties van elke TCP-verbinding meten"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Schakelt, zolang de pagina Verbindingen open is, de tellers in die Windows in elke verbinding bijhoudt: de vertraging, wat het verzenden ophoudt en de bandbreedte. Verzendt niets over het netwerk."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Opzoeken van wie elk internetadres is"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Toont in Verbindingen het bedrijf en het land van elke bestemming. Raadpleegt een openbare tabel, die daardoor te weten komt met welke netwerken deze computer communiceert."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Om te weten van wie een adres is, raadpleegt het programma via uw gebruikelijke DNS-server een gratis openbare tabel: die van Team Cymru. Die komt te weten met welke netwerken deze computer communiceert, en alleen het begin van elk adres, nooit het hele adres. Adressen van uw eigen netwerk worden niet opgevraagd, en dit gebeurt alleen zolang de pagina Verbindingen open is."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Het land is dat waar het netwerk is geregistreerd; dat hoeft niet het land te zijn waar de server staat."
+
+msgid "Portas presas, sem conexão"
+msgstr "Bezette poorten, zonder verbinding"
+
+msgid "Barradas pelo firewall"
+msgstr "Geblokkeerd door de firewall"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Door Windows gereserveerde poorten"
+
+msgid "Barrada"
+msgstr "Geblokkeerd"
+
+msgid "Separada"
+msgstr "Gereserveerd"
+
+msgid "Portas {0} a {1}"
+msgstr "Poorten {0} tot en met {1}"
+
+msgid "Alcance"
+msgstr "Bereik"
+
+msgid "Alcance:"
+msgstr "Bereik:"
+
+msgid "Dono do endereço"
+msgstr "Eigenaar van het adres"
+
+msgid "Dono do endereço:"
+msgstr "Eigenaar van het adres:"
+
+msgid "País do registro"
+msgstr "Land van registratie"
+
+msgid "País:"
+msgstr "Land:"
+
+msgid "Rede do endereço"
+msgstr "Netwerk van het adres"
+
+msgid "Endereço físico"
+msgstr "Fysiek adres"
+
+msgid "Programa do outro lado"
+msgstr "Programma aan de andere kant"
+
+msgid "Serviço RPC"
+msgstr "RPC-service"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Wie antwoordt via Windows HTTP"
+
+msgid "Endereços HTTP registrados"
+msgstr "Geregistreerde HTTP-adressen"
+
+msgid "O que segura o envio"
+msgstr "Wat het verzenden ophoudt"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Het programma zelf, {0} % van de tijd"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Het netwerk, {0} % van de tijd"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "De ontvanger, {0} % van de tijd"
+
+msgid "Banda estimada para enviar"
+msgstr "Geschatte bandbreedte voor verzenden"
+
+msgid "Banda estimada para receber"
+msgstr "Geschatte bandbreedte voor ontvangen"
+
+msgid "Bytes repetidos"
+msgstr "Opnieuw verzonden bytes"
+
+msgid "Esperas esgotadas"
+msgstr "Time-outs"
+
+msgid "Espera antes de repetir"
+msgstr "Wachttijd voor opnieuw verzenden"
+
+msgid "Variação da demora"
+msgstr "Variatie in vertraging"
+
+msgid "Janela de envio"
+msgstr "Verzendvenster"
+
+msgid "Maior pacote"
+msgstr "Grootste pakket"
+
+msgid "Centro de dados"
+msgstr "Datacenter"
+
+msgid "Compatível"
+msgstr "Compatibiliteit"
+
+msgid "Internet, ajustada"
+msgstr "Internet, aangepast"
+
+msgid "Centro de dados, ajustada"
+msgstr "Datacenter, aangepast"
+
+msgid "Destinos diferentes"
+msgstr "Verschillende bestemmingen"
+
+msgid "Regra do firewall"
+msgstr "Firewallregel"
+
+msgid "Vezes"
+msgstr "Aantal keren"
+
+msgid "Última vez"
+msgstr "Laatste keer"
+
+msgid "Observações"
+msgstr "Opmerkingen"
+
+msgid "Só este computador"
+msgstr "Alleen deze computer"
+
+msgid "Todas as placas"
+msgstr "Alle adapters"
+
+msgid "Uma placa só"
+msgstr "Slechts één adapter"
+
+msgid "Rede local"
+msgstr "Lokaal netwerk"
+
+msgid "Grupo (multidifusão)"
+msgstr "Groep (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Netwerk van de provider"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "poort toegewezen door Windows, niet gekozen door het programma"
+
+msgid "Nenhum programa esperava"
+msgstr "Geen programma luisterde"
+
+msgid "a primeira em {0}"
+msgstr "de eerste op {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "gereserveerd door een beheerder; alleen wie de poorten heeft gereserveerd, kan ze openen"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "gereserveerd door een Windows-service (meestal die van de virtuele machines); geen ander programma kan ze openen"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "deze Windows houdt niet bij wat de firewall blokkeert"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows Firewall heeft niet geantwoord"
+
+msgid "serviço que não diz o nome"
+msgstr "service die zijn naam niet opgeeft"
+
+msgid "Placa de rede"
+msgstr "Netwerkadapter"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "in te schakelen in Opties, tabblad Netwerk"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "schakel dit in bij Netwerkhulpprogramma's (rechtsklik) of in Opties, tabblad Netwerk"

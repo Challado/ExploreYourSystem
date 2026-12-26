@@ -10756,9 +10756,6 @@ msgstr "Phản hồi của mạng và bộ định tuyến"
 msgid "não medidas"
 msgstr "không đo"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "bật trong Công cụ mạng (bấm chuột phải) hoặc trong Tùy chọn, tab Chung"
-
 msgid "Respostas da rede"
 msgstr "Phản hồi của mạng"
 
@@ -17764,9 +17761,6 @@ msgstr "Chặn"
 msgid "Só este computador chega"
 msgstr "Chỉ máy này truy cập được"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Đo độ trễ của từng kết nối TCP"
-
 msgid "Passando para a placa"
 msgstr "Đang chuyển sang card"
 
@@ -17805,9 +17799,6 @@ msgstr "Độ trễ"
 
 msgid "Firewall:"
 msgstr "Tường lửa:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Khi trang Kết nối đang mở, bật một bộ đếm Windows giữ cho từng kết nối. Không gửi gì qua mạng."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} đến {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Cách tháo"
 
 msgid "Desligar para poupar energia"
 msgstr "Tắt để tiết kiệm điện"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Đo độ trễ và hiệu suất của từng kết nối TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Khi trang Kết nối đang mở, bật các bộ đếm Windows giữ cho từng kết nối: độ trễ, yếu tố kìm hãm việc gửi và băng thông. Không gửi gì qua mạng."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Tìm chủ sở hữu của từng địa chỉ Internet"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Hiển thị công ty và quốc gia của từng đích trong trang Kết nối. Chương trình hỏi một bảng tra cứu công cộng, nên bảng này sẽ biết máy tính này liên lạc với những mạng nào."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Để biết một địa chỉ thuộc về ai, chương trình hỏi bảng tra cứu công cộng miễn phí của Team Cymru, qua máy chủ DNS bạn vẫn dùng. Bảng này sẽ biết máy tính này liên lạc với những mạng nào và chỉ thấy phần đầu của mỗi địa chỉ, không bao giờ thấy toàn bộ. Địa chỉ trong mạng của chính bạn không bị hỏi, và mọi việc chỉ diễn ra khi trang Kết nối đang mở."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Quốc gia hiển thị là nơi mạng được đăng ký, có thể khác với nơi đặt máy chủ."
+
+msgid "Portas presas, sem conexão"
+msgstr "Cổng bị giữ, không có kết nối"
+
+msgid "Barradas pelo firewall"
+msgstr "Bị tường lửa chặn"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Cổng do Windows dành riêng"
+
+msgid "Barrada"
+msgstr "Bị chặn"
+
+msgid "Separada"
+msgstr "Dành riêng"
+
+msgid "Portas {0} a {1}"
+msgstr "Cổng {0} đến {1}"
+
+msgid "Alcance"
+msgstr "Phạm vi"
+
+msgid "Alcance:"
+msgstr "Phạm vi:"
+
+msgid "Dono do endereço"
+msgstr "Chủ sở hữu địa chỉ"
+
+msgid "Dono do endereço:"
+msgstr "Chủ sở hữu địa chỉ:"
+
+msgid "País do registro"
+msgstr "Quốc gia đăng ký"
+
+msgid "País:"
+msgstr "Quốc gia:"
+
+msgid "Rede do endereço"
+msgstr "Mạng của địa chỉ"
+
+msgid "Endereço físico"
+msgstr "Địa chỉ vật lý"
+
+msgid "Programa do outro lado"
+msgstr "Chương trình ở đầu bên kia"
+
+msgid "Serviço RPC"
+msgstr "Dịch vụ RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Bên trả lời qua HTTP của Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Địa chỉ HTTP đã đăng ký"
+
+msgid "O que segura o envio"
+msgstr "Yếu tố kìm hãm việc gửi"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Chính chương trình, {0} % thời gian"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Mạng, {0} % thời gian"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Bên nhận, {0} % thời gian"
+
+msgid "Banda estimada para enviar"
+msgstr "Băng thông gửi ước tính"
+
+msgid "Banda estimada para receber"
+msgstr "Băng thông nhận ước tính"
+
+msgid "Bytes repetidos"
+msgstr "Byte gửi lại"
+
+msgid "Esperas esgotadas"
+msgstr "Số lần hết thời gian chờ"
+
+msgid "Espera antes de repetir"
+msgstr "Thời gian chờ trước khi gửi lại"
+
+msgid "Variação da demora"
+msgstr "Biến thiên độ trễ"
+
+msgid "Janela de envio"
+msgstr "Cửa sổ gửi"
+
+msgid "Maior pacote"
+msgstr "Gói lớn nhất"
+
+msgid "Centro de dados"
+msgstr "Trung tâm dữ liệu"
+
+msgid "Compatível"
+msgstr "Tương thích"
+
+msgid "Internet, ajustada"
+msgstr "Internet, tùy chỉnh"
+
+msgid "Centro de dados, ajustada"
+msgstr "Trung tâm dữ liệu, tùy chỉnh"
+
+msgid "Destinos diferentes"
+msgstr "Số đích khác nhau"
+
+msgid "Regra do firewall"
+msgstr "Quy tắc tường lửa"
+
+msgid "Vezes"
+msgstr "Số lần"
+
+msgid "Última vez"
+msgstr "Lần cuối"
+
+msgid "Observações"
+msgstr "Ghi chú"
+
+msgid "Só este computador"
+msgstr "Chỉ máy tính này"
+
+msgid "Todas as placas"
+msgstr "Tất cả bộ điều hợp"
+
+msgid "Uma placa só"
+msgstr "Chỉ một bộ điều hợp"
+
+msgid "Rede local"
+msgstr "Mạng cục bộ"
+
+msgid "Grupo (multidifusão)"
+msgstr "Nhóm (đa hướng)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Mạng của nhà cung cấp"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "cổng do Windows cấp, không phải do chương trình chọn"
+
+msgid "Nenhum programa esperava"
+msgstr "Không có chương trình nào lắng nghe"
+
+msgid "a primeira em {0}"
+msgstr "lần đầu lúc {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "do quản trị viên dành riêng; chỉ người đã dành riêng mới mở được"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "do một dịch vụ Windows dành riêng (thường là dịch vụ máy ảo); không chương trình nào khác mở được"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "Windows này không ghi nhật ký những gì tường lửa chặn"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "tường lửa Windows không trả lời"
+
+msgid "serviço que não diz o nome"
+msgstr "dịch vụ không cho biết tên"
+
+msgid "Placa de rede"
+msgstr "Bộ điều hợp mạng"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "bật trong Tùy chọn, tab Mạng"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "bật trong Công cụ mạng (bấm chuột phải) hoặc trong Tùy chọn, tab Mạng"

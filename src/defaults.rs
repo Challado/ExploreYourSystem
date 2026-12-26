@@ -45,7 +45,7 @@ const PARTS: [Part; 5] = [
         note: "Idioma, velocidade, unidades, histórico, avisos, leitura dos sensores e tudo o mais que está nas Opções.",
         marked: true,
         keys: &[
-            "ui.", "update.", "draw.", "highlight.", "history.", "alert.", "startup.", "sensors.", "gpu.", "hotkey.", "colors.", "bits.", "net.bits", "net.unit", "net.perprocess", "net.log", "net.replies", "net.delay", "wmi.",
+            "ui.", "update.", "draw.", "highlight.", "history.", "alert.", "startup.", "sensors.", "gpu.", "hotkey.", "colors.", "bits.", "net.bits", "net.unit", "net.perprocess", "net.log", "net.replies", "net.delay", "net.owners", "wmi.",
         ],
     },
     Part {
@@ -190,6 +190,7 @@ mod tests {
             ("net.bits", "Opções do programa"),
             (crate::lang::KEY, "Opções do programa"),
             (crate::network::REPLIES_KEY, "Opções do programa"),
+            (crate::connections::owners::KEY, "Opções do programa"),
             ("limit.0a", "O que você cadastrou"),
             ("priority.keep", "O que você cadastrou"),
             ("tools.count", "O que você cadastrou"),

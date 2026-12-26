@@ -26,6 +26,8 @@ use crate::win::*;
 
 pub use card::{driver_date, signals};
 pub use replies::{Job, MEASURE, on as asks, set_measure};
+pub(crate) use address::{name_server, number, own, physical, range, range_v6, text_v6};
+pub(crate) use router::ask;
 pub use system::cached_names;
 
 /// Uma linha e a parte do assunto em que ela fica ("" = o próprio assunto).

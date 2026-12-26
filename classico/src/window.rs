@@ -426,6 +426,7 @@ pub fn refresh(now: bool) {
             app.sys.disks.forget();
         }
         crate::network::set_measure(app.config.on(crate::network::MEASURE, false));
+        crate::connections::owners::set(app.config.on(crate::connections::owners::KEY, false));
         if page == pages::NETWORK && now {
             app.sys.network.forget();
         }

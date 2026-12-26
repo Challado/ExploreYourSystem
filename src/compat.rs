@@ -905,6 +905,48 @@ pub fn cached_names() -> Option<Vec<CachedName>> {
     Some(out)
 }
 
+/// Os textos (TXT) de um nome, perguntados ao servidor de nomes deste computador. O erro é o do DNS.
+pub fn name_texts(name: &str) -> std::result::Result<Vec<String>, i32> {
+    #[repr(C)]
+    struct Record {
+        next: *mut Record,
+        name: PWSTR,
+        kind: u16,
+        length: u16,
+        flags: u32,
+        left: u32,
+        reserved: u32,
+        /// Quantos pedaços, e o ponteiro para cada um.
+        count: usize,
+        parts: [PWSTR; 1],
+    }
+    type Query = unsafe extern "system" fn(PCWSTR, u16, u32, *mut c_void, *mut *mut Record, *mut c_void) -> i32;
+    type Free = unsafe extern "system" fn(*const c_void, i32);
+    const TXT: u16 = 16;
+    let (Some(query), Some(free)) = (optional!("dnsapi.dll", c"DnsQuery_W", Query), optional!("dnsapi.dll", c"DnsFree", Free)) else { return Err(-1) };
+    let name: Vec<u16> = name.encode_utf16().chain([0]).collect();
+    let mut answer: *mut Record = std::ptr::null_mut();
+    let mut out = Vec::new();
+    // SAFETY: a lista é do Windows, com os textos no mesmo bloco, e se devolve inteira no fim.
+    unsafe {
+        let status = query(PCWSTR(name.as_ptr()), TXT, 0, std::ptr::null_mut(), &mut answer, std::ptr::null_mut());
+        if status != 0 {
+            return Err(status);
+        }
+        let mut at = answer;
+        while !at.is_null() {
+            let record = &*at;
+            if record.kind == TXT {
+                let parts = std::slice::from_raw_parts(&raw const (*at).parts as *const PWSTR, (record.count & 0xFFFF_FFFF).min(16));
+                out.push(parts.iter().filter(|part| !part.is_null()).map(|part| part.to_string().unwrap_or_default()).collect());
+            }
+            at = record.next;
+        }
+        free(answer as *const c_void, 1);
+    }
+    Ok(out)
+}
+
 // --- Filtros do sistema de arquivos ------------------------------------------------------------
 
 /// Uma volta pela lista do gerenciador de filtros: `first` começa, `next` continua e cada

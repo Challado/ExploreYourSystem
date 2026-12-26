@@ -10756,9 +10756,6 @@ msgstr "Tarmoq va router javoblari"
 msgid "não medidas"
 msgstr "oʻlchanmayapti"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "Tarmoq vositalarida (oʻng tugma) yoki Parametrlarda, Umumiy yorligʻida yoqing"
-
 msgid "Respostas da rede"
 msgstr "Tarmoq javoblari"
 
@@ -17764,9 +17761,6 @@ msgstr "Bloklaydi"
 msgid "Só este computador chega"
 msgstr "Faqat shu kompyuter yeta oladi"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Har bir TCP ulanishining kechikishini oʻlchash"
-
 msgid "Passando para a placa"
 msgstr "Kartaga oʻtkazilmoqda"
 
@@ -17805,9 +17799,6 @@ msgstr "Kechikish"
 
 msgid "Firewall:"
 msgstr "Xavfsizlik devori:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Ulanishlar sahifasi ochiqligida Windows har birida yuritadigan hisoblagichni yoqadi. Tarmoqqa hech narsa yubormaydi."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} dan {2} MHz gacha)"
@@ -22314,3 +22305,192 @@ msgstr "Qanday olinadi"
 
 msgid "Desligar para poupar energia"
 msgstr "Quvvatni tejash uchun oʻchirish"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Har bir TCP ulanishining kechikishi va unumdorligini oʻlchash"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Ulanishlar sahifasi ochiqligida Windows har birida yuritadigan hisoblagichlarni yoqadi: kechikish, yuborishni ushlab turgan narsa va oʻtkazish qobiliyati. Tarmoqqa hech narsa yubormaydi."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Har bir internet manzili kimga tegishliligini aniqlash"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Ulanishlar sahifasida har bir ulanish boradigan joyning kompaniyasi va mamlakatini koʻrsatadi. Buni ommaviy jadvaldan soʻraydi, u esa bu kompyuter qaysi tarmoqlar bilan aloqa qilishini bilib oladi."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Manzil kimga tegishliligini bilish uchun dastur odatdagi DNS serveringiz orqali Team Cymru yuritadigan bepul ommaviy jadvaldan soʻraydi. U bu kompyuter qaysi tarmoqlar bilan aloqa qilishini bilib oladi, lekin har bir manzilning faqat boshini koʻradi, hech qachon toʻligʻini emas. Oʻz tarmogʻingizdagi manzillar soʻralmaydi va bularning barchasi faqat Ulanishlar sahifasi ochiqligida sodir boʻladi."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Koʻrsatilgan mamlakat tarmoq roʻyxatdan oʻtgan joydir; server boshqa mamlakatda boʻlishi mumkin."
+
+msgid "Portas presas, sem conexão"
+msgstr "Band qilingan portlar, ulanishsiz"
+
+msgid "Barradas pelo firewall"
+msgstr "Xavfsizlik devori bloklaganlari"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows zaxiralagan portlar"
+
+msgid "Barrada"
+msgstr "Bloklandi"
+
+msgid "Separada"
+msgstr "Zaxiralangan"
+
+msgid "Portas {0} a {1}"
+msgstr "Portlar: {0} – {1}"
+
+msgid "Alcance"
+msgstr "Qamrov"
+
+msgid "Alcance:"
+msgstr "Qamrov:"
+
+msgid "Dono do endereço"
+msgstr "Manzil egasi"
+
+msgid "Dono do endereço:"
+msgstr "Manzil egasi:"
+
+msgid "País do registro"
+msgstr "Roʻyxatdan oʻtgan mamlakat"
+
+msgid "País:"
+msgstr "Mamlakat:"
+
+msgid "Rede do endereço"
+msgstr "Manzil tarmogʻi"
+
+msgid "Endereço físico"
+msgstr "Fizik manzil"
+
+msgid "Programa do outro lado"
+msgstr "Narigi tomondagi dastur"
+
+msgid "Serviço RPC"
+msgstr "RPC xizmati"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP orqali javob beruvchi"
+
+msgid "Endereços HTTP registrados"
+msgstr "Roʻyxatga olingan HTTP manzillari"
+
+msgid "O que segura o envio"
+msgstr "Yuborishni ushlab turgan narsa"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Dasturning oʻzi, vaqtning {0} %"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Tarmoq, vaqtning {0} %"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Qabul qiluvchi, vaqtning {0} %"
+
+msgid "Banda estimada para enviar"
+msgstr "Taxminiy yuborish oʻtkazuvchanligi"
+
+msgid "Banda estimada para receber"
+msgstr "Taxminiy qabul qilish oʻtkazuvchanligi"
+
+msgid "Bytes repetidos"
+msgstr "Qayta yuborilgan baytlar"
+
+msgid "Esperas esgotadas"
+msgstr "Kutish vaqti tugashlari"
+
+msgid "Espera antes de repetir"
+msgstr "Qayta yuborishdan oldin kutish"
+
+msgid "Variação da demora"
+msgstr "Kechikish oʻzgaruvchanligi"
+
+msgid "Janela de envio"
+msgstr "Yuborish oynasi"
+
+msgid "Maior pacote"
+msgstr "Eng katta paket"
+
+msgid "Centro de dados"
+msgstr "Maʼlumotlar markazi"
+
+msgid "Compatível"
+msgstr "Moslik"
+
+msgid "Internet, ajustada"
+msgstr "Internet, moslashtirilgan"
+
+msgid "Centro de dados, ajustada"
+msgstr "Maʼlumotlar markazi, moslashtirilgan"
+
+msgid "Destinos diferentes"
+msgstr "Turli manzillar"
+
+msgid "Regra do firewall"
+msgstr "Xavfsizlik devori qoidasi"
+
+msgid "Vezes"
+msgstr "Necha marta"
+
+msgid "Última vez"
+msgstr "Oxirgi marta"
+
+msgid "Observações"
+msgstr "Izohlar"
+
+msgid "Só este computador"
+msgstr "Faqat bu kompyuter"
+
+msgid "Todas as placas"
+msgstr "Barcha adapterlar"
+
+msgid "Uma placa só"
+msgstr "Faqat bitta adapter"
+
+msgid "Rede local"
+msgstr "Mahalliy tarmoq"
+
+msgid "Grupo (multidifusão)"
+msgstr "Guruh (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Provayder tarmogʻi"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "portni Windows bergan, dastur tanlamagan"
+
+msgid "Nenhum programa esperava"
+msgstr "Hech bir dastur tinglamayotgan edi"
+
+msgid "a primeira em {0}"
+msgstr "birinchisi: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "administrator zaxiralagan; uni faqat zaxiralagan ocha oladi"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows xizmati zaxiralagan (odatda virtual mashinalar xizmati); boshqa hech bir dastur uni ocha olmaydi"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "bu Windows xavfsizlik devori bloklagan narsalarni jurnalga yozmayapti"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows xavfsizlik devori javob bermadi"
+
+msgid "serviço que não diz o nome"
+msgstr "nomini aytmaydigan xizmat"
+
+msgid "Placa de rede"
+msgstr "Tarmoq adapteri"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "Parametrlarda, Tarmoq yorligʻida yoqing"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "Tarmoq vositalarida (oʻng tugma) yoki Parametrlarda, Tarmoq yorligʻida yoqing"

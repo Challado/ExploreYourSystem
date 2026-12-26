@@ -87,7 +87,7 @@ pub(crate) fn place(ip: u32, port: u16) -> [u8; 16] {
 const TWICE: u32 = 2;
 
 /// Pergunta por UDP e espera a resposta, que só vale se vier do próprio roteador.
-fn ask(router: u32, port: u16, question: &[u8], tries: u32, good: impl Fn(&[u8]) -> bool) -> Option<Vec<u8>> {
+pub(crate) fn ask(router: u32, port: u16, question: &[u8], tries: u32, good: impl Fn(&[u8]) -> bool) -> Option<Vec<u8>> {
     let socket = Socket::new(2)?;
     let to = place(router, port);
     let mut buffer = vec![0u8; 2048];

@@ -10756,9 +10756,6 @@ msgstr "Адказы сеткі і маршрутызатара"
 msgid "não medidas"
 msgstr "не вымяраюцца"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "уключыце ў сеткавых інструментах (правая кнопка) або ў Параметрах, укладка «Агульныя»"
-
 msgid "Respostas da rede"
 msgstr "Адказы сеткі"
 
@@ -17764,9 +17761,6 @@ msgstr "Блакіруе"
 msgid "Só este computador chega"
 msgstr "Доступ толькі з гэтага камп’ютара"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Вымяраць затрымку кожнага TCP-злучэння"
-
 msgid "Passando para a placa"
 msgstr "Перадаецца адаптару"
 
@@ -17805,9 +17799,6 @@ msgstr "Затрымка"
 
 msgid "Firewall:"
 msgstr "Брандмаўэр:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Пакуль адкрыта старонка «Злучэнні», уключае лічыльнік, які Windows вядзе ў кожным з іх. Па сетцы нічога не адпраўляе."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГц (ад {1} да {2} МГц)"
@@ -22314,3 +22305,192 @@ msgstr "Як адлучаецца"
 
 msgid "Desligar para poupar energia"
 msgstr "Адключэнне для эканоміі энергіі"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Вымяраць затрымку і прадукцыйнасць кожнага TCP-злучэння"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Пакуль адкрыта старонка «Злучэнні», уключае лічыльнікі, якія Windows вядзе для кожнага з іх: затрымка, што стрымлівае адпраўку і прапускная здольнасць. Па сетцы нічога не адпраўляе."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Высвятляць, каму належыць кожны інтэрнэт-адрас"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Паказвае на старонцы «Злучэнні» кампанію і краіну кожнага прызначэння. Звяртаецца да публічнай табліцы, якая даведваецца, з якімі сеткамі звязваецца гэты камп’ютар."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Каб даведацца, каму належыць адрас, праграма праз звычайны DNS-сервер звяртаецца да бясплатнай публічнай табліцы, якую вядзе Team Cymru. Табліца даведваецца, з якімі сеткамі звязваецца гэты камп’ютар, і атрымлівае толькі пачатак кожнага адраса, ніколі не ўвесь. Пра адрасы вашай уласнай сеткі запытаў няма, і ўсё гэта адбываецца, толькі пакуль адкрыта старонка «Злучэнні»."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Паказана краіна, дзе зарэгістравана сетка; сервер можа знаходзіцца ў іншай."
+
+msgid "Portas presas, sem conexão"
+msgstr "Занятыя парты без злучэння"
+
+msgid "Barradas pelo firewall"
+msgstr "Заблакіравана брандмаўэрам"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Парты, зарэзерваваныя Windows"
+
+msgid "Barrada"
+msgstr "Заблакіравана"
+
+msgid "Separada"
+msgstr "Зарэзервавана"
+
+msgid "Portas {0} a {1}"
+msgstr "Парты {0}–{1}"
+
+msgid "Alcance"
+msgstr "Ахоп"
+
+msgid "Alcance:"
+msgstr "Ахоп:"
+
+msgid "Dono do endereço"
+msgstr "Уладальнік адраса"
+
+msgid "Dono do endereço:"
+msgstr "Уладальнік адраса:"
+
+msgid "País do registro"
+msgstr "Краіна рэгістрацыі"
+
+msgid "País:"
+msgstr "Краіна:"
+
+msgid "Rede do endereço"
+msgstr "Сетка адраса"
+
+msgid "Endereço físico"
+msgstr "Фізічны адрас"
+
+msgid "Programa do outro lado"
+msgstr "Праграма на другім канцы"
+
+msgid "Serviço RPC"
+msgstr "Служба RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Хто адказвае праз HTTP Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Зарэгістраваныя HTTP-адрасы"
+
+msgid "O que segura o envio"
+msgstr "Што стрымлівае адпраўку"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Сама праграма, {0} % часу"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Сетка, {0} % часу"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Атрымальнік, {0} % часу"
+
+msgid "Banda estimada para enviar"
+msgstr "Ацэнка прапускной здольнасці на адпраўку"
+
+msgid "Banda estimada para receber"
+msgstr "Ацэнка прапускной здольнасці на прыём"
+
+msgid "Bytes repetidos"
+msgstr "Паўторна адпраўлена байтаў"
+
+msgid "Esperas esgotadas"
+msgstr "Перавышэнні часу чакання"
+
+msgid "Espera antes de repetir"
+msgstr "Чаканне перад паўторам"
+
+msgid "Variação da demora"
+msgstr "Ваганне затрымкі"
+
+msgid "Janela de envio"
+msgstr "Акно адпраўкі"
+
+msgid "Maior pacote"
+msgstr "Найбольшы пакет"
+
+msgid "Centro de dados"
+msgstr "Цэнтр апрацоўкі даных"
+
+msgid "Compatível"
+msgstr "Сумяшчальнасць"
+
+msgid "Internet, ajustada"
+msgstr "Інтэрнэт, наладжаны"
+
+msgid "Centro de dados, ajustada"
+msgstr "Цэнтр апрацоўкі даных, наладжаны"
+
+msgid "Destinos diferentes"
+msgstr "Розныя прызначэнні"
+
+msgid "Regra do firewall"
+msgstr "Правіла брандмаўэра"
+
+msgid "Vezes"
+msgstr "Колькасць разоў"
+
+msgid "Última vez"
+msgstr "Апошні раз"
+
+msgid "Observações"
+msgstr "Заўвагі"
+
+msgid "Só este computador"
+msgstr "Толькі гэты камп’ютар"
+
+msgid "Todas as placas"
+msgstr "Усе сеткавыя адаптары"
+
+msgid "Uma placa só"
+msgstr "Толькі адзін адаптар"
+
+msgid "Rede local"
+msgstr "Лакальная сетка"
+
+msgid "Grupo (multidifusão)"
+msgstr "Група (шматадрасная перадача)"
+
+msgid "Internet"
+msgstr "Інтэрнэт"
+
+msgid "Rede do provedor"
+msgstr "Сетка правайдара"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "порт выдзелены Windows, а не выбраны праграмай"
+
+msgid "Nenhum programa esperava"
+msgstr "Ніводная праграма не праслухоўвала"
+
+msgid "a primeira em {0}"
+msgstr "першая: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "зарэзерваваны адміністратарам; адкрыць можа толькі той, хто зарэзерваваў"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "зарэзерваваны службай Windows (звычайна службай віртуальных машын); ніякая іншая праграма не можа адкрыць"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "гэта Windows не запісвае, што блакіруе брандмаўэр"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "брандмаўэр Windows не адказаў"
+
+msgid "serviço que não diz o nome"
+msgstr "служба, якая не паведамляе сваёй назвы"
+
+msgid "Placa de rede"
+msgstr "Сеткавы адаптар"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "уключыце ў Параметрах, укладка «Сетка»"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "уключыце ў сеткавых інструментах (правая кнопка) або ў Параметрах, укладка «Сетка»"

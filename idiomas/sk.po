@@ -10756,9 +10756,6 @@ msgstr "Odozvy siete a smerovača"
 msgid "não medidas"
 msgstr "nemerajú sa"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "zapnite v Sieťových nástrojoch (pravé tlačidlo) alebo v Možnostiach na karte Všeobecné"
-
 msgid "Respostas da rede"
 msgstr "Odozvy siete"
 
@@ -17764,9 +17761,6 @@ msgstr "Blokuje"
 msgid "Só este computador chega"
 msgstr "Dosiahne naň len tento počítač"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Merať oneskorenie každého pripojenia TCP"
-
 msgid "Passando para a placa"
 msgstr "Presúva sa na kartu"
 
@@ -17805,9 +17799,6 @@ msgstr "Oneskorenie"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Kým je otvorená stránka Pripojenia, zapne pri každom počítadlo, ktoré vedie Windows. Do siete nič neposiela."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} až {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Ako sa odpája"
 
 msgid "Desligar para poupar energia"
 msgstr "Vypnúť na úsporu energie"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Merať oneskorenie a výkon každého pripojenia TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Kým je otvorená stránka Pripojenia, zapne počítadlá, ktoré Windows vedie pri každom z nich: oneskorenie, čo brzdí odosielanie a šírku pásma. Do siete nič neposiela."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Zistiť, komu patrí každá internetová adresa"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Na stránke Pripojenia zobrazí spoločnosť a krajinu každého cieľa. Pýta sa verejnej tabuľky, ktorá sa tak dozvie, s akými sieťami tento počítač komunikuje."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Aby program zistil, komu patrí adresa, pýta sa cez váš bežný server DNS bezplatnej verejnej tabuľky, ktorú vedie Team Cymru. Tá sa dozvie, s akými sieťami tento počítač komunikuje, a iba začiatok každej adresy, nikdy nie celú. Na adresy vašej vlastnej siete sa nepýta a všetko sa deje len vtedy, keď je otvorená stránka Pripojenia."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Ide o krajinu, v ktorej je sieť zaregistrovaná; server sa môže nachádzať v inej."
+
+msgid "Portas presas, sem conexão"
+msgstr "Obsadené porty bez pripojenia"
+
+msgid "Barradas pelo firewall"
+msgstr "Blokované bránou firewall"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Porty vyhradené systémom Windows"
+
+msgid "Barrada"
+msgstr "Blokované"
+
+msgid "Separada"
+msgstr "Vyhradené"
+
+msgid "Portas {0} a {1}"
+msgstr "Porty {0} až {1}"
+
+msgid "Alcance"
+msgstr "Dosah"
+
+msgid "Alcance:"
+msgstr "Dosah:"
+
+msgid "Dono do endereço"
+msgstr "Vlastník adresy"
+
+msgid "Dono do endereço:"
+msgstr "Vlastník adresy:"
+
+msgid "País do registro"
+msgstr "Krajina registrácie"
+
+msgid "País:"
+msgstr "Krajina:"
+
+msgid "Rede do endereço"
+msgstr "Sieť adresy"
+
+msgid "Endereço físico"
+msgstr "Fyzická adresa"
+
+msgid "Programa do outro lado"
+msgstr "Program na druhej strane"
+
+msgid "Serviço RPC"
+msgstr "Služba RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Kto odpovedá cez HTTP systému Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Zaregistrované adresy HTTP"
+
+msgid "O que segura o envio"
+msgstr "Čo brzdí odosielanie"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Samotný program, {0} % času"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Sieť, {0} % času"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Príjemca, {0} % času"
+
+msgid "Banda estimada para enviar"
+msgstr "Odhadovaná šírka pásma na odosielanie"
+
+msgid "Banda estimada para receber"
+msgstr "Odhadovaná šírka pásma na príjem"
+
+msgid "Bytes repetidos"
+msgstr "Opakovane odoslané bajty"
+
+msgid "Esperas esgotadas"
+msgstr "Vypršané časové limity"
+
+msgid "Espera antes de repetir"
+msgstr "Čakanie pred opakovaním"
+
+msgid "Variação da demora"
+msgstr "Kolísanie oneskorenia"
+
+msgid "Janela de envio"
+msgstr "Okno odosielania"
+
+msgid "Maior pacote"
+msgstr "Najväčší paket"
+
+msgid "Centro de dados"
+msgstr "Dátové centrum"
+
+msgid "Compatível"
+msgstr "Kompatibilita"
+
+msgid "Internet, ajustada"
+msgstr "Internet, vlastné"
+
+msgid "Centro de dados, ajustada"
+msgstr "Dátové centrum, vlastné"
+
+msgid "Destinos diferentes"
+msgstr "Rôzne ciele"
+
+msgid "Regra do firewall"
+msgstr "Pravidlo brány firewall"
+
+msgid "Vezes"
+msgstr "Počet"
+
+msgid "Última vez"
+msgstr "Naposledy"
+
+msgid "Observações"
+msgstr "Poznámky"
+
+msgid "Só este computador"
+msgstr "Len tento počítač"
+
+msgid "Todas as placas"
+msgstr "Všetky sieťové adaptéry"
+
+msgid "Uma placa só"
+msgstr "Len jeden adaptér"
+
+msgid "Rede local"
+msgstr "Lokálna sieť"
+
+msgid "Grupo (multidifusão)"
+msgstr "Skupina (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Sieť poskytovateľa"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port pridelil systém Windows, nevybral ho program"
+
+msgid "Nenhum programa esperava"
+msgstr "Nepočúval žiadny program"
+
+msgid "a primeira em {0}"
+msgstr "prvý raz {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "vyhradil ich správca; otvoriť ich môže len ten, kto ich vyhradil"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "vyhradila ich služba systému Windows (zvyčajne služba virtuálnych počítačov); žiadny iný program ich nemôže otvoriť"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "tento systém Windows nezaznamenáva, čo brána firewall blokuje"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "brána firewall systému Windows neodpovedala"
+
+msgid "serviço que não diz o nome"
+msgstr "služba, ktorá neuvádza svoj názov"
+
+msgid "Placa de rede"
+msgstr "Sieťový adaptér"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "zapína sa v Možnostiach na karte Sieť"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "zapnite v Sieťových nástrojoch (pravé tlačidlo) alebo v Možnostiach na karte Sieť"

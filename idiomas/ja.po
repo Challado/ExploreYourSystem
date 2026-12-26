@@ -10756,9 +10756,6 @@ msgstr "ネットワークとルーターの応答"
 msgid "não medidas"
 msgstr "未測定"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "[ネットワーク ツール] (右クリック) または [オプション] の [全般] タブでオンにしてください"
-
 msgid "Respostas da rede"
 msgstr "ネットワークの応答"
 
@@ -17764,9 +17761,6 @@ msgstr "ブロック"
 msgid "Só este computador chega"
 msgstr "このコンピューターのみ到達"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "各 TCP 接続の遅延を測定"
-
 msgid "Passando para a placa"
 msgstr "カードへ移行中"
 
@@ -17805,9 +17799,6 @@ msgstr "遅延"
 
 msgid "Firewall:"
 msgstr "ファイアウォール:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "接続ページを開いている間、Windows が各接続で保持するカウンターを有効にします。ネットワークには何も送りません。"
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} ～ {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "取り外し方法"
 
 msgid "Desligar para poupar energia"
 msgstr "省電力のためにオフにする"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "各 TCP 接続の遅延とパフォーマンスを測定"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "接続ページを開いている間、Windows が各接続で保持するカウンター (遅延、送信を妨げている要因、帯域幅) を有効にします。ネットワークには何も送りません。"
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "各インターネット アドレスの所有者を調べる"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "接続ページに、各接続先の会社と国を表示します。公開データベースに問い合わせるため、このコンピューターがどのネットワークと通信しているかが相手に伝わります。"
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "アドレスの所有者を調べるため、普段使っている DNS サーバーを通じて、Team Cymru が無料で公開しているデータベースに問い合わせます。相手に伝わるのは、このコンピューターがどのネットワークと通信しているかと、各アドレスの先頭部分だけで、アドレス全体が伝わることはありません。自分のネットワーク内のアドレスは問い合わせません。問い合わせは接続ページを開いている間にのみ行われます。"
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "国はネットワークが登録されている国であり、サーバーのある国とは異なる場合があります。"
+
+msgid "Portas presas, sem conexão"
+msgstr "確保済みのポート (接続なし)"
+
+msgid "Barradas pelo firewall"
+msgstr "ファイアウォールによるブロック"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows が予約したポート"
+
+msgid "Barrada"
+msgstr "ブロック"
+
+msgid "Separada"
+msgstr "予約済み"
+
+msgid "Portas {0} a {1}"
+msgstr "ポート {0} ～ {1}"
+
+msgid "Alcance"
+msgstr "範囲"
+
+msgid "Alcance:"
+msgstr "範囲:"
+
+msgid "Dono do endereço"
+msgstr "アドレスの所有者"
+
+msgid "Dono do endereço:"
+msgstr "アドレスの所有者:"
+
+msgid "País do registro"
+msgstr "登録国"
+
+msgid "País:"
+msgstr "国:"
+
+msgid "Rede do endereço"
+msgstr "アドレスのネットワーク"
+
+msgid "Endereço físico"
+msgstr "物理アドレス"
+
+msgid "Programa do outro lado"
+msgstr "相手側のプログラム"
+
+msgid "Serviço RPC"
+msgstr "RPC サービス"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows の HTTP 経由で応答するプログラム"
+
+msgid "Endereços HTTP registrados"
+msgstr "登録済みの HTTP アドレス"
+
+msgid "O que segura o envio"
+msgstr "送信を妨げている要因"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "プログラム自体 (時間の {0} %)"
+
+msgid "A rede, {0} % do tempo"
+msgstr "ネットワーク (時間の {0} %)"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "受信側 (時間の {0} %)"
+
+msgid "Banda estimada para enviar"
+msgstr "送信帯域幅の推定値"
+
+msgid "Banda estimada para receber"
+msgstr "受信帯域幅の推定値"
+
+msgid "Bytes repetidos"
+msgstr "再送バイト数"
+
+msgid "Esperas esgotadas"
+msgstr "タイムアウト回数"
+
+msgid "Espera antes de repetir"
+msgstr "再送までの待ち時間"
+
+msgid "Variação da demora"
+msgstr "遅延の変動"
+
+msgid "Janela de envio"
+msgstr "送信ウィンドウ"
+
+msgid "Maior pacote"
+msgstr "最大パケット"
+
+msgid "Centro de dados"
+msgstr "データ センター"
+
+msgid "Compatível"
+msgstr "互換"
+
+msgid "Internet, ajustada"
+msgstr "インターネット (カスタム)"
+
+msgid "Centro de dados, ajustada"
+msgstr "データ センター (カスタム)"
+
+msgid "Destinos diferentes"
+msgstr "異なる接続先の数"
+
+msgid "Regra do firewall"
+msgstr "ファイアウォールの規則"
+
+msgid "Vezes"
+msgstr "回数"
+
+msgid "Última vez"
+msgstr "最終日時"
+
+msgid "Observações"
+msgstr "備考"
+
+msgid "Só este computador"
+msgstr "このコンピューターのみ"
+
+msgid "Todas as placas"
+msgstr "すべてのアダプター"
+
+msgid "Uma placa só"
+msgstr "1 つのアダプターのみ"
+
+msgid "Rede local"
+msgstr "ローカル ネットワーク"
+
+msgid "Grupo (multidifusão)"
+msgstr "グループ (マルチキャスト)"
+
+msgid "Internet"
+msgstr "インターネット"
+
+msgid "Rede do provedor"
+msgstr "プロバイダーのネットワーク"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "プログラムが選んだものではなく、Windows が割り当てたポート"
+
+msgid "Nenhum programa esperava"
+msgstr "待ち受けているプログラムなし"
+
+msgid "a primeira em {0}"
+msgstr "最初は {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "管理者が予約したもので、予約した本人だけが開けます"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows のサービス (通常は仮想マシンのサービス) が予約したもので、他のプログラムは開けません"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "この Windows は、ファイアウォールがブロックしたものを記録していません"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows ファイアウォールが応答しませんでした"
+
+msgid "serviço que não diz o nome"
+msgstr "名前を通知しないサービス"
+
+msgid "Placa de rede"
+msgstr "ネットワーク アダプター"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "[オプション] の [ネットワーク] タブでオンにできます"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "[ネットワーク ツール] (右クリック) または [オプション] の [ネットワーク] タブでオンにしてください"

@@ -10756,9 +10756,6 @@ msgstr "Отговори на мрежата и маршрутизатора"
 msgid "não medidas"
 msgstr "не се измерват"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "включете ги от Мрежови инструменти (десен бутон) или от Опции, раздел „Общи“"
-
 msgid "Respostas da rede"
 msgstr "Отговори на мрежата"
 
@@ -17764,9 +17761,6 @@ msgstr "Спира"
 msgid "Só este computador chega"
 msgstr "Стига се само от този компютър"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Измерване на забавянето на всяка TCP връзка"
-
 msgid "Passando para a placa"
 msgstr "Прехвърля се към картата"
 
@@ -17805,9 +17799,6 @@ msgstr "Забавяне"
 
 msgid "Firewall:"
 msgstr "Защитна стена:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Докато страницата „Връзки“ е отворена, включва брояч, който Windows пази във всяка. Не изпраща нищо по мрежата."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} до {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Как се премахва"
 
 msgid "Desligar para poupar energia"
 msgstr "Изключване за пестене на енергия"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Измерване на забавянето и производителността на всяка TCP връзка"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Докато страницата „Връзки“ е отворена, включва броячите, които Windows пази за всяка от тях: забавянето, какво задържа изпращането и пропускателната способност. Не изпраща нищо по мрежата."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Откриване на собственика на всеки интернет адрес"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Показва в „Връзки“ фирмата и държавата на всяко местоназначение. Пита публична таблица, която научава с кои мрежи общува този компютър."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "За да разбере чий е даден адрес, програмата пита чрез обичайния DNS сървър безплатна публична таблица – тази на Team Cymru. Тя научава с кои мрежи общува този компютър и получава само началото на всеки адрес, никога целия. За адресите от собствената ви мрежа не се пита и всичко това става само докато страницата „Връзки“ е отворена."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Държавата е тази, в която е регистрирана мрежата, и може да не е държавата, в която се намира сървърът."
+
+msgid "Portas presas, sem conexão"
+msgstr "Заети портове без връзка"
+
+msgid "Barradas pelo firewall"
+msgstr "Блокирани от защитната стена"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Портове, запазени от Windows"
+
+msgid "Barrada"
+msgstr "Блокиран"
+
+msgid "Separada"
+msgstr "Запазен"
+
+msgid "Portas {0} a {1}"
+msgstr "Портове {0} до {1}"
+
+msgid "Alcance"
+msgstr "Обхват"
+
+msgid "Alcance:"
+msgstr "Обхват:"
+
+msgid "Dono do endereço"
+msgstr "Собственик на адреса"
+
+msgid "Dono do endereço:"
+msgstr "Собственик на адреса:"
+
+msgid "País do registro"
+msgstr "Държава на регистрация"
+
+msgid "País:"
+msgstr "Държава:"
+
+msgid "Rede do endereço"
+msgstr "Мрежа на адреса"
+
+msgid "Endereço físico"
+msgstr "Физически адрес"
+
+msgid "Programa do outro lado"
+msgstr "Програма от другата страна"
+
+msgid "Serviço RPC"
+msgstr "RPC услуга"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Кой отговаря чрез HTTP на Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Регистрирани HTTP адреси"
+
+msgid "O que segura o envio"
+msgstr "Какво задържа изпращането"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Самата програма, {0} % от времето"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Мрежата, {0} % от времето"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Получателят, {0} % от времето"
+
+msgid "Banda estimada para enviar"
+msgstr "Прогнозна пропускателна способност за изпращане"
+
+msgid "Banda estimada para receber"
+msgstr "Прогнозна пропускателна способност за получаване"
+
+msgid "Bytes repetidos"
+msgstr "Повторно изпратени байтове"
+
+msgid "Esperas esgotadas"
+msgstr "Изтекли изчаквания"
+
+msgid "Espera antes de repetir"
+msgstr "Изчакване преди повторно изпращане"
+
+msgid "Variação da demora"
+msgstr "Колебание на забавянето"
+
+msgid "Janela de envio"
+msgstr "Прозорец за изпращане"
+
+msgid "Maior pacote"
+msgstr "Най-голям пакет"
+
+msgid "Centro de dados"
+msgstr "Център за данни"
+
+msgid "Compatível"
+msgstr "Съвместимост"
+
+msgid "Internet, ajustada"
+msgstr "Интернет, персонализиран"
+
+msgid "Centro de dados, ajustada"
+msgstr "Център за данни, персонализиран"
+
+msgid "Destinos diferentes"
+msgstr "Различни местоназначения"
+
+msgid "Regra do firewall"
+msgstr "Правило на защитната стена"
+
+msgid "Vezes"
+msgstr "Брой пъти"
+
+msgid "Última vez"
+msgstr "Последен път"
+
+msgid "Observações"
+msgstr "Бележки"
+
+msgid "Só este computador"
+msgstr "Само този компютър"
+
+msgid "Todas as placas"
+msgstr "Всички мрежови адаптери"
+
+msgid "Uma placa só"
+msgstr "Само един адаптер"
+
+msgid "Rede local"
+msgstr "Локална мрежа"
+
+msgid "Grupo (multidifusão)"
+msgstr "Група (мултикаст)"
+
+msgid "Internet"
+msgstr "Интернет"
+
+msgid "Rede do provedor"
+msgstr "Мрежа на доставчика"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "порт, даден от Windows, а не избран от програмата"
+
+msgid "Nenhum programa esperava"
+msgstr "Никоя програма не е слушала"
+
+msgid "a primeira em {0}"
+msgstr "първият на {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "запазен от администратор; само който го е запазил, може да го отвори"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "запазен от услуга на Windows (обикновено тази за виртуалните машини); никоя друга програма не може да го отвори"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "този Windows не записва какво блокира защитната стена"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "защитната стена на Windows не отговори"
+
+msgid "serviço que não diz o nome"
+msgstr "услуга, която не съобщава името си"
+
+msgid "Placa de rede"
+msgstr "Мрежов адаптер"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "включва се от Опции, раздел „Мрежа“"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "включете ги от Мрежови инструменти (десен бутон) или от Опции, раздел „Мрежа“"

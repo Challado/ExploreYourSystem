@@ -6,6 +6,7 @@ use alloc::vec::Vec;
 
 use crate::app::with;
 use crate::cell::Global;
+use crate::connections::owners;
 use crate::pages::PAGES;
 use crate::reg::Key;
 use crate::sensors::DIRECT;
@@ -315,6 +316,10 @@ fn fields(b: &mut Builder) {
     b.check(crate::network::MEASURE, "Medir as respostas da rede e do roteador", config.on(crate::network::MEASURE, false));
     let at = b.row(18, 385, 50);
     b.label("Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
+    b.y += b.px(48);
+    b.check(owners::KEY, owners::LABEL, config.on(owners::KEY, false));
+    let at = b.row(18, 385, 50);
+    b.label("Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala.", at);
 
     (b.tab, b.y) = (1, b.area.top);
     for icon in &ICONS[..HEAT] {
@@ -675,6 +680,10 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     id if id >= FIRST && w >> 16 == 0 => {
                         // O que pode fazer mal ao computador só se liga depois do aviso.
                         let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);
+                        let asks = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == owners::KEY)) == Some(true);
+                        if asks && send(l as H, 0xF0, 0, 0) == 1 && !confirm(window, &tr(owners::NOTICE)) {
+                            send(l as H, 0xF1, 0, 0);
+                        }
                         if risky && send(l as H, 0xF0, 0, 0) == 1 && !confirm(window, &[tr(RISK).as_str(), tr("Também lê a velocidade do AGP.").as_str()].join(" ")) {
                             send(l as H, 0xF1, 0, 0);
                         }

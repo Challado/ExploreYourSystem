@@ -130,7 +130,7 @@ const SYSTEM_SUBJECTS: [&str; 28] = [
 /// O nó do que não é de placa nenhuma.
 pub const COMPUTER: &str = "Este computador";
 
-pub use address::{own_addresses, span};
+pub use address::{own_addresses, physical, range, span};
 pub use services::{account, share_rules};
 pub use mobile::strongest;
 pub use system::cached_addresses;
@@ -469,7 +469,7 @@ fn live_system(m: &Metrics) -> Vec<Entry> {
             out.push((QUESTIONS, String::new(), system::asked(&question, &name)));
         }
     } else {
-        let off = |item: &str| vec![line(item, "não medida", "liga-se em Opções, aba Geral")];
+        let off = |item: &str| vec![line(item, "não medida", "liga-se em Opções, aba Rede")];
         out.extend(facts(PROGRAMS, "", off("Rede por processo")));
         out.extend(facts(QUESTIONS, "", off("Nomes que cada programa pergunta")));
     }
@@ -487,7 +487,7 @@ fn live_system(m: &Metrics) -> Vec<Entry> {
         }
     }
     if !measures() {
-        out.extend(facts(ROUTER, "", vec![line("Respostas da rede e do roteador", "não medidas", "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral")]));
+        out.extend(facts(ROUTER, "", vec![line("Respostas da rede e do roteador", "não medidas", "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede")]));
     }
     out
 }

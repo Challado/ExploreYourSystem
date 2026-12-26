@@ -10756,9 +10756,6 @@ msgstr "网络和路由器的响应"
 msgid "não medidas"
 msgstr "未测量"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "请在“网络工具”（右键单击）或“选项”的“常规”选项卡中开启"
-
 msgid "Respostas da rede"
 msgstr "网络响应"
 
@@ -17764,9 +17761,6 @@ msgstr "阻止"
 msgid "Só este computador chega"
 msgstr "仅本机可达"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "测量每个 TCP 连接的延迟"
-
 msgid "Passando para a placa"
 msgstr "正在移交网卡"
 
@@ -17805,9 +17799,6 @@ msgstr "延迟"
 
 msgid "Firewall:"
 msgstr "防火墙："
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "在“连接”页面打开期间，启用 Windows 为每个连接保存的计数器。不向网络发送任何内容。"
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz（{1} 至 {2} MHz）"
@@ -22314,3 +22305,192 @@ msgstr "移除方式"
 
 msgid "Desligar para poupar energia"
 msgstr "关闭以节约电源"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "测量每个 TCP 连接的延迟和性能"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "在“连接”页面打开期间，启用 Windows 为每个连接保存的计数器：延迟、限制发送的因素和带宽。不向网络发送任何内容。"
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "查询每个 Internet 地址的所有者"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "在“连接”中显示每个目标所属的公司和国家或地区。程序会查询一个公共数据表，对方因此会知道此计算机与哪些网络通信。"
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "为了得知地址归谁所有，程序会通过您平时使用的 DNS 服务器查询 Team Cymru 提供的免费公共数据表。对方会知道此计算机与哪些网络通信，但只能看到每个地址的开头部分，绝不会看到完整地址。不会查询您自己网络中的地址，并且仅在“连接”页面打开时才会查询。"
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "显示的是网络注册所在的国家或地区，可能与服务器的实际所在地不同。"
+
+msgid "Portas presas, sem conexão"
+msgstr "已占用但无连接的端口"
+
+msgid "Barradas pelo firewall"
+msgstr "被防火墙阻止"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows 保留的端口"
+
+msgid "Barrada"
+msgstr "已阻止"
+
+msgid "Separada"
+msgstr "已保留"
+
+msgid "Portas {0} a {1}"
+msgstr "端口 {0} 到 {1}"
+
+msgid "Alcance"
+msgstr "可达范围"
+
+msgid "Alcance:"
+msgstr "可达范围:"
+
+msgid "Dono do endereço"
+msgstr "地址所有者"
+
+msgid "Dono do endereço:"
+msgstr "地址所有者:"
+
+msgid "País do registro"
+msgstr "注册国家或地区"
+
+msgid "País:"
+msgstr "国家或地区:"
+
+msgid "Rede do endereço"
+msgstr "地址所属网络"
+
+msgid "Endereço físico"
+msgstr "物理地址"
+
+msgid "Programa do outro lado"
+msgstr "另一端的程序"
+
+msgid "Serviço RPC"
+msgstr "RPC 服务"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "通过 Windows HTTP 响应的程序"
+
+msgid "Endereços HTTP registrados"
+msgstr "已注册的 HTTP 地址"
+
+msgid "O que segura o envio"
+msgstr "限制发送的因素"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "程序自身，{0} % 的时间"
+
+msgid "A rede, {0} % do tempo"
+msgstr "网络，{0} % 的时间"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "接收方，{0} % 的时间"
+
+msgid "Banda estimada para enviar"
+msgstr "估计发送带宽"
+
+msgid "Banda estimada para receber"
+msgstr "估计接收带宽"
+
+msgid "Bytes repetidos"
+msgstr "重新发送的字节"
+
+msgid "Esperas esgotadas"
+msgstr "超时次数"
+
+msgid "Espera antes de repetir"
+msgstr "重新发送前的等待时间"
+
+msgid "Variação da demora"
+msgstr "延迟波动"
+
+msgid "Janela de envio"
+msgstr "发送窗口"
+
+msgid "Maior pacote"
+msgstr "最大数据包"
+
+msgid "Centro de dados"
+msgstr "数据中心"
+
+msgid "Compatível"
+msgstr "兼容性"
+
+msgid "Internet, ajustada"
+msgstr "Internet，自定义"
+
+msgid "Centro de dados, ajustada"
+msgstr "数据中心，自定义"
+
+msgid "Destinos diferentes"
+msgstr "不同目标数"
+
+msgid "Regra do firewall"
+msgstr "防火墙规则"
+
+msgid "Vezes"
+msgstr "次数"
+
+msgid "Última vez"
+msgstr "上次时间"
+
+msgid "Observações"
+msgstr "备注"
+
+msgid "Só este computador"
+msgstr "仅此计算机"
+
+msgid "Todas as placas"
+msgstr "所有适配器"
+
+msgid "Uma placa só"
+msgstr "仅一个适配器"
+
+msgid "Rede local"
+msgstr "本地网络"
+
+msgid "Grupo (multidifusão)"
+msgstr "组 (多播)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "运营商网络"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "端口由 Windows 分配，并非程序选择"
+
+msgid "Nenhum programa esperava"
+msgstr "没有程序在侦听"
+
+msgid "a primeira em {0}"
+msgstr "首次发生于 {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "由管理员保留；只有保留者才能打开"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "由 Windows 服务保留 (通常是虚拟机服务)；其他程序均无法打开"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "此 Windows 未记录防火墙阻止的内容"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows 防火墙没有响应"
+
+msgid "serviço que não diz o nome"
+msgstr "未提供名称的服务"
+
+msgid "Placa de rede"
+msgstr "网络适配器"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "请在“选项”的“网络”选项卡中开启"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "请在“网络工具”（右键单击）或“选项”的“网络”选项卡中开启"

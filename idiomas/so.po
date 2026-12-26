@@ -10756,9 +10756,6 @@ msgstr "Jawaabaha shabakadda iyo router-ka"
 msgid "não medidas"
 msgstr "lama cabbirin"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "ka shid Qalabka shabakadda (guji midig) ama Ikhtiyaarada, tabka Guud"
-
 msgid "Respostas da rede"
 msgstr "Jawaabaha shabakadda"
 
@@ -17764,9 +17761,6 @@ msgstr "Wuu xannibaa"
 msgid "Só este computador chega"
 msgstr "Kombiyuutarkan oo keliya ayaa gaara"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Cabbir daahitaanka xiriir kasta oo TCP"
-
 msgid "Passando para a placa"
 msgstr "U wareegaya kaarka"
 
@@ -17805,9 +17799,6 @@ msgstr "Daahitaan"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Inta bogga Xiriirrada furan yahay, wuxuu daaraa tiriye uu Windows ku hayo mid kasta. Waxba shabakadda uma diro."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} ilaa {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Sida loo saaro"
 
 msgid "Desligar para poupar energia"
 msgstr "Dami si tamarta loo badbaadiyo"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Cabbir daahitaanka iyo waxqabadka xiriir kasta oo TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Inta bogga Xiriirrada furan yahay, wuxuu daaraa tiriyeyaasha uu Windows u hayo mid kasta: daahitaanka, waxa dirista dib u haya iyo ballaca xariga. Waxba shabakadda uma diro."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Ogow cidda leh ciwaan kasta oo Internet"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Bogga Xiriirrada wuxuu ku muujiyaa shirkadda iyo dalka ujeeddo kasta. Wuxuu weydiiyaa jadwal dadweyne, kaas oo ogaanaya shabakadaha uu kombiyuutarkani la xiriiro."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Si loo ogaado cidda leh ciwaan, barnaamijku wuxuu server-kaaga caadiga ah ee DNS ka dhex weydiiyaa jadwal dadweyne oo bilaash ah: kan Team Cymru. Jadwalkaasi wuxuu ogaanayaa shabakadaha uu kombiyuutarkani la xiriiro, iyo bilowga ciwaan kasta oo keliya, weligiisna ma arko ciwaanka oo dhan. Ciwaannada shabakaddaada lama weydiiyo, waxaasoo dhanna waxay dhacaan oo keliya inta bogga Xiriirrada furan yahay."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Dalku waa kan ay shabakaddu ka diiwaangashan tahay, waxaana dhici karta inuu ka duwan yahay kan uu server-ku ku yaallo."
+
+msgid "Portas presas, sem conexão"
+msgstr "Dekedaha la hayo, xiriir la'aan"
+
+msgid "Barradas pelo firewall"
+msgstr "Uu firewall-ku xannibay"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Dekedaha uu Windows qoondeeyay"
+
+msgid "Barrada"
+msgstr "La xannibay"
+
+msgid "Separada"
+msgstr "La qoondeeyay"
+
+msgid "Portas {0} a {1}"
+msgstr "Dekedaha {0} ilaa {1}"
+
+msgid "Alcance"
+msgstr "Gaaritaan"
+
+msgid "Alcance:"
+msgstr "Gaaritaan:"
+
+msgid "Dono do endereço"
+msgstr "Mulkiilaha ciwaanka"
+
+msgid "Dono do endereço:"
+msgstr "Mulkiilaha ciwaanka:"
+
+msgid "País do registro"
+msgstr "Dalka diiwaangelinta"
+
+msgid "País:"
+msgstr "Dalka:"
+
+msgid "Rede do endereço"
+msgstr "Shabakadda ciwaanka"
+
+msgid "Endereço físico"
+msgstr "Ciwaanka jirka"
+
+msgid "Programa do outro lado"
+msgstr "Barnaamijka dhinaca kale"
+
+msgid "Serviço RPC"
+msgstr "Adeegga RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Cidda ka jawaabta HTTP-ga Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Ciwaannada HTTP ee diiwaangashan"
+
+msgid "O que segura o envio"
+msgstr "Waxa dirista dib u haya"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Barnaamijka laftiisa, {0} % waqtiga"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Shabakadda, {0} % waqtiga"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Qaataha, {0} % waqtiga"
+
+msgid "Banda estimada para enviar"
+msgstr "Ballaca xariga ee dirista (qiyaas)"
+
+msgid "Banda estimada para receber"
+msgstr "Ballaca xariga ee helitaanka (qiyaas)"
+
+msgid "Bytes repetidos"
+msgstr "Byte dib loo diray"
+
+msgid "Esperas esgotadas"
+msgstr "Sugitaannada dhacay"
+
+msgid "Espera antes de repetir"
+msgstr "Sugitaanka ka hor dib u dirista"
+
+msgid "Variação da demora"
+msgstr "Isbeddelka daahitaanka"
+
+msgid "Janela de envio"
+msgstr "Daaqadda dirista"
+
+msgid "Maior pacote"
+msgstr "Baakadda ugu weyn"
+
+msgid "Centro de dados"
+msgstr "Xarunta xogta"
+
+msgid "Compatível"
+msgstr "Iswaafaqsanaan"
+
+msgid "Internet, ajustada"
+msgstr "Internet, la habeeyay"
+
+msgid "Centro de dados, ajustada"
+msgstr "Xarunta xogta, la habeeyay"
+
+msgid "Destinos diferentes"
+msgstr "Ujeeddooyin kala duwan"
+
+msgid "Regra do firewall"
+msgstr "Sharciga firewall-ka"
+
+msgid "Vezes"
+msgstr "Inta jeer"
+
+msgid "Última vez"
+msgstr "Markii ugu dambaysay"
+
+msgid "Observações"
+msgstr "Fiirooyin"
+
+msgid "Só este computador"
+msgstr "Kombiyuutarkan oo keliya"
+
+msgid "Todas as placas"
+msgstr "Dhammaan adabtarrada shabakadda"
+
+msgid "Uma placa só"
+msgstr "Hal adabtar oo keliya"
+
+msgid "Rede local"
+msgstr "Shabakadda gudaha"
+
+msgid "Grupo (multidifusão)"
+msgstr "Koox (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Shabakadda bixiyaha"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "dekedda waxaa bixiyay Windows, ma dooran barnaamijku"
+
+msgid "Nenhum programa esperava"
+msgstr "Barnaamij dhegaysanayay ma jirin"
+
+msgid "a primeira em {0}"
+msgstr "kii ugu horreeyay {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "waxaa qoondeeyay maamule; waxaa furi kara oo keliya ciddii qoondaysay"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "waxaa qoondeeyay adeeg Windows ah (badanaa kan mashiinnada virtual-ka ah); barnaamij kale ma furi karo"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "Windows-kani ma diiwaangeliyo waxa uu firewall-ku xannibo"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "firewall-ka Windows ma jawaabin"
+
+msgid "serviço que não diz o nome"
+msgstr "adeeg aan magaciisa sheegin"
+
+msgid "Placa de rede"
+msgstr "Adabtarka shabakadda"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "ka shid Ikhtiyaarada, tabka Shabakad"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "ka shid Qalabka shabakadda (guji midig) ama Ikhtiyaarada, tabka Shabakad"

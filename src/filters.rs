@@ -85,7 +85,15 @@ fn protocol(row: &Row) -> String {
     if kind.starts_with("TCP") { "TCP" } else if kind.starts_with("UDP") { "UDP" } else { kind }.to_string()
 }
 
+/// O programa de uma conexão; uma faixa de portas não é de nenhum.
+fn owner(row: &Row) -> String {
+    row.cells.first().filter(|_| !row.cells[2].is_empty() && row.group != crate::connections::GROUP_RESERVED).cloned().unwrap_or_default()
+}
+
 fn ip_version(row: &Row) -> String {
+    if row.cells.get(2).is_none_or(String::is_empty) {
+        return String::new();
+    }
     if row.cells.get(2).is_some_and(|kind| kind.ends_with("v6")) { "IPv6" } else { "IPv4" }.to_string()
 }
 
@@ -203,16 +211,20 @@ pub fn facets(section: usize) -> &'static [Facet] {
         // Conexões
         6 => const { &[
             facet("Mostrar:", Source::Toggle("Só com outra máquina", remote)),
+            facet("Assunto:", Source::Group(whole)),
             facet("Protocolo:", Source::Key(protocol)),
             facet("Versão:", Source::Key(ip_version)),
             facet("Sentido:", Source::Column(crate::connections::CELL_WAY)),
+            facet("Alcance:", Source::Column(crate::connections::CELL_REACH)),
             facet("Estado:", Source::Column(7)),
             facet("Firewall:", Source::Column(crate::connections::CELL_FIREWALL)),
             facet("Serviço:", Source::Column(crate::connections::CELL_SERVICE)),
             facet("Usuário:", Source::Column(crate::connections::CELL_USER)),
             facet("Empresa:", Source::Column(crate::connections::CELL_COMPANY)),
+            facet("Dono do endereço:", Source::Column(crate::connections::CELL_OWNER)),
+            facet("País:", Source::Column(crate::connections::CELL_COUNTRY)),
             facet("Assinatura:", Source::Column(crate::connections::CELL_VERDICT)),
-            facet("Processo:", Source::Column(0)),
+            facet("Processo:", Source::Key(owner)),
         ] },
         // Janelas
         7 => const { &[
@@ -409,6 +421,7 @@ fn store_key(section: usize, facet: usize) -> String {
     let facet = match (section, facet) {
         (4, _) => [3, 13, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15][facet],
         (5, _) => [3, 7, 14, 0, 1, 2, 15, 16, 4, 5, 6, 8, 17, 18, 9, 10, 12, 13, 11][facet],
+        (6, _) => [0, 11, 1, 2, 3, 12, 4, 5, 6, 7, 8, 13, 14, 9, 10][facet],
         (7, _) => [0, 2, 3, 4, 1, 5][facet],
         (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
         (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],
@@ -544,10 +557,10 @@ mod tests {
         assert_eq!(keys[..6], ["filters.4.3", "filters.4.13", "filters.4.0", "filters.4.1", "filters.4.2", "filters.4.4"]);
         // Nenhum número serve a duas facetas.
         assert!((0..keys.len()).all(|i| !keys[i + 1..].contains(&keys[i])));
-        assert_eq!(store_key(6, 2), "filters.6.2");
+        assert_eq!((store_key(6, 3), store_key(15, 2)), ("filters.6.2".to_string(), "filters.15.2".to_string()));
         // "Onde" e "Empresa" continuam com o número de antes das novas.
         assert_eq!((store_key(8, 6), store_key(8, 8), store_key(9, 9)), ("filters.8.2".to_string(), "filters.8.3".to_string(), "filters.9.1".to_string()));
-        for section in [crate::sections::PROCESSES, 5, 7, 8, 9, 14] {
+        for section in [crate::sections::PROCESSES, 5, 6, 7, 8, 9, 14] {
             let mut keys: Vec<String> = (0..facets(section).len()).map(|facet| store_key(section, facet)).collect();
             keys.sort_unstable();
             keys.dedup();

@@ -63,6 +63,11 @@ impl<T> Job<T> {
         }
     }
 
+    /// Parado: aceita outro trabalho.
+    pub fn idle(&self) -> bool {
+        self.state.load(Ordering::Acquire) == 0
+    }
+
     pub fn take(&self) -> Option<T> {
         if self.state.load(Ordering::Acquire) != 2 {
             return None;

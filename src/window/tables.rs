@@ -127,6 +127,10 @@ const T_OUTSIDE_ICON: usize = CMD_LATE + 4;
 const T_SENSOR_NEW_ICON: usize = CMD_LATE + 6;
 /// Mais duas vezes a posição do ícone acrescentado, mais o lugar.
 const T_SENSOR_MORE_ICON: usize = CMD_LATE + 60;
+/// Perguntar de quem são os endereços das conexões.
+const T_OWNERS: usize = CMD_LATE + 88;
+/// As respostas da rede, que em Conexões dão o nome de cada destino.
+const T_REPLIES: usize = CMD_LATE + 89;
 /// Liga (…+1) ou desliga a árvore lateral; só para testes por mensagem.
 /// As ações de processo sobre a linha de outra aba: + (comando − 1000).
 pub(super) const CMD_ROW_PROCESS: usize = 2600;
@@ -1631,7 +1635,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                 }
                 SECTION_CONNECTIONS => {
                     // O Windows só derruba conexão TCP IPv4 estabelecida.
-                    let tcp = row.cells.get(2).is_some_and(|kind| kind == "TCP") && row.cells.get(5).is_some_and(|to| !to.is_empty());
+                    let tcp = crate::connections::is_socket(&row.key) && row.cells.get(2).is_some_and(|kind| kind == "TCP") && row.cells.get(5).is_some_and(|to| !to.is_empty());
                     add(T_TCP_CLOSE, "Encerrar conexão", tcp);
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
@@ -1815,6 +1819,8 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         }
         if page == SECTION_CONNECTIONS {
             check(menu, T_DELAY, crate::connections::DELAY_LABEL, crate::connections::measures_delay(), true);
+            check(menu, T_OWNERS, crate::connections::owners::LABEL, crate::connections::owners::on(), true);
+            check(menu, T_REPLIES, crate::network::REPLIES_LABEL, crate::network::measures(), true);
             separator();
         }
         // A placa da linha, ou a escolhida no alto da página.
@@ -1999,6 +2005,21 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         with_app(|app| app.set_option(crate::connections::DELAY_KEY, on));
         return reload();
     }
+    if command == T_OWNERS {
+        let on = !crate::connections::owners::on();
+        if on && !crate::connections::owners::accept(hwnd) {
+            return;
+        }
+        crate::connections::owners::set(on);
+        with_app(|app| app.set_option(crate::connections::owners::KEY, on));
+        return reload();
+    }
+    if command == T_REPLIES {
+        let on = !crate::network::measures();
+        crate::network::set_measure(on);
+        with_app(|app| app.set_option(crate::network::REPLIES_KEY, on));
+        return reload();
+    }
     if command == T_HISTORY_OPTIONS {
         return crate::options::open_page(crate::options::PAGE_HISTORY);
     }
@@ -2110,7 +2131,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 }
             }
         }
-        T_TCP_CLOSE if row.section == SECTION_CONNECTIONS => {
+        T_TCP_CLOSE if row.section == SECTION_CONNECTIONS && crate::connections::is_socket(&row.key) => {
             let cell = |i: usize| row.cells.get(i).map_or("", String::as_str);
             let port = |i: usize| cell(i).parse::<u16>().unwrap_or(0);
             match crate::actions::close_tcp(cell(3), port(4), cell(5), port(6)) {

@@ -281,6 +281,8 @@ macro_rules! late {
 
 late! {
 "kernel32" {
+    fn EnumSystemGeoID(class: u32, parent: i32, each: unsafe extern "system" fn(i32) -> i32) -> i32 = 0;
+    fn GetGeoInfoW(place: i32, what: u32, to: *mut u16, room: i32, language: u16) -> i32 = 0;
     fn CreateFileW(name: T, access: u32, share: u32, security: usize, how: u32, flags: u32, model: H) -> H = INVALID;
     fn CreateDirectoryW(name: T, security: usize) -> i32 = 0;
     fn DeleteFileW(name: T) -> i32 = 0;
@@ -526,6 +528,14 @@ late! {
     fn GetTcpStatistics(to: *mut u32) -> u32 = 120;
     fn GetUdpStatistics(to: *mut u32) -> u32 = 120;
     fn GetIcmpStatistics(to: *mut u32) -> u32 = 120;
+}
+"rpcrt4" {
+    fn RpcMgmtEpEltInqBegin(binding: usize, kind: u32, id: usize, version: u32, object: usize, walk: *mut usize) -> i32 = 1;
+    fn RpcMgmtEpEltInqNextA(walk: usize, id: *mut u32, binding: *mut usize, object: usize, note: *mut usize) -> i32 = 1;
+    fn RpcMgmtEpEltInqDone(walk: *mut usize) -> i32 = 1;
+    fn RpcBindingToStringBindingA(binding: usize, text: *mut usize) -> i32 = 1;
+    fn RpcBindingFree(binding: *mut usize) -> i32 = 1;
+    fn RpcStringFreeA(text: *mut usize) -> i32 = 1;
 }
 "icmp" {
     fn IcmpCreateFile() -> H = INVALID;

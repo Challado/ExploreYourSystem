@@ -10756,9 +10756,6 @@ msgstr "Сүлжээ ба чиглүүлэгчийн хариу"
 msgid "não medidas"
 msgstr "хэмжээгүй"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "Сүлжээний хэрэгсэл (баруун товч) эсвэл Сонголтуудын Ерөнхий таб дээр асаана уу"
-
 msgid "Respostas da rede"
 msgstr "Сүлжээний хариу"
 
@@ -17764,9 +17761,6 @@ msgstr "Хаана"
 msgid "Só este computador chega"
 msgstr "Зөвхөн энэ компьютер хүрнэ"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "TCP холболт бүрийн хоцрогдлыг хэмжих"
-
 msgid "Passando para a placa"
 msgstr "Карт руу шилжиж байна"
 
@@ -17805,9 +17799,6 @@ msgstr "Саатал"
 
 msgid "Firewall:"
 msgstr "Галт хана:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Холболтууд хуудас нээлттэй байхад Windows холболт бүрд хадгалдаг тоолуурыг асаана. Сүлжээгээр юу ч илгээхгүй."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГц ({1}-аас {2} МГц)"
@@ -22314,3 +22305,192 @@ msgstr "Хэрхэн салгах"
 
 msgid "Desligar para poupar energia"
 msgstr "Эрчим хүч хэмнэхээр унтраах"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "TCP холболт бүрийн саатал ба гүйцэтгэлийг хэмжих"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Холболтууд хуудас нээлттэй байхад Windows холболт бүрд хадгалдаг тоолууруудыг асаана: саатал, илгээлтийг юу саатуулж буй болон зурвасын өргөн. Сүлжээгээр юу ч илгээхгүй."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Интернэт хаяг бүр хэнийх болохыг олж мэдэх"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Очих газар бүрийн компани ба улсыг Холболтууд хуудсанд харуулна. Нийтийн хүснэгтээс асуух тул энэ компьютер ямар сүлжээнүүдтэй харилцдагийг тэр хүснэгт мэдэх болно."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Хаяг хэнийх болохыг мэдэхийн тулд програм таны ердийн DNS серверээр дамжуулан Team Cymru-гийн үнэгүй нийтийн хүснэгтээс асууна. Тэр хүснэгт энэ компьютер ямар сүлжээнүүдтэй харилцдагийг, мөн хаяг бүрийн зөвхөн эхний хэсгийг мэдэх бөгөөд бүтэн хаягийг хэзээ ч мэдэхгүй. Таны өөрийн сүлжээний хаягуудыг асуухгүй бөгөөд энэ бүхэн зөвхөн Холболтууд хуудас нээлттэй үед явагдана."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Энэ нь сүлжээ бүртгэгдсэн улс бөгөөд сервер байрладаг улсаас өөр байж болно."
+
+msgid "Portas presas, sem conexão"
+msgstr "Эзлэгдсэн, холболтгүй портууд"
+
+msgid "Barradas pelo firewall"
+msgstr "Галт хананд хаагдсан"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows-ийн нөөцөлсөн портууд"
+
+msgid "Barrada"
+msgstr "Хаагдсан"
+
+msgid "Separada"
+msgstr "Нөөцөлсөн"
+
+msgid "Portas {0} a {1}"
+msgstr "Портууд {0}–{1}"
+
+msgid "Alcance"
+msgstr "Хүрэх хүрээ"
+
+msgid "Alcance:"
+msgstr "Хүрэх хүрээ:"
+
+msgid "Dono do endereço"
+msgstr "Хаягийн эзэмшигч"
+
+msgid "Dono do endereço:"
+msgstr "Хаягийн эзэмшигч:"
+
+msgid "País do registro"
+msgstr "Бүртгэсэн улс"
+
+msgid "País:"
+msgstr "Улс:"
+
+msgid "Rede do endereço"
+msgstr "Хаягийн сүлжээ"
+
+msgid "Endereço físico"
+msgstr "Физик хаяг"
+
+msgid "Programa do outro lado"
+msgstr "Нөгөө талын програм"
+
+msgid "Serviço RPC"
+msgstr "RPC үйлчилгээ"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP-ээр хариулагч"
+
+msgid "Endereços HTTP registrados"
+msgstr "Бүртгэгдсэн HTTP хаягууд"
+
+msgid "O que segura o envio"
+msgstr "Илгээлтийг саатуулж буй зүйл"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Програм өөрөө, хугацааны {0} %"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Сүлжээ, хугацааны {0} %"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Хүлээн авагч, хугацааны {0} %"
+
+msgid "Banda estimada para enviar"
+msgstr "Илгээх зурвасын тооцоолсон өргөн"
+
+msgid "Banda estimada para receber"
+msgstr "Хүлээн авах зурвасын тооцоолсон өргөн"
+
+msgid "Bytes repetidos"
+msgstr "Дахин илгээсэн байт"
+
+msgid "Esperas esgotadas"
+msgstr "Хугацаа хэтэрсэн тоо"
+
+msgid "Espera antes de repetir"
+msgstr "Дахин илгээхийн өмнөх хүлээлт"
+
+msgid "Variação da demora"
+msgstr "Саатлын хэлбэлзэл"
+
+msgid "Janela de envio"
+msgstr "Илгээх цонх"
+
+msgid "Maior pacote"
+msgstr "Хамгийн том пакет"
+
+msgid "Centro de dados"
+msgstr "Дата төв"
+
+msgid "Compatível"
+msgstr "Нийцтэй байдал"
+
+msgid "Internet, ajustada"
+msgstr "Интернэт, тохируулсан"
+
+msgid "Centro de dados, ajustada"
+msgstr "Дата төв, тохируулсан"
+
+msgid "Destinos diferentes"
+msgstr "Ялгаатай очих газрууд"
+
+msgid "Regra do firewall"
+msgstr "Галт хананы дүрэм"
+
+msgid "Vezes"
+msgstr "Удаа"
+
+msgid "Última vez"
+msgstr "Сүүлийн удаа"
+
+msgid "Observações"
+msgstr "Тэмдэглэл"
+
+msgid "Só este computador"
+msgstr "Зөвхөн энэ компьютер"
+
+msgid "Todas as placas"
+msgstr "Бүх адаптер"
+
+msgid "Uma placa só"
+msgstr "Зөвхөн нэг адаптер"
+
+msgid "Rede local"
+msgstr "Дотоод сүлжээ"
+
+msgid "Grupo (multidifusão)"
+msgstr "Бүлэг (мультикаст)"
+
+msgid "Internet"
+msgstr "Интернэт"
+
+msgid "Rede do provedor"
+msgstr "Үйлчилгээ үзүүлэгчийн сүлжээ"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "портыг програм сонгоогүй, Windows өгсөн"
+
+msgid "Nenhum programa esperava"
+msgstr "Ямар ч програм сонсоогүй"
+
+msgid "a primeira em {0}"
+msgstr "эхнийх нь {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "администратор нөөцөлсөн; зөвхөн нөөцөлсөн этгээд нээж чадна"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows-ийн үйлчилгээ нөөцөлсөн (ихэвчлэн виртуал машины үйлчилгээ); өөр ямар ч програм нээж чадахгүй"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "энэ Windows галт хана юуг хаасныг бүртгэдэггүй"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows-ийн галт хана хариу өгсөнгүй"
+
+msgid "serviço que não diz o nome"
+msgstr "нэрээ хэлдэггүй үйлчилгээ"
+
+msgid "Placa de rede"
+msgstr "Сүлжээний адаптер"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "Сонголтуудын Сүлжээ таб дээр асаана уу"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "Сүлжээний хэрэгсэл (баруун товч) эсвэл Сонголтуудын Сүлжээ таб дээр асаана уу"

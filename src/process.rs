@@ -282,6 +282,21 @@ pub(crate) fn account(sid: PSID) -> String {
     })
 }
 
+/// O que um programa de linha de comando do Windows responde; `None` se ele não respondeu.
+pub fn answer(tool: &str, arguments: &[&str]) -> Option<String> {
+    use std::os::windows::process::CommandExt;
+    use windows::Win32::Globalization::{CP_OEMCP, MULTI_BYTE_TO_WIDE_CHAR_FLAGS, MultiByteToWideChar};
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let folder = std::env::var("SystemRoot").unwrap_or_else(|_| "C:\\Windows".to_string());
+    let answer = std::process::Command::new(format!("{folder}\\System32\\{tool}")).args(arguments).stdin(std::process::Stdio::null()).creation_flags(CREATE_NO_WINDOW).output().ok()?;
+    if !answer.status.success() || answer.stdout.is_empty() {
+        return None;
+    }
+    let mut wide = vec![0u16; answer.stdout.len() + 1];
+    let length = unsafe { MultiByteToWideChar(CP_OEMCP, MULTI_BYTE_TO_WIDE_CHAR_FLAGS(0), &answer.stdout, Some(&mut wide)) };
+    Some(String::from_utf16_lossy(&wide[..length.max(0) as usize]))
+}
+
 /// O dono de cada processo, segundo o serviço de sessões. Responde também
 /// pelos processos do sistema, que não nos deixam abrir o token.
 pub fn session_users() -> HashMap<u32, String> {

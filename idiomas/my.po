@@ -10756,9 +10756,6 @@ msgstr "ကွန်ရက်နှင့် router ၏ တုံ့ပြန်
 msgid "não medidas"
 msgstr "မတိုင်းတာပါ"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "ကွန်ရက်ကိရိယာများ (ညာကလစ်) သို့မဟုတ် ရွေးချယ်စရာများ၊ အထွေထွေ တဘ်တွင် ဖွင့်ပါ"
-
 msgid "Respostas da rede"
 msgstr "ကွန်ရက် တုံ့ပြန်မှုများ"
 
@@ -17764,9 +17761,6 @@ msgstr "ပိတ်ဆို့"
 msgid "Só este computador chega"
 msgstr "ဤကွန်ပျူတာသာ ရောက်နိုင်"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "TCP ချိတ်ဆက်မှုတစ်ခုစီ၏ နှောင့်နှေးချိန် တိုင်းပါ"
-
 msgid "Passando para a placa"
 msgstr "ကတ်သို့ ရွှေ့နေ"
 
@@ -17805,9 +17799,6 @@ msgstr "နှောင့်နှေးချိန်"
 
 msgid "Firewall:"
 msgstr "Firewall-"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "ချိတ်ဆက်မှုစာမျက်နှာ ဖွင့်ထားစဉ် Windows တစ်ခုစီတွင် ထားသော ရေတွက်ကိရိယာကို ဖွင့်သည်။ ကွန်ရက်ပေါ် ဘာမျှ မပို့ပါ။"
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} မှ {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "ဖြုတ်ပုံဖြုတ်နည်း"
 
 msgid "Desligar para poupar energia"
 msgstr "ပါဝါချွေတာရန် ပိတ်ခြင်း"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "TCP ချိတ်ဆက်မှုတစ်ခုစီ၏ နှောင့်နှေးချိန်နှင့် စွမ်းဆောင်ရည် တိုင်းပါ"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "ချိတ်ဆက်မှုစာမျက်နှာ ဖွင့်ထားစဉ် Windows တစ်ခုစီတွင် ထားသော ရေတွက်ကိရိယာများကို ဖွင့်သည်- နှောင့်နှေးချိန်၊ ပို့ခြင်းကို ဟန့်တားနေသောအရာနှင့် bandwidth။ ကွန်ရက်ပေါ် ဘာမျှ မပို့ပါ။"
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "အင်တာနက်လိပ်စာတစ်ခုစီ၏ ပိုင်ရှင်ကို ရှာပါ"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "ဦးတည်ရာတစ်ခုစီ၏ ကုမ္ပဏီနှင့် နိုင်ငံကို ချိတ်ဆက်မှုစာမျက်နှာတွင် ပြသည်။ အများသုံးဇယားတစ်ခုကို မေးမြန်းသဖြင့် ဤကွန်ပျူတာ ဆက်သွယ်နေသော ကွန်ရက်များကို ၎င်းက သိရှိသွားမည်။"
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "လိပ်စာတစ်ခု၏ ပိုင်ရှင်ကို သိရန် ပရိုဂရမ်သည် သင် သုံးနေကျ DNS ဆာဗာမှတစ်ဆင့် Team Cymru ၏ အခမဲ့ အများသုံးဇယားကို မေးမြန်းသည်။ ၎င်းသည် ဤကွန်ပျူတာ ဆက်သွယ်နေသော ကွန်ရက်များကို သိရှိသွားမည်ဖြစ်ပြီး လိပ်စာတစ်ခုစီ၏ အစပိုင်းကိုသာ သိရမည်၊ လိပ်စာအပြည့်အစုံကို ဘယ်တော့မှ မသိရပါ။ သင့်ကိုယ်ပိုင်ကွန်ရက်ရှိ လိပ်စာများကို မမေးမြန်းပါ။ ဤအရာအားလုံးသည် ချိတ်ဆက်မှုစာမျက်နှာ ဖွင့်ထားစဉ်သာ ဖြစ်ပေါ်သည်။"
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "ပြထားသော နိုင်ငံမှာ ကွန်ရက်ကို မှတ်ပုံတင်ထားသော နိုင်ငံဖြစ်ပြီး ဆာဗာရှိရာ နိုင်ငံ မဟုတ်နိုင်ပါ။"
+
+msgid "Portas presas, sem conexão"
+msgstr "ချိတ်ဆက်မှုမရှိဘဲ ယူထားသော port များ"
+
+msgid "Barradas pelo firewall"
+msgstr "Firewall က ပိတ်ဆို့ထားသောအရာများ"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows က သီးသန့်ထားသော port များ"
+
+msgid "Barrada"
+msgstr "ပိတ်ဆို့ထားသည်"
+
+msgid "Separada"
+msgstr "သီးသန့်ထားသည်"
+
+msgid "Portas {0} a {1}"
+msgstr "Port {0} မှ {1} အထိ"
+
+msgid "Alcance"
+msgstr "ရောက်ရှိနိုင်မှု"
+
+msgid "Alcance:"
+msgstr "ရောက်ရှိနိုင်မှု:"
+
+msgid "Dono do endereço"
+msgstr "လိပ်စာပိုင်ရှင်"
+
+msgid "Dono do endereço:"
+msgstr "လိပ်စာပိုင်ရှင်:"
+
+msgid "País do registro"
+msgstr "မှတ်ပုံတင်ထားသော နိုင်ငံ"
+
+msgid "País:"
+msgstr "နိုင်ငံ:"
+
+msgid "Rede do endereço"
+msgstr "လိပ်စာ၏ ကွန်ရက်"
+
+msgid "Endereço físico"
+msgstr "ရုပ်ပိုင်းလိပ်စာ"
+
+msgid "Programa do outro lado"
+msgstr "တစ်ဖက်ရှိ ပရိုဂရမ်"
+
+msgid "Serviço RPC"
+msgstr "RPC ဝန်ဆောင်မှု"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP မှတစ်ဆင့် ဖြေကြားသူ"
+
+msgid "Endereços HTTP registrados"
+msgstr "မှတ်ပုံတင်ထားသော HTTP လိပ်စာများ"
+
+msgid "O que segura o envio"
+msgstr "ပို့ခြင်းကို ဟန့်တားနေသောအရာ"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "ပရိုဂရမ်ကိုယ်တိုင်၊ အချိန်၏ {0} %"
+
+msgid "A rede, {0} % do tempo"
+msgstr "ကွန်ရက်၊ အချိန်၏ {0} %"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "လက်ခံသူ၊ အချိန်၏ {0} %"
+
+msgid "Banda estimada para enviar"
+msgstr "ခန့်မှန်း ပို့နိုင်သော bandwidth"
+
+msgid "Banda estimada para receber"
+msgstr "ခန့်မှန်း လက်ခံနိုင်သော bandwidth"
+
+msgid "Bytes repetidos"
+msgstr "ပြန်ပို့ထားသော byte"
+
+msgid "Esperas esgotadas"
+msgstr "အချိန်ကုန်ဆုံးမှုများ"
+
+msgid "Espera antes de repetir"
+msgstr "ပြန်မပို့မီ စောင့်ချိန်"
+
+msgid "Variação da demora"
+msgstr "နှောင့်နှေးချိန် အပြောင်းအလဲ"
+
+msgid "Janela de envio"
+msgstr "ပို့ရန် window"
+
+msgid "Maior pacote"
+msgstr "အကြီးဆုံး packet"
+
+msgid "Centro de dados"
+msgstr "ဒေတာစင်တာ"
+
+msgid "Compatível"
+msgstr "တွဲဖက်သုံးနိုင်မှု"
+
+msgid "Internet, ajustada"
+msgstr "အင်တာနက်၊ စိတ်ကြိုက်"
+
+msgid "Centro de dados, ajustada"
+msgstr "ဒေတာစင်တာ၊ စိတ်ကြိုက်"
+
+msgid "Destinos diferentes"
+msgstr "မတူညီသော ဦးတည်ရာများ"
+
+msgid "Regra do firewall"
+msgstr "Firewall စည်းမျဉ်း"
+
+msgid "Vezes"
+msgstr "အကြိမ်ရေ"
+
+msgid "Última vez"
+msgstr "နောက်ဆုံးအကြိမ်"
+
+msgid "Observações"
+msgstr "မှတ်ချက်များ"
+
+msgid "Só este computador"
+msgstr "ဤကွန်ပျူတာသာ"
+
+msgid "Todas as placas"
+msgstr "အဒက်ပ်တာအားလုံး"
+
+msgid "Uma placa só"
+msgstr "အဒက်ပ်တာတစ်ခုတည်းသာ"
+
+msgid "Rede local"
+msgstr "ဒေသတွင်း ကွန်ရက်"
+
+msgid "Grupo (multidifusão)"
+msgstr "အုပ်စု (multicast)"
+
+msgid "Internet"
+msgstr "အင်တာနက်"
+
+msgid "Rede do provedor"
+msgstr "ဝန်ဆောင်မှုပေးသူ၏ ကွန်ရက်"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "ပရိုဂရမ်က ရွေးထားခြင်းမဟုတ်ဘဲ Windows က ပေးထားသော port"
+
+msgid "Nenhum programa esperava"
+msgstr "မည်သည့်ပရိုဂရမ်မျှ နားထောင်မနေခဲ့ပါ"
+
+msgid "a primeira em {0}"
+msgstr "ပထမဆုံးအကြိမ် {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "စီမံခန့်ခွဲသူက သီးသန့်ထားသည်; သီးသန့်ထားသူသာ ဖွင့်နိုင်သည်"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows ဝန်ဆောင်မှုတစ်ခုက သီးသန့်ထားသည် (များသောအားဖြင့် virtual machine ဝန်ဆောင်မှု); အခြားပရိုဂရမ် မဖွင့်နိုင်ပါ"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "ဤ Windows သည် firewall ပိတ်ဆို့သောအရာများကို မှတ်တမ်းမတင်ပါ"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows firewall က မတုံ့ပြန်ခဲ့ပါ"
+
+msgid "serviço que não diz o nome"
+msgstr "အမည်မဖော်ပြသော ဝန်ဆောင်မှု"
+
+msgid "Placa de rede"
+msgstr "ကွန်ရက် အဒက်ပ်တာ"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "ရွေးချယ်စရာများ၊ ကွန်ရက် တဘ်တွင် ဖွင့်ပါ"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "ကွန်ရက်ကိရိယာများ (ညာကလစ်) သို့မဟုတ် ရွေးချယ်စရာများ၊ ကွန်ရက် တဘ်တွင် ဖွင့်ပါ"

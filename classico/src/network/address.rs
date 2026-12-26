@@ -17,7 +17,7 @@ pub fn range(ip: u32) -> &'static str {
     }
 }
 
-fn range_v6(ip: &[u8]) -> &'static str {
+pub fn range_v6(ip: &[u8]) -> &'static str {
     match (ip[0], ip[1]) {
         (0xFE, 0x80..=0xBF) => "do enlace, só vale entre vizinhos",
         (0xFE, 0xC0..) | (0xFC | 0xFD, _) => "privado, só vale na rede local",
@@ -31,7 +31,7 @@ fn range_v6(ip: &[u8]) -> &'static str {
 }
 
 /// "2001:db8::1": a maior sequência de zeros vira "::".
-fn text_v6(ip: &[u8]) -> String {
+pub fn text_v6(ip: &[u8]) -> String {
     let words: Vec<u16> = ip.chunks_exact(2).map(|w| u16::from_be_bytes([w[0], w[1]])).collect();
     let run = |from: usize| words[from..].iter().take_while(|w| **w == 0).count();
     let (mut start, mut length) = (0, 1);
@@ -257,6 +257,27 @@ fn neighbours(data: &[u8]) -> Vec<(u32, Entry)> {
             Some((u32_at(row, 0), (String::new(), line(NEIGHBOURS, &dotted(ip), hex(mac), state))))
         })
         .collect()
+}
+
+/// O endereço físico de cada máquina da rede com que esta falou há pouco.
+pub fn physical() -> Vec<(u32, String)> {
+    let data = table(|to, size| unsafe { GetIpNetTable(to, size, 1) }).unwrap_or_default();
+    let rows = data.get(4..).unwrap_or_default().chunks_exact(24).take(u32_at(&data, 0) as usize);
+    rows.filter(|row| u32_at(row, 20) != 2 && u32_at(row, 4) == 6 && row[8] & 1 == 0).map(|row| (u32_at(row, 16), hex(&row[8..14]))).collect()
+}
+
+/// Os endereços deste computador, com o nome da placa de cada um.
+pub fn own() -> Vec<(u32, String)> {
+    let data = table(|to, size| unsafe { GetIpAddrTable(to, size, 1) }).unwrap_or_default();
+    let names = names();
+    let rows = data.get(4..).unwrap_or_default().chunks_exact(24).take(u32_at(&data, 0) as usize);
+    rows.map(|row| (u32_at(row, 0), names.iter().find(|(index, _)| *index == u32_at(row, 4)).map_or(String::new(), |(_, name)| name.clone()))).filter(|(ip, _)| *ip != 0).collect()
+}
+
+/// O servidor a quem se pergunta um nome.
+pub fn name_server() -> Option<u32> {
+    let of_cards = || cards().into_iter().flat_map(|card| card.dns).next();
+    servers().into_iter().find(|ip| *ip != 0).or_else(of_cards)
 }
 
 /// O número e o nome de cada placa na lista do TCP/IP.

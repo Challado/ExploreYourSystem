@@ -10756,9 +10756,6 @@ msgstr "नेटवर्क और राउटर के उत्तर"
 msgid "não medidas"
 msgstr "मापे नहीं गए"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "इसे नेटवर्क टूल (राइट-क्लिक) में या विकल्प में, सामान्य टैब पर चालू करें"
-
 msgid "Respostas da rede"
 msgstr "नेटवर्क के उत्तर"
 
@@ -17764,9 +17761,6 @@ msgstr "रोकता है"
 msgid "Só este computador chega"
 msgstr "केवल यह कंप्यूटर पहुँचता है"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "हर TCP कनेक्शन की देरी मापें"
-
 msgid "Passando para a placa"
 msgstr "कार्ड पर जा रहा है"
 
@@ -17805,9 +17799,6 @@ msgstr "देरी"
 
 msgid "Firewall:"
 msgstr "फ़ायरवॉल:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "कनेक्शन पेज खुला रहने तक, वह काउंटर चालू करता है जो Windows हर एक में रखता है। नेटवर्क पर कुछ नहीं भेजता।"
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} से {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "हटाने का तरीका"
 
 msgid "Desligar para poupar energia"
 msgstr "बिजली बचाने के लिए बंद करना"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "हर TCP कनेक्शन की देरी और प्रदर्शन मापें"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "कनेक्शन पेज खुला रहने तक, वे काउंटर चालू करता है जो Windows हर एक में रखता है: देरी, भेजने में रुकावट का कारण और बैंडविड्थ। नेटवर्क पर कुछ नहीं भेजता।"
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "पता करें कि हर इंटरनेट पता किसका है"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "कनेक्शन पेज में हर गंतव्य की कंपनी और देश दिखाता है। एक सार्वजनिक तालिका से पूछता है, जिसे पता चल जाता है कि यह कंप्यूटर किन नेटवर्क से संपर्क करता है।"
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "कोई पता किसका है, यह जानने के लिए प्रोग्राम आपके सामान्य DNS सर्वर के ज़रिए एक मुफ़्त सार्वजनिक तालिका से पूछता है, जिसे Team Cymru चलाता है। उसे पता चलता है कि यह कंप्यूटर किन नेटवर्क से संपर्क करता है, और हर पते का केवल शुरुआती भाग, पूरा पता कभी नहीं। आपके अपने नेटवर्क के पतों के बारे में नहीं पूछा जाता, और यह सब केवल कनेक्शन पेज खुला होने पर होता है।"
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "देश वह है जहाँ नेटवर्क पंजीकृत है; हो सकता है कि सर्वर किसी और देश में हो।"
+
+msgid "Portas presas, sem conexão"
+msgstr "रोककर रखे गए पोर्ट, बिना कनेक्शन"
+
+msgid "Barradas pelo firewall"
+msgstr "फ़ायरवॉल द्वारा अवरोधित"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows द्वारा आरक्षित पोर्ट"
+
+msgid "Barrada"
+msgstr "अवरोधित"
+
+msgid "Separada"
+msgstr "आरक्षित"
+
+msgid "Portas {0} a {1}"
+msgstr "पोर्ट {0} से {1}"
+
+msgid "Alcance"
+msgstr "पहुँच"
+
+msgid "Alcance:"
+msgstr "पहुँच:"
+
+msgid "Dono do endereço"
+msgstr "पते का स्वामी"
+
+msgid "Dono do endereço:"
+msgstr "पते का स्वामी:"
+
+msgid "País do registro"
+msgstr "पंजीकरण का देश"
+
+msgid "País:"
+msgstr "देश:"
+
+msgid "Rede do endereço"
+msgstr "पते का नेटवर्क"
+
+msgid "Endereço físico"
+msgstr "भौतिक पता"
+
+msgid "Programa do outro lado"
+msgstr "दूसरे छोर का प्रोग्राम"
+
+msgid "Serviço RPC"
+msgstr "RPC सेवा"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP से कौन उत्तर देता है"
+
+msgid "Endereços HTTP registrados"
+msgstr "पंजीकृत HTTP पते"
+
+msgid "O que segura o envio"
+msgstr "भेजने में रुकावट का कारण"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "प्रोग्राम स्वयं, {0} % समय"
+
+msgid "A rede, {0} % do tempo"
+msgstr "नेटवर्क, {0} % समय"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "प्राप्तकर्ता, {0} % समय"
+
+msgid "Banda estimada para enviar"
+msgstr "भेजने की अनुमानित बैंडविड्थ"
+
+msgid "Banda estimada para receber"
+msgstr "प्राप्त करने की अनुमानित बैंडविड्थ"
+
+msgid "Bytes repetidos"
+msgstr "दोबारा भेजे गए बाइट"
+
+msgid "Esperas esgotadas"
+msgstr "टाइमआउट"
+
+msgid "Espera antes de repetir"
+msgstr "दोबारा भेजने से पहले प्रतीक्षा"
+
+msgid "Variação da demora"
+msgstr "देरी में उतार-चढ़ाव"
+
+msgid "Janela de envio"
+msgstr "भेजने की विंडो"
+
+msgid "Maior pacote"
+msgstr "सबसे बड़ा पैकेट"
+
+msgid "Centro de dados"
+msgstr "डेटा केंद्र"
+
+msgid "Compatível"
+msgstr "संगतता"
+
+msgid "Internet, ajustada"
+msgstr "इंटरनेट, कस्टम"
+
+msgid "Centro de dados, ajustada"
+msgstr "डेटा केंद्र, कस्टम"
+
+msgid "Destinos diferentes"
+msgstr "अलग-अलग गंतव्य"
+
+msgid "Regra do firewall"
+msgstr "फ़ायरवॉल नियम"
+
+msgid "Vezes"
+msgstr "कितनी बार"
+
+msgid "Última vez"
+msgstr "पिछली बार"
+
+msgid "Observações"
+msgstr "टिप्पणियाँ"
+
+msgid "Só este computador"
+msgstr "केवल यह कंप्यूटर"
+
+msgid "Todas as placas"
+msgstr "सभी एडाप्टर"
+
+msgid "Uma placa só"
+msgstr "केवल एक एडाप्टर"
+
+msgid "Rede local"
+msgstr "स्थानीय नेटवर्क"
+
+msgid "Grupo (multidifusão)"
+msgstr "समूह (मल्टीकास्ट)"
+
+msgid "Internet"
+msgstr "इंटरनेट"
+
+msgid "Rede do provedor"
+msgstr "प्रदाता का नेटवर्क"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "Windows का दिया पोर्ट, प्रोग्राम का चुना हुआ नहीं"
+
+msgid "Nenhum programa esperava"
+msgstr "कोई प्रोग्राम सुन नहीं रहा था"
+
+msgid "a primeira em {0}"
+msgstr "पहली बार {0} को"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "किसी व्यवस्थापक द्वारा आरक्षित; केवल आरक्षित करने वाला ही इन्हें खोल सकता है"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "किसी Windows सेवा द्वारा आरक्षित (आम तौर पर वर्चुअल मशीनों वाली); कोई दूसरा प्रोग्राम इन्हें नहीं खोल सकता"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "यह Windows दर्ज नहीं कर रहा कि फ़ायरवॉल क्या रोकता है"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows फ़ायरवॉल ने उत्तर नहीं दिया"
+
+msgid "serviço que não diz o nome"
+msgstr "सेवा जो अपना नाम नहीं बताती"
+
+msgid "Placa de rede"
+msgstr "नेटवर्क अडैप्टर"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "विकल्प में, नेटवर्क टैब पर इसे चालू करें"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "इसे नेटवर्क टूल (राइट-क्लिक) में या विकल्प में, नेटवर्क टैब पर चालू करें"

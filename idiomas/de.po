@@ -10756,9 +10756,6 @@ msgstr "Antworten von Netzwerk und Router"
 msgid "não medidas"
 msgstr "nicht gemessen"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "in den Netzwerktools (Rechtsklick) oder in den Optionen auf der Registerkarte Allgemein einschalten"
-
 msgid "Respostas da rede"
 msgstr "Antworten des Netzwerks"
 
@@ -17764,9 +17761,6 @@ msgstr "Blockiert"
 msgid "Só este computador chega"
 msgstr "Nur dieser Computer erreicht ihn"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Verzögerung jeder TCP-Verbindung messen"
-
 msgid "Passando para a placa"
 msgstr "Wird an die Karte übergeben"
 
@@ -17805,9 +17799,6 @@ msgstr "Verzögerung"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Solange die Seite Verbindungen offen ist, wird ein Zähler eingeschaltet, den Windows in jeder Verbindung führt. Es wird nichts über das Netzwerk gesendet."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} bis {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Art der Entfernung"
 
 msgid "Desligar para poupar energia"
 msgstr "Ausschalten, um Energie zu sparen"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Verzögerung und Leistung jeder TCP-Verbindung messen"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Solange die Seite Verbindungen offen ist, werden die Zähler eingeschaltet, die Windows für jede Verbindung führt: die Verzögerung, was das Senden bremst und die Bandbreite. Es wird nichts über das Netzwerk gesendet."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Ermitteln, wem jede Internetadresse gehört"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Zeigt unter Verbindungen Unternehmen und Land jedes Ziels an. Gefragt wird eine öffentliche Tabelle, die dadurch erfährt, mit welchen Netzwerken dieser Computer kommuniziert."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Um zu erfahren, wem eine Adresse gehört, fragt das Programm über den üblichen DNS-Server eine kostenlose öffentliche Tabelle ab: die von Team Cymru. Sie erfährt, mit welchen Netzwerken dieser Computer kommuniziert, und nur den Anfang jeder Adresse, nie die ganze. Adressen des eigenen Netzwerks werden nicht abgefragt, und all das geschieht nur, solange die Seite Verbindungen offen ist."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Angegeben ist das Land, in dem das Netzwerk registriert ist. Der Server kann in einem anderen Land stehen."
+
+msgid "Portas presas, sem conexão"
+msgstr "Belegte Ports ohne Verbindung"
+
+msgid "Barradas pelo firewall"
+msgstr "Von der Firewall blockiert"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Von Windows reservierte Ports"
+
+msgid "Barrada"
+msgstr "Blockiert"
+
+msgid "Separada"
+msgstr "Reserviert"
+
+msgid "Portas {0} a {1}"
+msgstr "Ports {0} bis {1}"
+
+msgid "Alcance"
+msgstr "Reichweite"
+
+msgid "Alcance:"
+msgstr "Reichweite:"
+
+msgid "Dono do endereço"
+msgstr "Inhaber der Adresse"
+
+msgid "Dono do endereço:"
+msgstr "Inhaber der Adresse:"
+
+msgid "País do registro"
+msgstr "Land der Registrierung"
+
+msgid "País:"
+msgstr "Land:"
+
+msgid "Rede do endereço"
+msgstr "Netzwerk der Adresse"
+
+msgid "Endereço físico"
+msgstr "Physische Adresse"
+
+msgid "Programa do outro lado"
+msgstr "Programm am anderen Ende"
+
+msgid "Serviço RPC"
+msgstr "RPC-Dienst"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Wer über das HTTP von Windows antwortet"
+
+msgid "Endereços HTTP registrados"
+msgstr "Registrierte HTTP-Adressen"
+
+msgid "O que segura o envio"
+msgstr "Was das Senden bremst"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Das Programm selbst, {0} % der Zeit"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Das Netzwerk, {0} % der Zeit"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Der Empfänger, {0} % der Zeit"
+
+msgid "Banda estimada para enviar"
+msgstr "Geschätzte Bandbreite beim Senden"
+
+msgid "Banda estimada para receber"
+msgstr "Geschätzte Bandbreite beim Empfangen"
+
+msgid "Bytes repetidos"
+msgstr "Erneut gesendete Bytes"
+
+msgid "Esperas esgotadas"
+msgstr "Zeitüberschreitungen"
+
+msgid "Espera antes de repetir"
+msgstr "Wartezeit vor erneutem Senden"
+
+msgid "Variação da demora"
+msgstr "Schwankung der Verzögerung"
+
+msgid "Janela de envio"
+msgstr "Sendefenster"
+
+msgid "Maior pacote"
+msgstr "Größtes Paket"
+
+msgid "Centro de dados"
+msgstr "Rechenzentrum"
+
+msgid "Compatível"
+msgstr "Kompatibilität"
+
+msgid "Internet, ajustada"
+msgstr "Internet, angepasst"
+
+msgid "Centro de dados, ajustada"
+msgstr "Rechenzentrum, angepasst"
+
+msgid "Destinos diferentes"
+msgstr "Verschiedene Ziele"
+
+msgid "Regra do firewall"
+msgstr "Firewallregel"
+
+msgid "Vezes"
+msgstr "Anzahl"
+
+msgid "Última vez"
+msgstr "Zuletzt"
+
+msgid "Observações"
+msgstr "Hinweise"
+
+msgid "Só este computador"
+msgstr "Nur dieser Computer"
+
+msgid "Todas as placas"
+msgstr "Alle Netzwerkadapter"
+
+msgid "Uma placa só"
+msgstr "Nur ein Netzwerkadapter"
+
+msgid "Rede local"
+msgstr "Lokales Netzwerk"
+
+msgid "Grupo (multidifusão)"
+msgstr "Gruppe (Multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Netzwerk des Anbieters"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "von Windows zugewiesener Port, nicht vom Programm gewählt"
+
+msgid "Nenhum programa esperava"
+msgstr "Kein Programm hat gelauscht"
+
+msgid "a primeira em {0}"
+msgstr "der erste am {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "von einem Administrator reserviert; nur wer sie reserviert hat, kann sie öffnen"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "von einem Windows-Dienst reserviert (meist dem für virtuelle Computer); kein anderes Programm kann sie öffnen"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "dieses Windows zeichnet nicht auf, was die Firewall blockiert"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "die Windows-Firewall hat nicht geantwortet"
+
+msgid "serviço que não diz o nome"
+msgstr "Dienst, der seinen Namen nicht nennt"
+
+msgid "Placa de rede"
+msgstr "Netzwerkadapter"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "in den Optionen auf der Registerkarte Netzwerk einschalten"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "in den Netzwerktools (Rechtsklick) oder in den Optionen auf der Registerkarte Netzwerk einschalten"

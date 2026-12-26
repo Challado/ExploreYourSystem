@@ -10756,9 +10756,6 @@ msgstr "Желі мен роутердің жауаптары"
 msgid "não medidas"
 msgstr "өлшенбейді"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "Желі құралдарында (тінтуірдің оң жағы) немесе Параметрлердегі Жалпы қойындысында қосыңыз"
-
 msgid "Respostas da rede"
 msgstr "Желі жауаптары"
 
@@ -17764,9 +17761,6 @@ msgstr "Бұғаттайды"
 msgid "Só este computador chega"
 msgstr "Тек осы компьютер жетеді"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Әр TCP байланысының кідірісін өлшеу"
-
 msgid "Passando para a placa"
 msgstr "Картаға өтуде"
 
@@ -17805,9 +17799,6 @@ msgstr "Кідіріс"
 
 msgid "Firewall:"
 msgstr "Брандмауэр:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Қосылымдар беті ашық тұрғанда Windows әр қосылымда жүргізетін санауышты қосады. Желі арқылы ештеңе жібермейді."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГц ({1} бастап {2} МГц дейін)"
@@ -22314,3 +22305,192 @@ msgstr "Қалай алынады"
 
 msgid "Desligar para poupar energia"
 msgstr "Қуатты үнемдеу үшін өшіру"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Әр TCP байланысының кідірісі мен өнімділігін өлшеу"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Байланыстар беті ашық тұрғанда Windows әр байланыста жүргізетін санауыштарды қосады: кідіріс, жіберуді тежейтін себеп және өткізу қабілеті. Желі арқылы ештеңе жібермейді."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Әр интернет мекенжайының иесін анықтау"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Байланыстар бетінде әр тағайындалған орынның компаниясы мен елін көрсетеді. Жалпыға ашық кестеден сұрайды, сондықтан ол бұл компьютердің қай желілермен байланысатынын біледі."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Мекенжайдың иесін білу үшін бағдарлама әдеттегі DNS сервері арқылы жалпыға ашық тегін кестеден — Team Cymru кестесінен сұрайды. Ол бұл компьютердің қай желілермен байланысатынын және әр мекенжайдың тек басын біледі, толық мекенжайды ешқашан білмейді. Өз желіңіздің мекенжайлары сұралмайды және мұның бәрі Байланыстар беті ашық тұрғанда ғана орындалады."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Көрсетілген ел — желі тіркелген ел, ол сервер орналасқан елден өзге болуы мүмкін."
+
+msgid "Portas presas, sem conexão"
+msgstr "Байланыссыз ұсталған порттар"
+
+msgid "Barradas pelo firewall"
+msgstr "Брандмауэр бұғаттағандар"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows сақтап қойған порттар"
+
+msgid "Barrada"
+msgstr "Бұғатталған"
+
+msgid "Separada"
+msgstr "Сақтап қойылған"
+
+msgid "Portas {0} a {1}"
+msgstr "{0}–{1} порттары"
+
+msgid "Alcance"
+msgstr "Қолжетімділік аумағы"
+
+msgid "Alcance:"
+msgstr "Қолжетімділік аумағы:"
+
+msgid "Dono do endereço"
+msgstr "Мекенжай иесі"
+
+msgid "Dono do endereço:"
+msgstr "Мекенжай иесі:"
+
+msgid "País do registro"
+msgstr "Тіркелген ел"
+
+msgid "País:"
+msgstr "Ел:"
+
+msgid "Rede do endereço"
+msgstr "Мекенжай желісі"
+
+msgid "Endereço físico"
+msgstr "Физикалық мекенжай"
+
+msgid "Programa do outro lado"
+msgstr "Екінші жақтағы бағдарлама"
+
+msgid "Serviço RPC"
+msgstr "RPC қызметі"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP арқылы жауап беретін бағдарлама"
+
+msgid "Endereços HTTP registrados"
+msgstr "Тіркелген HTTP мекенжайлары"
+
+msgid "O que segura o envio"
+msgstr "Жіберуді не тежейді"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Бағдарламаның өзі, уақыттың {0} %"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Желі, уақыттың {0} %"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Қабылдаушы, уақыттың {0} %"
+
+msgid "Banda estimada para enviar"
+msgstr "Жіберудің болжамды өткізу қабілеті"
+
+msgid "Banda estimada para receber"
+msgstr "Қабылдаудың болжамды өткізу қабілеті"
+
+msgid "Bytes repetidos"
+msgstr "Қайта жіберілген байттар"
+
+msgid "Esperas esgotadas"
+msgstr "Күту уақытының бітуі"
+
+msgid "Espera antes de repetir"
+msgstr "Қайта жіберу алдындағы күту"
+
+msgid "Variação da demora"
+msgstr "Кідірістің ауытқуы"
+
+msgid "Janela de envio"
+msgstr "Жіберу терезесі"
+
+msgid "Maior pacote"
+msgstr "Ең үлкен пакет"
+
+msgid "Centro de dados"
+msgstr "Деректер орталығы"
+
+msgid "Compatível"
+msgstr "Үйлесімді"
+
+msgid "Internet, ajustada"
+msgstr "Интернет, теңшелген"
+
+msgid "Centro de dados, ajustada"
+msgstr "Деректер орталығы, теңшелген"
+
+msgid "Destinos diferentes"
+msgstr "Әртүрлі тағайындалған орындар"
+
+msgid "Regra do firewall"
+msgstr "Брандмауэр ережесі"
+
+msgid "Vezes"
+msgstr "Неше рет"
+
+msgid "Última vez"
+msgstr "Соңғы рет"
+
+msgid "Observações"
+msgstr "Ескертпелер"
+
+msgid "Só este computador"
+msgstr "Тек осы компьютер"
+
+msgid "Todas as placas"
+msgstr "Барлық адаптерлер"
+
+msgid "Uma placa só"
+msgstr "Тек бір адаптер"
+
+msgid "Rede local"
+msgstr "Жергілікті желі"
+
+msgid "Grupo (multidifusão)"
+msgstr "Топ (мультикаст)"
+
+msgid "Internet"
+msgstr "Интернет"
+
+msgid "Rede do provedor"
+msgstr "Провайдер желісі"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "портты бағдарлама таңдамаған, Windows берген"
+
+msgid "Nenhum programa esperava"
+msgstr "Ешбір бағдарлама тыңдамаған"
+
+msgid "a primeira em {0}"
+msgstr "біріншісі: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "әкімші сақтап қойған; оны тек сақтап қойған адам аша алады"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows қызметі сақтап қойған (әдетте виртуалды машиналар қызметі); басқа бағдарлама аша алмайды"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "бұл Windows брандмауэр нені бұғаттайтынын жазып отырған жоқ"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows брандмауэрі жауап бермеді"
+
+msgid "serviço que não diz o nome"
+msgstr "атын айтпайтын қызмет"
+
+msgid "Placa de rede"
+msgstr "Желі адаптері"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "Параметрлердегі Желі қойындысында қосылады"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "Желі құралдарында (тінтуірдің оң жағы) немесе Параметрлердегі Желі қойындысында қосыңыз"

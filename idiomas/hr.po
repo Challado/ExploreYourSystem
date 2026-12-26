@@ -10756,9 +10756,6 @@ msgstr "Odgovori mreže i usmjerivača"
 msgid "não medidas"
 msgstr "nisu izmjereni"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "uključite u Mrežnim alatima (desni klik) ili u Mogućnostima, kartica Općenito"
-
 msgid "Respostas da rede"
 msgstr "Odgovori mreže"
 
@@ -17764,9 +17761,6 @@ msgstr "Blokira"
 msgid "Só este computador chega"
 msgstr "Do njega dolazi samo ovo računalo"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Mjeri kašnjenje svake TCP veze"
-
 msgid "Passando para a placa"
 msgstr "Prelazi na karticu"
 
@@ -17805,9 +17799,6 @@ msgstr "Kašnjenje"
 
 msgid "Firewall:"
 msgstr "Vatrozid:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Dok je stranica Veze otvorena, uključuje brojač koji Windows vodi za svaku vezu. Ništa ne šalje mrežom."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} do {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Način uklanjanja"
 
 msgid "Desligar para poupar energia"
 msgstr "Isključivanje radi uštede energije"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Mjeri kašnjenje i performanse svake TCP veze"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Dok je stranica Veze otvorena, uključuje brojače koje Windows vodi za svaku vezu: kašnjenje, ono što usporava slanje i propusnost. Ništa ne šalje mrežom."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Saznaj kome pripada svaka internetska adresa"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Na stranici Veze prikazuje tvrtku i državu svakog odredišta. Upit šalje javnoj tablici, koja tako saznaje s kojim mrežama ovo računalo komunicira."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Da bi saznao kome pripada adresa, program preko uobičajenog DNS poslužitelja šalje upit besplatnoj javnoj tablici koju vodi Team Cymru. Ona tako saznaje s kojim mrežama ovo računalo komunicira, i to samo početak svake adrese, nikad cijelu. Za adrese vaše vlastite mreže upit se ne šalje, a sve se to događa samo dok je stranica Veze otvorena."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Država je ona u kojoj je mreža registrirana, a to ne mora biti ona u kojoj se nalazi poslužitelj."
+
+msgid "Portas presas, sem conexão"
+msgstr "Zauzeti priključci, bez veze"
+
+msgid "Barradas pelo firewall"
+msgstr "Blokirao vatrozid"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Priključci koje je rezervirao Windows"
+
+msgid "Barrada"
+msgstr "Blokirano"
+
+msgid "Separada"
+msgstr "Rezervirano"
+
+msgid "Portas {0} a {1}"
+msgstr "Priključci {0} do {1}"
+
+msgid "Alcance"
+msgstr "Doseg"
+
+msgid "Alcance:"
+msgstr "Doseg:"
+
+msgid "Dono do endereço"
+msgstr "Vlasnik adrese"
+
+msgid "Dono do endereço:"
+msgstr "Vlasnik adrese:"
+
+msgid "País do registro"
+msgstr "Država registracije"
+
+msgid "País:"
+msgstr "Država:"
+
+msgid "Rede do endereço"
+msgstr "Mreža adrese"
+
+msgid "Endereço físico"
+msgstr "Fizička adresa"
+
+msgid "Programa do outro lado"
+msgstr "Program na drugoj strani"
+
+msgid "Serviço RPC"
+msgstr "RPC usluga"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Tko odgovara putem HTTP-a sustava Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Registrirane HTTP adrese"
+
+msgid "O que segura o envio"
+msgstr "Što usporava slanje"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Sam program, {0} % vremena"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Mreža, {0} % vremena"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Primatelj, {0} % vremena"
+
+msgid "Banda estimada para enviar"
+msgstr "Procijenjena propusnost slanja"
+
+msgid "Banda estimada para receber"
+msgstr "Procijenjena propusnost primanja"
+
+msgid "Bytes repetidos"
+msgstr "Ponovno poslani bajtovi"
+
+msgid "Esperas esgotadas"
+msgstr "Istekla čekanja"
+
+msgid "Espera antes de repetir"
+msgstr "Čekanje prije ponovnog slanja"
+
+msgid "Variação da demora"
+msgstr "Varijacija kašnjenja"
+
+msgid "Janela de envio"
+msgstr "Prozor slanja"
+
+msgid "Maior pacote"
+msgstr "Najveći paket"
+
+msgid "Centro de dados"
+msgstr "Podatkovni centar"
+
+msgid "Compatível"
+msgstr "Kompatibilnost"
+
+msgid "Internet, ajustada"
+msgstr "Internet, prilagođeno"
+
+msgid "Centro de dados, ajustada"
+msgstr "Podatkovni centar, prilagođeno"
+
+msgid "Destinos diferentes"
+msgstr "Različita odredišta"
+
+msgid "Regra do firewall"
+msgstr "Pravilo vatrozida"
+
+msgid "Vezes"
+msgstr "Broj puta"
+
+msgid "Última vez"
+msgstr "Zadnji put"
+
+msgid "Observações"
+msgstr "Napomene"
+
+msgid "Só este computador"
+msgstr "Samo ovo računalo"
+
+msgid "Todas as placas"
+msgstr "Svi prilagodnici"
+
+msgid "Uma placa só"
+msgstr "Samo jedan prilagodnik"
+
+msgid "Rede local"
+msgstr "Lokalna mreža"
+
+msgid "Grupo (multidifusão)"
+msgstr "Grupa (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Mreža davatelja usluga"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "priključak je dodijelio Windows, nije ga odabrao program"
+
+msgid "Nenhum programa esperava"
+msgstr "Nijedan program nije slušao"
+
+msgid "a primeira em {0}"
+msgstr "prvi put {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "rezervirao ih je administrator; može ih otvoriti samo onaj tko ih je rezervirao"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "rezervirala ih je usluga sustava Windows (obično ona za virtualna računala); nijedan drugi program ne može ih otvoriti"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "ovaj Windows ne bilježi što vatrozid blokira"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "vatrozid sustava Windows nije odgovorio"
+
+msgid "serviço que não diz o nome"
+msgstr "usluga koja ne navodi svoj naziv"
+
+msgid "Placa de rede"
+msgstr "Mrežni prilagodnik"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "uključuje se u Mogućnostima, kartica Mreža"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "uključite u Mrežnim alatima (desni klik) ili u Mogućnostima, kartica Mreža"

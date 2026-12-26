@@ -454,6 +454,11 @@ fn shared(mac: &[u8]) -> bool {
     mac.first().is_some_and(|first| first & 1 != 0)
 }
 
+/// O endereço físico de cada máquina da rede com que este computador falou.
+pub fn physical() -> HashMap<IpAddr, String> {
+    neighbours().into_iter().filter(|(_, (.., line))| line.value != "—").filter_map(|(_, (.., line))| Some((line.item.parse().ok()?, line.value))).collect()
+}
+
 /// As máquinas da rede com que este computador falou, com o número da placa.
 pub fn neighbours() -> Vec<(u32, Entry)> {
     let mut table = std::ptr::null_mut();

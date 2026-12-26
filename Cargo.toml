@@ -1,6 +1,6 @@
 [package]
 name = "exploreyoursystem"
-version = "0.13.0"
+version = "0.14.0"
 edition = "2024"
 description = "Monitor de sistema leve para a bandeja do Windows, em Rust + Win32"
 license = "MIT"
@@ -51,6 +51,7 @@ features = [
     "Win32_NetworkManagement_Ndis",
     "Win32_NetworkManagement_NetManagement",
     "Win32_NetworkManagement_Rras",
+    "Win32_NetworkManagement_WindowsFilteringPlatform",
     "Win32_NetworkManagement_WindowsFirewall",
     "Win32_Networking_BackgroundIntelligentTransferService",
     "Win32_Networking_HttpServer",
@@ -65,6 +66,7 @@ features = [
     "Win32_System_Performance",
     "Win32_System_Pipes",
     "Win32_System_Power",
+    "Win32_System_Rpc",
     "Win32_System_EventLog",
     "Win32_System_SystemInformation",
     "Win32_System_Com",

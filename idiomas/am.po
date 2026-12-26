@@ -10756,9 +10756,6 @@ msgstr "የአውታረ መረቡ እና የራውተሩ ምላሾች"
 msgid "não medidas"
 msgstr "አልተለኩም"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "በአውታረ መረብ መሣሪያዎች (ቀኝ-ጠቅ) ወይም በአማራጮች፣ በአጠቃላይ ትር ውስጥ ያብሩት"
-
 msgid "Respostas da rede"
 msgstr "የአውታረ መረብ ምላሾች"
 
@@ -17764,9 +17761,6 @@ msgstr "ያግዳል"
 msgid "Só este computador chega"
 msgstr "የሚደርስበት ይህ ኮምፒውተር ብቻ ነው"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "የእያንዳንዱን TCP ግንኙነት መዘግየት ለካ"
-
 msgid "Passando para a placa"
 msgstr "ወደ ካርዱ እየተዛወረ"
 
@@ -17805,9 +17799,6 @@ msgstr "መዘግየት"
 
 msgid "Firewall:"
 msgstr "ፋየርዎል፦"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "የግንኙነቶች ገጽ ክፍት ሳለ Windows በእያንዳንዱ ውስጥ የሚይዘውን ቆጣሪ ያበራል። በአውታረ መረብ ምንም አይልክም።"
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz (ከ{1} እስከ {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "እንዴት እንደሚነቀል"
 
 msgid "Desligar para poupar energia"
 msgstr "ኃይል ለመቆጠብ አጥፋ"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "የእያንዳንዱን TCP ግንኙነት መዘግየት እና አፈጻጸም ለካ"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "የግንኙነቶች ገጽ ክፍት ሳለ Windows ለእያንዳንዱ ግንኙነት የሚይዛቸውን ቆጣሪዎች ያበራል፦ መዘግየቱን፣ መላክን የሚያዘገየውን እና የመተላለፊያ ይዘቱን። በአውታረ መረብ ምንም አይልክም።"
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "እያንዳንዱ የበይነመረብ አድራሻ የማን እንደሆነ እወቅ"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "በግንኙነቶች ገጽ የእያንዳንዱን መድረሻ ድርጅት እና አገር ያሳያል። ይህን የሚጠይቀው ከይፋዊ ሰንጠረዥ ነው፤ ሰንጠረዡም ይህ ኮምፒውተር ከየትኞቹ አውታረ መረቦች ጋር እንደሚገናኝ ያውቃል።"
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "አንድ አድራሻ የማን እንደሆነ ለማወቅ ፕሮግራሙ በተለመደው የDNS አገልጋይ በኩል ነጻና ይፋዊ የሆነውን የTeam Cymru ሰንጠረዥ ይጠይቃል። ሰንጠረዡ ይህ ኮምፒውተር ከየትኞቹ አውታረ መረቦች ጋር እንደሚገናኝ ያውቃል፤ የሚደርሰው ግን የእያንዳንዱ አድራሻ መጀመሪያ ብቻ ነው፣ ሙሉው በፍጹም አይደርሰውም። የራስዎ አውታረ መረብ አድራሻዎች አይጠየቁም፤ ይህ ሁሉ የሚሆነውም የግንኙነቶች ገጽ ክፍት ሲሆን ብቻ ነው።"
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "አገሩ አውታረ መረቡ የተመዘገበበት ነው፤ አገልጋዩ ካለበት አገር ሊለይ ይችላል።"
+
+msgid "Portas presas, sem conexão"
+msgstr "የተያዙ ወደቦች፣ ያለ ግንኙነት"
+
+msgid "Barradas pelo firewall"
+msgstr "በፋየርዎል የታገዱ"
+
+msgid "Portas separadas pelo Windows"
+msgstr "በWindows የተጠበቁ ወደቦች"
+
+msgid "Barrada"
+msgstr "ታግዷል"
+
+msgid "Separada"
+msgstr "የተጠበቀ"
+
+msgid "Portas {0} a {1}"
+msgstr "ወደቦች ከ{0} እስከ {1}"
+
+msgid "Alcance"
+msgstr "ተደራሽነት"
+
+msgid "Alcance:"
+msgstr "ተደራሽነት:"
+
+msgid "Dono do endereço"
+msgstr "የአድራሻው ባለቤት"
+
+msgid "Dono do endereço:"
+msgstr "የአድራሻው ባለቤት:"
+
+msgid "País do registro"
+msgstr "የተመዘገበበት አገር"
+
+msgid "País:"
+msgstr "አገር:"
+
+msgid "Rede do endereço"
+msgstr "የአድራሻው አውታረ መረብ"
+
+msgid "Endereço físico"
+msgstr "አካላዊ አድራሻ"
+
+msgid "Programa do outro lado"
+msgstr "በሌላኛው ጫፍ ያለው ፕሮግራም"
+
+msgid "Serviço RPC"
+msgstr "የRPC አገልግሎት"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "በWindows HTTP በኩል የሚመልሰው"
+
+msgid "Endereços HTTP registrados"
+msgstr "የተመዘገቡ የHTTP አድራሻዎች"
+
+msgid "O que segura o envio"
+msgstr "መላክን የሚያዘገየው"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "ፕሮግራሙ ራሱ፣ {0} % ጊዜውን"
+
+msgid "A rede, {0} % do tempo"
+msgstr "አውታረ መረቡ፣ {0} % ጊዜውን"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "ተቀባዩ፣ {0} % ጊዜውን"
+
+msgid "Banda estimada para enviar"
+msgstr "የተገመተ የመላኪያ መተላለፊያ ይዘት"
+
+msgid "Banda estimada para receber"
+msgstr "የተገመተ የመቀበያ መተላለፊያ ይዘት"
+
+msgid "Bytes repetidos"
+msgstr "እንደገና የተላኩ ባይቶች"
+
+msgid "Esperas esgotadas"
+msgstr "ያለፉ የጥበቃ ጊዜዎች"
+
+msgid "Espera antes de repetir"
+msgstr "እንደገና ከመላክ በፊት ያለ ጥበቃ"
+
+msgid "Variação da demora"
+msgstr "የመዘግየት ልዩነት"
+
+msgid "Janela de envio"
+msgstr "የመላኪያ መስኮት"
+
+msgid "Maior pacote"
+msgstr "ትልቁ ፓኬት"
+
+msgid "Centro de dados"
+msgstr "የውሂብ ማዕከል"
+
+msgid "Compatível"
+msgstr "ተኳሃኝ"
+
+msgid "Internet, ajustada"
+msgstr "በይነመረብ፣ ብጁ"
+
+msgid "Centro de dados, ajustada"
+msgstr "የውሂብ ማዕከል፣ ብጁ"
+
+msgid "Destinos diferentes"
+msgstr "የተለያዩ መድረሻዎች"
+
+msgid "Regra do firewall"
+msgstr "የፋየርዎል ደንብ"
+
+msgid "Vezes"
+msgstr "ጊዜያት"
+
+msgid "Última vez"
+msgstr "የመጨረሻ ጊዜ"
+
+msgid "Observações"
+msgstr "ማስታወሻዎች"
+
+msgid "Só este computador"
+msgstr "ይህ ኮምፒውተር ብቻ"
+
+msgid "Todas as placas"
+msgstr "ሁሉም የአውታረ መረብ አስማሚዎች"
+
+msgid "Uma placa só"
+msgstr "አንድ አስማሚ ብቻ"
+
+msgid "Rede local"
+msgstr "አካባቢያዊ አውታረ መረብ"
+
+msgid "Grupo (multidifusão)"
+msgstr "ቡድን (ብዝሃ-ስርጭት)"
+
+msgid "Internet"
+msgstr "በይነመረብ"
+
+msgid "Rede do provedor"
+msgstr "የአቅራቢው አውታረ መረብ"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "ወደቡ በWindows የተሰጠ እንጂ በፕሮግራሙ የተመረጠ አይደለም"
+
+msgid "Nenhum programa esperava"
+msgstr "ምንም ፕሮግራም እያዳመጠ አልነበረም"
+
+msgid "a primeira em {0}"
+msgstr "የመጀመሪያው በ{0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "በአስተዳዳሪ የተጠበቀ፤ ሊከፍተው የሚችለው የጠበቀው ብቻ ነው"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "በWindows አገልግሎት የተጠበቀ (አብዛኛውን ጊዜ በምናባዊ ማሽኖች አገልግሎት)፤ ሌላ ፕሮግራም ሊከፍተው አይችልም"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "ይህ Windows ፋየርዎሉ የሚያግደውን እየመዘገበ አይደለም"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "የWindows ፋየርዎል ምላሽ አልሰጠም"
+
+msgid "serviço que não diz o nome"
+msgstr "ስሙን የማይገልጽ አገልግሎት"
+
+msgid "Placa de rede"
+msgstr "የአውታረ መረብ አስማሚ"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "በአማራጮች፣ በአውታረ መረብ ትር ውስጥ ያብሩት"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "በአውታረ መረብ መሣሪያዎች (ቀኝ-ጠቅ) ወይም በአማራጮች፣ በአውታረ መረብ ትር ውስጥ ያብሩት"

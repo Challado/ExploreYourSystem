@@ -10756,9 +10756,6 @@ msgstr "Responses of the network and the router"
 msgid "não medidas"
 msgstr "not measured"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "turn it on in Network tools (right-click) or in Options, General tab"
-
 msgid "Respostas da rede"
 msgstr "Network responses"
 
@@ -17764,9 +17761,6 @@ msgstr "Blocks"
 msgid "Só este computador chega"
 msgstr "Only this computer reaches it"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Measure the delay of each TCP connection"
-
 msgid "Passando para a placa"
 msgstr "Moving to the card"
 
@@ -17805,9 +17799,6 @@ msgstr "Delay"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "While the Connections page is open, turns on a counter that Windows keeps in each one. Sends nothing over the network."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} to {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "How it is removed"
 
 msgid "Desligar para poupar energia"
 msgstr "Turn off to save power"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Measure the latency and performance of each TCP connection"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Turns on, while the Connections page is open, the counters Windows keeps for each one: the latency, what holds back sending, and the bandwidth. Sends nothing over the network."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Find out who owns each Internet address"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Shows the company and country of each destination in Connections. It asks a public table, which gets to know which networks this computer talks to."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "To know who owns an address, the program asks a free public table, the one kept by Team Cymru, through your usual DNS server. It gets to know which networks this computer talks to, and only the beginning of each address, never the whole one. Addresses of your own network are not asked about, and it only happens while the Connections page is open."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "The country is the one where the network is registered, which may not be the one where the server is."
+
+msgid "Portas presas, sem conexão"
+msgstr "Held ports, without a connection"
+
+msgid "Barradas pelo firewall"
+msgstr "Blocked by the firewall"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Ports reserved by Windows"
+
+msgid "Barrada"
+msgstr "Blocked"
+
+msgid "Separada"
+msgstr "Reserved"
+
+msgid "Portas {0} a {1}"
+msgstr "Ports {0} to {1}"
+
+msgid "Alcance"
+msgstr "Reach"
+
+msgid "Alcance:"
+msgstr "Reach:"
+
+msgid "Dono do endereço"
+msgstr "Address owner"
+
+msgid "Dono do endereço:"
+msgstr "Address owner:"
+
+msgid "País do registro"
+msgstr "Country of registration"
+
+msgid "País:"
+msgstr "Country:"
+
+msgid "Rede do endereço"
+msgstr "Address network"
+
+msgid "Endereço físico"
+msgstr "Physical address"
+
+msgid "Programa do outro lado"
+msgstr "Program on the other end"
+
+msgid "Serviço RPC"
+msgstr "RPC service"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Who answers through Windows HTTP"
+
+msgid "Endereços HTTP registrados"
+msgstr "Registered HTTP addresses"
+
+msgid "O que segura o envio"
+msgstr "What holds back sending"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "The program itself, {0} % of the time"
+
+msgid "A rede, {0} % do tempo"
+msgstr "The network, {0} % of the time"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "The receiver, {0} % of the time"
+
+msgid "Banda estimada para enviar"
+msgstr "Estimated send bandwidth"
+
+msgid "Banda estimada para receber"
+msgstr "Estimated receive bandwidth"
+
+msgid "Bytes repetidos"
+msgstr "Resent bytes"
+
+msgid "Esperas esgotadas"
+msgstr "Timeouts"
+
+msgid "Espera antes de repetir"
+msgstr "Wait before resending"
+
+msgid "Variação da demora"
+msgstr "Latency variation"
+
+msgid "Janela de envio"
+msgstr "Send window"
+
+msgid "Maior pacote"
+msgstr "Largest packet"
+
+msgid "Centro de dados"
+msgstr "Data center"
+
+msgid "Compatível"
+msgstr "Compatibility"
+
+msgid "Internet, ajustada"
+msgstr "Internet, custom"
+
+msgid "Centro de dados, ajustada"
+msgstr "Data center, custom"
+
+msgid "Destinos diferentes"
+msgstr "Different destinations"
+
+msgid "Regra do firewall"
+msgstr "Firewall rule"
+
+msgid "Vezes"
+msgstr "Times"
+
+msgid "Última vez"
+msgstr "Last time"
+
+msgid "Observações"
+msgstr "Notes"
+
+msgid "Só este computador"
+msgstr "This computer only"
+
+msgid "Todas as placas"
+msgstr "All adapters"
+
+msgid "Uma placa só"
+msgstr "One adapter only"
+
+msgid "Rede local"
+msgstr "Local network"
+
+msgid "Grupo (multidifusão)"
+msgstr "Group (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Provider's network"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port given by Windows, not chosen by the program"
+
+msgid "Nenhum programa esperava"
+msgstr "No program was listening"
+
+msgid "a primeira em {0}"
+msgstr "the first one at {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "reserved by an administrator; only whoever reserved it can open it"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "reserved by a Windows service (usually the virtual machine one); no other program can open it"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "this Windows is not logging what the firewall blocks"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "the Windows firewall did not answer"
+
+msgid "serviço que não diz o nome"
+msgstr "service that does not give its name"
+
+msgid "Placa de rede"
+msgstr "Network adapter"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "turn it on in Options, Network tab"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "turn it on in Network tools (right-click) or in Options, Network tab"

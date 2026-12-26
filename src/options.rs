@@ -1,12 +1,12 @@
 //! Caixa de Opções, em abas, uma por assunto: "Geral" (idioma, janela,
-//! velocidade, desenho pela GPU, unidades e medidas), "Início" (iniciar com o
+//! velocidade, desenho pela GPU, escolhas permanentes), "Início" (iniciar com o
 //! Windows, executar como administrador), "Abas" (navegação e abas visíveis),
 //! "Bandeja" (os ícones: estilo, escala e dispositivo de cada um), "Popup"
 //! (linhas, sensores, processos, modo, lado e endereço), "Aparência" (tudo o que
 //! é cor e opacidade: ícones, popup e destaques das listas, com o fundo, a borda
 //! e o contraste dos ícones), "Histórico" (o que registrar, quantos eventos
-//! guardar, gravar em arquivo) e "Sensores" (avisos, de onde se lê e gravação
-//! das leituras).
+//! guardar, gravar em arquivo), "Sensores" (avisos, de onde se lê e gravação
+//! das leituras) e "Rede" (unidade, medidas e o que se pergunta à rede).
 
 use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
@@ -76,6 +76,7 @@ const ID_GPU_VENDOR: usize = 124;
 const ID_NET_UNIT: usize = 125;
 const ID_NET_REPLIES: usize = 324;
 const ID_NET_DELAY: usize = 326;
+const ID_NET_OWNERS: usize = 346;
 const ID_ALERT_FAILURE: usize = 126;
 const ID_ALERT_DISK: usize = 127;
 const ID_ALERT_GPU: usize = 128;
@@ -150,9 +151,11 @@ const ID_OUTSIDE_TRAY: usize = 341;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
-const PAGES: [&str; 8] = ["Geral", "Início", "Abas", "Bandeja", "Popup", "Aparência", "Histórico", "Sensores"];
+const PAGES: [&str; 9] = ["Geral", "Início", "Abas", "Bandeja", "Popup", "Aparência", "Histórico", "Sensores", "Rede"];
 /// A aba "Abas": como se troca de seção, e quais aparecem na faixa de abas.
 const PAGE_TABS: usize = 2;
+/// O que é de rede: unidade, medidas e o que se pergunta.
+const PAGE_NETWORK: usize = 8;
 /// A aba "Bandeja", aberta direto pelo menu do ícone.
 pub const PAGE_TRAY: usize = 3;
 /// A aba "Popup", aberta direto pelo menu de configurações do popup.
@@ -355,26 +358,32 @@ pub fn open() {
     column_heading(0, LEFT, "Uso de GPU de cada processo", top);
     column_label(0, LEFT, "Casas depois da vírgula; o que daria zero nessas casas não aparece:", top + 22, 36);
     combo(0, ID_GPU_DECIMALS, LEFT, top + 60, &DECIMAL_CHOICES, crate::gpu::decimals() as u32);
-    // Os números que vêm do Windows: em que unidade, e com que detalhe.
+    // O que se guarda para sempre e os programas à parte.
     let x = TRAY_RIGHT;
-    column_heading(0, x, "Unidade do tráfego de rede", 84);
-    combo(0, ID_NET_UNIT, x, 106, &NET_UNITS, u32::from(crate::perf::net_bits()));
-    column_label(0, x, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", 134, 52);
-    column_heading(0, x, "Rede por processo", 202);
-    let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
-    let net_box = on(0, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, x, 224, TRAY_WIDTH, 20));
-    column_label(0, x, &format!("Agora: {}", crate::net_per_process_state()), 248, 68);
-    column_heading(0, x, "Respostas da rede", 326);
-    let replies_box = on(0, d.add(w!("BUTTON"), crate::network::REPLIES_LABEL, check | WS_GROUP.0, none, ID_NET_REPLIES, x, 348, TRAY_WIDTH, 20));
-    column_label(0, x, "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino.", 372, 66);
-    let delay_box = on(0, d.add(w!("BUTTON"), crate::connections::DELAY_LABEL, check | WS_GROUP.0, none, ID_NET_DELAY, x, 442, TRAY_WIDTH, 20));
-    column_label(0, x, "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede.", 464, 36);
-    column_heading(0, x, "Escolhas permanentes", 508);
-    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 528, 34);
-    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 564, 220, 26));
-    column_heading(0, x, "Ferramentas", 602);
-    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 624, 220, 26));
+    column_heading(0, x, "Escolhas permanentes", 84);
+    column_label(0, x, "Prioridade, afinidade e modos que um programa recebe toda vez que abre.", 104, 34);
+    on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 140, 220, 26));
+    column_heading(0, x, "Ferramentas", 188);
+    on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 210, 220, 26));
 
+    // --- Rede ------------------------------------------------------------------------
+    let x = LEFT;
+    column_heading(PAGE_NETWORK, x, "Unidade do tráfego de rede", 44);
+    combo(PAGE_NETWORK, ID_NET_UNIT, x, 66, &NET_UNITS, u32::from(crate::perf::net_bits()));
+    column_label(PAGE_NETWORK, x, "Vale para tudo o que mostra rede: página Rede, Performance, popup, ícone e dica da bandeja, colunas da lista de processos e Detalhes.", 94, 52);
+    column_heading(PAGE_NETWORK, x, "Rede por processo", 162);
+    let net_process = with_app(|app| app.option("net.perprocess", false)).unwrap_or(false);
+    let net_box = on(PAGE_NETWORK, d.add(w!("BUTTON"), "Medir o uso de rede de cada processo (precisa de administrador)", check | WS_GROUP.0, none, ID_NET_PROCESS, x, 184, TRAY_WIDTH, 20));
+    column_label(PAGE_NETWORK, x, &format!("Agora: {}", crate::net_per_process_state()), 208, 68);
+    column_heading(PAGE_NETWORK, x, "Respostas da rede", 292);
+    let replies_box = on(PAGE_NETWORK, d.add(w!("BUTTON"), crate::network::REPLIES_LABEL, check | WS_GROUP.0, none, ID_NET_REPLIES, x, 314, TRAY_WIDTH, 20));
+    column_label(PAGE_NETWORK, x, "Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet. Em Conexões, pergunta o nome de cada destino.", 338, 68);
+    let x = TRAY_RIGHT;
+    column_heading(PAGE_NETWORK, x, "Conexões", 44);
+    let delay_box = on(PAGE_NETWORK, d.add(w!("BUTTON"), crate::connections::DELAY_LABEL, check | WS_GROUP.0, none, ID_NET_DELAY, x, 66, TRAY_WIDTH, 20));
+    column_label(PAGE_NETWORK, x, "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede.", 90, 68);
+    let owners_box = on(PAGE_NETWORK, d.add(w!("BUTTON"), crate::connections::owners::LABEL, check | WS_GROUP.0, none, ID_NET_OWNERS, x, 170, TRAY_WIDTH, 20));
+    column_label(PAGE_NETWORK, x, "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala.", 194, 68);
     // --- Início ----------------------------------------------------------------------
     // As duas opções juntas: uma muda o que a outra faz, e a frase logo
     // abaixo diz o resultado das duas.
@@ -751,6 +760,7 @@ pub fn open() {
         send(services_box, BM_SETCHECK, crate::journal::services() as usize, 0);
         send(windows_box, BM_SETCHECK, crate::journal::enabled() as usize, 0);
         send(delay_box, BM_SETCHECK, crate::connections::measures_delay() as usize, 0);
+        send(owners_box, BM_SETCHECK, crate::connections::owners::on() as usize, 0);
         send(files_box, BM_SETCHECK, crate::filewatch::enabled() as usize, 0);
         send(gpu_box, BM_SETCHECK, crate::perf::gpu_wanted() as usize, 0);
         send(vendor_box, BM_SETCHECK, crate::gpu::vendor_sensors() as usize, 0);
@@ -1405,6 +1415,11 @@ fn apply_general(dialog: HWND) {
         with_app(|app| app.set_option(crate::connections::DELAY_KEY, delay));
         crate::connections::set_delay(delay);
     }
+    let owners = checked(dialog, ID_NET_OWNERS);
+    if owners != crate::connections::owners::on() {
+        with_app(|app| app.set_option(crate::connections::owners::KEY, owners));
+        crate::connections::owners::set(owners);
+    }
     let files = checked(dialog, ID_HISTORY_FILES);
     with_app(|app| app.set_option("history.files", files));
     crate::filewatch::set_enabled(files);
@@ -1626,6 +1641,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         && let Ok(risky) = crate::ui::item(hwnd, ID_RISKY)
                     {
                         unsafe { send(risky, BM_SETCHECK, 0, 0) };
+                    }
+                }
+                ID_NET_OWNERS if code == BN_CLICKED => {
+                    if checked(hwnd, ID_NET_OWNERS)
+                        && !crate::connections::owners::accept(hwnd)
+                        && let Ok(owners) = crate::ui::item(hwnd, ID_NET_OWNERS)
+                    {
+                        unsafe { send(owners, BM_SETCHECK, 0, 0) };
                     }
                 }
                 ID_DELL if code == BN_CLICKED => {

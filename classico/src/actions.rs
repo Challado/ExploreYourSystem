@@ -4,6 +4,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
+use crate::connections::owners;
 use crate::app::with;
 use crate::pages::{self, *};
 use crate::reg::Key;
@@ -52,6 +53,9 @@ const CLEAR_USAGE: usize = 60;
 const USAGE_OPTIONS: usize = 61;
 const KEPT: usize = 62;
 const OUTSIDE: usize = 63;
+/// De quem são os endereços das conexões, e o nome de cada um.
+const OWNERS: usize = 67;
+const REPLIES: usize = 68;
 /// Põe um sensor externo num dos dois lugares do ícone da fonte dele.
 const ON_ICON: usize = 64;
 /// Um ícone de sensores novo, com o da linha.
@@ -184,6 +188,10 @@ pub fn menu(main: H, at: Point) {
         }
         menu.item(OUTSIDE, crate::outsidebox::LABEL);
     }
+    if page == CONNECTIONS {
+        menu.check(OWNERS, owners::LABEL, owners::on());
+        menu.check(REPLIES, "Medir as respostas da rede e do roteador", crate::network::asks());
+    }
     if page == HISTORY {
         menu.item(CLEAR_HISTORY, "Limpar o histórico");
     }
@@ -211,6 +219,14 @@ pub fn act(main: H, action: usize) {
     if action == CLEAR_HISTORY {
         with(|app| app.sys.events.clear());
         crate::noted::clear();
+        return window::refresh(true);
+    }
+    if action == OWNERS || action == REPLIES {
+        let (key, on) = if action == OWNERS { (owners::KEY, !owners::on()) } else { (crate::network::MEASURE, !crate::network::asks()) };
+        if on && action == OWNERS && !confirm(main, &tr(owners::NOTICE)) {
+            return;
+        }
+        crate::app::change(|config| config.set(key, u32::from(on)));
         return window::refresh(true);
     }
     if action == ALL_LIMITS {

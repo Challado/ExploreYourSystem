@@ -10756,9 +10756,6 @@ msgstr "Freagraí an líonra agus an ródaire"
 msgid "não medidas"
 msgstr "gan tomhas"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "cuir ar siúl é in Uirlisí líonra (deaschliceáil) nó sna Roghanna, cluaisín Ginearálta"
-
 msgid "Respostas da rede"
 msgstr "Freagraí an líonra"
 
@@ -17764,9 +17761,6 @@ msgstr "Blocálann"
 msgid "Só este computador chega"
 msgstr "Ní shroicheann ach an ríomhaire seo é"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Tomhais moill gach ceangail TCP"
-
 msgid "Passando para a placa"
 msgstr "Ag aistriú chuig an gcárta"
 
@@ -17805,9 +17799,6 @@ msgstr "Moill"
 
 msgid "Firewall:"
 msgstr "Balla dóiteáin:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Fad is atá leathanach na gCeangal oscailte, cuireann sé áiritheoir ar siúl a choinníonn Windows i ngach ceann. Ní sheolann sé faic thar an líonra."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} go {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Conas a bhaintear é"
 
 msgid "Desligar para poupar energia"
 msgstr "Múch chun cumhacht a shábháil"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Tomhais moill agus feidhmíocht gach ceangail TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Fad is atá leathanach na gCeangal oscailte, cuireann sé ar siúl na háiritheoirí a choinníonn Windows i ngach ceann: an mhoill, an rud a choisceann an seoladh agus an bandaleithead. Ní sheolann sé faic thar an líonra."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Faigh amach cé leis gach seoladh Idirlín"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Taispeánann sé cuideachta agus tír gach cinn scríbe i leathanach na gCeangal. Fiafraíonn sé de thábla poiblí, a fhaigheann amach cé na líonraí a mbíonn an ríomhaire seo ag caint leo."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Chun a fháil amach cé leis seoladh, fiafraíonn an clár, tríd an ngnáthfhreastalaí DNS, de thábla poiblí saor in aisce: tábla Team Cymru. Faigheann siad amach cé na líonraí a mbíonn an ríomhaire seo ag caint leo, agus tús gach seolta amháin, ní hé an seoladh iomlán riamh. Ní fhiafraítear faoi sheoltaí do líonra féin, agus ní tharlaíonn sé seo ach fad is atá leathanach na gCeangal oscailte."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Is í an tír an áit a bhfuil an líonra cláraithe, agus seans nach ionann í agus an tír ina bhfuil an freastalaí."
+
+msgid "Portas presas, sem conexão"
+msgstr "Poirt atá gafa, gan cheangal"
+
+msgid "Barradas pelo firewall"
+msgstr "Blocáilte ag an mballa dóiteáin"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Poirt in áirithe ag Windows"
+
+msgid "Barrada"
+msgstr "Blocáilte"
+
+msgid "Separada"
+msgstr "In áirithe"
+
+msgid "Portas {0} a {1}"
+msgstr "Poirt {0} go {1}"
+
+msgid "Alcance"
+msgstr "Raon"
+
+msgid "Alcance:"
+msgstr "Raon:"
+
+msgid "Dono do endereço"
+msgstr "Úinéir an tseolta"
+
+msgid "Dono do endereço:"
+msgstr "Úinéir an tseolta:"
+
+msgid "País do registro"
+msgstr "Tír an chláraithe"
+
+msgid "País:"
+msgstr "Tír:"
+
+msgid "Rede do endereço"
+msgstr "Líonra an tseolta"
+
+msgid "Endereço físico"
+msgstr "Seoladh fisiceach"
+
+msgid "Programa do outro lado"
+msgstr "Clár ar an taobh eile"
+
+msgid "Serviço RPC"
+msgstr "Seirbhís RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Cé a fhreagraíonn trí HTTP Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Seoltaí HTTP cláraithe"
+
+msgid "O que segura o envio"
+msgstr "Cad a choisceann an seoladh"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "An clár féin, {0} % den am"
+
+msgid "A rede, {0} % do tempo"
+msgstr "An líonra, {0} % den am"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "An faighteoir, {0} % den am"
+
+msgid "Banda estimada para enviar"
+msgstr "Bandaleithead measta seolta"
+
+msgid "Banda estimada para receber"
+msgstr "Bandaleithead measta glactha"
+
+msgid "Bytes repetidos"
+msgstr "Bearta athsheolta"
+
+msgid "Esperas esgotadas"
+msgstr "Teorainneacha ama caite"
+
+msgid "Espera antes de repetir"
+msgstr "Feitheamh roimh athsheoladh"
+
+msgid "Variação da demora"
+msgstr "Athrú sa mhoill"
+
+msgid "Janela de envio"
+msgstr "Fuinneog seolta"
+
+msgid "Maior pacote"
+msgstr "An paicéad is mó"
+
+msgid "Centro de dados"
+msgstr "Lárionad sonraí"
+
+msgid "Compatível"
+msgstr "Comhoiriúnacht"
+
+msgid "Internet, ajustada"
+msgstr "Idirlíon, saincheaptha"
+
+msgid "Centro de dados, ajustada"
+msgstr "Lárionad sonraí, saincheaptha"
+
+msgid "Destinos diferentes"
+msgstr "Cinn scríbe éagsúla"
+
+msgid "Regra do firewall"
+msgstr "Riail balla dóiteáin"
+
+msgid "Vezes"
+msgstr "Líon uaireanta"
+
+msgid "Última vez"
+msgstr "An uair dheireanach"
+
+msgid "Observações"
+msgstr "Nótaí"
+
+msgid "Só este computador"
+msgstr "An ríomhaire seo amháin"
+
+msgid "Todas as placas"
+msgstr "Gach cuibheoir"
+
+msgid "Uma placa só"
+msgstr "Cuibheoir amháin"
+
+msgid "Rede local"
+msgstr "Líonra logánta"
+
+msgid "Grupo (multidifusão)"
+msgstr "Grúpa (ilchraoladh)"
+
+msgid "Internet"
+msgstr "Idirlíon"
+
+msgid "Rede do provedor"
+msgstr "Líonra an tsoláthraí"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port a thug Windows, níorbh é an clár a roghnaigh é"
+
+msgid "Nenhum programa esperava"
+msgstr "Ní raibh aon chlár ag éisteacht"
+
+msgid "a primeira em {0}"
+msgstr "an chéad cheann: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "curtha in áirithe ag riarthóir; ní féidir ach leis an té a chuir in áirithe iad iad a oscailt"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "curtha in áirithe ag seirbhís de chuid Windows (seirbhís na meaisíní fíorúla de ghnáth); ní féidir le haon chlár eile iad a oscailt"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "níl an Windows seo ag logáil a mblocálann an balla dóiteáin"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "níor fhreagair balla dóiteáin Windows"
+
+msgid "serviço que não diz o nome"
+msgstr "seirbhís nach dtugann a hainm"
+
+msgid "Placa de rede"
+msgstr "Cuibheoir líonra"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "cuir ar siúl é sna Roghanna, cluaisín Líonra"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "cuir ar siúl é in Uirlisí líonra (deaschliceáil) nó sna Roghanna, cluaisín Líonra"

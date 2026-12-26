@@ -10756,9 +10756,6 @@ msgstr "د شبکې او روټر ځوابونه"
 msgid "não medidas"
 msgstr "نه دي اندازه شوي"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "د شبکې په وسایلو کې (ښی کلیک) یا په غوراوو کې، د عمومي ټب کې یې چالان کړئ"
-
 msgid "Respostas da rede"
 msgstr "د شبکې ځوابونه"
 
@@ -17764,9 +17761,6 @@ msgstr "بندوي"
 msgid "Só este computador chega"
 msgstr "یوازې دا کمپیوټر ورته رسېږي"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "د هرې TCP اړیکې ځنډ اندازه کول"
-
 msgid "Passando para a placa"
 msgstr "کارت ته لېږدېږي"
 
@@ -17805,9 +17799,6 @@ msgstr "ځنډ"
 
 msgid "Firewall:"
 msgstr "فایروال:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "تر هغه چې د «اړیکې» پاڼه پرانیستې وي، هغه شمېرونکی چالانوي چې Windows یې په هره اړیکه کې ساتي. په شبکه هیڅ نه لېږي."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz (له {1} تر {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "څنګه لرې کېږي"
 
 msgid "Desligar para poupar energia"
 msgstr "د برېښنا سپمولو لپاره بندول"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "د هرې TCP اړیکې ځنډ او کړنه اندازه کول"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "تر هغه چې د «اړیکې» پاڼه پرانیستې وي، هغه شمېرونکي چالانوي چې Windows یې د هرې اړیکې لپاره ساتي: ځنډ، هغه څه چې لېږل ورو کوي او د بانډ سور. په شبکه هیڅ نه لېږي."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "د هرې انټرنېټي پتې د څښتن موندل"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "په «اړیکې» کې د هرې موخې شرکت او هېواد ښيي. له یوه عامه جدول څخه پوښتنه کوي، چې پوهېږي دا کمپیوټر له کومو شبکو سره اړیکه نیسي."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "د دې لپاره چې د پتې څښتن معلوم شي، پروګرام ستاسو د معمول DNS سرور له لارې له یوه وړیا عامه جدول څخه پوښتنه کوي: د Team Cymru له جدول څخه. هغه پوهېږي چې دا کمپیوټر له کومو شبکو سره اړیکه نیسي، خو د هرې پتې یوازې پیل ویني، هیڅکله بشپړه پته نه. ستاسو د کورنۍ شبکې د پتو پوښتنه نه کېږي، او دا هر څه یوازې هغه وخت کېږي چې د «اړیکې» پاڼه پرانیستې وي."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "هېواد هغه دی چې شبکه پکې ثبت شوې ده؛ کېدای شي سرور په بل هېواد کې وي."
+
+msgid "Portas presas, sem conexão"
+msgstr "نیول شوي پورټونه، پرته له اړیکې"
+
+msgid "Barradas pelo firewall"
+msgstr "د فایروال له خوا بند شوي"
+
+msgid "Portas separadas pelo Windows"
+msgstr "د Windows له خوا ځانګړي شوي پورټونه"
+
+msgid "Barrada"
+msgstr "بند شوی"
+
+msgid "Separada"
+msgstr "ځانګړی شوی"
+
+msgid "Portas {0} a {1}"
+msgstr "پورټونه له {0} تر {1}"
+
+msgid "Alcance"
+msgstr "لاسرسی"
+
+msgid "Alcance:"
+msgstr "لاسرسی:"
+
+msgid "Dono do endereço"
+msgstr "د پتې څښتن"
+
+msgid "Dono do endereço:"
+msgstr "د پتې څښتن:"
+
+msgid "País do registro"
+msgstr "د ثبت هېواد"
+
+msgid "País:"
+msgstr "هېواد:"
+
+msgid "Rede do endereço"
+msgstr "د پتې شبکه"
+
+msgid "Endereço físico"
+msgstr "فزیکي پته"
+
+msgid "Programa do outro lado"
+msgstr "د بلې خوا پروګرام"
+
+msgid "Serviço RPC"
+msgstr "د RPC خدمت"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "څوک د Windows د HTTP له لارې ځواب ورکوي"
+
+msgid "Endereços HTTP registrados"
+msgstr "ثبت شوې HTTP پتې"
+
+msgid "O que segura o envio"
+msgstr "څه شی لېږل ورو کوي"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "پخپله پروګرام، د وخت {0} %"
+
+msgid "A rede, {0} % do tempo"
+msgstr "شبکه، د وخت {0} %"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "ترلاسه کوونکی، د وخت {0} %"
+
+msgid "Banda estimada para enviar"
+msgstr "د لېږلو اټکلي بانډ سور"
+
+msgid "Banda estimada para receber"
+msgstr "د ترلاسه کولو اټکلي بانډ سور"
+
+msgid "Bytes repetidos"
+msgstr "بیا لېږل شوي بایټونه"
+
+msgid "Esperas esgotadas"
+msgstr "د انتظار پای ته رسېدنې"
+
+msgid "Espera antes de repetir"
+msgstr "له بیا لېږلو مخکې انتظار"
+
+msgid "Variação da demora"
+msgstr "د ځنډ بدلون"
+
+msgid "Janela de envio"
+msgstr "د لېږلو کړکۍ"
+
+msgid "Maior pacote"
+msgstr "تر ټولو لویه کڅوړه"
+
+msgid "Centro de dados"
+msgstr "د معلوماتو مرکز"
+
+msgid "Compatível"
+msgstr "مطابقت"
+
+msgid "Internet, ajustada"
+msgstr "انټرنېټ، دودیز"
+
+msgid "Centro de dados, ajustada"
+msgstr "د معلوماتو مرکز، دودیز"
+
+msgid "Destinos diferentes"
+msgstr "بېلابېلې موخې"
+
+msgid "Regra do firewall"
+msgstr "د فایروال قاعده"
+
+msgid "Vezes"
+msgstr "ځلې"
+
+msgid "Última vez"
+msgstr "وروستی ځل"
+
+msgid "Observações"
+msgstr "یادښتونه"
+
+msgid "Só este computador"
+msgstr "یوازې دا کمپیوټر"
+
+msgid "Todas as placas"
+msgstr "ټول شبکه اډاپټرونه"
+
+msgid "Uma placa só"
+msgstr "یوازې یو اډاپټر"
+
+msgid "Rede local"
+msgstr "ځايي شبکه"
+
+msgid "Grupo (multidifusão)"
+msgstr "ډله (ملټي کاسټ)"
+
+msgid "Internet"
+msgstr "انټرنېټ"
+
+msgid "Rede do provedor"
+msgstr "د انټرنېټ د برابروونکي شبکه"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "پورټ Windows ورکړی، پروګرام نه دی ټاکلی"
+
+msgid "Nenhum programa esperava"
+msgstr "هیڅ پروګرام غوږ نه و نیولی"
+
+msgid "a primeira em {0}"
+msgstr "لومړی یې په {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "د یوه مدیر له خوا ځانګړی شوی؛ یوازې هغه څوک یې پرانیستلای شي چې ځانګړی کړی یې دی"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "د Windows د یوه خدمت له خوا ځانګړی شوی (معمولاً د مجازي ماشینونو خدمت)؛ بل هیڅ پروګرام یې نه شي پرانیستلای"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "دا Windows هغه څه نه ثبتوي چې فایروال یې بندوي"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "د Windows فایروال ځواب ورنه کړ"
+
+msgid "serviço que não diz o nome"
+msgstr "هغه خدمت چې خپل نوم نه وايي"
+
+msgid "Placa de rede"
+msgstr "د شبکې اډاپټر"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "په غوراوو کې، د شبکه ټب کې چالانېږي"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "د شبکې په وسایلو کې (ښی کلیک) یا په غوراوو کې، د شبکه ټب کې یې چالان کړئ"

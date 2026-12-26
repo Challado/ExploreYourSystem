@@ -74,6 +74,34 @@ unsafe fn given(at: usize) -> String {
     }
 }
 
+// --- Firewall do Windows XP ---------------------------------------------------------------
+
+/// O gerente do firewall, do SP2 do XP em diante.
+pub struct Firewall(Object);
+
+impl Firewall {
+    pub fn open(library: &Library) -> Option<Self> {
+        let class = id(0x304C_E942, 0x6E39, 0x40D8, [0x94, 0x3A, 0xB9, 0x13, 0xC4, 0x0C, 0x9C, 0xD4]);
+        let face = id(0xF789_8AF5, 0xCAC4, 0x4632, [0xA2, 0xEC, 0xDA, 0x06, 0xE5, 0x11, 0x1A, 0xF2]);
+        library.make(&class, &face).map(Self)
+    }
+
+    /// Se quem chegasse a uma porta deste programa entraria, e se só alguns.
+    pub fn passes(&self, program: &str, v6: bool, port: u16, tcp: bool) -> Option<(bool, bool)> {
+        let manager = &self.0;
+        // Duas VARIANT: o tipo nos dois primeiros bytes, o valor no oitavo.
+        let (mut allowed, mut restricted) = ([0u32; 4], [0u32; 4]);
+        unsafe {
+            let (path, any) = (SysAllocString(utf16(program).as_ptr()), SysAllocString([0u16].as_ptr()));
+            let good = call!(manager, 10, path, u32::from(v6), port, any, if tcp { 6u32 } else { 17 }, allowed.as_mut_ptr(), restricted.as_mut_ptr()) >= 0;
+            SysFreeString(path);
+            SysFreeString(any);
+            // 11: um sim ou não.
+            (good && allowed[0] & 0xFFFF == 11).then(|| (allowed[2] & 0xFFFF != 0, restricted[2] & 0xFFFF != 0))
+        }
+    }
+}
+
 // --- Agendador de Tarefas ----------------------------------------------------------------
 
 const TASKS: [u8; 8] = [0xB1, 0x1F, 0, 0xAA, 0, 0x53, 5, 3];

@@ -10756,9 +10756,6 @@ msgstr "Ҷавобҳои шабака ва роутер"
 msgid "não medidas"
 msgstr "чен нашудаанд"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "дар Асбобҳои шабака (клики рост) ё дар Танзимот, ҷадвалбарги Умумӣ фаъол кунед"
-
 msgid "Respostas da rede"
 msgstr "Ҷавобҳои шабака"
 
@@ -17764,9 +17761,6 @@ msgstr "Манъ мекунад"
 msgid "Só este computador chega"
 msgstr "Танҳо ин компютер мерасад"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Чен кардани таъхири ҳар пайвастшавии TCP"
-
 msgid "Passando para a placa"
 msgstr "Ба корт мегузарад"
 
@@ -17805,9 +17799,6 @@ msgstr "Таъхир"
 
 msgid "Firewall:"
 msgstr "Брандмауэр:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Ҳангоме ки саҳифаи «Пайвастшавиҳо» кушода аст, ҳисобкунакеро, ки Windows дар ҳар яке нигоҳ медорад, фаъол мекунад. Ба шабака чизе намефиристад."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} МГс (аз {1} то {2} МГс)"
@@ -22314,3 +22305,192 @@ msgstr "Тарзи ҷудо кардан"
 
 msgid "Desligar para poupar energia"
 msgstr "Хомӯш кардан барои сарфаи энергия"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Чен кардани таъхир ва самаранокии ҳар пайвастшавии TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Ҳангоме ки саҳифаи «Пайвастшавиҳо» кушода аст, ҳисобкунакҳоеро, ки Windows дар ҳар яке нигоҳ медорад, фаъол мекунад: таъхир, он чи фиристоданро бозмедорад ва паҳнои банд. Ба шабака чизе намефиристад."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Муайян кардани соҳиби ҳар суроғаи Интернет"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Дар «Пайвастшавиҳо» ширкат ва кишвари ҳар таъинотро нишон медиҳад. Аз ҷадвали оммавӣ мепурсад, ки он мефаҳмад ин компютер бо кадом шабакаҳо робита дорад."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Барои донистани соҳиби суроға барнома тавассути сервери DNS-и ҳаррӯза аз ҷадвали оммавӣ ва ройгони Team Cymru мепурсад. Он мефаҳмад, ки ин компютер бо кадом шабакаҳо робита дорад, вале танҳо оғози ҳар суроғаро мебинад, ҳеҷ гоҳ тамоми онро не. Суроғаҳои шабакаи худатон пурсида намешаванд ва ҳамаи ин танҳо ҳангоми кушода будани саҳифаи «Пайвастшавиҳо» рӯй медиҳад."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Кишвари нишондодашуда ҷои бақайдгирии шабака аст; сервер метавонад дар кишвари дигар бошад."
+
+msgid "Portas presas, sem conexão"
+msgstr "Портҳои банд, бе пайвастшавӣ"
+
+msgid "Barradas pelo firewall"
+msgstr "Манъшуда аз ҷониби девори оташ"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Портҳои захиракардаи Windows"
+
+msgid "Barrada"
+msgstr "Манъ шуд"
+
+msgid "Separada"
+msgstr "Захирашуда"
+
+msgid "Portas {0} a {1}"
+msgstr "Портҳои {0} то {1}"
+
+msgid "Alcance"
+msgstr "Фарогирӣ"
+
+msgid "Alcance:"
+msgstr "Фарогирӣ:"
+
+msgid "Dono do endereço"
+msgstr "Соҳиби суроға"
+
+msgid "Dono do endereço:"
+msgstr "Соҳиби суроға:"
+
+msgid "País do registro"
+msgstr "Кишвари бақайдгирӣ"
+
+msgid "País:"
+msgstr "Кишвар:"
+
+msgid "Rede do endereço"
+msgstr "Шабакаи суроға"
+
+msgid "Endereço físico"
+msgstr "Суроғаи физикӣ"
+
+msgid "Programa do outro lado"
+msgstr "Барнома дар тарафи дигар"
+
+msgid "Serviço RPC"
+msgstr "Хидмати RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Ҷавобдиҳанда тавассути HTTP-и Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Суроғаҳои HTTP-и бақайдгирифташуда"
+
+msgid "O que segura o envio"
+msgstr "Он чи фиристоданро бозмедорад"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Худи барнома, {0} % вақт"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Шабака, {0} % вақт"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Қабулкунанда, {0} % вақт"
+
+msgid "Banda estimada para enviar"
+msgstr "Паҳнои банди тахминии фиристодан"
+
+msgid "Banda estimada para receber"
+msgstr "Паҳнои банди тахминии қабул"
+
+msgid "Bytes repetidos"
+msgstr "Байтҳои такроран фиристодашуда"
+
+msgid "Esperas esgotadas"
+msgstr "Интизориҳои беҷавоб"
+
+msgid "Espera antes de repetir"
+msgstr "Интизорӣ пеш аз такрор"
+
+msgid "Variação da demora"
+msgstr "Тағйирёбии таъхир"
+
+msgid "Janela de envio"
+msgstr "Равзанаи фиристодан"
+
+msgid "Maior pacote"
+msgstr "Бастаи калонтарин"
+
+msgid "Centro de dados"
+msgstr "Маркази додаҳо"
+
+msgid "Compatível"
+msgstr "Мутобиқат"
+
+msgid "Internet, ajustada"
+msgstr "Интернет, фармоишӣ"
+
+msgid "Centro de dados, ajustada"
+msgstr "Маркази додаҳо, фармоишӣ"
+
+msgid "Destinos diferentes"
+msgstr "Таъинотҳои гуногун"
+
+msgid "Regra do firewall"
+msgstr "Қоидаи девори оташ"
+
+msgid "Vezes"
+msgstr "Шумораи дафъаҳо"
+
+msgid "Última vez"
+msgstr "Бори охир"
+
+msgid "Observações"
+msgstr "Эзоҳҳо"
+
+msgid "Só este computador"
+msgstr "Танҳо ин компютер"
+
+msgid "Todas as placas"
+msgstr "Ҳамаи кортҳои шабака"
+
+msgid "Uma placa só"
+msgstr "Танҳо як корти шабака"
+
+msgid "Rede local"
+msgstr "Шабакаи маҳаллӣ"
+
+msgid "Grupo (multidifusão)"
+msgstr "Гурӯҳ (мултикаст)"
+
+msgid "Internet"
+msgstr "Интернет"
+
+msgid "Rede do provedor"
+msgstr "Шабакаи провайдер"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "портро Windows додааст, барнома онро интихоб накардааст"
+
+msgid "Nenhum programa esperava"
+msgstr "Ҳеҷ барномае гӯш намекард"
+
+msgid "a primeira em {0}"
+msgstr "аввалинаш: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "аз ҷониби администратор захира шудааст; танҳо захиракунанда метавонад онро кушояд"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "аз ҷониби хидмати Windows захира шудааст (одатан хидмати мошинҳои виртуалӣ); ҳеҷ барномаи дигар онро кушода наметавонад"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "ин Windows он чиро, ки девори оташ манъ мекунад, сабт намекунад"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "девори оташи Windows ҷавоб надод"
+
+msgid "serviço que não diz o nome"
+msgstr "хидмате, ки номашро намегӯяд"
+
+msgid "Placa de rede"
+msgstr "Адаптери шабака"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "дар Танзимот, ҷадвалбарги Шабака фаъол мешавад"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "дар Асбобҳои шабака (клики рост) ё дар Танзимот, ҷадвалбарги Шабака фаъол кунед"

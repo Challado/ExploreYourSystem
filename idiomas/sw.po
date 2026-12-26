@@ -10756,9 +10756,6 @@ msgstr "Majibu ya mtandao na ya ruta"
 msgid "não medidas"
 msgstr "hayajapimwa"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "iwashe katika Zana za mtandao (bofya kulia) au katika Chaguo, kichupo cha Jumla"
-
 msgid "Respostas da rede"
 msgstr "Majibu ya mtandao"
 
@@ -17764,9 +17761,6 @@ msgstr "Inazuia"
 msgid "Só este computador chega"
 msgstr "Kompyuta hii tu ndiyo inayofikia"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Pima ucheleweshaji wa kila muunganisho wa TCP"
-
 msgid "Passando para a placa"
 msgstr "Inahamia kwenye kadi"
 
@@ -17805,9 +17799,6 @@ msgstr "Ucheleweshaji"
 
 msgid "Firewall:"
 msgstr "Ngome:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Huwasha, ukurasa wa Miunganisho ukiwa umefunguliwa, kihesabu ambacho Windows huhifadhi katika kila mmoja. Hakitumi chochote mtandaoni."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} hadi {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Jinsi ya kukiondoa"
 
 msgid "Desligar para poupar energia"
 msgstr "Zima ili kuokoa nishati"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Pima ucheleweshaji na utendaji wa kila muunganisho wa TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Huwasha, ukurasa wa Miunganisho ukiwa umefunguliwa, vihesabu ambavyo Windows huhifadhi kwa kila mmoja: ucheleweshaji, kinachozuia utumaji na kipimo data. Havitumi chochote mtandaoni."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Tambua mmiliki wa kila anwani ya Intaneti"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Huonyesha kampuni na nchi ya kila lengwa katika Miunganisho. Huuliza jedwali la umma, ambalo hupata kujua kompyuta hii inawasiliana na mitandao ipi."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Ili kujua mmiliki wa anwani, programu huuliza jedwali la umma lisilolipishwa, la Team Cymru, kupitia seva yako ya kawaida ya DNS. Jedwali hilo hupata kujua kompyuta hii inawasiliana na mitandao ipi, na mwanzo tu wa kila anwani, kamwe si anwani nzima. Anwani za mtandao wako mwenyewe haziulizwi, na haya yote hufanyika tu ukurasa wa Miunganisho ukiwa umefunguliwa."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Nchi ni ile ambako mtandao umesajiliwa, na huenda isiwe ile iliyo na seva."
+
+msgid "Portas presas, sem conexão"
+msgstr "Milango iliyoshikiliwa, bila muunganisho"
+
+msgid "Barradas pelo firewall"
+msgstr "Iliyozuiwa na ngomemtandao"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Milango iliyotengwa na Windows"
+
+msgid "Barrada"
+msgstr "Imezuiwa"
+
+msgid "Separada"
+msgstr "Imetengwa"
+
+msgid "Portas {0} a {1}"
+msgstr "Milango {0} hadi {1}"
+
+msgid "Alcance"
+msgstr "Ufikiaji"
+
+msgid "Alcance:"
+msgstr "Ufikiaji:"
+
+msgid "Dono do endereço"
+msgstr "Mmiliki wa anwani"
+
+msgid "Dono do endereço:"
+msgstr "Mmiliki wa anwani:"
+
+msgid "País do registro"
+msgstr "Nchi ya usajili"
+
+msgid "País:"
+msgstr "Nchi:"
+
+msgid "Rede do endereço"
+msgstr "Mtandao wa anwani"
+
+msgid "Endereço físico"
+msgstr "Anwani halisi"
+
+msgid "Programa do outro lado"
+msgstr "Programu ya upande wa pili"
+
+msgid "Serviço RPC"
+msgstr "Huduma ya RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Anayejibu kupitia HTTP ya Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Anwani za HTTP zilizosajiliwa"
+
+msgid "O que segura o envio"
+msgstr "Kinachozuia utumaji"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Programu yenyewe, {0} % ya muda"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Mtandao, {0} % ya muda"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Mpokeaji, {0} % ya muda"
+
+msgid "Banda estimada para enviar"
+msgstr "Makadirio ya kipimo data cha kutuma"
+
+msgid "Banda estimada para receber"
+msgstr "Makadirio ya kipimo data cha kupokea"
+
+msgid "Bytes repetidos"
+msgstr "Baiti zilizotumwa tena"
+
+msgid "Esperas esgotadas"
+msgstr "Muda wa kusubiri ulioisha"
+
+msgid "Espera antes de repetir"
+msgstr "Kusubiri kabla ya kutuma tena"
+
+msgid "Variação da demora"
+msgstr "Mabadiliko ya ucheleweshaji"
+
+msgid "Janela de envio"
+msgstr "Dirisha la kutuma"
+
+msgid "Maior pacote"
+msgstr "Pakiti kubwa zaidi"
+
+msgid "Centro de dados"
+msgstr "Kituo cha data"
+
+msgid "Compatível"
+msgstr "Upatanifu"
+
+msgid "Internet, ajustada"
+msgstr "Intaneti, maalum"
+
+msgid "Centro de dados, ajustada"
+msgstr "Kituo cha data, maalum"
+
+msgid "Destinos diferentes"
+msgstr "Malengwa tofauti"
+
+msgid "Regra do firewall"
+msgstr "Kanuni ya ngomemtandao"
+
+msgid "Vezes"
+msgstr "Mara ngapi"
+
+msgid "Última vez"
+msgstr "Mara ya mwisho"
+
+msgid "Observações"
+msgstr "Maelezo"
+
+msgid "Só este computador"
+msgstr "Kompyuta hii tu"
+
+msgid "Todas as placas"
+msgstr "Adapta zote za mtandao"
+
+msgid "Uma placa só"
+msgstr "Adapta moja tu"
+
+msgid "Rede local"
+msgstr "Mtandao wa ndani"
+
+msgid "Grupo (multidifusão)"
+msgstr "Kikundi (multicast)"
+
+msgid "Internet"
+msgstr "Intaneti"
+
+msgid "Rede do provedor"
+msgstr "Mtandao wa mtoa huduma"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "mlango umetolewa na Windows, haukuchaguliwa na programu"
+
+msgid "Nenhum programa esperava"
+msgstr "Hakuna programu iliyokuwa ikisikiliza"
+
+msgid "a primeira em {0}"
+msgstr "ya kwanza {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "imetengwa na msimamizi; aliyeitenga pekee ndiye anayeweza kuifungua"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "imetengwa na huduma ya Windows (kwa kawaida ile ya mashine pepe); hakuna programu nyingine inayoweza kuifungua"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "Windows hii hairekodi kile ambacho ngomemtandao inazuia"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "ngomemtandao ya Windows haikujibu"
+
+msgid "serviço que não diz o nome"
+msgstr "huduma isiyotaja jina lake"
+
+msgid "Placa de rede"
+msgstr "Adapta ya mtandao"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "iwashe katika Chaguo, kichupo cha Mtandao"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "iwashe katika Zana za mtandao (bofya kulia) au katika Chaguo, kichupo cha Mtandao"

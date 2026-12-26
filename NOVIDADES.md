@@ -3,6 +3,32 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.14.0
+
+**Novo**
+- Conexões ganhou 25 colunas e se divide por assunto: conexões abertas, portas em escuta, portas presas sem conexão (do Windows 8
+  em diante), tentativas barradas pelo firewall e portas separadas pelo Windows. As colunas:
+  - com quem se fala: o alcance (este computador, rede local, Internet), o programa do outro lado quando ele está neste
+    computador e o endereço físico de quem está na rede
+  - de quem é cada endereço da Internet: a empresa, o país do registro e a rede. Vem desligado, porque pergunta a uma tabela
+    pública, e avisa antes de ligar, no menu da lista ou em Opções
+  - quem está por trás de uma porta do Windows: o serviço RPC, o programa que atende pelo HTTP do Windows e os endereços que ele
+    registrou
+  - por que uma conexão está lenta: o que segura o envio (o próprio programa, a rede ou quem recebe), a banda estimada, os bytes
+    repetidos, as esperas esgotadas, a variação da demora, a janela e o maior pacote. É a mesma opção que já media a demora
+  - ajustes do TCP, descrição do programa, para quantos destinos diferentes ele fala e observações
+- O que o firewall barrou: o programa, a porta, de onde vinha, a regra, quantas vezes e quando foi a última
+- Portas que nenhum programa consegue abrir, porque um serviço ou um administrador as separou: é o motivo mais comum de um
+  servidor não iniciar com a porta livre
+- Filtros novos em Conexões: assunto, alcance, dono do endereço e país. As opções da página estão também no menu da lista
+- Detalhes de um processo: as conexões dele mostram o alcance, o dono do endereço e o programa do outro lado
+- Opções tem a aba "Rede", com a unidade do tráfego, as medidas e o que se pergunta à rede, que antes ficavam em "Geral"
+- Windows clássicos: Conexões ganhou 14 colunas e os mesmos assuntos, com as conexões IPv6 do XP, o serviço RPC, o que o firewall do
+  XP faria com cada porta e o que ele barrou, e as portas separadas
+
+**Corrigido**
+- A coluna com a placa de rede de uma conexão saía em outros idiomas com o nome de uma placa de circuito
+
 ## 0.13.0
 
 **Novo**

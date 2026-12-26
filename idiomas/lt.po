@@ -10756,9 +10756,6 @@ msgstr "Tinklo ir maršruto parinktuvo atsakymai"
 msgid "não medidas"
 msgstr "nematuojami"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "įjunkite Tinklo įrankiuose (dešiniuoju mygtuku) arba Parinktyse, skirtuke Bendra"
-
 msgid "Respostas da rede"
 msgstr "Tinklo atsakymai"
 
@@ -17764,9 +17761,6 @@ msgstr "Blokuoja"
 msgid "Só este computador chega"
 msgstr "Pasiekia tik šis kompiuteris"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Matuoti kiekvieno TCP ryšio delsą"
-
 msgid "Passando para a placa"
 msgstr "Perkeliama į plokštę"
 
@@ -17805,9 +17799,6 @@ msgstr "Delsa"
 
 msgid "Firewall:"
 msgstr "Užkarda:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Kol atvertas puslapis „Ryšiai“, kiekviename įjungia skaitiklį, kurį tvarko „Windows“. Tinklu nieko nesiunčia."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1}–{2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Kaip atjungiamas"
 
 msgid "Desligar para poupar energia"
 msgstr "Išjungti taupant energiją"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Matuoti kiekvieno TCP ryšio delsą ir našumą"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Kol atvertas puslapis „Ryšiai“, kiekviename įjungia skaitiklius, kuriuos tvarko „Windows“: delsą, tai, kas stabdo siuntimą, ir pralaidumą. Tinklu nieko nesiunčia."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Sužinoti, kam priklauso kiekvienas interneto adresas"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Puslapyje „Ryšiai“ rodo kiekvienos paskirties įmonę ir šalį. Kreipiasi į viešą lentelę, kuri sužino, su kokiais tinklais šis kompiuteris bendrauja."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Kad sužinotų, kam priklauso adresas, programa per įprastą DNS serverį kreipiasi į nemokamą viešą lentelę, kurią tvarko „Team Cymru“. Ši sužino, su kokiais tinklais šis kompiuteris bendrauja, ir tik kiekvieno adreso pradžią, niekada ne visą adresą. Apie jūsų vietinio tinklo adresus neklausiama, ir tai vyksta tik tada, kai atvertas puslapis „Ryšiai“."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Nurodoma šalis, kurioje užregistruotas tinklas; serveris gali būti kitoje šalyje."
+
+msgid "Portas presas, sem conexão"
+msgstr "Užimti prievadai be ryšio"
+
+msgid "Barradas pelo firewall"
+msgstr "Užblokuota užkardos"
+
+msgid "Portas separadas pelo Windows"
+msgstr "„Windows“ rezervuoti prievadai"
+
+msgid "Barrada"
+msgstr "Užblokuotas"
+
+msgid "Separada"
+msgstr "Rezervuota"
+
+msgid "Portas {0} a {1}"
+msgstr "Prievadai nuo {0} iki {1}"
+
+msgid "Alcance"
+msgstr "Pasiekiamumas"
+
+msgid "Alcance:"
+msgstr "Pasiekiamumas:"
+
+msgid "Dono do endereço"
+msgstr "Adreso savininkas"
+
+msgid "Dono do endereço:"
+msgstr "Adreso savininkas:"
+
+msgid "País do registro"
+msgstr "Registracijos šalis"
+
+msgid "País:"
+msgstr "Šalis:"
+
+msgid "Rede do endereço"
+msgstr "Adreso tinklas"
+
+msgid "Endereço físico"
+msgstr "Fizinis adresas"
+
+msgid "Programa do outro lado"
+msgstr "Programa kitoje pusėje"
+
+msgid "Serviço RPC"
+msgstr "RPC tarnyba"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Kas atsako per „Windows“ HTTP"
+
+msgid "Endereços HTTP registrados"
+msgstr "Užregistruoti HTTP adresai"
+
+msgid "O que segura o envio"
+msgstr "Kas stabdo siuntimą"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Pati programa, {0} % laiko"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Tinklas, {0} % laiko"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Gavėjas, {0} % laiko"
+
+msgid "Banda estimada para enviar"
+msgstr "Numatomas siuntimo pralaidumas"
+
+msgid "Banda estimada para receber"
+msgstr "Numatomas gavimo pralaidumas"
+
+msgid "Bytes repetidos"
+msgstr "Pakartotinai išsiųsti baitai"
+
+msgid "Esperas esgotadas"
+msgstr "Baigėsi laukimo laikas"
+
+msgid "Espera antes de repetir"
+msgstr "Laukimas prieš siunčiant pakartotinai"
+
+msgid "Variação da demora"
+msgstr "Delsos svyravimas"
+
+msgid "Janela de envio"
+msgstr "Siuntimo langas"
+
+msgid "Maior pacote"
+msgstr "Didžiausias paketas"
+
+msgid "Centro de dados"
+msgstr "Duomenų centras"
+
+msgid "Compatível"
+msgstr "Suderinamumas"
+
+msgid "Internet, ajustada"
+msgstr "Internetas, pasirinktinis"
+
+msgid "Centro de dados, ajustada"
+msgstr "Duomenų centras, pasirinktinis"
+
+msgid "Destinos diferentes"
+msgstr "Skirtingos paskirtys"
+
+msgid "Regra do firewall"
+msgstr "Užkardos taisyklė"
+
+msgid "Vezes"
+msgstr "Kartai"
+
+msgid "Última vez"
+msgstr "Paskutinis kartas"
+
+msgid "Observações"
+msgstr "Pastabos"
+
+msgid "Só este computador"
+msgstr "Tik šis kompiuteris"
+
+msgid "Todas as placas"
+msgstr "Visi adapteriai"
+
+msgid "Uma placa só"
+msgstr "Tik vienas adapteris"
+
+msgid "Rede local"
+msgstr "Vietinis tinklas"
+
+msgid "Grupo (multidifusão)"
+msgstr "Grupė (daugiaadresis)"
+
+msgid "Internet"
+msgstr "Internetas"
+
+msgid "Rede do provedor"
+msgstr "Teikėjo tinklas"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "prievadą skyrė „Windows“, ne programa pasirinko"
+
+msgid "Nenhum programa esperava"
+msgstr "Jokia programa nesiklausė"
+
+msgid "a primeira em {0}"
+msgstr "pirmasis: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "rezervavo administratorius; atverti gali tik tas, kas rezervavo"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "rezervavo „Windows“ tarnyba (paprastai virtualiųjų mašinų); jokia kita programa negali jų atverti"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "ši „Windows“ neregistruoja, ką blokuoja užkarda"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "„Windows“ užkarda neatsakė"
+
+msgid "serviço que não diz o nome"
+msgstr "tarnyba, kuri nenurodo savo pavadinimo"
+
+msgid "Placa de rede"
+msgstr "Tinklo adapteris"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "įjunkite Parinktyse, skirtuke Tinklas"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "įjunkite Tinklo įrankiuose (dešiniuoju mygtuku) arba Parinktyse, skirtuke Tinklas"

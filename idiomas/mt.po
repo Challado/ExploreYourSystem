@@ -10756,9 +10756,6 @@ msgstr "Risposti tan-netwerk u tar-router"
 msgid "não medidas"
 msgstr "mhux imkejla"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "ixgħelu fl-Għodod tan-netwerk (klikk tal-lemin) jew f'Għażliet, tab Ġenerali"
-
 msgid "Respostas da rede"
 msgstr "Risposti tan-netwerk"
 
@@ -17764,9 +17761,6 @@ msgstr "Jimblokka"
 msgid "Só este computador chega"
 msgstr "Dan il-kompjuter biss jilħaq"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Kejjel id-dewmien ta' kull konnessjoni TCP"
-
 msgid "Passando para a placa"
 msgstr "Qed tgħaddi għall-kard"
 
@@ -17805,9 +17799,6 @@ msgstr "Dewmien"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Waqt li l-paġna Konnessjonijiet tkun miftuħa, jixgħel kontatur li Windows iżomm f'kull waħda. Ma jibgħat xejn min-netwerk."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} sa {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Kif jitneħħa"
 
 msgid "Desligar para poupar energia"
 msgstr "Itfi biex tiffranka l-enerġija"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Kejjel id-dewmien u l-prestazzjoni ta' kull konnessjoni TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Waqt li l-paġna Konnessjonijiet tkun miftuħa, jixgħel il-kontaturi li Windows iżomm f'kull waħda: id-dewmien, x'iżomm lura l-bgħit u l-bandwidth. Ma jibgħat xejn min-netwerk."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Sir af ta' min hu kull indirizz tal-Internet"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Juri f'Konnessjonijiet il-kumpanija u l-pajjiż ta' kull destinazzjoni. Jistaqsi lil tabella pubblika, li ssir taf ma' liema netwerks jikkomunika dan il-kompjuter."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Biex ikun jaf ta' min hu indirizz, il-programm jistaqsi, permezz tas-server DNS tas-soltu, lil tabella pubblika u bla ħlas: dik ta' Team Cymru. Din issir taf ma' liema netwerks jikkomunika dan il-kompjuter, u l-bidu biss ta' kull indirizz, qatt l-indirizz sħiħ. L-indirizzi tan-netwerk tiegħek ma jiġux mistoqsija, u dan kollu jsir biss waqt li l-paġna Konnessjonijiet tkun miftuħa."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Il-pajjiż huwa dak fejn ġie rreġistrat in-netwerk, li jista' ma jkunx dak fejn jinsab is-server."
+
+msgid "Portas presas, sem conexão"
+msgstr "Ports miżmuma, mingħajr konnessjoni"
+
+msgid "Barradas pelo firewall"
+msgstr "Imblukkati mill-firewall"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Ports riżervati minn Windows"
+
+msgid "Barrada"
+msgstr "Imblukkat"
+
+msgid "Separada"
+msgstr "Riżervata"
+
+msgid "Portas {0} a {1}"
+msgstr "Ports minn {0} sa {1}"
+
+msgid "Alcance"
+msgstr "Firxa"
+
+msgid "Alcance:"
+msgstr "Firxa:"
+
+msgid "Dono do endereço"
+msgstr "Sid l-indirizz"
+
+msgid "Dono do endereço:"
+msgstr "Sid l-indirizz:"
+
+msgid "País do registro"
+msgstr "Pajjiż tar-reġistrazzjoni"
+
+msgid "País:"
+msgstr "Pajjiż:"
+
+msgid "Rede do endereço"
+msgstr "Netwerk tal-indirizz"
+
+msgid "Endereço físico"
+msgstr "Indirizz fiżiku"
+
+msgid "Programa do outro lado"
+msgstr "Programm fin-naħa l-oħra"
+
+msgid "Serviço RPC"
+msgstr "Servizz RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Min iwieġeb permezz tal-HTTP ta' Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Indirizzi HTTP rreġistrati"
+
+msgid "O que segura o envio"
+msgstr "X'iżomm lura l-bgħit"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Il-programm innifsu, {0} % tal-ħin"
+
+msgid "A rede, {0} % do tempo"
+msgstr "In-netwerk, {0} % tal-ħin"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Ir-riċevitur, {0} % tal-ħin"
+
+msgid "Banda estimada para enviar"
+msgstr "Bandwidth stmat biex tibgħat"
+
+msgid "Banda estimada para receber"
+msgstr "Bandwidth stmat biex tirċievi"
+
+msgid "Bytes repetidos"
+msgstr "Bytes mibgħuta mill-ġdid"
+
+msgid "Esperas esgotadas"
+msgstr "Skadenzi tal-ħin"
+
+msgid "Espera antes de repetir"
+msgstr "Stennija qabel tibgħat mill-ġdid"
+
+msgid "Variação da demora"
+msgstr "Varjazzjoni tad-dewmien"
+
+msgid "Janela de envio"
+msgstr "Tieqa tal-bgħit"
+
+msgid "Maior pacote"
+msgstr "L-akbar pakkett"
+
+msgid "Centro de dados"
+msgstr "Ċentru tad-data"
+
+msgid "Compatível"
+msgstr "Kompatibbiltà"
+
+msgid "Internet, ajustada"
+msgstr "Internet, personalizzat"
+
+msgid "Centro de dados, ajustada"
+msgstr "Ċentru tad-data, personalizzat"
+
+msgid "Destinos diferentes"
+msgstr "Destinazzjonijiet differenti"
+
+msgid "Regra do firewall"
+msgstr "Regola tal-firewall"
+
+msgid "Vezes"
+msgstr "Drabi"
+
+msgid "Última vez"
+msgstr "L-aħħar darba"
+
+msgid "Observações"
+msgstr "Noti"
+
+msgid "Só este computador"
+msgstr "Dan il-kompjuter biss"
+
+msgid "Todas as placas"
+msgstr "L-adapters kollha"
+
+msgid "Uma placa só"
+msgstr "Adapter wieħed biss"
+
+msgid "Rede local"
+msgstr "Netwerk lokali"
+
+msgid "Grupo (multidifusão)"
+msgstr "Grupp (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Netwerk tal-fornitur"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port mogħti minn Windows, mhux magħżul mill-programm"
+
+msgid "Nenhum programa esperava"
+msgstr "L-ebda programm ma kien qed jisma'"
+
+msgid "a primeira em {0}"
+msgstr "l-ewwel wieħed: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "riżervati minn amministratur; jista' jiftaħhom biss min irriżervahom"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "riżervati minn servizz ta' Windows (ġeneralment dak tal-magni virtwali); l-ebda programm ieħor ma jista' jiftaħhom"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "dan il-Windows mhux qed iżomm rekord ta' x'jimblokka l-firewall"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "il-firewall ta' Windows ma weġibx"
+
+msgid "serviço que não diz o nome"
+msgstr "servizz li ma jgħidx ismu"
+
+msgid "Placa de rede"
+msgstr "Adapter tan-netwerk"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "ixgħelu f'Għażliet, tab Netwerk"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "ixgħelu fl-Għodod tan-netwerk (klikk tal-lemin) jew f'Għażliet, tab Netwerk"

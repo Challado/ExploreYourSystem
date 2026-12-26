@@ -10756,9 +10756,6 @@ msgstr "Mga tugon ng network at router"
 msgid "não medidas"
 msgstr "hindi sinusukat"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "i-on ito sa Mga tool sa network (right-click) o sa Mga Opsyon, tab na Pangkalahatan"
-
 msgid "Respostas da rede"
 msgstr "Mga tugon ng network"
 
@@ -17764,9 +17761,6 @@ msgstr "Humaharang"
 msgid "Só este computador chega"
 msgstr "Ang computer na ito lang ang nakakaabot"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Sukatin ang antala ng bawat koneksyong TCP"
-
 msgid "Passando para a placa"
 msgstr "Lumilipat sa card"
 
@@ -17805,9 +17799,6 @@ msgstr "Antala"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Habang bukas ang pahina ng Mga koneksyon, binubuksan ang isang counter na itinatago ng Windows sa bawat isa. Walang ipinapadala sa network."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} hanggang {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Paano ito tinatanggal"
 
 msgid "Desligar para poupar energia"
 msgstr "Patayin para makatipid ng kuryente"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Sukatin ang antala at performance ng bawat koneksyong TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Habang bukas ang pahina ng Mga koneksyon, binubuksan ang mga counter na itinatago ng Windows sa bawat isa: ang antala, ang pumipigil sa pagpapadala, at ang bandwidth. Walang ipinapadala sa network."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Alamin kung sino ang may-ari ng bawat address sa Internet"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Ipinapakita sa Mga koneksyon ang kumpanya at bansa ng bawat patutunguhan. Nagtatanong ito sa isang pampublikong talaan, na makakaalam kung aling mga network ang kinakausap ng computer na ito."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Para malaman kung kanino ang isang address, nagtatanong ang programa, sa pamamagitan ng karaniwan mong DNS server, sa isang libre at pampublikong talaan: ang sa Team Cymru. Malalaman nito kung aling mga network ang kinakausap ng computer na ito, at ang simula lang ng bawat address, hindi kailanman ang buo. Hindi itinatanong ang mga address ng sarili mong network, at nangyayari lang ang lahat ng ito habang bukas ang pahina ng Mga koneksyon."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Ang bansa ay kung saan nakarehistro ang network, na maaaring hindi ang kinaroroonan ng server."
+
+msgid "Portas presas, sem conexão"
+msgstr "Mga port na hawak, walang koneksyon"
+
+msgid "Barradas pelo firewall"
+msgstr "Mga hinarang ng firewall"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Mga port na inireserba ng Windows"
+
+msgid "Barrada"
+msgstr "Hinarang"
+
+msgid "Separada"
+msgstr "Nakareserba"
+
+msgid "Portas {0} a {1}"
+msgstr "Mga port {0} hanggang {1}"
+
+msgid "Alcance"
+msgstr "Abot"
+
+msgid "Alcance:"
+msgstr "Abot:"
+
+msgid "Dono do endereço"
+msgstr "May-ari ng address"
+
+msgid "Dono do endereço:"
+msgstr "May-ari ng address:"
+
+msgid "País do registro"
+msgstr "Bansa ng pagpaparehistro"
+
+msgid "País:"
+msgstr "Bansa:"
+
+msgid "Rede do endereço"
+msgstr "Network ng address"
+
+msgid "Endereço físico"
+msgstr "Pisikal na address"
+
+msgid "Programa do outro lado"
+msgstr "Programa sa kabilang dulo"
+
+msgid "Serviço RPC"
+msgstr "Serbisyong RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Sino ang sumasagot sa HTTP ng Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Mga nakarehistrong HTTP address"
+
+msgid "O que segura o envio"
+msgstr "Pumipigil sa pagpapadala"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Ang programa mismo, {0} % ng oras"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Ang network, {0} % ng oras"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Ang tumatanggap, {0} % ng oras"
+
+msgid "Banda estimada para enviar"
+msgstr "Tinatayang bandwidth sa pagpapadala"
+
+msgid "Banda estimada para receber"
+msgstr "Tinatayang bandwidth sa pagtanggap"
+
+msgid "Bytes repetidos"
+msgstr "Mga byte na ipinadala ulit"
+
+msgid "Esperas esgotadas"
+msgstr "Mga pag-timeout"
+
+msgid "Espera antes de repetir"
+msgstr "Hintay bago ipadala ulit"
+
+msgid "Variação da demora"
+msgstr "Pagbabago-bago ng antala"
+
+msgid "Janela de envio"
+msgstr "Window ng pagpapadala"
+
+msgid "Maior pacote"
+msgstr "Pinakamalaking packet"
+
+msgid "Centro de dados"
+msgstr "Sentro ng data"
+
+msgid "Compatível"
+msgstr "Pagiging tugma"
+
+msgid "Internet, ajustada"
+msgstr "Internet, naka-customize"
+
+msgid "Centro de dados, ajustada"
+msgstr "Sentro ng data, naka-customize"
+
+msgid "Destinos diferentes"
+msgstr "Magkakaibang patutunguhan"
+
+msgid "Regra do firewall"
+msgstr "Panuntunan ng firewall"
+
+msgid "Vezes"
+msgstr "Ilang beses"
+
+msgid "Última vez"
+msgstr "Huling beses"
+
+msgid "Observações"
+msgstr "Mga tala"
+
+msgid "Só este computador"
+msgstr "Ang computer na ito lang"
+
+msgid "Todas as placas"
+msgstr "Lahat ng adapter"
+
+msgid "Uma placa só"
+msgstr "Isang adapter lang"
+
+msgid "Rede local"
+msgstr "Lokal na network"
+
+msgid "Grupo (multidifusão)"
+msgstr "Grupo (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Network ng provider"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port na ibinigay ng Windows, hindi pinili ng programa"
+
+msgid "Nenhum programa esperava"
+msgstr "Walang programang nakikinig"
+
+msgid "a primeira em {0}"
+msgstr "ang una noong {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "inireserba ng isang administrator; ang nagreserba lang ang makapagbubukas nito"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "inireserba ng isang serbisyo ng Windows (karaniwan, ang sa mga virtual machine); walang ibang programa ang makapagbubukas nito"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "hindi itinatala ng Windows na ito ang hinaharang ng firewall"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "hindi sumagot ang firewall ng Windows"
+
+msgid "serviço que não diz o nome"
+msgstr "serbisyong hindi nagsasabi ng pangalan nito"
+
+msgid "Placa de rede"
+msgstr "Network adapter"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "i-on ito sa Mga Opsyon, tab na Network"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "i-on ito sa Mga tool sa network (right-click) o sa Mga Opsyon, tab na Network"

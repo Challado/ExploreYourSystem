@@ -10756,9 +10756,6 @@ msgstr "ការឆ្លើយតបរបស់បណ្ដាញ និង�
 msgid "não medidas"
 msgstr "មិនបានវាស់"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "បើកវាក្នុង ឧបករណ៍បណ្ដាញ (ចុចស្ដាំ) ឬក្នុង ជម្រើស, ថេប ទូទៅ"
-
 msgid "Respostas da rede"
 msgstr "ការឆ្លើយតបរបស់បណ្ដាញ"
 
@@ -17764,9 +17761,6 @@ msgstr "ទប់ស្កាត់"
 msgid "Só este computador chega"
 msgstr "មានតែកុំព្យូទ័រនេះទៅដល់វា"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "វាស់ភាពពន្យារនៃការតភ្ជាប់ TCP នីមួយៗ"
-
 msgid "Passando para a placa"
 msgstr "កំពុងផ្លាស់ទៅកាត"
 
@@ -17805,9 +17799,6 @@ msgstr "ភាពពន្យារ"
 
 msgid "Firewall:"
 msgstr "ជញ្ជាំងភ្លើង៖"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "ខណៈទំព័រការតភ្ជាប់បើក ធ្វើឱ្យឧបករណ៍រាប់ដែល Windows រក្សាក្នុងការតភ្ជាប់នីមួយៗដំណើរការ។ មិនផ្ញើអ្វីតាមបណ្ដាញទេ។"
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} ដល់ {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "របៀបដកចេញ"
 
 msgid "Desligar para poupar energia"
 msgstr "បិទដើម្បីសន្សំថាមពល"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "វាស់ភាពពន្យារ និងដំណើរការនៃការតភ្ជាប់ TCP នីមួយៗ"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "ខណៈទំព័រការតភ្ជាប់បើក ធ្វើឱ្យឧបករណ៍រាប់ដែល Windows រក្សាក្នុងការតភ្ជាប់នីមួយៗដំណើរការ៖ ភាពពន្យារ អ្វីដែលទប់ការផ្ញើ និងកម្រិតបញ្ជូន។ មិនផ្ញើអ្វីតាមបណ្ដាញទេ។"
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "រកមើលម្ចាស់អាសយដ្ឋានអ៊ីនធឺណិតនីមួយៗ"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "បង្ហាញក្រុមហ៊ុន និងប្រទេសនៃគោលដៅនីមួយៗក្នុងទំព័រការតភ្ជាប់។ កម្មវិធីសួរតារាងសាធារណៈមួយ ដែលនឹងដឹងថាកុំព្យូទ័រនេះទាក់ទងជាមួយបណ្ដាញណាខ្លះ។"
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "ដើម្បីដឹងថាអាសយដ្ឋានមួយជារបស់អ្នកណា កម្មវិធីសួរតារាងសាធារណៈឥតគិតថ្លៃរបស់ Team Cymru តាមរយៈម៉ាស៊ីនមេ DNS ធម្មតារបស់អ្នក។ តារាងនោះនឹងដឹងថាកុំព្យូទ័រនេះទាក់ទងជាមួយបណ្ដាញណាខ្លះ ហើយដឹងតែផ្នែកដើមនៃអាសយដ្ឋាននីមួយៗ មិនមែនអាសយដ្ឋានទាំងមូលឡើយ។ អាសយដ្ឋានក្នុងបណ្ដាញផ្ទាល់ខ្លួនរបស់អ្នកមិនត្រូវបានសួរទេ ហើយការសួរនេះកើតឡើងតែពេលទំព័រការតភ្ជាប់បើកប៉ុណ្ណោះ។"
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "ប្រទេសនេះជាកន្លែងដែលបណ្ដាញត្រូវបានចុះបញ្ជី ដែលអាចមិនមែនជាប្រទេសដែលម៉ាស៊ីនមេស្ថិតនៅទេ។"
+
+msgid "Portas presas, sem conexão"
+msgstr "ច្រកដែលបានកាន់កាប់ ដោយគ្មានការតភ្ជាប់"
+
+msgid "Barradas pelo firewall"
+msgstr "ត្រូវបានជញ្ជាំងភ្លើងទប់ស្កាត់"
+
+msgid "Portas separadas pelo Windows"
+msgstr "ច្រកដែល Windows បម្រុងទុក"
+
+msgid "Barrada"
+msgstr "បានទប់ស្កាត់"
+
+msgid "Separada"
+msgstr "បានបម្រុងទុក"
+
+msgid "Portas {0} a {1}"
+msgstr "ច្រក {0} ដល់ {1}"
+
+msgid "Alcance"
+msgstr "វិសាលភាព"
+
+msgid "Alcance:"
+msgstr "វិសាលភាព:"
+
+msgid "Dono do endereço"
+msgstr "ម្ចាស់អាសយដ្ឋាន"
+
+msgid "Dono do endereço:"
+msgstr "ម្ចាស់អាសយដ្ឋាន:"
+
+msgid "País do registro"
+msgstr "ប្រទេសចុះបញ្ជី"
+
+msgid "País:"
+msgstr "ប្រទេស:"
+
+msgid "Rede do endereço"
+msgstr "បណ្ដាញនៃអាសយដ្ឋាន"
+
+msgid "Endereço físico"
+msgstr "អាសយដ្ឋានរូបវន្ត"
+
+msgid "Programa do outro lado"
+msgstr "កម្មវិធីនៅចុងម្ខាងទៀត"
+
+msgid "Serviço RPC"
+msgstr "សេវា RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "កម្មវិធីដែលឆ្លើយតាម HTTP របស់ Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "អាសយដ្ឋាន HTTP ដែលបានចុះបញ្ជី"
+
+msgid "O que segura o envio"
+msgstr "អ្វីដែលទប់ការផ្ញើ"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "កម្មវិធីខ្លួនឯង {0} % នៃពេលវេលា"
+
+msgid "A rede, {0} % do tempo"
+msgstr "បណ្ដាញ {0} % នៃពេលវេលា"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "អ្នកទទួល {0} % នៃពេលវេលា"
+
+msgid "Banda estimada para enviar"
+msgstr "កម្រិតបញ្ជូនប៉ាន់ស្មានសម្រាប់ផ្ញើ"
+
+msgid "Banda estimada para receber"
+msgstr "កម្រិតបញ្ជូនប៉ាន់ស្មានសម្រាប់ទទួល"
+
+msgid "Bytes repetidos"
+msgstr "បៃដែលបានផ្ញើឡើងវិញ"
+
+msgid "Esperas esgotadas"
+msgstr "ចំនួនដងអស់ពេលរង់ចាំ"
+
+msgid "Espera antes de repetir"
+msgstr "រង់ចាំមុនផ្ញើឡើងវិញ"
+
+msgid "Variação da demora"
+msgstr "បម្រែបម្រួលភាពពន្យារ"
+
+msgid "Janela de envio"
+msgstr "បង្អួចផ្ញើ"
+
+msgid "Maior pacote"
+msgstr "កញ្ចប់ធំបំផុត"
+
+msgid "Centro de dados"
+msgstr "មជ្ឈមណ្ឌលទិន្នន័យ"
+
+msgid "Compatível"
+msgstr "ត្រូវគ្នា"
+
+msgid "Internet, ajustada"
+msgstr "អ៊ីនធឺណិត តាមបំណង"
+
+msgid "Centro de dados, ajustada"
+msgstr "មជ្ឈមណ្ឌលទិន្នន័យ តាមបំណង"
+
+msgid "Destinos diferentes"
+msgstr "គោលដៅផ្សេងៗគ្នា"
+
+msgid "Regra do firewall"
+msgstr "ច្បាប់ជញ្ជាំងភ្លើង"
+
+msgid "Vezes"
+msgstr "ចំនួនដង"
+
+msgid "Última vez"
+msgstr "លើកចុងក្រោយ"
+
+msgid "Observações"
+msgstr "កំណត់សម្គាល់"
+
+msgid "Só este computador"
+msgstr "តែកុំព្យូទ័រនេះ"
+
+msgid "Todas as placas"
+msgstr "អាដាប់ទ័រទាំងអស់"
+
+msgid "Uma placa só"
+msgstr "អាដាប់ទ័រតែមួយ"
+
+msgid "Rede local"
+msgstr "បណ្ដាញមូលដ្ឋាន"
+
+msgid "Grupo (multidifusão)"
+msgstr "ក្រុម (multicast)"
+
+msgid "Internet"
+msgstr "អ៊ីនធឺណិត"
+
+msgid "Rede do provedor"
+msgstr "បណ្ដាញរបស់អ្នកផ្ដល់សេវា"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "ច្រកដែល Windows ផ្ដល់ឱ្យ មិនមែនកម្មវិធីជ្រើសរើសទេ"
+
+msgid "Nenhum programa esperava"
+msgstr "គ្មានកម្មវិធីណាកំពុងស្ដាប់"
+
+msgid "a primeira em {0}"
+msgstr "លើកដំបូងនៅ {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "បម្រុងទុកដោយអ្នកគ្រប់គ្រង មានតែអ្នកដែលបានបម្រុងទុកទេដែលអាចបើកវាបាន"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "បម្រុងទុកដោយសេវា Windows (ជាធម្មតាសេវាម៉ាស៊ីននិម្មិត) គ្មានកម្មវិធីផ្សេងអាចបើកវាបានទេ"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "Windows នេះមិនកំពុងកត់ត្រាអ្វីដែលជញ្ជាំងភ្លើងទប់ស្កាត់ទេ"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "ជញ្ជាំងភ្លើង Windows មិនបានឆ្លើយតប"
+
+msgid "serviço que não diz o nome"
+msgstr "សេវាដែលមិនប្រាប់ឈ្មោះ"
+
+msgid "Placa de rede"
+msgstr "អាដាប់ទ័របណ្ដាញ"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "បើកវាក្នុង ជម្រើស, ថេប បណ្ដាញ"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "បើកវាក្នុង ឧបករណ៍បណ្ដាញ (ចុចស្ដាំ) ឬក្នុង ជម្រើស, ថេប បណ្ដាញ"

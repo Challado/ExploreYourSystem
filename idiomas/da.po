@@ -10756,9 +10756,6 @@ msgstr "Svar fra netværket og routeren"
 msgid "não medidas"
 msgstr "ikke målt"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "slå det til i Netværksværktøjer (højreklik) eller i Indstillinger, fanen Generelt"
-
 msgid "Respostas da rede"
 msgstr "Svar fra netværket"
 
@@ -17764,9 +17761,6 @@ msgstr "Blokerer"
 msgid "Só este computador chega"
 msgstr "Kun denne computer kan nå den"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Mål forsinkelsen for hver TCP-forbindelse"
-
 msgid "Passando para a placa"
 msgstr "Flyttes til kortet"
 
@@ -17805,9 +17799,6 @@ msgstr "Forsinkelse"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Mens siden Forbindelser er åben, slås en tæller til, som Windows har i hver forbindelse. Sender intet over netværket."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} til {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Sådan fjernes den"
 
 msgid "Desligar para poupar energia"
 msgstr "Sluk for at spare strøm"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Mål forsinkelsen og ydeevnen for hver TCP-forbindelse"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Mens siden Forbindelser er åben, slås de tællere til, som Windows har for hver forbindelse: forsinkelsen, hvad der holder afsendelsen tilbage, og båndbredden. Sender intet over netværket."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Find ud af, hvem der ejer hver internetadresse"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Viser firma og land for hver destination under Forbindelser. Spørger en offentlig tabel, som dermed får at vide, hvilke netværk denne computer taler med."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "For at finde ud af, hvem der ejer en adresse, spørger programmet via den sædvanlige DNS-server en gratis offentlig tabel, som føres af Team Cymru. Den får at vide, hvilke netværk denne computer taler med, og kun begyndelsen af hver adresse, aldrig hele adressen. Der spørges ikke om adresser på dit eget netværk, og det sker kun, mens siden Forbindelser er åben."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Landet er der, hvor netværket er registreret, og det er ikke nødvendigvis der, hvor serveren står."
+
+msgid "Portas presas, sem conexão"
+msgstr "Optagede porte uden forbindelse"
+
+msgid "Barradas pelo firewall"
+msgstr "Blokeret af firewallen"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Porte reserveret af Windows"
+
+msgid "Barrada"
+msgstr "Blokeret"
+
+msgid "Separada"
+msgstr "Reserveret"
+
+msgid "Portas {0} a {1}"
+msgstr "Port {0} til {1}"
+
+msgid "Alcance"
+msgstr "Rækkevidde"
+
+msgid "Alcance:"
+msgstr "Rækkevidde:"
+
+msgid "Dono do endereço"
+msgstr "Adressens ejer"
+
+msgid "Dono do endereço:"
+msgstr "Adressens ejer:"
+
+msgid "País do registro"
+msgstr "Registreringsland"
+
+msgid "País:"
+msgstr "Land:"
+
+msgid "Rede do endereço"
+msgstr "Adressens netværk"
+
+msgid "Endereço físico"
+msgstr "Fysisk adresse"
+
+msgid "Programa do outro lado"
+msgstr "Program i den anden ende"
+
+msgid "Serviço RPC"
+msgstr "RPC-tjeneste"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Hvem der svarer via Windows' HTTP"
+
+msgid "Endereços HTTP registrados"
+msgstr "Registrerede HTTP-adresser"
+
+msgid "O que segura o envio"
+msgstr "Hvad der holder afsendelsen tilbage"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Selve programmet, {0} % af tiden"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Netværket, {0} % af tiden"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Modtageren, {0} % af tiden"
+
+msgid "Banda estimada para enviar"
+msgstr "Anslået båndbredde til afsendelse"
+
+msgid "Banda estimada para receber"
+msgstr "Anslået båndbredde til modtagelse"
+
+msgid "Bytes repetidos"
+msgstr "Gensendte byte"
+
+msgid "Esperas esgotadas"
+msgstr "Timeouts"
+
+msgid "Espera antes de repetir"
+msgstr "Ventetid før gensendelse"
+
+msgid "Variação da demora"
+msgstr "Variation i forsinkelsen"
+
+msgid "Janela de envio"
+msgstr "Sendevindue"
+
+msgid "Maior pacote"
+msgstr "Største pakke"
+
+msgid "Centro de dados"
+msgstr "Datacenter"
+
+msgid "Compatível"
+msgstr "Kompatibilitet"
+
+msgid "Internet, ajustada"
+msgstr "Internet, tilpasset"
+
+msgid "Centro de dados, ajustada"
+msgstr "Datacenter, tilpasset"
+
+msgid "Destinos diferentes"
+msgstr "Forskellige destinationer"
+
+msgid "Regra do firewall"
+msgstr "Firewallregel"
+
+msgid "Vezes"
+msgstr "Antal gange"
+
+msgid "Última vez"
+msgstr "Seneste gang"
+
+msgid "Observações"
+msgstr "Bemærkninger"
+
+msgid "Só este computador"
+msgstr "Kun denne computer"
+
+msgid "Todas as placas"
+msgstr "Alle netværkskort"
+
+msgid "Uma placa só"
+msgstr "Kun ét netværkskort"
+
+msgid "Rede local"
+msgstr "Lokalt netværk"
+
+msgid "Grupo (multidifusão)"
+msgstr "Gruppe (multicast)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Udbyderens netværk"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port tildelt af Windows, ikke valgt af programmet"
+
+msgid "Nenhum programa esperava"
+msgstr "Intet program lyttede"
+
+msgid "a primeira em {0}"
+msgstr "det første {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "reserveret af en administrator; kun den, der har reserveret den, kan åbne den"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "reserveret af en Windows-tjeneste (normalt den til virtuelle maskiner); intet andet program kan åbne den"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "denne Windows registrerer ikke, hvad firewallen blokerer"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "firewallen i Windows svarede ikke"
+
+msgid "serviço que não diz o nome"
+msgstr "tjeneste, der ikke oplyser sit navn"
+
+msgid "Placa de rede"
+msgstr "Netværkskort"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "slås til i Indstillinger, fanen Netværk"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "slå det til i Netværksværktøjer (højreklik) eller i Indstillinger, fanen Netværk"

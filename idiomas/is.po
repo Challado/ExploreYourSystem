@@ -10756,9 +10756,6 @@ msgstr "Svör netsins og beinisins"
 msgid "não medidas"
 msgstr "ekki mæld"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "kveiktu á þessu í Netverkfærum (hægrismella) eða í Valkostum, flipanum Almennt"
-
 msgid "Respostas da rede"
 msgstr "Svör netsins"
 
@@ -17764,9 +17761,6 @@ msgstr "Lokar á"
 msgid "Só este computador chega"
 msgstr "Aðeins þessi tölva nær í það"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Mæla töf hverrar TCP-tengingar"
-
 msgid "Passando para a placa"
 msgstr "Flyst á kortið"
 
@@ -17805,9 +17799,6 @@ msgstr "Töf"
 
 msgid "Firewall:"
 msgstr "Eldveggur:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Meðan síðan Tengingar er opin er kveikt á teljara sem Windows hefur í hverri tengingu. Sendir ekkert yfir netið."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} til {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Hvernig það er fjarlægt"
 
 msgid "Desligar para poupar energia"
 msgstr "Slökkva til að spara orku"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Mæla töf og afköst hverrar TCP-tengingar"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Meðan síðan Tengingar er opin er kveikt á teljurum sem Windows hefur í hverri tengingu: töfinni, því sem heldur aftur af sendingu og bandbreiddinni. Sendir ekkert yfir netið."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Finna út hver á hvert vistfang á Internetinu"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Sýnir fyrirtæki og land hvers áfangastaðar á síðunni Tengingar. Spyr opinbera töflu, sem fær þá að vita við hvaða net þessi tölva talar."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Til að vita hver á vistfang spyr forritið ókeypis opinbera töflu, þá sem Team Cymru heldur úti, í gegnum venjulega DNS-þjóninn. Hún fær að vita við hvaða net þessi tölva talar, en aðeins upphaf hvers vistfangs, aldrei það allt. Ekki er spurt um vistföng á þínu eigin neti og þetta gerist aðeins meðan síðan Tengingar er opin."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Landið er það þar sem netið er skráð, sem þarf ekki að vera landið þar sem þjónninn er."
+
+msgid "Portas presas, sem conexão"
+msgstr "Uppteknar gáttir án tengingar"
+
+msgid "Barradas pelo firewall"
+msgstr "Lokað af eldveggnum"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Gáttir sem Windows tekur frá"
+
+msgid "Barrada"
+msgstr "Lokað"
+
+msgid "Separada"
+msgstr "Frátekið"
+
+msgid "Portas {0} a {1}"
+msgstr "Gáttir {0} til {1}"
+
+msgid "Alcance"
+msgstr "Umfang"
+
+msgid "Alcance:"
+msgstr "Umfang:"
+
+msgid "Dono do endereço"
+msgstr "Eigandi vistfangs"
+
+msgid "Dono do endereço:"
+msgstr "Eigandi vistfangs:"
+
+msgid "País do registro"
+msgstr "Skráningarland"
+
+msgid "País:"
+msgstr "Land:"
+
+msgid "Rede do endereço"
+msgstr "Net vistfangs"
+
+msgid "Endereço físico"
+msgstr "Vélbúnaðarvistfang"
+
+msgid "Programa do outro lado"
+msgstr "Forrit á hinum endanum"
+
+msgid "Serviço RPC"
+msgstr "RPC-þjónusta"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Hver svarar gegnum HTTP í Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Skráð HTTP-vistföng"
+
+msgid "O que segura o envio"
+msgstr "Hvað heldur aftur af sendingu"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Forritið sjálft, {0} % af tímanum"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Netið, {0} % af tímanum"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Viðtakandinn, {0} % af tímanum"
+
+msgid "Banda estimada para enviar"
+msgstr "Áætluð bandbreidd til sendingar"
+
+msgid "Banda estimada para receber"
+msgstr "Áætluð bandbreidd til móttöku"
+
+msgid "Bytes repetidos"
+msgstr "Endursend bæti"
+
+msgid "Esperas esgotadas"
+msgstr "Útrunnin bið"
+
+msgid "Espera antes de repetir"
+msgstr "Bið fyrir endursendingu"
+
+msgid "Variação da demora"
+msgstr "Breytileiki tafar"
+
+msgid "Janela de envio"
+msgstr "Sendigluggi"
+
+msgid "Maior pacote"
+msgstr "Stærsti pakki"
+
+msgid "Centro de dados"
+msgstr "Gagnaver"
+
+msgid "Compatível"
+msgstr "Samhæft"
+
+msgid "Internet, ajustada"
+msgstr "Internet, sérsniðið"
+
+msgid "Centro de dados, ajustada"
+msgstr "Gagnaver, sérsniðið"
+
+msgid "Destinos diferentes"
+msgstr "Mismunandi áfangastaðir"
+
+msgid "Regra do firewall"
+msgstr "Eldveggsregla"
+
+msgid "Vezes"
+msgstr "Skipti"
+
+msgid "Última vez"
+msgstr "Síðasta skipti"
+
+msgid "Observações"
+msgstr "Athugasemdir"
+
+msgid "Só este computador"
+msgstr "Aðeins þessi tölva"
+
+msgid "Todas as placas"
+msgstr "Öll kort"
+
+msgid "Uma placa só"
+msgstr "Aðeins eitt kort"
+
+msgid "Rede local"
+msgstr "Staðarnet"
+
+msgid "Grupo (multidifusão)"
+msgstr "Hópur (fjölvarp)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Net þjónustuveitunnar"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "gátt sem Windows úthlutaði, ekki valin af forritinu"
+
+msgid "Nenhum programa esperava"
+msgstr "Ekkert forrit var að hlusta"
+
+msgid "a primeira em {0}"
+msgstr "sú fyrsta {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "frátekið af kerfisstjóra; aðeins sá sem tók það frá getur opnað það"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "frátekið af Windows-þjónustu (yfirleitt þeirri fyrir sýndarvélar); ekkert annað forrit getur opnað það"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "þetta Windows skráir ekki hvað eldveggurinn stöðvar"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "eldveggur Windows svaraði ekki"
+
+msgid "serviço que não diz o nome"
+msgstr "þjónusta sem gefur ekki upp nafn sitt"
+
+msgid "Placa de rede"
+msgstr "Netkort"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "kveikt er á þessu í Valkostum, flipanum Net"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "kveiktu á þessu í Netverkfærum (hægrismella) eða í Valkostum, flipanum Net"

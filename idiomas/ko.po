@@ -10756,9 +10756,6 @@ msgstr "네트워크와 라우터의 응답"
 msgid "não medidas"
 msgstr "측정 안 함"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "네트워크 도구(마우스 오른쪽 단추) 또는 옵션의 일반 탭에서 켜세요"
-
 msgid "Respostas da rede"
 msgstr "네트워크 응답"
 
@@ -17764,9 +17761,6 @@ msgstr "차단"
 msgid "Só este computador chega"
 msgstr "이 컴퓨터만 도달"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "각 TCP 연결의 지연 측정"
-
 msgid "Passando para a placa"
 msgstr "카드로 이동 중"
 
@@ -17805,9 +17799,6 @@ msgstr "지연"
 
 msgid "Firewall:"
 msgstr "방화벽:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "연결 페이지가 열려 있는 동안 Windows가 각 연결에 두는 카운터를 켭니다. 네트워크로는 아무것도 보내지 않습니다."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz({1}~{2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "제거 방법"
 
 msgid "Desligar para poupar energia"
 msgstr "절전을 위해 끄기"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "각 TCP 연결의 지연과 성능 측정"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "연결 페이지가 열려 있는 동안 Windows가 각 연결에 두는 카운터(지연, 보내기를 막는 요인, 대역폭)를 켭니다. 네트워크로는 아무것도 보내지 않습니다."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "각 인터넷 주소의 소유자 알아내기"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "연결 페이지에 각 대상의 회사와 국가를 표시합니다. 공개 테이블에 조회하므로 이 컴퓨터가 어떤 네트워크와 통신하는지 그쪽에서 알게 됩니다."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "주소의 소유자를 알아내기 위해 프로그램은 평소 사용하는 DNS 서버를 통해 Team Cymru가 운영하는 무료 공개 테이블에 조회합니다. 그쪽에서는 이 컴퓨터가 어떤 네트워크와 통신하는지 알게 되지만, 각 주소의 앞부분만 알 뿐 전체 주소는 알 수 없습니다. 사용자의 네트워크에 있는 주소는 조회하지 않으며, 이 모든 작업은 연결 페이지가 열려 있는 동안에만 이루어집니다."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "국가는 네트워크가 등록된 국가이며, 서버가 있는 국가와 다를 수 있습니다."
+
+msgid "Portas presas, sem conexão"
+msgstr "연결 없이 점유된 포트"
+
+msgid "Barradas pelo firewall"
+msgstr "방화벽에서 차단됨"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows가 예약한 포트"
+
+msgid "Barrada"
+msgstr "차단됨"
+
+msgid "Separada"
+msgstr "예약됨"
+
+msgid "Portas {0} a {1}"
+msgstr "포트 {0}~{1}"
+
+msgid "Alcance"
+msgstr "범위"
+
+msgid "Alcance:"
+msgstr "범위:"
+
+msgid "Dono do endereço"
+msgstr "주소 소유자"
+
+msgid "Dono do endereço:"
+msgstr "주소 소유자:"
+
+msgid "País do registro"
+msgstr "등록 국가"
+
+msgid "País:"
+msgstr "국가:"
+
+msgid "Rede do endereço"
+msgstr "주소의 네트워크"
+
+msgid "Endereço físico"
+msgstr "실제 주소"
+
+msgid "Programa do outro lado"
+msgstr "상대편 프로그램"
+
+msgid "Serviço RPC"
+msgstr "RPC 서비스"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP를 통해 응답하는 프로그램"
+
+msgid "Endereços HTTP registrados"
+msgstr "등록된 HTTP 주소"
+
+msgid "O que segura o envio"
+msgstr "보내기를 막는 요인"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "프로그램 자체, 시간의 {0} %"
+
+msgid "A rede, {0} % do tempo"
+msgstr "네트워크, 시간의 {0} %"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "받는 쪽, 시간의 {0} %"
+
+msgid "Banda estimada para enviar"
+msgstr "예상 보내기 대역폭"
+
+msgid "Banda estimada para receber"
+msgstr "예상 받기 대역폭"
+
+msgid "Bytes repetidos"
+msgstr "다시 보낸 바이트"
+
+msgid "Esperas esgotadas"
+msgstr "시간 초과 횟수"
+
+msgid "Espera antes de repetir"
+msgstr "다시 보내기 전 대기 시간"
+
+msgid "Variação da demora"
+msgstr "지연 변동"
+
+msgid "Janela de envio"
+msgstr "보내기 창"
+
+msgid "Maior pacote"
+msgstr "최대 패킷"
+
+msgid "Centro de dados"
+msgstr "데이터 센터"
+
+msgid "Compatível"
+msgstr "호환"
+
+msgid "Internet, ajustada"
+msgstr "인터넷, 사용자 지정"
+
+msgid "Centro de dados, ajustada"
+msgstr "데이터 센터, 사용자 지정"
+
+msgid "Destinos diferentes"
+msgstr "서로 다른 대상"
+
+msgid "Regra do firewall"
+msgstr "방화벽 규칙"
+
+msgid "Vezes"
+msgstr "횟수"
+
+msgid "Última vez"
+msgstr "마지막 시간"
+
+msgid "Observações"
+msgstr "참고"
+
+msgid "Só este computador"
+msgstr "이 컴퓨터만"
+
+msgid "Todas as placas"
+msgstr "모든 어댑터"
+
+msgid "Uma placa só"
+msgstr "어댑터 하나만"
+
+msgid "Rede local"
+msgstr "로컬 네트워크"
+
+msgid "Grupo (multidifusão)"
+msgstr "그룹(멀티캐스트)"
+
+msgid "Internet"
+msgstr "인터넷"
+
+msgid "Rede do provedor"
+msgstr "공급자 네트워크"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "프로그램이 선택한 것이 아니라 Windows가 할당한 포트"
+
+msgid "Nenhum programa esperava"
+msgstr "수신 대기 중인 프로그램 없음"
+
+msgid "a primeira em {0}"
+msgstr "첫 번째: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "관리자가 예약함. 예약한 사용자만 열 수 있음"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows 서비스(보통 가상 머신 서비스)가 예약함. 다른 프로그램은 열 수 없음"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "이 Windows는 방화벽이 차단하는 항목을 기록하지 않음"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows 방화벽이 응답하지 않음"
+
+msgid "serviço que não diz o nome"
+msgstr "이름을 알리지 않는 서비스"
+
+msgid "Placa de rede"
+msgstr "네트워크 어댑터"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "옵션의 네트워크 탭에서 켤 수 있음"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "네트워크 도구(마우스 오른쪽 단추) 또는 옵션의 네트워크 탭에서 켜세요"

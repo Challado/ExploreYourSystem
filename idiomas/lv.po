@@ -10756,9 +10756,6 @@ msgstr "Tīkla un maršrutētāja atbildes"
 msgid "não medidas"
 msgstr "nav mērītas"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "ieslēdziet tās tīkla rīkos (ar labo pogu) vai opciju cilnē Vispārīgi"
-
 msgid "Respostas da rede"
 msgstr "Tīkla atbildes"
 
@@ -17764,9 +17761,6 @@ msgstr "Bloķē"
 msgid "Só este computador chega"
 msgstr "Sasniedz tikai šis dators"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Mērīt katra TCP savienojuma aizkavi"
-
 msgid "Passando para a placa"
 msgstr "Pāriet uz karti"
 
@@ -17805,9 +17799,6 @@ msgstr "Aizkave"
 
 msgid "Firewall:"
 msgstr "Ugunsmūris:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Kamēr atvērta lapa Savienojumi, ieslēdz skaitītāju, ko Windows uztur katrā no tiem. Tīklā neko nesūta."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} līdz {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Kā to noņem"
 
 msgid "Desligar para poupar energia"
 msgstr "Izslēgt, lai taupītu enerģiju"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Mērīt katra TCP savienojuma aizkavi un veiktspēju"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Kamēr atvērta lapa Savienojumi, ieslēdz skaitītājus, ko Windows uztur katrā no tiem: aizkavi, to, kas kavē sūtīšanu, un joslas platumu. Tīklā neko nesūta."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Noskaidrot, kam pieder katra interneta adrese"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Lapā Savienojumi rāda katra galamērķa uzņēmumu un valsti. Vaicā publiskai tabulai, kas uzzina, ar kādiem tīkliem šis dators sazinās."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Lai uzzinātu, kam pieder adrese, programma ar ierastā DNS servera starpniecību vaicā bezmaksas publiskai tabulai, ko uztur Team Cymru. Tā uzzina, ar kādiem tīkliem šis dators sazinās, un tikai katras adreses sākumu, nekad visu adresi. Par jūsu vietējā tīkla adresēm netiek vaicāts, un tas notiek tikai tad, kad atvērta lapa Savienojumi."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Norādītā valsts ir tā, kurā reģistrēts tīkls; serveris var atrasties citā valstī."
+
+msgid "Portas presas, sem conexão"
+msgstr "Aizņemtie porti bez savienojuma"
+
+msgid "Barradas pelo firewall"
+msgstr "Ugunsmūra bloķētie"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows rezervētie porti"
+
+msgid "Barrada"
+msgstr "Bloķēts"
+
+msgid "Separada"
+msgstr "Rezervēts"
+
+msgid "Portas {0} a {1}"
+msgstr "Porti no {0} līdz {1}"
+
+msgid "Alcance"
+msgstr "Sasniedzamība"
+
+msgid "Alcance:"
+msgstr "Sasniedzamība:"
+
+msgid "Dono do endereço"
+msgstr "Adreses īpašnieks"
+
+msgid "Dono do endereço:"
+msgstr "Adreses īpašnieks:"
+
+msgid "País do registro"
+msgstr "Reģistrācijas valsts"
+
+msgid "País:"
+msgstr "Valsts:"
+
+msgid "Rede do endereço"
+msgstr "Adreses tīkls"
+
+msgid "Endereço físico"
+msgstr "Fiziskā adrese"
+
+msgid "Programa do outro lado"
+msgstr "Programma otrā galā"
+
+msgid "Serviço RPC"
+msgstr "RPC pakalpojums"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Kas atbild, izmantojot Windows HTTP"
+
+msgid "Endereços HTTP registrados"
+msgstr "Reģistrētās HTTP adreses"
+
+msgid "O que segura o envio"
+msgstr "Kas kavē sūtīšanu"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Pati programma, {0} % laika"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Tīkls, {0} % laika"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Saņēmējs, {0} % laika"
+
+msgid "Banda estimada para enviar"
+msgstr "Aptuvenais sūtīšanas joslas platums"
+
+msgid "Banda estimada para receber"
+msgstr "Aptuvenais saņemšanas joslas platums"
+
+msgid "Bytes repetidos"
+msgstr "Atkārtoti nosūtītie baiti"
+
+msgid "Esperas esgotadas"
+msgstr "Noildzes"
+
+msgid "Espera antes de repetir"
+msgstr "Gaidīšana pirms atkārtotas sūtīšanas"
+
+msgid "Variação da demora"
+msgstr "Aizkaves svārstības"
+
+msgid "Janela de envio"
+msgstr "Sūtīšanas logs"
+
+msgid "Maior pacote"
+msgstr "Lielākā pakete"
+
+msgid "Centro de dados"
+msgstr "Datu centrs"
+
+msgid "Compatível"
+msgstr "Saderība"
+
+msgid "Internet, ajustada"
+msgstr "Internets, pielāgots"
+
+msgid "Centro de dados, ajustada"
+msgstr "Datu centrs, pielāgots"
+
+msgid "Destinos diferentes"
+msgstr "Dažādi galamērķi"
+
+msgid "Regra do firewall"
+msgstr "Ugunsmūra noteikums"
+
+msgid "Vezes"
+msgstr "Reizes"
+
+msgid "Última vez"
+msgstr "Pēdējā reize"
+
+msgid "Observações"
+msgstr "Piezīmes"
+
+msgid "Só este computador"
+msgstr "Tikai šis dators"
+
+msgid "Todas as placas"
+msgstr "Visi adapteri"
+
+msgid "Uma placa só"
+msgstr "Tikai viens adapteris"
+
+msgid "Rede local"
+msgstr "Lokālais tīkls"
+
+msgid "Grupo (multidifusão)"
+msgstr "Grupa (multiraide)"
+
+msgid "Internet"
+msgstr "Internets"
+
+msgid "Rede do provedor"
+msgstr "Pakalpojumu sniedzēja tīkls"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "portu piešķīra Windows, nevis izvēlējās programma"
+
+msgid "Nenhum programa esperava"
+msgstr "Neviena programma neklausījās"
+
+msgid "a primeira em {0}"
+msgstr "pirmais: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "rezervējis administrators; atvērt var tikai tas, kurš rezervēja"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "rezervējis Windows pakalpojums (parasti virtuālo mašīnu pakalpojums); neviena cita programma tos nevar atvērt"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "šī Windows sistēma nereģistrē, ko bloķē ugunsmūris"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows ugunsmūris neatbildēja"
+
+msgid "serviço que não diz o nome"
+msgstr "pakalpojums, kas nenorāda savu nosaukumu"
+
+msgid "Placa de rede"
+msgstr "Tīkla adapteris"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "ieslēdziet to opciju cilnē Tīkls"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "ieslēdziet tās tīkla rīkos (ar labo pogu) vai opciju cilnē Tīkls"

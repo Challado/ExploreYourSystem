@@ -10756,9 +10756,6 @@ msgstr "Şəbəkənin və marşrutizatorun cavabları"
 msgid "não medidas"
 msgstr "ölçülmür"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "Şəbəkə alətlərində (sağ klik) və ya Seçimlərdə, Ümumi vərəqində açın"
-
 msgid "Respostas da rede"
 msgstr "Şəbəkə cavabları"
 
@@ -17764,9 +17761,6 @@ msgstr "Bloklayır"
 msgid "Só este computador chega"
 msgstr "Yalnız bu kompüter çata bilir"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Hər TCP bağlantısının gecikməsini ölç"
-
 msgid "Passando para a placa"
 msgstr "Karta ötürülür"
 
@@ -17805,9 +17799,6 @@ msgstr "Gecikmə"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Bağlantılar səhifəsi açıq ikən Windows-un hər bağlantıda saxladığı sayğacı işə salır. Şəbəkəyə heç nə göndərmir."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} - {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Necə çıxarılır"
 
 msgid "Desligar para poupar energia"
 msgstr "Enerjiyə qənaət üçün söndürmə"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Hər TCP bağlantısının gecikməsini və məhsuldarlığını ölç"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Bağlantılar səhifəsi açıq ikən Windows-un hər bağlantı üçün saxladığı sayğacları işə salır: gecikmə, göndərməni ləngidən səbəb və ötürmə zolağı. Şəbəkəyə heç nə göndərmir."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Hər internet ünvanının kimə məxsus olduğunu öyrən"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Bağlantılar səhifəsində hər təyinatın şirkətini və ölkəsini göstərir. Bunu açıq cədvəldən soruşur və həmin cədvəl bu kompüterin hansı şəbəkələrlə əlaqə saxladığını bilir."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Ünvanın kimə məxsus olduğunu bilmək üçün proqram adi DNS serveri vasitəsilə açıq və pulsuz bir cədvələ, Team Cymru cədvəlinə sorğu göndərir. Cədvəl bu kompüterin hansı şəbəkələrlə əlaqə saxladığını bilir və hər ünvanın yalnız əvvəlini alır, heç vaxt tamamını yox. Öz şəbəkənizin ünvanları soruşulmur və bütün bunlar yalnız Bağlantılar səhifəsi açıq olanda baş verir."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Ölkə şəbəkənin qeydiyyatda olduğu ölkədir; server başqa ölkədə ola bilər."
+
+msgid "Portas presas, sem conexão"
+msgstr "Tutulmuş portlar, bağlantısız"
+
+msgid "Barradas pelo firewall"
+msgstr "Firewall tərəfindən bloklananlar"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Windows-un ayırdığı portlar"
+
+msgid "Barrada"
+msgstr "Bloklanıb"
+
+msgid "Separada"
+msgstr "Ayrılıb"
+
+msgid "Portas {0} a {1}"
+msgstr "Portlar: {0} – {1}"
+
+msgid "Alcance"
+msgstr "Əhatə"
+
+msgid "Alcance:"
+msgstr "Əhatə:"
+
+msgid "Dono do endereço"
+msgstr "Ünvanın sahibi"
+
+msgid "Dono do endereço:"
+msgstr "Ünvanın sahibi:"
+
+msgid "País do registro"
+msgstr "Qeydiyyat ölkəsi"
+
+msgid "País:"
+msgstr "Ölkə:"
+
+msgid "Rede do endereço"
+msgstr "Ünvanın şəbəkəsi"
+
+msgid "Endereço físico"
+msgstr "Fiziki ünvan"
+
+msgid "Programa do outro lado"
+msgstr "Qarşı tərəfdəki proqram"
+
+msgid "Serviço RPC"
+msgstr "RPC xidməti"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Windows HTTP üzərindən cavab verən"
+
+msgid "Endereços HTTP registrados"
+msgstr "Qeydiyyatdan keçmiş HTTP ünvanları"
+
+msgid "O que segura o envio"
+msgstr "Göndərməni ləngidən"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Proqramın özü, vaxtın {0} %-i"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Şəbəkə, vaxtın {0} %-i"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Qəbul edən, vaxtın {0} %-i"
+
+msgid "Banda estimada para enviar"
+msgstr "Təxmini göndərmə zolağı"
+
+msgid "Banda estimada para receber"
+msgstr "Təxmini qəbul zolağı"
+
+msgid "Bytes repetidos"
+msgstr "Təkrar göndərilən baytlar"
+
+msgid "Esperas esgotadas"
+msgstr "Vaxtı bitən gözləmələr"
+
+msgid "Espera antes de repetir"
+msgstr "Təkrar göndərmədən əvvəl gözləmə"
+
+msgid "Variação da demora"
+msgstr "Gecikmənin dəyişməsi"
+
+msgid "Janela de envio"
+msgstr "Göndərmə pəncərəsi"
+
+msgid "Maior pacote"
+msgstr "Ən böyük paket"
+
+msgid "Centro de dados"
+msgstr "Data mərkəzi"
+
+msgid "Compatível"
+msgstr "Uyğunluq"
+
+msgid "Internet, ajustada"
+msgstr "İnternet, fərdi"
+
+msgid "Centro de dados, ajustada"
+msgstr "Data mərkəzi, fərdi"
+
+msgid "Destinos diferentes"
+msgstr "Müxtəlif təyinatlar"
+
+msgid "Regra do firewall"
+msgstr "Firewall qaydası"
+
+msgid "Vezes"
+msgstr "Dəfə sayı"
+
+msgid "Última vez"
+msgstr "Son dəfə"
+
+msgid "Observações"
+msgstr "Qeydlər"
+
+msgid "Só este computador"
+msgstr "Yalnız bu kompüter"
+
+msgid "Todas as placas"
+msgstr "Bütün şəbəkə adapterləri"
+
+msgid "Uma placa só"
+msgstr "Yalnız bir adapter"
+
+msgid "Rede local"
+msgstr "Yerli şəbəkə"
+
+msgid "Grupo (multidifusão)"
+msgstr "Qrup (multicast)"
+
+msgid "Internet"
+msgstr "İnternet"
+
+msgid "Rede do provedor"
+msgstr "Provayderin şəbəkəsi"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "portu proqram seçməyib, Windows verib"
+
+msgid "Nenhum programa esperava"
+msgstr "Heç bir proqram dinləmirdi"
+
+msgid "a primeira em {0}"
+msgstr "birincisi: {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "administrator tərəfindən ayrılıb; onu yalnız ayıran aça bilər"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "Windows xidməti tərəfindən ayrılıb (adətən virtual maşınların xidməti); başqa heç bir proqram onu aça bilməz"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "bu Windows firewall-un nəyi blokladığını qeyd etmir"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "Windows firewall-u cavab vermədi"
+
+msgid "serviço que não diz o nome"
+msgstr "adını bildirməyən xidmət"
+
+msgid "Placa de rede"
+msgstr "Şəbəkə adapteri"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "Seçimlərdə, Şəbəkə vərəqində açılır"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "Şəbəkə alətlərində (sağ klik) və ya Seçimlərdə, Şəbəkə vərəqində açın"

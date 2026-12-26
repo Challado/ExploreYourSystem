@@ -453,6 +453,7 @@ fn main() -> Result<()> {
         // Sem a opção gravada, quem tinha escolhido bits na página Rede continua com bits.
         network::set_measure(store.flag(network::REPLIES_KEY, false));
         connections::set_delay(store.flag(connections::DELAY_KEY, false));
+        connections::owners::set(store.flag(connections::owners::KEY, false));
         perf::set_net_bits(store.flag(perf::NET_BITS_KEY, store.number("net.unit", 0) == 1));
         gpu::set_decimals(store.number(gpu::DECIMALS_KEY, 2));
         gpu::set_vendor_sensors(store.flag(gpu::VENDOR_KEY, true));

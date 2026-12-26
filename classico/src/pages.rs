@@ -346,6 +346,20 @@ pub static PAGES: [Page; 20] = [
             more(col("Signatário", 160)),
             more(col("Nome da empresa", 130)),
             more(col("Linha de comando", 260)),
+            col("Alcance", 110),
+            col("Dono do endereço", 160),
+            col("País do registro", 110),
+            more(col("Rede do endereço", 160)),
+            more(col("Endereço físico", 120)),
+            col("Programa do outro lado", 130),
+            col("Serviço RPC", 130),
+            more(col("Placa de rede", 130)),
+            more(num("Aberta há", 90)),
+            more(col("Descrição", 180)),
+            col("Firewall", 130),
+            num("Vezes", 50),
+            col("Última vez", 120),
+            col("Observações", 260),
         ],
     },
     Page {
@@ -538,7 +552,11 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
     let cell = |column: usize| move |row: &Row| row.cells.get(column).map_or(String::new(), |cell| cell.text.clone());
     match page {
         TASKS | MODULES => divide(rows, &[], cell(2)),
-        CONNECTIONS | FILES => divide(rows, &[], cell(0)),
+        CONNECTIONS => {
+            divide(rows, &crate::connections::SUBJECTS, |row| tr(crate::connections::subject(row)));
+            divide(rows, &[], |row| if row.key.starts_with("reserved") { String::new() } else { cell(0)(row) });
+        }
+        FILES => divide(rows, &[], cell(0)),
         WINDOWS => divide(rows, &[], cell(3)),
         UNINSTALL => {
             divide(rows, &["Programas", "Atualizações"], |row| tr(if row.cells.get(8).is_none_or(|cell| cell.text.is_empty()) { "Programas" } else { "Atualizações" }));

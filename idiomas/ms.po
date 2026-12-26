@@ -10756,9 +10756,6 @@ msgstr "Respons rangkaian dan penghala"
 msgid "não medidas"
 msgstr "tidak diukur"
 
-msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Geral"
-msgstr "hidupkannya dalam Alat rangkaian (klik kanan) atau dalam Pilihan, tab Am"
-
 msgid "Respostas da rede"
 msgstr "Respons rangkaian"
 
@@ -17764,9 +17761,6 @@ msgstr "Menyekat"
 msgid "Só este computador chega"
 msgstr "Hanya komputer ini mencapainya"
 
-msgid "Medir a demora de cada conexão TCP"
-msgstr "Ukur kelewatan setiap sambungan TCP"
-
 msgid "Passando para a placa"
 msgstr "Berpindah ke kad"
 
@@ -17805,9 +17799,6 @@ msgstr "Kelewatan"
 
 msgid "Firewall:"
 msgstr "Firewall:"
-
-msgid "Liga, enquanto a página Conexões está aberta, um contador que o Windows guarda em cada uma. Não manda nada pela rede."
-msgstr "Semasa halaman Sambungan terbuka, menghidupkan pembilang yang disimpan Windows pada setiap sambungan. Tidak menghantar apa-apa melalui rangkaian."
 
 msgid "{0} MHz ({1} a {2} MHz)"
 msgstr "{0} MHz ({1} hingga {2} MHz)"
@@ -22314,3 +22305,192 @@ msgstr "Cara menanggalkan"
 
 msgid "Desligar para poupar energia"
 msgstr "Matikan untuk menjimatkan kuasa"
+
+msgid "Medir a demora e o desempenho de cada conexão TCP"
+msgstr "Ukur kelewatan dan prestasi setiap sambungan TCP"
+
+msgid "Liga, enquanto a página Conexões está aberta, os contadores que o Windows guarda em cada uma: a demora, o que segura o envio e a banda. Não manda nada pela rede."
+msgstr "Semasa halaman Sambungan terbuka, menghidupkan pembilang yang disimpan Windows pada setiap sambungan: kelewatan, perkara yang menahan penghantaran dan lebar jalur. Tidak menghantar apa-apa melalui rangkaian."
+
+msgid "Descobrir de quem é cada endereço da Internet"
+msgstr "Ketahui pemilik setiap alamat Internet"
+
+msgid "Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala."
+msgstr "Memaparkan syarikat dan negara setiap destinasi dalam Sambungan. Program bertanya kepada jadual awam, yang akan mengetahui rangkaian yang dihubungi komputer ini."
+
+msgid "Para saber de quem é um endereço, o programa pergunta, pelo servidor de nomes de sempre, a uma tabela pública e gratuita: a da Team Cymru. Ela fica sabendo com que redes este computador fala, e só o começo de cada endereço, nunca ele inteiro. Endereços de casa não são perguntados, e tudo só acontece com a página Conexões aberta."
+msgstr "Untuk mengetahui pemilik sesuatu alamat, program bertanya kepada jadual awam percuma yang diselenggara oleh Team Cymru, melalui pelayan DNS biasa anda. Jadual itu akan mengetahui rangkaian yang dihubungi komputer ini, dan hanya bahagian awal setiap alamat, bukan alamat penuh. Alamat dalam rangkaian anda sendiri tidak ditanya, dan semua ini hanya berlaku semasa halaman Sambungan terbuka."
+
+msgid "O país é o do registro da rede, que pode não ser aquele em que o servidor está."
+msgstr "Negara yang dipaparkan ialah tempat rangkaian itu didaftarkan, yang mungkin berbeza daripada lokasi pelayan."
+
+msgid "Portas presas, sem conexão"
+msgstr "Port dipegang, tanpa sambungan"
+
+msgid "Barradas pelo firewall"
+msgstr "Disekat oleh tembok api"
+
+msgid "Portas separadas pelo Windows"
+msgstr "Port dikhaskan oleh Windows"
+
+msgid "Barrada"
+msgstr "Disekat"
+
+msgid "Separada"
+msgstr "Dikhaskan"
+
+msgid "Portas {0} a {1}"
+msgstr "Port {0} hingga {1}"
+
+msgid "Alcance"
+msgstr "Jangkauan"
+
+msgid "Alcance:"
+msgstr "Jangkauan:"
+
+msgid "Dono do endereço"
+msgstr "Pemilik alamat"
+
+msgid "Dono do endereço:"
+msgstr "Pemilik alamat:"
+
+msgid "País do registro"
+msgstr "Negara pendaftaran"
+
+msgid "País:"
+msgstr "Negara:"
+
+msgid "Rede do endereço"
+msgstr "Rangkaian alamat"
+
+msgid "Endereço físico"
+msgstr "Alamat fizikal"
+
+msgid "Programa do outro lado"
+msgstr "Program di hujung sana"
+
+msgid "Serviço RPC"
+msgstr "Perkhidmatan RPC"
+
+msgid "Quem atende pelo HTTP do Windows"
+msgstr "Yang menjawab melalui HTTP Windows"
+
+msgid "Endereços HTTP registrados"
+msgstr "Alamat HTTP berdaftar"
+
+msgid "O que segura o envio"
+msgstr "Penahan penghantaran"
+
+msgid "O próprio programa, {0} % do tempo"
+msgstr "Program itu sendiri, {0} % daripada masa"
+
+msgid "A rede, {0} % do tempo"
+msgstr "Rangkaian, {0} % daripada masa"
+
+msgid "Quem recebe, {0} % do tempo"
+msgstr "Penerima, {0} % daripada masa"
+
+msgid "Banda estimada para enviar"
+msgstr "Anggaran lebar jalur penghantaran"
+
+msgid "Banda estimada para receber"
+msgstr "Anggaran lebar jalur penerimaan"
+
+msgid "Bytes repetidos"
+msgstr "Bait dihantar semula"
+
+msgid "Esperas esgotadas"
+msgstr "Tamat masa"
+
+msgid "Espera antes de repetir"
+msgstr "Tempoh menunggu sebelum hantar semula"
+
+msgid "Variação da demora"
+msgstr "Variasi kelewatan"
+
+msgid "Janela de envio"
+msgstr "Tetingkap penghantaran"
+
+msgid "Maior pacote"
+msgstr "Paket terbesar"
+
+msgid "Centro de dados"
+msgstr "Pusat data"
+
+msgid "Compatível"
+msgstr "Keserasian"
+
+msgid "Internet, ajustada"
+msgstr "Internet, tersuai"
+
+msgid "Centro de dados, ajustada"
+msgstr "Pusat data, tersuai"
+
+msgid "Destinos diferentes"
+msgstr "Destinasi berlainan"
+
+msgid "Regra do firewall"
+msgstr "Peraturan tembok api"
+
+msgid "Vezes"
+msgstr "Bilangan kali"
+
+msgid "Última vez"
+msgstr "Kali terakhir"
+
+msgid "Observações"
+msgstr "Catatan"
+
+msgid "Só este computador"
+msgstr "Komputer ini sahaja"
+
+msgid "Todas as placas"
+msgstr "Semua penyesuai"
+
+msgid "Uma placa só"
+msgstr "Satu penyesuai sahaja"
+
+msgid "Rede local"
+msgstr "Rangkaian setempat"
+
+msgid "Grupo (multidifusão)"
+msgstr "Kumpulan (multisiar)"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Rede do provedor"
+msgstr "Rangkaian penyedia"
+
+msgid "porta dada pelo Windows, não escolhida pelo programa"
+msgstr "port diberikan oleh Windows, bukan dipilih oleh program"
+
+msgid "Nenhum programa esperava"
+msgstr "Tiada program yang mendengar"
+
+msgid "a primeira em {0}"
+msgstr "yang pertama pada {0}"
+
+msgid "separada por um administrador; só quem a separou consegue abri-la"
+msgstr "dikhaskan oleh pentadbir; hanya pihak yang mengkhaskannya boleh membukanya"
+
+msgid "separada por um serviço do Windows (em geral, o das máquinas virtuais); nenhum outro programa consegue abri-la"
+msgstr "dikhaskan oleh perkhidmatan Windows (biasanya perkhidmatan mesin maya); tiada program lain boleh membukanya"
+
+msgid "este Windows não está anotando o que o firewall barra"
+msgstr "Windows ini tidak merekodkan apa yang disekat oleh tembok api"
+
+msgid "o firewall do Windows não respondeu"
+msgstr "tembok api Windows tidak menjawab"
+
+msgid "serviço que não diz o nome"
+msgstr "perkhidmatan yang tidak menyatakan namanya"
+
+msgid "Placa de rede"
+msgstr "Penyesuai rangkaian"
+
+msgid "liga-se em Opções, aba Rede"
+msgstr "hidupkannya dalam Pilihan, tab Rangkaian"
+
+msgid "ligue nas Ferramentas de rede (botão direito) ou em Opções, aba Rede"
+msgstr "hidupkannya dalam Alat rangkaian (klik kanan) atau dalam Pilihan, tab Rangkaian"
