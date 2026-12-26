@@ -76,8 +76,8 @@ pub const SUBJECTS: [(&str, &[usize]); 6] = [
     ("Processo", &[0, 1, 8, 42, 16, 41, 20, 38, 11, 39, 40, 45, 61, 56, 57]),
     ("Arquivo", &[6, 7, 14, 19, 15, 43, 44, 58, 59, 55]),
     ("Segurança", &[5, 12, 47, 48, 54, 53, 60, 62]),
-    ("Processador", &[2, 9, 30, 29, 13, 35, 46, 4, 37, 36, 52]),
-    ("Memória", &[3, 21, 10, 22, 28, 23, 24, 25, 50, 26, 51, 27, 49]),
+    ("Processador", &[2, 63, 9, 30, 29, 13, 35, 46, 4, 37, 36, 52]),
+    ("Memória", &[3, 64, 21, 10, 22, 28, 23, 24, 25, 50, 26, 51, 27, 49]),
     ("E/S", &[17, 18, 34, 31, 32, 33]),
 ];
 
@@ -153,6 +153,8 @@ pub static PAGES: [Page; 20] = [
             more(col("Sendo depurado", 80)),
             more(col("Aberto pelo atalho", 220)),
             more(col("Em objeto de trabalho", 90)),
+            more(num("CPU com os filhos", 120)),
+            more(num("Mem usada com os filhos (K)", 170)),
         ],
     },
     Page {
@@ -799,6 +801,26 @@ fn old_programs(p: &sys::Process) -> Vec<Row> {
     sys::old_programs(p.pid).into_iter().map(one).collect()
 }
 
+/// O processador e a memória (K) de cada processo somados aos dos que ele abriu, e aos dos que
+/// estes abriram.
+fn families(list: &[sys::Process]) -> Vec<(u32, (u64, u64))> {
+    // Pai que abriu depois do filho é outro processo com o número reaproveitado.
+    let above = |p: &sys::Process| list.iter().position(|other| other.pid == p.parent && other.pid != p.pid && other.started <= p.started);
+    let parents: Vec<Option<usize>> = list.iter().map(above).collect();
+    let mut sums: Vec<(u32, (u64, u64))> = list.iter().map(|p| (p.pid, (0, 0))).collect();
+    for (own, p) in list.iter().enumerate() {
+        let (mut at, mut seen) = (Some(own), Vec::new());
+        while let Some(here) = at {
+            let sum = &mut sums[here].1;
+            *sum = (sum.0 + u64::from(p.cpu.unwrap_or(0)), sum.1 + u64::from(p.memory_k));
+            seen.push(here);
+            // Sem a hora de cada um, dois podem se dizer pai um do outro.
+            at = parents[here].filter(|next| !seen.contains(next));
+        }
+    }
+    sums
+}
+
 fn processes(sys: &mut Sys) -> Vec<Row> {
     let nt = windows().nt;
     let tick = unsafe { GetTickCount() }.max(1);
@@ -809,6 +831,7 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
     let now = present();
     let wants = |column: usize| sys.wanted.contains(&column);
     let sockets = if wants(56) || wants(57) { crate::connections::counts() } else { None };
+    let families = families(&sys.processes);
     let old: Vec<Row> = sys.processes.iter().filter(|p| nt && p.name.eq_ignore_ascii_case("ntvdm.exe")).flat_map(old_programs).collect();
     let mut rows: Vec<Row> = sys.processes
         .iter()
@@ -825,6 +848,7 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
             // Pai que abriu depois do filho é outro processo com o número reaproveitado.
             let parent = sys.process(p.parent).filter(|above| above.pid != p.pid && above.started <= p.started);
             let info = &p.info;
+            let whole = families.iter().find(|(pid, _)| *pid == p.pid).map(|(_, sum)| *sum);
             Row {
                 key: process_key(p.pid),
                 parent: parent.map(|above| process_key(above.pid)),
@@ -895,6 +919,8 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
                     yes_no(live.debugged),
                     t(&info.shortcut),
                     yes_no(live.in_job),
+                    maybe(p.cpu.and(whole), |(cpu, _)| Cell { text: if cpu == 0 { String::new() } else { tenths(cpu) }, number: Some(cpu as i64) }),
+                    maybe(whole, |(_, memory_k)| n(memory_k)),
                 ],
                 path: info.path.clone(),
                 pid: p.pid,
@@ -1255,6 +1281,16 @@ pub fn swapped(data: &[u8], words: core::ops::Range<usize>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cada_um_com_os_filhos() {
+        let one = |pid, parent, cpu, memory_k| sys::Process { pid, parent, cpu: Some(cpu), memory_k, ..sys::Process::default() };
+        let sums = families(&[one(1, 0, 10, 100), one(2, 1, 20, 200), one(3, 2, 30, 300), one(4, 99, 1, 1)]);
+        assert_eq!(sums, [(1, (60, 600)), (2, (50, 500)), (3, (30, 300)), (4, (1, 1))]);
+        // Dois que se dizem pai um do outro: cada um conta uma vez, e acaba.
+        let sums = families(&[one(1, 2, 1, 1), one(2, 1, 2, 2), one(3, 1, 4, 4)]);
+        assert_eq!(sums, [(1, (7, 7)), (2, (7, 7)), (3, (4, 4))]);
+    }
 
     #[test]
     fn executavel_da_linha_de_comando() {
