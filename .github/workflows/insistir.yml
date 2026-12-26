@@ -1,0 +1,78 @@
+# Só à mão: abre o programa dezenas de vezes, à procura de uma queda que só acontece às
+# vezes, e mostra onde ela foi. Não publica nada.
+name: Insistir
+on:
+  workflow_dispatch:
+    inputs:
+      rodadas:
+        description: Quantas rodadas, de seis janelas cada uma
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  insistir:
+    name: ${{ matrix.alvo }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - alvo: i686-win7-windows-msvc
+            depurador: x86
+          - alvo: x86_64-win7-windows-msvc
+            depurador: x64
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add rust-src
+      - name: Compilar
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: -C target-feature=+crt-static --cfg windows_slim_errors -C link-arg=/MAP:${{ github.workspace }}\mapa.txt
+        run: cargo build --release --locked "-Zbuild-std=std,panic_abort" --target ${{ matrix.alvo }}
+      - name: Abrir muitas vezes
+        run: |
+          $quedas = Join-Path $env:RUNNER_TEMP 'quedas'
+          mkdir $quedas | Out-Null
+          $chave = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps'
+          New-Item $chave -Force | Out-Null
+          Set-ItemProperty $chave DumpFolder $quedas
+          Set-ItemProperty $chave DumpType 1 -Type DWord
+          Set-ItemProperty $chave DumpCount 5 -Type DWord
+          $programa = Resolve-Path "target/${{ matrix.alvo }}/release/exploreyoursystem.exe"
+          $caiu = 0
+          foreach ($vez in 1..${{ inputs.rodadas }}) {
+            $abertos = foreach ($qual in 1..6) {
+              $ini = Join-Path $env:RUNNER_TEMP "teste-$qual.ini"
+              Set-Content $ini 'ui.language=pt'
+              Start-Process $programa -ArgumentList '--offscreen', '--window', '--config', $ini -PassThru
+            }
+            Start-Sleep 12
+            foreach ($um in $abertos) {
+              $um.Refresh()
+              if ($um.HasExited) { $caiu++; "Rodada ${vez}: fechou sozinho, código $('{0:X8}' -f $um.ExitCode)" } else { Stop-Process -Id $um.Id -Force }
+            }
+            if ($caiu -ge 3) { break }
+          }
+          "Quedas: $caiu"
+          Start-Sleep 5
+          $cdb = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\${{ matrix.depurador }}\cdb.exe"
+          "Depurador: $(Test-Path $cdb)"
+          Get-ChildItem $quedas
+          foreach ($queda in Get-ChildItem $quedas -Filter *.dmp | Select-Object -First 3) {
+            "===== $($queda.Name)"
+            if (Test-Path $cdb) { & $cdb -z $queda.FullName -c '.ecxr; r; u eip-20 L20; kb 60; dps esp L100; ~*k 30; lm; q' }
+          }
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1000 } -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object Message
+          if ($caiu) { exit 1 }
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: mapa-${{ matrix.depurador }}
+          path: mapa.txt
