@@ -28,7 +28,7 @@ pub const MEMORY: Shape = Shape {
     folders: false,
 };
 pub const OBJECTS: Shape =
-    Shape { key: "details.objects", columns: &[("Item", 270, false), ("Valor", 330, false), ("Identificador", 90, true), ("Acesso", 150, false)], every: 5, folders: false };
+    Shape { key: "details.objects", columns: &[("Item", 270, false), ("Valor", 330, false), ("Identificador", 90, true), ("Acesso", 150, false), ("Situação", 190, false), ("Tamanho (K)", 90, true), ("Cópias", 70, true), ("Marcas do identificador", 180, false)], every: 5, folders: false };
 pub const MODULES: Shape = Shape {
     key: "details.modules",
     // As quatro primeiras vêm de antes: as larguras gravadas continuam valendo.
@@ -438,12 +438,25 @@ pub fn objects(pid: u32) -> Page {
         rows.push(row("Quantos de cada tipo", [ours(title), value(thousands(count as u64), count as f64)]));
     }
     let handle = |handle: u64| value(format!("0x{handle:X}"), handle as f64);
-    for file in crate::handles::open_files(Some(pid)) {
-        rows.push(row("Arquivos e pastas", [ours(file.kind.text()), raw(file.path), handle(file.handle), ours(crate::objects::access_text(file.kind.rights(), file.access))]));
+    let copies = |copies: u32| if copies == 0 { ours("") } else { value(thousands(copies as u64), copies as f64) };
+    let files = crate::handles::open_files(Some(pid));
+    let states = crate::openfiles::states(pid, &files);
+    for (file, state) in files.into_iter().zip(states) {
+        rows.push(row("Arquivos e pastas", [
+            ours(file.kind.text()),
+            raw(file.path),
+            handle(file.handle),
+            ours(crate::objects::access_text(file.kind.rights(), file.access)),
+            ours(state),
+            file.size.map_or(ours(""), |size| value(thousands(size.div_ceil(1024)), size as f64)),
+            copies(file.copies),
+            ours(crate::openfiles::marks_text(file.inherited, file.guarded)),
+        ]));
     }
     for object in found.objects {
         let access = crate::objects::access_text(&object.kind, object.access);
-        rows.push(row("Outros objetos", [ours(crate::objects::kind_text(&object.kind)), raw(object.name), handle(object.handle), ours(access)]));
+        let marks = crate::openfiles::marks_text(object.inherited, object.guarded);
+        rows.push(row("Outros objetos", [ours(crate::objects::kind_text(&object.kind)), raw(object.name), handle(object.handle), ours(access), ours(""), ours(""), copies(object.copies), ours(marks)]));
     }
     Page { rows, pending: false }
 }

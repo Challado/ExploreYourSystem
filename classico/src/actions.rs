@@ -6,6 +6,7 @@ use alloc::vec::Vec;
 
 use crate::connections::owners;
 use crate::app::with;
+use crate::handles::{shell, who};
 use crate::pages::{self, *};
 use crate::reg::Key;
 use crate::sys::{PRIORITIES, windows};
@@ -46,7 +47,13 @@ const ALL_LIMITS: usize = 26;
 const DETAILS: usize = 27;
 const CLOSE_HANDLE: usize = 28;
 const MEASURE: usize = 29;
-const IN_POPUP: usize = 30;
+/// Quem está com o arquivo da linha: ver, pedir que feche, finalizar o dela, finalizar todos.
+const WHO: usize = 78;
+const ASK_HOLDER: usize = 79;
+const END_HOLDER: usize = 80;
+const END_HOLDERS: usize = 81;
+const IN_EXPLORER: usize = 82;
+const IN_POPUP: usize = 83;
 const PRIORITY: usize = 30;
 const START_TYPE: usize = 40;
 const CLEAR_USAGE: usize = 60;
@@ -124,6 +131,22 @@ pub fn menu(main: H, at: Point) {
                 }
                 menu.line();
             }
+            // Do mais educado ao mais bruto. O que só está mapeado não tem identificador a fechar.
+            FILES if row.pid != 0 || row.target != Target::Nothing => {
+                if row.pid != 0 {
+                    menu.item(ASK_HOLDER, "Pedir ao programa que feche");
+                }
+                if row.target != Target::Nothing {
+                    menu.item(CLOSE_HANDLE, "Fechar identificador…");
+                }
+                if row.pid != 0 {
+                    menu.item(END_HOLDER, "Finalizar o processo que está com ele…");
+                }
+                if crate::handles::holders(&row).len() > 1 {
+                    menu.item(END_HOLDERS, "Finalizar todos os que estão com ele…");
+                }
+                menu.line();
+            }
             SENSORS if row.target != Target::Nothing => {
                 if !worded(&row.key) {
                     menu.item(SET_LIMIT, "Limites e aviso deste sensor…");
@@ -136,9 +159,6 @@ pub fn menu(main: H, at: Point) {
             _ => {}
         }
         match &row.target {
-            Target::Handle(..) => {
-                menu.item(CLOSE_HANDLE, "Fechar identificador…").line();
-            }
             Target::Task16(..) => {
                 menu.item(KILL, "Encerrar tarefa").line();
             }
@@ -182,7 +202,7 @@ pub fn menu(main: H, at: Point) {
         }
         menu.item(DETAILS, "Detalhes…");
         if pages::folder(&row.path).is_some() {
-            menu.item(FOLDER, "Explorar pasta do arquivo").item(PROPERTIES, "Propriedades do arquivo").line();
+            menu.item(FOLDER, "Explorar pasta do arquivo").item(PROPERTIES, "Propriedades do arquivo").item(WHO, who::LABEL).line();
         }
         menu.with_key(COPY, "Copiar linha", "Ctrl+C");
     }
@@ -212,6 +232,9 @@ pub fn menu(main: H, at: Point) {
     if page == CONNECTIONS {
         menu.check(OWNERS, owners::LABEL, owners::on());
         menu.check(REPLIES, "Medir as respostas da rede e do roteador", crate::network::asks());
+    }
+    if page == FILES {
+        menu.check(IN_EXPLORER, shell::LABEL, shell::on());
     }
     if page == HISTORY {
         menu.item(CLEAR_HISTORY, "Limpar o histórico");
@@ -249,6 +272,9 @@ pub fn act(main: H, action: usize) {
         }
         crate::app::change(|config| config.set(key, u32::from(on)));
         return window::refresh(true);
+    }
+    if action == IN_EXPLORER {
+        return shell::set(main, !shell::on());
     }
     if action == ALL_LIMITS {
         return limitbox::choose(main);
@@ -349,6 +375,16 @@ pub fn act(main: H, action: usize) {
             }
             return;
         }
+        WHO => return who::open(main, &row.path),
+        ASK_HOLDER | END_HOLDER | END_HOLDERS => {
+            let holders = crate::handles::holders(&row);
+            let holders = if action == END_HOLDERS { &holders[..] } else { &holders[..holders.len().min(1)] };
+            let path = row.cells.get(crate::handles::PATH).map_or("", |cell| cell.text.as_str());
+            if if action == ASK_HOLDER { who::ask_to_close(main, holders) } else { who::end(main, path, holders) } {
+                window::refresh(true);
+            }
+            return;
+        }
         PROPERTIES if row.path.contains('\\') => properties(main, &row.path),
         GO_PROCESS => {
             window::select(PROCESSES);
@@ -414,17 +450,12 @@ pub fn act(main: H, action: usize) {
                 }
                 unsafe { VDMTerminateTaskWOW(*host, *task) != 0 }
             }
-            Target::Handle(pid, handle, object) if action == CLOSE_HANDLE => {
-                let path = row.cells.get(3).map_or("", |cell| cell.text.as_str());
-                let (question, risk) = if row.path.is_empty() {
-                    ("Fechar este objeto dentro de {0} (PID {1})?", "O programa não é avisado: ele pode falhar ou parar de responder.")
-                } else {
-                    ("Fechar este arquivo dentro de {0} (PID {1})?", "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou.")
-                };
-                if !confirm(main, &format!("{}\n\n{path}\n\n{}", fill(question, &[&name, &pid.to_string()]), tr(risk))) {
-                    return;
+            target @ (Target::Handle(..) | Target::Remote(..)) if action == CLOSE_HANDLE => {
+                let path = row.cells.get(crate::handles::PATH).map_or("", |cell| cell.text.as_str());
+                if who::release(main, target, &name, path, !row.path.is_empty()) {
+                    window::refresh(true);
                 }
-                crate::handles::close(*pid, *handle, *object)
+                return;
             }
             Target::Connection(entry) if action == CLOSE_CONNECTION => (unsafe { SetTcpEntry(entry.as_ptr()) }) == 0,
             Target::Value(root, key, value) if action == REMOVE_ENTRY => {
@@ -477,7 +508,7 @@ fn family(pid: u32) -> Vec<u32> {
     list
 }
 
-fn kill(pid: u32) -> bool {
+pub fn kill(pid: u32) -> bool {
     unsafe {
         let process = OpenProcess(1, 0, pid);
         if process == 0 {
@@ -543,6 +574,15 @@ fn change_service(main: H, service: &str, name: &str, action: usize) -> Option<b
     } else if action != START_SERVICE {
         return None;
     }
+    Some(control_service(service, kind, action))
+}
+
+/// Para um serviço, sem perguntar.
+pub fn stop_service(service: &str) -> bool {
+    control_service(service, None, STOP_SERVICE)
+}
+
+fn control_service(service: &str, kind: Option<usize>, action: usize) -> bool {
     let wanted = crate::text::utf16(service);
     unsafe {
         let manager = OpenSCManagerA(0, 0, 1);
@@ -574,7 +614,7 @@ fn change_service(main: H, service: &str, name: &str, action: usize) -> Option<b
             };
         CloseServiceHandle(handle);
         CloseServiceHandle(manager);
-        Some(ok)
+        ok
     }
 }
 

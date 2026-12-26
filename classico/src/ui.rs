@@ -241,6 +241,35 @@ pub fn pick_color(owner: H, current: u32) -> Option<u32> {
     (unsafe { ChooseColorA(&mut choice) } != 0).then(|| rgb(choice[3] as u32))
 }
 
+/// Pede um arquivo que existe. Um atalho é ele mesmo, e não o que ele abre.
+pub fn choose_file(owner: H) -> Option<String> {
+    let filter = z(&alloc::format!("{}\0*.*\0", tr("Todos os arquivos")));
+    let mut buffer = [0u16; 262];
+    let mut request = [0usize; 19];
+    (request[0], request[1], request[3], request[6]) = (76, owner, filter.at(), 1);
+    (request[7], request[8], request[13]) = (buffer.as_mut_ptr() as usize, 260, 0x4 | 0x8 | 0x1000 | 0x8_0000 | 0x10_0000);
+    let done = aw!(GetOpenFileNameA / GetOpenFileNameW(&mut request)) != 0;
+    // O Windows escreveu em `buffer`, sem que o compilador saiba.
+    let buffer: [u16; 262] = unsafe { core::ptr::read_volatile(&buffer) };
+    done.then(|| crate::text::unz(&buffer))
+}
+
+/// Pede uma pasta ou uma unidade.
+pub fn choose_folder(owner: H) -> Option<String> {
+    let (title, mut name) = (tz("Escolha a pasta ou a unidade:"), [0u16; 262]);
+    // BROWSEINFO: só o que é pasta de verdade.
+    let ask = [owner, 0, name.as_mut_ptr() as usize, title.at(), 1, 0, 0, 0];
+    let list = aw!(SHBrowseForFolderA / SHBrowseForFolderW(ask.as_ptr()));
+    if list == 0 {
+        return None;
+    }
+    let path = crate::text::read(262, |to, _| {
+        aw!(SHGetPathFromIDListA / SHGetPathFromIDListW(list, to));
+    });
+    unsafe { CoTaskMemFree(list) };
+    (!path.is_empty()).then_some(path)
+}
+
 /// Pede um nome de arquivo para gravar.
 pub fn pick_file(owner: H, name: &str) -> Option<String> {
     let filter = z("*.txt\0*.txt\0");

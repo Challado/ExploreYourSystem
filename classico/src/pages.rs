@@ -474,7 +474,10 @@ pub static PAGES: [Page; 20] = [
         branch: 0,
         every: 0,
         sort: 0,
-        columns: &[col("Nome da imagem", 130), num("PID", 60), col("Tipo", 120), col("Caminho", 340), col("Acesso", 120), num("Tamanho (K)", 80), more(num("Posição (K)", 80)), more(num("Identificador", 80)), more(num("Modificado em", 130))],
+        columns: &[col("Nome da imagem", 130), num("PID", 60), col("Tipo", 120), col("Caminho", 340), col("Acesso", 120), num("Tamanho (K)", 80), more(num("Posição (K)", 80)), more(num("Identificador", 80)), more(num("Modificado em", 130)), more(col("Situação", 170)),
+            more(col("Nome da empresa", 130)), more(col("Descrição do programa", 180)), more(col("Usuário", 90)), more(col("Linha de comando", 260)), more(col("Arquivo do programa", 260)), more(col("Serviços do processo", 160)), more(col("Assinatura", 100)), more(col("Signatário", 160)),
+            more(num("Cópias do identificador", 80)), more(col("Marcas do identificador", 180)), col("Também aberto por", 160), col("Bloqueio", 170), col("Quem bloqueia", 130),
+            more(col("Modo de abertura", 160)), more(col("Atributos do arquivo", 130)), more(num("Arquivo criado em", 130)), more(num("Último acesso ao arquivo", 130)), more(num("Espaço em disco (K)", 90)), more(num("Nomes que ele tem", 70)), more(col("Nome do arquivo", 160)), more(col("Extensão", 70)), more(col("Unidade", 70))],
     },
 ];
 
@@ -500,6 +503,8 @@ pub enum Target {
     Task16(u32, u32),
     /// Um identificador de outro programa: o PID, o número e o objeto a que ele leva.
     Handle(u32, u32, u32),
+    /// Um arquivo daqui que outro computador abriu: o número dele e o caminho.
+    Remote(u32, String),
     Sensor(String),
 }
 
@@ -620,7 +625,10 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
             divide(rows, &crate::connections::SUBJECTS, |row| tr(crate::connections::subject(row)));
             divide(rows, &[], |row| if row.key.starts_with("reserved") { String::new() } else { cell(0)(row) });
         }
-        FILES => divide(rows, &[], cell(0)),
+        FILES => {
+            divide(rows, &crate::handles::SUBJECTS, |row| if row.key == "nota" { String::new() } else { tr(crate::handles::subject(row)) });
+            divide(rows, &[], |row| if row.key == "nota" { String::new() } else { cell(0)(row) });
+        }
         WINDOWS => {
             divide(rows, &crate::windowlist::SUBJECTS, |row| tr(crate::windowlist::subject(row)));
             divide(rows, &[], cell(3));

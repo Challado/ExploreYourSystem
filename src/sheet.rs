@@ -408,6 +408,25 @@ fn menu(list: HWND) {
     }
 }
 
+/// A linha escolhida, se não é um nó.
+pub fn selected(list: HWND) -> Option<Row> {
+    let at = usize::try_from(unsafe { send(list, LVM_GETNEXTITEM, usize::MAX, LVNI_SELECTED as isize) }).ok()?;
+    SHEETS.with_borrow(|sheets| match sheets.get(&(list.0 as isize))?.lines.get(at)? {
+        Line::Item { item, .. } => Some(item.clone()),
+        Line::Head { .. } => None,
+    })
+}
+
+/// Troca o que a folha lê (outro arquivo, por exemplo) e lê já.
+pub fn point(list: HWND, read: Read) {
+    SHEETS.with_borrow_mut(|sheets| {
+        if let Some(sheet) = sheets.get_mut(&(list.0 as isize)) {
+            (sheet.read, sheet.arriving, sheet.age) = (read, None, None);
+        }
+    });
+    load(list);
+}
+
 /// A janela da lista vai fechar.
 pub fn forget(list: HWND) {
     if let Some(shape) = SHEETS.with_borrow_mut(|sheets| sheets.remove(&(list.0 as isize))).map(|sheet| sheet.shape) {

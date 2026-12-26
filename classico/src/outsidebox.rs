@@ -31,13 +31,13 @@ const CANCEL: usize = 2;
 
 // --- O que as três usam -------------------------------------------------------------------------
 
-const EDIT: u32 = 0x1_0080;
+pub const EDIT: u32 = 0x1_0080;
 const SECRET: u32 = EDIT | 0x20;
 const DROP: u32 = 0x21_0003;
 /// Em linhas e colunas, uma escolha só, sempre à vista, e o cabeçalho que não ordena.
-const LIST: u32 = 0x1_800D;
+pub const LIST: u32 = 0x1_800D;
 
-fn text_of(window: H) -> String {
+pub fn text_of(window: H) -> String {
     read(1024, |to, size| {
         aw!(GetWindowTextA / GetWindowTextW(window, to, size as i32));
     })
@@ -58,7 +58,7 @@ fn add_text(combo: H, text: &str) {
     send_text(combo, 0x143, 0x143, 0, text.ptr() as isize);
 }
 
-fn columns(list: H, titles: &[(&str, i32)], unit: i32) {
+pub fn columns(list: H, titles: &[(&str, i32)], unit: i32) {
     for (i, (title, width)) in titles.iter().enumerate() {
         let title = tz(title);
         // LVCOLUMN: largura e texto.
@@ -69,17 +69,17 @@ fn columns(list: H, titles: &[(&str, i32)], unit: i32) {
     send(list, 0x1036, 0x20, 0x20);
 }
 
-fn select(list: H, at: usize) {
+pub fn select(list: H, at: usize) {
     send(list, 0x102B, at, [8, 0, 0, 3, 3, 0, 0, 0, 0usize].as_ptr() as isize);
     send(list, 0x1013, at, 0);
 }
 
-fn selected(list: H) -> Option<usize> {
+pub fn selected(list: H) -> Option<usize> {
     usize::try_from(send(list, 0x100C, usize::MAX, 2)).ok()
 }
 
 /// Refaz a lista, mantendo a linha escolhida.
-fn fill_rows(list: H, rows: &[Vec<String>], at: Option<usize>) {
+pub fn fill_rows(list: H, rows: &[Vec<String>], at: Option<usize>) {
     send(list, 0x000B, 0, 0);
     send(list, 0x1009, 0, 0);
     for (i, cells) in rows.iter().enumerate() {
@@ -97,24 +97,24 @@ fn fill_rows(list: H, rows: &[Vec<String>], at: Option<usize>) {
 }
 
 /// Monta uma caixa: as medidas são as de uma letra de 13 pontos.
-struct Maker {
-    window: H,
+pub struct Maker {
+    pub window: H,
     font: H,
-    unit: i32,
+    pub unit: i32,
     right: i32,
 }
 
 impl Maker {
-    fn new(class: &str, title: &str, width: i32, height: i32, owner: H) -> Option<Self> {
+    pub fn new(class: &str, title: &str, width: i32, height: i32, owner: H) -> Option<Self> {
         let (font, unit) = with(|app| (app.font, app.unit))?;
         let window = frame(class, title, width * unit / 13, height * unit / 13, owner);
         Some(Self { window, font, unit, right: client(window).right })
     }
-    fn add(&self, class: &str, text: &str, style: u32, id: usize, x: i32, y: i32, w: i32, h: i32) -> H {
+    pub fn add(&self, class: &str, text: &str, style: u32, id: usize, x: i32, y: i32, w: i32, h: i32) -> H {
         let s = |v: i32| v * self.unit / 13;
         control(class, text, style, Rect::new(s(x), s(y), s(x + w).min(self.right - s(8)), s(y + h)), self.window, id, self.font)
     }
-    fn label(&self, text: &str, x: i32, y: i32, w: i32, h: i32) -> H {
+    pub fn label(&self, text: &str, x: i32, y: i32, w: i32, h: i32) -> H {
         self.add("STATIC", &tr(text), 0x80, 0, x, y, w, h)
     }
     /// O nome de um campo.
@@ -133,7 +133,7 @@ impl Maker {
         least.max(self.span(&tr(text)) + 22)
     }
     /// Botões lado a lado: cada um com o lugar de que precisa, e o que sobra dividido entre todos.
-    fn buttons<const N: usize>(&self, which: [(usize, &str); N], x: i32, y: i32, w: i32) -> [H; N] {
+    pub fn buttons<const N: usize>(&self, which: [(usize, &str); N], x: i32, y: i32, w: i32) -> [H; N] {
         let wants = which.map(|(_, text)| self.room(text, 60));
         let (free, asked) = (w - 6 * (N as i32 - 1), wants.iter().sum::<i32>());
         let mut left = x;

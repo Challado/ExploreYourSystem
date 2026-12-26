@@ -419,6 +419,21 @@ pub fn spread<T: Default + Send>(paths: &[&str], ask: impl Fn(&str) -> T + Sync)
     })
 }
 
+/// O nome de cada processo, inclusive dos que não se deixam abrir.
+pub fn names() -> HashMap<u32, String> {
+    use windows::Win32::System::Diagnostics::ToolHelp::{PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS};
+    let mut out = HashMap::new();
+    let Ok(list) = (unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) }).map(Owned) else { return out };
+    let mut entry = PROCESSENTRY32W { dwSize: size_of::<PROCESSENTRY32W>() as u32, ..Default::default() };
+    let mut more = unsafe { Process32FirstW(list.0, &mut entry) }.is_ok();
+    while more {
+        let end = entry.szExeFile.iter().position(|&c| c == 0).unwrap_or(entry.szExeFile.len());
+        out.insert(entry.th32ProcessID, String::from_utf16_lossy(&entry.szExeFile[..end]));
+        more = unsafe { Process32NextW(list.0, &mut entry) }.is_ok();
+    }
+    out
+}
+
 /// Um módulo (executável ou DLL) carregado num processo.
 #[derive(Clone)]
 pub struct Module {

@@ -12,6 +12,7 @@ use crate::reg::Key;
 use crate::sensors::DIRECT;
 use crate::text::*;
 use crate::tray::{HINTS, LINES};
+use crate::handles::shell;
 use crate::trayicons::{self, HEAT, ICONS, OUTSIDE, PLACES, Slot};
 use crate::ui::*;
 use crate::win::*;
@@ -320,6 +321,8 @@ fn fields(b: &mut Builder) {
     b.check(owners::KEY, owners::LABEL, config.on(owners::KEY, false));
     let at = b.row(18, 385, 50);
     b.label("Mostra em Conexões a empresa e o país de cada destino. Pergunta a uma tabela pública, que fica sabendo com que redes este computador fala.", at);
+    b.y += b.px(48);
+    b.check(shell::KEY, shell::LABEL, shell::on());
 
     (b.tab, b.y) = (1, b.area.top);
     for icon in &ICONS[..HEAT] {
@@ -644,6 +647,7 @@ fn accept() -> bool {
     // Grava, e avisa se não der.
     crate::app::save("language", &language);
     set_language(&language);
+    shell::refresh();
     true
 }
 

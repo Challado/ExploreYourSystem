@@ -623,6 +623,40 @@ fn shares_old() -> (Option<Vec<Line>>, [Vec<Line>; 2]) {
     }
 }
 
+/// Um arquivo daqui que outro computador mantém aberto.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Remote {
+    pub id: u32,
+    pub path: String,
+    pub user: String,
+    /// Leitura (1), gravação (2) e criação (4).
+    pub rights: u32,
+    pub locks: u32,
+}
+
+pub fn remote_files() -> Vec<Remote> {
+    let mut out = Vec::new();
+    unsafe {
+        if windows().nt {
+            listed(5, |to, read, total| NetFileEnum(0, 0, 0, 3, to, u32::MAX, read, total, 0), |row| out.push(Remote { id: row[0] as u32, path: wide_text(row[3]), user: wide_text(row[4]), rights: row[1] as u32, locks: row[2] as u32 }));
+        } else {
+            let (mut data, mut read, mut total) = (vec![0u8; 32 << 10], 0u16, 0u16);
+            let status = svrapi::NetFileEnum(0, 0, 50, data.as_mut_ptr(), data.len() as u32, &mut read, &mut total);
+            if status == 0 || status == 234 {
+                out.extend(data.chunks_exact(20).take(read as usize).map(|row| Remote { id: u32_at(row, 0), path: page_text(u32_at(row, 8)), user: page_text(u32_at(row, 12)), rights: u16_at(row, 4) as u32, locks: u16_at(row, 6) as u32 }));
+            }
+        }
+    }
+    // Os canos também passam por aqui, e não são arquivos.
+    out.retain(|file| file.path.as_bytes().get(1) == Some(&b':'));
+    out
+}
+
+/// Fecha o arquivo que outro computador mantém aberto, se ainda é o mesmo.
+pub fn close_remote(id: u32, path: &str) -> bool {
+    remote_files().iter().any(|file| file.id == id && file.path == path) && unsafe { if windows().nt { NetFileClose(0, id) } else { svrapi::NetFileClose2(0, id) } } == 0
+}
+
 /// As pastas e impressoras de outras máquinas em uso aqui.
 fn drives() -> Vec<Line> {
     let (mut list, mut out) = (0, Vec::new());

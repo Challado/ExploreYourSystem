@@ -1,6 +1,6 @@
 [package]
 name = "exploreyoursystem"
-version = "0.15.0"
+version = "0.16.0"
 edition = "2024"
 description = "Monitor de sistema leve para a bandeja do Windows, em Rust + Win32"
 license = "MIT"
@@ -103,6 +103,7 @@ features = [
     "Win32_UI_HiDpi",
     "Win32_UI_Input_KeyboardAndMouse",
     "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
     "Win32_UI_Shell_PropertiesSystem",
     "Win32_UI_WindowsAndMessaging",
 ]

@@ -15,6 +15,8 @@ use crate::win::*;
 pub const WM_TRAY: u32 = 0x8001;
 /// Uma segunda cópia do programa pede que a primeira se mostre.
 pub const WM_SHOW: u32 = 0x8002;
+/// O Explorer pediu "Quem está usando" de um arquivo.
+pub const WM_ASKED: u32 = 0x8004;
 
 #[derive(Clone, Default)]
 pub struct Controls {

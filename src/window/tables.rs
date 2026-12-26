@@ -129,6 +129,13 @@ const T_SENSOR_NEW_ICON: usize = CMD_LATE + 6;
 const T_BRING: usize = CMD_LATE + 7;
 const T_NEXT_MONITOR: usize = CMD_LATE + 8;
 const T_POINT_OUT: usize = CMD_LATE + 9;
+/// Quem está com o arquivo da linha: ver, pedir que feche, finalizar o dela, finalizar todos.
+const T_WHO: usize = CMD_LATE + 10;
+const T_HOLDER_ASK: usize = CMD_LATE + 11;
+const T_HOLDER_END: usize = CMD_LATE + 12;
+const T_HOLDERS_END: usize = CMD_LATE + 13;
+/// O item no menu do Explorer.
+const T_SHELL: usize = CMD_LATE + 14;
 /// Mais duas vezes a posição do ícone acrescentado, mais o lugar.
 const T_SENSOR_MORE_ICON: usize = CMD_LATE + 60;
 /// Perguntar de quem são os endereços das conexões.
@@ -1768,8 +1775,14 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     separator();
                 }
                 SECTION_FILES => {
-                    // O que só está mapeado não tem identificador a fechar.
-                    add(T_CLOSE_HANDLE, "Fechar identificador…", has_pid && row.key.split(':').nth(1) != Some("0"));
+                    // Do mais educado ao mais bruto. O que só está mapeado não tem identificador a fechar.
+                    let holders = if crate::openfiles::file_of(&row.key, &row.cells).is_some() { crate::openfiles::holders(&row.cells) } else { vec![pid_of(row)] };
+                    let ours = |pid: &u32| *pid > 4 && *pid != std::process::id();
+                    add(T_HOLDER_ASK, "Pedir ao programa que feche", holders.first().is_some_and(ours));
+                    add(T_CLOSE_HANDLE, "Fechar identificador…", crate::openfiles::closable(&row.key));
+                    add(T_HOLDER_END, "Finalizar o processo que está com ele…", holders.first().is_some_and(ours));
+                    add(T_HOLDERS_END, "Finalizar todos os que estão com ele…", holders.iter().filter(|pid| ours(pid)).count() > 1);
+                    separator();
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
                 }
@@ -1796,6 +1809,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             }
             add(T_EXPLORE, "Explorar pasta do arquivo", !row.file.is_empty());
             add(T_PROPERTIES, "Propriedades do arquivo", !row.file.is_empty());
+            add(T_WHO, crate::openfiles::who::LABEL, !row.file.is_empty());
             add(T_WEB, "Pesquisar na web", true);
             add(T_COPY, "Copiar linha", true);
             add(T_COPY_PATH, "Copiar caminho do arquivo", !row.file.is_empty());
@@ -1822,6 +1836,10 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         if page == sections::USAGE {
             add(T_USAGE_CLEAR, "Limpar o que foi guardado…", true);
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
+            separator();
+        }
+        if page == SECTION_FILES {
+            check(menu, T_SHELL, crate::openfiles::shell::LABEL, crate::openfiles::shell::on(), true);
             separator();
         }
         if page == SECTION_CONNECTIONS {
@@ -2011,6 +2029,10 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         crate::connections::set_delay(on);
         with_app(|app| app.set_option(crate::connections::DELAY_KEY, on));
         return reload();
+    }
+    if command == T_SHELL {
+        crate::openfiles::shell::choose(hwnd, !crate::openfiles::shell::on());
+        return;
     }
     if command == T_OWNERS {
         let on = !crate::connections::owners::on();
@@ -2342,25 +2364,9 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             }
         }
         T_CLOSE_HANDLE if row.section == SECTION_FILES => {
-            let (name, path) = (row.cells.first().cloned().unwrap_or_default(), row.cells.get(3).cloned().unwrap_or_default());
-            let mut parts = row.key.split(':').map(|part| part.parse::<u64>().unwrap_or(0));
-            let (pid, handle) = (parts.next().unwrap_or(0) as u32, parts.next().unwrap_or(0));
-            let kind = row.key.splitn(3, ':').nth(2);
-            let question = if kind.is_some() {
-                format!("Fechar este objeto dentro de {name} (PID {pid})?\n\n{path}\n\nO programa não é avisado: ele pode falhar ou parar de responder.")
-            } else {
-                format!("Fechar este arquivo dentro de {name} (PID {pid})?\n\n{path}\n\nO programa não é avisado: ele pode falhar ou perder dados que ainda não gravou.")
-            };
-            if handle != 0 && confirm(&question) {
-                // Só fecha se o identificador ainda aponta para o mesmo arquivo.
-                let closed = match kind {
-                    Some(kind) if !matches!(kind, "Device" | "Pipe") => crate::objects::close(pid, handle, kind, &path),
-                    _ => crate::handles::close_handle_checked(pid, handle, &path),
-                };
-                match closed {
-                    Ok(()) => reload(),
-                    Err(error) => warn(&error),
-                }
+            let cell = |column: usize| row.cells.get(column).map_or("", String::as_str);
+            if crate::openfiles::release(hwnd, &row.key, cell(0), cell(crate::openfiles::PATH)) {
+                reload();
             }
         }
         T_UNINSTALL if row.section == SECTION_UNINSTALLERS && row.cells.get(crate::programs::CELL_COMMAND).is_some_and(|text| !text.is_empty()) => {
@@ -2437,6 +2443,17 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         }
         T_EXPLORE if !row.file.is_empty() => process::explore(&row.file),
         T_PROPERTIES if !row.file.is_empty() => process::properties(hwnd, &row.file),
+        T_WHO if !row.file.is_empty() => crate::openfiles::who::open(Some(hwnd), &row.file),
+        T_HOLDER_ASK | T_HOLDER_END | T_HOLDERS_END if row.section == SECTION_FILES => {
+            let mut holders = crate::openfiles::holders(&row.cells);
+            if command != T_HOLDERS_END {
+                holders.truncate(1);
+            }
+            let path = row.cells.get(crate::openfiles::PATH).cloned().unwrap_or_default();
+            if if command == T_HOLDER_ASK { crate::openfiles::ask_to_close(hwnd, &holders) } else { crate::openfiles::end(hwnd, &path, &holders) } {
+                reload();
+            }
+        }
         T_WEB => process::web_search(sections::plain(row.cells.first().map_or("", String::as_str))),
         T_COPY => {
             let _ = process::copy_text(hwnd, &row.cells.iter().zip(SECTIONS[row.section].columns).map(|(cell, c)| c.show(cell)).collect::<Vec<_>>().join("\t"));

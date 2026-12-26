@@ -55,6 +55,7 @@ mod pack;
 mod objects;
 mod outside;
 mod outsidebox;
+mod openfiles;
 mod options;
 mod origin;
 mod perf;
@@ -123,7 +124,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetCursorPos, GetMessageW, GetSystemMetrics, HICON, HMENU, KillTimer, MF_BYCOMMAND, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING, MSG, MSGFLT_ALLOW, PostMessageW, PostQuitMessage,
     RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SetForegroundWindow, SetTimer,
     TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE,
-    WM_CONTEXTMENU, WM_DESTROY, WM_ENDSESSION, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_TIMER, WM_DWMCOLORIZATIONCOLORCHANGED, WNDCLASSEXW, WS_OVERLAPPED,
+    WM_CONTEXTMENU, WM_COPYDATA, WM_DESTROY, WM_ENDSESSION, WM_COMMAND, WM_DISPLAYCHANGE, WM_HOTKEY, WM_MOUSEMOVE, WM_NULL, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_TIMER, WM_DWMCOLORIZATIONCOLORCHANGED, WNDCLASSEXW, WS_OVERLAPPED,
 };
 use windows::core::{PCWSTR, Result, w};
 
@@ -410,6 +411,15 @@ fn main() -> Result<()> {
         std::process::exit(if valid { 0 } else { 1 });
     }
 
+    // O Explorer pergunta por um arquivo: com o programa já aberto, basta passar o recado.
+    let asked = openfiles::shell::asked();
+    if let Some(path) = &asked
+        && !has("--offscreen")
+        && openfiles::shell::hand_over(path, false)
+    {
+        return Ok(());
+    }
+
     unsafe {
         let offscreen = has("--offscreen");
         let mut first = single_instance(false);
@@ -519,6 +529,9 @@ fn main() -> Result<()> {
             let _ = ReleaseMutex(mutex);
             let _ = CloseHandle(mutex);
             if elevate::start_elevated(false) {
+                if let Some(path) = &asked {
+                    openfiles::shell::hand_over(path, true);
+                }
                 return Ok(());
             }
             let Some(again) = single_instance(false) else {
@@ -586,6 +599,8 @@ fn main() -> Result<()> {
         let _ = ChangeWindowMessageFilterEx(hwnd, WM_TRAY, MSGFLT_ALLOW, None);
         // Nem que o tema ou as cores mudaram.
         let _ = ChangeWindowMessageFilterEx(hwnd, WM_SETTINGCHANGE, MSGFLT_ALLOW, None);
+        // Nem que alguém pediu "Quem está usando" no menu dele.
+        let _ = ChangeWindowMessageFilterEx(hwnd, WM_COPYDATA, MSGFLT_ALLOW, None);
 
         let back = backdrop::Choice::load(&store);
         let mut app = App {
@@ -639,6 +654,9 @@ fn main() -> Result<()> {
             app.view = std::mem::take(&mut app.view).performance();
         }
         APP.with(|cell| *cell.borrow_mut() = Some(app));
+        if !has("--offscreen") {
+            openfiles::shell::refresh();
+        }
         if has("--show") {
             with_app(|app| {
                 app.show_popup();
@@ -659,6 +677,9 @@ fn main() -> Result<()> {
         }
         if has("--tools") {
             tools::open(None);
+        }
+        if let Some(path) = &asked {
+            openfiles::who::open(None, path);
         }
 
         // Timer coalescível: o sistema pode alinhar nosso despertar ao de
@@ -1579,6 +1600,11 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         // "Exibir" também por mensagem (o menu do ícone usa o retorno do próprio menu).
         WM_COMMAND if wparam.0 == CMD_OPEN && lparam.0 == 0 => {
             window::open();
+            LRESULT(0)
+        }
+        WM_COPYDATA => openfiles::shell::received(lparam),
+        WM_COMMAND if wparam.0 == openfiles::who::COMMAND && lparam.0 == 0 => {
+            openfiles::who::open_waiting();
             LRESULT(0)
         }
         WM_HOTKEY => {

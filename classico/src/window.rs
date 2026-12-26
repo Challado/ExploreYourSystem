@@ -43,6 +43,7 @@ const RESTORE: usize = 18;
 const SPEED: usize = 20;
 const VISIBLE: usize = 140;
 const KEPT: usize = 19;
+const WHO: usize = 22 + SPEEDS.len();
 const OUTSIDE: usize = 21 + SPEEDS.len();
 const TOOLS: usize = 60;
 const LANGUAGE: usize = 200;
@@ -957,7 +958,7 @@ pub fn rebuild_menu() {
     if first > 0 {
         tools.line();
     }
-    tools.item(KEPT, crate::keeplist::OPEN).item(OUTSIDE, crate::outsidebox::LABEL);
+    tools.item(WHO, crate::handles::who::LABEL).item(KEPT, crate::keeplist::OPEN).item(OUTSIDE, crate::outsidebox::LABEL);
     let help = Menu::popup();
     help.item(ABOUT, "&Sobre o Explore your System");
 
@@ -1158,6 +1159,7 @@ pub fn command(main: H, id: usize) {
             inform(main, &text.join("\r\n"));
         }
         REFRESH => refresh(true),
+        WHO => crate::handles::who::open(main, ""),
         KEPT => crate::keeplist::open(main),
         OUTSIDE => crate::outsidebox::open(main),
         CONTENT => content_menu(None, None),

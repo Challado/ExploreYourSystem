@@ -33,6 +33,10 @@ pub struct Object {
     pub kind: String,
     pub name: String,
     pub access: u32,
+    pub inherited: bool,
+    pub guarded: bool,
+    /// Quantos identificadores, no computador inteiro, levam a ele.
+    pub copies: u32,
 }
 
 /// Os tipos que vale a pena mostrar um a um. "File" fica com `handles.rs`.
@@ -231,6 +235,10 @@ pub fn list(only: Option<u32>) -> Option<Found> {
         Some(_) => kinds(&entries.iter().filter(wanted).copied().collect::<Vec<_>>(), &mut owners),
         None => kinds(entries, &mut owners),
     };
+    let mut copies: HashMap<usize, u32> = HashMap::new();
+    for entry in entries.iter().filter(|entry| entry.object != 0) {
+        *copies.entry(entry.object).or_default() += 1;
+    }
     let mut seen: HashSet<(usize, usize)> = HashSet::new();
     for entry in entries.iter().filter(wanted) {
         let kind = kinds.get(&entry.type_index).map_or("", String::as_str);
@@ -248,7 +256,7 @@ pub fn list(only: Option<u32>) -> Option<Found> {
             continue;
         }
         let Some(name) = owners.get(entry.pid as u32).and_then(|process| describe(kind, process, entry, &mut names)) else { continue };
-        out.objects.push(Object { pid: entry.pid as u32, handle: entry.handle as u64, kind: kind.to_string(), name, access: entry.access });
+        out.objects.push(Object { pid: entry.pid as u32, handle: entry.handle as u64, kind: kind.to_string(), name, access: entry.access, inherited: entry.inherited(), guarded: entry.guarded(), copies: copies.get(&entry.object).copied().unwrap_or(0) });
     }
     out.denied = owners.denied();
     Some(out)

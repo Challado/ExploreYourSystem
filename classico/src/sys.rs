@@ -983,7 +983,7 @@ pub fn running() -> Vec<(u32, String)> {
     list.into_iter().map(|process| (process.pid, if windows().nt { full_path(&Parameters::of(process.pid).path) } else { process.info.path })).filter(|(_, path)| !path.is_empty()).collect()
 }
 
-fn classic_processes() -> Vec<Process> {
+pub fn classic_processes() -> Vec<Process> {
     let mut list = Vec::new();
     snapshot(2, 0, 296, Process32First, Process32Next, |entry| {
         let path = from_page(&entry[36..]);
@@ -1055,6 +1055,14 @@ fn describe(process: &mut Process) {
         info.downloaded = crate::image::downloaded(&info.path);
     }
     info.compatibility = crate::image::compatibility(&info.path);
+}
+
+/// O que se lê de um processo que não está na lista do programa: noutra linha de execução ela não
+/// pode ser tocada. O caminho só vem de fora no 95, 98 e Me, em que é o próprio nome.
+pub fn about(pid: u32, path: &str) -> Info {
+    let mut process = Process { pid, info: Info { path: path.to_string(), ..Info::default() }, ..Process::default() };
+    describe(&mut process);
+    process.info
 }
 
 /// Caminhos do núcleo ("\??\C:\…", "\SystemRoot\…") no formato de costume.

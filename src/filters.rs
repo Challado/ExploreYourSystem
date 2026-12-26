@@ -284,7 +284,19 @@ pub fn facets(section: usize) -> &'static [Facet] {
         // Informações adicionais e Segurança
         13 | 15 => const { &[facet("Mostrar:", Source::Toggle("Só o que pede atenção", crate::facts::alerts)), facet("Assunto:", Source::Group(subject))] },
         // Arquivos abertos
-        14 => const { &[facet("Mostrar:", Source::Include("Com os outros objetos", |row| crate::extras::object_kind(row).is_some())), facet("Tipo:", Source::Column(2)), facet("Processo:", Source::Column(0)), facet("", Source::Toggle("Só os apagados", crate::extras::deleted))] },
+        14 => const { &[
+            facet("Mostrar:", Source::Include("Com os outros objetos", |row| crate::openfiles::object_kind(row).is_some())),
+            facet("", Source::Toggle("Só os presos", crate::openfiles::held)),
+            facet("", Source::Toggle("Só em mais de um programa", crate::openfiles::shared)),
+            facet("", Source::Toggle("Só os apagados", crate::openfiles::deleted)),
+            facet("", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::openfiles::COMPANY)))),
+            facet("Tipo:", Source::Column(2)),
+            facet("Bloqueio:", Source::Column(crate::openfiles::LOCK)),
+            facet("Unidade:", Source::Column(crate::openfiles::DRIVE)),
+            facet("Processo:", Source::Column(0)),
+            facet("Empresa:", Source::Column(crate::openfiles::COMPANY)),
+            facet("Usuário:", Source::Column(crate::openfiles::USER)),
+        ] },
         COMPARISON => const { &[facet("Mudança:", Source::Column(0)), facet("Tipo:", Source::Column(1))] },
         GPU => const { &[facet("Placa:", Source::Group(before_dash)), facet("Assunto:", Source::Group(after_dash))] },
         DISKS => const { &[facet("Disco:", Source::Group(crate::disks::disk_of)), facet("Assunto:", Source::Group(crate::disks::subject_of))] },
@@ -439,7 +451,7 @@ fn store_key(section: usize, facet: usize) -> String {
         (7, _) => [0, 2, 3, 4, 6, 5, 7, 8, 9, 10, 11, 1][facet],
         (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
         (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],
-        (14, _) => [2, 0, 1, 3][facet],
+        (14, _) => [2, 4, 5, 3, 6, 0, 7, 8, 1, 9, 10][facet],
         (crate::sections::PROCESSES, _) => [0, 1, 2, 3, 11, 12, 4, 5, 6, 7, 8, 9, 10][facet],
         _ => facet,
     };

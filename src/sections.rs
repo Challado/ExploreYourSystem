@@ -38,7 +38,7 @@ pub struct Column {
 
 /// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
 /// se traduzem, mesmo que o texto coincida com um nosso.
-const RAW: [&str; 77] = [
+const RAW: [&str; 84] = [
     // Dos serviços, dos drivers, das janelas e das contas.
     "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Programas dentro dela", "Controle com o teclado", "Idioma do teclado", "Módulo da janela", "Área de trabalho à parte", "Tecla de atalho", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
     "Pasta do cliente", "Quem mais pode mudar", "Quem mais pode iniciar ou parar", "Quem mais pode trocar o arquivo", "Instalado por", "SID do serviço", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
@@ -50,6 +50,8 @@ const RAW: [&str; 77] = [
     "Nome do destino", "Placa de rede", "Serviço da porta", "Serviço ou módulo",
     "Caminho", "De", "Descrição", "Domínio", "Linha de comando", "Nome curto", "Nome da empresa", "Nome da imagem", "Nome da janela", "Nome de classe",
     "Nome do cliente", "Nome do driver", "Nome do produto", "Nome do serviço", "Para", "Sessão", "Signatário", "Tarefa", "Usuário",
+    // Dos arquivos abertos.
+    "Descrição do programa", "Arquivo do programa", "Serviços do processo", "Também aberto por", "Nome do arquivo", "Extensão", "Unidade",
     // Dos módulos e dos pipes.
     "Direitos autorais", "Na outra ponta", "Nome original do arquivo",
 ];
@@ -652,8 +654,31 @@ pub const SECTIONS: [Section; 24] = [
             column("Situação", 210, false),
             column("Arquivo modificado em", 140, false),
             column("Na outra ponta", 180, false),
+            column("Nome da empresa", 160, false),
+            column("Descrição do programa", 200, false),
+            column("Usuário", 150, false),
+            column("Nível de integridade", 110, false),
+            column("Linha de comando", 300, false),
+            column("Arquivo do programa", 300, false),
+            column("Serviços do processo", 180, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 170, false),
+            column("Cópias do identificador", 80, true),
+            column("Marcas do identificador", 180, false),
+            column("Também aberto por", 220, false),
+            column("Bloqueio", 200, false),
+            column("Quem bloqueia", 180, false),
+            column("Modo de abertura", 180, false),
+            column("Atributos do arquivo", 170, false),
+            column("Arquivo criado em", 140, false),
+            column("Último acesso ao arquivo", 140, false),
+            column("Espaço em disco (K)", 100, true),
+            column("Nomes que ele tem", 80, true),
+            column("Nome do arquivo", 180, false),
+            column("Extensão", 80, false),
+            column("Unidade", 70, false),
         ],
-        kind: Kind::Slow(crate::extras::open_files),
+        kind: Kind::Slow(crate::openfiles::section),
     },
     Section {
         title: "Segurança",
@@ -766,7 +791,8 @@ pub const LAYOUTS: [Layout; 11] = [
     Layout { section: 10, beside: &[(27, 2)], hidden: &[16, 17, 26] },
     // Módulos: a versão e a descrição logo depois do produto; conferir a assinatura de tudo é demorado.
     Layout { section: 3, beside: &[(5, 1), (6, 5), (7, 3)], hidden: &[8, 10, 11, 12, 13, 14, 16, 17, 19] },
-    Layout { section: 14, beside: &[(8, 3)], hidden: &[6, 7, 9] },
+    // Arquivos abertos: logo depois do caminho, o que os outros ainda conseguem fazer e quem impede.
+    Layout { section: 14, beside: &[(8, 3), (22, 8), (23, 8), (24, 23)], hidden: &[6, 7, 9, 12, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29, 30, 31, 32, 33] },
     Layout { section: 17, beside: &[(5, 3)], hidden: &[] },
 ];
 
@@ -783,7 +809,13 @@ fn own_file(row: &Row) -> &str {
     &row.icon
 }
 
-pub const SIGNED: [Signed; 8] = [
+/// Em Arquivos abertos quem interessa é quem assinou o programa, não o arquivo aberto.
+fn opener(row: &Row) -> &str {
+    row.cells.get(crate::openfiles::PROGRAM).map_or("", String::as_str)
+}
+
+pub const SIGNED: [Signed; 9] = [
+    Signed { section: 14, verdict: crate::openfiles::VERDICT, signer: crate::openfiles::SIGNER, file: opener },
     Signed { section: 2, verdict: crate::windowlist::TASK_FACTS + crate::windowlist::VERDICT, signer: crate::windowlist::TASK_FACTS + crate::windowlist::VERDICT + 1, file: own_file },
     Signed { section: 7, verdict: crate::windowlist::WINDOW_FACTS + crate::windowlist::VERDICT, signer: crate::windowlist::WINDOW_FACTS + crate::windowlist::VERDICT + 1, file: own_file },
     Signed { section: 3, verdict: 13, signer: 14, file: own_file },
@@ -872,8 +904,12 @@ pub fn divide(section: usize, row: &Row) -> Vec<Step> {
             let place = crate::windowlist::subject(cell(crate::windowlist::WINDOW_FACTS + crate::windowlist::SITUATION));
             [vec![Step::several(place, crate::windowlist::SUBJECTS[place])], named(cell(0))].concat()
         }
-        // Conexões e arquivos abertos: o processo.
-        6 | 14 => named(cell(0)),
+        // Conexões: o processo; nos arquivos abertos, antes dele, o que é.
+        6 => named(cell(0)),
+        14 => {
+            let (place, name) = crate::openfiles::subject(row);
+            [vec![Step::several(place, name)], named(cell(0))].concat()
+        }
         8 => autorun_steps(row),
         // Desinstaladores: a empresa.
         9 => named(cell(1)),

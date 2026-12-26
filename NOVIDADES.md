@@ -3,6 +3,33 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.16.0
+
+**Novo**
+- Quem está prendendo um arquivo, e como soltá-lo. A caixa "Quem está usando" recebe um arquivo, uma pasta ou uma unidade inteira (o
+  pen drive que o Windows não deixa remover) e mostra todos os programas que estão com ele, também os que só o carregaram na memória ou
+  o têm como pasta atual. Dali se resolve, do mais educado ao mais bruto: pedir que o programa feche, fechar só o identificador,
+  finalizar o processo ou finalizar todos. Processo essencial para o Windows não é finalizado; serviço é parado, não derrubado
+- A caixa abre por "Utilitários do sistema", pelo botão direito em toda linha que tenha um arquivo e, se você quiser, pelo botão direito
+  do Explorer: a opção "Mostrar "Quem está usando" no menu do Explorer" vem desligada
+- Arquivos abertos: as mesmas ações no botão direito, direto na linha. Finalizar o processo já existia, mas dentro de um submenu
+- Arquivos abertos ganhou 23 colunas:
+  - o bloqueio (ninguém mais consegue abrir, os outros só leem, não conseguem gravar, não dá para apagar) e quem bloqueia
+  - quem mais está com o mesmo arquivo, e quantas cópias do identificador existem
+  - como foi aberto (some ao ser fechado, grava direto no disco, partes travadas) e as marcas do identificador
+  - o arquivo: nome, extensão, unidade, atributos, criação, último acesso, espaço em disco e quantos nomes ele tem
+  - o programa: empresa, descrição, usuário, nível de integridade, linha de comando, caminho, serviços e assinatura
+- A página se divide por assunto: arquivos e pastas, arquivos mapeados na memória, dispositivos, pipes, abertos por outros
+  computadores (pelas pastas compartilhadas, e dá para fechar) e outros objetos
+- Filtros novos em Arquivos abertos: só os presos, só em mais de um programa, sem os da Microsoft, bloqueio, unidade,
+  empresa e usuário
+- Detalhes de um processo: a aba dos identificadores mostra também a situação, o tamanho, as cópias e as marcas
+- Windows clássicos: as mesmas colunas (menos o nível de integridade, que lá não existe), a caixa, as ações e o item do Explorer.
+  No 95, no 98 e no Me o Windows diz que o arquivo está aberto, mas não em qual programa
+
+**Corrigido**
+- Windows clássicos: escolher a prioridade "Tempo real" no menu do processo não fazia nada
+
 ## 0.15.0
 
 **Novo**

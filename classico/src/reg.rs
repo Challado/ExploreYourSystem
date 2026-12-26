@@ -8,6 +8,13 @@ use crate::aw;
 use crate::text::{from_page, unz, z};
 use crate::win::*;
 
+
+/// Apaga uma chave, sem o que houver dentro dela.
+pub fn delete_key(root: H, path: &str) -> bool {
+    let path = z(path);
+    aw!(RegDeleteKeyA / RegDeleteKeyW(root, path.ptr())) == 0
+}
+
 pub struct Key(H);
 
 impl Drop for Key {

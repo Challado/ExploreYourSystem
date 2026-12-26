@@ -52,6 +52,7 @@ imports! {
     fn FindFirstFileA(pattern: T, data: *mut u8) -> H;
     fn FindNextFileA(find: H, data: *mut u8) -> i32;
     fn FindClose(find: H) -> i32;
+    fn GetShortPathNameA(from: T, to: *mut u16, size: u32) -> u32;
     fn SearchPathA(path: usize, name: T, extension: usize, size: u32, to: *mut u16, part: *mut usize) -> u32;
     fn DeviceIoControl(device: H, code: u32, input: *const u8, input_size: u32, out: *mut u8, out_size: u32, got: *mut u32, overlapped: usize) -> i32;
     fn OpenProcess(access: u32, inherit: i32, pid: u32) -> H;
@@ -222,6 +223,7 @@ imports! {
     fn RegQueryValueExA(key: H, name: T, reserved: usize, kind: *mut u32, data: *mut u8, size: *mut u32) -> i32;
     fn RegSetValueExA(key: H, name: T, reserved: u32, kind: u32, data: *const u8, size: u32) -> i32;
     fn RegDeleteValueA(key: H, name: T) -> i32;
+    fn RegDeleteKeyA(key: H, name: T) -> i32;
     fn RegEnumKeyExA(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, class: usize, class_size: usize, time: usize) -> i32;
     fn RegEnumValueA(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, kind: *mut u32, data: *mut u8, data_size: *mut u32) -> i32;
     fn GetUserNameA(to: *mut u16, size: *mut u32) -> i32;
@@ -231,12 +233,15 @@ imports! {
     fn Shell_NotifyIconA(what: u32, data: *const u8) -> i32;
     fn ShellExecuteA(window: H, verb: T, file: T, parameters: T, folder: T, show: i32) -> usize;
     fn SHFileOperationA(request: *mut u8) -> i32;
+    fn SHBrowseForFolderA(ask: *const usize) -> usize;
+    fn SHGetPathFromIDListA(list: usize, to: *mut u16) -> i32;
     fn SHGetFileInfoA(path: T, attributes: u32, info: *mut u32, size: u32, flags: u32) -> usize;
 }
 "comctl32" { fn InitCommonControls(); }
 "comdlg32" {
     fn ChooseColorA(choice: *mut [usize; 9]) -> i32;
     fn GetSaveFileNameA(name: *mut [usize; 19]) -> i32;
+    fn GetOpenFileNameA(name: *mut [usize; 19]) -> i32;
 }
 "version" {
     fn GetFileVersionInfoSizeA(file: T, handle: *mut u32) -> u32;
@@ -291,6 +296,7 @@ late! {
     fn MoveFileW(from: T, to: T) -> i32 = 0;
     fn FindFirstFileW(pattern: T, data: *mut u8) -> H = INVALID;
     fn FindNextFileW(find: H, data: *mut u8) -> i32 = 0;
+    fn GetShortPathNameW(from: T, to: *mut u16, size: u32) -> u32 = 0;
     fn SearchPathW(path: usize, name: T, extension: usize, size: u32, to: *mut u16, part: *mut usize) -> u32 = 0;
     fn GetComputerNameW(to: *mut u16, size: *mut u32) -> i32 = 0;
     fn GetWindowsDirectoryW(to: *mut u16, size: u32) -> u32 = 0;
@@ -376,6 +382,7 @@ late! {
     fn RegQueryValueExW(key: H, name: T, reserved: usize, kind: *mut u32, data: *mut u8, size: *mut u32) -> i32 = 120;
     fn RegSetValueExW(key: H, name: T, reserved: u32, kind: u32, data: *const u8, size: u32) -> i32 = 120;
     fn RegDeleteValueW(key: H, name: T) -> i32 = 120;
+    fn RegDeleteKeyW(key: H, name: T) -> i32 = 120;
     fn RegEnumKeyExW(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, class: usize, class_size: usize, time: usize) -> i32 = 120;
     fn RegEnumValueW(key: H, index: u32, name: *mut u16, size: *mut u32, reserved: usize, kind: *mut u32, data: *mut u8, data_size: *mut u32) -> i32 = 120;
     fn GetUserNameW(to: *mut u16, size: *mut u32) -> i32 = 0;
@@ -429,9 +436,14 @@ late! {
     fn ShellExecuteExA(info: *mut [usize; 15]) -> i32 = 0;
     fn ShellExecuteExW(info: *mut [usize; 15]) -> i32 = 0;
     fn SHFileOperationW(request: *mut u8) -> i32 = 120;
+    fn SHBrowseForFolderW(ask: *const usize) -> usize = 0;
+    fn SHGetPathFromIDListW(list: usize, to: *mut u16) -> i32 = 0;
     fn SHGetFileInfoW(path: T, attributes: u32, info: *mut u32, size: u32, flags: u32) -> usize = 0;
 }
-"comdlg32" { fn GetSaveFileNameW(name: *mut [usize; 19]) -> i32 = 0; }
+"comdlg32" {
+    fn GetSaveFileNameW(name: *mut [usize; 19]) -> i32 = 0;
+    fn GetOpenFileNameW(name: *mut [usize; 19]) -> i32 = 0;
+}
 "version" {
     fn GetFileVersionInfoSizeW(file: T, handle: *mut u32) -> u32 = 0;
     fn GetFileVersionInfoW(file: T, handle: u32, size: u32, data: *mut u8) -> i32 = 0;
@@ -528,6 +540,7 @@ late! {
     fn GetModuleFileNameExW(process: H, module: H, to: *mut u16, size: u32) -> u32 = 0;
     fn EnumPageFilesW(call: unsafe extern "system" fn(usize, *const u32, *const u16) -> i32, with: usize) -> i32 = 0;
     fn GetModuleInformation(process: H, module: H, to: *mut u32, size: u32) -> i32 = 0;
+    fn GetMappedFileNameW(process: H, at: usize, to: *mut u16, size: u32) -> u32 = 0;
     fn EnumProcessModules(process: H, to: *mut H, size: u32, needed: *mut u32) -> i32 = 0;
 }
 "iphlpapi" {
@@ -605,6 +618,7 @@ late! {
     fn NetShareEnum(server: usize, level: u32, to: *mut usize, room: u32, read: *mut u32, total: *mut u32, resume: usize) -> u32 = 120;
     fn NetSessionEnum(server: usize, client: usize, user: usize, level: u32, to: *mut usize, room: u32, read: *mut u32, total: *mut u32, resume: usize) -> u32 = 120;
     fn NetFileEnum(server: usize, path: usize, user: usize, level: u32, to: *mut usize, room: u32, read: *mut u32, total: *mut u32, resume: usize) -> u32 = 120;
+    fn NetFileClose(server: usize, file: u32) -> u32 = 120;
 }
 "mpr" {
     fn WNetOpenEnumA(scope: u32, kind: u32, usage: u32, from: usize, to: *mut H) -> u32 = 120;
@@ -680,6 +694,7 @@ pub mod svrapi {
         fn NetShareEnum(server: usize, level: i32, to: *mut u8, room: u32, read: *mut u16, total: *mut u16) -> u32 = 120;
         fn NetSessionEnum(server: usize, level: i32, to: *mut u8, room: u32, read: *mut u16, total: *mut u16) -> u32 = 120;
         fn NetFileEnum(server: usize, path: usize, level: i32, to: *mut u8, room: u32, read: *mut u16, total: *mut u16) -> u32 = 120;
+        fn NetFileClose2(server: usize, file: u32) -> u32 = 120;
     }
     }
 }

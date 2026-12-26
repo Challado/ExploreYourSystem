@@ -18,7 +18,7 @@ use crate::text::*;
 use crate::win::*;
 
 /// A coluna "Assinatura" de cada página que a tem; "Signatário" é a seguinte.
-pub const COLUMNS: [(usize, usize); 8] = [(pages::TASKS, 32), (pages::WINDOWS, 31), (pages::PROCESSES, 47), (pages::MODULES, 11), (pages::SERVICES, 26), (pages::DRIVERS, 22), (pages::CONNECTIONS, 15), (pages::AUTORUNS, 9)];
+pub const COLUMNS: [(usize, usize); 9] = [(pages::TASKS, 32), (pages::WINDOWS, 31), (pages::PROCESSES, 47), (pages::MODULES, 11), (pages::SERVICES, 26), (pages::DRIVERS, 22), (pages::CONNECTIONS, 15), (pages::AUTORUNS, 9), (pages::FILES, 16)];
 
 #[derive(Clone, Default, PartialEq, Debug)]
 pub struct Signature {
@@ -155,7 +155,8 @@ pub fn complete(page: usize, shown: &[usize], rows: &mut [Row]) {
         return;
     }
     for row in rows.iter_mut().filter(|row| row.node == Node::No && row.cells.len() > column + 1) {
-        let [verdict, signer] = texts(&row.path);
+        // Em Arquivos abertos, a linha é do arquivo e a assinatura, do programa que o abriu.
+        let [verdict, signer] = texts(if page == pages::FILES { &row.cells[crate::handles::PROGRAM].text } else { &row.path });
         (row.cells[*column], row.cells[column + 1]) = (t(verdict), t(signer));
     }
 }

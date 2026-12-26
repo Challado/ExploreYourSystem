@@ -4,7 +4,7 @@
 
 mod log;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
@@ -223,6 +223,15 @@ static SERVICES: Mutex<Option<BTreeMap<String, (String, u32)>>> = Mutex::new(Non
 /// Perguntar por todos os serviços a cada tique custaria mais do que a pressa vale.
 const SERVICES_EVERY: Duration = Duration::from_secs(3);
 static LAST_SERVICES: Mutex<Option<Instant>> = Mutex::new(None);
+
+/// Os serviços no ar, pelo processo em que cada um mora.
+pub fn services_by_process() -> HashMap<u32, Vec<String>> {
+    let mut out: HashMap<u32, Vec<String>> = HashMap::new();
+    for (name, (_, pid)) in active().unwrap_or_default() {
+        out.entry(pid).or_default().push(name);
+    }
+    out
+}
 
 fn active() -> Option<BTreeMap<String, (String, u32)>> {
     unsafe {

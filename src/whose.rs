@@ -74,7 +74,8 @@ fn work() {
     }
 }
 
-fn read(pid: u32, path: &str, owners: &mut Option<HashMap<u32, String>>) -> Program {
+/// Pergunta na hora, sem guardar: para quem já está numa thread própria.
+pub fn read(pid: u32, path: &str, owners: &mut Option<HashMap<u32, String>>) -> Program {
     let identity = crate::process::identity(pid);
     let mut user = identity.user;
     if user.is_empty() {

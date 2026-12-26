@@ -119,6 +119,7 @@ pub fn choose(position: usize) {
     let before = current();
     set(code);
     if current() != before {
+        crate::openfiles::shell::refresh();
         crate::window::reopen();
     }
 }

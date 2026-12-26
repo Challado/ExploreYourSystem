@@ -106,6 +106,21 @@ pub struct OpenFile {
     pub deleted: bool,
     /// Quando foi modificado, FILETIME (0 = não se sabe).
     pub modified: i64,
+    /// Quando foi criado e usado pela última vez, do mesmo jeito.
+    pub created: i64,
+    pub accessed: i64,
+    /// Os atributos dele no disco (FILE_ATTRIBUTE_*).
+    pub attributes: u32,
+    /// Quanto ocupa no disco, e por quantos nomes é conhecido.
+    pub allocated: Option<u64>,
+    pub names: u32,
+    /// Como foi aberto (FILE_WRITE_THROUGH, FILE_DELETE_ON_CLOSE…).
+    pub mode: u32,
+    /// O que vale para o identificador: passar aos filhos, não poder ser fechado.
+    pub inherited: bool,
+    pub guarded: bool,
+    /// Quantos identificadores, no computador inteiro, levam a esta mesma abertura.
+    pub copies: u32,
     /// Num pipe com nome, o processo da outra ponta.
     pub other_end: Option<u32>,
 }
@@ -142,11 +157,20 @@ pub(crate) struct Entrada {
     pub(crate) access: u32,
     backtrace: u16,
     pub(crate) type_index: u16,
-    attributes: u32,
+    /// OBJ_PROTECT_CLOSE (1), OBJ_INHERIT (2).
+    pub(crate) attributes: u32,
     reserved: u32,
 }
 
 impl Entrada {
+    pub(crate) fn guarded(&self) -> bool {
+        self.attributes & 1 != 0
+    }
+
+    pub(crate) fn inherited(&self) -> bool {
+        self.attributes & 2 != 0
+    }
+
     /// Uma linha à mão, para consultar um identificador já conhecido.
     pub(crate) fn of(pid: u32, handle: u64) -> Self {
         Self { object: 0, pid: pid as usize, handle: handle as usize, access: 0, backtrace: 0, type_index: 0, attributes: 0, reserved: 0 }
@@ -177,6 +201,9 @@ struct Tarefa {
     pid: u32,
     handle: u64,
     access: u32,
+    inherited: bool,
+    guarded: bool,
+    copies: u32,
     /// Identificador do processo dono (vive em `Comum::processos`).
     processo: usize,
 }
@@ -281,6 +308,9 @@ pub fn close_handle_checked(pid: u32, handle: u64, path: &str) -> Result<(), Str
         pid,
         handle,
         access: 0,
+        inherited: false,
+        guarded: false,
+        copies: 0,
         processo: processo.0,
     };
     // Consulta numa thread à parte: se travar, ela fica para trás sozinha.
@@ -406,6 +436,11 @@ fn varrer(inicio: Instant, only: Option<u32>, st: &mut ScanStats) -> Option<Vec<
         .find(|e| e.pid == eu as usize && e.handle == valor_sonda)?
         .type_index;
 
+    // O mesmo objeto em mais de um lugar é uma abertura só, passada adiante.
+    let mut copies: HashMap<usize, u32> = HashMap::new();
+    for e in todas.iter().filter(|e| e.type_index == tipo_file && e.object != 0) {
+        *copies.entry(e.object).or_default() += 1;
+    }
     let mut processos: Vec<Dono> = Vec::new();
     let mut por_pid: HashMap<u32, Option<usize>> = HashMap::new();
     let mut tarefas: Vec<Tarefa> = Vec::new();
@@ -447,6 +482,9 @@ fn varrer(inicio: Instant, only: Option<u32>, st: &mut ScanStats) -> Option<Vec<
                 pid,
                 handle: e.handle as u64,
                 access: e.access,
+                inherited: e.inherited(),
+                guarded: e.guarded(),
+                copies: copies.get(&e.object).copied().unwrap_or(0),
                 processo,
             });
         }
@@ -640,7 +678,7 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
     }
     let path = caminho(h)?;
     let mut info = FILE_STANDARD_INFO::default();
-    let mut size = None;
+    let (mut size, mut allocated, mut names) = (None, None, 0);
     let mut deleted = false;
     let directory = match unsafe {
         GetFileInformationByHandleEx(
@@ -653,12 +691,16 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
         Ok(()) => {
             deleted = info.DeletePending != 0;
             size = (info.Directory == 0).then_some(info.EndOfFile as u64);
+            allocated = (info.Directory == 0).then_some(info.AllocationSize as u64);
+            names = info.NumberOfLinks;
             info.Directory != 0
         }
         Err(_) => atributo_diretorio(&path),
     };
     let mut basic = FILE_BASIC_INFO::default();
-    let known = unsafe { GetFileInformationByHandleEx(h, FileBasicInfo, (&raw mut basic).cast(), size_of::<FILE_BASIC_INFO>() as u32) }.is_ok();
+    if unsafe { GetFileInformationByHandleEx(h, FileBasicInfo, (&raw mut basic).cast(), size_of::<FILE_BASIC_INFO>() as u32) }.is_err() {
+        basic = FILE_BASIC_INFO::default();
+    }
     Some(OpenFile {
         pid: t.pid,
         handle: t.handle,
@@ -668,7 +710,16 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
         size,
         position: if directory { None } else { posicao(h) },
         deleted,
-        modified: if known { basic.LastWriteTime } else { 0 },
+        modified: basic.LastWriteTime,
+        created: basic.CreationTime,
+        accessed: basic.LastAccessTime,
+        attributes: basic.FileAttributes,
+        allocated,
+        names,
+        mode: mode(h),
+        inherited: t.inherited,
+        guarded: t.guarded,
+        copies: t.copies,
         other_end: None,
     })
 }
@@ -686,7 +737,27 @@ fn special(t: &Tarefa, h: HANDLE, pipe: bool) -> Option<OpenFile> {
         }
         other_end = [server, client].into_iter().find(|pid| *pid != 0 && *pid != t.pid);
     }
-    Some(OpenFile { pid: t.pid, handle: t.handle, kind, path, access: t.access, size: None, position: None, deleted: false, modified: 0, other_end })
+    Some(OpenFile {
+        pid: t.pid,
+        handle: t.handle,
+        kind,
+        path,
+        access: t.access,
+        size: None,
+        position: None,
+        deleted: false,
+        modified: 0,
+        created: 0,
+        accessed: 0,
+        attributes: 0,
+        allocated: None,
+        names: 0,
+        mode: 0,
+        inherited: t.inherited,
+        guarded: t.guarded,
+        copies: t.copies,
+        other_end,
+    })
 }
 
 /// O tipo e o nome de sempre de um dispositivo, a partir do nome que o kernel lhe dá.
@@ -720,16 +791,24 @@ fn serial_ports() -> Vec<(String, String)> {
     ports.as_ref().map_or(Vec::new(), |(_, list)| list.clone())
 }
 
+#[link(name = "ntdll")]
+unsafe extern "system" {
+    pub(crate) fn NtQueryInformationFile(file: HANDLE, status: *mut [usize; 2], buffer: *mut c_void, length: u32, class: u32) -> i32;
+}
+
 /// Onde o programa está lendo ou gravando. Perguntar assim (`FilePositionInformation`) não mexe
 /// na posição, que é a mesma do identificador original.
 fn posicao(h: HANDLE) -> Option<u64> {
-    #[link(name = "ntdll")]
-    unsafe extern "system" {
-        fn NtQueryInformationFile(file: HANDLE, status: *mut [usize; 2], buffer: *mut c_void, length: u32, class: u32) -> i32;
-    }
     let (mut status, mut at) = ([0usize; 2], 0i64);
     let done = unsafe { NtQueryInformationFile(h, &mut status, (&raw mut at).cast(), 8, 14) };
     (done >= 0).then_some(at).and_then(|at| u64::try_from(at).ok())
+}
+
+/// Como o arquivo foi aberto (`FileModeInformation`); 0 também quando não se sabe.
+fn mode(h: HANDLE) -> u32 {
+    let (mut status, mut mode) = ([0usize; 2], 0u32);
+    let done = unsafe { NtQueryInformationFile(h, &mut status, (&raw mut mode).cast(), 4, 16) };
+    if done >= 0 { mode } else { 0 }
 }
 
 /// Reserva: pergunta pelo caminho quando o identificador não responde.

@@ -70,7 +70,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use app::{APP, App, Controls, WM_SHOW, WM_TRAY, save, with};
+use app::{APP, App, Controls, WM_ASKED, WM_SHOW, WM_TRAY, save, with};
 use text::*;
 use tray::LINES;
 use trayicons::{HEAT, ICONS, OUTSIDE, PLACES, Slot};
@@ -124,12 +124,17 @@ fn run() {
         return gpu::run_probe();
     }
     let file = given.iter().position(|a| a == "--config").and_then(|at| given.get(at + 1)).cloned();
+    // O Explorer pergunta por um arquivo: com o programa já aberto, basta passar o recado.
+    let asked = given.iter().position(|a| a == handles::shell::FLAG).and_then(|at| given.get(at + 1)).cloned();
     unsafe {
         SetErrorMode(0x8001); // sem "insira um disco na unidade A:"
         // Um programa só por vez: a segunda cópia chama a janela da primeira.
         ALONE.set(CreateMutexA(0, 0, c"ExploreYourSystemClassico".as_ptr() as *const u8));
         if GetLastError() == 183 && file.is_none() {
             let other = FindWindowA(c"ExploreYourSystemClassico".as_ptr() as *const u8, core::ptr::null());
+            if let Some(path) = asked.as_ref().filter(|_| other != 0) {
+                return handles::shell::hand_over(other, path);
+            }
             if other != 0 {
                 SetForegroundWindow(other);
                 PostMessageA(other, WM_SHOW, 0, 0);
@@ -153,6 +158,7 @@ fn run() {
     ui::class(limitbox::CLASS, limitbox::call, icon, 16);
     ui::class(limitbox::LIST_CLASS, limitbox::list_call, icon, 16);
     ui::class(keeplist::CLASS, keeplist::call, icon, 16);
+    ui::class(handles::who::CLASS, handles::who::call, icon, 16);
     ui::class(outsidebox::CLASS, outsidebox::call, icon, 16);
     ui::class(outsidebox::SOURCE_CLASS, outsidebox::source_call, icon, 16);
     ui::class(outsidebox::ITEM_CLASS, outsidebox::item_call, icon, 16);
@@ -209,8 +215,13 @@ fn run() {
     });
     start_clock();
     tray::update();
+    handles::shell::refresh();
     if !has("--tray") {
         window::open();
+    }
+    if let Some(path) = asked {
+        handles::who::later(path);
+        handles::who::open_waiting();
     }
 
     loop {
@@ -382,6 +393,15 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             }
             0x113 => tick(),
             WM_SHOW => window::open(),
+            // Um caminho vindo do menu do Explorer: responde-se logo, e a caixa abre depois.
+            0x4A => {
+                let ours = handles::shell::received(l);
+                if ours {
+                    PostMessageA(window, WM_ASKED, 0, 0);
+                }
+                return ours as isize;
+            }
+            WM_ASKED => handles::who::open_waiting(),
             fetch::WM_READY => window::refresh(false),
             WM_TRAY => match l as u32 {
                 0x200 => tray::hover(),

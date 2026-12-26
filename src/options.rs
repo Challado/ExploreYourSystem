@@ -131,6 +131,7 @@ const ID_POPUP_TOP: usize = 141;
 const ID_POPUP_RANK: usize = 325;
 const ID_STATUS_FIELDS: usize = 327;
 const ID_TOOLS: usize = 105;
+const ID_SHELL: usize = 348;
 const ID_POPUP_THEME: usize = 142;
 const ID_POPUP_MODE: usize = 144;
 const ID_POPUP_SIDE: usize = 145;
@@ -366,6 +367,9 @@ pub fn open() {
     on(0, d.add(w!("BUTTON"), crate::window::KEEP_LIST, WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_KEEP_LIST, x, 140, 220, 26));
     column_heading(0, x, "Ferramentas", 188);
     on(0, d.add(w!("BUTTON"), "Configurar ferramentas…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_TOOLS, x, 210, 220, 26));
+    column_heading(0, x, "Menu do Explorer", 258);
+    let shell_box = on(0, d.add(w!("BUTTON"), crate::openfiles::shell::LABEL, check | WS_GROUP.0, none, ID_SHELL, x, 280, TRAY_WIDTH, 20));
+    column_label(0, x, crate::openfiles::shell::NOTE, 304, 52);
 
     // --- Rede ------------------------------------------------------------------------
     let x = LEFT;
@@ -764,6 +768,7 @@ pub fn open() {
         send(windows_box, BM_SETCHECK, crate::journal::enabled() as usize, 0);
         send(delay_box, BM_SETCHECK, crate::connections::measures_delay() as usize, 0);
         send(owners_box, BM_SETCHECK, crate::connections::owners::on() as usize, 0);
+        send(shell_box, BM_SETCHECK, crate::openfiles::shell::on() as usize, 0);
         send(files_box, BM_SETCHECK, crate::filewatch::enabled() as usize, 0);
         send(gpu_box, BM_SETCHECK, crate::perf::gpu_wanted() as usize, 0);
         send(vendor_box, BM_SETCHECK, crate::gpu::vendor_sensors() as usize, 0);
@@ -1422,6 +1427,10 @@ fn apply_general(dialog: HWND) {
     if owners != crate::connections::owners::on() {
         with_app(|app| app.set_option(crate::connections::owners::KEY, owners));
         crate::connections::owners::set(owners);
+    }
+    let shell = checked(dialog, ID_SHELL);
+    if shell != crate::openfiles::shell::on() {
+        crate::openfiles::shell::choose(dialog, shell);
     }
     let files = checked(dialog, ID_HISTORY_FILES);
     with_app(|app| app.set_option("history.files", files));
