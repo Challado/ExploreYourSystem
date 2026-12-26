@@ -93,7 +93,8 @@ jobs:
         if: matrix.alvo
         env:
           RUSTC_BOOTSTRAP: "1"
-          RUSTFLAGS: -C target-feature=+crt-static --cfg windows_slim_errors
+          # O mapa das funções não vai no executável: diz onde foi, se ele cair ao abrir.
+          RUSTFLAGS: -C target-feature=+crt-static --cfg windows_slim_errors -C link-arg=/MAP:${{ github.workspace }}\mapa.txt
         run: |
           cargo build --release --locked "-Zbuild-std=std,panic_abort" --target ${{ matrix.alvo }}
           mkdir pronto
@@ -116,12 +117,34 @@ jobs:
           Set-Content $ini 'ui.language=pt'
           $opcoes = @('--config', $ini)
           if ('${{ matrix.alvo }}') { $opcoes = @('--offscreen', '--window') + $opcoes }
-          $programa = Start-Process "pronto/${{ matrix.nome }}.exe" -ArgumentList $opcoes -PassThru
-          Start-Sleep 12
-          $programa.Refresh()
-          if ($programa.HasExited) { throw "O programa fechou sozinho (código $($programa.ExitCode))." }
-          "De pé, com $([math]::Round($programa.WorkingSet64 / 1MB, 1)) MB em uso."
-          Stop-Process -Id $programa.Id -Force
+          # Mais de uma vez: há queda que só acontece às vezes.
+          foreach ($vez in 1..4) {
+            $programa = Start-Process "pronto/${{ matrix.nome }}.exe" -ArgumentList $opcoes -PassThru
+            Start-Sleep 12
+            $programa.Refresh()
+            if ($programa.HasExited) {
+              Start-Sleep 5
+              $aviso = Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1000 } -MaxEvents 1 -ErrorAction SilentlyContinue
+              if ($aviso) { $aviso.Message }
+              # O endereço da queda, à procura da função em que ele está.
+              if ($aviso -and $aviso.Properties[3].Value -like 'explore*' -and (Test-Path mapa.txt)) {
+                $onde = [Convert]::ToInt64($aviso.Properties[7].Value, 16)
+                $base = 0L
+                $antes = foreach ($linha in [IO.File]::ReadLines("$PWD/mapa.txt")) {
+                  if ($linha -match 'Preferred load address is ([0-9a-f]+)') { $base = [Convert]::ToInt64($Matches[1], 16) }
+                  elseif ($linha -match '^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8,16}) ') {
+                    $aqui = [Convert]::ToInt64($Matches[2], 16) - $base
+                    if ($aqui -le $onde) { [pscustomobject]@{ Longe = $onde - $aqui; Nome = $Matches[1] } }
+                  }
+                }
+                $antes | Sort-Object Longe | Select-Object -First 5 | Format-Table -Wrap | Out-String -Width 400
+              }
+              throw "O programa fechou sozinho na vez $vez (código $($programa.ExitCode))."
+            }
+            "De pé, com $([math]::Round($programa.WorkingSet64 / 1MB, 1)) MB em uso."
+            Stop-Process -Id $programa.Id -Force
+            Start-Sleep 1
+          }
       - uses: actions/upload-artifact@v5
         with:
           name: ${{ matrix.nome }}
