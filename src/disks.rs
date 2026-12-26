@@ -11,11 +11,14 @@
 //! demorar a responder. Um disco parado não é acordado: a ficha dele se completa
 //! quando ele voltar, ou com F5. Só há leituras; nada é gravado nem mudado.
 
+mod card;
 mod journal;
 mod optical;
 mod pages;
 mod spaces;
 mod volumes;
+
+pub use journal::noted as recorded;
 
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -394,15 +397,19 @@ fn usb_speed(device: Node) -> Option<Line> {
     let mut ask = port.to_le_bytes().to_vec();
     ask.resize(35, 0);
     let reply = hub.ask(CONNECTION, &ask, 35).filter(|d| d.len() >= 24 && u16_at(d, 12) == vendor)?;
-    // As pistas e a velocidade de cada uma, do Windows 10 em diante.
-    const LANES: u32 = 0x220484;
-    let lanes = hub.ask(LANES, &[port, 24, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>(), 24).and_then(|d| usb_lanes(&d));
+    let lanes = usb_link(&hub, port);
     let fast = hub.ask(CONNECTION_V2, &[port.to_le_bytes(), 16u32.to_le_bytes(), 4u32.to_le_bytes(), [0; 4]].concat(), 16).map_or(0, |d| u32_at(&d, 12));
     let text = usb_text(reply[23], fast);
     Some(match lanes.filter(|_| fast & 4 != 0) {
         Some(value) => Line { value, ..text },
         None => text,
     })
+}
+
+/// As pistas e a velocidade de cada uma, do Windows 10 em diante; nos outros o hub não responde.
+pub(crate) fn usb_link(hub: &Handle, port: u32) -> Option<String> {
+    const LANES: u32 = 0x220484;
+    hub.ask(LANES, &[port, 24, 0, 0, 0, 0].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>(), 24).and_then(|d| usb_lanes(&d))
 }
 
 /// "USB 3 (20 Gb/s, 2 pistas)": a velocidade de cada pista e quantas há, no sentido de ida.
@@ -562,6 +569,15 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
         out.push((IDENTITY, line("Situação", if flags & 1 != 0 { "Offline" } else { "Online" }, if flags & 1 != 0 { "o Windows não monta as partições dele" } else { "" })));
         out.push((IDENTITY, line("Somente leitura", yes_no(flags & 2 != 0), "")));
     }
+    if matches!(disk.bus, 14 | 15) {
+        out.extend(volumes::backing(handle).into_iter().map(|l| (IDENTITY, l)));
+    }
+    if matches!(disk.bus, 12 | 13) {
+        // O pedido vai ao volume do cartão, ou ao disco se não há letra.
+        let place = disk.letters.first().map_or_else(|| disk.path.clone(), |letter| format!("\\\\.\\{letter}"));
+        let card = Handle::open(&place, GENERIC_READ.0 | GENERIC_WRITE.0);
+        out.extend(card.map(|card| card::lines(&card)).unwrap_or_default().into_iter().map(|l| (IDENTITY, l)));
+    }
     // Tamanho e setores.
     let geometry = if member { Vec::new() } else { handle.ask(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256).unwrap_or_default() };
     if disk.bytes > 0 {
@@ -633,6 +649,16 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
         }
         out.push((FEATURES, line("Protegido contra queda de energia", yes_no(d[25] != 0), "a opção de não esvaziar o cache, em Propriedades")));
     }
+    // Do Windows 11 em diante: a versão, o tamanho, se há e, na versão nova, de que tipo.
+    if let Some(d) = ask(64, 16, 9).filter(|d| u32_at(d, 4) >= 9) {
+        let kind = if d[8] == 0 || d.len() < 16 { 0 } else { u32_at(&d, 12) };
+        let (value, detail) = match kind {
+            1 => ("eDrive", "o BitLocker pode deixar a criptografia com ele"),
+            2 => ("TCG Opal", "o BitLocker não a usa: outro programa, ou o BIOS, é que a liga"),
+            _ => (yes_no(d[8] != 0), ""),
+        };
+        out.push((FEATURES, line("Criptografia do próprio disco", value, detail)));
+    }
     if ata.is_none()
         && let Some(d) = Handle::open(&disk.path, GENERIC_READ.0).and_then(|h| h.ask(IOCTL_DISK_GET_CACHE_INFORMATION, &[], 24)).filter(|d| d.len() >= 3)
     {
@@ -676,6 +702,11 @@ fn from_disk(sheet: &mut Sheet, disk: &mut Disk, handle: &Handle) {
         let (features, power) = pages::nvme_settings(disk.nvme_feature(handle, 6), disk.nvme_feature(handle, 12), disk.nvme_feature(handle, 16));
         out.extend(features.into_iter().map(|l| (FEATURES, l)));
         out.extend(power.into_iter().map(|l| (POWER, l)));
+        if nvme.wants_memory()
+            && let Some(now) = disk.nvme_feature(handle, 13)
+        {
+            out.push((FEATURES, pages::borrowed_memory(now, disk.nvme_page(handle, 3, 13, 0, 4096).as_deref())));
+        }
         if nvme.wipes() {
             out.extend(disk.nvme_page(handle, 2, 0x81, 0, 512).and_then(|page| pages::nvme_wipe(&page)).map(|l| (FEATURES, l)));
         }
@@ -733,13 +764,17 @@ fn volumes() -> Vec<Volume> {
         .filter_map(|name| {
             let reply = Handle::open(name.trim_end_matches('\\'), 0)?.ask(EXTENTS, &[], 8 + 24 * 32)?;
             let extents = (0..(u32_at(&reply, 0) as usize).min(32)).map(|i| (u32_at(&reply, 8 + i * 24), u64_at(&reply, 16 + i * 24))).collect();
-            let mut buffer = vec![0u16; 2048];
-            let mut length = 0;
-            let found = unsafe { GetVolumePathNamesForVolumeNameW(PCWSTR(wide(&name).as_ptr()), Some(&mut buffer), &mut length) }.is_ok();
-            let mounts = if found { buffer.split(|c| *c == 0).take_while(|part| !part.is_empty()).map(String::from_utf16_lossy).collect() } else { Vec::new() };
-            Some(Volume { name, mounts, extents })
+            Some(Volume { mounts: mounts(&name), name, extents })
         })
         .collect()
+}
+
+/// Onde um volume está montado: as letras e as pastas.
+fn mounts(volume: &str) -> Vec<String> {
+    let mut buffer = vec![0u16; 2048];
+    let mut length = 0;
+    let found = unsafe { GetVolumePathNamesForVolumeNameW(PCWSTR(wide(volume).as_ptr()), Some(&mut buffer), &mut length) }.is_ok();
+    if found { buffer.split(|c| *c == 0).take_while(|part| !part.is_empty()).map(String::from_utf16_lossy).collect() } else { Vec::new() }
 }
 
 /// O BitLocker de uma unidade, pela propriedade que o Explorer mostra.
@@ -829,6 +864,8 @@ fn volume_lines(volume: &Volume, deep: Option<&Deep>) -> Vec<Line> {
         out.push(line("Verificação pendente", yes_no(dirty), if dirty { "o Windows verifica o volume na próxima partida" } else { "" }));
     }
     out.extend(handle.as_ref().map(volumes::inside).unwrap_or_default());
+    // Quem responde é a pasta de cima do volume, e não ele.
+    out.extend(volumes::direct_path(&volume.name));
     if let Some(deep) = deep {
         out.extend(deep.shadows.iter().filter(|(of, _)| *of == unique).map(|(_, l)| l.clone()));
         let letter = if root.len() == 3 { &root[..2] } else { "" };

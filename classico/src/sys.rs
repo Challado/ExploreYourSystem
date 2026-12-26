@@ -207,6 +207,13 @@ pub struct More {
     pub suspended: bool,
     /// Bytes lidos e gravados por segundo, desde a leitura de antes; só do 2000 em diante.
     pub io_rate: Option<u64>,
+    pub peak_paged_k: u32,
+    pub peak_nonpaged_k: u32,
+    /// Por segundo, desde a leitura de antes.
+    pub fault_rate: u32,
+    /// Bytes lidos e gravados: arquivos, e o que mais passa por leitura e gravação.
+    pub moved_rate: u64,
+    pub switch_rate: u32,
 }
 
 /// O que não muda durante a vida do processo: lê-se uma vez.
@@ -218,6 +225,15 @@ pub struct Info {
     pub company: String,
     pub description: String,
     pub version: String,
+    /// Os dois primeiros bytes do arquivo em diante: o tipo de programa e a plataforma.
+    pub kind: &'static str,
+    pub platform: &'static str,
+    pub original: String,
+    pub copyright: String,
+    pub downloaded: &'static str,
+    pub compatibility: String,
+    /// O atalho por onde a pessoa o abriu.
+    pub shortcut: String,
 }
 
 #[derive(Default)]
@@ -361,6 +377,12 @@ pub struct Sys {
     /// Este Windows lista as placas de rede?
     pub lists_adapters: bool,
     pub processes: Vec<Process>,
+    /// O Histórico conta também o que o Windows anotou (a opção `history.windows`).
+    pub noted: bool,
+    /// As colunas à vista: o que custa a ler só se pergunta para elas.
+    pub wanted: Vec<usize>,
+    /// Das duas últimas leituras, a hora e, de cada thread, o número, o tempo e as trocas.
+    pub marks: [(u32, Vec<Mark>); 2],
     /// Os processos em acompanhamento: número, início e o acesso, que continua valendo
     /// depois que ele termina e diz o código de saída.
     watched: Vec<(u32, u64, H, u32)>,
@@ -606,7 +628,9 @@ impl Sys {
         let now = unsafe { GetTickCount() };
         let ms = if self.last_process_tick == 0 { 0 } else { now.wrapping_sub(self.last_process_tick) };
         self.last_process_tick = now.max(1);
-        let mut list = if windows().nt { nt_processes() } else { classic_processes() };
+        let (mut list, marks) = if windows().nt { nt_list() } else { (classic_processes(), Vec::new()) };
+        self.marks.swap(0, 1);
+        self.marks[1] = (self.last_process_tick, marks);
         let first = self.processes.is_empty();
         let ended = self.ended();
         // Quem tem o acesso aberto por alguém continua na lista depois de terminar.
@@ -622,6 +646,12 @@ impl Sys {
                     }
                     let moved = |process: &Process| Some(process.read? + process.written?);
                     process.more.io_rate = moved(process).zip(moved(before)).map(|(now, then)| per_second(now.saturating_sub(then), ms));
+                    process.more.fault_rate = per_second(process.more.faults.wrapping_sub(before.more.faults) as u64, ms) as u32;
+                    if let (Some(now), Some(then)) = (process.read.zip(process.written), before.read.zip(before.written)) {
+                        process.more.moved_rate = per_second((now.0 + now.1).saturating_sub(then.0 + then.1), ms);
+                    }
+                    // Uma thread que termina leva a conta dela embora.
+                    process.more.switch_rate = per_second(process.more.switches.saturating_sub(before.more.switches) as u64, ms) as u32;
                 }
                 None => {
                     describe(process);
@@ -737,9 +767,43 @@ fn busy(idle: u64, all: u64) -> u32 {
 }
 
 /// Lê a lista de processos do Windows NT.
-fn nt_processes() -> Vec<Process> {
-    let Some((data, base)) = ask(5, 64 << 10) else { return Vec::new() };
-    parse_nt(&data, base, windows().major >= 5)
+pub fn nt_processes() -> Vec<Process> {
+    nt_list().0
+}
+
+/// Os processos e, de todas as threads, o que serve para comparar com a leitura seguinte.
+fn nt_list() -> (Vec<Process>, Vec<Mark>) {
+    let Some((data, base)) = ask(5, 64 << 10) else { return Default::default() };
+    let new = windows().major >= 5;
+    (parse_nt(&data, base, new), marks(&data, if new { 0xB8 } else { 0x88 }))
+}
+
+fn marks(data: &[u8], head: usize) -> Vec<Mark> {
+    let (mut at, mut out) = (0, Vec::new());
+    loop {
+        let entry = data.get(at..).unwrap_or_default();
+        if entry.len() < head {
+            break;
+        }
+        if u32_at(entry, 0x44) != 0 {
+            out.extend(threads_in(&entry[head..], u32_at(entry, 4)).map(|thread| (thread.id, thread.user + thread.kernel, thread.switches)));
+        }
+        match u32_at(entry, 0) as usize {
+            0 => break,
+            next => at += next,
+        }
+    }
+    out.sort_unstable();
+    out
+}
+
+/// Quanto cada thread usou desde uma leitura de antes: o processador, em milésimos da
+/// máquina, e as trocas de contexto por segundo. `before` está em ordem.
+pub fn thread_pace(thread: &Thread, before: &[Mark], ms: u32, processors: u32) -> Option<(u32, u32)> {
+    let at = before.binary_search_by(|(id, ..)| id.cmp(&thread.id)).ok()?;
+    let (_, time, switches) = before[at];
+    let moved = (thread.user + thread.kernel).checked_sub(time)?;
+    (ms > 0).then(|| (permille(moved, ms as u64 * 10_000 * processors.max(1) as u64), per_second(thread.switches.wrapping_sub(switches) as u64, ms) as u32))
 }
 
 /// Os registros `SYSTEM_PROCESS_INFORMATION` de 32 bits, escritos em `base`. O NT 4
@@ -792,6 +856,8 @@ fn parse_nt(data: &[u8], base: usize, with_io: bool) -> Vec<Process> {
                 peak_private_k: u32_at(entry, 0x80) >> 10,
                 paged_k: u32_at(entry, 0x70) >> 10,
                 nonpaged_k: u32_at(entry, 0x78) >> 10,
+                peak_paged_k: u32_at(entry, 0x6C) >> 10,
+                peak_nonpaged_k: u32_at(entry, 0x74) >> 10,
                 faults: u32_at(entry, 0x60),
                 calls: with_io.then(|| [0x88, 0x90, 0x98].map(|at| u64_at(entry, at))),
                 other: with_io.then(|| u64_at(entry, 0xB0)),
@@ -821,6 +887,8 @@ pub struct Thread {
     /// 2 = executando, 5 = esperando; e o que ela espera.
     pub state: u32,
     pub waiting: u32,
+    /// A batida do relógio do Windows em que começou a esperar.
+    pub since: u32,
 }
 
 /// Os registros `SYSTEM_THREAD_INFORMATION` de 32 bits, que vêm atrás de cada processo.
@@ -829,6 +897,7 @@ fn threads_in(data: &[u8], count: u32) -> impl Iterator<Item = Thread> {
         kernel: u64_at(t, 0),
         user: u64_at(t, 8),
         started: u64_at(t, 16),
+        since: u32_at(t, 24),
         address: u32_at(t, 28),
         id: u32_at(t, 36),
         priority: u32_at(t, 40),
@@ -838,6 +907,9 @@ fn threads_in(data: &[u8], count: u32) -> impl Iterator<Item = Thread> {
         waiting: u32_at(t, 56),
     })
 }
+
+/// O número de uma thread, o tempo de processador e as trocas de contexto até ali.
+pub type Mark = (u32, u64, u32);
 
 /// O que as threads somam. Suspenso é o processo em que todas esperam ser soltas.
 fn tally(data: &[u8], count: u32) -> More {
@@ -891,6 +963,12 @@ pub fn snapshot(flags: u32, pid: u32, size: usize, first: unsafe fn(H, *mut u32)
 }
 
 /// Os processos do Windows 95, 98 e Me. O nome já é o caminho inteiro.
+/// O arquivo de cada programa aberto agora.
+pub fn running() -> Vec<(u32, String)> {
+    let list = if windows().nt { nt_processes() } else { classic_processes() };
+    list.into_iter().map(|process| (process.pid, if windows().nt { full_path(&Parameters::of(process.pid).path) } else { process.info.path })).filter(|(_, path)| !path.is_empty()).collect()
+}
+
 fn classic_processes() -> Vec<Process> {
     let mut list = Vec::new();
     snapshot(2, 0, 296, Process32First, Process32Next, |entry| {
@@ -942,7 +1020,9 @@ fn describe(process: &mut Process) {
     if windows().nt && process.pid > 4 {
         let handle = unsafe { OpenProcess(0x410, 0, process.pid) };
         if handle != 0 {
-            let (path, command) = start_parameters(handle);
+            let start = start_parameters(handle);
+            let (path, command) = (start.path, start.command);
+            process.info.shortcut = start.shortcut;
             let module = read(260, |to, n| unsafe {
                 GetModuleFileNameExW(handle, 0, to, n);
             });
@@ -953,7 +1033,13 @@ fn describe(process: &mut Process) {
         }
     }
     let file = version_of(&process.info.path);
-    (process.info.company, process.info.description, process.info.version) = (file.company, file.description, file.version);
+    let info = &mut process.info;
+    (info.company, info.description, info.version, info.original, info.copyright) = (file.company, file.description, file.version, file.original, file.copyright);
+    if at_hand(&info.path) {
+        (info.kind, info.platform) = crate::image::kind_of(&info.path);
+        info.downloaded = crate::image::downloaded(&info.path);
+    }
+    info.compatibility = crate::image::compatibility(&info.path);
 }
 
 /// Caminhos do núcleo ("\??\C:\…", "\SystemRoot\…") no formato de costume.
@@ -1000,8 +1086,57 @@ impl Machine {
     }
 }
 
-/// O caminho e a linha de comando, lidos do bloco de parâmetros do processo.
-fn start_parameters(process: H) -> (String, String) {
+/// O bloco de parâmetros de um processo do NT (`RTL_USER_PROCESS_PARAMETERS`).
+#[derive(Default)]
+pub struct Parameters {
+    pub path: String,
+    pub command: String,
+    pub folder: String,
+    pub shortcut: String,
+    /// Onde começam as variáveis de ambiente, no espaço dele.
+    environment: u32,
+}
+
+impl Parameters {
+    pub fn of(pid: u32) -> Self {
+        let handle = if windows().nt && pid > 4 { unsafe { OpenProcess(0x410, 0, pid) } } else { 0 };
+        if handle == 0 {
+            return Self::default();
+        }
+        let found = start_parameters(handle);
+        unsafe { CloseHandle(handle) };
+        found
+    }
+
+    /// As variáveis de ambiente que o processo tem agora: nome e valor.
+    pub fn variables(&self, pid: u32) -> Vec<(String, String)> {
+        let handle = if self.environment != 0 { unsafe { OpenProcess(0x410, 0, pid) } } else { 0 };
+        if handle == 0 {
+            return Vec::new();
+        }
+        let (mut units, mut got, mut region) = (Vec::new(), 0, [0u32; 7]);
+        unsafe {
+            // Até o fim da região em que o bloco está.
+            if VirtualQueryEx(handle, self.environment as usize, region.as_mut_ptr(), 28) != 0 {
+                let left = (region[0] + region[3]).saturating_sub(self.environment).min(64 << 10);
+                units = vec![0u16; left as usize / 2];
+                ReadProcessMemory(handle, self.environment as usize, units.as_mut_ptr() as *mut u8, units.len() * 2, &mut got);
+            }
+            CloseHandle(handle);
+        }
+        units.truncate(got / 2);
+        variables(&units)
+    }
+}
+
+/// Um bloco de ambiente: "NOME=valor", cada um com o seu zero, até um vazio. Os que começam
+/// por "=" são as pastas de cada unidade, que o Windows guarda para si.
+fn variables(units: &[u16]) -> Vec<(String, String)> {
+    let lines = units.split(|unit| *unit == 0).take_while(|line| !line.is_empty()).map(String::from_utf16_lossy);
+    lines.filter_map(|line| line.split_once('=').filter(|(name, _)| !name.is_empty()).map(|(name, value)| (name.to_string(), value.to_string()))).collect()
+}
+
+fn start_parameters(process: H) -> Parameters {
     let mut basic = [0u32; 6];
     if unsafe { NtQueryInformationProcess(process, 0, basic.as_mut_ptr(), 24, core::ptr::null_mut()) } < 0 {
         return Default::default();
@@ -1020,7 +1155,14 @@ fn start_parameters(process: H) -> (String, String) {
     };
     match if basic[1] == 0 { 0 } else { word(basic[1] + 0x10) } {
         0 => Default::default(),
-        parameters => (text(parameters + 0x38), text(parameters + 0x40)),
+        parameters => Parameters {
+            path: text(parameters + 0x38),
+            command: text(parameters + 0x40),
+            folder: text(parameters + 0x24),
+            // Com esta marca, o título da janela é o caminho do atalho.
+            shortcut: if word(parameters + 0x68) & 0x800 != 0 { text(parameters + 0x70) } else { String::new() },
+            environment: word(parameters + 0x48),
+        },
     }
 }
 
@@ -1066,6 +1208,9 @@ pub struct File {
     pub description: String,
     pub product: String,
     pub version: String,
+    /// O nome que o arquivo tinha quando foi feito, e de quem ele é.
+    pub original: String,
+    pub copyright: String,
     /// `None` = o arquivo não existe (ou não se foi olhar).
     pub modified: Option<u64>,
     pub size: u32,
@@ -1160,15 +1305,30 @@ fn version_of(path: &str) -> File {
     // A parte fixa (`VS_FIXEDFILEINFO`): os quatro números, sem o texto que alguém escreveu.
     let numbers = query("\\").filter(|(_, size)| *size >= 52).map(|(at, _)| unsafe { [2, 3].map(|i| (at as *const u32).add(i).read_unaligned()) });
     let version = numbers.filter(|n| *n != [0, 0]).map_or_else(|| text("FileVersion"), |[high, low]| format!("{}.{}.{}.{}", high >> 16, high & 0xFFFF, low >> 16, low & 0xFFFF));
-    File { company: text("CompanyName"), description: text("FileDescription"), product: text("ProductName"), version, modified: None, size: 0 }
+    File { company: text("CompanyName"), description: text("FileDescription"), product: text("ProductName"), version, original: text("OriginalFilename"), copyright: text("LegalCopyright"), modified: None, size: 0 }
+}
+
+/// A camada que imita o Windows traz algumas funções sem nada dentro, e chamá-las derruba o
+/// programa: quem usa uma dessas pergunta antes.
+pub fn imitated() -> bool {
+    unsafe { GetProcAddress(GetModuleHandleA(c"ntdll.dll".as_ptr() as *const u8), c"wine_get_version".as_ptr() as *const u8) != 0 }
 }
 
 /// Deixa um administrador ver os processos dos outros usuários.
 fn debug_privilege() {
+    privilege(b"SeDebugPrivilege\0");
+}
+
+/// O de ler o registro de segurança.
+pub fn security_privilege() {
+    privilege(b"SeSecurityPrivilege\0");
+}
+
+fn privilege(name: &[u8]) {
     unsafe {
         let mut token = 0;
         if OpenProcessToken(GetCurrentProcess(), 0x28, &mut token) != 0 {
-            enable(token, b"SeDebugPrivilege\0");
+            enable(token, name);
             CloseHandle(token);
         }
     }
@@ -1185,6 +1345,62 @@ pub unsafe fn enable(token: H, name: &[u8]) {
 
 pub const PRIORITIES: [(u32, &str); 6] =
     [(0x100, "Tempo real"), (0x80, "Alta"), (0x8000, "Acima do normal"), (0x20, "Normal"), (0x4000, "Abaixo do normal"), (0x40, "Ociosa")];
+
+/// O que se pergunta a um processo a cada leitura, tudo com um acesso só; `None` no que este
+/// Windows não informa.
+#[derive(Default)]
+pub struct Live {
+    pub priority: &'static str,
+    pub objects: Option<[u32; 2]>,
+    /// Um bit por processador em que ele pode rodar.
+    pub affinity: Option<u32>,
+    pub in_job: Option<bool>,
+    pub debugged: Option<bool>,
+    /// Execução de dados proibida.
+    pub dep: Option<bool>,
+}
+
+pub fn live(pid: u32) -> Live {
+    let system = windows();
+    unsafe {
+        let process = OpenProcess(0x400, 0, pid);
+        if process == 0 {
+            return Live::default();
+        }
+        let class = GetPriorityClass(process);
+        let ask = |which: u32| {
+            let mut value = 0u32;
+            (system.nt && NtQueryInformationProcess(process, which, &mut value, 4, core::ptr::null_mut()) >= 0).then_some(value)
+        };
+        let (mut own, mut all, mut inside) = (0, 0, 0);
+        let found = Live {
+            priority: PRIORITIES.iter().find(|(id, _)| *id == class).map_or("", |(_, name)| name),
+            objects: (system.major >= 5 && pid > 4).then(|| [0, 1].map(|kind| GetGuiResources(process, kind))),
+            affinity: (GetProcessAffinityMask(process, &mut own, &mut all) != 0 && own != 0).then_some(own as u32),
+            in_job: (IsProcessInJob(process, 0, &mut inside) != 0).then_some(inside != 0),
+            // `ProcessDebugPort` e, do XP com o SP2 em diante, `ProcessExecuteFlags`: 1 = proibida.
+            debugged: ask(7).map(|port| port != 0),
+            dep: ask(34).map(|flags| flags & 1 != 0),
+        };
+        CloseHandle(process);
+        found
+    }
+}
+
+/// Os programas do Windows 3.1 abertos dentro de um `ntvdm.exe`: o número, o nome e o arquivo.
+pub fn old_programs(pid: u32) -> Vec<(u32, String, String)> {
+    unsafe extern "system" fn each(_: u32, _: u32, task: u32, name: *const u8, file: *const u8, list: isize) -> i32 {
+        unsafe {
+            let text = |at: *const u8| if at.is_null() { String::new() } else { crate::text::from_page_pointer(at) };
+            (*(list as *mut Vec<(u32, String, String)>)).push((task & 0xFFFF, text(name), text(file)));
+        }
+        // Zero pede o próximo.
+        0
+    }
+    let mut list = Vec::new();
+    unsafe { VDMEnumTaskWOWEx(pid, each, &mut list as *mut _ as isize) };
+    list
+}
 
 pub fn priority(pid: u32) -> &'static str {
     let process = unsafe { OpenProcess(0x400, 0, pid) };

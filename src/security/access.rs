@@ -16,6 +16,7 @@ pub fn all() -> Vec<Entry> {
     out.extend(under(LOGON, logon()));
     out.extend(under(REMOTE, remote()));
     out.extend(under(SCRIPTS, scripts()));
+    out.extend(under(SCRIPTS, autorun()));
     out
 }
 
@@ -37,13 +38,66 @@ fn uac() -> Vec<Line> {
         _ => "Não informado",
     };
     let lua = get("EnableLUA");
-    vec![
+    let mut out = vec![
         line("Controle de Conta de Usuário (UAC)", switch(lua), "").alert(lua == Some(0)),
         line("Pedido de elevação para administradores", consent, "").alert(get("ConsentPromptBehaviorAdmin") == Some(0)),
         line("Pedido de elevação para os outros usuários", common, ""),
         line("Área de trabalho segura no pedido", switch(get("PromptOnSecureDesktop")), "nenhum outro programa clica no pedido").alert(get("PromptOnSecureDesktop") == Some(0)),
         line("Conta Administrador também pede confirmação", yes_no(get("FilterAdministratorToken") == Some(1)), "a conta que já vem com o Windows"),
         line("Contas daqui administram este computador pela rede", yes_no(get("LocalAccountTokenFilterPolicy") == Some(1)), "").alert(get("LocalAccountTokenFilterPolicy") == Some(1)),
+    ];
+    // Só do Windows 11 24H2 em diante: antes, não há o que dizer.
+    const SUDO: &str = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Sudo";
+    let (sudo, by) = ruled(number(r"SOFTWARE\Policies\Microsoft\Windows\Sudo", "Enabled"), number(SUDO, "Enabled"));
+    let newer = crate::facts::text(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion", "CurrentBuildNumber").parse::<u32>().is_ok_and(|build| build >= 26_100);
+    if sudo.is_some() || newer {
+        out.push(line("Comando sudo", elevating(sudo.unwrap_or(0)), if by.is_empty() { "eleva um comando sem abrir outro terminal" } else { by }));
+    }
+    out
+}
+
+/// Como o sudo do Windows eleva.
+fn elevating(mode: u32) -> &'static str {
+    match mode {
+        0 => "Desativado",
+        1 => "Ativado, numa janela nova",
+        2 => "Ativado, na mesma janela e sem digitar",
+        3 => "Ativado, na mesma janela",
+        _ => "Não informado",
+    }
+}
+
+/// `NoDriveTypeAutoRun`: um bit por tipo de unidade. Sem valor, vale o 0x91 do Windows.
+fn barred_drives(mask: Option<u32>, bit: u32) -> bool {
+    mask.unwrap_or(0x91) & bit != 0
+}
+
+/// O que acontece ao pôr um pendrive ou um disco: a política do computador vale sobre a da conta.
+fn autorun() -> Vec<Line> {
+    const POLICY: &str = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer";
+    const HANDLERS: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers";
+    let own = |path: &str, name: &str| person::key(path).and_then(|key| key.dword(name));
+    let machine = number(POLICY, "NoDriveTypeAutoRun");
+    let mask = machine.or_else(|| own(POLICY, "NoDriveTypeAutoRun"));
+    let by = if mask.is_some() { COMPANY } else { "" };
+    let off = own(HANDLERS, "DisableAutoplay") == Some(1);
+    let opens = |bit: u32| match () {
+        () if barred_drives(mask, bit) => ("Bloqueada", by),
+        () if off => ("Desligada", "escolhido para este usuário"),
+        () => ("Permitida", "o Windows oferece o que abrir ao colocar um"),
+    };
+    let (sticks, about) = opens(0x04);
+    let (discs, told) = opens(0x20);
+    // 1 = nunca executa; sem valor, só o que está num CD ou DVD, e perguntando.
+    let runs = match number(POLICY, "NoAutorun").or_else(|| own(POLICY, "NoAutorun")) {
+        Some(1) => ("Nunca", COMPANY),
+        Some(2) => ("Sempre, sem perguntar", COMPANY),
+        _ => ("Só de CD e DVD, perguntando antes", "o padrão do Windows"),
+    };
+    vec![
+        line("Reprodução automática de pendrives", sticks, about),
+        line("Reprodução automática de CD e DVD", discs, told),
+        line("Programa que o próprio disco manda abrir (autorun.inf)", runs.0, runs.1).alert(runs.0.starts_with("Sempre")),
     ]
 }
 
@@ -100,6 +154,17 @@ fn ruled(policy: Option<u32>, own: Option<u32>) -> (Option<u32>, &'static str) {
     if policy.is_some() { (policy, COMPANY) } else { (own, "") }
 }
 
+/// O que um desconhecido enxerga: as contas e o que está compartilhado. São dois ajustes, e o das
+/// contas vem ligado de fábrica mesmo sem estar escrito.
+fn strangers(everything: Option<u32>, accounts: Option<u32>) -> (&'static str, &'static str) {
+    let all = match everything {
+        Some(0) | None => "Pode ver",
+        Some(1) => "Não vê",
+        Some(_) => "Não vê nem se conecta",
+    };
+    (if all == "Pode ver" && accounts != Some(0) { "Não vê" } else { all }, all)
+}
+
 fn remote() -> Vec<Line> {
     let server = r"SYSTEM\CurrentControlSet\Control\Terminal Server";
     let policy = r"SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services";
@@ -127,16 +192,14 @@ fn remote() -> Vec<Line> {
     out.push(door("Registro remoto", "RemoteRegistry", "outro computador lê e muda o registro deste", true));
     out.push(door("Servidor Telnet", "TlntSvr", "a senha passa às claras pela rede", true));
     let lsa = r"SYSTEM\CurrentControlSet\Control\Lsa";
-    let signed = |service: &str| number(&format!(r"SYSTEM\CurrentControlSet\Services\{service}\Parameters"), "RequireSecuritySignature") == Some(1);
-    out.push(line("Exige assinatura de quem usa as pastas daqui", yes_no(signed("LanmanServer")), ""));
-    out.push(line("Exige assinatura das pastas dos outros", yes_no(signed("LanmanWorkstation")), ""));
-    out.push(line("Visitante sem senha nas pastas dos outros", yes_no(number(r"SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters", "AllowInsecureGuestAuth") == Some(1)), ""));
-    let anonymous = match number(lsa, "RestrictAnonymous") {
-        Some(0) | None => "Pode ver",
-        Some(1) => "Não vê",
-        Some(_) => "Não vê nem se conecta",
-    };
-    out.push(line("Desconhecidos veem as contas e as pastas daqui", anonymous, ""));
+    // O mesmo que a página Rede diz: o que vale, e não só o que está no registro.
+    let [server, client, guest] = crate::network::share_rules();
+    out.push(line("Exige assinatura de quem usa as pastas daqui", server, ""));
+    out.push(line("Exige assinatura das pastas dos outros", client, ""));
+    out.push(line("Visitante sem senha nas pastas dos outros", guest.clone(), "").alert(guest == "Sim"));
+    let (accounts, shares) = strangers(number(lsa, "RestrictAnonymous"), number(lsa, "RestrictAnonymousSAM"));
+    out.push(line("Desconhecidos veem as contas daqui", accounts, "quem se liga pela rede sem dizer quem é").alert(accounts == "Pode ver"));
+    out.push(line("Desconhecidos veem o que está compartilhado aqui", shares, "só os nomes, não o que há dentro"));
     let manager = match number(lsa, "LmCompatibilityLevel") {
         // Sem o valor, do Vista em diante vale o 3.
         None | Some(3) => "Envia só NTLMv2",
@@ -228,5 +291,19 @@ mod tests {
         assert_eq!(ruled(Some(1), Some(0)), (Some(1), COMPANY));
         assert_eq!((ruled(None, Some(0)), ruled(None, None)), ((Some(0), ""), (None, "")));
         assert_eq!((execution("RemoteSigned"), execution("Undefined"), execution("bypass")), ("Os daqui e os assinados", "", "Todos, sem aviso"));
+    }
+
+    #[test]
+    fn pendrives_e_sudo() {
+        assert_eq!([(None, 0x04), (Some(0xFF), 0x04), (Some(0x95), 0x04), (None, 0x20)].map(|(mask, bit)| barred_drives(mask, bit)), [false, true, true, false]);
+        assert_eq!((elevating(0), elevating(3), elevating(9)), ("Desativado", "Ativado, na mesma janela", "Não informado"));
+    }
+
+    #[test]
+    fn contas_e_pastas_sao_dois_ajustes() {
+        // De fábrica: as contas escondidas, os nomes das pastas à vista.
+        assert_eq!(strangers(None, None), ("Não vê", "Pode ver"));
+        assert_eq!(strangers(Some(0), Some(0)), ("Pode ver", "Pode ver"));
+        assert_eq!((strangers(Some(1), Some(0)), strangers(Some(2), None).0), (("Não vê", "Não vê"), "Não vê nem se conecta"));
     }
 }

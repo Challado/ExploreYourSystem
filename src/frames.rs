@@ -36,8 +36,11 @@ const SECOND: i64 = 10_000_000;
 /// Os avisos chegam em lotes, até um segundo depois.
 const FRESH: i64 = 3 * SECOND;
 /// Quadros guardados de cada cadeia de imagens, e quantas cadeias.
-const MOST_FRAMES: usize = 2048;
+const MOST_FRAMES: usize = 6000;
 const MOST_CHAINS: usize = 128;
+/// O 1% mais lento se tira destes segundos, e só com quadros que cheguem para um deles.
+const LONG: i64 = 10 * SECOND;
+const ENOUGH: usize = 100;
 /// Sem ninguém querendo o número, a sessão ainda dura isto.
 const LINGER: Duration = Duration::from_secs(10);
 const RETRY: Duration = Duration::from_secs(60);
@@ -246,9 +249,28 @@ pub fn keep(wanted: bool) {
     });
 }
 
-/// A conta de uma cadeia: quadros por segundo no último segundo dela e o quadro que mais
-/// demorou, em milissegundos.
-fn pace(frames: &VecDeque<i64>, now: i64) -> Option<(f32, f32)> {
+/// A conta de uma cadeia: quadros por segundo no último segundo dela, o quadro que mais demorou
+/// nele, em milissegundos, e os quadros por segundo que dariam os 1% mais demorados dos últimos dez.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Pace {
+    pub rate: f32,
+    pub worst: f32,
+    pub low: Option<f32>,
+}
+
+/// A média do 1% de quadros que mais demorou, dita em quadros por segundo.
+fn slowest(frames: &VecDeque<i64>, last: i64) -> Option<f32> {
+    let mut gaps: Vec<i64> = frames.iter().zip(frames.iter().skip(1)).filter(|(from, _)| last - **from <= LONG).map(|(from, to)| to - from).collect();
+    if gaps.len() < ENOUGH {
+        return None;
+    }
+    gaps.sort_unstable_by(|a, b| b.cmp(a));
+    let count = gaps.len() / 100;
+    let sum: i64 = gaps[..count].iter().sum();
+    (sum > 0).then(|| count as f32 * SECOND as f32 / sum as f32)
+}
+
+fn pace(frames: &VecDeque<i64>, now: i64) -> Option<Pace> {
     let last = *frames.back()?;
     if now - last > FRESH {
         return None;
@@ -259,7 +281,7 @@ fn pace(frames: &VecDeque<i64>, now: i64) -> Option<(f32, f32)> {
         return None;
     }
     let worst = recent.windows(2).map(|two| two[1] - two[0]).max().unwrap_or(0);
-    Some(((recent.len() - 1) as f32 * SECOND as f32 / span as f32, worst as f32 / 10_000.0))
+    Some(Pace { rate: (recent.len() - 1) as f32 * SECOND as f32 / span as f32, worst: worst as f32 / 10_000.0, low: slowest(frames, last) })
 }
 
 /// Em que pé está a medida.
@@ -270,7 +292,7 @@ pub enum State {
     /// O Windows não deixou.
     Refused,
     /// O programa em primeiro plano, e os quadros dele, se desenha algum.
-    Measured(u32, Option<(f32, f32)>),
+    Measured(u32, Option<Pace>),
 }
 
 pub fn read() -> State {
@@ -279,7 +301,7 @@ pub fn read() -> State {
     }
     let (front, now) = (FRONT.load(Ordering::Relaxed), crate::metrics::filetime_now());
     // Com várias cadeias de imagens (um navegador), vale a mais rápida.
-    let best = lock(&CHAINS).as_ref().and_then(|chains| chains.iter().filter(|((pid, _), _)| *pid == front).filter_map(|(_, frames)| pace(frames, now)).max_by(|a, b| a.0.total_cmp(&b.0)));
+    let best = lock(&CHAINS).as_ref().and_then(|chains| chains.iter().filter(|((pid, _), _)| *pid == front).filter_map(|(_, frames)| pace(frames, now)).max_by(|a, b| a.rate.total_cmp(&b.rate)));
     State::Measured(front, best)
 }
 
@@ -293,9 +315,18 @@ mod tests {
         // Um quadro a cada 10 ms, e um que demorou 50.
         let mut frames: VecDeque<i64> = (0..100).map(|i| now - 2 * SECOND + i * 100_000).collect();
         frames.push_back(frames.back().unwrap() + 500_000);
-        let (rate, worst) = pace(&frames, now).unwrap();
+        let Pace { rate, worst, low } = pace(&frames, now).unwrap();
         assert!((rate - 96.0).abs() < 1.0, "{rate}");
         assert_eq!(worst, 50.0);
+        // De cem intervalos, o 1% é um: o de 50 ms, que daria 20 quadros por segundo.
+        assert_eq!(low, Some(20.0));
+        // Com poucos quadros ainda não há 1% de que falar.
+        frames.pop_front();
+        assert_eq!(pace(&frames, now).unwrap().low, None);
+        // O que passou há mais de dez segundos já não conta.
+        let mut old: VecDeque<i64> = (0..10).map(|i| now - 30 * SECOND + i * 10_000_000).collect();
+        old.extend((0..=1000).map(|i| now - 10 * SECOND + i * 100_000));
+        assert_eq!(pace(&old, now).unwrap().low, Some(100.0));
         assert_eq!(pace(&frames, now + 10 * SECOND), None);
         assert_eq!(pace(&VecDeque::from([now]), now), None);
     }

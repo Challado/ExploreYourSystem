@@ -25,6 +25,7 @@ use crate::sections::{Data, Key, Row, executable_of, expand, pwstr, reg_list, wi
 use crate::ui::wide;
 
 /// As colunas da página Serviços que os filtros e os menus procuram pelo número.
+const CELL_PID: usize = 4;
 pub const CELL_COMPANY: usize = 7;
 pub const CELL_STATE: usize = 9;
 pub const CELL_ACCOUNT: usize = 10;
@@ -32,9 +33,19 @@ pub const CELL_TRIGGERS: usize = 17;
 pub const CELL_EXIT: usize = 16;
 pub const CELL_FAULTS: usize = 28;
 pub const CELL_NOTES: usize = 32;
+/// As que andam com o processo do serviço, preenchidas pela janela (`follow`).
+const CELL_CPU: usize = 35;
+const CELL_MEMORY: usize = 36;
+const CELL_SINCE: usize = 37;
+const CELL_AGE: usize = 38;
+pub const FOLLOWED: [usize; 4] = [CELL_SINCE, CELL_AGE, CELL_CPU, CELL_MEMORY];
 
 /// Escrito nos detalhes de quem aponta para um arquivo que não existe.
 pub const MISSING: &str = "arquivo não encontrado";
+/// O serviço cujo caminho tem espaços e não tem aspas.
+pub const UNQUOTED: &str = "caminho com espaços e sem aspas: o Windows pode abrir outro programa no lugar deste";
+/// Quem já foi excluído, mas ainda está em uso.
+pub const LEAVING: &str = "marcado para exclusão: some quando ninguém mais o usar ou quando o Windows reiniciar";
 
 /// Os grupos das duas páginas, sempre os mesmos.
 pub const GROUPS: [&str; 4] = ["Iniciados", "Pausados", "Mudando de estado", "Parados"];
@@ -244,6 +255,9 @@ unsafe fn configuration(service: &Handle, buf: &mut [u64], driver: bool, e: &mut
             e.depends = double_list(info.lpDependencies).into_iter().map(|name| name.strip_prefix('+').map_or(name.clone(), |group| format!("grupo {group}"))).collect();
             // Nos drivers o mesmo campo é o nome do objeto no núcleo.
             e.account = if driver { String::new() } else { pwstr(info.lpServiceStartName) };
+            if !driver && unquoted(&raw) {
+                e.notes.push(UNQUOTED.to_string());
+            }
             e.command = if driver { driver_path(&raw, &e.name) } else { raw };
             let delayed = start == 2 && !driver && query(service, SERVICE_CONFIG_DELAYED_AUTO_START_INFO, buf) && buf[0] as u32 != 0;
             e.start = start_type(start, delayed);
@@ -334,12 +348,23 @@ unsafe fn double_list(start: PWSTR) -> Vec<String> {
     out
 }
 
-/// O que só o registro diz: a DLL do serviço e quando a chave dele mudou.
+/// "C:\Program Files\A B\c.exe -x": sem aspas, o Windows tenta antes "C:\Program.exe".
+fn unquoted(command: &str) -> bool {
+    let command = command.trim();
+    !command.starts_with('"') && command.to_lowercase().contains(".exe") && executable_of(command).contains(' ')
+}
+
+/// Onde o registro guarda os serviços e os drivers.
+const ROOT: &str = "SYSTEM\\CurrentControlSet\\Services";
+
+/// O que só o registro diz: a DLL do serviço, quando a chave dele mudou e se ele já foi excluído.
 fn registry(e: &mut Entry, driver: bool) {
-    const ROOT: &str = "SYSTEM\\CurrentControlSet\\Services";
     let open = |path: &str| Key::open(HKEY_LOCAL_MACHINE, &format!("{ROOT}\\{path}"), KEY_WOW64_64KEY);
     let key = open(&e.name);
     e.changed = key.as_ref().map_or(String::new(), |key| local_time(key.written()));
+    if key.as_ref().and_then(|key| key.dword("DeleteFlag")).is_some_and(|flag| flag != 0) {
+        e.notes.insert(0, LEAVING.to_string());
+    }
     if driver {
         e.file = e.command.clone();
         return;
@@ -483,12 +508,20 @@ fn trigger_text(kind: u32, action: u32, subtype: &GUID, data: &str) -> String {
         6 if first("1f81d131") => format!("alguém abre o canal {data}"),
         6 => format!("alguém chama a interface {data}"),
         7 => "muda um estado do sistema".to_string(),
-        20 => format!("um evento de {id}"),
+        20 => match publisher(&id) {
+            name if name.is_empty() => format!("um evento de {id}"),
+            name => format!("um evento de {name}"),
+        },
         30 => "um conjunto de condições".to_string(),
         _ => format!("um gatilho do tipo {kind}"),
     };
     let what = what.trim_end().to_string();
     if action == 2 { format!("para quando: {what}") } else { format!("inicia quando: {what}") }
+}
+
+/// O nome de quem escreve eventos com aquele identificador ("" se o Windows não o conhece).
+fn publisher(id: &str) -> String {
+    crate::facts::text(&format!("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Publishers\\{{{id}}}"), "")
 }
 
 /// As classes de interface que aparecem nos gatilhos do Windows.
@@ -602,13 +635,33 @@ pub struct Diary {
     installed: HashMap<String, String>,
     /// Quantas, quando foi a última e qual foi.
     faults: HashMap<String, (usize, String, &'static str)>,
+    /// A última troca do tipo de início: quando, de qual e para qual.
+    switched: HashMap<String, String>,
 }
 
 impl Diary {
     pub fn read() -> Self {
         const FILTER: &str = "*[System[Provider[@Name='Service Control Manager'] and (EventID=7045 or EventID=7000 or EventID=7001 or EventID=7009 or EventID=7011 \
             or EventID=7022 or EventID=7023 or EventID=7024 or EventID=7026 or EventID=7031 or EventID=7034)]]";
-        crate::eventlog::query_within("System", FILTER, 4000, Duration::from_secs(4)).map_or_else(Self::default, |(events, _)| Self::from(&events))
+        // Um serviço do Windows troca o próprio início várias vezes por dia: à parte, para não
+        // tomar o lugar das falhas.
+        const SWITCHES: &str = "*[System[Provider[@Name='Service Control Manager'] and (EventID=7040)]]";
+        let ask = |filter, limit, seconds| crate::eventlog::query_within("System", filter, limit, Duration::from_secs(seconds)).map_or_else(Vec::new, |(events, _)| events);
+        let mut diary = Self::from(&ask(FILTER, 4000, 4));
+        diary.note_switches(&ask(SWITCHES, 3000, 3));
+        diary
+    }
+
+    /// Os 7040, do mais novo para o mais antigo: nome de exibição, início antigo, novo e nome
+    /// curto. Os dois do meio já vêm escritos pelo Windows, no idioma dele.
+    fn note_switches(&mut self, events: &[crate::eventlog::Event]) {
+        for event in events {
+            let (display, before, after, name) = (event.at(0), event.at(1), event.at(2), event.at(3));
+            let subject = if name.is_empty() { display } else { name };
+            if !subject.is_empty() && !after.is_empty() {
+                self.switched.entry(subject.to_lowercase()).or_insert_with(|| format!("{}; de “{before}” para “{after}”", event.when()));
+            }
+        }
     }
 
     /// Dos eventos, do mais novo para o mais antigo.
@@ -646,20 +699,94 @@ impl Diary {
         Self::find(&self.installed, e).cloned().unwrap_or_default()
     }
 
+    pub fn switched(&self, e: &Entry) -> String {
+        Self::find(&self.switched, e).cloned().unwrap_or_default()
+    }
+
     pub fn faults(&self, e: &Entry) -> String {
         Self::find(&self.faults, e).map_or(String::new(), |(count, last, what)| if *count == 1 { format!("1, em {last}; {what}") } else { format!("{count}, a última em {last}; {what}") })
     }
 }
 
-/// Quem depende de cada um, pelo nome curto em minúsculas: a lista de dependências ao contrário.
-pub fn dependents(entries: &[Entry]) -> HashMap<String, Vec<String>> {
-    let mut out: HashMap<String, Vec<String>> = HashMap::new();
-    for e in entries {
-        for on in &e.depends {
-            out.entry(on.to_lowercase()).or_default().push(e.name.clone());
+/// De quem um serviço ou driver depende, e o grupo de carga em que ele está.
+struct Link {
+    name: String,
+    group: String,
+    services: Vec<String>,
+    groups: Vec<String>,
+}
+
+/// De todos, serviços e drivers juntos: um serviço também depende de drivers.
+fn links() -> Vec<Link> {
+    let Some(root) = Key::open(HKEY_LOCAL_MACHINE, ROOT, KEY_WOW64_64KEY) else { return Vec::new() };
+    let read = |name: String| {
+        let key = Key::open(HKEY_LOCAL_MACHINE, &format!("{ROOT}\\{name}"), KEY_WOW64_64KEY)?;
+        let values = key.values();
+        let list = |wanted: &str| values.iter().find(|(found, ..)| found.eq_ignore_ascii_case(wanted)).map_or(Vec::new(), |(_, kind, data)| reg_list(*kind, data));
+        // Sem tipo, a chave é só de configurações: não é um serviço.
+        values.iter().any(|(found, ..)| found.eq_ignore_ascii_case("Type")).then(|| Link { name, group: list("Group").pop().unwrap_or_default(), services: list("DependOnService"), groups: list("DependOnGroup") })
+    };
+    root.subkeys().into_iter().filter_map(read).collect()
+}
+
+/// Quem depende de cada um, pelo nome curto em minúsculas: as dependências ao contrário.
+/// Quem depende de um grupo de carga depende de todos os que estão nele.
+pub struct Dependents(HashMap<String, Vec<String>>);
+
+impl Dependents {
+    pub fn read() -> Self {
+        Self::from(&links())
+    }
+
+    fn from(links: &[Link]) -> Self {
+        let mut members: HashMap<String, Vec<&str>> = HashMap::new();
+        for link in links.iter().filter(|link| !link.group.is_empty()) {
+            members.entry(link.group.to_lowercase()).or_default().push(&link.name);
+        }
+        let mut out: HashMap<String, Vec<String>> = HashMap::new();
+        for link in links {
+            let inside = link.groups.iter().filter_map(|group| members.get(&group.to_lowercase())).flatten().copied();
+            for on in link.services.iter().map(String::as_str).chain(inside).filter(|on| !on.eq_ignore_ascii_case(&link.name)) {
+                let names = out.entry(on.to_lowercase()).or_default();
+                if !names.contains(&link.name) {
+                    names.push(link.name.clone());
+                }
+            }
+        }
+        Self(out)
+    }
+
+    pub fn of(&self, name: &str) -> String {
+        self.0.get(&name.to_lowercase()).map_or(String::new(), |names| names.join(", "))
+    }
+}
+
+/// O que o Windows ainda carrega no modo de segurança, sem e com a rede.
+#[derive(Default)]
+pub struct SafeMode([Option<Vec<(String, String)>>; 2]);
+
+impl SafeMode {
+    pub fn read() -> Self {
+        Self(["Minimal", "Network"].map(|mode| {
+            let root = crate::facts::local(&format!("SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\{mode}"))?;
+            Some(root.subkeys().into_iter().map(|name| (crate::facts::text(&format!("SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\{mode}\\{name}"), ""), name)).collect())
+        }))
+    }
+
+    /// A lista traz serviços e drivers pelo nome (ou pelo do arquivo) e grupos de carga inteiros.
+    pub fn of(&self, e: &Entry, driver: bool) -> &'static str {
+        let file = e.file.rsplit('\\').next().unwrap_or("");
+        let group = e.load_group.split(" #").next().unwrap_or("");
+        let listed = |(kind, name): &(String, String)| {
+            if kind.eq_ignore_ascii_case("Driver Group") { driver && !group.is_empty() && name.eq_ignore_ascii_case(group) } else { name.eq_ignore_ascii_case(&e.name) || driver && name.eq_ignore_ascii_case(file) }
+        };
+        match self.0.each_ref().map(|list| list.as_ref().map(|list| list.iter().any(listed))) {
+            [Some(true), _] => "Sim",
+            [_, Some(true)] => "Só com a rede",
+            [Some(false), Some(false)] => "Não",
+            _ => "",
         }
     }
-    out
 }
 
 // --- A página ----------------------------------------------------------------------------------
@@ -669,15 +796,46 @@ pub fn services(_: Vec<u32>) -> Data {
     let Some(entries) = list(SERVICE_WIN32, false) else { return Data::default() };
     let paths: Vec<&str> = entries.iter().map(|e| e.file.as_str()).collect();
     let files = files(&paths);
-    let above = dependents(&entries);
+    let (above, safe) = (Dependents::read(), SafeMode::read());
     let diary = diary.join().unwrap_or_default();
-    let mut rows: Vec<Row> = entries.iter().zip(files).map(|(e, file)| row(e, file, &above, &diary)).collect();
+    let mut rows: Vec<Row> = entries.iter().zip(files).map(|(e, file)| row(e, file, &above, &diary, safe.of(e, false), &roommates(&entries, e))).collect();
     rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
     Data { groups: GROUPS.map(String::from).to_vec(), rows, ..Default::default() }
 }
 
-fn row(e: &Entry, file: File, above: &HashMap<String, Vec<String>>, diary: &Diary) -> Row {
+/// Os outros serviços do mesmo processo: o tempo, a CPU e a memória dele são de todos.
+fn roommates(entries: &[Entry], e: &Entry) -> String {
+    entries.iter().filter(|other| e.pid != 0 && other.pid == e.pid && other.name != e.name).map(|other| other.name.as_str()).collect::<Vec<_>>().join(", ")
+}
+
+/// Preenche o que anda com o processo de cada serviço. Devolve se algo mudou.
+pub fn follow(rows: &mut [Row], m: &crate::metrics::Metrics) -> bool {
+    let now = crate::metrics::filetime_now();
+    let mut changed = false;
+    for row in rows.iter_mut().filter(|row| row.cells.len() > CELL_AGE) {
+        let process = row.cells[CELL_PID].parse().ok().and_then(|pid: u32| m.procs.get(&pid)).filter(|p| p.ended.is_none());
+        let since = process.map_or(String::new(), |p| crate::facts::when(p.create));
+        // Um PID que já é de outro processo não é mais o do serviço.
+        let process = process.filter(|_| matches!(row.cells[CELL_SINCE].as_str(), known if known.is_empty() || known == since));
+        let cells = process.map_or_else(|| [row.cells[CELL_SINCE].clone(), String::new(), String::new(), String::new()], |p| {
+            let age = if p.create > 0 { crate::facts::lasted((now - p.create).max(0) as u64 / 10_000) } else { String::new() };
+            [since, age, format!("{:.0}", p.cpu), crate::perf::thousands(p.working_set / 1024)]
+        });
+        for (column, cell) in FOLLOWED.into_iter().zip(cells) {
+            if row.cells[column] != cell {
+                row.cells[column] = cell;
+                changed = true;
+            }
+        }
+    }
+    changed
+}
+
+fn row(e: &Entry, file: File, above: &Dependents, diary: &Diary, safe: &str, roommates: &str) -> Row {
     let mut notes = e.notes.clone();
+    if !roommates.is_empty() {
+        notes.push(format!("divide o processo com: {roommates}"));
+    }
     if !file.found && !e.file.is_empty() {
         notes.insert(0, MISSING.to_string());
     }
@@ -699,7 +857,7 @@ fn row(e: &Entry, file: File, above: &HashMap<String, Vec<String>>, diary: &Diar
             e.dll.clone(),
             e.host.clone(),
             e.depends.join(", "),
-            above.get(&e.name.to_lowercase()).map_or(String::new(), |names| names.join(", ")),
+            above.of(&e.name),
             e.failure.clone(),
             e.exit.clone(),
             e.triggers.clone(),
@@ -721,6 +879,13 @@ fn row(e: &Entry, file: File, above: &HashMap<String, Vec<String>>, diary: &Diar
             // A assinatura e quem assinou: `sections::SIGNED`.
             String::new(),
             String::new(),
+            // Os quatro de `follow`.
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            diary.switched(e),
+            safe.to_string(),
         ],
         icon: e.file.clone(),
         group: group_of(e.state),
@@ -779,6 +944,37 @@ mod tests {
         assert_eq!(trigger_text(20, 1, &GUID::zeroed(), ""), "inicia quando: um evento de 00000000-0000-0000-0000-000000000000");
     }
 
+    #[test]
+    fn quem_depende_de_quem() {
+        let link = |name: &str, group: &str, services: &[&str], groups: &[&str]| Link { name: name.into(), group: group.into(), services: services.iter().map(|s| s.to_string()).collect(), groups: groups.iter().map(|s| s.to_string()).collect() };
+        let above = Dependents::from(&[
+            link("afd", "PNP_TDI", &[], &[]),
+            link("Dhcp", "TDI", &["Afd", "NSI"], &[]),
+            link("LanmanWorkstation", "NetworkProvider", &["nsi"], &["TDI", "pnp_tdi"]),
+            link("Eu", "TDI", &[], &["TDI"]),
+        ]);
+        // O driver mostra o serviço, e o membro do grupo, quem pede o grupo inteiro.
+        assert_eq!((above.of("AFD").as_str(), above.of("nsi").as_str()), ("Dhcp, LanmanWorkstation", "Dhcp, LanmanWorkstation"));
+        assert_eq!((above.of("dhcp").as_str(), above.of("Eu").as_str(), above.of("x").as_str()), ("LanmanWorkstation, Eu", "LanmanWorkstation", ""));
+    }
+
+    #[test]
+    fn modo_de_seguranca() {
+        let list = |items: &[(&str, &str)]| Some(items.iter().map(|(kind, name)| (kind.to_string(), name.to_string())).collect::<Vec<_>>());
+        let safe = SafeMode([list(&[("Service", "CryptSvc"), ("Driver Group", "Base"), ("Driver", "vga.sys")]), list(&[("Service", "cryptsvc"), ("Service", "Dhcp")])]);
+        let entry = |name: &str, group: &str, file: &str| Entry { name: name.into(), load_group: group.into(), file: file.into(), ..Default::default() };
+        assert_eq!([entry("CryptSvc", "", ""), entry("Dhcp", "", ""), entry("Spooler", "Base", "")].map(|e| safe.of(&e, false)), ["Sim", "Só com a rede", "Não"]);
+        assert_eq!([entry("Beep", "Base #2", ""), entry("VgaSave", "", r"C:\Windows\System32\drivers\vga.sys")].map(|e| safe.of(&e, true)), ["Sim", "Sim"]);
+        // Sem conseguir ler a lista, não se diz nada.
+        assert_eq!(SafeMode::default().of(&entry("Dhcp", "", ""), false), "");
+    }
+
+    #[test]
+    fn caminho_sem_aspas() {
+        assert!(unquoted(r"C:\Program Files\A B\c.exe -x"));
+        assert!(!unquoted(r#""C:\Program Files\A B\c.exe" -x"#) && !unquoted(r"C:\Windows\system32\svchost.exe -k netsvcs -p") && !unquoted(""));
+    }
+
     /// Um descritor como o Windows entrega: cabeçalho de 20 bytes e a lista de acesso.
     fn descriptor(entries: &[(u8, u8, u32, &[u32])]) -> Vec<u8> {
         let mut acl = Vec::new();
@@ -832,6 +1028,10 @@ mod tests {
         assert_eq!((diary.faults(&entry).as_str(), diary.installed(&entry).as_str()), (format!("2, a última em {}; terminou de repente", when(3)).as_str(), when(1).as_str()));
         assert_eq!(diary.faults(&Entry { name: "DAM".into(), ..Default::default() }), format!("1, em {}; não foi carregado na partida do Windows", when(2)));
         assert_eq!(diary.faults(&Entry { name: "outro".into(), ..Default::default() }), "");
+        let mut diary = Diary::default();
+        diary.note_switches(&[event(7040, 5, &["Impressora", "demand start", "auto start", "Spooler"]), event(7040, 4, &["Impressora", "auto start", "demand start", "Spooler"]), event(7040, 4, &["Só isto"])]);
+        assert_eq!(diary.switched(&entry), format!("{}; de “demand start” para “auto start”", when(5)));
+        assert_eq!(diary.switched.len(), 1);
     }
 
     #[test]

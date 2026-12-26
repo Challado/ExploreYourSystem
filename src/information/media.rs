@@ -102,6 +102,15 @@ fn identifier(device: &IMMDevice) -> String {
     }
 }
 
+/// O nome com que o Windows mostra uma saída ou entrada de som.
+pub fn device_name(device: &IMMDevice) -> String {
+    let store = unsafe { device.OpenPropertyStore(STGM_READ) };
+    match store.ok().and_then(|store| property(&store, &PKEY_Device_FriendlyName)) {
+        Some(Value::Text(name)) => name,
+        _ => String::new(),
+    }
+}
+
 fn endpoint(device: &IMMDevice, defaults: &[String; 2]) -> Option<(u32, Line)> {
     unsafe {
         let store = device.OpenPropertyStore(STGM_READ).ok()?;

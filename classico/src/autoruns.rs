@@ -14,6 +14,8 @@ use crate::sys::{self, windows};
 use crate::text::*;
 use crate::win::*;
 
+mod points;
+
 const CURRENT: &str = "Software\\Microsoft\\Windows\\CurrentVersion";
 const NT: &str = "Software\\Microsoft\\Windows NT\\CurrentVersion";
 const CONTROL: &str = "System\\CurrentControlSet\\Control";
@@ -49,7 +51,7 @@ fn library(file: &str) -> String {
 }
 
 #[derive(Default)]
-struct List(Vec<Row>);
+struct List(Vec<Row>, Vec<(u32, String)>);
 
 impl List {
     /// Um lugar, sob a categoria dele, que nasce com o primeiro.
@@ -67,11 +69,12 @@ impl List {
         for entry in entries {
             let file = sys::file(&entry.path);
             let gone = missing(&entry.path);
+            let running = if entry.path.is_empty() { Vec::new() } else { self.1.iter().filter(|(_, path)| path.eq_ignore_ascii_case(&entry.path)).map(|(pid, _)| pid.to_string()).collect::<Vec<_>>() };
             let problem = if gone.is_empty() && entry.odd { tr(ODD) } else { gone };
             self.0.push(Row {
                 key: format!("{place}|{}|{}", entry.name, self.0.len()),
                 parent: Some(place.clone()),
-                cells: vec![t(entry.name), t(&entry.command), t(file.company), t(file.description), t(entry.details), t(file.version), when(file.modified), t(problem)],
+                cells: vec![t(entry.name), t(&entry.command), t(file.company), t(file.description), t(entry.details), t(file.version), when(file.modified), t(problem), t(running.join(", ")), t(""), t(""), t(tr(crate::image::downloaded(&entry.path)))],
                 path: entry.path,
                 command: entry.command,
                 target: entry.target,
@@ -90,7 +93,7 @@ fn keys(root: H, path: &str) -> Vec<String> {
 }
 
 pub fn rows() -> Vec<Row> {
-    let mut list = List::default();
+    let mut list = List(Vec::new(), sys::running());
     let library = com::Library::open();
     registry(&mut list);
     folders(&mut list, library.as_ref());
@@ -101,6 +104,7 @@ pub fn rows() -> Vec<Row> {
     }
     extensions(&mut list);
     associations(&mut list);
+    points::read(&mut list);
     list.0
 }
 
@@ -152,16 +156,75 @@ fn scheduled(list: &mut List, com: Option<&com::Library>) {
     };
     let entries = tasks.into_iter().map(|task| {
         let mut details: Vec<String> = task.triggers.iter().filter(|text| !text.is_empty()).cloned().collect();
-        if task.disabled {
-            details.insert(0, tr("Desativada"));
-        }
+        // SCHED_S_TASK_DISABLED vem do estado; a marca, de quem a desligou.
+        details.insert(0, if task.disabled { tr("Desativada") } else { tr(state(task.state)) });
+        details.retain(|text| !text.is_empty());
         details.extend(day(&task.next).map(|at| fill("próxima: {0}", &[&at])));
-        details.extend(day(&task.last).map(|at| fill("última: {0}, código {1}", &[&at, &task.exit.to_string()])));
-        details.extend([task.account, task.author].into_iter().filter(|text| !text.is_empty()));
+        details.extend(day(&task.last).map(|at| fill("última: {0}, resultado: {1}", &[&at, &outcome(task.exit)])));
+        details.extend(conditions(&task));
+        details.extend([task.account, task.author, task.comment.trim().to_string()].into_iter().filter(|text| !text.is_empty()));
+        if !task.folder.is_empty() {
+            details.push(fill("na pasta {0}", &[&task.folder]));
+        }
         let program = if task.program.contains(' ') { format!("\"{}\"", task.program) } else { task.program.clone() };
         Entry { name: task.name, command: format!("{program} {}", task.arguments).trim().to_string(), path: search(&expand(&task.program)), details: details.join(" · "), ..Entry::default() }
     });
     list.add("Tarefas agendadas", "Tarefas agendadas", entries.collect());
+}
+
+/// O estado de uma tarefa (`SCHED_S_TASK_…`); vazio no comum, que é estar pronta para a hora dela.
+fn state(code: u32) -> &'static str {
+    match code {
+        0x4_1301 => "Em execução",
+        0x4_1302 => "Desativada",
+        0x4_1304 => "Sem mais execuções",
+        0x4_1305 => "Sem gatilho válido",
+        0x4_1307 => "Sem gatilho",
+        _ => "",
+    }
+}
+
+/// Como a tarefa terminou da última vez.
+fn outcome(code: u32) -> String {
+    match code {
+        0 => tr("Concluída"),
+        0x4_1300 => tr("Pronta"),
+        0x4_1303 => tr("Nunca rodou"),
+        0x4_1306 => tr("Encerrada por um usuário"),
+        0x8004_131F => tr("Já estava em execução"),
+        0xC000_013A => tr("Interrompida"),
+        1..=0xFFFF => fill("Código de saída {0}", &[&code.to_string()]),
+        _ if !state(code).is_empty() => tr(state(code)),
+        _ => format!("0x{code:08X} {}", explain(code)).trim().to_string(),
+    }
+}
+
+/// O que mais a tarefa exige para rodar, e o que a faz parar.
+fn conditions(task: &com::Task) -> Vec<String> {
+    const FLAGS: [(u32, &str); 9] = [
+        (0x10, "só com o computador ocioso"),
+        (0x20, "para se alguém voltar a usar o computador"),
+        (0x800, "recomeça quando ficar ocioso de novo"),
+        (0x40, "só na tomada"),
+        (0x80, "para ao passar para a bateria"),
+        (0x400, "só com a internet conectada"),
+        (0x1000, "acorda o computador"),
+        (0x2000, "só com alguém conectado"),
+        (0x200, "oculta"),
+    ];
+    let mut out: Vec<String> = FLAGS.iter().filter(|(bit, _)| task.flags & bit != 0).map(|(_, text)| tr(text)).collect();
+    // TASK_FLAG_DELETE_WHEN_DONE.
+    if task.flags & 2 != 0 {
+        out.push(tr("apagada depois da última vez"));
+    }
+    if task.flags & 0x10 != 0 && task.idle != 0 {
+        out.push(fill("depois de {0} sem uso", &[&duration(task.idle as u64 * 60)]));
+    }
+    // Tudo em um = sem limite.
+    if !matches!(task.limit, 0 | u32::MAX) {
+        out.push(fill("para depois de {0}", &[&duration(task.limit as u64 / 1000)]));
+    }
+    out
 }
 
 /// As tarefas do comando `at`. Só onde não há o agendador novo, que as mostra também.
@@ -371,6 +434,15 @@ mod tests {
     fn comandos_de_fabrica() {
         assert!(usual("exefile", "\"%1\" %*") && usual("comfile", "\"%1\" %*") && usual("scrfile", "\"%1\" /S") && usual("regfile", "regedit.exe \"%1\""));
         assert!(!usual("exefile", "C:\\x.exe \"%1\" %*") && !usual("exefile", "") && !usual("exefile", "\"%1\" %* & x") && !usual("regfile", "x.exe \"%1\""));
+    }
+
+    #[test]
+    fn como_a_tarefa_terminou_e_o_que_exige() {
+        assert_eq!([0, 7, 0x4_1303, 0x4_1302, 0xC000_013A].map(outcome), [tr("Concluída"), fill("Código de saída {0}", &["7"]), tr("Nunca rodou"), tr("Desativada"), tr("Interrompida")]);
+        assert!(outcome(0x8007_0002).starts_with("0x80070002"));
+        let task = com::Task { flags: 0x50, idle: 10, limit: 72 * 3_600_000, ..Default::default() };
+        assert_eq!(conditions(&task).len(), 4);
+        assert!(conditions(&com::Task { limit: u32::MAX, ..Default::default() }).is_empty());
     }
 
     #[test]

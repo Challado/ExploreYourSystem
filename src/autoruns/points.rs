@@ -87,6 +87,84 @@ pub(super) fn read(data: &mut Data, items: &mut Vec<(usize, Item)>, finder: &Fin
     add("Provedores de hora", time(finder));
     add("Sessão remota", remote(finder));
     add("Associações dos arquivos executáveis", associations(finder));
+    add("AMSI — quem examina scripts e arquivos", scanners(finder));
+    add("PowerShell — perfis que rodam em cada janela", profiles());
+    add("Netsh — auxiliares", helpers(finder));
+}
+
+/// Os antivírus que o Windows consulta antes de rodar um script.
+fn scanners(finder: &Finder) -> Vec<Item> {
+    let list = "SOFTWARE\\Microsoft\\AMSI\\Providers";
+    let mut out = Vec::new();
+    for (view, node) in VIEWS {
+        for clsid in open("HKLM", list, view).map(|key| key.subkeys()).unwrap_or_default().into_iter().filter(|name| name.starts_with('{')) {
+            let path = format!("{list}\\{clsid}");
+            let Some(key) = open("HKLM", &path, view) else { continue };
+            out.push(bits(class_item(format!("fixo||{}|amsi", shown(&path, node)), &key.text(""), &clsid, view, finder, "Ao rodar um script"), node).changed(key.written()));
+        }
+    }
+    out
+}
+
+/// As DLLs que o `netsh` carrega sempre que alguém o chama.
+fn helpers(finder: &Finder) -> Vec<Item> {
+    let path = "SOFTWARE\\Microsoft\\NetSh";
+    let mut out = Vec::new();
+    for (view, node) in VIEWS {
+        let Some(key) = open("HKLM", path, view) else { continue };
+        for (name, kind, bytes) in key.values() {
+            let library = reg_text(kind, &bytes);
+            if !library.is_empty() {
+                let found = finder.library(&library, !node.is_empty());
+                out.push(bits(Item::fixed(&shown(path, node), &format!("{node}{name}"), if name.is_empty() { library.clone() } else { name }, library, found, "Ao usar o netsh"), node).changed_by(key.written()));
+            }
+        }
+    }
+    out
+}
+
+/// Os scripts que o PowerShell roda ao abrir, de todos e de cada conta; só os que existem.
+fn profiles() -> Vec<Item> {
+    const NAMES: [&str; 3] = ["profile.ps1", "Microsoft.PowerShell_profile.ps1", "Microsoft.PowerShellISE_profile.ps1"];
+    let windows = crate::sections::windows_directory();
+    // O do Windows, nas duas visões, e o que se instala à parte, uma pasta por versão.
+    let mut folders: Vec<(String, String)> = ["System32", "SysWOW64"].map(|system| (String::new(), format!("{windows}\\{system}\\WindowsPowerShell\\v1.0"))).to_vec();
+    for root in ["%ProgramW6432%", "%ProgramFiles%"] {
+        let versions = std::fs::read_dir(format!("{}\\PowerShell", crate::sections::expand(root)));
+        folders.extend(versions.into_iter().flatten().flatten().map(|entry| (String::new(), entry.path().to_string_lossy().into_owned())));
+    }
+    let documents = |who: String, folder: String| ["WindowsPowerShell", "PowerShell"].map(|name| (who.clone(), format!("{folder}\\{name}")));
+    if let Some(folder) = person::folder("Personal") {
+        folders.extend(documents(crate::elevate::owner_name(), folder.to_string_lossy().into_owned()));
+    }
+    for (sid, profile) in person::others().into_iter().filter(|(_, profile)| !profile.is_empty()) {
+        folders.extend(documents(person::account(&sid), format!("{profile}\\Documents")));
+    }
+    let mut seen: Vec<String> = Vec::new();
+    let mut out = Vec::new();
+    for (who, folder) in folders {
+        for name in NAMES {
+            let file = format!("{folder}\\{name}");
+            if super::is_network(&file) || seen.contains(&file.to_lowercase()) || !std::path::Path::new(&*crate::compat::native(&file)).is_file() {
+                continue;
+            }
+            seen.push(file.to_lowercase());
+            let mut item = Item::new(format!("fixo||arquivo:{file}|perfil"), name, file.as_str(), Found { file: file.clone(), missing: false }, "Em cada janela do PowerShell");
+            item.changed = super::file_date(&file);
+            item.account = if who.is_empty() { "todos os usuários".to_string() } else { who.clone() };
+            out.push(item);
+        }
+    }
+    out
+}
+
+/// A opção de abrir de novo, no próximo logon, os aplicativos que estavam abertos ao sair
+/// (Windows 10 em diante). Quem nunca mexeu nela não tem o valor.
+fn reopened() -> Option<Item> {
+    let path = format!("{NT}\\Winlogon");
+    let on = open("HKCU", &path, KEY_WOW64_64KEY)?.dword("RestartApps")? != 0;
+    let item = Item::fixed(&person::shown("HKCU", &path), "RestartApps", "Reabrir os aplicativos que estavam abertos", "", Found::default(), LOGON);
+    Some(own(item, "HKCU").ignored(!on, "Desativado"))
 }
 
 /// Logon do Windows: o shell, o que roda ao entrar e as listas antigas.
@@ -111,6 +189,7 @@ fn logon(data: &mut Data, items: &mut Vec<(usize, Item)>, finder: &Finder) {
         new.extend(program("HKLM", "SOFTWARE\\Microsoft\\Command Processor", view, "AutoRun", finder, "A cada prompt de comando").map(|item| own(item, "HKLM")));
     }
     new.extend(of_account("HKCU", finder).into_iter().map(|item| own(item, "HKCU")));
+    new.extend(reopened());
     add_group(data, items, &["Sistema"], "Logon do Windows — shell, scripts e proteção de tela", new);
 }
 

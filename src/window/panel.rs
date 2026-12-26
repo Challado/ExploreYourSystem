@@ -149,7 +149,8 @@ pub(super) fn fit_status(status: HWND, text: &[u16]) -> Vec<u16> {
             _ => abbreviated(&candidate),
         };
     }
-    candidate.encode_utf16().chain(Some(0)).collect()
+    // Ainda não cabe: saem campos inteiros, em vez de um cortado ao meio.
+    super::statusbar::trimmed(candidate, room, width).encode_utf16().chain(Some(0)).collect()
 }
 
 /// Os nomes dos campos encurtados: "Identificadores: 9" vira "Identif.: 9". Só

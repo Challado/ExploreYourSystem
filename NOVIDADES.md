@@ -10,13 +10,53 @@ O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma v
   curva onde o mouse estiver
 - Performance, seções novas: números de agora (e um comando para copiá-los), quem mais consome processador,
   memória, discos, rede e placa de vídeo, frequência do processador, tempo do Windows e dos drivers, ritmo do
-  Windows, processos, threads e identificadores, composição da memória, resposta e velocidade dos discos, e rede
+  Windows, processos, threads e identificadores, composição da memória, resposta e velocidade dos discos, rede e NPU
 - Performance, gráficos personalizados: tempo por operação, fila e operações de cada disco
-- Windows clássicos, Performance: as mesmas novidades, no que cada versão informa, mais temperaturas e consumo,
-  um gráfico para qualquer sensor escolhido e rolagem quando a janela é pequena
+- Detalhes do processo, aba Gráficos: processador, memória, leituras e gravações, disco, rede, GPU e memória da GPU,
+  no último minuto, hora e dia, com o valor onde o mouse estiver. E três abas novas: Janelas, Conexões e Processos
+  abertos por ele
+- Processos, colunas novas: câmera, microfone e localização em uso, som, placa e motor da GPU, NPU, de onde o arquivo
+  foi baixado, modo de compatibilidade, conexões e portas, SHA-256, .NET, proteções e limites do trabalho
+- Threads: o que cada uma espera, trocas de contexto, ciclos, afinidade e modo de eficiência
+- Arquivos abertos: portas seriais, dispositivos, arquivos mapeados, apagados mas ainda abertos, e quem está na outra
+  ponta de cada pipe
+- Janelas e Tarefas: área de trabalho virtual, escala, tela cheia, o que o estilo diz e as janelas de dentro
+- Serviços e Drivers: processador e memória de cada serviço, quando o tipo de início mudou, modo de segurança, caminho
+  sem aspas, energia do aparelho e se ele pode acordar o computador
+- Execuções automáticas: extensões dos navegadores, impacto na partida, o que já está em execução, comandos do menu de
+  contexto, itens desligados pelo msconfig, perfis do PowerShell e outros pontos de partida
+- Desinstaladores: usado pela última vez, vezes em que foi aberto, tamanho da pasta, desinstalador que não existe mais
+- Usuários: mudanças nas contas, sessões remotas, horários e computadores permitidos, PIN e regras de senha
+- Conexões: sentido, programa, empresa, usuário, linha de comando e assinatura
+- Segurança: atualizações à espera, programas barrados pelo antivírus, controle de aplicativos, execução automática e
+  quem usou câmera, microfone e localização
+- Informações adicionais: versões anteriores do Windows, ambiente de recuperação, idiomas instalados, conta de
+  trabalho, lixeira, programas usando o som
+- Histórico: tudo numa lista só, por dia, com atualizações, instalações, falta de memória, ameaças, erros de disco e de
+  vídeo, e os programas usados antes de o monitor abrir
+- Navegador WMI: consultas escritas por você (só de leitura)
+- Imagens do sistema: comparar com o estado de agora sem gravar outra, e mais lugares conferidos
+- GPU: NPU como uma placa própria, toque e caneta, perfil de cor, enlace DisplayPort e taxa variável em uso (NVIDIA),
+  1% mais lentos e tempo médio de quadro
+- Processador e placa-mãe: mais projetos de processador, tipo de cada núcleo, USB4 e Thunderbolt, tipo do pente,
+  programa do BIOS que o Windows roda (WPBT)
+- Discos: leitura direta (BypassIO), arquivo por trás de um disco virtual, memória emprestada ao SSD, cartões SD
+- Rede: rádio e aparelhos Bluetooth, caminhos do SMB Multichannel
+- Popup: a lista de processos pode ser por processador, memória, disco, rede ou GPU
+- Barra de status: você escolhe os campos, entre 26 (botão direito na barra, menu Exibir ou Opções)
+- Windows clássicos: página Arquivos abertos; Performance com as mesmas novidades, no que cada versão informa, mais
+  temperaturas e um gráfico para qualquer sensor; colunas novas em processos, serviços, janelas, conexões e tarefas;
+  segurança, histórico do Windows, mudanças nas contas, fila de impressão, e a escolha do popup e da barra de status
 
 **Corrigido**
 - Depois de o computador dormir, o tempo parado aparece em branco nos gráficos, em vez de sumir
+- Módulos de um processo de 32 bits: hora, motivo e referências vinham em branco
+- Threads: a coluna de CPU não dizia de que era a porcentagem; agora são duas
+- Serviços: faltavam drivers e grupos em "Dele dependem", e tarefas mensais perdiam o mês
+- Usuários: "Medir o tamanho da pasta" mudava uma opção de Conexões em vez de medir
+- Opções: a caixa dos aparelhos USB e a de abrir maximizado se confundiam
+- Segurança: o acesso de desconhecidos, a assinatura das pastas compartilhadas e o acesso controlado a pastas podiam
+  dizer o contrário do que valia
 
 ## 0.8.0
 

@@ -1,7 +1,7 @@
 //! O antivírus do Windows, pelo que ele mesmo responde (Windows 8.1 em diante): sem
 //! resposta, a página diz que não sabe em vez de supor que está ligado.
 
-use super::{ATTACK, EXCLUSIONS, PROTECTION, SCANS, THREATS};
+use super::{ATTACK, BARRED, EXCLUSIONS, PROTECTION, SCANS, THREATS};
 use crate::facts::{Entry, Line, cim_time, field, joined, line, number, text, under, when};
 use crate::wmi;
 
@@ -178,6 +178,9 @@ fn level(value: &str) -> &'static str {
         "0" => "Desativado",
         "1" => "Ativado",
         "2" => "Só anota, sem bloquear",
+        // Das pastas protegidas: só o que escreve direto nos setores do disco.
+        "3" => "Só bloqueia quem escreve direto no disco",
+        "4" => "Só anota quem escreve direto no disco",
         "6" => "Avisa e deixa passar",
         _ => "",
     }
@@ -284,6 +287,65 @@ fn attack(prefer: &Object) -> Vec<Line> {
     lines.collect()
 }
 
+/// Uma vez em que o antivírus barrou um programa por uma regra, ou só anotou que barraria.
+pub struct Barred {
+    pub time: i64,
+    pub record: u64,
+    pub blocks: bool,
+    pub rule: String,
+    /// O programa barrado e no que ele tentou mexer.
+    pub process: String,
+    pub target: String,
+}
+
+fn barred_of(event: &crate::eventlog::Event) -> Option<Barred> {
+    let rule = match event.id {
+        1121 | 1122 => {
+            let id = event.get("ID").trim_matches(['{', '}']).to_lowercase();
+            RULES.iter().find(|(known, _)| *known == id).map_or(if id.is_empty() { "Redução da superfície de ataque".to_string() } else { id.clone() }, |(_, name)| name.to_string())
+        }
+        1123 | 1124 => "Pastas protegidas contra sequestro".to_string(),
+        1127 | 1128 => "Escrita direta no disco".to_string(),
+        _ => return None,
+    };
+    Some(Barred { time: event.time, record: event.record, blocks: matches!(event.id, 1121 | 1123 | 1127), rule, process: event.get("Process Name").to_string(), target: event.get("Path").to_string() })
+}
+
+/// O que as regras e as pastas protegidas barraram nos últimos dias, do mais novo ao mais
+/// antigo. `None`: o registro do antivírus não se deixa ler.
+pub fn barred(days: u64, limit: usize) -> Option<Vec<Barred>> {
+    let filter = crate::eventlog::filter(&[("Microsoft-Windows-Windows Defender", &[1121, 1122, 1123, 1124, 1127, 1128])], days);
+    Some(crate::eventlog::query("Microsoft-Windows-Windows Defender/Operational", &filter, limit)?.iter().filter_map(barred_of).collect())
+}
+
+/// O mesmo programa barrado várias vezes no mesmo lugar é uma linha, com a conta.
+fn told(list: Vec<Barred>) -> Vec<Line> {
+    let mut found: Vec<(Barred, usize)> = Vec::new();
+    for one in list {
+        match found.iter_mut().find(|(known, _)| (known.blocks, &known.rule, &known.process, &known.target) == (one.blocks, &one.rule, &one.process, &one.target)) {
+            Some((_, times)) => *times += 1,
+            None => found.push((one, 1)),
+        }
+    }
+    let lines = found.into_iter().map(|(one, times)| {
+        let name = one.process.rsplit('\\').next().filter(|name| !name.is_empty()).unwrap_or("Programa não informado").to_string();
+        let last = if times > 1 { format!("{times} vezes, a última em {}", when(one.time)) } else { when(one.time) };
+        let item = if one.process.contains(":\\") { one.process.clone() } else { String::new() };
+        line(name, if one.blocks { "Bloqueado" } else { "Só anotado, sem bloquear" }, joined([one.rule, one.target, last])).at(item)
+    });
+    lines.collect()
+}
+
+pub fn barred_lines() -> Vec<Entry> {
+    const DAYS: u64 = 30;
+    let lines = match barred(DAYS, 500) {
+        None => vec![line("Programas barrados", "Não informado", "o registro de eventos do antivírus não respondeu")],
+        Some(list) if list.is_empty() => vec![line("Programas barrados", "Nenhum", format!("nos últimos {DAYS} dias"))],
+        Some(list) => told(list),
+    };
+    under(BARRED, lines)
+}
+
 fn outcome(status: &str) -> (&'static str, bool) {
     match status {
         "1" => ("Encontrada", true),
@@ -344,6 +406,18 @@ mod tests {
         // Um Windows que não diz o modo não ganha um inventado.
         assert_eq!(protection(&object(&[]))[1].value, "");
         assert_eq!((moment("16010101000000.000000+000"), schedule("8"), level("6")), ("Nunca".into(), "Nunca", "Avisa e deixa passar"));
+        assert!(["0", "1", "2", "3", "4", "6"].iter().all(|value| !level(value).is_empty()));
+    }
+
+    #[test]
+    fn o_que_foi_barrado() {
+        let event = |id, time, data: &[(&str, &str)]| crate::eventlog::Event { id, time, data: object(data), ..Default::default() };
+        let rule = event(1121, 9, &[("ID", "{D4F940AB-401B-4EFC-AADC-AD5F3C50688A}"), ("Path", r"C:\x.exe"), ("Process Name", r"C:\Office\winword.exe")]);
+        let folder = event(1124, 5, &[("Path", r"%userprofile%\Documents"), ("Process Name", r"C:\jogo.exe")]);
+        let list: Vec<Barred> = [&rule, &rule, &folder, &event(5007, 1, &[])].into_iter().filter_map(barred_of).collect();
+        let lines = told(list);
+        assert_eq!(lines.iter().map(|l| (l.item.as_str(), l.value.as_str())).collect::<Vec<_>>(), [("winword.exe", "Bloqueado"), ("jogo.exe", "Só anotado, sem bloquear")]);
+        assert!(lines[0].detail.starts_with("Office que abre outros programas") && lines[0].detail.contains("2 vezes"), "{}", lines[0].detail);
     }
 
     #[test]

@@ -113,6 +113,8 @@ const SS_OWNERDRAW: u32 = 0x0D;
 /// Mais a posição em `settings::LINES`: as linhas do popup (180 a 191).
 const ID_POPUP_LINE: usize = 180;
 const ID_POPUP_TOP: usize = 141;
+const ID_POPUP_RANK: usize = 325;
+const ID_STATUS_FIELDS: usize = 327;
 const ID_TOOLS: usize = 105;
 const ID_POPUP_THEME: usize = 142;
 const ID_POPUP_MODE: usize = 144;
@@ -128,7 +130,7 @@ const ID_RISKY: usize = 140;
 const ID_MODULES: usize = 322;
 const ID_DELL: usize = 323;
 const ID_MONITORS: usize = 328;
-const ID_USB: usize = 331;
+const ID_USB: usize = 336;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -309,7 +311,13 @@ pub fn open() {
     // Os mesmos liga/desliga do menu Exibir, na mesma ordem.
     let mut top = 106;
     for (i, switch) in crate::window::SWITCHES.iter().enumerate() {
-        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, LEFT, top, TRAY_WIDTH, 20));
+        // Ao lado da barra de status, o botão que diz o que ela mostra.
+        let beside = i == crate::window::STATUS_SWITCH;
+        let width = if beside { TRAY_WIDTH - 104 } else { TRAY_WIDTH };
+        let control = on(0, d.add(w!("BUTTON"), switch.label, check | if i == 0 { WS_GROUP.0 } else { 0 }, none, ID_SWITCH + i, LEFT, top, width, 20));
+        if beside {
+            on(0, d.add(w!("BUTTON"), "Campos…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_STATUS_FIELDS, LEFT + TRAY_WIDTH - 98, top - 2, 90, 23));
+        }
         unsafe { send(control, BM_SETCHECK, crate::window::switch_on(i) as usize, 0) };
         top += 22;
     }
@@ -479,8 +487,10 @@ pub fn open() {
             send(control, CB_SETCURSEL, selected.min(items.len().saturating_sub(1)), 0);
         }
     };
-    let counts = (0..=MAX_TOP).map(|n| if n == 0 { "Nenhum".to_string() } else { n.to_string() }).collect::<Vec<_>>();
-    choice(page, ID_POPUP_TOP, "Processos que mais usam CPU:", below + 22, &counts, popup.top as usize);
+    // Pelo que os processos são escolhidos e, na mesma linha, quantos.
+    choice(page, ID_POPUP_RANK, "Processos que mais usam:", below + 22, &crate::metrics::RANKS.map(|(_, _, name)| name.to_string()), crate::metrics::RANKS.iter().position(|(rank, ..)| *rank == popup.rank).unwrap_or(0));
+    choice(page, ID_POPUP_TOP, "Quantos processos mostrar:", below + 50, &crate::popup::counts(), popup.top as usize);
+    let below = below + 28;
     let modes = POPUP_MODES.iter().map(|(name, _)| name.to_string()).collect::<Vec<_>>();
     let mode = POPUP_MODES.iter().position(|(_, m)| *m == popup.mode).unwrap_or(0);
     choice(page, ID_POPUP_MODE, "Modo de exibição:", below + 50, &modes, mode);
@@ -943,6 +953,9 @@ fn apply_popup(dialog: HWND) {
     if let Some(top) = selected(dialog, ID_POPUP_TOP) {
         popup.top = (top as u8).min(MAX_TOP);
     }
+    if let Some((rank, ..)) = selected(dialog, ID_POPUP_RANK).and_then(|index| crate::metrics::RANKS.get(index)) {
+        popup.rank = *rank;
+    }
     if let Some(theme) = selected(dialog, ID_POPUP_THEME) {
         popup.theme = if theme == 1 { Theme::Light } else { Theme::Dark };
     }
@@ -957,6 +970,7 @@ fn apply_popup(dialog: HWND) {
         popup.side = if side == 1 { Side::Left } else { Side::Right };
     }
     let changed = popup.top != before.top
+        || popup.rank != before.rank
         || popup.theme != before.theme
         || popup.opacity() != before.opacity()
         || popup.sensors != before.sensors
@@ -1343,6 +1357,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
                 ID_KEEP_LIST if code == BN_CLICKED => crate::keeplist::open(hwnd),
+                ID_STATUS_FIELDS if code == BN_CLICKED => crate::window::choose_status_fields(hwnd),
                 ID_TOOLS if code == BN_CLICKED => crate::tools::open(Some(hwnd)),
                 ID_SENSOR_LIMITS if code == BN_CLICKED => crate::limits::choose(hwnd),
                 ID_CANCEL => unsafe {
@@ -1482,6 +1497,13 @@ mod tests {
             assert!(seen.insert(value.to_string(), name).is_none(), "{name} repete o {value}");
         }
         assert!(seen.len() > 50);
+        // As que vêm de tabela: o primeiro número mais o índice.
+        let tables = [(ID_EXTRA, crate::tray::EXTRA_KEYS.len()), (ID_SWITCH, crate::window::SWITCHES.len()), (ID_BACK, 1), (ID_POPUP_LINE, LINES.len()), (ID_COLOR, 3), (ID_TAB, crate::sections::SECTIONS.len())];
+        for (first, count) in tables {
+            for id in first + 1..first + count {
+                assert!(!seen.contains_key(&id.to_string()), "o {id} é da tabela que começa em {first} e de {}", seen[&id.to_string()]);
+            }
+        }
     }
 
     #[test]

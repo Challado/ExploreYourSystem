@@ -251,12 +251,15 @@ pub const FAILED: [u32; 8] = [7000, 7009, 7011, 7022, 7023, 7024, 7031, 7034];
 /// "%%1053" é um erro do Windows: vira o texto dele.
 fn error_text(text: &str) -> String {
     match text.strip_prefix("%%").and_then(|code| code.parse::<u32>().ok()) {
-        Some(code) => {
-            let message = windows::core::HRESULT(((code & 0xFFFF) | 0x8007_0000) as i32).message();
-            format!("erro {code}: {}", message.trim()).trim_end_matches([':', ' ']).to_string()
-        }
+        Some(code) => win32_text(code),
         None => text.to_string(),
     }
+}
+
+/// "erro 1603: …", com a frase do Windows.
+pub fn win32_text(code: u32) -> String {
+    let message = windows::core::HRESULT(((code & 0xFFFF) | 0x8007_0000) as i32).message();
+    format!("erro {code}: {}", message.trim()).trim_end_matches([':', ' ']).to_string()
 }
 
 /// O serviço, o que houve com ele e o que o Windows acrescenta.

@@ -314,6 +314,9 @@ pub struct FileInfo {
     pub description: String,
     pub product: String,
     pub version: String,
+    /// O nome com que o arquivo foi feito: se não é o de agora, alguém o mudou.
+    pub original: String,
+    pub copyright: String,
 }
 
 pub fn file_info(path: &str) -> FileInfo {
@@ -351,6 +354,8 @@ pub fn file_info(path: &str) -> FileInfo {
         info.description = text("FileDescription");
         info.product = text("ProductName");
         info.version = text("FileVersion");
+        info.original = text("OriginalFilename");
+        info.copyright = text("LegalCopyright");
         if info.version.is_empty() {
             // Sem texto nenhum ainda resta o número da ficha fixa.
             info.version = fixed_version(value("\\", 2).unwrap_or_default()).unwrap_or_default();
@@ -541,6 +546,9 @@ impl Parameters {
     /// "Estação\\área de trabalho" em que o programa abre as janelas.
     pub const DESKTOP: usize = if cfg!(target_pointer_width = "64") { 0xC0 } else { 0x78 };
 
+    /// O título pedido para a primeira janela.
+    const WINDOW_TITLE: usize = if cfg!(target_pointer_width = "64") { 0xB0 } else { 0x70 };
+
     pub fn of(pid: u32) -> Option<Self> {
         let process = open(pid, PROCESS_QUERY_INFORMATION | PROCESS_VM_READ).ok()?;
         let peb = basic_information(process.0)?[1];
@@ -555,6 +563,13 @@ impl Parameters {
     /// Números simples, lidos de um endereço do outro processo.
     pub fn read<T: Copy>(&self, address: usize, out: &mut [T]) -> bool {
         unsafe { ReadProcessMemory(self.process.0, address as *const c_void, out.as_mut_ptr() as *mut c_void, size_of_val(out), None).is_ok() }
+    }
+
+    /// O atalho por que o programa foi aberto: o Windows o põe no lugar do título, e avisa.
+    pub fn shortcut(&self) -> Option<String> {
+        const STARTF_TITLEISLINKNAME: u32 = 0x800;
+        let mut flags = [0u32; 1];
+        (self.read(self.at + Self::WINDOW_FLAGS, &mut flags) && flags[0] & STARTF_TITLEISLINKNAME != 0).then(|| self.text(Self::WINDOW_TITLE)).flatten()
     }
 
     /// Um dos textos do bloco; `None` se vazio.

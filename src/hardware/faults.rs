@@ -66,6 +66,13 @@ fn culprit(event: &Event, device: &dyn Fn((u32, u32, u32)) -> Option<String>) ->
     }
 }
 
+/// Os erros dos últimos dias, um a um, para o Histórico: o evento, o tipo e quem errou.
+pub fn noted(days: u64, limit: usize) -> Vec<(Event, &'static str, String)> {
+    let filter = format!("*[System[Provider[@Name='Microsoft-Windows-WHEA-Logger'] and (Level=1 or Level=2 or Level=3) and TimeCreated[timediff(@SystemTime) <= {}]]]", days * 86_400_000);
+    let named = |event: &Event| KINDS.iter().find(|(_, id)| *id == event.id).map_or("O computador acusou um erro", |(name, _)| *name);
+    query("System", &filter, limit).unwrap_or_default().into_iter().map(|event| (named(&event), culprit(&event, &|_| None), event)).map(|(name, who, event)| (event, name, who)).collect()
+}
+
 pub(super) fn lines(device: &dyn Fn((u32, u32, u32)) -> Option<String>) -> Vec<Line> {
     let mut out: Vec<Line> = count("System", &FAULTS).into_iter().map(|(item, value, detail)| line(item, value, detail)).collect();
     // Só os tipos que já aconteceram: "nenhum" já está dito acima.

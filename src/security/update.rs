@@ -2,11 +2,12 @@
 //! reinício e o histórico de instalações. Nada aqui procura atualizações na Internet.
 
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
-use windows::Win32::System::UpdateAgent::{AutomaticUpdates, IAutomaticUpdates, IAutomaticUpdates2, IUpdateSession, UpdateSession};
+use windows::Win32::System::UpdateAgent::{AutomaticUpdates, IAutomaticUpdates, IAutomaticUpdates2, IUpdate2, IUpdateSession, UpdateSession};
 use windows::Win32::System::Variant::{VARIANT, VT_DATE};
-use windows::core::Interface;
+use windows::Win32::Foundation::VARIANT_BOOL;
+use windows::core::{BSTR, Interface};
 
-use super::{INSTALLED, RESTART, UPDATE};
+use super::{AWAITING, INSTALLED, RESTART, UPDATE};
 use crate::facts::{Entry, Line, iso_time, joined, line, local, number, text, under, when};
 use crate::sections::reg_list;
 
@@ -93,11 +94,89 @@ pub fn state() -> Vec<Entry> {
     if number(POLICY, "TargetReleaseVersion") == Some(1) {
         out.push(line("Versão do Windows fixada", text(POLICY, "TargetReleaseVersionInfo"), "não passa dela, por política"));
     }
+    if modern {
+        out.extend(delays());
+    }
     out.push(service("Serviço Windows Update (wuauserv)", "wuauserv"));
     out.push(service("Serviço Orquestrador de Atualizações (UsoSvc)", "UsoSvc"));
     let mut out = under(UPDATE, out);
     out.extend(under(RESTART, restart()));
     out
+}
+
+/// Por quanto tempo se seguram as atualizações; a política vale sobre a escolha da pessoa.
+fn held(policy: Option<u32>, own: Option<u32>) -> (String, &'static str) {
+    let (days, by) = if policy.is_some() { (policy, "por política da empresa ou de um programa") } else { (own, "") };
+    // O Windows aceita até um ano.
+    match days.filter(|days| *days <= 365) {
+        Some(0) | None => ("Sem adiar".to_string(), by),
+        Some(1) => ("1 dia".to_string(), by),
+        Some(days) => (format!("{days} dias"), by),
+    }
+}
+
+/// Os ajustes que mudam o que chega e quando (Windows 10 em diante).
+fn delays() -> Vec<Line> {
+    let days = |name: &str| held(number(POLICY, name), number(SETTINGS, name));
+    let (versions, by) = days("DeferFeatureUpdatesPeriodInDays");
+    let (monthly, from) = days("DeferQualityUpdatesPeriodInDays");
+    let mut out = vec![line("Versões novas do Windows adiadas", versions, by), line("Atualizações mensais adiadas", monthly, from)];
+    let without = number(POLICY, "ExcludeWUDriversInQualityUpdate").or_else(|| number(SETTINGS, "ExcludeWUDriversInQualityUpdate")) == Some(1);
+    out.push(line("Drivers pelo Windows Update", if without { "Não" } else { "Sim" }, if without { "por política da empresa ou de um programa" } else { "" }));
+    // Só existe do Windows 11 22H2 em diante: sem o valor, o botão está desligado.
+    let build = text(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion", "CurrentBuildNumber").parse::<u32>().unwrap_or(0);
+    if build >= 22_621 {
+        out.push(line("Receber as novidades assim que saírem", crate::facts::yes_no(number(SETTINGS, "IsContinuousInnovationOptedIn") == Some(1)), ""));
+    }
+    out
+}
+
+/// As que faltam instalar, pelo que o Windows já sabe: a procura não sai do computador.
+pub fn waiting() -> Vec<Entry> {
+    const NAME: &str = "Atualizações à espera";
+    let ask = || -> windows::core::Result<Vec<Line>> {
+        // SAFETY: COM já iniciado nesta thread; os objetos se soltam sozinhos.
+        unsafe {
+            let session: IUpdateSession = CoCreateInstance(&UpdateSession, None, CLSCTX_INPROC_SERVER)?;
+            let searcher = session.CreateUpdateSearcher()?;
+            searcher.SetOnline(false.into())?;
+            let list = searcher.Search(&BSTR::from("IsInstalled=0"))?.Updates()?;
+            let mut out = Vec::new();
+            for index in 0..list.Count()?.min(200) {
+                let Ok(update) = list.get_Item(index) else { continue };
+                let is = |answer: windows::core::Result<VARIANT_BOOL>| answer.is_ok_and(|answer| answer.as_bool());
+                let value = match () {
+                    () if is(update.IsHidden()) => "Escondida",
+                    () if is(update.IsDownloaded()) => "Baixada, falta instalar",
+                    () => "Falta baixar",
+                };
+                let driver = update.Type().is_ok_and(|kind| kind.0 == 2);
+                // DECIMAL: só o valor inteiro interessa.
+                let size = update.MaxDownloadSize().map_or(0, |size| size.Anonymous2.Lo64);
+                let size = if size > 0 { format!("até {}", crate::perf::bytes(size as f64)) } else { String::new() };
+                let severity = update.MsrcSeverity().map_or("", |grade| graded(&String::from_utf16_lossy(&grade)));
+                let restart = update.cast::<IUpdate2>().is_ok_and(|update| is(update.RebootRequired()));
+                let detail = joined([severity.to_string(), if driver { "driver".to_string() } else { String::new() }, size, if restart { "pede para reiniciar".to_string() } else { String::new() }]);
+                out.push(line(update.Title().map_or(String::new(), |title| String::from_utf16_lossy(&title)), value, detail).alert(severity == "crítica"));
+            }
+            if out.is_empty() {
+                out.push(line(NAME, "Nenhuma", "pela última procura que o Windows fez"));
+            }
+            Ok(out)
+        }
+    };
+    under(AWAITING, ask().unwrap_or_else(|error| vec![line(NAME, "Não foi possível consultar", error.message())]))
+}
+
+/// A gravidade que a Microsoft dá: vem sempre em inglês.
+fn graded(severity: &str) -> &'static str {
+    match severity {
+        "Critical" => "crítica",
+        "Important" => "importante",
+        "Moderate" => "moderada",
+        "Low" => "leve",
+        _ => "",
+    }
 }
 
 /// As trocas de arquivo que esperam a próxima partida: pares de origem e destino, e o
@@ -205,6 +284,14 @@ mod tests {
         let raw: Vec<u8> = "\\??\\C:\\a.tmp\0\0\0".encode_utf16().flat_map(u16::to_le_bytes).collect();
         assert_eq!(renames(&pairs(&raw)), [("C:\\a.tmp".to_string(), String::new())]);
         assert!(renames(&pairs(&[0, 0])).is_empty());
+    }
+
+    #[test]
+    fn quanto_se_adia() {
+        const COMPANY: &str = "por política da empresa ou de um programa";
+        assert_eq!((held(Some(30), Some(5)), held(None, Some(1))), (("30 dias".into(), COMPANY), ("1 dia".into(), "")));
+        assert_eq!((held(None, None).0, held(None, Some(0xFFFF_FFFF)).0), ("Sem adiar".to_string(), "Sem adiar".to_string()));
+        assert_eq!((graded("Critical"), graded("")), ("crítica", ""));
     }
 
     #[test]

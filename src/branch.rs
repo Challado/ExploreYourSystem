@@ -217,10 +217,10 @@ pub fn check(menu: HMENU, id: usize, text: &str, on: bool) {
 
 /// Os assuntos em que se dividem os dados de um processo, nas colunas da lista e
 /// nos campos de Detalhes: o nome e as chaves de cada um.
-const SUBJECTS: [(&str, &[&str]); 12] = [
-    ("Processo", &["name", "pid", "parent", "parent_name", "starter", "services", "start", "discovered", "uptime", "handles", "peak_handles", "critical", "directory", "package", "app_id", "runtime"]),
-    ("Arquivo", &["company", "description", "path", "args", "bits", "architecture", "version", "product", "file_size", "file_created", "file_modified", "built", "signature", "signer", "subsystem", "file_guards"]),
-    ("Segurança", &["user", "session", "elevated", "elevation", "integrity", "virtualized", "protection", "in_job", "sid", "logon", "ui_access", "container"]),
+const SUBJECTS: [(&str, &[&str]); 13] = [
+    ("Processo", &["name", "pid", "parent", "parent_name", "starter", "services", "start", "discovered", "uptime", "handles", "peak_handles", "critical", "directory", "package", "app_id", "runtime", "debugged", "shortcut", "sound"]),
+    ("Arquivo", &["company", "description", "path", "args", "bits", "architecture", "version", "product", "file_size", "file_created", "file_modified", "built", "signature", "signer", "subsystem", "file_guards", "dotnet", "original", "copyright", "origin", "compatibility", "sha256"]),
+    ("Segurança", &["user", "session", "elevated", "elevation", "integrity", "virtualized", "protection", "in_job", "sid", "logon", "ui_access", "container", "devices"]),
     ("Processador", &["cpu", "cpu_avg", "cpu_time", "kernel_time", "user_time", "cycles", "cpu_now", "cpus_recent", "ideal_cpus", "cpu_sets", "cpu_groups"]),
     ("Prioridade", &["priority", "priority_class", "base_priority", "io_priority", "memory_priority", "affinity", "eco", "boost"]),
     (
@@ -231,16 +231,17 @@ const SUBJECTS: [(&str, &[&str]); 12] = [
             "shared_ws", "grown", "growth_rate", "min_ws", "max_ws",
         ],
     ),
-    ("Placas de vídeo", &["gpu", "gpu_memory", "gpu_shared", "upscalers"]),
+    ("Placas de vídeo", &["gpu", "gpu_memory", "gpu_shared", "gpu_card", "gpu_engine", "upscalers"]),
+    ("NPU", &["npu", "npu_memory"]),
     ("E/S", &["read", "write", "other", "read_ops", "write_ops", "other_ops", "read_bytes", "write_bytes", "other_bytes", "disk_read", "disk_write", "disk_read_bytes", "disk_write_bytes"]),
-    ("Rede", &["net_in", "net_out", "net_in_bytes", "net_out_bytes"]),
+    ("Rede", &["net_in", "net_out", "net_in_bytes", "net_out_bytes", "connections", "listening"]),
     ("Threads", &["threads", "peak_threads", "running", "suspended", "switches", "switches_rate"]),
     ("Janela", &["title", "responding", "gdi", "user_objects", "peak_gdi", "peak_user", "gdi_share", "user_share", "dpi"]),
     (
         "Proteções",
         &[
             "guard_dep", "guard_aslr", "guard_cfg", "guard_shadow_stack", "guard_dynamic_code", "guard_signature",
-            "guard_child", "guard_win32k", "guard_handles", "guard_extension", "guard_font", "guard_image",
+            "guard_child", "guard_win32k", "guard_handles", "guard_extension", "guard_font", "guard_image", "guard_sehop", "guard_redirection",
         ],
     ),
 ];

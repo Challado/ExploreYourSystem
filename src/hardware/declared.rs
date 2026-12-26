@@ -101,6 +101,77 @@ pub fn probes(items: &[Item]) -> Vec<Line> {
     names.into_iter().zip(found).map(|(name, (_, value, detail))| line(name, value, detail)).collect()
 }
 
+/// O controlador de gerência dos servidores (tipo 38).
+pub fn management(items: &[Item]) -> Vec<Line> {
+    let mut out = Vec::new();
+    for item in items.iter().filter(|item| item.kind == 38) {
+        let Some(version) = item.byte(5).filter(|version| *version != 0) else { continue };
+        let way = match item.byte(4) {
+            Some(1) => "KCS",
+            Some(2) => "SMIC",
+            Some(3) => "BT",
+            Some(4) => "SSIF",
+            _ => "",
+        };
+        let mut parts = vec!["cuida do computador de longe, mesmo desligado".to_string()];
+        parts.extend((!way.is_empty()).then(|| format!("o Windows fala com ele por {way}")));
+        out.push(line("Controlador de gerência (BMC)", format!("IPMI {}.{}", version >> 4, version & 0xF), parts.join("; ")));
+    }
+    out
+}
+
+/// Como a última partida terminou para o BIOS (tipo 32) e o registro de eventos dele (tipo 15).
+pub fn boot(items: &[Item]) -> Vec<Line> {
+    let mut out = Vec::new();
+    if let Some(code) = items.iter().find(|item| item.kind == 32).and_then(|item| item.byte(0x0A)) {
+        let state = match code {
+            0 => "Sem erros",
+            1 => "Nenhum disco para iniciar",
+            2 => "O sistema de sempre não carregou",
+            3 => "O BIOS achou uma falha no hardware",
+            4 => "O sistema achou uma falha no hardware",
+            5 => "Pedida pela pessoa, no teclado",
+            6 => "Violação de segurança",
+            7 => "Pedida por um programa",
+            8 => "O vigia do computador o reiniciou",
+            _ => "",
+        };
+        // De 9 em diante cada fabricante tem os seus números.
+        let value = if state.is_empty() { format!("código {code}") } else { state.to_string() };
+        out.push(line("Última partida, segundo o BIOS", value, ""));
+    }
+    if let Some((log, size)) = items.iter().find(|item| item.kind == 15).and_then(|item| Some((item, item.word(4)?))).filter(|(_, size)| *size > 0) {
+        let status = log.byte(0x0B).unwrap_or(0);
+        let detail = if status & 1 == 0 {
+            "sem dados válidos"
+        } else if status & 2 != 0 {
+            "cheio: o BIOS não anota mais nada até ele ser limpo"
+        } else {
+            "o que o BIOS anota de erros, para ler na tela de configuração dele"
+        };
+        out.push(line("Registro de eventos do BIOS", format!("{} bytes", thousands(size as u64)), detail));
+    }
+    out
+}
+
+/// O programa que o fabricante guarda no BIOS para o Windows rodar a cada partida (tabela WPBT);
+/// sem bytes, não há a tabela.
+pub fn planted(table: &[u8]) -> Line {
+    let name = "Programa do BIOS que o Windows roda (WPBT)";
+    let number = |at: usize| table.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    // Depois do cabeçalho de 36 bytes: o tamanho, o endereço, a forma, o tipo e os argumentos.
+    let size = number(36);
+    if !table.starts_with(b"WPBT") || table.len() < 52 || size == 0 {
+        return line(name, yes_no(false), "");
+    }
+    let length = u16::from_le_bytes([table[50], table[51]]) as usize;
+    let words: Vec<u16> = table.get(52..52 + length).unwrap_or(&[]).as_chunks::<2>().0.iter().map(|b| u16::from_le_bytes(*b)).take_while(|c| *c != 0).collect();
+    let words = String::from_utf16_lossy(&words).trim().to_string();
+    let mut parts = vec![format!("o fabricante gravou no BIOS um programa de {} KB, que volta mesmo depois de formatar", thousands((size as u64).div_ceil(1024)))];
+    parts.extend((!words.is_empty()).then(|| format!("argumentos: {words}")));
+    line(name, yes_no(true), parts.join("; "))
+}
+
 /// O que o BIOS carrega dentro: o código da AMD ou da Intel e os firmwares que ele conhece.
 pub fn firmware(items: &[Item]) -> Vec<Line> {
     let mut out = Vec::new();
@@ -302,6 +373,28 @@ mod tests {
         assert_eq!(values(&lines), [("Tensão declarada pelo BIOS: CPU", "1,2 V"), ("Ventoinha declarada pelo BIOS: CPU_FAN", "2.200 rpm")]);
         assert_eq!(lines[0].detail, "mede de 0 a 12 V; normal");
         assert!(profile(b"FACP").is_none() && profile(&[&b"FACP"[..], &[0; 41], &[1]].concat()).is_some_and(|l| l.value == "Computador de mesa"));
+    }
+
+    #[test]
+    fn gerencia_partida_e_programa_do_bios() {
+        let table = [
+            build(38, &[(4, &[1, 0x20])], 0x12, &[]),
+            build(32, &[(0x0A, &[8])], 0x0B, &[]),
+            build(15, &[(4, &[0, 0x10]), (0x0B, &[3])], 0x17, &[]),
+        ]
+        .concat();
+        let items = parse(&table);
+        let lines = management(&items);
+        assert_eq!((values(&lines), lines[0].detail.as_str()), (vec![("Controlador de gerência (BMC)", "IPMI 2.0")], "cuida do computador de longe, mesmo desligado; o Windows fala com ele por KCS"));
+        let lines = boot(&items);
+        assert_eq!(values(&lines), [("Última partida, segundo o BIOS", "O vigia do computador o reiniciou"), ("Registro de eventos do BIOS", "4.096 bytes")]);
+        assert!(lines[1].detail.starts_with("cheio"));
+        assert!(boot(&[]).is_empty() && management(&[]).is_empty());
+        let mut table = [&b"WPBT"[..], &[0; 32], &70_000u32.to_le_bytes(), &[0; 8], &[1, 1, 6, 0]].concat();
+        table.extend("/s\0".encode_utf16().flat_map(u16::to_le_bytes));
+        let l = planted(&table);
+        assert_eq!((l.value.as_str(), l.detail.as_str()), ("Sim", "o fabricante gravou no BIOS um programa de 69 KB, que volta mesmo depois de formatar; argumentos: /s"));
+        assert_eq!([planted(&[]).value, planted(&table[..40]).value], ["Não", "Não"]);
     }
 
     #[test]

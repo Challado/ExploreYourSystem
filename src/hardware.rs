@@ -27,11 +27,13 @@ pub(crate) mod spd;
 mod uefi;
 mod usb;
 
+pub use faults::noted;
+
 use std::sync::{Arc, Mutex};
 
 use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
-use windows::Win32::System::SystemInformation::{ACPI, EnumSystemFirmwareTables, GetLogicalProcessorInformationEx, GetSystemFirmwareTable, RSMB, RelationAll};
-use windows::Win32::System::Threading::{IsProcessorFeaturePresent, PROCESSOR_FEATURE_ID};
+use windows::Win32::System::SystemInformation::{ACPI, EnumSystemFirmwareTables, GROUP_AFFINITY, GetLogicalProcessorInformationEx, GetSystemFirmwareTable, RSMB, RelationAll};
+use windows::Win32::System::Threading::{GetCurrentThread, IsProcessorFeaturePresent, PROCESSOR_FEATURE_ID, SetThreadGroupAffinity};
 
 use crate::disks::Node;
 use crate::extras::reg_value;
@@ -187,6 +189,58 @@ fn cpuid(leaf: u32, sub: u32) -> [u32; 4] {
     [found.eax, found.ebx, found.ecx, found.edx]
 }
 
+/// O tipo que cada núcleo diz ter, na ordem dos processadores lógicos do Windows. A instrução
+/// responde pelo núcleo em que cai: uma thread passa por todos.
+fn read_breeds() -> Vec<Option<cpu::Breed>> {
+    let visit = || {
+        let mut found = Vec::new();
+        for (group, count) in crate::counters::groups().into_iter().enumerate() {
+            for bit in 0..*count {
+                // Num Windows de 64 bits o programa de 32 não alcança os de cima.
+                let mask = 1usize.checked_shl(bit).unwrap_or(0);
+                let place = GROUP_AFFINITY { Mask: mask, Group: group as u16, ..Default::default() };
+                let there = mask != 0 && unsafe { SetThreadGroupAffinity(GetCurrentThread(), &place, None) }.as_bool();
+                found.push(there.then(|| cpu::breed(&cpuid)).flatten());
+            }
+        }
+        found
+    };
+    std::thread::spawn(visit).join().unwrap_or_default()
+}
+
+/// "1–12, 17, 18": os números, com as sequências encurtadas.
+fn spans(numbers: &[usize]) -> String {
+    let mut parts: Vec<(usize, usize)> = Vec::new();
+    for number in numbers {
+        match parts.last_mut() {
+            Some((_, end)) if *end + 1 == *number => *end = *number,
+            _ => parts.push((*number, *number)),
+        }
+    }
+    parts.into_iter().map(|(start, end)| if end > start + 1 { format!("{start}–{end}") } else if end > start { format!("{start}, {end}") } else { start.to_string() }).collect::<Vec<_>>().join(", ")
+}
+
+/// Os tipos de núcleo que o próprio processador declara, com quantos há de cada um.
+fn breed_lines(breeds: &[Option<cpu::Breed>], members: &[(u32, u8)]) -> Vec<Line> {
+    let mut kinds: Vec<cpu::Breed> = breeds.iter().flatten().copied().collect();
+    kinds.sort_unstable();
+    kinds.dedup();
+    let thirds = kinds.iter().any(|breed| breed.third);
+    let one = |breed: cpu::Breed| {
+        let places: Vec<usize> = (0..breeds.len()).filter(|index| breeds[*index] == Some(breed)).collect();
+        let mut cores: Vec<u32> = places.iter().filter_map(|index| members.get(*index)).map(|(core, _)| *core).collect();
+        cores.sort_unstable();
+        cores.dedup();
+        let mut parts = vec![format!("processadores lógicos {}", spans(&places.iter().map(|index| index + 1).collect::<Vec<_>>()))];
+        parts.extend((thirds && !breed.third).then(|| "sem o cache L3 dos outros".to_string()));
+        parts.extend(breed.variant.map(|variant| format!("variante {variant} do projeto")));
+        (breed.kind, cores.len(), parts.join("; "))
+    };
+    let found: Vec<_> = kinds.into_iter().map(one).collect();
+    let names = crate::sections::tell_apart(found.iter().map(|(kind, ..)| format!("Tipo declarado pelo núcleo: {kind}")).collect());
+    names.into_iter().zip(found).map(|(name, (_, cores, detail))| line(name, if cores == 1 { "1 núcleo".to_string() } else { format!("{cores} núcleos") }, detail)).collect()
+}
+
 fn read_layout() -> cpu::Layout {
     let mut length = 0;
     unsafe {
@@ -339,7 +393,9 @@ fn processor_lines(cpu: &cpu::Cpu, layout: &cpu::Layout, items: &[smbios::Item],
     add(IDENTITY, line("Nome", name, ""));
     if let Some((design, process)) = cpu::design(cpu) {
         add(IDENTITY, line("Codinome", design, "o projeto, pelo modelo do processador"));
-        add(IDENTITY, line("Processo de fabricação", process, ""));
+        if !process.is_empty() {
+            add(IDENTITY, line("Processo de fabricação", process, ""));
+        }
     }
     if let Some(stepping) = cpu::revision(cpu) {
         add(IDENTITY, line("Revisão do projeto", stepping, "a letra e o número do fabricante (stepping)"));
@@ -541,8 +597,8 @@ const FAMILIES: [(&str, fn(&str) -> bool); 8] = [
     ("Matrizes (IA)", |name| name.starts_with("AMX")),
     ("Criptografia", |name| ["AES", "VAES", "PCLMULQDQ", "VPCLMULQDQ", "GFNI", "RDRAND", "RDSEED", "SM3", "SM4"].contains(&name) || name.starts_with("SHA")),
     ("Gerais", |name| ["x86-64", "BMI1", "BMI2", "TBM", "ADX", "POPCNT", "LZCNT", "MOVBE", "CMPXCHG16B", "TSX", "APX", "CMOV", "CMPCCXADD"].contains(&name)),
-    ("Memória e cache", |name| ["CLFLUSH", "CLFLUSHOPT", "CLWB", "CLZERO", "CLDEMOTE", "PREFETCHW", "PREFETCHI", "MOVDIRI", "MOVDIR64B", "ERMS", "FSRM", "WBNOINVD"].contains(&name)),
-    ("Espera, relógio e sistema", |name| ["WAITPKG", "MONITOR", "MONITORX", "RDTSCP", "RDPID", "RDPRU", "XSAVE", "FSGSBASE", "INVPCID", "SERIALIZE", "HRESET", "ENQCMD", "UINTR", "PCONFIG"].contains(&name)),
+    ("Memória e cache", |name| ["CLFLUSH", "CLFLUSHOPT", "CLWB", "CLZERO", "CLDEMOTE", "PREFETCHW", "PREFETCHI", "MOVRS", "MOVDIRI", "MOVDIR64B", "ERMS", "FSRM", "WBNOINVD"].contains(&name)),
+    ("Espera, relógio e sistema", |name| ["WAITPKG", "MONITOR", "MONITORX", "RDTSCP", "RDPID", "RDPRU", "XSAVE", "FSGSBASE", "INVPCID", "SERIALIZE", "HRESET", "ENQCMD", "UINTR", "PCONFIG", "LKGS", "WRMSRNS"].contains(&name)),
 ];
 
 /// A revisão do microcódigo em uso: nos Windows novos, na metade de cima.
@@ -608,6 +664,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
         }
     }
     declared::probes(items).into_iter().for_each(|l| add(PLATE, l));
+    declared::management(items).into_iter().for_each(|l| add(PLATE, l));
     // A ponte do processador e a do chipset, com o nome que o driver dá.
     for (class, label) in [(0x0600, "Ponte do processador"), (0x0601, "Chipset")] {
         let mut bridges: Vec<&Pci> = devices.iter().filter(|pci| pci.class == class).collect();
@@ -664,6 +721,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
         }
     }
     declared::firmware(items).into_iter().for_each(|l| add(BIOS, l));
+    declared::boot(items).into_iter().for_each(|l| add(BIOS, l));
     if let Some(language) = first(13).map(|item| item.text(0x15)).filter(|text| !text.is_empty()) {
         add(BIOS, line("Idioma do BIOS", language, ""));
     }
@@ -707,6 +765,7 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Pci], add: &mut
         let has = |name: &str| tables.iter().any(|known| known == name);
         add(BIOS, line("Isolamento de dispositivos (VT-d, AMD-Vi)", yes_no(has("DMAR") || has("IVRS")), "ligado no BIOS, cada dispositivo só alcança a memória que é dele"));
         add(BIOS, line("Licença do Windows no BIOS", yes_no(has("MSDM")), "a chave que veio com o computador"));
+        add(BIOS, declared::planted(&if has("WPBT") { acpi_table(*b"WPBT") } else { Vec::new() }));
         add(BIOS, line("Tabelas ACPI", tables.len(), tables.join(", ")));
     }
     if !version.is_empty() {
@@ -999,6 +1058,9 @@ fn chip_lines(sheet: &spd::Sheet, celsius: Option<f32>) -> Vec<Line> {
     if let Some(plant) = sheet.plant {
         out.push(line("Fábrica", format!("{plant:02X}"), "o número que o fabricante dá ao lugar em que o pente foi feito"));
     }
+    if let Some((name, about)) = sheet.shape {
+        out.push(line("Tipo do pente", name, about));
+    }
     if sheet.height > 0 {
         out.push(line("Altura", format!("até {} mm", sheet.height), "a do pente, sem o dissipador que o fabricante tenha posto"));
     }
@@ -1160,6 +1222,7 @@ fn gather() -> Sheet {
     let sockets: Vec<&smbios::Item> = items.iter().filter(|item| item.kind == 4 && item.byte(0x18).is_none_or(|status| status & 0x40 != 0)).collect();
     let mut sheet = Sheet::default();
     processor_lines(&cpu, &layout, &items, &sockets, &mut |subject, l| sheet.lines.push(((PROCESSOR, subject), l)));
+    sheet.lines.extend(breed_lines(&read_breeds(), &layout.members).into_iter().map(|l| ((PROCESSOR, CORES), l)));
     sheet.lines.extend(guards::lines(["AuthenticAMD", "HygonGenuine"].contains(&cpu.vendor.as_str()), !cpu.hypervisor.is_empty() && !cpu.own_hypervisor).into_iter().map(|l| ((PROCESSOR, GUARDS), l)));
     let devices = pci_devices();
     board_lines(&version, &items, &devices, &mut |subject, l| sheet.lines.push(((BOARD, subject), l)));
@@ -1193,6 +1256,7 @@ fn gather_more() -> Sheet {
     sheet.lines.extend(uefi::lines().into_iter().map(|l| ((BOARD, BIOS), l)));
     let processors = crate::counters::groups().iter().sum::<u32>() as usize;
     sheet.lines.extend(boot_lines(cpu::read(&cpuid).max, &faults::capabilities(processors)));
+    sheet.twigs.extend(usb::routers().into_iter().map(|(path, lines)| Twig { subject: (BOARD, USB), path, lines }));
     sheet.twigs.extend(usb::tree().into_iter().map(|(path, lines)| Twig { subject: (BOARD, USB), path, lines }));
     sheet
 }
@@ -1543,6 +1607,18 @@ mod tests {
         assert_eq!(timing_lines(&[], 0.0, "sem driver")[0].detail, "sem driver");
         assert_eq!([decimal(2304.0), decimal(38.4), decimal(0.0)], ["2.304", "38,4", "0"]);
         assert_eq!((after("PCI\\VEN_8086&CC_0C0330", "CC_", 4), after("X&REV_1", "REV_", 2)), (Some(0x0C03), None));
+    }
+
+    #[test]
+    fn tipos_de_nucleo() {
+        let of = |kind, third| Some(cpu::Breed { kind, variant: Some(2), third });
+        let (fast, small, low) = (of("A", true), of("B", true), of("B", false));
+        // Um núcleo com duas linhas, dois de eficiência e um sem L3.
+        let lines = breed_lines(&[fast, fast, small, small, low, None], &[(0, 1), (0, 1), (1, 0), (2, 0), (3, 0)]);
+        assert_eq!(lines.iter().map(|l| l.value.as_str()).collect::<Vec<_>>(), ["1 núcleo", "1 núcleo", "2 núcleos"]);
+        assert_eq!(lines[1].detail, "processadores lógicos 5; sem o cache L3 dos outros; variante 2 do projeto");
+        assert_eq!(lines[2].detail, "processadores lógicos 3, 4; variante 2 do projeto");
+        assert_eq!((spans(&[1, 2, 3, 5, 7, 8]), breed_lines(&[None], &[]).len()), ("1–3, 5, 7, 8".to_string(), 0));
     }
 
     /// Toda instrução que o programa conhece cai numa família, e numa só.

@@ -30,6 +30,7 @@ const NAV_TABS: usize = 6;
 const NAV_TREE: usize = 7;
 const TOPMOST: usize = 8;
 const STATUS: usize = 9;
+const STATUS_PART: usize = 100;
 const TREE: usize = 10;
 const SAVE_LIST: usize = 11;
 const LOCK: usize = 12;
@@ -360,6 +361,9 @@ pub fn refresh(now: bool) {
         let passed = unsafe { GetTickCount() }.wrapping_sub(app.loaded_at);
         let every = PAGES[page].every * 1000;
         if pages::apart(page) {
+            if now {
+                crate::signature::recheck();
+            }
             let Some(rows) = crate::fetch::poll(app.owner, page, now, || app.sys.processes.iter().map(|p| p.pid).collect()) else {
                 // Na primeira vez, até chegar a resposta.
                 let waiting = now && app.loaded.is_empty();
@@ -369,6 +373,7 @@ pub fn refresh(now: bool) {
                 return waiting;
             };
             (app.loaded, app.loaded_at) = (rows, unsafe { GetTickCount() });
+            crate::signature::complete(page, &app.columns, &mut app.loaded);
             return true;
         }
         if page == CHARTS || !(now || every > 0 && passed + 100 >= every) {
@@ -395,8 +400,14 @@ pub fn refresh(now: bool) {
         if now && !crate::sys::windows().nt {
             app.sys.read_processes();
         }
+        app.sys.wanted = app.columns.clone();
+        app.sys.noted = app.config.on(crate::noted::KEY, true);
+        if now {
+            crate::signature::recheck();
+        }
         app.loaded = pages::load(page, &mut app.sys, &app.sensors, bits);
         app.loaded_at = unsafe { GetTickCount() };
+        crate::signature::complete(page, &app.columns, &mut app.loaded);
         true
     });
     if due == Some(true) {
@@ -683,15 +694,47 @@ pub fn choose(key: &str) {
     unsafe { SetFocus(list) };
 }
 
+/// O que a barra de status pode mostrar, além da contagem da página: a chave, o nome e se já
+/// vem ligado.
+pub const STATUS_PARTS: [(&str, &str, bool); 11] = [
+    ("status.processes", "Processos", true),
+    ("status.threads", "Threads", true),
+    ("status.cpu", "Utilização de CPU", true),
+    ("status.ram", "Memória RAM ocupada", true),
+    ("status.total", "Memória total", true),
+    ("status.swap", "Utilização de SWAP", false),
+    ("status.disk", "Disco", false),
+    ("status.net", "Uso de rede", false),
+    ("status.battery", "Bateria", false),
+    ("status.uptime", "Sistema ligado há", false),
+    ("status.idle", "Sistema ocioso", false),
+];
+
+fn status_part(app: &crate::App, which: usize) -> Option<String> {
+    let sys = &app.sys;
+    let named = |value: String| Some(format!("{}: {value}", tr(STATUS_PARTS[which].1)));
+    let bits = app.config.on("net.bits", false);
+    match which {
+        // Na página deles, a contagem dela já diz.
+        0 => (app.page != PROCESSES).then(|| named(sys.processes.len().to_string())).flatten(),
+        1 => named(sys.processes.iter().map(|p| p.threads).sum::<u32>().to_string()),
+        2 => Some(format!("CPU: {}", sys.cpu.map_or(tr("indisponível"), percent))),
+        3 => Some(format!("RAM: {}", percent(permille(sys.ram_used_k as u64, sys.ram_total_k as u64)))),
+        4 => named(size((sys.ram_total_k as u64) << 10)),
+        5 => Some(format!("SWAP: {}", percent(permille(sys.swap_used_k as u64, sys.swap_total_k as u64)))),
+        6 => sys.disk.and_then(|(read, written)| named(format!("{} / {}", rate(read, false), rate(written, false)))),
+        7 => sys.net.and_then(|(down, up)| Some(format!("{}: {} / {}", tr("Rede"), rate(down, bits), rate(up, bits)))),
+        8 => crate::sensors::battery().and_then(|battery| named(format!("{} %", battery.percent))),
+        9 => named(duration(crate::sys::uptime())),
+        _ => crate::users::idle().and_then(|seconds| named(duration(seconds))),
+    }
+}
+
 pub fn update_status() {
     let Some((bar, text)) = with(|app| {
-        let sys = &app.sys;
         let list = if app.page == CHARTS { String::new() } else { format!("{}: {}   ", tr(PAGES[app.page].name), app.rows.iter().filter(|row| row.node == Node::No).count()) };
-        let threads: u32 = sys.processes.iter().map(|p| p.threads).sum();
-        let cpu = sys.cpu.map_or(tr("indisponível"), percent);
-        let ram = percent(permille(sys.ram_used_k as u64, sys.ram_total_k as u64));
-        let processes = if app.page == PROCESSES { String::new() } else { format!("{}: {}   ", tr("Processos"), sys.processes.len()) };
-        (app.controls.status, format!("{list}{processes}Threads: {threads}   CPU: {cpu}   RAM: {ram}   {}: {}", tr("Memória total"), size((sys.ram_total_k as u64) << 10)))
+        let parts: Vec<String> = (0..STATUS_PARTS.len()).filter(|which| app.config.on(STATUS_PARTS[*which].0, STATUS_PARTS[*which].2)).filter_map(|which| status_part(app, which)).collect();
+        (app.controls.status, format!("{list}{}", parts.join("   ")))
     }) else {
         return;
     };
@@ -711,7 +754,12 @@ pub fn tick() {
         unsafe { InvalidateRect(chart, core::ptr::null(), 0) };
         update_status();
     } else {
-        refresh(false);
+        // Um tamanho que se mandou medir ficou pronto.
+        refresh(crate::measure::fresh());
+        if crate::signature::fresh() {
+            with(|app| crate::signature::complete(app.page, &app.columns, &mut app.loaded));
+            show_rows();
+        }
         remember_widths();
         update_status();
     }
@@ -762,7 +810,12 @@ pub fn rebuild_menu() {
     view.with_key(REFRESH, "&Atualizar agora", "F5").sub("&Velocidade de atualização", speeds).line();
     view.check(TREE, "Exibir itens em árvore", lists).item(CONTENT, "O &que esta página mostra…").line();
     view.check(NAV_TABS, "Navegar por abas", !tree).check(NAV_TREE, "Navegar pela árvore lateral", tree).sub("Abas visíveis", visible).line();
-    view.check(TOPMOST, "Manter a janela por cima das outras", topmost).check(STATUS, "Barra de status", status).line().sub("Idioma", languages);
+    let parts = Menu::popup();
+    parts.check(STATUS, "Mostrar a barra de status", status).line();
+    for (i, (key, name, usual)) in STATUS_PARTS.into_iter().enumerate() {
+        parts.check(STATUS_PART + i, name, with(|app| app.config.on(key, usual)).unwrap_or(usual));
+    }
+    view.check(TOPMOST, "Manter a janela por cima das outras", topmost).sub("Barra de status", parts).line().sub("Idioma", languages);
 
     let tools = Menu::popup();
     let mut first = 0;
@@ -817,9 +870,16 @@ fn content_menu() {
         }
     }
     menu.line().item(500, "Restaurar o padrão");
+    if page == pages::HISTORY && crate::sys::windows().nt {
+        menu.line().check(501, crate::noted::NAME, with(|app| app.config.on(crate::noted::KEY, true)).unwrap_or(true));
+    }
     let chosen = menu.ask(main);
     if chosen == 0 {
         return;
+    }
+    if chosen == 501 {
+        toggle(crate::noted::KEY, true);
+        return refresh(true);
     }
     remember_widths();
     let mut columns: Vec<usize> = shown;
@@ -848,7 +908,13 @@ fn content_menu() {
         // As larguras são por coluna: a lista nova as encontra de novo.
         forget_columns(list);
         build_columns(list);
+        // Uma coluna nova pode ser das que só se leem quando pedidas.
+        with(|app| {
+            app.loaded_at = app.loaded_at.wrapping_sub(60_000);
+            crate::signature::complete(app.page, &app.columns, &mut app.loaded);
+        });
         show_rows();
+        refresh(false);
     }
 }
 
@@ -915,6 +981,12 @@ fn command(main: H, id: usize) {
         STATUS => {
             toggle("window.status", true);
             reopen();
+        }
+        _ if (STATUS_PART..STATUS_PART + STATUS_PARTS.len()).contains(&id) => {
+            let (key, _, usual) = STATUS_PARTS[id - STATUS_PART];
+            toggle(key, usual);
+            update_status();
+            rebuild_menu();
         }
         TREE => {
             toggle("lists.tree", true);
@@ -1048,7 +1120,7 @@ pub unsafe extern "system" fn call(main: H, message: u32, w: usize, l: isize) ->
             }
             0x111 => {
                 let (id, what) = (w & 0xFFFF, w >> 16);
-                if l != 0 {
+                if l != 0 && Some(l as H) != with(|app| app.controls.choose) {
                     // O filtro mudou.
                     if what == 0x300 && Some(l as H) == with(|app| app.controls.filter) {
                         let text = pages::title(l as H);

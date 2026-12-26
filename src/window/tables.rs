@@ -52,6 +52,12 @@ const T_IMAGE_CANCEL: usize = 2123;
 const T_IMAGE_MARK: usize = 2124;
 const T_IMAGE_COMPARE: usize = 2125;
 const T_IMAGE_DELETE: usize = 2126;
+/// Daqui a `CMD_LATE_LAST`, as ações das tabelas que não couberam nas primeiras.
+pub(super) const CMD_LATE: usize = 2210;
+pub(super) const CMD_LATE_LAST: usize = 2299;
+const T_IMAGE_NOW: usize = 2210;
+const T_IMAGE_PRESENT: usize = 2212;
+const T_WMI_QUERY: usize = 2211;
 /// "Configurar ferramentas…" e, a partir de `T_TOOL`, as ferramentas do usuário.
 // Janelas: estado, topo e opacidade.
 const T_MINIMIZE: usize = 2127;
@@ -102,11 +108,13 @@ const T_SENSORS_KERNEL: usize = 2195;
 /// Mais o lugar (0 ou 1): o sensor vai para o ícone da bandeja.
 const T_SENSOR_ICON: usize = 2196;
 const T_SENSOR_POPUP: usize = 2198;
-/// Medir a pasta de um perfil (Usuários).
-const T_PROFILE_SIZE: usize = 2189;
+/// Medir a pasta de um perfil (Usuários) ou de um programa (Desinstaladores).
+const T_PROFILE_SIZE: usize = 2199;
 const T_TOOLS: usize = 2149;
 const T_TOOL: usize = 2150;
 pub(super) const CMD_TABLE_LAST: usize = 2199;
+/// As janelas dentro da selecionada (Tarefas e Janelas).
+const T_INSIDE: usize = CMD_LATE;
 /// Liga (…+1) ou desliga a árvore lateral; só para testes por mensagem.
 /// As ações de processo sobre a linha de outra aba: + (comando − 1000).
 pub(super) const CMD_ROW_PROCESS: usize = 2600;
@@ -270,6 +278,14 @@ impl Window {
         {
             changed |= self.table.sign(signed);
         }
+        // O tempo, a CPU e a memória do processo de cada serviço andam; o resto da lista, não.
+        if self.view.page == SECTION_SERVICES && crate::services::FOLLOWED.iter().any(|column| self.table_cols.contains(column)) {
+            changed |= crate::services::follow(&mut self.table.data.rows, m);
+        }
+        // O tamanho que alguém mandou medir chega depois da lista.
+        if self.view.page == SECTION_UNINSTALLERS {
+            changed |= crate::programs::fill_sizes(&mut self.table.data.rows);
+        }
         let mut chips = None;
         if changed {
             // Os filtros rápidos: os botões saem dos dados, e as escolhas tiram linhas.
@@ -320,7 +336,7 @@ impl Window {
             status += &format!("  ({})", tr(&format!("lista parcial: {}", self.table.data.note)));
         }
         status += "  ";
-        status += &tr(&status_line(m));
+        status += &tr(&super::statusbar::line(m));
         Sync {
             list: self.table_list,
             status: self.status,
@@ -1378,6 +1394,7 @@ fn pid_of(row: &Selected) -> u32 {
         SECTION_SERVICES => row.cells.get(4).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_HISTORY => row.cells.get(3).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_FILES => row.cells.get(1).and_then(|c| c.parse().ok()).unwrap_or(0),
+        SECTION_AUTORUNS => crate::autoruns::pid(&row.cells),
         SECTION_GPU => crate::gpu::row_pid(&row.key),
         sections::NETWORK => crate::network::pid_of(&row.key).unwrap_or(0),
         _ => 0,
@@ -1395,6 +1412,7 @@ pub(super) fn main_action(hwnd: HWND) {
             SECTION_USERS if crate::accounts::is_session(&row.key) => T_MESSAGE,
             SECTION_WMI => T_OPEN,
             SECTION_COMPARISON if row.key == "back" => T_OPEN,
+            SECTION_IMAGES if row.key == "creating" => T_IMAGE_PRESENT,
             SECTION_IMAGES if crate::extras::marked_image().is_some_and(|marked| marked != row.key) => T_IMAGE_COMPARE,
             SECTION_IMAGES => T_IMAGE_MARK,
             sections::SENSORS if crate::sensors::measures(&row.cells) => T_SENSOR_LIMITS,
@@ -1409,7 +1427,7 @@ pub(super) fn main_action(hwnd: HWND) {
 
 /// Troca o conteúdo da lista por outro nível (classe, instâncias…): limpa o
 /// filtro, que era do nível anterior, e relê.
-fn navigate() {
+pub fn navigate() {
     if let Some(Some(edit)) = with_app(|app| app.window.as_ref().map(|w| w.filter_edit)) {
         unsafe {
             let _ = SetWindowTextW(edit, PCWSTR::null());
@@ -1466,6 +1484,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     check(s, T_OPACITY + i, &format!("{percent} %"), false, true);
                 }
             });
+            add(T_INSIDE, "Janelas dentro desta…", true);
         };
         // Os processos que carregam o módulo da linha (Módulos).
         let mut module_pids: Vec<u32> = Vec::new();
@@ -1491,6 +1510,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     let this = marked.as_deref() == Some(row.key.as_str());
                     add(T_IMAGE_MARK, if this { "Desmarcar" } else { "Marcar para comparação" }, true);
                     add(T_IMAGE_COMPARE, "Comparar com a marcada", marked.is_some() && !this);
+                    add(T_IMAGE_NOW, "Comparar com o estado de agora", !crate::extras::creating_image());
                     add(T_IMAGE_DELETE, "Excluir imagem…", true);
                     separator();
                 }
@@ -1588,6 +1608,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     };
                     add(T_AUTORUN_DELETE, delete, editable);
                     add(T_REGEDIT, "Abrir no Editor do Registro", crate::autoruns::registry_path(&row.key).is_some());
+                    add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
                 }
                 SECTION_UNINSTALLERS => {
@@ -1598,6 +1619,7 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     add(T_UNINSTALL_MODIFY, "Modificar ou reparar…", !crate::programs::value(&row.key, "ModifyPath").is_empty());
                     separator();
                     add(T_UNINSTALL_FOLDER, "Abrir a pasta de instalação", cell(crate::programs::CELL_FOLDER));
+                    add(T_PROFILE_SIZE, "Medir o tamanho da pasta", !crate::programs::measurable(&row.key, &row.cells).is_empty());
                     add(T_REGEDIT, "Abrir no Editor do Registro", listed);
                     add(T_UNINSTALL_REMOVE, "Remover a entrada da lista…", listed);
                     separator();
@@ -1635,12 +1657,16 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     separator();
                 }
                 SECTION_WMI => {
-                    let can = ["ns:", "class:", "back"].iter().any(|prefix| row.key.starts_with(prefix));
+                    let can = ["ns:", "class:", "back", crate::extras::PARENT, crate::extras::QUERY].iter().any(|prefix| row.key.starts_with(prefix));
                     add(T_OPEN, if row.key == "back" { "Voltar" } else { "Abrir" }, can);
+                    if row.key != crate::extras::QUERY {
+                        add(T_WMI_QUERY, "Escrever uma consulta WQL…", true);
+                    }
                     separator();
                 }
                 SECTION_FILES => {
-                    add(T_CLOSE_HANDLE, "Fechar identificador…", has_pid);
+                    // O que só está mapeado não tem identificador a fechar.
+                    add(T_CLOSE_HANDLE, "Fechar identificador…", has_pid && row.key.split(':').nth(1) != Some("0"));
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
                 }
@@ -1840,6 +1866,14 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     if command == T_IMAGE_CANCEL {
         return crate::extras::cancel_image();
     }
+    if command == T_IMAGE_PRESENT {
+        // Quem já foi olhar outra página não é tirado dela: a linha fica à espera do duplo clique.
+        let here = with_app(|app| app.window.as_ref().map(|w| w.view.page)).flatten() == Some(SECTION_IMAGES);
+        if here && crate::extras::show_present() {
+            set_page(SECTION_COMPARISON);
+        }
+        return;
+    }
     let Some(row) = selected() else { return };
     // Nem toda linha dos Drivers é um serviço, nem toda linha dos Usuários é uma sessão.
     let foreign = match command {
@@ -1874,6 +1908,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             if let Err(error) = crate::actions::set_topmost(window, !crate::actions::is_topmost(window)) {
                 warn(&error.message());
             }
+        }
+        T_INSIDE if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
+            let handle = window_of(&row).0 as usize;
+            let title = format!("Janelas dentro de {}", crate::windowlist::called(handle));
+            let note = "Os controles e as outras janelas que ela tem dentro, em qualquer profundidade. As posições contam do canto dela.";
+            crate::sheet::open(hwnd, &title, note, &crate::windowlist::INSIDE, std::sync::Arc::new(move || crate::windowlist::inside(handle)));
         }
         T_HIDE if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
             let window = window_of(&row);
@@ -2075,6 +2115,16 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 warn("Marque antes a outra imagem (botão direito ▸ Marcar para comparação).");
             }
         }
+        T_IMAGE_NOW if row.section == SECTION_IMAGES && row.key != "creating" => {
+            let window = hwnd.0 as isize;
+            let ready = move || {
+                let _ = unsafe { PostMessageW(Some(HWND(window as *mut c_void)), WM_COMMAND, WPARAM(T_IMAGE_PRESENT), LPARAM(0)) };
+            };
+            match crate::extras::compare_now(&row.key, ready) {
+                Ok(()) => reload(),
+                Err(error) => warn(&error),
+            }
+        }
         T_IMAGE_DELETE if row.section == SECTION_IMAGES && row.key != "creating" => {
             let name = row.cells.first().cloned().unwrap_or_default();
             if confirm(&format!("Excluir a imagem \"{name}\"?\n\nO arquivo é apagado do disco.")) {
@@ -2084,6 +2134,8 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 }
             }
         }
+        T_WMI_QUERY => crate::wmiquery::open(hwnd),
+        T_OPEN if row.section == SECTION_WMI && row.key == crate::extras::QUERY => crate::wmiquery::open(hwnd),
         T_OPEN if row.section == SECTION_WMI => {
             if crate::extras::wmi_open(&row.key) {
                 navigate();
@@ -2102,8 +2154,8 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             if handle != 0 && confirm(&question) {
                 // Só fecha se o identificador ainda aponta para o mesmo arquivo.
                 let closed = match kind {
-                    Some(kind) => crate::objects::close(pid, handle, kind, &path),
-                    None => crate::handles::close_handle_checked(pid, handle, &path),
+                    Some(kind) if !matches!(kind, "Device" | "Pipe") => crate::objects::close(pid, handle, kind, &path),
+                    _ => crate::handles::close_handle_checked(pid, handle, &path),
                 };
                 match closed {
                     Ok(()) => reload(),
@@ -2141,6 +2193,12 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         T_PROFILE_SIZE if row.section == SECTION_USERS => {
             crate::accounts::measure(&crate::accounts::profile_folder(&row.key, &row.cells));
             reload();
+        }
+        T_PROFILE_SIZE if row.section == SECTION_UNINSTALLERS => {
+            let folder = crate::programs::measurable(&row.key, &row.cells);
+            if !folder.is_empty() {
+                crate::accounts::measure(&folder);
+            }
         }
         T_LOCK if row.section == SECTION_USERS => unsafe {
             if row.key.parse::<u32>().is_ok_and(|session| session == sections::current_session()) {

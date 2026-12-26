@@ -82,6 +82,13 @@ pub struct Task {
     pub last: [u16; 8],
     pub exit: u32,
     pub disabled: bool,
+    pub comment: String,
+    pub folder: String,
+    /// O estado, as marcas, os minutos sem uso que ela espera e o tempo máximo, em ms.
+    pub state: u32,
+    pub flags: u32,
+    pub idle: u32,
+    pub limit: u32,
 }
 
 /// As tarefas agendadas do 98 ao XP, e do 95 e do NT 4 com o Internet Explorer novo;
@@ -135,7 +142,9 @@ unsafe fn task(task: &Object, name: String) -> Task {
                 triggers.push(given(found));
             }
         }
-        Task { name, program: text(33), arguments: text(35), account: text(31), author: text(21), triggers, next: day(9), last: day(15), exit: number(17), disabled: number(29) & 4 != 0 }
+        let (flags, mut wait, mut left) = (number(29), 0u16, 0u16);
+        call!(task, 11, &mut wait as *mut u16, &mut left as *mut u16);
+        Task { name, comment: text(19), folder: text(37), state: number(16), flags, idle: wait as u32, limit: number(43), program: text(33), arguments: text(35), account: text(31), author: text(21), triggers, next: day(9), last: day(15), exit: number(17), disabled: flags & 4 != 0 }
     }
 }
 

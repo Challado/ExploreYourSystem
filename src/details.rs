@@ -1,29 +1,28 @@
-//! Janela "Detalhes do processo": abas Detalhes, Módulos, Uso de CPU, Segurança,
-//! Memória, Identificadores e Ambiente (as que são uma lista, lidas por `procsheets.rs`). Pode haver uma aberta por processo; os números se atualizam
+//! Janela "Detalhes do processo": abas Detalhes, Módulos, Gráficos (`procgraphs.rs`), Segurança,
+//! Memória, Identificadores, Ambiente, Janelas, Conexões e Processos abertos por ele (as que
+//! são uma lista, lidas por `procsheets.rs` e pelos donos do assunto). Pode haver uma aberta por processo; os números se atualizam
 //! a cada tique enquanto ela existir.
 
 use std::cell::{Cell, RefCell};
-use std::collections::{HashMap, VecDeque};
+use std::sync::{Arc, Mutex};
 use std::ffi::c_void;
 
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
-use windows::Win32::Graphics::Gdi::InvalidateRect;
 use windows::Win32::Storage::FileSystem::FILE_FLAGS_AND_ATTRIBUTES;
 use windows::Win32::UI::Controls::{
     LVCF_TEXT, LVCF_WIDTH, LVCOLUMNW, LVIF_TEXT, LVITEMW, LVM_DELETEALLITEMS,
     LVM_INSERTCOLUMNW, LVM_INSERTITEMW, LVM_SETEXTENDEDLISTVIEWSTYLE, LVM_SETITEMTEXTW, LVS_EX_DOUBLEBUFFER,
     LVS_EX_FULLROWSELECT, LVS_REPORT, LVS_SHOWSELALWAYS, LVS_SINGLESEL, NMHDR, SetWindowTheme, TCIF_TEXT, TCITEMW,
-    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, NM_CUSTOMDRAW, WC_LISTVIEWW, WC_TABCONTROLW,
+    TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCN_SELCHANGE, TCS_FOCUSNEVER, TCS_MULTILINE, TCM_GETITEMRECT, NM_CUSTOMDRAW, WC_LISTVIEWW, WC_TABCONTROLW,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_LARGEICON, SHGetFileInfoW};
 use windows::Win32::UI::WindowsAndMessaging::{
-    AppendMenuW, BS_DEFPUSHBUTTON, CreatePopupMenu, DestroyMenu, GetWindowRect, MF_SEPARATOR,
+    AppendMenuW, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CreatePopupMenu, DestroyMenu, GetWindowRect, MF_SEPARATOR,
     MF_STRING, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WM_CONTEXTMENU, DefWindowProcW, DestroyIcon, DestroyWindow, ES_AUTOHSCROLL, ES_READONLY, GWLP_USERDATA,
-    GA_ROOT, GetAncestor, GetDlgCtrlID, GetWindowLongPtrW, HICON, IDC_ARROW, IsIconic, LoadCursorW,
-    RegisterClassExW, SW_HIDE, SW_RESTORE, SW_SHOWNA, STM_SETICON, SetForegroundWindow, SetWindowLongPtrW,
-    SetWindowTextW, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_ERASEBKGND, WM_NOTIFY,
-    WM_PAINT, WM_SETFONT, WNDCLASSEXW, WS_BORDER, WS_EX_CLIENTEDGE, WS_TABSTOP,
+    GetWindowLongPtrW, HICON, IsIconic, SW_HIDE, SW_RESTORE, SW_SHOWNA, STM_SETICON, SetForegroundWindow, SetWindowLongPtrW, SetWindowPos,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOZORDER, SetWindowTextW, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_NOTIFY,
+    WM_SETFONT, WS_BORDER, WS_EX_CLIENTEDGE, WS_TABSTOP,
 };
 use windows::core::{PCWSTR, PWSTR, w};
 
@@ -47,23 +46,28 @@ const ID_CLOSE: usize = 2;
 const ID_TABS: usize = 10;
 /// Mais o número da aba.
 const ID_SHEET: usize = 100;
-/// Mais o índice do gráfico.
-const ID_GRAPH: usize = 300;
+const ID_GRAPHS: usize = 300;
+const ID_CHOOSE: usize = 13;
+/// A aba dos gráficos em `TABS`.
+const GRAPHS: usize = 2;
 
-const WIDTH: i32 = 640;
-const HEIGHT: i32 = 490;
+const WIDTH: i32 = 720;
+const HEIGHT: i32 = 540;
 
 /// Onde ficam gravadas as larguras da lista de campos.
 const FIELDS_KEY: &str = "details.fields";
 /// As abas, na ordem da tela. As que têm folha são só uma lista, lida quando aparece.
-const TABS: [(&str, Option<&sheet::Shape>); 7] = [
+const TABS: [(&str, Option<&sheet::Shape>); 10] = [
     ("Detalhes", None),
     ("Módulos", Some(&procsheets::MODULES)),
-    ("Uso de CPU", None),
+    ("Gráficos", None),
     ("Segurança", Some(&procsheets::SECURITY)),
     ("Memória", Some(&procsheets::MEMORY)),
     ("Identificadores", Some(&procsheets::OBJECTS)),
     ("Variáveis de ambiente", Some(&procsheets::ENVIRONMENT)),
+    ("Janelas", Some(&crate::windowlist::OF_PROCESS)),
+    ("Conexões", Some(&crate::connections::OF_PROCESS)),
+    ("Processos abertos por ele", Some(&procsheets::CHILDREN)),
 ];
 
 const ID_FIELDS: usize = 12;
@@ -131,7 +135,7 @@ fn percent(value: f32) -> String {
 
 /// Todos os campos que a aba Detalhes sabe mostrar; o usuário escolhe quais
 /// pelo botão direito.
-const FIELDS: [Field; 122] = [
+const FIELDS: [Field; 140] = [
     field("parent", "Processo pai", true, |c| c.parent.to_string()),
     field("user", "Usuário", true, |c| c.fixed.user.clone()),
     field("elevation", "Elevado", true, |c| c.fixed.elevation.clone()),
@@ -177,6 +181,8 @@ const FIELDS: [Field; 122] = [
     field("gpu", "GPU", false, |c| crate::gpu::usage_text(c.p.gpu).unwrap_or_else(|| "0".to_string())),
     field("gpu_memory", "Memória de GPU (K)", false, |c| kilobytes(c.p.gpu_memory)),
     field("gpu_shared", "Mem. GPU compartilhada (K)", false, |c| kilobytes(c.p.gpu_shared)),
+    field("npu", "NPU", false, |c| crate::gpu::usage_text(c.p.npu).unwrap_or_else(|| "0".to_string())),
+    field("npu_memory", "Memória de NPU (K)", false, |c| kilobytes(c.p.npu_memory)),
     field("memory", "Mem usada (K)", true, |c| kilobytes(c.p.working_set)),
     field("private_ws", "Mem privada em uso (K)", false, |c| kilobytes(c.p.private_ws)),
     field("peak_memory", "Pico de mem usada (K)", false, |c| kilobytes(c.p.peak_ws)),
@@ -266,6 +272,22 @@ const FIELDS: [Field; 122] = [
     field("guard_extension", "Extensões de outros programas proibidas", false, |c| c.fact(Datum::Guard(9))),
     field("guard_font", "Só fontes do sistema", false, |c| c.fact(Datum::Guard(10))),
     field("guard_image", "Módulos da rede proibidos", false, |c| c.fact(Datum::Guard(11))),
+    field("dotnet", "Código .NET", false, |c| c.fact(Datum::Net)),
+    field("original", "Nome original do arquivo", false, |c| c.fact(Datum::Original)),
+    field("copyright", "Direitos autorais", false, |c| c.fact(Datum::Copyright)),
+    field("origin", "Baixado de", true, |c| c.fact(Datum::Origin)),
+    field("compatibility", "Modo de compatibilidade", false, |c| c.fact(Datum::Compat)),
+    field("sha256", "SHA-256 do arquivo", false, |c| c.fact(Datum::Sha256)),
+    field("devices", "Câmera, microfone e localização", true, |c| c.fact(Datum::Devices)),
+    field("sound", "Som", true, |c| c.fact(Datum::Sound)),
+    field("connections", "Conexões abertas", false, |c| c.fact(Datum::Connections)),
+    field("listening", "Portas em escuta", false, |c| c.fact(Datum::Listening)),
+    field("gpu_card", "Placa de vídeo em uso", false, |c| c.fact(Datum::GpuCard)),
+    field("gpu_engine", "Motor da placa em uso", false, |c| c.fact(Datum::GpuEngine)),
+    field("debugged", "Sendo depurado", false, |c| c.fact(Datum::Debugged)),
+    field("shortcut", "Aberto pelo atalho", false, |c| c.fact(Datum::Shortcut)),
+    field("guard_sehop", "Tratadores de erro conferidos (SEHOP)", false, |c| c.fact(Datum::Guard(12))),
+    field("guard_redirection", "Desvios de pasta sem administrador recusados", false, |c| c.fact(Datum::Guard(13))),
 ];
 
 thread_local! {
@@ -348,11 +370,6 @@ fn field_lines() -> Vec<Line<usize>> {
     branch::arrange(list, |&i| branch::subject(FIELDS[i].key).1.to_string(), &branch::closed(FIELDS_KEY))
 }
 
-/// Os três gráficos: título, número de pontos e quantas amostras de 1 s
-/// formam cada ponto.
-const GRAPHS: [(&str, usize, u32); 3] =
-    [("Último minuto", 60, 1), ("Última hora", 60, 60), ("Último dia", 144, 600)];
-
 struct State {
     pid: u32,
     create: i64,
@@ -370,13 +387,9 @@ struct State {
     lines: Vec<Line<usize>>,
     shown: Vec<String>,
     fixed: Fixed,
-    /// O último tipo de gráfico lido (`Live::style`).
-    style: u8,
-    graphs: [HWND; 3],
-    /// Uso de CPU (% do total da máquina), do mais antigo ao mais novo.
-    series: [VecDeque<f32>; 3],
-    /// Soma e contagem das amostras do ponto em formação de cada gráfico.
-    pending: [(f32, u32); 3],
+    graphs: HWND,
+    /// Os processos que ele abriu, à disposição da aba deles, que se lê noutra thread.
+    children: Arc<Mutex<Vec<procsheets::Child>>>,
     ended: bool,
     icon: HICON,
 }
@@ -392,6 +405,8 @@ struct Live {
     tick: u64,
     /// O tipo de gráfico escolhido na página Performance.
     style: u8,
+    values: crate::procgraphs::Values,
+    children: Vec<procsheets::Child>,
 }
 
 impl Live {
@@ -402,7 +417,10 @@ impl Live {
             Some(parent) if p.parent != 0 => format!("{} ({})", parent.name, parent.pid),
             _ => String::new(),
         };
-        Some(Self { parent, p: p.clone(), average_cpu: crate::window::average_cpu(p, m), uptime: crate::window::uptime_text(p, m), services: crate::procinfo::services_text(m, pid), starter: crate::procinfo::starter_text(m, p), tick: m.tick, style })
+        Some(Self { parent, p: p.clone(), average_cpu: crate::window::average_cpu(p, m), uptime: crate::window::uptime_text(p, m), services: crate::procinfo::services_text(m, pid), starter: crate::procinfo::starter_text(m, p), tick: m.tick, style,
+            values: crate::procgraphs::values(p, m.gpu_ready == Some(true), crate::etwnet::running()),
+            children: procsheets::children_of(m, pid, create),
+        })
     }
 }
 
@@ -422,7 +440,7 @@ pub fn close_all() {
 
 /// Alguma janela aberta mostra o que o processo lê e grava nos discos?
 pub fn wants_disk() -> bool {
-    any_open() && chosen_disk()
+    any_open() && (chosen_disk() || crate::procgraphs::wants_disk())
 }
 
 fn chosen_disk() -> bool {
@@ -480,18 +498,30 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     let mut sheets: [Option<HWND>; TABS.len()] = Default::default();
 
     // Faixa de abas e botão de fechar, comuns a todas as páginas.
-    let tabs = d.add(WC_TABCONTROLW, "", TCS_FOCUSNEVER, none, ID_TABS, 8, 8, WIDTH - 16, 24);
+    let tabs = d.add(WC_TABCONTROLW, "", TCS_FOCUSNEVER | TCS_MULTILINE, none, ID_TABS, 8, 8, WIDTH - 16, 24);
     for (i, (label, _)) in TABS.into_iter().enumerate() {
         let mut text = localized(label);
         let item = TCITEMW { mask: TCIF_TEXT, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
         unsafe { send(tabs, TCM_INSERTITEMW, i, &item as *const _ as isize) };
     }
+    // Num idioma de palavras longas as abas tomam mais de uma fileira: o resto desce com elas.
+    let down = unsafe {
+        let bottom = |i: usize| {
+            let mut place = RECT::default();
+            send(tabs, TCM_GETITEMRECT, i, &mut place as *mut _ as isize);
+            place.bottom
+        };
+        let (all, one) = ((0..TABS.len()).map(bottom).max().unwrap_or(0), (0..TABS.len()).map(bottom).min().unwrap_or(0));
+        let extra = (all - one).max(0) * 96 / d.px(96).max(1);
+        let _ = SetWindowPos(tabs, None, 0, 0, d.px(WIDTH - 16), d.px(24 + extra), SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+        extra
+    };
     let close = d.add(w!("BUTTON"), "Fechar", WS_TABSTOP.0 | BS_DEFPUSHBUTTON as u32, none, ID_CLOSE, WIDTH - 10 - 86, HEIGHT - 36, 86, 26);
 
     // --- Aba Detalhes ---
     let text_style = SS_NOPREFIX | SS_ENDELLIPSIS;
     let mut label = |text: &str, x: i32, y: i32, w: i32, style: u32| {
-        let control = d.add(w!("STATIC"), text, style, none, 0, x, y, w, 18);
+        let control = d.add(w!("STATIC"), text, style, none, 0, x, y + down, w, 18);
         pages[0].push(control);
         control
     };
@@ -518,11 +548,11 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
 
     // Os demais campos ficam numa lista; o botão direito escolhe quais.
     let fields_style = WS_TABSTOP.0 | WS_BORDER.0 | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS;
-    let fields = d.add(WC_LISTVIEWW, "", fields_style, none, ID_FIELDS, 8, 190, WIDTH - 16, HEIGHT - 190 - 46);
+    let fields = d.add(WC_LISTVIEWW, "", fields_style, none, ID_FIELDS, 8, 190 + down, WIDTH - 16, HEIGHT - 190 - 46 - down);
     unsafe {
         send(fields, LVM_SETEXTENDEDLISTVIEWSTYLE, 0, (LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER) as isize);
         let _ = SetWindowTheme(fields, w!("Explorer"), None);
-        for (i, (title, width)) in [("Campo (botão direito para escolher)", 260), ("Valor", 338)].into_iter().enumerate() {
+        for (i, (title, width)) in [("Campo (botão direito para escolher)", 260), ("Valor", 418)].into_iter().enumerate() {
             let mut text = localized(title);
             let column = LVCOLUMNW { mask: LVCF_TEXT | LVCF_WIDTH, cx: ui::column_width(title, width, d.dpi).max(d.px(width)), pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             send(fields, LVM_INSERTCOLUMNW, i, &column as *const _ as isize);
@@ -531,11 +561,11 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     pages[0].push(fields);
 
     let edit_style = WS_TABSTOP.0 | (ES_AUTOHSCROLL | ES_READONLY) as u32;
-    let command = d.add(w!("EDIT"), command_line.as_deref().unwrap_or(""), edit_style, WS_EX_CLIENTEDGE, 0, 16, 132, WIDTH - 32, 22);
+    let command = d.add(w!("EDIT"), command_line.as_deref().unwrap_or(""), edit_style, WS_EX_CLIENTEDGE, 0, 16, 132 + down, WIDTH - 32, 22);
     pages[0].push(command);
 
     // O ícone grande do executável, no canto.
-    let icon_control = d.add(w!("STATIC"), "", SS_ICON, none, 0, 16, 44, 32, 32);
+    let icon_control = d.add(w!("STATIC"), "", SS_ICON, none, 0, 16, 44 + down, 32, 32);
     pages[0].push(icon_control);
     let mut icon = HICON::default();
     if !path.is_empty() {
@@ -556,6 +586,7 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
     }
 
     // --- As abas que são uma folha ---
+    let children: Arc<Mutex<Vec<procsheets::Child>>> = Default::default();
     for (i, (_, shape)) in TABS.into_iter().enumerate() {
         let Some(shape) = shape else { continue };
         let read: sheet::Read = match i {
@@ -563,23 +594,24 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
             3 => std::sync::Arc::new(move || procsheets::security(pid)),
             4 => std::sync::Arc::new(move || procsheets::memory(pid)),
             5 => std::sync::Arc::new(move || procsheets::objects(pid)),
-            _ => std::sync::Arc::new(move || procsheets::environment(pid)),
+            6 => std::sync::Arc::new(move || procsheets::environment(pid)),
+            7 => std::sync::Arc::new(move || crate::windowlist::of_process(pid)),
+            8 => std::sync::Arc::new(move || crate::connections::of_process(pid)),
+            _ => {
+                let children = children.clone();
+                std::sync::Arc::new(move || procsheets::children(&children))
+            }
         };
-        let list = sheet::add(&d, ID_SHEET + i, 8, 40, WIDTH - 16, HEIGHT - 40 - 46, shape, read);
+        let list = sheet::add(&d, ID_SHEET + i, 8, 40 + down, WIDTH - 16, HEIGHT - 40 - 46 - down, shape, read);
         pages[i].push(list);
         sheets[i] = Some(list);
     }
     ui::restore_widths(fields, FIELDS_KEY);
 
-    // --- Aba Uso de CPU ---
-    register_graph_class();
-    let mut graphs = [HWND::default(); 3];
-    for (i, (caption, _, _)) in GRAPHS.into_iter().enumerate() {
-        let y = 40 + i as i32 * 136;
-        pages[2].push(d.add(w!("STATIC"), caption, 0, none, 0, 10, y, 300, 18));
-        graphs[i] = d.add(w!("ExploreYourSystemGraph"), "", 0, none, ID_GRAPH + i, 8, y + 20, WIDTH - 16, 110);
-        pages[2].push(graphs[i]);
-    }
+    // --- Aba Gráficos ---
+    let graphs = crate::procgraphs::add(&d, ID_GRAPHS, 8, 40 + down, WIDTH - 16, HEIGHT - 40 - 46 - down);
+    let choose = d.add(w!("BUTTON"), "Escolher os gráficos…", WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_CHOOSE, 8, HEIGHT - 36, (ui::check_width("Escolher os gráficos…", 160, d.dpi) * 96 / d.px(96).max(1)).max(160), 26);
+    pages[GRAPHS].extend([graphs, choose]);
 
     let state = Box::new(RefCell::new(State {
         pid,
@@ -594,10 +626,8 @@ pub fn open(owner: HWND, pid: u32, create: i64, name: &str) {
         lines: Vec::new(),
         shown: Vec::new(),
         fixed,
-        style: 0,
         graphs,
-        series: Default::default(),
-        pending: [(0.0, 0); 3],
+        children,
         ended: false,
         icon,
     }));
@@ -701,18 +731,8 @@ fn update(hwnd: HWND) {
                 *slot = text;
             }
         }
-        s.style = live.style;
-        for (i, (_, capacity, samples)) in GRAPHS.into_iter().enumerate() {
-            let pending = &mut s.pending[i];
-            pending.0 += live.p.cpu;
-            pending.1 += 1;
-            if pending.1 >= samples {
-                if s.series[i].len() == capacity {
-                    s.series[i].pop_front();
-                }
-                s.series[i].push_back(pending.0 / pending.1 as f32);
-                *pending = (0.0, 0);
-            }
+        if let Ok(mut children) = s.children.lock() {
+            procsheets::follow(&mut children, live.children);
         }
         (rebuild, changed, s.fields, s.graphs)
     };
@@ -732,10 +752,8 @@ fn update(hwnd: HWND) {
             let item = LVITEMW { iSubItem: 1, pszText: PWSTR(text.as_mut_ptr()), ..Default::default() };
             send(fields, LVM_SETITEMTEXTW, row, &item as *const _ as isize);
         }
-        for graph in graphs {
-            let _ = InvalidateRect(Some(graph), None, false);
-        }
     }
+    crate::procgraphs::push(graphs, live.tick, &live.values, live.style);
 }
 
 extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
@@ -747,14 +765,18 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 unsafe {
                     let _ = DestroyWindow(hwnd);
                 }
+            } else if id == ID_CHOOSE && lparam.0 != 0 {
+                let mut place = RECT::default();
+                let _ = unsafe { GetWindowRect(HWND(lparam.0 as *mut c_void), &mut place) };
+                crate::procgraphs::menu(hwnd, POINT { x: place.left, y: place.bottom });
             } else if lparam.0 == 0 && (CMD_DEFAULT_FIELDS..=CMD_FIELD + FIELDS.len()).contains(&id) {
                 toggle_field(if id == CMD_DEFAULT_FIELDS { id } else { id - CMD_FIELD });
             }
             LRESULT(0)
         }
         WM_CONTEXTMENU => {
-            let fields = state(hwnd).and_then(|s| s.try_borrow().ok().map(|s| s.fields));
-            if fields.is_some_and(|list| list.0 as usize == wparam.0) {
+            let lists = state(hwnd).and_then(|s| s.try_borrow().ok().map(|s| [s.fields, s.graphs]));
+            if let Some(which) = lists.and_then(|lists| lists.iter().position(|list| list.0 as usize == wparam.0)) {
                 let mut at = POINT { x: (lparam.0 & 0xFFFF) as i16 as i32, y: ((lparam.0 >> 16) & 0xFFFF) as i16 as i32 };
                 if at.x == -1 && at.y == -1 {
                     // Pelo teclado não há posição: abre no canto da lista.
@@ -762,7 +784,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     let _ = unsafe { GetWindowRect(HWND(wparam.0 as *mut c_void), &mut area) };
                     at = POINT { x: area.left + 40, y: area.top + 40 };
                 }
-                fields_menu(hwnd, at);
+                if which == 0 { fields_menu(hwnd, at) } else { crate::procgraphs::menu(hwnd, at) }
             }
             LRESULT(0)
         }
@@ -821,144 +843,6 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
             }
-            LRESULT(0)
-        }
-        _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
-    }
-}
-
-// --- Gráficos -------------------------------------------------------------------
-
-// Cores em 0xRRGGBB.
-const BACK: u32 = 0xFFFFFF;
-const GRID: u32 = 0xE6E6E6;
-const BORDER: u32 = 0xA0A0A0;
-const LINE: u32 = 0x209020;
-const FILL: u32 = 0xCDEFCD;
-const BARS: u32 = 0x8CC98C;
-const TEXT: u32 = 0x505050;
-
-thread_local! {
-    /// O desenho de cada gráfico aberto (pela janela), com o alvo do Direct2D.
-    static CANVASES: RefCell<HashMap<isize, crate::canvas::Canvas>> = RefCell::new(HashMap::new());
-}
-
-fn register_graph_class() {
-    unsafe {
-        // Na segunda vez a classe já existe e o registro falha: tudo bem.
-        RegisterClassExW(&WNDCLASSEXW {
-            cbSize: size_of::<WNDCLASSEXW>() as u32,
-            lpfnWndProc: Some(graph_proc),
-            hCursor: LoadCursorW(None, IDC_ARROW).unwrap_or_default(),
-            lpszClassName: w!("ExploreYourSystemGraph"),
-            ..Default::default()
-        });
-    }
-}
-
-/// O teto da escala: o menor valor "redondo" que comporta o pico.
-fn scale(peak: f32) -> f32 {
-    [1.0, 2.0, 5.0, 10.0, 25.0, 50.0].into_iter().find(|&top| peak <= top).unwrap_or(100.0)
-}
-
-/// Um gráfico de uso: grade, área sob a curva, a curva e, no canto, o valor
-/// atual e a escala. Em DIPs, pelo Direct2D (GPU, se a opção estiver ligada).
-/// Solta os alvos dos gráficos (a opção da GPU mudou).
-pub fn release() {
-    CANVASES.with_borrow_mut(|canvases| canvases.values_mut().for_each(crate::canvas::Canvas::release));
-}
-
-fn paint_graph(f: &mut crate::canvas::Frame, capacity: usize, points: &[f32], style: u8) {
-    use windows_numerics::Vector2;
-    let (left, top, right, bottom) = (1.0, 1.0, f.width - 1.0, f.height - 1.0);
-    let (width, height) = ((right - left).max(1.0), (bottom - top).max(1.0));
-
-    // Grade: quatro faixas na vertical, seis na horizontal.
-    f.crisp(true);
-    for i in 1..4 {
-        let y = (top + height * i as f32 / 4.0).round() + 0.5;
-        f.line(left, y, right, y, GRID, 1.0);
-    }
-    for i in 1..6 {
-        let x = (left + width * i as f32 / 6.0).round() + 0.5;
-        f.line(x, top, x, bottom, GRID, 1.0);
-    }
-
-    let peak = points.iter().copied().fold(0.0f32, f32::max);
-    let ceiling = scale(peak);
-    if !points.is_empty() {
-        // O ponto mais novo fica encostado na direita.
-        let step = width / (capacity - 1).max(1) as f32;
-        let first = capacity - points.len();
-        let curve: Vec<Vector2> = points
-            .iter()
-            .enumerate()
-            .map(|(i, &value)| Vector2::new(left + (first + i) as f32 * step, bottom - value.clamp(0.0, ceiling) / ceiling * height))
-            .collect();
-        f.crisp(false);
-        // Como nos gráficos da Performance: barras, linha ou área sob a linha.
-        if style == 2 {
-            let thick = (step - 1.0).max(1.0);
-            for point in &curve {
-                let x = (point.x - thick / 2.0).max(left);
-                f.fill(x, point.y, (x + thick).min(right), bottom, BARS);
-            }
-        } else {
-            if style == 0 {
-                let mut area = curve.clone();
-                area.push(Vector2::new(curve[curve.len() - 1].x, bottom));
-                area.push(Vector2::new(curve[0].x, bottom));
-                f.polygon(&area, FILL);
-            }
-            f.polyline(&curve, LINE, 1.5);
-        }
-        f.crisp(true);
-    }
-
-    // Valor atual e escala, no canto de cima à direita.
-    let current = points.last().copied().unwrap_or(0.0);
-    let label = format!("{:.1}%   escala {}%", current, ceiling as u32).replace('.', ",");
-    f.text(&label, left + 4.0, top + 1.0, right - 4.0, top + 18.0, TEXT, 12.0, false, crate::canvas::Align::Right);
-    f.outline(0.0, 0.0, f.width, f.height, BORDER, 1.0);
-}
-
-extern "system" fn graph_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
-    match msg {
-        WM_ERASEBKGND => LRESULT(1),
-        WM_PAINT => unsafe {
-            // Os dados ficam com o diálogo; o índice vem do identificador.
-            let index = (GetDlgCtrlID(hwnd) as usize).saturating_sub(ID_GRAPH).min(2);
-            let (capacity, points, style) = state(GetAncestor(hwnd, GA_ROOT))
-                .and_then(|s| s.try_borrow().ok())
-                .map(|s| {
-                    let mut points: Vec<f32> = s.series[index].iter().copied().collect();
-                    // O ponto em formação já aparece, para os gráficos longos
-                    // não ficarem vazios até fechar o primeiro intervalo.
-                    let (sum, count) = s.pending[index];
-                    if count > 0 {
-                        points.push(sum / count as f32);
-                    }
-                    let capacity = GRAPHS[index].1;
-                    let skip = points.len().saturating_sub(capacity);
-                    (capacity, points.split_off(skip), s.style)
-                })
-                .unwrap_or((GRAPHS[index].1, Vec::new(), 0));
-
-            let painted = CANVASES.with_borrow_mut(|canvases| {
-                let key = hwnd.0 as isize;
-                if !canvases.contains_key(&key) {
-                    canvases.insert(key, crate::canvas::Canvas::new()?);
-                }
-                canvases.get_mut(&key)?.paint(hwnd, BACK, |f| paint_graph(f, capacity, &points, style));
-                Some(())
-            });
-            if painted.is_none() {
-                let _ = windows::Win32::Graphics::Gdi::ValidateRect(Some(hwnd), None);
-            }
-            LRESULT(0)
-        },
-        WM_DESTROY => {
-            CANVASES.with_borrow_mut(|canvases| canvases.remove(&(hwnd.0 as isize)));
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },

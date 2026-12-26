@@ -2,6 +2,8 @@
 //! últimos dias (partidas, suspensões, telas azuis, programas e serviços que falharam), os
 //! serviços que mudam de estado e os dispositivos USB que chegam e saem.
 
+mod log;
+
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -19,6 +21,8 @@ use crate::eventlog::{Event, filter, query, query_told};
 use crate::facts::{iso_time, joined, lasted};
 use crate::metrics::Metrics;
 use crate::ui::wide;
+
+pub use log::subject;
 
 /// O Windows guarda meses; aqui interessa o que é recente.
 const DAYS: u64 = 30;
@@ -61,6 +65,11 @@ pub fn services() -> bool {
 
 pub fn clear() {
     SINCE.store(crate::metrics::filetime_now(), Ordering::Relaxed);
+}
+
+/// Desde quando vale mostrar (0 = tudo).
+pub fn since() -> i64 {
+    SINCE.load(Ordering::Relaxed)
 }
 
 struct State {
@@ -140,6 +149,7 @@ fn read() -> Vec<Entry> {
     out.extend(power.iter().filter_map(|event| turn(event, &power)));
     let sleep: [(&str, &[u32]); 2] = [(POWER, &[42, 506, 507]), (WAKE, &[1])];
     out.extend(query_told("System", &filter(&sleep, DAYS), EACH).unwrap_or_default().iter().filter_map(rest));
+    out.extend(log::read());
     out.sort_by_key(|entry| std::cmp::Reverse(entry.at));
     out
 }
@@ -433,7 +443,7 @@ mod tests {
 
     #[test]
     fn historico_desta_maquina() {
-        for entry in read().iter().take(40) {
+        for entry in read().iter().take(80) {
             println!("{} | {} | {} | {}", crate::facts::when(entry.at), entry.kind, entry.text, entry.detail);
         }
         println!("{} serviços no ar", active().map_or(0, |found| found.len()));

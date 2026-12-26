@@ -38,16 +38,19 @@ pub struct Column {
 
 /// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
 /// se traduzem, mesmo que o texto coincida com um nosso.
-const RAW: [&str; 46] = [
+const RAW: [&str; 52] = [
     // Dos serviços, dos drivers, das janelas e das contas.
     "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
     "Pasta do cliente", "Quem mais pode mudar", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
+    "Nome dito pelo aparelho", "Ligado a", "Fornecedor do driver",
     // Das execuções automáticas e dos desinstaladores.
     "Pasta", "Site", "Código", "Pacote guardado",
     // Das conexões.
     "Nome do destino", "Placa", "Serviço da porta", "Serviço ou módulo",
     "Caminho", "De", "Descrição", "Domínio", "Linha de comando", "Nome curto", "Nome da empresa", "Nome da imagem", "Nome da janela", "Nome de classe",
     "Nome do cliente", "Nome do driver", "Nome do produto", "Nome do serviço", "Para", "Sessão", "Signatário", "Tarefa", "Usuário",
+    // Dos módulos e dos pipes.
+    "Direitos autorais", "Na outra ponta", "Nome original do arquivo",
 ];
 
 /// O que vem antes de um texto nosso numa coluna de nomes que não se traduzem.
@@ -207,6 +210,9 @@ pub const SECTIONS: [Section; 23] = [
             column("Identificador do aplicativo", 240, false),
             column("Estilo", 180, false),
             column("Detalhes", 360, false),
+            column("Área de trabalho virtual", 150, false),
+            column("Escala da janela", 100, true),
+            column("O que o estilo diz", 360, false),
         ],
         kind: Kind::Live(crate::windowlist::tasks, 1),
     },
@@ -228,6 +234,10 @@ pub const SECTIONS: [Section; 23] = [
             column("Proteções do arquivo", 200, false),
             column("Assinatura", 110, false),
             column("Signatário", 190, false),
+            column("Código .NET", 90, false),
+            column("Nome original do arquivo", 170, false),
+            column("Direitos autorais", 240, false),
+            column("Baixado de", 240, false),
         ],
         kind: Kind::Slow(modules),
     },
@@ -269,6 +279,12 @@ pub const SECTIONS: [Section; 23] = [
             column("Detalhes", 300, false),
             column("Assinatura", 110, false),
             column("Signatário", 190, false),
+            column("CPU", 50, true),
+            column("Memória (K)", 90, true),
+            column("Processo iniciado em", 140, false),
+            column("Processo aberto há", 110, true),
+            column("Início trocado em", 260, false),
+            column("No modo de segurança", 120, false),
         ],
         kind: Kind::Slow(crate::services::services),
     },
@@ -305,6 +321,13 @@ pub const SECTIONS: [Section; 23] = [
             column("Detalhes", 360, false),
             column("Assinatura", 110, false),
             column("Signatário", 190, false),
+            column("Nome dito pelo aparelho", 220, false),
+            column("Ligado a", 220, false),
+            column("Energia", 120, false),
+            column("Acordar o computador", 130, false),
+            column("Fornecedor do driver", 170, false),
+            column("No modo de segurança", 120, false),
+            column("Início trocado em", 260, false),
         ],
         kind: Kind::Slow(crate::devices::drivers),
     },
@@ -333,6 +356,14 @@ pub const SECTIONS: [Section; 23] = [
             column("Firewall", 160, false),
             column("Placa", 140, false),
             column("Assumida pela placa", 130, false),
+            column("Sentido", 100, false),
+            column("Caminho", 320, false),
+            column("Nome da empresa", 170, false),
+            column("Usuário", 170, false),
+            column("Linha de comando", 320, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 190, false),
+            column("Último tráfego há", 120, true),
         ],
         kind: Kind::Live(crate::connections::section, 2),
     },
@@ -357,6 +388,9 @@ pub const SECTIONS: [Section; 23] = [
             column("Identificador do aplicativo", 240, false),
             column("Estilo", 180, false),
             column("Detalhes", 360, false),
+            column("Área de trabalho virtual", 150, false),
+            column("Escala da janela", 100, true),
+            column("O que o estilo diz", 360, false),
         ],
         kind: Kind::Live(crate::windowlist::windows, 2),
     },
@@ -385,6 +419,8 @@ pub const SECTIONS: [Section; 23] = [
             column("Detalhes", 360, false),
             column("Assinatura", 110, false),
             column("Signatário", 190, false),
+            column("Em execução agora", 120, false),
+            column("Impacto na partida", 110, false),
         ],
         kind: Kind::Slow(crate::autoruns::section),
     },
@@ -411,6 +447,8 @@ pub const SECTIONS: [Section; 23] = [
             column("Detalhes", 360, false),
             column("Assinatura", 110, false),
             column("Signatário", 190, false),
+            column("Usado pela última vez", 130, false),
+            column("Vezes em que foi aberto", 110, true),
         ],
         kind: Kind::Slow(crate::programs::section),
     },
@@ -471,6 +509,9 @@ pub const SECTIONS: [Section; 23] = [
             column("Tamanho (K)", 90, true),
             column("Posição (K)", 90, true),
             column("Identificador", 90, false),
+            column("Situação", 210, false),
+            column("Arquivo modificado em", 140, false),
+            column("Na outra ponta", 180, false),
         ],
         kind: Kind::Slow(crate::extras::open_files),
     },
@@ -492,6 +533,7 @@ pub const SECTIONS: [Section; 23] = [
             column("Conteúdo", 140, false),
             column("Itens", 360, false),
             column("Caminho", 420, false),
+            column("Tamanho da imagem", 120, true),
         ],
         kind: Kind::Live(crate::extras::images, 2),
     },
@@ -547,21 +589,22 @@ pub struct Layout {
     pub hidden: &'static [usize],
 }
 
-pub const LAYOUTS: [Layout; 10] = [
+pub const LAYOUTS: [Layout; 11] = [
     // Tarefas: a imagem e o PID logo depois do estado.
-    Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1)], hidden: &[6, 7, 10, 15, 16, 17, 18, 19] },
-    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34] },
-    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6)], hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29] },
+    Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1), (21, 11), (22, 21), (23, 19)], hidden: &[6, 7, 10, 15, 16, 17, 18, 19, 23] },
+    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7), (35, 4), (36, 35), (37, 36), (38, 37)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34] },
+    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6), (30, 6), (31, 30), (32, 27), (33, 32), (34, 30)], hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29, 36] },
     // Conexões: o serviço junto do programa, e o nome do destino junto do endereço dele.
-    Layout { section: 6, beside: &[(8, 1), (17, 5), (18, 6), (9, 7), (10, 7)], hidden: &[9, 21] },
-    Layout { section: 7, beside: &[(5, 2)], hidden: &[12, 14, 15, 16] },
+    Layout { section: 6, beside: &[(8, 1), (17, 5), (18, 6), (9, 7), (10, 7), (22, 2), (24, 0), (29, 14)], hidden: &[9, 21, 23, 26, 27, 28] },
+    Layout { section: 7, beside: &[(5, 2), (18, 8), (19, 18), (20, 16)], hidden: &[12, 14, 15, 16, 20] },
     // Primeiro o que responde "roda? quando? deu certo?"; os caminhos longos ficam depois.
-    Layout { section: 8, beside: &[(6, 1), (7, 6), (8, 7), (9, 8), (10, 9), (11, 10), (20, 3)], hidden: &crate::autoruns::TUCKED },
-    Layout { section: 9, beside: &[(4, 2), (5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (18, 1)], hidden: &crate::programs::TUCKED },
+    Layout { section: 8, beside: &[(6, 1), (7, 6), (8, 7), (9, 8), (10, 9), (11, 10), (20, 3), (22, 6), (23, 22)], hidden: &crate::autoruns::TUCKED },
+    Layout { section: 9, beside: &[(4, 2), (5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (18, 1), (20, 4), (21, 20)], hidden: &crate::programs::TUCKED },
     Layout { section: 10, beside: &[(27, 2)], hidden: &[16, 17, 26] },
     // Módulos: a versão e a descrição logo depois do produto; conferir a assinatura de tudo é demorado.
-    Layout { section: 3, beside: &[(5, 1), (6, 5), (7, 3)], hidden: &[8, 10, 11, 12, 13, 14] },
-    Layout { section: 14, beside: &[], hidden: &[6, 7] },
+    Layout { section: 3, beside: &[(5, 1), (6, 5), (7, 3)], hidden: &[8, 10, 11, 12, 13, 14, 16, 17] },
+    Layout { section: 14, beside: &[(8, 3)], hidden: &[6, 7, 9] },
+    Layout { section: 17, beside: &[(5, 3)], hidden: &[] },
 ];
 
 /// Uma seção que diz quem assinou o arquivo de cada linha: a coluna do resultado, a de quem
@@ -577,10 +620,11 @@ fn own_file(row: &Row) -> &str {
     &row.icon
 }
 
-pub const SIGNED: [Signed; 5] = [
+pub const SIGNED: [Signed; 6] = [
     Signed { section: 3, verdict: 13, signer: 14, file: own_file },
     Signed { section: 4, verdict: 33, signer: 34, file: own_file },
     Signed { section: 5, verdict: 28, signer: 29, file: own_file },
+    Signed { section: 6, verdict: crate::connections::CELL_VERDICT, signer: crate::connections::CELL_SIGNER, file: own_file },
     Signed { section: 8, verdict: 20, signer: 21, file: own_file },
     Signed { section: 9, verdict: 18, signer: 19, file: crate::programs::signed },
 ];
@@ -649,11 +693,18 @@ pub fn divide(section: usize, row: &Row) -> Vec<Step> {
         8 => autorun_steps(row),
         // Desinstaladores: a empresa.
         9 => named(cell(1)),
-        // Histórico: o dia, do mais novo para o mais antigo.
+        // Histórico: o dia, do mais novo para o mais antigo, e nele cada assunto.
         12 => {
             let day = cell(0).split(' ').next().unwrap_or("");
             let number = day.split('/').rev().fold(0usize, |all, part| all * 100 + part.parse::<usize>().unwrap_or(0));
-            if day.is_empty() { Vec::new() } else { vec![Step::several(LOOSE - 1 - number, day)] }
+            // O que foi usado antes de o monitor abrir fica junto, depois dos dias.
+            let mut steps = if crate::used::is_row(row) { vec![Step::several(LOOSE - 1, crate::used::NODE)] } else { Vec::new() };
+            if !day.is_empty() {
+                let subject = if steps.is_empty() { crate::journal::subject(cell(1)) } else { None };
+                steps.push(Step::several(LOOSE - 1 - number, day));
+                steps.extend(subject.map(|(place, name)| Step::several(place, name)));
+            }
+            steps
         }
         // Informações adicionais: as unidades pelo tipo, as fontes pela família.
         INFORMATION => crate::information::steps(row),
@@ -824,6 +875,10 @@ fn modules(pids: Vec<u32>) -> Data {
                 if file.size == 0 { String::new() } else { header.guards() },
                 String::new(),
                 String::new(),
+                if file.size == 0 { String::new() } else { crate::facts::yes_no(header.net).to_string() },
+                info.original,
+                info.copyright,
+                crate::origin::of(&icon).text(),
             ];
             Row { key, cells, icon, group: 0 }
         })
@@ -855,6 +910,12 @@ impl Key {
         let (root, path) = if root == HKEY_CURRENT_USER { crate::person::hive(path) } else { (root, path.to_string()) };
         let path = wide(&path);
         unsafe { RegOpenKeyExW(root, PCWSTR(path.as_ptr()), None, KEY_READ | view, &mut key).is_ok().then_some(Self(key)) }
+    }
+
+    /// Uma chave dentro desta.
+    pub(crate) fn below(&self, name: &str) -> Option<Self> {
+        let (mut key, name) = (HKEY::default(), wide(name));
+        unsafe { RegOpenKeyExW(self.0, PCWSTR(name.as_ptr()), None, KEY_READ | windows::Win32::System::Registry::KEY_WOW64_64KEY, &mut key).is_ok().then_some(Self(key)) }
     }
 
     pub(crate) fn subkeys(&self) -> Vec<String> {

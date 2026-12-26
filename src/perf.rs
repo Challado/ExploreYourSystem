@@ -543,8 +543,8 @@ fn device_series(m: &Metrics) -> Vec<DeviceSeries> {
     for disk in &m.disks.disks {
         add("disk", &disk.path, format!("Disco {}", disk.label()));
     }
-    for adapter in &m.gpus.adapters {
-        add("gpu", &adapter.key(), format!("GPU {}", adapter.name));
+    for adapter in m.gpus.all() {
+        add("gpu", &adapter.key(), format!("{} {}", if adapter.npu { "NPU" } else { "GPU" }, adapter.name));
     }
     for adapter in m.net.adapters.iter().filter(|a| a.connected) {
         add("net", &adapter.name, format!("Rede {}", adapter.name));
@@ -1758,7 +1758,7 @@ impl Painter<'_> {
         // As faixas de gráficos dividem a altura que sobrar na janela; quando não cabem,
         // ficam no tamanho de sempre e a página rola.
         let custom_rows = layout.graphs.len().div_ceil(2);
-        let gpu_rows = if on(S_GPU) { m.gpus.adapters.len().min(MAX_GPU_ROWS) } else { 0 };
+        let gpu_rows = if on(S_GPU) { m.gpus.all().count().min(MAX_GPU_ROWS) } else { 0 };
         // Sem nenhum sensor informado, a faixa não ocupa lugar.
         let show_sensors = on(S_SENSORS) && !(m.sensors.temperatures.is_empty() && m.sensors.powers.is_empty());
         let show_disks = on(S_DISKS) && !m.disks.tracks.is_empty();
@@ -2033,7 +2033,7 @@ impl Painter<'_> {
         }
 
         // --- Placas de vídeo: uma faixa por placa ----------------------------
-        for adapter in m.gpus.adapters.iter().take(gpu_rows) {
+        for adapter in m.gpus.all().take(gpu_rows) {
             self.gpu_band(m, adapter, left, right, y, band_height)?;
             y += TITLE + band_height + 14.0;
         }
@@ -2252,12 +2252,13 @@ impl Painter<'_> {
         let other = usable * shares[1];
 
         // --- Uso: o total preenchido e um traço por tipo de motor ---
-        self.text(&format!("GPU — {}", adapter.name), &gfx.title, left, y, usage_end, y + TITLE, TEXT);
+        let (kind, usage, memory) = if adapter.npu { ("NPU", "Uso da NPU", "Memória da NPU") } else { ("GPU", "Uso de GPU", "Memória da GPU") };
+        self.text(&format!("{kind} — {}", adapter.name), &gfx.title, left, y, usage_end, y + TITLE, TEXT);
         let g = Rect { left, top: y + TITLE, right: usage_end - AXIS, bottom: y + TITLE + height };
         let peak = adapter.engines.iter().map(|e| self.peak(&e.hist)).fold(self.peak(&adapter.usage_hist), f32::max);
         let scale = percent_scale(peak);
         self.time_grid(g, false);
-        self.curve(&adapter.usage_hist, scale, g, BLUE, true, "Uso de GPU", Unit::Percent)?;
+        self.curve(&adapter.usage_hist, scale, g, BLUE, true, usage, Unit::Percent)?;
         let mut entries = vec![(BLUE, format!("Total: {:.0} %", adapter.usage))];
         // Um traço por tipo só quando há mais de um (senão repetiria o total).
         if adapter.engines.len() > 1 {
@@ -2286,7 +2287,7 @@ impl Painter<'_> {
         // --- Memória: dedicada e compartilhada, em % dos limites ---
         let x = usage_end + GAP;
         let end = x + other;
-        self.text("Memória da GPU", &gfx.title, x, y, end, y + TITLE, TEXT);
+        self.text(memory, &gfx.title, x, y, end, y + TITLE, TEXT);
         let g = Rect { left: x, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + height };
         self.time_grid(g, false);
         self.curve(&adapter.dedicated_hist, 100.0, g, BLUE, !adapter.integrated, "Memória dedicada", Unit::Percent)?;

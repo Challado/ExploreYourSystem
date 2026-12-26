@@ -670,6 +670,28 @@ pub fn offered() -> Vec<Line> {
     given
 }
 
+/// Um dos caminhos que o SMB 3 achou até um servidor: ele pode usar vários ao mesmo tempo.
+fn channel(object: &Object) -> Line {
+    let field = |name: &str| get(object, name);
+    let state = match (field("Failed"), field("Selected")) {
+        ("Sim", _) => "Falhou",
+        (_, "Sim") => "Em uso",
+        _ => "De reserva",
+    };
+    let mut about = vec![field("ClientInterfaceFriendlyName").to_string()];
+    if !field("ClientIpAddress").is_empty() && !field("ServerIpAddress").is_empty() {
+        about.push(format!("de {} para {}", field("ClientIpAddress"), field("ServerIpAddress")));
+    }
+    if !field("CurrentChannels").is_empty() && !field("MaxChannels").is_empty() {
+        about.push(format!("{} de {} conexões", field("CurrentChannels"), field("MaxChannels")));
+    }
+    if !matches!(field("FailureCount"), "" | "0") {
+        about.push(format!("falhas: {}", field("FailureCount")));
+    }
+    about.retain(|part| !part.is_empty());
+    line(format!(r"\\{}", field("ServerName")), state, about.join(" · "))
+}
+
 pub fn shares() -> Vec<Entry> {
     let (given, mut people, mut files) = (offered(), Vec::new(), Vec::new());
     unsafe {
@@ -701,11 +723,13 @@ pub fn shares() -> Vec<Entry> {
             line(format!(r"\\{}\{}", get(object, "ServerName"), get(object, "ShareName")), if dialect.is_empty() { "SMB".to_string() } else { format!("SMB {dialect}") }, detail.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · "))
         })
         .collect();
+    let paths = wmi::query(r"root\Microsoft\Windows\SMB", "SELECT * FROM MSFT_SmbMultichannelConnection", 128).unwrap_or_default();
     let mut out = facts(SHARES, "O que este computador oferece", given);
     out.extend(facts(SHARES, "Quem está ligado aqui", people));
     out.extend(facts(SHARES, "Arquivos abertos daqui", files));
     out.extend(facts(SHARES, "Unidades de rede", drives));
     out.extend(facts(SHARES, "Servidores em uso", servers));
+    out.extend(facts(SHARES, "Caminhos até os servidores (SMB Multichannel)", paths.iter().map(channel).collect()));
     out
 }
 
@@ -924,6 +948,14 @@ pub fn faults() -> Vec<Entry> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn os_caminhos_do_smb() {
+        let object = |pairs: &[(&str, &str)]| pairs.iter().map(|(name, value)| (name.to_string(), value.to_string())).collect::<Object>();
+        let path = channel(&object(&[("ServerName", "nas"), ("ClientInterfaceFriendlyName", "Ethernet"), ("ClientIpAddress", "10.0.0.2"), ("ServerIpAddress", "10.0.0.9"), ("Selected", "Sim"), ("Failed", "Não"), ("CurrentChannels", "4"), ("MaxChannels", "4"), ("FailureCount", "0")]));
+        assert_eq!((path.item.as_str(), path.value.as_str(), path.detail.as_str()), (r"\\nas", "Em uso", "Ethernet · de 10.0.0.2 para 10.0.0.9 · 4 de 4 conexões"));
+        assert_eq!(channel(&object(&[("ServerName", "nas"), ("Failed", "Sim"), ("FailureCount", "2")])), line(r"\\nas", "Falhou", "falhas: 2"));
+    }
 
     #[test]
     fn o_arquivo_hosts() {

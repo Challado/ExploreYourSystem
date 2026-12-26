@@ -11,6 +11,8 @@ use crate::sys::{self, windows};
 use crate::text::*;
 use crate::win::*;
 
+mod past;
+
 /// `WTS_CONNECTSTATE_CLASS`, do 0 ao 9.
 const STATES: [&str; 10] = ["Ativo", "Conectado", "Conectando", "Controlando outra sessão", "Desconectado", "Ocioso", "Esperando conexão", "Reiniciando", "Parado", "Iniciando"];
 
@@ -27,7 +29,8 @@ impl List {
         let mut cells = cells;
         cells.resize(PAGES[USERS].columns.len() - 1, Cell::default());
         cells.push(t(details.into_iter().filter(|text| !text.is_empty()).collect::<Vec<_>>().join(" · ")));
-        self.0.push(Row { key: format!("{}|{}|{}", self.1, cells[0].text, cells[1].text), parent: Some(self.1.clone()), cells, target, ..Row::default() });
+        // No histórico, a mesma conta aparece muitas vezes: a hora as separa.
+        self.0.push(Row { key: format!("{}|{}|{}|{}", self.1, cells[0].text, cells[1].text, cells[6].number.unwrap_or(0)), parent: Some(self.1.clone()), cells, target, ..Row::default() });
     }
 }
 
@@ -40,6 +43,10 @@ pub fn rows() -> Vec<Row> {
     }
     profiles(&mut list);
     rules(&mut list);
+    if windows().nt {
+        past::rights(&mut list);
+        past::history(&mut list);
+    }
     // Um título sem nada embaixo não diz nada.
     let used: Vec<String> = list.0.iter().filter_map(|row| row.parent.clone()).collect();
     list.0.retain(|row| row.parent.is_some() || used.contains(&row.key));
@@ -72,7 +79,7 @@ fn logons() -> Vec<(u32, String, u64)> {
 }
 
 /// Há quanto tempo ninguém mexe no teclado nem no mouse, em segundos; do 2000 em diante.
-fn idle() -> Option<u64> {
+pub fn idle() -> Option<u64> {
     let mut last = [8u32, 0];
     (unsafe { GetLastInputInfo(last.as_mut_ptr()) } != 0).then(|| (unsafe { GetTickCount() }.wrapping_sub(last[1]) / 1000) as u64)
 }
@@ -171,11 +178,26 @@ fn network_list<const N: usize>(ask: impl FnOnce(*mut usize, *mut u32, *mut u32)
 
 fn accounts(list: &mut List) {
     list.group("Contas deste computador");
+    // O nome com o valor zero: alguém a tirou da tela de entrada.
+    let hidden = Key::open(HKLM, "Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\SpecialAccounts\\UserList");
     network_list(|to, read, total| unsafe { NetUserEnum(0, 3, 2, to, 256 << 10, read, total, 0) }, |user: &[u32; 29]| {
         let text = |at: usize| unsafe { from_wide(user[at] as *const u16) };
         let (state, details) = account(user);
         let mut known = alloc::vec![text(9), text(5)];
         known.extend(details);
+        if hidden.as_ref().is_some_and(|key| key.number(&text(0)) == Some(0)) {
+            known.push(tr("não aparece na tela de entrada"));
+        }
+        // Uma hora por bit, se são as 168 da semana.
+        if user[17] == 168 && user[18] != 0 {
+            known.push(past::hours(unsafe { core::slice::from_raw_parts(user[18] as *const u8, 21) }));
+        }
+        for (at, note) in [(12, "só entra nestes computadores: {0}"), (7, "roda o script {0} ao entrar"), (4, "a pasta pessoal dela é {0}"), (26, "o perfil dela vem de {0}")] {
+            let text = text(at);
+            if !text.trim().is_empty() {
+                known.push(fill(note, &[text.trim()]));
+            }
+        }
         list.add(alloc::vec![t(text(0)), valued(user[24].to_string(), user[24]), t(tr(state)), t(""), t(""), t(""), when(Some(user[13]).filter(|at| *at != 0).map(since_1970))], known, Target::Nothing);
     });
 }
@@ -291,6 +313,12 @@ fn rules(list: &mut List) {
         rule("Tamanho mínimo da senha", if password[0] == 0 { tr("nenhum: a senha pode ficar em branco") } else { password[0].to_string() });
         rule("A senha vence em", span(password[1]));
         rule("Senhas antigas que não se repetem", password[4].to_string());
+        // Vale se o que as duas respostas têm em comum é igual.
+        if let Some((.., flags)) = past::password_flags().filter(|(length, old, _)| (*length, *old) == (password[0], password[4])) {
+            let yes_no = |on: bool| tr(if on { "Sim" } else { "Não" });
+            rule("Exige senha complexa", yes_no(flags & 1 != 0));
+            rule("Guarda as senhas de um jeito que dá para reverter", yes_no(flags & 0x10 != 0));
+        }
     }
     if ask(3, &mut lockout) {
         let text = if lockout[2] == 0 { tr("nunca") } else { fill("depois de {0} senhas erradas em {1}, por {2}", &[&lockout[2].to_string(), &span(lockout[1]), &span(lockout[0])]) };

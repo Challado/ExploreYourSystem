@@ -120,6 +120,11 @@ fn query(object: HANDLE, class: u32) -> Option<String> {
     None
 }
 
+/// O nome de um objeto já copiado para cá; vazio não é nome.
+pub fn name_of(object: HANDLE) -> Option<String> {
+    query(object, 1)
+}
+
 /// Copia para cá um identificador de outro processo.
 fn copy(process: HANDLE, handle: usize, access: Option<u32>) -> Option<Owned> {
     let mut ours = HANDLE::default();
@@ -274,6 +279,10 @@ pub struct Job {
     pub name: String,
     pub active: u32,
     pub total: u32,
+    /// O que os processos dele já gastaram, com os que terminaram: no usuário e no kernel (100 ns).
+    pub time: [u64; 2],
+    /// O máximo de memória que o conjunto já teve ao mesmo tempo, e o de um processo só.
+    pub peaks: [u64; 2],
     /// Os limites ligados: o que limita e a quanto.
     pub limits: Vec<(&'static str, String)>,
 }
@@ -286,6 +295,31 @@ fn ask<T: Default>(job: HANDLE, class: JOBOBJECTINFOCLASS) -> Option<T> {
 
 fn megabytes(bytes: usize) -> String {
     format!("{} K", crate::perf::thousands(bytes as u64 / 1024))
+}
+
+/// A classe pelo nome que ela tem no resto do programa.
+fn priority_class(class: u32) -> String {
+    crate::window::PRIORITIES.iter().find(|(_, known, _)| *known == class).map_or_else(|| format!("0x{class:X}"), |(name, ..)| name.to_string())
+}
+
+/// O que os programas do conjunto ficam proibidos de fazer (JOB_OBJECT_UILIMIT_*, winnt.h).
+fn restrictions(bits: u32) -> String {
+    const KNOWN: [(u32, &str); 8] = [
+        (0x1, "não usa janelas de outros programas"),
+        (0x2, "não lê a área de transferência"),
+        (0x4, "não escreve na área de transferência"),
+        (0x8, "não muda os parâmetros do sistema"),
+        (0x10, "não muda a resolução da tela"),
+        (0x20, "tem uma tabela própria de nomes globais"),
+        (0x40, "não cria nem troca de área de trabalho"),
+        (0x80, "não encerra a sessão nem desliga o computador"),
+    ];
+    let mut out: Vec<String> = KNOWN.iter().filter(|(bit, _)| bits & bit != 0).map(|(_, text)| text.to_string()).collect();
+    let rest = bits & !KNOWN.iter().fold(0, |all, (bit, _)| all | bit);
+    if rest != 0 {
+        out.push(format!("0x{rest:X}"));
+    }
+    out.join("; ")
 }
 
 /// Os limites ligados (JOB_OBJECT_LIMIT_*, winnt.h).
@@ -302,7 +336,7 @@ fn limits(info: &JOBOBJECT_EXTENDED_LIMIT_INFORMATION) -> Vec<(&'static str, Str
         (0x4, "Tempo de CPU do conjunto", seconds(basic.PerJobUserTimeLimit)),
         (0x8, "Processos ao mesmo tempo", basic.ActiveProcessLimit.to_string()),
         (0x10, "Processadores", crate::actions::cpu_list(basic.Affinity as u64)),
-        (0x20, "Classe de prioridade", format!("0x{:X}", basic.PriorityClass)),
+        (0x20, "Classe de prioridade", priority_class(basic.PriorityClass)),
         (0x80, "Classe de agendamento", basic.SchedulingClass.to_string()),
         (0x400, "Encerra sem avisar o que falhar", yes()),
         (0x800, "Um processo novo pode sair do conjunto", yes()),
@@ -351,9 +385,11 @@ pub fn jobs_of(pid: u32) -> Vec<Job> {
         let mut found = Job { name: query(job.0, 1).unwrap_or_default(), ..Default::default() };
         if let Some(count) = ask::<JOBOBJECT_BASIC_ACCOUNTING_INFORMATION>(job.0, JobObjectBasicAccountingInformation) {
             (found.active, found.total) = (count.ActiveProcesses, count.TotalProcesses);
+            found.time = [count.TotalUserTime, count.TotalKernelTime].map(|time| time.max(0) as u64);
         }
         if let Some(info) = ask::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>(job.0, JobObjectExtendedLimitInformation) {
             found.limits = limits(&info);
+            found.peaks = [info.PeakJobMemoryUsed as u64, info.PeakProcessMemoryUsed as u64];
         }
         // Do Windows 8 em diante.
         if let Some([flags, value]) = ask::<[u32; 2]>(job.0, JobObjectCpuRateControlInformation) {
@@ -362,7 +398,7 @@ pub fn jobs_of(pid: u32) -> Vec<Job> {
         if let Some(screen) = ask::<JOBOBJECT_BASIC_UI_RESTRICTIONS>(job.0, JobObjectBasicUIRestrictions)
             && screen.UIRestrictionsClass.0 != 0
         {
-            found.limits.push(("Restrições de janela", format!("0x{:X}", screen.UIRestrictionsClass.0)));
+            found.limits.push(("Restrições de janela", restrictions(screen.UIRestrictionsClass.0)));
         }
         jobs.push(found);
     }
@@ -395,6 +431,10 @@ mod tests {
         let found = limits(&info);
         assert_eq!(found.len(), 3);
         assert_eq!(found[0], ("Memória do conjunto", "65.536 K".to_string()));
+        // As classes e as proibições em palavras, e em número só o que não se conhece.
+        assert_eq!((priority_class(0x4000), priority_class(0x20), priority_class(7)), ("Abaixo do normal".into(), "Normal".into(), "0x7".into()));
+        assert_eq!(restrictions(0x81), "não usa janelas de outros programas; não encerra a sessão nem desliga o computador");
+        assert_eq!(restrictions(0x1000), "0x1000");
         assert_eq!(processor(0, 5), None);
         assert_eq!(processor(5, 5000).unwrap().1, "50 %");
         assert_eq!(processor(17, 1000 | 2550 << 16).unwrap().1, "10 % – 25,5 %");

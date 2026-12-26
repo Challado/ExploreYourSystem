@@ -109,7 +109,9 @@ pub mod process {
     pub const NET: usize = 8;
     pub const WINDOW: usize = 9;
     pub const SIGNATURE: usize = 10;
-    pub const COUNT: usize = 11;
+    pub const SOUND: usize = 11;
+    pub const DEVICES: usize = 12;
+    pub const COUNT: usize = 13;
 }
 
 fn flag(row: &Row, cell: usize) -> bool {
@@ -121,6 +123,8 @@ const PROCESS_FACETS: &[Facet] = &[
     facet("Mostrar:", Source::Toggle("Usando a CPU", |row| flag(row, process::CPU))),
     facet("Mostrar:", Source::Toggle("Usando a GPU", |row| flag(row, process::GPU))),
     facet("Mostrar:", Source::Toggle("Usando a rede", |row| flag(row, process::NET))),
+    facet("Mostrar:", Source::Toggle("Tocando som", |row| flag(row, process::SOUND))),
+    facet("Mostrar:", Source::Toggle("Usando câmera, microfone ou localização", |row| flag(row, process::DEVICES))),
     facet("Tipo:", Source::Column(process::KIND)),
     facet("Usuário:", Source::Column(process::USER)),
     facet("Empresa:", Source::Column(process::COMPANY)),
@@ -142,6 +146,8 @@ const SERVICE_FACETS: &[Facet] = &[
     facet("", Source::Toggle("Parados com erro", crate::services::stopped_with_error)),
     facet("", Source::Toggle("Com falhas registradas", |row| filled(row, crate::services::CELL_FAULTS))),
     facet("", Source::Toggle("Arquivo ausente", |row| says(row, crate::services::CELL_NOTES, crate::services::MISSING))),
+    facet("", Source::Toggle("Caminho sem aspas", |row| says(row, crate::services::CELL_NOTES, crate::services::UNQUOTED))),
+    facet("", Source::Toggle("Marcados para exclusão", |row| says(row, crate::services::CELL_NOTES, crate::services::LEAVING))),
 ];
 
 fn filled(row: &Row, cell: usize) -> bool {
@@ -163,6 +169,9 @@ const DRIVER_FACETS: &[Facet] = &[
     facet("Assunto:", Source::Key(crate::devices::subject)),
     facet("Assinatura:", Source::Column(28)),
     facet("Problemas:", Source::Toggle("Arquivo ausente", |row| says(row, crate::devices::CELL_NOTES, crate::services::MISSING))),
+    facet("", Source::Toggle("Falta reiniciar", |row| says(row, crate::devices::CELL_NOTES, crate::devices::RESTART))),
+    facet("", Source::Toggle("Marcados para exclusão", |row| says(row, crate::devices::CELL_NOTES, crate::services::LEAVING))),
+    facet("Energia:", Source::Column(crate::devices::CELL_POWER)),
 ];
 
 /// As facetas de uma seção (pelo número dela em `sections::SECTIONS`).
@@ -173,7 +182,7 @@ pub fn facets(section: usize) -> &'static [Facet] {
         // Tarefas
         2 => const { &[facet("Estado:", Source::Column(1)), facet("Situação:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::SITUATION))] },
         // Módulos
-        3 => const { &[facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(2)))), facet("Empresa:", Source::Column(2)), facet("Assinatura:", Source::Column(13))] },
+        3 => const { &[facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(2)))), facet("Empresa:", Source::Column(2)), facet("Assinatura:", Source::Column(13)), facet("Código .NET:", Source::Column(15))] },
         // Serviços e drivers
         4 => SERVICE_FACETS,
         5 => DRIVER_FACETS,
@@ -182,9 +191,13 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("Mostrar:", Source::Toggle("Só com outra máquina", remote)),
             facet("Protocolo:", Source::Key(protocol)),
             facet("Versão:", Source::Key(ip_version)),
+            facet("Sentido:", Source::Column(crate::connections::CELL_WAY)),
             facet("Estado:", Source::Column(7)),
             facet("Firewall:", Source::Column(crate::connections::CELL_FIREWALL)),
             facet("Serviço:", Source::Column(crate::connections::CELL_SERVICE)),
+            facet("Usuário:", Source::Column(crate::connections::CELL_USER)),
+            facet("Empresa:", Source::Column(crate::connections::CELL_COMPANY)),
+            facet("Assinatura:", Source::Column(crate::connections::CELL_VERDICT)),
             facet("Processo:", Source::Column(0)),
         ] },
         // Janelas
@@ -201,17 +214,22 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::autoruns::CELL_COMPANY)))),
             facet("", Source::Toggle("Só com o arquivo faltando", crate::autoruns::lost)),
             facet("", Source::Toggle("Só as que falharam", crate::autoruns::failed)),
+            facet("", Source::Toggle("Em execução agora", crate::autoruns::is_running)),
             facet("Ativo:", Source::Column(crate::autoruns::CELL_ACTIVE)),
             facet("Estado:", Source::Column(crate::autoruns::CELL_STATE)),
             facet("Onde:", Source::Group(autorun_place)),
             facet("Conta:", Source::Column(crate::autoruns::CELL_ACCOUNT)),
             facet("Empresa:", Source::Column(crate::autoruns::CELL_COMPANY)),
             facet("Assinatura:", Source::Column(20)),
+            facet("Impacto na partida:", Source::Column(crate::autoruns::CELL_IMPACT)),
         ] },
         // Desinstaladores
         9 => const { &[
             facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(1)))),
             facet("", Source::Toggle("Dos últimos 30 dias", crate::programs::recent)),
+            facet("", Source::Toggle("Sem uso há mais de 90 dias", crate::programs::unused)),
+            facet("", Source::Toggle("Sem como desinstalar", crate::programs::stuck)),
+            facet("", Source::Toggle("Dados a cada conta nova", crate::programs::provisioned)),
             facet("", Source::Include("Com os ocultos pelo Windows", crate::programs::internal)),
             facet("Tipo:", Source::Column(crate::programs::CELL_KIND)),
             facet("Para quem:", Source::Column(crate::programs::CELL_OWNER)),
@@ -226,7 +244,7 @@ pub fn facets(section: usize) -> &'static [Facet] {
         // Informações adicionais e Segurança
         13 | 15 => const { &[facet("Mostrar:", Source::Toggle("Só o que pede atenção", crate::facts::alerts)), facet("Assunto:", Source::Group(subject))] },
         // Arquivos abertos
-        14 => const { &[facet("Mostrar:", Source::Include("Com os outros objetos", |row| crate::extras::object_kind(row).is_some())), facet("Tipo:", Source::Column(2)), facet("Processo:", Source::Column(0))] },
+        14 => const { &[facet("Mostrar:", Source::Include("Com os outros objetos", |row| crate::extras::object_kind(row).is_some())), facet("Tipo:", Source::Column(2)), facet("Processo:", Source::Column(0)), facet("", Source::Toggle("Só os apagados", crate::extras::deleted))] },
         COMPARISON => const { &[facet("Mudança:", Source::Column(0)), facet("Tipo:", Source::Column(1))] },
         GPU => const { &[facet("Placa:", Source::Group(before_dash)), facet("Assunto:", Source::Group(after_dash))] },
         DISKS => const { &[facet("Disco:", Source::Group(crate::disks::disk_of)), facet("Assunto:", Source::Group(crate::disks::subject_of))] },
@@ -376,11 +394,12 @@ fn store_key(section: usize, facet: usize) -> String {
     let facet = match (section, facet) {
         (4, 0) => 3,
         (4, 1..=3) => facet - 1,
-        (5, _) => [3, 7, 0, 1, 2, 4, 5, 6, 8][facet],
+        (5, _) => [3, 7, 0, 1, 2, 4, 5, 6, 8, 9, 10, 11][facet],
         (7, _) => [0, 2, 3, 4, 1, 5][facet],
-        (8, _) => [0, 4, 5, 1, 6, 2, 7, 3, 8][facet],
-        (9, _) => [0, 3, 2, 4, 5, 6, 1, 7][facet],
-        (14, _) => [2, 0, 1][facet],
+        (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
+        (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],
+        (14, _) => [2, 0, 1, 3][facet],
+        (crate::sections::PROCESSES, _) => [0, 1, 2, 3, 11, 12, 4, 5, 6, 7, 8, 9, 10][facet],
         _ => facet,
     };
     format!("filters.{section}.{facet}")
@@ -513,8 +532,8 @@ mod tests {
         assert!((0..keys.len()).all(|i| !keys[i + 1..].contains(&keys[i])));
         assert_eq!(store_key(6, 2), "filters.6.2");
         // "Onde" e "Empresa" continuam com o número de antes das novas.
-        assert_eq!((store_key(8, 5), store_key(8, 7), store_key(9, 6)), ("filters.8.2".to_string(), "filters.8.3".to_string(), "filters.9.1".to_string()));
-        for section in [5, 7, 8, 9, 14] {
+        assert_eq!((store_key(8, 6), store_key(8, 8), store_key(9, 9)), ("filters.8.2".to_string(), "filters.8.3".to_string(), "filters.9.1".to_string()));
+        for section in [crate::sections::PROCESSES, 5, 7, 8, 9, 14] {
             let mut keys: Vec<String> = (0..facets(section).len()).map(|facet| store_key(section, facet)).collect();
             keys.sort_unstable();
             keys.dedup();

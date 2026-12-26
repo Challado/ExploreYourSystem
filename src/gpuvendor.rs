@@ -270,6 +270,8 @@ impl Vendors {
     }
 }
 
+pub use nv::screen as nvidia_screen;
+
 // --- Carregar as bibliotecas ---------------------------------------------------------
 
 /// Uma função exportada, como ponteiro do tipo `T` (um `extern fn`).
@@ -330,6 +332,9 @@ mod nv {
 
     /// O número de cada função, como no cabeçalho `nvapi_interface.h` do SDK.
     const INITIALIZE: u32 = 0x0150_E828;
+    const DISPLAY_BY_NAME: u32 = 0xAE45_7190;
+    const DISPLAY_PORT: u32 = 0xC64F_F367;
+    const VARIABLE_RATE: u32 = 0xDF8F_DA57;
     const ENUM_PHYSICAL_GPUS: u32 = 0xE5AC_921F;
     const GET_FULL_NAME: u32 = 0xCEEE_8E9F;
     const GET_BUS_ID: u32 = 0x1BE0_B8E5;
@@ -420,6 +425,88 @@ mod nv {
             _ => return None,
         };
         Some(fact(false, "Proteção de conteúdo na saída (HDCP)", value, detail))
+    }
+
+    /// `NV_DISPLAY_PORT_INFO`: a versão do monitor, o máximo dele, o que está em uso, as cores e os
+    /// sinais (o bit 0 diz se é DisplayPort).
+    #[repr(C)]
+    pub(super) struct DisplayPort {
+        version: u32,
+        revision: u32,
+        most_rate: u32,
+        most_lanes: u32,
+        rate: u32,
+        lanes: u32,
+        colors: [u32; 4],
+        flags: u32,
+    }
+
+    /// `NV_GET_VRR_INFO`: um sinal por bit, e o espaço reservado.
+    #[repr(C)]
+    pub(super) struct Variable {
+        version: u32,
+        flags: u32,
+        reserved: [u32; 4],
+    }
+
+    /// A conexão DisplayPort em uso. As velocidades são as da norma, em 270 Mb/s por unidade; um
+    /// número fora delas não é mostrado.
+    pub(super) fn port_line(most: (u32, u32), now: (u32, u32), flags: u32) -> Option<(&'static str, String, String)> {
+        let speed = |rate: u32| match rate {
+            0x06 => Some("1,62"),
+            0x0A => Some("2,7"),
+            0x14 => Some("5,4"),
+            0x1E => Some("8,1"),
+            _ => None,
+        };
+        let lanes = |count: u32| matches!(count, 1 | 2 | 4).then_some(count);
+        let text = |(rate, count): (u32, u32)| Some(format!("{} × {} Gb/s", lanes(count)?, speed(rate)?));
+        let value = text(now).filter(|_| flags & 1 != 0)?;
+        Some(("Enlace DisplayPort em uso", value, text(most).map_or(String::new(), |most| format!("pistas × velocidade de cada uma; o máximo entre a placa e o monitor é {most}"))))
+    }
+
+    /// A taxa variável: 1 ligada, 2 possível, 0x10 a tela está nela agora.
+    pub(super) fn variable_line(flags: u32) -> (&'static str, String, String) {
+        let (on, about) = match flags {
+            f if f & 0x10 != 0 => ("Sim", "a tela acompanha os quadros"),
+            f if f & 1 != 0 => ("Não", "ligada para este monitor, à espera de um jogo ou programa que a use"),
+            f if f & 2 != 0 => ("Não", "o monitor a aceita, mas ela não está ligada"),
+            _ => ("Não", ""),
+        };
+        ("Taxa variável em uso agora", on.to_string(), about.to_string())
+    }
+
+    /// O que a biblioteca da NVIDIA diz de um monitor, pelo nome dele no GDI.
+    pub fn screen(device: &str) -> Vec<(&'static str, String, String)> {
+        type ByName = unsafe extern "C" fn(*const u8, *mut u32) -> i32;
+        type GetPort = unsafe extern "C" fn(*mut c_void, u32, *mut DisplayPort) -> i32;
+        type GetVariable = unsafe extern "C" fn(u32, *mut Variable) -> i32;
+        let mut out = Vec::new();
+        let Some(module) = load(if cfg!(target_pointer_width = "64") { "nvapi64.dll" } else { "nvapi.dll" }) else { return out };
+        // SAFETY: cada número dá a função da assinatura declarada no SDK.
+        unsafe {
+            let Some(query) = symbol::<QueryInterface>(module, "nvapi_QueryInterface") else { return out };
+            let function = |id: u32| Some(query(id)).filter(|f| !f.is_null());
+            let ready = function(INITIALIZE).is_some_and(|f| std::mem::transmute::<*mut c_void, Initialize>(f)() == 0);
+            let Some(by_name) = function(DISPLAY_BY_NAME).filter(|_| ready).map(|f| std::mem::transmute::<*mut c_void, ByName>(f)) else { return out };
+            let mut id = 0;
+            if by_name(format!("{device}\0").as_ptr(), &mut id) != 0 {
+                return out;
+            }
+            // A versão 2 tem o mesmo desenho da 1; os drivers antigos só conhecem esta.
+            for number in [2, 1] {
+                let mut port = DisplayPort { version: version::<DisplayPort>(number), ..zeroed() };
+                if function(DISPLAY_PORT).is_some_and(|f| std::mem::transmute::<*mut c_void, GetPort>(f)(std::ptr::null_mut(), id, &mut port) == 0) {
+                    out.extend(port_line((port.most_rate, port.most_lanes), (port.rate, port.lanes), port.flags));
+                    break;
+                }
+            }
+            let mut variable = Variable { version: version::<Variable>(1), ..zeroed() };
+            if function(VARIABLE_RATE).is_some_and(|f| std::mem::transmute::<*mut c_void, GetVariable>(f)(id, &mut variable) == 0) {
+                out.push(variable_line(variable.flags));
+            }
+        }
+        out
     }
 
     type GetHdcp = unsafe extern "C" fn(*mut c_void, *mut HdcpSupport) -> i32;
@@ -2250,6 +2337,16 @@ mod igcl {
 mod tests {
     use super::*;
 
+    #[test]
+    fn enlace_e_taxa_variavel() {
+        let (item, value, detail) = nv::port_line((0x1E, 4), (0x14, 4), 1).unwrap();
+        assert_eq!((item, value.as_str()), ("Enlace DisplayPort em uso", "4 × 5,4 Gb/s"));
+        assert!(detail.ends_with("4 × 8,1 Gb/s"));
+        // Não é DisplayPort, ou um número fora da norma.
+        assert!(nv::port_line((0x1E, 4), (0x14, 4), 0).is_none() && nv::port_line((0x1E, 4), (0x99, 4), 1).is_none() && nv::port_line((0, 0), (0x14, 3), 1).is_none());
+        assert_eq!([nv::variable_line(0x13).1, nv::variable_line(3).1, nv::variable_line(0).2], ["Sim", "Não", ""]);
+    }
+
     /// Os campos saem na ordem e no formato da tela.
     #[test]
     fn campos_em_texto() {
@@ -2383,6 +2480,7 @@ mod tests {
         assert_eq!(size_of::<adl::AdapterInfo>(), 1572);
         assert_eq!((size_of::<adl::Activity5>(), size_of::<adl::Activity6>()), (40, 36));
         assert_eq!(size_of::<adl::PmLog>(), 4 + 256 * 8);
+        assert_eq!((size_of::<nv::DisplayPort>(), size_of::<nv::Variable>()), (44, 24));
         assert_eq!(size_of::<igcl::InitArgs>(), 36);
         // Leva um ponteiro: encurta em 32 bits.
         assert_eq!(size_of::<igcl::DeviceProperties>(), if cfg!(target_pointer_width = "64") { 320 } else { 312 });

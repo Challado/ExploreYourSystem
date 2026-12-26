@@ -4,8 +4,10 @@
 
 mod faults;
 mod media;
+pub use media::device_name;
 mod printers;
 mod programs;
+mod setup;
 mod system;
 
 use std::time::Duration;
@@ -30,6 +32,10 @@ pub const SLEEP: Place = ("Sistema", "Suspensão");
 pub const CLOCK: Place = ("Sistema", "Relógio");
 pub const PAGING: Place = ("Sistema", "Arquivos de paginação");
 pub const RESTORE: Place = ("Sistema", "Pontos de restauração");
+pub const RECOVERY: Place = ("Sistema", "Ambiente de recuperação");
+pub const FORMER: Place = ("Sistema", "Versões anteriores");
+pub const CLOUD: Place = ("Sistema", "Conta de trabalho ou escola");
+pub const DIAGNOSTICS: Place = ("Sistema", "Dados de diagnóstico");
 pub const STABILITY: Place = ("Falhas", "Estabilidade");
 pub const STOPS: Place = ("Falhas", "Telas azuis");
 pub const CRASHED: Place = ("Falhas", "Programas que falharam");
@@ -39,11 +45,13 @@ pub const REPORTS: Place = ("Falhas", "Relatórios de erro");
 pub const WRITES: Place = ("Falhas", "O que uma tela azul grava");
 const FORMATS: Place = ("Regional", "Formatos");
 const PAGES: Place = ("Regional", "Páginas de código");
+pub const LANGUAGES: Place = ("Regional", "Idiomas instalados");
 const KEYBOARDS: Place = ("Regional", "Layouts de teclado");
 const FOLDERS: Place = ("Pastas", "Do sistema");
 const PERSONAL: Place = ("Pastas", "Do usuário");
 const SHARES: Place = ("Pastas", "Compartilhadas");
 const DRIVES: Place = ("Unidades", "");
+pub const BIN: Place = ("Lixeira", "");
 const USER_VARIABLES: Place = ("Variáveis de ambiente", "Do usuário");
 const ENVIRONMENT: Place = ("Variáveis de ambiente", "Do sistema");
 const SESSION_VARIABLES: Place = ("Variáveis de ambiente", "Da sessão");
@@ -52,6 +60,7 @@ const OWN_FONTS: Place = ("Fontes instaladas", "Do usuário");
 pub const CARDS: Place = ("Áudio e vídeo", "Placas de vídeo");
 pub const PLAYBACK: Place = ("Áudio e vídeo", "Saídas de som");
 pub const RECORDING: Place = ("Áudio e vídeo", "Entradas de som");
+pub const SESSIONS: Place = ("Áudio e vídeo", "Programas usando o som");
 pub const SOUND: Place = ("Áudio e vídeo", "Dispositivos de som");
 pub const CODECS: Place = ("Áudio e vídeo", "Codecs");
 pub const CODECS_32: Place = ("Áudio e vídeo", "Codecs de 32 bits");
@@ -64,9 +73,9 @@ const KNOWN_DLLS: Place = ("DLLs conhecidas", "");
 const ODBC: Place = ("Drivers ODBC", "");
 
 /// Na ordem em que aparecem.
-const ORDER: [Place; 42] = [
-    WINDOWS, ACTIVATION, COMPUTER, BIOS, BOOT, MENU, SLEEP, CLOCK, PAGING, RESTORE, STABILITY, STOPS, CRASHED, SERVICES, DUMPS, REPORTS, WRITES, FORMATS, PAGES, KEYBOARDS, FOLDERS, PERSONAL, SHARES,
-    DRIVES, USER_VARIABLES, ENVIRONMENT, SESSION_VARIABLES, FONTS, OWN_FONTS, CARDS, PLAYBACK, RECORDING, SOUND, CODECS, CODECS_32, PRINTERS, COMPONENTS, FEATURES, DEFAULTS, MACHINES, KNOWN_DLLS, ODBC,
+const ORDER: [Place; 49] = [
+    WINDOWS, ACTIVATION, COMPUTER, BIOS, BOOT, MENU, SLEEP, CLOCK, PAGING, RESTORE, RECOVERY, FORMER, CLOUD, DIAGNOSTICS, STABILITY, STOPS, CRASHED, SERVICES, DUMPS, REPORTS, WRITES, FORMATS, PAGES, LANGUAGES, KEYBOARDS, FOLDERS, PERSONAL, SHARES,
+    DRIVES, BIN, USER_VARIABLES, ENVIRONMENT, SESSION_VARIABLES, FONTS, OWN_FONTS, CARDS, PLAYBACK, RECORDING, SESSIONS, SOUND, CODECS, CODECS_32, PRINTERS, COMPONENTS, FEATURES, DEFAULTS, MACHINES, KNOWN_DLLS, ODBC,
 ];
 
 static PAGE: Page = Page::new(
@@ -79,6 +88,9 @@ static PAGE: Page = Page::new(
         Part { places: &[ACTIVATION], every: ONCE, read: system::activation },
         Part { places: &[BOOT, MENU], every: HOUR, read: system::boot },
         Part { places: &[RESTORE], every: HOUR, read: system::restore },
+        Part { places: &[RECOVERY, FORMER, DIAGNOSTICS, LANGUAGES], every: HOUR, read: setup::all },
+        Part { places: &[CLOUD], every: HOUR, read: setup::cloud },
+        Part { places: &[BIN], every: HOUR, read: setup::bins },
         Part { places: &[STABILITY], every: ONCE, read: faults::stability },
         Part { places: &[STOPS, DUMPS, CRASHED, SERVICES, WRITES], every: Duration::from_secs(600), read: faults::recorded },
         Part { places: &[REPORTS], every: HOUR, read: faults::reports },
@@ -89,6 +101,7 @@ static PAGE: Page = Page::new(
         Part { places: &[FONTS, OWN_FONTS], every: HOUR, read: fonts },
         Part { places: &[CARDS, SOUND], every: HOUR, read: media::cards },
         Part { places: &[PLAYBACK, RECORDING], every: Duration::from_secs(5), read: media::endpoints },
+        Part { places: &[SESSIONS], every: Duration::from_secs(5), read: crate::sound::lines },
         Part { places: &[CODECS, CODECS_32, KNOWN_DLLS, ODBC], every: ONCE, read: files },
         Part { places: &[PRINTERS], every: Duration::from_secs(30), read: printers::all },
         Part { places: &[COMPONENTS, DEFAULTS], every: HOUR, read: programs::installed },

@@ -357,9 +357,67 @@ fn from_1970(seconds: u64) -> String {
     local_time(seconds as i64 * 10_000_000 + 116_444_736_000_000_000)
 }
 
+/// As horas da semana em que uma conta pode entrar: 21 bytes, um bit por hora, a partir do
+/// domingo à meia-noite de Greenwich. "" = a qualquer hora. `offset`: os minutos daqui até lá.
+fn allowed_hours(bits: &[u8], offset: i32) -> Option<String> {
+    const WEEK: i32 = 7 * 24 * 60;
+    if bits.iter().all(|byte| *byte == 0xFF) {
+        return None;
+    }
+    if bits.iter().all(|byte| *byte == 0) {
+        return Some("não pode entrar em horário nenhum".to_string());
+    }
+    // De quinze em quinze minutos: há lugares com meia hora, e com três quartos, de diferença.
+    let mut open = [[false; 96]; 7];
+    for hour in (0..168).filter(|hour| bits.get(hour / 8).is_some_and(|byte| byte >> (hour % 8) & 1 != 0)) {
+        for quarter in 0..4 {
+            let at = (hour as i32 * 60 + quarter * 15 + offset).rem_euclid(WEEK) as usize / 15;
+            open[at / 96][at % 96] = true;
+        }
+    }
+    let mut groups: Vec<(i16, String)> = Vec::new();
+    // A semana começa na segunda.
+    for day in [1, 2, 3, 4, 5, 6, 0] {
+        let edge = |at: usize| at == 0 || !open[day][at - 1];
+        let clock = |at: usize| format!("{:02}:{:02}", at / 4, at % 4 * 15);
+        let ranges: Vec<String> = (0..96).filter(|at| open[day][*at] && edge(*at)).map(|from| format!("{}–{}", clock(from), clock((from..96).find(|at| !open[day][*at]).unwrap_or(96)))).collect();
+        if ranges.is_empty() {
+            continue;
+        }
+        let ranges = ranges.join(", ");
+        match groups.iter_mut().find(|(_, known)| *known == ranges) {
+            Some((days, _)) => *days |= 1 << day,
+            None => groups.push((1 << day, ranges)),
+        }
+    }
+    Some(format!("só pode entrar em: {}", groups.iter().map(|(days, ranges)| format!("{} {ranges}", crate::schtasks::weekdays(*days))).collect::<Vec<_>>().join(" / ")))
+}
+
+/// Os minutos que a hora daqui está à frente da de Greenwich, agora.
+fn zone() -> i32 {
+    use windows::Win32::System::Time::{GetTimeZoneInformation, TIME_ZONE_INFORMATION};
+    let mut found = TIME_ZONE_INFORMATION::default();
+    // 2 = no horário de verão.
+    let summer = unsafe { GetTimeZoneInformation(&mut found) } == 2;
+    -(found.Bias + if summer { found.DaylightBias } else { found.StandardBias })
+}
+
+/// As contas que alguém tirou da tela de entrada: o nome com o valor zero.
+fn hidden_accounts() -> Vec<String> {
+    let list = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\SpecialAccounts\\UserList";
+    crate::facts::local(list).map(|key| key.values()).unwrap_or_default().into_iter().filter(|(_, kind, data)| *kind == 4 && data[..] == [0; 4]).map(|(name, ..)| name).collect()
+}
+
+/// As contas (pelo SID) que têm um PIN neste computador (Windows 10 em diante). O PIN em si
+/// não está ali: só o cadastro dele.
+fn with_pin() -> Vec<String> {
+    crate::facts::local("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\NgcPin\\Credentials").map(|key| key.subkeys()).unwrap_or_default()
+}
+
 fn accounts(administrators: &[String], groups: &[Group]) -> Vec<Line> {
     let computer = computer_sid();
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |since| since.as_secs());
+    let (hidden, pins, zone) = (hidden_accounts(), with_pin(), zone());
     let (mut lines, mut resume) = (Vec::new(), 0u32);
     loop {
         let mut answer = Answer(std::ptr::null_mut());
@@ -379,6 +437,26 @@ fn accounts(administrators: &[String], groups: &[Group]) -> Vec<Line> {
             if let Some(identity) = internet_identity(&name) {
                 notes.push(if identity.is_empty() { "entra com uma conta da Microsoft".to_string() } else { format!("entra com a conta da Microsoft {identity}") });
             }
+            if pins.iter().any(|known| !sid.is_empty() && known.eq_ignore_ascii_case(&sid)) {
+                notes.push("tem um PIN do Windows Hello neste computador".to_string());
+            }
+            if hidden.iter().any(|known| known.eq_ignore_ascii_case(&name)) {
+                notes.push("não aparece na tela de entrada".to_string());
+            }
+            // Uma hora por bit, se são as 168 da semana.
+            if info.usri3_units_per_week == 168 && !info.usri3_logon_hours.is_null() {
+                notes.extend(allowed_hours(unsafe { std::slice::from_raw_parts(info.usri3_logon_hours, 21) }, zone));
+            }
+            let mut extra = |text: PWSTR, note: fn(&str) -> String| {
+                let text = if text.is_null() { String::new() } else { unsafe { pwstr(text) } };
+                if !text.trim().is_empty() {
+                    notes.push(note(text.trim()));
+                }
+            };
+            extra(info.usri3_workstations, |text| format!("só entra nestes computadores: {}", text.split([',', ' ']).filter(|name| !name.is_empty()).collect::<Vec<_>>().join(", ")));
+            extra(info.usri3_script_path, |text| format!("roda o script {text} ao entrar"));
+            extra(info.usri3_home_dir, |text| format!("a pasta pessoal dela é {text}"));
+            extra(info.usri3_profile, |text| format!("o perfil dela vem de {text}"));
             if info.usri3_acct_expires != FOREVER {
                 notes.push(format!("a conta vence em {}", from_1970(info.usri3_acct_expires as u64)));
             }
@@ -497,6 +575,11 @@ pub fn measure(folder: &str) {
         let size = crate::devices::folder_size(std::path::Path::new(&folder));
         sizes().get_or_insert_with(HashMap::new).insert(folder, Some(size));
     });
+}
+
+/// O tamanho de uma pasta que alguém mandou medir: `Some(None)` enquanto se mede.
+pub fn measured(folder: &str) -> Option<Option<u64>> {
+    sizes().as_ref()?.get(folder).copied()
 }
 
 /// A pasta do perfil de uma linha ("" se ela não é de um perfil).
@@ -706,11 +789,111 @@ fn history_line(event: &crate::eventlog::Event) -> Option<Line> {
     })
 }
 
+/// O que mudou numa conta ou num grupo, e quem mudou. Os grupos dizem quem entrou ou saiu.
+fn change_line(event: &crate::eventlog::Event) -> Option<Line> {
+    let target = event.get("TargetUserName");
+    let state = match event.id {
+        4720 => "Conta criada",
+        4722 => "Conta ativada",
+        4723 => "Trocou a própria senha",
+        4724 => "Senha redefinida",
+        4725 => "Conta desativada",
+        4726 => "Conta excluída",
+        4731 => "Grupo criado",
+        4732 => "Posta num grupo",
+        4733 => "Tirada de um grupo",
+        4734 => "Grupo excluído",
+        4767 => "Conta desbloqueada",
+        4781 => "Conta com outro nome",
+        _ => return None,
+    };
+    let mut notes = Vec::new();
+    let (user, sid) = match event.id {
+        4732 | 4733 => {
+            notes.push(format!("grupo: {target}"));
+            // O nome só vem das contas de um domínio; das daqui, só o SID.
+            let (name, sid) = (event.get("MemberName"), event.get("MemberSid"));
+            let name = name.split(',').next().unwrap_or("").trim_start_matches("CN=").trim_start_matches("cn=");
+            (if name.is_empty() { parse_sid(sid).map_or(sid.to_string(), |bytes| account_name(&bytes)) } else { name.to_string() }, sid)
+        }
+        4781 => {
+            notes.push(format!("antes se chamava {}", event.get("OldTargetUserName")));
+            (event.get("NewTargetUserName").to_string(), event.get("TargetSid"))
+        }
+        _ => (target.to_string(), event.get("TargetSid")),
+    };
+    let who = event.get("SubjectUserName");
+    if !who.is_empty() && event.id != 4723 {
+        // O "$" no fim é o do próprio computador: foi o Windows.
+        notes.push(if who.ends_with('$') { "pelo próprio Windows".to_string() } else { format!("por {who}") });
+    }
+    Some(Line {
+        key: format!("history\\{}\\{}\\{user}\\{target}", event.id, event.time),
+        user: if user.is_empty() { own("Sem nome") } else { user },
+        state: state.to_string(),
+        domain: event.get("TargetDomainName").to_string(),
+        logon: event.when(),
+        sid: sid.to_string(),
+        notes,
+        ..Default::default()
+    })
+}
+
+const SESSIONS_LOG: &str = "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational";
+
+/// As sessões de quem se conectou de longe, do mais novo ao mais antigo, como vieram os
+/// eventos. A saída não diz de onde era: vale o endereço que a mesma sessão tinha.
+fn remote_lines(events: &[crate::eventlog::Event]) -> Vec<Line> {
+    let mut far: HashMap<String, String> = HashMap::new();
+    let mut out = Vec::new();
+    for event in events.iter().rev() {
+        let (session, address) = (event.get("SessionID"), event.get("Address"));
+        let state = match event.id {
+            21 => "Entrou",
+            23 => "Saiu",
+            24 => "Caiu ou se desconectou",
+            25 => "Voltou",
+            _ => continue,
+        };
+        // Na tela do próprio computador, o lugar do endereço traz uma palavra, e não um endereço.
+        let known: Option<String> = address.split('%').next().and_then(|text| text.parse::<std::net::IpAddr>().ok()).map(|_| address.to_string());
+        let address = match (event.id, known) {
+            (23, _) => far.remove(session),
+            (_, Some(address)) => {
+                far.insert(session.to_string(), address.clone());
+                Some(address)
+            }
+            _ => {
+                far.remove(session);
+                None
+            }
+        };
+        let Some(address) = address else { continue };
+        let (domain, user) = event.get("User").split_once('\\').unwrap_or(("", event.get("User")));
+        out.push(Line {
+            key: format!("history\\remote\\{}\\{}\\{user}\\{session}", event.id, event.time),
+            user: if user.is_empty() { own("Sem nome") } else { user.to_string() },
+            id: session.to_string(),
+            state: state.to_string(),
+            domain: domain.to_string(),
+            logon: event.when(),
+            address,
+            ..Default::default()
+        });
+    }
+    out.reverse();
+    out
+}
+
 #[derive(Default, Clone)]
 struct History {
     entered: Vec<Line>,
     refused: Vec<Line>,
     locked: Vec<Line>,
+    changed: Vec<Line>,
+    /// As sessões remotas têm um registro só delas, que não depende da auditoria.
+    remote: Vec<Line>,
+    remote_since: String,
     /// "" = o Windows não deixou ler.
     since: String,
 }
@@ -739,30 +922,39 @@ fn history() -> History {
     };
     let people = "(EventID=4624)]] and *[EventData[Data[@Name='LogonType']='2' or Data[@Name='LogonType']='7' or Data[@Name='LogonType']='10' or Data[@Name='LogonType']='11'";
     let network = "(EventID=4624)]] and *[EventData[Data[@Name='LogonType']='3' or Data[@Name='LogonType']='8'";
+    let mut seen: HashMap<String, u32> = HashMap::new();
+    let mut unique = |mut lines: Vec<Line>| {
+        lines.iter_mut().for_each(|line| number(&mut seen, line));
+        lines
+    };
+    let remote_since = crate::eventlog::since(SESSIONS_LOG);
+    let sessions = crate::eventlog::query_within(SESSIONS_LOG, "*[System[(EventID=21 or EventID=23 or EventID=24 or EventID=25)]]", 600, Duration::from_secs(3)).unwrap_or_default().0;
+    let remote = unique(remote_lines(&sessions));
     let since = crate::eventlog::since("Security");
     if since.is_empty() {
-        return History::default();
+        return History { remote, remote_since, ..Default::default() };
     }
+    const WORKED: &str = "*[System[band(Keywords,9007199254740992)]]";
+    // Só o que deu certo: a tentativa recusada de trocar uma senha leva o mesmo número.
+    let ids = [4720, 4722, 4723, 4724, 4725, 4726, 4731, 4732, 4733, 4734, 4767, 4781].map(|id| format!("EventID={id}")).join(" or ");
+    let changes = crate::eventlog::query_within("Security", &format!("*[System[({ids})]] and {WORKED}"), 300, Duration::from_secs(3)).unwrap_or_default().0;
+    let changed = unique(changes.iter().filter_map(change_line).collect());
     let (refused, locked) = (read("(EventID=4625)", 300), read("(EventID=4740)", 100));
     let mut entered = [read(people, 300), read("(EventID=4647 or EventID=4800 or EventID=4801)", 300)].concat();
     // Pela rede, só as que vieram de outro computador.
     entered.extend(read(network, 600).into_iter().filter(|line| !line.address.is_empty()));
     // Dois eventos iguais no mesmo segundo são duas linhas.
-    let mut seen: HashMap<String, u32> = HashMap::new();
-    for line in &mut entered {
-        number(&mut seen, line);
-    }
-    let [refused, locked] = [refused, locked].map(|mut lines| {
-        lines.iter_mut().for_each(|line| number(&mut seen, line));
-        lines
-    });
-    History { entered, refused, locked, since }
+    let [entered, refused, locked] = [entered, refused, locked].map(unique);
+    History { entered, refused, locked, changed, remote, remote_since, since }
 }
 
 /// O que se diz no lugar de um histórico vazio.
 fn nothing(key: &str, name: &str, since: &str) -> Line {
-    let (name, note) = if since.is_empty() { ("O Windows não deixou ler o registro de segurança", String::new()) } else { (name, format!("o registro do Windows vem desde {since}")) };
-    let mut notes = vec![note, "só aparece o que a auditoria do Windows está anotando".to_string()];
+    // As sessões remotas têm registro próprio, que o Windows sempre escreve.
+    let audited = key != "remote";
+    let unread = if audited { "O Windows não deixou ler o registro de segurança" } else { "O Windows não deixou ler o registro das sessões" };
+    let (name, note) = if since.is_empty() { (unread, String::new()) } else { (name, format!("o registro do Windows vem desde {since}")) };
+    let mut notes = vec![note, if audited { "só aparece o que a auditoria do Windows está anotando" } else { "" }.to_string()];
     notes.retain(|note| !note.is_empty());
     Line { key: format!("history\\{key}"), user: own(name), notes, ..Default::default() }
 }
@@ -781,6 +973,17 @@ fn password_rules(length: u32, oldest: u32, youngest: u32, remembered: u32) -> V
         rule("Validade da senha", term(oldest, "Não vence"), ""),
         rule("Espera para trocar de novo a senha", term(youngest, "Nenhuma"), ""),
         rule("Senhas antigas que não podem voltar", if remembered == 0 { "Nenhuma".to_string() } else { remembered.to_string() }, ""),
+    ]
+}
+
+/// O que o banco das contas diz das senhas, além do que a rede informa.
+fn property_rules(flags: u32) -> Vec<Line> {
+    const COMPLEX: u32 = 0x1;
+    const REVERSIBLE: u32 = 0x10;
+    let (complex, reversible) = (flags & COMPLEX != 0, flags & REVERSIBLE != 0);
+    vec![
+        rule("Exige senha complexa", crate::facts::yes_no(complex).to_string(), if complex { "maiúsculas, minúsculas, números e símbolos, três destes, e sem o nome da conta" } else { "uma senha só de letras, ou só de números, é aceita" }),
+        rule("Guarda as senhas de um jeito que dá para reverter", crate::facts::yes_no(reversible).to_string(), if reversible { "quem copiar o banco das contas descobre todas" } else { "" }),
     ]
 }
 
@@ -815,6 +1018,12 @@ fn policy() -> Vec<Line> {
             && let Some(info) = answer.items::<USER_MODALS_INFO_0>(1).first()
         {
             lines.extend(password_rules(info.usrmod0_min_passwd_len, info.usrmod0_max_passwd_age, info.usrmod0_min_passwd_age, info.usrmod0_password_hist_len));
+            // Vale se os números que as duas respostas têm em comum são os mesmos.
+            if let Some((length, remembered, flags)) = crate::compat::password_properties(&computer_sid())
+                && (u32::from(length), u32::from(remembered)) == (info.usrmod0_min_passwd_len, info.usrmod0_password_hist_len)
+            {
+                lines.extend(property_rules(flags));
+            }
         }
         let mut answer = Answer(std::ptr::null_mut());
         if NetUserModalsGet(PCWSTR::null(), 3, &mut answer.0) == 0
@@ -1015,7 +1224,7 @@ fn ask() -> Option<Arc<Sheet>> {
             let history_now = known.or_else(|| old.map(|sheet| sheet.history.clone()));
             let mut sheet = gather(history_now.clone().unwrap_or_default());
             if history_now.is_none() {
-                state().sheet = Some(Arc::new(Sheet { history: History { since: WAITING.to_string(), ..Default::default() }, ..copy(&sheet) }));
+                state().sheet = Some(Arc::new(Sheet { history: History { since: WAITING.to_string(), remote_since: WAITING.to_string(), ..Default::default() }, ..copy(&sheet) }));
             }
             if fresh {
                 sheet.history = history();
@@ -1049,11 +1258,32 @@ fn copy(sheet: &Sheet) -> Sheet {
 
 fn gather(history: History) -> Sheet {
     let groups = groups();
-    // Os administradores se acham pelo SID de quem está no grupo; o grupo muda de nome com o idioma.
+    let administrators = administrators(&groups);
+    Sheet { accounts: accounts(&administrators, &groups), groups: group_lines(&groups), profiles: profiles(), logons: logons(), history, policy: policy(), rights: rights(), desktops: desktops() }
+}
+
+/// Os administradores se acham pelo SID de quem está no grupo; o grupo muda de nome com o idioma.
+fn administrators(groups: &[Group]) -> Vec<String> {
     let bosses = parse_sid("S-1-5-32-544").map_or(String::new(), |sid| account_name(&sid));
     let bosses = bosses.rsplit('\\').next().unwrap_or("").to_string();
-    let administrators: Vec<String> = groups.iter().filter(|group| group.name.eq_ignore_ascii_case(&bosses)).flat_map(|group| group.members.iter().map(|(_, sid, _)| sid.clone())).collect();
-    Sheet { accounts: accounts(&administrators, &groups), groups: group_lines(&groups), profiles: profiles(), logons: logons(), history, policy: policy(), rights: rights(), desktops: desktops() }
+    groups.iter().filter(|group| group.name.eq_ignore_ascii_case(&bosses)).flat_map(|group| group.members.iter().map(|(_, sid, _)| sid.clone())).collect()
+}
+
+/// As contas (o estado e se é de administrador) e os grupos (quem está neles), para as imagens.
+pub fn roster() -> (Vec<(String, String)>, Vec<(String, String)>) {
+    let groups = groups();
+    let administrators = administrators(&groups);
+    let accounts = accounts(&administrators, &[]).into_iter().map(|one| {
+        let how = if administrators.contains(&one.sid) { format!("{}, administrador", one.state) } else { one.state };
+        (one.user, how)
+    });
+    let accounts = accounts.collect();
+    let members = |group: &Group| {
+        let mut names: Vec<&str> = group.members.iter().map(|(name, sid, _)| if name.is_empty() { sid.as_str() } else { name.as_str() }).collect();
+        names.sort_unstable();
+        if names.is_empty() { "Vazio".to_string() } else { names.join(", ") }
+    };
+    (accounts, groups.iter().map(|group| (group.name.clone(), members(group))).collect())
 }
 
 pub fn users(m: &Metrics) -> Data {
@@ -1081,15 +1311,17 @@ pub fn users(m: &Metrics) -> Data {
     add(&mut data, "Logons", &["Logons"], sheet.logons.clone());
     const HISTORY: &str = "Histórico de entradas";
     let past = &sheet.history;
-    for (key, title, place, none, lines) in [
-        ("entered", "Histórico de entradas — entradas e saídas", "Entradas e saídas", "Nenhuma entrada anotada", &past.entered),
-        ("refused", "Histórico de entradas — tentativas que falharam", "Tentativas que falharam", "Nenhuma tentativa anotada", &past.refused),
-        ("locked", "Histórico de entradas — contas bloqueadas", "Contas bloqueadas", "Nenhum bloqueio anotado", &past.locked),
+    for (key, title, place, none, lines, since) in [
+        ("entered", "Histórico de entradas — entradas e saídas", "Entradas e saídas", "Nenhuma entrada anotada", &past.entered, &past.since),
+        ("refused", "Histórico de entradas — tentativas que falharam", "Tentativas que falharam", "Nenhuma tentativa anotada", &past.refused, &past.since),
+        ("locked", "Histórico de entradas — contas bloqueadas", "Contas bloqueadas", "Nenhum bloqueio anotado", &past.locked, &past.since),
+        ("changed", "Histórico de entradas — mudanças nas contas", "Mudanças nas contas", "Nenhuma mudança anotada", &past.changed, &past.since),
+        ("remote", "Histórico de entradas — sessões remotas", "Sessões remotas", "Nenhuma sessão remota anotada", &past.remote, &past.remote_since),
     ] {
-        let lines = if past.since == WAITING {
-            vec![Line { key: format!("history\\{key}"), user: own("Lendo o registro de segurança…"), ..Default::default() }]
+        let lines = if since == WAITING {
+            vec![Line { key: format!("history\\{key}"), user: own("Lendo o registro de eventos…"), ..Default::default() }]
         } else if lines.is_empty() {
-            vec![nothing(key, none, &past.since)]
+            vec![nothing(key, none, since)]
         } else {
             lines.clone()
         };
@@ -1217,5 +1449,62 @@ mod tests {
         keys.sort_unstable();
         keys.dedup();
         assert_eq!(keys.len(), data.rows.len());
+    }
+
+    fn event(id: u32, time: i64, data: &[(&str, &str)]) -> crate::eventlog::Event {
+        crate::eventlog::Event { id, time, data: data.iter().map(|(name, value)| (name.to_string(), value.to_string())).collect(), ..Default::default() }
+    }
+
+    #[test]
+    fn horas_em_que_a_conta_entra() {
+        assert_eq!(allowed_hours(&[0xFF; 21], -180), None);
+        assert_eq!(allowed_hours(&[0; 21], 0).as_deref(), Some("não pode entrar em horário nenhum"));
+        // De segunda a sexta, das 11 às 21 de Greenwich: das 8 às 18 daqui.
+        let mut bits = [0u8; 21];
+        for hour in (1..6).flat_map(|day| (11..21).map(move |hour| day * 24 + hour)) {
+            bits[hour / 8] |= 1 << (hour % 8);
+        }
+        let told = allowed_hours(&bits, -180).unwrap();
+        assert!(told.starts_with("só pode entrar em: ") && told.ends_with(" 08:00–18:00") && !told.contains(" / "), "{told}");
+        assert!(allowed_hours(&bits, 330).unwrap().contains("16:30–24:00"));
+        // A que passa da meia-noite vira dois dias.
+        let mut one = [0u8; 21];
+        one[0] = 1;
+        assert!(allowed_hours(&one, -60).unwrap().ends_with(" 23:00–24:00"));
+    }
+
+    #[test]
+    fn mudancas_nas_contas() {
+        let line = change_line(&event(4720, 5, &[("TargetUserName", "ana"), ("TargetDomainName", "PC"), ("TargetSid", "S-1-5-21-1-1001"), ("SubjectUserName", "bia")])).unwrap();
+        assert_eq!((line.user.as_str(), line.state.as_str(), line.notes.join("; ").as_str()), ("ana", "Conta criada", "por bia"));
+        let line = change_line(&event(4732, 5, &[("MemberName", "CN=Ana,OU=X"), ("MemberSid", "S-1-5-21-1-1001"), ("TargetUserName", "Administradores"), ("SubjectUserName", "PC$")])).unwrap();
+        assert_eq!((line.user.as_str(), line.state.as_str(), line.notes.join("; ").as_str()), ("Ana", "Posta num grupo", "grupo: Administradores; pelo próprio Windows"));
+        let line = change_line(&event(4733, 5, &[("MemberName", "-"), ("MemberSid", "S-1-5-21-1-2-3-1001"), ("TargetUserName", "X")])).unwrap();
+        assert!(line.user.contains("1001"), "a conta que já não existe fica com o SID");
+        let line = change_line(&event(4781, 5, &[("OldTargetUserName", "a"), ("NewTargetUserName", "b")])).unwrap();
+        assert_eq!((line.user.as_str(), line.notes[0].as_str()), ("b", "antes se chamava a"));
+        assert!(change_line(&event(4738, 5, &[])).is_none());
+    }
+
+    #[test]
+    fn sessoes_remotas() {
+        // Do mais novo ao mais antigo, como o registro entrega.
+        let events = [
+            event(23, 9, &[("User", "PC\\ana"), ("SessionID", "2")]),
+            event(25, 8, &[("User", "PC\\ana"), ("SessionID", "2"), ("Address", "10.0.0.7")]),
+            event(24, 7, &[("User", "PC\\ana"), ("SessionID", "2"), ("Address", "10.0.0.5")]),
+            event(21, 6, &[("User", "PC\\ana"), ("SessionID", "2"), ("Address", "10.0.0.5")]),
+            event(23, 5, &[("User", "PC\\bia"), ("SessionID", "1")]),
+            event(21, 4, &[("User", "PC\\bia"), ("SessionID", "1"), ("Address", "LOCAL")]),
+        ];
+        let lines = remote_lines(&events);
+        assert_eq!(lines.iter().map(|line| (line.state.as_str(), line.address.as_str(), line.user.as_str())).collect::<Vec<_>>(), [("Saiu", "10.0.0.7", "ana"), ("Voltou", "10.0.0.7", "ana"), ("Caiu ou se desconectou", "10.0.0.5", "ana"), ("Entrou", "10.0.0.5", "ana")]);
+    }
+
+    #[test]
+    fn marcas_das_senhas() {
+        let states = |flags| property_rules(flags).into_iter().map(|line| line.state).collect::<Vec<_>>();
+        assert_eq!((states(0x11), states(0)), (vec!["Sim".to_string(), "Sim".to_string()], vec!["Não".to_string(), "Não".to_string()]));
+        println!("{:?} · {:?} · {:?} · {}", crate::compat::password_properties(&computer_sid()), hidden_accounts(), with_pin().len(), zone());
     }
 }

@@ -60,6 +60,49 @@ pub fn read(path: &str) -> File {
     File { size: meta.len(), created: meta.creation_time() as i64, modified: meta.last_write_time() as i64, header }
 }
 
+/// Onde está uma função que o módulo publica, contado do começo dele. `read` lê da cópia que
+/// está na memória de um processo, onde cada parte já está no lugar.
+pub fn export(mut read: impl FnMut(u32, &mut [u8]) -> bool, wanted: &str) -> Option<u32> {
+    let mut number = |at: u32| {
+        let mut bytes = [0u8; 4];
+        read(at, &mut bytes).then(|| u32::from_le_bytes(bytes))
+    };
+    if number(0)? as u16 != 0x5A4D {
+        return None;
+    }
+    let nt = number(60)?;
+    if number(nt)? != 0x4550 {
+        return None;
+    }
+    // O cabeçalho opcional muda de tamanho com os bits; a primeira das pastas é a do que ele publica.
+    let wide = number(nt + 24)? as u16 == 0x20B;
+    let table = number(nt + 24 + if wide { 112 } else { 96 })?;
+    if table == 0 {
+        return None;
+    }
+    let (count, functions, names, orders) = (number(table + 24)?.min(1 << 16), number(table + 28)?, number(table + 32)?, number(table + 36)?);
+    // Os nomes estão em ordem alfabética.
+    let (mut low, mut high) = (0, count);
+    while low < high {
+        let middle = (low + high) / 2;
+        let at = number(names + middle * 4)?;
+        let mut name = Vec::new();
+        while name.len() <= wanted.len() && !name.contains(&0) {
+            name.extend(number(at + name.len() as u32)?.to_le_bytes());
+        }
+        name.truncate(name.iter().position(|&c| c == 0).unwrap_or(name.len()));
+        match name.as_slice().cmp(wanted.as_bytes()) {
+            std::cmp::Ordering::Less => low = middle + 1,
+            std::cmp::Ordering::Greater => high = middle,
+            std::cmp::Ordering::Equal => {
+                let order = number(orders + middle * 2)? & 0xFFFF;
+                return number(functions + order * 4).filter(|at| *at != 0);
+            }
+        }
+    }
+    None
+}
+
 /// A cópia do módulo que está na memória de um processo tem o mesmo cabeçalho, mas as
 /// posições são as de memória: aqui só se lê do arquivo.
 fn parse(mut read: impl FnMut(u64, &mut [u8]) -> bool, now: i64) -> Option<Header> {
@@ -197,6 +240,38 @@ mod tests {
         assert_eq!(of(&image(5, 2)).unwrap().built, None);
         assert!(of(b"MZ").is_none() && of(&image(0, 2)[..0x100]).is_none());
         assert_eq!(Header::default().guards(), "Nenhuma");
+    }
+
+    #[test]
+    fn funcao_publicada() {
+        // De 32 bits, com três nomes: a posição do nome leva à ordem, e ela à função.
+        let mut b = vec![0u8; 0x400];
+        let mut numbers = vec![(0, 0x5A4D), (60, 0x40), (0x40, 0x4550), (0x58, 0x10B), (0x58 + 96, 0x100)];
+        numbers.extend([(0x118, 3), (0x11C, 0x140), (0x120, 0x160), (0x124, 0x180)]);
+        numbers.extend([(0x140, 0x1111), (0x144, 0x2222), (0x148, 0x3333), (0x160, 0x200), (0x164, 0x210), (0x168, 0x220)]);
+        for (at, number) in numbers {
+            b[at..at + 4].copy_from_slice(&(number as u32).to_le_bytes());
+        }
+        for (i, name) in [&b"Aa"[..], b"NtTudo", b"Rtl"].into_iter().enumerate() {
+            b[0x200 + i * 16..][..name.len()].copy_from_slice(name);
+            b[0x180 + i * 2] = 2 - i as u8;
+        }
+        let find = |name: &str| export(|at, out| b.get(at as usize..at as usize + out.len()).map(|part| out.copy_from_slice(part)).is_some(), name);
+        assert_eq!((find("Aa"), find("NtTudo"), find("Rtl"), find("NtTud"), find("Z")), (Some(0x3333), Some(0x2222), Some(0x1111), None, None));
+        assert_eq!(export(|_, _| false, "Aa"), None);
+    }
+
+    #[test]
+    fn funcao_da_ntdll_carregada() {
+        use windows::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
+        let library = unsafe { GetModuleHandleW(windows::core::w!("ntdll.dll")) }.unwrap();
+        let address = unsafe { GetProcAddress(library, windows::core::s!("NtQuerySystemInformation")) }.unwrap() as usize;
+        // SAFETY: a biblioteca está na memória deste processo, e as posições vêm do cabeçalho dela.
+        let read = |at: u32, out: &mut [u8]| unsafe {
+            std::ptr::copy_nonoverlapping((library.0 as *const u8).add(at as usize), out.as_mut_ptr(), out.len());
+            true
+        };
+        assert_eq!(export(read, "NtQuerySystemInformation").map(|at| at as usize + library.0 as usize), Some(address));
     }
 
     #[test]

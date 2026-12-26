@@ -19,7 +19,7 @@ use windows::Win32::System::TaskScheduler::{
     ISessionStateChangeTrigger, IShowMessageAction, ITaskDefinition, ITaskFolder, ITaskService,
     ITaskSettings, ITaskSettings3, ITimeTrigger, ITrigger, IWeeklyTrigger, TASK_ACTION_COM_HANDLER,
     TASK_ACTION_EXEC, TASK_ACTION_SEND_EMAIL, TASK_ACTION_SHOW_MESSAGE, TASK_ACTION_TYPE,
-    TASK_CONSOLE_CONNECT, TASK_CONSOLE_DISCONNECT, TASK_ENUM_HIDDEN, TASK_INSTANCES_POLICY,
+    TASK_CONSOLE_CONNECT, TASK_CONSOLE_DISCONNECT, TASK_ENUM_HIDDEN, TASK_INSTANCES_POLICY, TASK_LOGON_TYPE,
     TASK_REMOTE_CONNECT, TASK_REMOTE_DISCONNECT, TASK_RUNLEVEL_HIGHEST, TASK_RUNLEVEL_TYPE,
     TASK_SESSION_LOCK, TASK_SESSION_STATE_CHANGE_TYPE, TASK_SESSION_UNLOCK, TASK_STATE,
     TASK_STATE_DISABLED, TASK_STATE_QUEUED, TASK_STATE_READY, TASK_STATE_RUNNING,
@@ -241,8 +241,39 @@ fn list_all() -> Result<Vec<Task>, String> {
         }
     }
 
+    let lasted = durations();
+    for task in &mut tasks {
+        if let Some(lasted) = lasted.get(&task.path.to_lowercase()) {
+            task.details.push(format!("a última vez levou {}", crate::facts::lasted(*lasted)));
+        }
+    }
     tasks.sort_by_cached_key(|task| task.path.to_lowercase());
     Ok(tasks)
+}
+
+/// Quanto durou a última vez de cada tarefa, em milissegundos: só se alguém ligou o registro do
+/// Agendador ("Habilitar Histórico de Todas as Tarefas"), que o Windows traz desligado.
+fn durations() -> HashMap<String, u64> {
+    const LOG: &str = "Microsoft-Windows-TaskScheduler/Operational";
+    let events = crate::eventlog::query_within(LOG, "*[System[(EventID=100 or EventID=102)]]", 6000, std::time::Duration::from_secs(3));
+    events.map_or_else(HashMap::new, |(events, _)| durations_from(&events))
+}
+
+/// Do mais novo para o mais antigo: o 102 é o fim de uma execução, e o 100, o começo dela.
+fn durations_from(events: &[crate::eventlog::Event]) -> HashMap<String, u64> {
+    let (mut ends, mut out): (HashMap<&str, i64>, HashMap<String, u64>) = Default::default();
+    for event in events {
+        let (task, run) = (event.get("TaskName").to_lowercase(), event.get("InstanceId"));
+        if run.is_empty() || task.is_empty() {
+            continue;
+        }
+        if event.id == 102 {
+            ends.insert(run, event.time);
+        } else if let Some(end) = ends.get(run).filter(|end| **end >= event.time) {
+            out.entry(task).or_insert((end - event.time) as u64 / 10_000);
+        }
+    }
+    out
 }
 
 /// As tarefas que estão rodando agora: o processo que as roda e a ação da vez.
@@ -305,6 +336,10 @@ fn read_definition(definition: &ITaskDefinition, out: &mut Task, context: &mut C
             let (user, group) = (out_string(|p| principal.UserId(p)), out_string(|p| principal.GroupId(p)));
             let whose = if user.is_empty() { group } else { user };
             out.account = if whose.starts_with("S-1-") { crate::person::account(&whose) } else { whose };
+            let mut logon = TASK_LOGON_TYPE::default();
+            if principal.LogonType(&mut logon).is_ok() {
+                out.details.extend(presence(logon.0).map(String::from));
+            }
             let mut level = TASK_RUNLEVEL_TYPE::default();
             if principal.RunLevel(&mut level).is_ok() && level == TASK_RUNLEVEL_HIGHEST {
                 out.details.push("com privilégios máximos".to_string());
@@ -357,6 +392,31 @@ fn read_definition(definition: &ITaskDefinition, out: &mut Task, context: &mut C
     }
 }
 
+/// Se a tarefa precisa de alguém no computador para rodar.
+fn presence(logon: i32) -> Option<&'static str> {
+    Some(match logon {
+        1 | 5 => "roda com ou sem alguém conectado",
+        2 => "roda com ou sem alguém conectado, sem guardar a senha e por isso sem acesso à rede",
+        3 => "só roda com a conta dela conectada",
+        4 => "roda com a conta do grupo que estiver conectada",
+        6 => "roda com a conta dela conectada ou, sem isso, com a senha guardada",
+        _ => return None,
+    })
+}
+
+/// O que ela chama de computador ocioso, e o que faz quando alguém volta a usá-lo.
+fn idleness(least: Option<String>, patience: Option<String>, stops: bool, again: bool) -> Vec<String> {
+    let mut out = Vec::new();
+    out.extend(least.map(|least| format!("ocioso há pelo menos {least}")));
+    out.extend(patience.map(|patience| format!("espera por isso até {patience}")));
+    match (stops, again) {
+        (true, true) => out.push("para quando ele volta a ser usado, e recomeça quando fica ocioso de novo".to_string()),
+        (true, false) => out.push("para quando ele volta a ser usado".to_string()),
+        _ => {}
+    }
+    out
+}
+
 /// Lê um sim ou não que a API devolve por parâmetro de saída.
 fn flag(read: impl FnOnce(*mut VARIANT_BOOL) -> windows::core::Result<()>) -> bool {
     let mut value = VARIANT_FALSE;
@@ -381,6 +441,11 @@ fn read_settings(settings: &ITaskSettings, out: &mut Task) {
         .into_iter()
         .filter_map(|(on, text)| on.then(|| text.to_string()))
         .collect::<Vec<_>>();
+        if flag(|p| settings.RunOnlyIfIdle(p))
+            && let Ok(idle) = settings.IdleSettings()
+        {
+            conditions.extend(idleness(span_of(&|p| idle.IdleDuration(p)), span_of(&|p| idle.WaitTimeout(p)), flag(|p| idle.StopOnIdleEnd(p)), flag(|p| idle.RestartOnIdle(p))));
+        }
         if let Some(limit) = span_of(&|p| settings.ExecutionTimeLimit(p)) {
             conditions.push(format!("para depois de {limit}"));
         }
@@ -542,7 +607,7 @@ fn moment(text: &str) -> Option<(String, String)> {
 }
 
 /// Os dias da semana de uma máscara (1 = domingo, 2 = segunda…), no idioma do programa.
-fn weekdays(mask: i16) -> String {
+pub fn weekdays(mask: i16) -> String {
     let language = to_wide(crate::lang::current());
     let name = |day: u32| {
         // LOCALE_SABBREVDAYNAME1 é a segunda-feira; o 7, o domingo.
@@ -552,6 +617,33 @@ fn weekdays(mask: i16) -> String {
         (len > 1).then(|| String::from_utf16_lossy(&buffer[..len as usize - 1]))
     };
     (0..7).filter(|day| mask & 1 << day != 0).filter_map(name).collect::<Vec<_>>().join(", ")
+}
+
+/// Os meses de uma máscara (o bit 0 é janeiro), no idioma do programa; todos, ou nenhum, não
+/// dizem nada.
+fn months(mask: i16) -> String {
+    let mask = mask & 0xFFF;
+    if mask == 0xFFF {
+        return String::new();
+    }
+    let language = to_wide(crate::lang::current());
+    let name = |month: u32| {
+        // LOCALE_SABBREVMONTHNAME1 é janeiro.
+        let mut buffer = [0u16; 32];
+        // SAFETY: nome terminado em zero, saída com o tamanho dela.
+        let len = unsafe { GetLocaleInfoEx(PCWSTR(language.as_ptr()), 0x44 + month, Some(&mut buffer)) };
+        (len > 1).then(|| String::from_utf16_lossy(&buffer[..len as usize - 1]))
+    };
+    (0..12).filter(|month| mask & 1 << month != 0).filter_map(name).collect::<Vec<_>>().join(", ")
+}
+
+/// As semanas do mês de uma máscara (o bit 0 é a primeira), e a última, que vem à parte.
+fn month_weeks(mask: i16, last: bool) -> String {
+    let mut out: Vec<String> = (0..4).filter(|week| mask & 1 << week != 0).map(|week| (week + 1).to_string()).collect();
+    if last || mask & 1 << 4 != 0 {
+        out.push("última".to_string());
+    }
+    out.join(", ")
 }
 
 /// Os dias do mês de uma máscara (o bit 0 é o dia 1).
@@ -632,8 +724,12 @@ fn trigger_text(trigger: &ITrigger) -> String {
                 out.extend(start.map(|(_, time)| format!("às {time}")));
             }
             TASK_TRIGGER_MONTHLY | TASK_TRIGGER_MONTHLYDOW => {
+                let mut year = 0i16;
                 if let Ok(monthly) = trigger.cast::<IMonthlyTrigger>() {
                     let mut days = 0;
+                    if monthly.MonthsOfYear(&mut year).is_err() {
+                        year = 0;
+                    }
                     if monthly.DaysOfMonth(&mut days).is_ok() && days != 0 {
                         out.push(format!("nos dias {}", month_days(days as u32)));
                     }
@@ -642,11 +738,23 @@ fn trigger_text(trigger: &ITrigger) -> String {
                     }
                     wait = out_string(|p| monthly.RandomDelay(p));
                 } else if let Ok(monthly) = trigger.cast::<windows::Win32::System::TaskScheduler::IMonthlyDOWTrigger>() {
-                    let mut days = 0;
+                    let (mut days, mut weeks) = (0, 0);
+                    if monthly.MonthsOfYear(&mut year).is_err() {
+                        year = 0;
+                    }
+                    let _ = monthly.WeeksOfMonth(&mut weeks);
+                    let weeks = month_weeks(weeks, flag(|p| monthly.RunOnLastWeekOfMonth(p)));
+                    if !weeks.is_empty() {
+                        out.push(format!("nas semanas {weeks}"));
+                    }
                     if monthly.DaysOfWeek(&mut days).is_ok() {
                         out.push(weekdays(days));
                     }
                     wait = out_string(|p| monthly.RandomDelay(p));
+                }
+                let year = months(year);
+                if !year.is_empty() {
+                    out.push(format!("só em {year}"));
                 }
                 out.extend(start.map(|(_, time)| format!("às {time}")));
             }
@@ -868,6 +976,29 @@ mod tests {
         assert_eq!(awaited(query), "System 1, 42");
         assert_eq!(awaited("<Select Path='Application'>*</Select>"), "Application");
         assert_eq!(awaited(""), "");
+    }
+
+    #[test]
+    fn meses_e_semanas() {
+        assert_eq!((months(0xFFF), months(0)), (String::new(), String::new()));
+        assert_eq!(months(1 | 1 << 6).split(", ").count(), 2);
+        assert_eq!((month_weeks(0b101, false).as_str(), month_weeks(0b1010, true).as_str(), month_weeks(0b1_0000, true).as_str(), month_weeks(0, false).as_str()), ("1, 3", "2, 4, última", "última", ""));
+    }
+
+    #[test]
+    fn quando_ninguem_esta_usando() {
+        assert_eq!(idleness(span("PT10M"), span("PT1H"), true, true), ["ocioso há pelo menos 10 min", "espera por isso até 1 h", "para quando ele volta a ser usado, e recomeça quando fica ocioso de novo"]);
+        assert!(idleness(None, None, false, true).is_empty());
+        assert_eq!((presence(0), presence(9)), (None, None));
+        assert!((1..=6).all(|kind| presence(kind).is_some()));
+    }
+
+    #[test]
+    fn quanto_durou() {
+        let event = |id, seconds: i64, task: &str, run: &str| crate::eventlog::Event { id, time: 134_000_000_000_000_000 + seconds * 10_000_000, data: vec![("TaskName".into(), task.into()), ("InstanceId".into(), run.into())], ..Default::default() };
+        // Do mais novo para o mais antigo; a que ainda roda não tem fim, e vale a de antes.
+        let found = durations_from(&[event(100, 90, "\\A", "{4}"), event(102, 62, "\\A", "{3}"), event(102, 61, "\\B", "{2}"), event(100, 60, "\\A", "{3}"), event(102, 9, "\\A", "{1}"), event(100, 1, "\\B", "{2}"), event(100, 0, "\\A", "{1}"), event(100, 0, "", "")]);
+        assert_eq!((found.get("\\a"), found.get("\\b"), found.len()), (Some(&2000), Some(&60_000), 2));
     }
 
     #[test]

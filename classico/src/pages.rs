@@ -63,6 +63,7 @@ pub const UNINSTALL: usize = 14;
 pub const USERS: usize = 15;
 pub const INFO: usize = 16;
 pub const HISTORY: usize = 17;
+pub const FILES: usize = 18;
 /// A coluna "Seu limite" dos Sensores: um clique nela o define.
 pub const LIMIT: usize = 5;
 
@@ -71,15 +72,15 @@ pub const BRANCHES: [&str; 3] = ["Programas", "Monitoramento", "Sistema"];
 
 /// Os assuntos das colunas de Processos, no menu delas: o nome e as posições.
 pub const SUBJECTS: [(&str, &[usize]); 6] = [
-    ("Processo", &[0, 1, 8, 42, 16, 41, 20, 38, 11, 39, 40]),
-    ("Arquivo", &[6, 7, 14, 19, 15]),
-    ("Segurança", &[5, 12]),
-    ("Processador", &[2, 9, 30, 29, 13, 35, 4, 37, 36]),
-    ("Memória", &[3, 21, 10, 22, 28, 23, 24, 25, 26, 27]),
+    ("Processo", &[0, 1, 8, 42, 16, 41, 20, 38, 11, 39, 40, 45, 61, 56, 57]),
+    ("Arquivo", &[6, 7, 14, 19, 15, 43, 44, 58, 59, 55]),
+    ("Segurança", &[5, 12, 47, 48, 54, 53, 60, 62]),
+    ("Processador", &[2, 9, 30, 29, 13, 35, 46, 4, 37, 36, 52]),
+    ("Memória", &[3, 21, 10, 22, 28, 23, 24, 25, 50, 26, 51, 27, 49]),
     ("E/S", &[17, 18, 34, 31, 32, 33]),
 ];
 
-pub static PAGES: [Page; 18] = [
+pub static PAGES: [Page; 19] = [
     Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
     Page {
         key: "processes",
@@ -131,6 +132,26 @@ pub static PAGES: [Page; 18] = [
             more(num("Objetos de usuário", 60)),
             more(num("Tempo ligado", 80)),
             more(col("Processo pai", 120)),
+            more(col("Tipo de programa", 100)),
+            more(col("Plataforma", 80)),
+            more(col("Pasta de trabalho", 220)),
+            more(col("Afinidade", 90)),
+            more(col("Assinatura", 100)),
+            more(col("Signatário", 160)),
+            more(num("Falhas de página por segundo", 90)),
+            more(num("Pico de pool paginado (K)", 90)),
+            more(num("Pico de pool não paginado (K)", 90)),
+            more(num("Trocas de contexto por segundo", 90)),
+            more(col("DEP", 60)),
+            more(col("Baixado da Internet", 110)),
+            more(col("Modo de compatibilidade", 150)),
+            more(num("Conexões abertas", 80)),
+            more(num("Portas em escuta", 80)),
+            more(col("Nome original do arquivo", 130)),
+            more(col("Direitos autorais", 200)),
+            more(col("Sendo depurado", 80)),
+            more(col("Aberto pelo atalho", 220)),
+            more(col("Em objeto de trabalho", 90)),
         ],
     },
     Page {
@@ -139,7 +160,7 @@ pub static PAGES: [Page; 18] = [
         branch: 0,
         every: 0,
         sort: 0,
-        columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280), col("Versão", 90), num("Processos", 60), more(num("Base", 90)), more(num("Tamanho (K)", 80)), more(num("Modificado em", 130)), more(num("Usos", 60))],
+        columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280), col("Versão", 90), num("Processos", 60), more(num("Base", 90)), more(num("Tamanho (K)", 80)), more(num("Modificado em", 130)), more(num("Usos", 60)), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Nome original do arquivo", 130)), more(col("Direitos autorais", 200)), more(col("Baixado da Internet", 110))],
     },
     Page { key: "charts", name: "Performance", branch: 1, every: 1, sort: -1, columns: &[] },
     Page { key: "network", name: "Rede", branch: 1, every: 1, sort: -1, columns: &[col("Item", 260), col("Valor", 170), col("Detalhes", 300)] },
@@ -176,6 +197,12 @@ pub static PAGES: [Page; 18] = [
             more(col("Tipo de serviço", 140)),
             more(num("Configuração mudada em", 130)),
             col("Problema", 130),
+            col("Detalhes", 240),
+            more(num("Horário de inicialização", 130)),
+            more(num("Tempo CPU", 80)),
+            more(num("Mem usada (K)", 100)),
+            more(col("Assinatura", 100)),
+            more(col("Signatário", 160)),
         ],
     },
     Page {
@@ -206,6 +233,9 @@ pub static PAGES: [Page; 18] = [
             more(col("Tipo de driver", 140)),
             more(num("Configuração mudada em", 130)),
             col("Problema", 130),
+            col("Detalhes", 240),
+            more(col("Assinatura", 100)),
+            more(col("Signatário", 160)),
         ],
     },
     Page {
@@ -227,6 +257,13 @@ pub static PAGES: [Page; 18] = [
             col("Nome do destino", 180),
             col("Módulo", 120),
             num("Aberta em", 130),
+            more(col("Sentido", 80)),
+            more(col("Caminho", 260)),
+            more(col("Usuário", 90)),
+            more(col("Assinatura", 100)),
+            more(col("Signatário", 160)),
+            more(col("Nome da empresa", 130)),
+            more(col("Linha de comando", 260)),
         ],
     },
     Page {
@@ -248,6 +285,8 @@ pub static PAGES: [Page; 18] = [
             more(col("Janela dona", 160)),
             more(num("Monitor", 60)),
             more(col("Texto", 70)),
+            more(col("Estilo", 220)),
+            more(col("Detalhes", 220)),
         ],
     },
     Page {
@@ -256,7 +295,7 @@ pub static PAGES: [Page; 18] = [
         branch: 2,
         every: 0,
         sort: -1,
-        columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160), col("Detalhes", 220), more(col("Versão", 90)), more(num("Modificado em", 130)), col("Problema", 130)],
+        columns: &[col("Nome do valor", 230), col("Linha de comando", 300), col("Nome da empresa", 130), col("Descrição", 160), col("Detalhes", 220), more(col("Versão", 90)), more(num("Modificado em", 130)), col("Problema", 130), col("Em execução", 80), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Baixado da Internet", 110))],
     },
     Page {
         key: "uninstall",
@@ -264,11 +303,19 @@ pub static PAGES: [Page; 18] = [
         branch: 2,
         every: 0,
         sort: 0,
-        columns: &[col("Nome do produto", 260), col("Nome da empresa", 140), col("Versão", 90), col("Linha de comando", 260), num("Instalado em", 90), num("Tamanho", 80), more(col("Pasta", 220)), more(col("Para quem", 110)), more(col("Tipo", 110)), more(col("Origem", 180)), more(col("Detalhes", 220))],
+        columns: &[col("Nome do produto", 260), col("Nome da empresa", 140), col("Versão", 90), col("Linha de comando", 260), num("Instalado em", 130), num("Tamanho", 80), more(col("Pasta", 220)), more(col("Para quem", 110)), more(col("Tipo", 110)), more(col("Origem", 180)), more(col("Detalhes", 220)), num("Usado pela última vez", 130), more(num("Vezes aberto", 80)), more(num("Frequência de uso", 80))],
     },
     Page { key: "users", name: "Usuários", branch: 2, every: 0, sort: -1, columns: &[col("Usuário", 170), num("ID", 50), col("Estado", 110), col("Sessão", 100), col("Nome do cliente", 100), col("Domínio", 100), num("Logon em", 130), col("Detalhes", 320)] },
     Page { key: "info", name: "Informações adicionais", branch: 2, every: 0, sort: -1, columns: &[col("Item", 220), col("Valor", 260), col("Detalhes", 320)] },
     Page { key: "history", name: "Histórico", branch: 2, every: 1, sort: -1, columns: &[col("Tempo", 130), col("Evento", 130), col("Nome da imagem", 240), num("PID", 80), col("Caminho", 300), col("Detalhes", 220)] },
+    Page {
+        key: "files",
+        name: "Arquivos abertos",
+        branch: 0,
+        every: 0,
+        sort: 0,
+        columns: &[col("Nome da imagem", 130), num("PID", 60), col("Tipo", 120), col("Caminho", 340), col("Acesso", 120), num("Tamanho (K)", 80), more(num("Posição (K)", 80)), more(num("Identificador", 80)), more(num("Modificado em", 130))],
+    },
 ];
 
 #[derive(Clone, PartialEq, Default)]
@@ -289,6 +336,10 @@ pub enum Target {
     File(String),
     Session(u32),
     Connection([u32; 5]),
+    /// Um programa de 16 bits: o processo que o hospeda e o número da tarefa.
+    Task16(u32, u32),
+    /// Um identificador de outro programa: o PID, o número e o objeto a que ele leva.
+    Handle(u32, u32, u32),
     Sensor(String),
 }
 
@@ -403,7 +454,7 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
     let cell = |column: usize| move |row: &Row| row.cells.get(column).map_or(String::new(), |cell| cell.text.clone());
     match page {
         TASKS | MODULES => divide(rows, &[], cell(2)),
-        CONNECTIONS => divide(rows, &[], cell(0)),
+        CONNECTIONS | FILES => divide(rows, &[], cell(0)),
         WINDOWS => divide(rows, &[], cell(3)),
         UNINSTALL => {
             divide(rows, &["Programas", "Atualizações"], |row| tr(if row.cells.get(8).is_none_or(|cell| cell.text.is_empty()) { "Programas" } else { "Atualizações" }));
@@ -427,7 +478,7 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
 
 /// As páginas lidas noutra linha de execução (veja `fetch.rs`).
 pub fn apart(page: usize) -> bool {
-    matches!(page, MODULES | SERVICES | DRIVERS | AUTORUNS | UNINSTALL | USERS | INFO)
+    matches!(page, MODULES | SERVICES | DRIVERS | AUTORUNS | UNINSTALL | USERS | INFO | FILES)
 }
 
 /// Uma delas, ou a parte demorada dela. Não toca no estado do programa.
@@ -439,6 +490,7 @@ pub fn gather(page: usize, part: usize, pids: &[u32]) -> Vec<Row> {
         UNINSTALL => uninstallers(),
         USERS => crate::users::rows(),
         INFO => crate::info::rows(part),
+        FILES => crate::handles::rows(),
         _ => Vec::new(),
     };
     arrange(page, &mut rows);
@@ -460,7 +512,7 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
             cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors, board: &sensors.board_now() }),
         CONNECTIONS => crate::connections::rows(sys),
         WINDOWS => all_windows(sys),
-        HISTORY => history(sys),
+        HISTORY => history(sys, sys.noted),
         GPU => sys.gpu.rows(),
         _ => Vec::new(),
     };
@@ -524,11 +576,110 @@ unsafe extern "system" fn monitor_of(monitor: H, _: H, _: *mut Rect, found: isiz
     1
 }
 
+/// A janela onde moram as que existem só para trocar mensagens, nunca na tela; do 2000 em
+/// diante.
+fn message_windows() -> Vec<H> {
+    let (mut list, mut last) = (Vec::new(), 0);
+    if windows().nt && windows().major >= 5 {
+        while list.len() < 4096 {
+            last = unsafe { FindWindowExA(-3, last, 0, 0) };
+            if last == 0 {
+                break;
+            }
+            list.push(last);
+        }
+    }
+    list
+}
+
+fn messages_only(window: H) -> bool {
+    // GetAncestor (o pai de verdade): nas outras, a área de trabalho.
+    static HOME: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+    use core::sync::atomic::Ordering;
+    if !windows().nt || windows().major < 5 {
+        return false;
+    }
+    let mut home = HOME.load(Ordering::Relaxed);
+    if home == 0 {
+        // Todas têm o mesmo pai: basta uma para saber qual é.
+        let one = unsafe { FindWindowExA(-3, 0, 0, 0) };
+        home = if one == 0 { 1 } else { unsafe { GetAncestor(one, 1) }.max(1) };
+        HOME.store(home, Ordering::Relaxed);
+    }
+    home > 1 && home != unsafe { GetDesktopWindow() } && unsafe { GetAncestor(window, 1) } == home
+}
+
+/// Ocupa o monitor inteiro, sem moldura nem barra de título?
+fn full_screen(window: H) -> bool {
+    let (mut area, mut about) = (Rect::default(), [40u32, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    unsafe {
+        if GetWindowLongA(window, -16) as u32 & 0xC0_0000 == 0xC0_0000 || GetWindowRect(window, &mut area) == 0 {
+            return false;
+        }
+        let screen = if GetMonitorInfoA(MonitorFromWindow(window, 0), about.as_mut_ptr()) != 0 {
+            Rect::new(about[1] as i32, about[2] as i32, about[3] as i32, about[4] as i32)
+        } else {
+            Rect::new(0, 0, GetSystemMetrics(0), GetSystemMetrics(1))
+        };
+        // A própria área de trabalho também ocupa tudo.
+        covers(&area, &screen) && !matches!(class_of(window).as_str(), "Progman" | "WorkerW" | "#32769")
+    }
+}
+
+fn covers(area: &Rect, screen: &Rect) -> bool {
+    screen.width() > 0 && area.left <= screen.left && area.top <= screen.top && area.right >= screen.right && area.bottom >= screen.bottom
+}
+
+pub fn class_of(window: H) -> String {
+    read(260, |to, n| {
+        aw!(GetClassNameA / GetClassNameW(window, to, n as i32));
+    })
+}
+
+/// O lugar e o tamanho; de uma minimizada, os de quando ela voltar: até lá ela mora fora da tela.
+pub fn area_of(window: H) -> Rect {
+    let mut area = Rect::default();
+    unsafe {
+        GetWindowRect(window, &mut area);
+        // `WINDOWPLACEMENT`: o lugar normal são os quatro últimos números.
+        let mut place = [44u32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        if IsIconic(window) != 0 && GetWindowPlacement(window, place.as_mut_ptr()) != 0 {
+            area = Rect::new(place[7] as i32, place[8] as i32, place[9] as i32, place[10] as i32);
+        }
+    }
+    area
+}
+
+/// Os bits do estilo de uma janela, nas palavras de quem a vê.
+pub fn style_of(style: u32, extended: u32) -> String {
+    let caption = style & 0xC0_0000 == 0xC0_0000;
+    [
+        (caption, "barra de título"),
+        (style & 0x4_0000 != 0, "borda que se arrasta"),
+        (style & 0x80_0000 != 0 && !caption, "borda fina"),
+        (style & 0x8_0000 != 0, "menu de sistema"),
+        (style & 0x4000_0000 == 0 && style & 0x2_0000 != 0, "botão de minimizar"),
+        (style & 0x4000_0000 == 0 && style & 0x1_0000 != 0, "botão de maximizar"),
+        (style & 0x20_0000 != 0, "rolagem vertical"),
+        (style & 0x10_0000 != 0, "rolagem horizontal"),
+        (style & 0x8000_0000 != 0, "solta (popup)"),
+        (style & 0x4000_0000 != 0, "filha"),
+        (extended & 0x10 != 0, "aceita arquivos arrastados"),
+        (extended & 0x4_0000 != 0, "sempre na barra de tarefas"),
+        (extended & 0x40_0000 != 0, "da direita para a esquerda"),
+    ]
+    .into_iter()
+    .filter(|(on, _)| *on)
+    .map(|(_, text)| tr(text))
+    .collect::<Vec<_>>()
+    .join(", ")
+}
+
 /// O que se sabe de uma janela agora: visível ou não, o tamanho em que está e o que ela tem
 /// de diferente das outras.
 pub fn window_state(window: H) -> String {
     let style = unsafe { GetWindowLongA(window, -20) };
-    let first = unsafe { if IsWindowVisible(window) == 0 { "oculta" } else if IsIconic(window) != 0 { "minimizada" } else if IsZoomed(window) != 0 { "maximizada" } else { "visível" } };
+    let first = unsafe { if messages_only(window) { "só de mensagens" } else if IsWindowVisible(window) == 0 { "oculta" } else if IsIconic(window) != 0 { "minimizada" } else if full_screen(window) { "em tela cheia" } else if IsZoomed(window) != 0 { "maximizada" } else { "visível" } };
     let marks = [(style & 8 != 0, "sempre à frente"), (style & 0x80 != 0, "de ferramentas"), (style & 0x8_0000 != 0, "transparente"), (style & 0x20 != 0, "deixa passar os cliques")];
     let mut found: Vec<String> = hung(window).then_some("Não respondendo").into_iter().chain([first]).chain(marks.into_iter().filter(|(on, _)| *on).map(|(_, text)| text)).map(tr).collect();
     let (mut color, mut opacity, mut used) = (0, 0u8, 0);
@@ -541,17 +692,15 @@ pub fn window_state(window: H) -> String {
 fn all_windows(sys: &Sys) -> Vec<Row> {
     let mut monitors: Vec<H> = Vec::new();
     unsafe { EnumDisplayMonitors(0, 0, monitor_of, &mut monitors as *mut _ as isize) };
+    let (front, copied) = unsafe { (GetForegroundWindow(), GetClipboardOwner()) };
     windows_open()
         .into_iter()
+        .chain(message_windows())
         .map(|window| {
             let mut pid = 0;
             let thread = unsafe { GetWindowThreadProcessId(window, &mut pid) };
-            let class = read(260, |to, n| {
-                aw!(GetClassNameA / GetClassNameW(window, to, n as i32));
-            });
-            let (mut area, mut children) = (Rect::default(), 0u32);
+            let (class, area, mut children) = (class_of(window), area_of(window), 0u32);
             let owner = unsafe {
-                GetWindowRect(window, &mut area);
                 EnumChildWindows(window, count, &mut children as *mut _ as isize);
                 GetWindow(window, 4)
             };
@@ -560,6 +709,13 @@ fn all_windows(sys: &Sys) -> Vec<Row> {
             let on = unsafe { MonitorFromWindow(window, 0) };
             let monitor = monitors.iter().position(|m| *m == on).filter(|_| monitors.len() > 1);
             let unicode = if windows().nt { if unsafe { IsWindowUnicode(window) } != 0 { "Unicode" } else { "ANSI" } } else { "" };
+            let (style, extended) = unsafe { (GetWindowLongA(window, -16) as u32, GetWindowLongA(window, -20) as u32) };
+            let notes = [
+                (window == front, "é a janela em uso"),
+                (window == copied, "foi dela a última cópia para a área de transferência"),
+                (style & 0x800_0000 != 0, "não aceita cliques nem teclas agora"),
+            ];
+            let notes = notes.into_iter().filter(|(is, _)| *is).map(|(_, text)| tr(text)).collect::<Vec<_>>().join(" · ");
             window_row(sys, window, pid, |image| {
                 vec![
                     t(title(window)),
@@ -574,6 +730,8 @@ fn all_windows(sys: &Sys) -> Vec<Row> {
                     t(owner),
                     monitor.map_or_else(Cell::default, |at| n(at + 1)),
                     t(unicode),
+                    t(style_of(style, extended)),
+                    t(notes),
                 ]
             })
         })
@@ -586,14 +744,34 @@ pub fn process_key(pid: u32) -> String {
     format!("{pid:X}")
 }
 
-/// Quantos objetos gráficos (0) ou de janela (1) um processo tem; só do 2000 em diante.
-pub fn gui_objects(pid: u32) -> Option<[u32; 2]> {
-    let handle = if windows().major >= 5 && pid > 4 { unsafe { OpenProcess(0x400, 0, pid) } } else { 0 };
-    (handle != 0).then(|| unsafe {
-        let found = [0, 1].map(|kind| GetGuiResources(handle, kind));
-        CloseHandle(handle);
-        found
-    })
+/// Os processadores de uma máscara: "0, 1". Com um só no computador, não há o que dizer.
+pub fn processors(mask: u32, all: u32) -> String {
+    let every = if all >= 32 { u32::MAX } else { (1 << all) - 1 };
+    match all {
+        0 | 1 => String::new(),
+        _ if mask & every == every => tr("Todos"),
+        _ => (0..32).filter(|bit| mask >> bit & 1 != 0).map(|bit| bit.to_string()).collect::<Vec<_>>().join(", "),
+    }
+}
+
+/// "Sim", "Não" ou "-" onde não se sabe.
+pub fn yes_no(value: Option<bool>) -> Cell {
+    t(value.map_or("-".to_string(), |on| tr(if on { "Sim" } else { "Não" })))
+}
+
+/// Os programas do Windows 3.1, que o NT abre todos dentro de um processo só: cada um numa
+/// linha, sob o dele.
+fn old_programs(p: &sys::Process) -> Vec<Row> {
+    let one = |(task, name, path): (u32, String, String)| {
+        let file = sys::file(&path);
+        let mut cells = vec![Cell::default(); PAGES[PROCESSES].columns.len()];
+        let shown = if path.is_empty() { name } else { name_of(&path).to_string() };
+        for (at, cell) in [(0, t(shown)), (5, t(&p.info.user)), (6, t(file.description)), (7, t(&path)), (14, t(file.company)), (19, t(file.version)), (42, t(&p.name)), (43, t(tr("Janelas"))), (44, t(tr("16 bits"))), (58, t(file.original)), (59, t(file.copyright))] {
+            cells[at] = cell;
+        }
+        Row { key: format!("{}|{task:X}", process_key(p.pid)), parent: Some(process_key(p.pid)), cells, path, target: Target::Task16(p.pid, task), ..Row::default() }
+    };
+    sys::old_programs(p.pid).into_iter().map(one).collect()
 }
 
 fn processes(sys: &mut Sys) -> Vec<Row> {
@@ -604,13 +782,21 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
     }
     let sys = &*sys;
     let now = present();
-    sys.processes
+    let wants = |column: usize| sys.wanted.contains(&column);
+    let sockets = if wants(56) || wants(57) { crate::connections::counts() } else { None };
+    let old: Vec<Row> = sys.processes.iter().filter(|p| nt && p.name.eq_ignore_ascii_case("ntvdm.exe")).flat_map(old_programs).collect();
+    let mut rows: Vec<Row> = sys.processes
         .iter()
         .map(|p| {
             // O que só o NT conta, e o que só o 2000 em diante conta.
             let more = nt.then_some(&p.more);
             let calls = |at: usize| maybe(p.more.calls, |calls| n(calls[at]));
-            let objects = gui_objects(p.pid);
+            let live = sys::live(p.pid);
+            let objects = live.objects;
+            let socket = |listening: bool| maybe(sockets.as_ref(), |list| {
+                let count = list.iter().filter(|(pid, other)| *pid == p.pid && *other == listening).count();
+                if count == 0 { valued(String::new(), 0) } else { n(count) }
+            });
             // Pai que abriu depois do filho é outro processo com o número reaproveitado.
             let parent = sys.process(p.parent).filter(|above| above.pid != p.pid && above.started <= p.started);
             let info = &p.info;
@@ -631,7 +817,7 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
                     maybe(p.private_k, n),
                     maybe(p.handles, n),
                     maybe(p.session, n),
-                    t(tr(sys::priority(p.pid))),
+                    t(tr(live.priority)),
                     t(&info.company),
                     t(&info.command),
                     if p.started == 0 { t("") } else { valued(moment(p.started), p.started) },
@@ -664,13 +850,35 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
                     maybe(objects, |o| n(o[1])),
                     maybe(Some(p.started).filter(|at| *at != 0 && *at <= now), |at| valued(duration((now - at) / 10_000_000), now - at)),
                     t(parent.map_or("", |above| &above.name)),
+                    t(tr(info.kind)),
+                    t(tr(info.platform)),
+                    t(if wants(45) { sys::Parameters::of(p.pid).folder } else { String::new() }),
+                    t(live.affinity.map_or(String::new(), |mask| processors(mask, sys.processors))),
+                    t(""),
+                    t(""),
+                    maybe(more, |m| n(m.fault_rate)),
+                    maybe(more, |m| n(m.peak_paged_k)),
+                    maybe(more, |m| n(m.peak_nonpaged_k)),
+                    maybe(more, |m| n(m.switch_rate)),
+                    yes_no(live.dep),
+                    t(tr(info.downloaded)),
+                    t(&info.compatibility),
+                    socket(false),
+                    socket(true),
+                    t(&info.original),
+                    t(&info.copyright),
+                    yes_no(live.debugged),
+                    t(&info.shortcut),
+                    yes_no(live.in_job),
                 ],
                 path: info.path.clone(),
                 pid: p.pid,
                 ..Row::default()
             }
         })
-        .collect()
+        .collect();
+    rows.extend(old);
+    rows
 }
 
 /// Um arquivo carregado por um processo, e onde. `uses` é de todos os processos, e só o 95,
@@ -739,6 +947,11 @@ fn modules(pids: &[u32]) -> Vec<Row> {
                 n(module.size >> 10),
                 when(file.modified),
                 maybe(module.uses, n),
+                t(""),
+                t(""),
+                t(file.original),
+                t(file.copyright),
+                t(tr(crate::image::downloaded(&module.path))),
             ];
             Row { key, cells, pid: pids[0], path: module.path, ..Row::default() }
         })
@@ -827,7 +1040,25 @@ fn installed(text: &str) -> Option<[u16; 8]> {
     (digits.len() == 8 && (1990..2100).contains(&year) && (1..13).contains(&month) && (1..32).contains(&day)).then_some([year, month, 0, day, 0, 0, 0, 0])
 }
 
+/// O que o tipo de uma atualização quer dizer; o que não se conhece fica como veio.
+fn update_kind(kind: &str) -> String {
+    match kind.replace(' ', "").to_ascii_lowercase().as_str() {
+        "securityupdate" => tr("Atualização de segurança"),
+        "servicepack" => tr("Service pack"),
+        "" | "update" | "hotfix" | "updaterollup" => tr("Atualização"),
+        _ => kind.to_string(),
+    }
+}
+
+/// O desinstalador que não está mais no disco: "Remover" não teria o que abrir.
+fn lost(command: &str, installer: bool) -> bool {
+    // O do Windows Installer é ele mesmo, que sempre existe.
+    let path = search(&executable(command));
+    !installer && path.contains('\\') && !missing(&path).is_empty()
+}
+
 fn uninstallers() -> Vec<Row> {
+    let used = crate::used::opened();
     let path = "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
     let mut rows = Vec::new();
     for root in [HKLM, HKCU] {
@@ -857,7 +1088,17 @@ fn uninstallers() -> Vec<Row> {
             if entry.number("NoRemove") == Some(1) {
                 seen.push(tr("não pode ser removido"));
             }
-            let size_k = entry.number("EstimatedSize").filter(|k| *k > 0);
+            let installer = entry.number("WindowsInstaller") == Some(1);
+            if lost(&command, installer) {
+                seen.insert(0, tr("o desinstalador não está mais no disco"));
+            }
+            let (cache, place) = (crate::used::installed(&name), text("InstallLocation"));
+            // O que se mediu vale mais do que o instalador disse, e este mais do que o Windows estimou.
+            let measured = crate::measure::folder(&place).and_then(|folder| crate::measure::known(&folder));
+            let bytes = measured.or(entry.number("EstimatedSize").filter(|k| *k > 0).map(|k| (k as u64) << 10)).or(cache.size);
+            let icon = text("DisplayIcon");
+            let opened = [place.as_str(), crate::config::folder_of(icon.trim_matches('"')), crate::config::folder_of(&executable(&command))].into_iter().find_map(|folder| crate::used::within(&used, folder));
+            let last = opened.map(|(_, last)| last).max(cache.last);
             rows.push(Row {
                 key: format!("{root:X}{name}"),
                 cells: vec![
@@ -866,12 +1107,15 @@ fn uninstallers() -> Vec<Row> {
                     t(text("DisplayVersion")),
                     t(&command),
                     date,
-                    size_k.map_or_else(Cell::default, |k| valued(size((k as u64) << 10), k)),
-                    t(text("InstallLocation")),
+                    bytes.map_or_else(Cell::default, |bytes| valued(size(bytes), bytes)),
+                    t(place),
                     t(tr(if root == HKLM { "todos os usuários" } else { "este usuário" })),
-                    t(if update { if kind.is_empty() { tr("Atualização") } else { kind } } else { String::new() }),
+                    t(if update { update_kind(&kind) } else { String::new() }),
                     t(text("InstallSource")),
                     t(seen.join(" · ")),
+                    when(last),
+                    opened.map_or_else(Cell::default, |(times, _)| n(times)),
+                    cache.frequency.map_or_else(Cell::default, n),
                 ],
                 path: search(&executable(&command)),
                 command,
@@ -955,18 +1199,21 @@ pub fn free_space(root: &[u8]) -> Option<(u64, u64)> {
     }
 }
 
-fn history(sys: &Sys) -> Vec<Row> {
-    sys.events
-        .iter()
-        .enumerate()
-        .rev()
-        .map(|(i, e)| Row {
-            key: format!("{i}{}{}", e.pid, clock(&e.when)),
-            cells: vec![valued(format!("{} {}", date(&e.when), clock(&e.when)), i), t(tr(e.what)), t(&e.name), if e.pid == 0 { Cell::default() } else { id(e.pid) }, t(&e.path), t(&e.details)],
+/// O que o programa viu, com o que o Windows anotou no meio (`noted`), do mais novo para o
+/// mais antigo.
+fn history(sys: &Sys, noted: bool) -> Vec<Row> {
+    let row = |key: String, e: &sys::Event| Row {
+            key,
+            cells: vec![valued(format!("{} {}", date(&e.when), clock(&e.when)), file_time(&e.when)), t(tr(e.what)), t(&e.name), if e.pid == 0 { Cell::default() } else { id(e.pid) }, t(&e.path), t(&e.details)],
             path: e.path.clone(),
             ..Row::default()
-        })
-        .collect()
+    };
+    let mut rows: Vec<Row> = sys.events.iter().enumerate().rev().map(|(i, e)| row(format!("{i}{}{}", e.pid, clock(&e.when)), e)).collect();
+    if noted {
+        crate::noted::with_all(|all| rows.extend(all.iter().map(|(at, e)| row(format!("log{at:X}{}", e.what), e))));
+        rows.sort_by_key(|row| core::cmp::Reverse(row.cells[0].number));
+    }
+    rows
 }
 
 /// A pasta de um arquivo, se ele tiver uma.
@@ -1011,6 +1258,21 @@ mod tests {
         divide(&mut rows, &["x", "y"], owner);
         divide(&mut rows, &["r", "s"], state);
         assert_eq!(shape(&rows), "1<- 2</x/s 3</x 4</x/s x<- s</x");
+    }
+
+    #[test]
+    fn janelas_pelo_estilo_e_pelo_lugar() {
+        let screen = Rect::new(0, 0, 640, 480);
+        assert!(covers(&Rect::new(-1, 0, 640, 481), &screen) && !covers(&Rect::new(0, 0, 640, 450), &screen) && !covers(&screen, &Rect::default()));
+        assert_eq!(style_of(0x14CF_0000, 0), ["barra de título", "borda que se arrasta", "menu de sistema", "botão de minimizar", "botão de maximizar"].map(tr).join(", "));
+        assert_eq!(style_of(0x4000_0000, 0), tr("filha"));
+        assert_eq!([processors(1, 1), processors(0b10, 2), processors(3, 2)], [String::new(), "1".to_string(), tr("Todos")]);
+    }
+
+    #[test]
+    fn atualizacoes_e_desinstaladores() {
+        assert_eq!([update_kind("Security Update"), update_kind("Hotfix"), update_kind("Outro")], [tr("Atualização de segurança"), tr("Atualização"), "Outro".into()]);
+        assert!(lost("\"C:\\nao\\existe\\unins000.exe\" /x", false) && !lost("C:\\nao\\existe\\unins000.exe", true) && !lost("MsiExec.exe /X{1}", false));
     }
 
     #[test]

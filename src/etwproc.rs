@@ -255,7 +255,7 @@ pub fn drain(known: impl Fn(u32, i64) -> bool) -> Vec<Brief> {
 }
 
 /// "\Device\HarddiskVolume3" → "C:", de cada letra.
-fn drives() -> Vec<(String, String)> {
+pub fn drives() -> Vec<(String, String)> {
     let mask = unsafe { windows::Win32::Storage::FileSystem::GetLogicalDrives() };
     (0..26u8)
         .filter(|letter| mask >> letter & 1 != 0)
@@ -268,7 +268,7 @@ fn drives() -> Vec<(String, String)> {
         .collect()
 }
 
-fn with_drive(path: &str, drives: &[(String, String)]) -> String {
+pub fn with_drive(path: &str, drives: &[(String, String)]) -> String {
     drives.iter().filter(|(device, _)| !device.is_empty()).find_map(|(device, drive)| path.strip_prefix(device.as_str()).filter(|rest| rest.starts_with('\\')).map(|rest| format!("{drive}{rest}"))).unwrap_or_else(|| path.to_string())
 }
 

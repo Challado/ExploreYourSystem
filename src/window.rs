@@ -77,9 +77,13 @@ use crate::with_app;
 mod chips;
 mod menu;
 mod panel;
+mod statusbar;
 mod tables;
 pub use menu::SPEEDS;
-pub use tables::{migrate_columns, navigation_tree, reload as reload_table, set_navigation, set_tabs, tab_choices};
+#[cfg(test)]
+pub use statusbar::KEY as STATUS_FIELDS_KEY;
+pub use statusbar::{CHOOSE as STATUS_FIELDS, load as load_status_fields, open as choose_status_fields};
+pub use tables::{migrate_columns, navigate, navigation_tree, reload as reload_table, set_navigation, set_tabs, tab_choices};
 
 // --- Colunas ----------------------------------------------------------------
 
@@ -144,6 +148,8 @@ pub enum Col {
     Gpu,
     GpuMemory,
     GpuShared,
+    Npu,
+    NpuMemory,
     Other,
     NetIn,
     NetOut,
@@ -185,7 +191,7 @@ const fn column(col: Col, key: &'static str, title: &'static str, width: i32, ri
 }
 
 /// Todas as colunas disponíveis, na ordem em que são exibidas.
-const COLUMNS: [ColumnDef; 129] = [
+const COLUMNS: [ColumnDef; 147] = [
     column(Col::Name, "name", "Nome da imagem", 300, false, true),
     column(Col::Pid, "pid", "PID", 64, true, true),
     column(Col::Cpu, "cpu", "CPU", 60, true, true),
@@ -193,6 +199,8 @@ const COLUMNS: [ColumnDef; 129] = [
     column(Col::Gpu, "gpu", "GPU", 60, true, false),
     column(Col::GpuMemory, "gpu_memory", "Memória de GPU (K)", 120, true, false),
     column(Col::GpuShared, "gpu_shared", "Mem. GPU compartilhada (K)", 160, true, false),
+    column(Col::Npu, "npu", "NPU", 60, true, false),
+    column(Col::NpuMemory, "npu_memory", "Memória de NPU (K)", 120, true, false),
     column(Col::Memory, "memory", "Mem usada (K)", 96, true, true),
     column(Col::Private, "private", "Tam. VM (K)", 96, true, true),
     column(Col::PrivateWs, "private_ws", "Mem privada em uso (K)", 140, true, false),
@@ -315,6 +323,22 @@ const COLUMNS: [ColumnDef; 129] = [
     column(Col::Fact(Datum::Guard(9)), "guard_extension", "Extensões de outros programas proibidas", 303, false, false),
     column(Col::Fact(Datum::Guard(10)), "guard_font", "Só fontes do sistema", 170, false, false),
     column(Col::Fact(Datum::Guard(11)), "guard_image", "Módulos da rede proibidos", 205, false, false),
+    column(Col::Fact(Datum::Net), "dotnet", "Código .NET", 100, false, false),
+    column(Col::Fact(Datum::Original), "original", "Nome original do arquivo", 170, false, false),
+    column(Col::Fact(Datum::Copyright), "copyright", "Direitos autorais", 240, false, false),
+    column(Col::Fact(Datum::Origin), "origin", "Baixado de", 260, false, false),
+    column(Col::Fact(Datum::Compat), "compatibility", "Modo de compatibilidade", 200, false, false),
+    column(Col::Fact(Datum::Sha256), "sha256", "SHA-256 do arquivo", 430, false, false),
+    column(Col::Fact(Datum::Devices), "devices", "Câmera, microfone e localização", 230, false, false),
+    column(Col::Fact(Datum::Sound), "sound", "Som", 180, false, false),
+    column(Col::Fact(Datum::Connections), "connections", "Conexões abertas", 120, true, false),
+    column(Col::Fact(Datum::Listening), "listening", "Portas em escuta", 120, true, false),
+    column(Col::Fact(Datum::GpuCard), "gpu_card", "Placa de vídeo em uso", 190, false, false),
+    column(Col::Fact(Datum::GpuEngine), "gpu_engine", "Motor da placa em uso", 190, false, false),
+    column(Col::Fact(Datum::Debugged), "debugged", "Sendo depurado", 120, false, false),
+    column(Col::Fact(Datum::Shortcut), "shortcut", "Aberto pelo atalho", 260, false, false),
+    column(Col::Fact(Datum::Guard(12)), "guard_sehop", "Tratadores de erro conferidos (SEHOP)", 270, false, false),
+    column(Col::Fact(Datum::Guard(13)), "guard_redirection", "Desvios de pasta sem administrador recusados", 310, false, false),
 ];
 
 /// O que abre a lista das escolhas permanentes, igual em todo lugar.
@@ -477,7 +501,7 @@ fn shown_text(col: Col, text: &str) -> std::borrow::Cow<'_, str> {
         Col::Name | Col::ParentName | Col::Title | Col::User | Col::Company | Col::Description | Col::Path | Col::Arguments | Col::Services => text.into(),
         Col::Fact(datum) if datum.raw() => text.into(),
         // Enquanto não chega, o aviso é nosso; depois, é o nome no certificado.
-        Col::Fact(Datum::Signer) if text != crate::signature::WAITING => text.into(),
+        Col::Fact(Datum::Signer | Datum::Sha256) if text != crate::signature::WAITING => text.into(),
         _ => crate::lang::tr(text),
     }
 }
@@ -888,6 +912,9 @@ const STATUS_CORES_KEY: &str = "window.statuscores";
 const fn switch(key: &'static str, default: bool, menu: &'static str, label: &'static str) -> Switch {
     Switch { key, default, menu, label }
 }
+
+/// Onde está a escolha dos campos da barra: ao lado do liga/desliga dela.
+pub const STATUS_SWITCH: usize = 4;
 
 pub const SWITCHES: [Switch; 6] = [
     switch(TOPMOST_KEY, false, "Manter a janela por &cima das outras", "Manter a janela por cima das outras"),
@@ -1356,7 +1383,7 @@ impl Window {
         self.view.page == sections::GPU
             // A página Performance mostra quem mais usa cada placa.
             || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_gpu())
-            || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared)))
+            || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared | Col::Npu | Col::NpuMemory | Col::Fact(Datum::GpuCard | Datum::GpuEngine))))
     }
 
     /// Há alguma coluna do que chega aos discos à mostra (custa outra leitura de todos os processos).
@@ -1407,6 +1434,7 @@ impl Window {
         let flag = |yes: bool| if yes { "1" } else { "" }.to_string();
         let signed = self.view.visible.iter().any(|c| matches!(c, Col::Fact(Datum::Signature | Datum::Signer)))
             || self.table.choices.get(&sections::PROCESSES).and_then(|chosen| chosen.last()).is_some_and(|choice| !choice.is_empty());
+        let watched = crate::consent::anyone();
         let mut data = sections::Data::default();
         let mut pids = Vec::new();
         for p in m.procs.values() {
@@ -1424,6 +1452,9 @@ impl Window {
             cells[cell::GPU] = flag(crate::gpu::usage_text(p.gpu).is_some());
             cells[cell::NET] = flag(p.net[0] + p.net[1] > 0.0);
             cells[cell::WINDOW] = flag(self.windowed.1.contains(&p.pid));
+            cells[cell::SOUND] = flag(crate::sound::playing(p.pid));
+            // O pacote só se pergunta quando há alguém usando algo.
+            cells[cell::DEVICES] = flag(watched && crate::procinfo::uses_devices(p, &self.extra_mut(p).path));
             // Conferir lê o executável inteiro: só com a coluna à mostra.
             if signed {
                 cells[cell::SIGNATURE] = self.text(Col::Fact(Datum::Signature), p, m);
@@ -1576,7 +1607,7 @@ impl Window {
         let select = (index != self.selected_index).then_some(index);
         self.selected_index = index;
 
-        let status = status_line(m);
+        let status = statusbar::line(m);
         Sync {
             list: self.list,
             status: self.status,
@@ -1786,6 +1817,9 @@ impl Window {
             Col::GpuMemory => thousands(p.gpu_memory / 1024),
             Col::GpuShared if p.gpu_shared == 0 => String::new(),
             Col::GpuShared => thousands(p.gpu_shared / 1024),
+            Col::Npu => crate::gpu::usage_text(p.npu).unwrap_or_default(),
+            Col::NpuMemory if p.npu_memory == 0 => String::new(),
+            Col::NpuMemory => thousands(p.npu_memory / 1024),
             Col::Other => rate(p.io[2]),
             Col::NetIn => net_rate(p.net[0]),
             Col::NetOut => net_rate(p.net[1]),
@@ -2144,31 +2178,6 @@ fn update_sort_arrow() {
     // Aqui a "coluna de dados" é a própria posição.
     let sort = sort.and_then(|(col, descending)| Some((visible.iter().position(|c| *c == col)?, descending)));
     crate::ui::sort_arrow(list, 0..visible.len(), sort);
-}
-
-/// O resumo do sistema que fica na barra de status.
-fn status_line(m: &Metrics) -> String {
-    // Contagens, repartição da CPU, memória, swap, faltas e E/S.
-    const MB: u64 = 1024 * 1024;
-    format!(
-        "  Processos: {}    Threads: {}    Identificadores: {}    CPU: {:.0} %    C1: {:.0} %    C2: {:.0} %    C3: {:.0} %    DPC: {:.1} %    Interrupção: {:.1} %    Privilegiado: {:.0} %    Memória total: {} MB    Cache: {} MB    Disponível: {} MB    Swap: {:.0} %    Faltas: {}/s    E/S: {} KB/s",
-        m.live,
-        thousands(m.threads as u64),
-        thousands(m.handles as u64),
-        m.cpu,
-        m.cstates[0],
-        m.cstates[1],
-        m.cstates[2],
-        m.dpc,
-        m.interrupt,
-        m.privileged,
-        thousands(m.mem_total / MB),
-        thousands(m.cache / MB),
-        thousands(m.mem_total.saturating_sub(m.mem_used) / MB),
-        m.swap_percent(),
-        thousands(m.faults as u64),
-        thousands((m.io.iter().sum::<f32>() / 1024.0) as u64),
-    )
 }
 
 /// Refaz a lista depois de uma mudança de exibição e repinta tudo.
@@ -3139,6 +3148,8 @@ fn number(col: Col, p: Option<&Proc>, m: &Metrics) -> Option<f64> {
         Col::Gpu => (p.gpu * 100.0).round() as f64,
         Col::GpuMemory => (p.gpu_memory / 1024) as f64,
         Col::GpuShared => (p.gpu_shared / 1024) as f64,
+        Col::Npu => (p.npu * 100.0).round() as f64,
+        Col::NpuMemory => (p.npu_memory / 1024) as f64,
         Col::Other => (p.io[2] / 1024.0).round() as f64,
         Col::NetIn => (p.net[0] / 1024.0).round() as f64,
         Col::NetOut => (p.net[1] / 1024.0).round() as f64,
@@ -3381,6 +3392,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 CMD_DETAILS..=1999 if lparam.0 == 0 => run_command(hwnd, id),
                 tables::CMD_PAGE..=2099 if lparam.0 == 0 => tables::set_page(id - tables::CMD_PAGE),
                 2100..=tables::CMD_TABLE_LAST if lparam.0 == 0 => tables::run(hwnd, id),
+                tables::CMD_LATE..=tables::CMD_LATE_LAST if lparam.0 == 0 => tables::run(hwnd, id),
                 tables::CMD_ROW_PROCESS..=2999 if lparam.0 == 0 => tables::run_row_process(hwnd, id),
                 tables::CMD_NAV_TABS..=2201 if lparam.0 == 0 => set_navigation(id > tables::CMD_NAV_TABS),
                 tables::CMD_SORT..=2399 if lparam.0 == 0 => tables::sort_by(id - tables::CMD_SORT),
@@ -3409,6 +3421,12 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     let _ = unsafe { windows::Win32::UI::WindowsAndMessaging::GetCursorPos(&mut at) };
                 }
                 tables::tabs_menu(hwnd, at);
+                return LRESULT(0);
+            }
+            if let Some(Some(status)) = with_app(|app| app.window.as_ref().map(|w| w.status))
+                && wparam.0 == status.0 as usize
+            {
+                statusbar::menu(hwnd, status, screen);
                 return LRESULT(0);
             }
             if let Some(Some((list, table))) = with_app(|app| app.window.as_ref().map(|w| (w.list, w.table_list))) {

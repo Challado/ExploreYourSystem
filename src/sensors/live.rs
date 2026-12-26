@@ -33,6 +33,7 @@ pub fn devices(m: &Metrics, detail: bool, list: bool, network: bool) -> Vec<Devi
 /// O dispositivo de mentira da imagem na tela.
 pub(super) const SCREEN: &str = "frames";
 const FRAMES: &str = "Quadros por segundo";
+const LOW: &str = "1% mais lentos";
 
 /// Os quadros do programa em primeiro plano; `name` diz como ele se chama.
 fn frames(state: &crate::frames::State, name: impl Fn(u32) -> String) -> Option<Device> {
@@ -43,10 +44,17 @@ fn frames(state: &crate::frames::State, name: impl Fn(u32) -> String) -> Option<
         State::Measured(pid, frames) => {
             let program = Some(name(*pid)).filter(|name| !name.is_empty()).unwrap_or_else(|| "o programa em primeiro plano".to_string());
             match frames {
-                Some((rate, worst)) => vec![
-                    number(FRAMES, Kind::Frames, *rate, program),
-                    number("Quadro mais demorado", Kind::Time, *worst, "no último segundo; bem acima da média, a imagem engasga"),
-                ],
+                Some(pace) => {
+                    let mut out = vec![number(FRAMES, Kind::Frames, pace.rate, program)];
+                    // Enquanto não há quadros que cheguem, a linha espera, sem número.
+                    out.push(match pace.low {
+                        Some(low) => number(LOW, Kind::Frames, low, "a que ritmo saíram os 1% de quadros mais demorados dos últimos 10 segundos: longe da média, o jogo engasga"),
+                        None => words(LOW, Kind::Frames, "juntando quadros…", "são precisos pelo menos 100 quadros em 10 segundos"),
+                    });
+                    out.push(number("Tempo médio de quadro", Kind::Time, 1000.0 / pace.rate, "no último segundo"));
+                    out.push(number("Quadro mais demorado", Kind::Time, pace.worst, "no último segundo; bem acima da média, a imagem engasga"));
+                    out
+                }
                 None => vec![words(FRAMES, Kind::Frames, "nenhum agora", format!("{program} está parado ou desenha de um jeito que o Windows não conta"))],
             }
         }
@@ -260,9 +268,13 @@ mod tests {
     fn os_quadros_na_forma_de_sensor() {
         let name = |pid: u32| if pid == 7 { "jogo.exe".to_string() } else { String::new() };
         assert!(frames(&State::Waiting, name).is_none());
-        let device = frames(&State::Measured(7, Some((143.2, 11.4))), name).unwrap();
+        let pace = |low| crate::frames::Pace { rate: 143.2, worst: 11.4, low };
+        let device = frames(&State::Measured(7, Some(pace(Some(88.0)))), name).unwrap();
         assert_eq!((device.readings[0].detail.as_str(), device.readings[0].kind.text(143.2)), ("jogo.exe", "143 fps".to_string()));
-        assert_eq!(device.readings.len(), 2);
+        assert_eq!(device.readings.len(), 4);
+        assert!(matches!(device.readings[1].value, Value::Number(low) if low == 88.0) && matches!(device.readings[2].value, Value::Number(ms) if (ms - 6.98).abs() < 0.01));
+        let waiting = frames(&State::Measured(7, Some(pace(None))), name).unwrap();
+        assert!(matches!(waiting.readings[1].value, Value::Text(_)));
         let device = frames(&State::Measured(9, None), name).unwrap();
         assert!(device.readings[0].detail.starts_with("o programa em primeiro plano está"));
     }

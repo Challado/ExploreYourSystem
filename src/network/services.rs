@@ -43,12 +43,43 @@ fn ask(class: &str, most: usize) -> Vec<Object> {
 
 /// Um ajuste de sim ou não: o que o serviço responde, o que está no registro ou, sem
 /// nenhum dos dois, só que vale o padrão.
-fn setting(item: &str, answered: &str, stored: Option<u32>, detail: &str) -> Line {
+fn told<'a>(answered: &'a str, stored: Option<u32>) -> &'a str {
     match (answered, stored) {
-        ("", None) => line(item, "O padrão deste Windows", detail),
-        ("", Some(on)) => line(item, yes_no(on != 0), detail),
-        (answer, _) => line(item, answer, detail),
+        ("", None) => "O padrão deste Windows",
+        ("", Some(on)) => yes_no(on != 0),
+        (answer, _) => answer,
     }
+}
+
+fn setting(item: &str, answered: &str, stored: Option<u32>, detail: &str) -> Line {
+    line(item, told(answered, stored), detail)
+}
+
+const SMB: &str = r"root\Microsoft\Windows\SMB";
+const SMB_SERVER: &str = r"SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters";
+const SMB_CLIENT: &str = r"SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters";
+
+/// O que o compartilhamento responde de si (Windows 8 em diante).
+fn smb(class: &str) -> Object {
+    wmi::answer(SMB, class, "GetConfiguration").ok().and_then(|found| found.into_iter().next()).unwrap_or_default()
+}
+
+/// Entrar em servidores como convidado: a política manda no ajuste.
+fn guest() -> Option<u32> {
+    let get = |path: &str| local(path).and_then(|key| key.dword("AllowInsecureGuestAuth"));
+    get(r"SOFTWARE\Policies\Microsoft\Windows\LanmanWorkstation").or_else(|| get(SMB_CLIENT))
+}
+
+/// Exige assinatura de quem chega, exige a dos outros e entra como convidado: as mesmas
+/// respostas aqui e na página Segurança.
+pub fn share_rules() -> [String; 3] {
+    let (server, client) = (smb("MSFT_SmbServerConfiguration"), smb("MSFT_SmbClientConfiguration"));
+    let stored = |path: &str| local(path).and_then(|key| key.dword("RequireSecuritySignature"));
+    [
+        told(get(&server, "RequireSecuritySignature"), stored(SMB_SERVER)).to_string(),
+        told(get(&client, "RequireSecuritySignature"), stored(SMB_CLIENT)).to_string(),
+        told(get(&client, "EnableInsecureGuestLogons"), guest()).to_string(),
+    ]
 }
 
 /// O SMB 1 de um lado: o ajuste, se há, e se a peça dele está instalada.
@@ -61,11 +92,9 @@ fn old_smb(answered: &str, stored: Option<u32>, installed: bool) -> &'static str
 }
 
 fn sharing() -> Vec<Entry> {
-    const SMB: &str = r"root\Microsoft\Windows\SMB";
-    let config = |class: &str| wmi::answer(SMB, class, "GetConfiguration").ok().and_then(|found| found.into_iter().next()).unwrap_or_default();
-    let (server, client) = (config("MSFT_SmbServerConfiguration"), config("MSFT_SmbClientConfiguration"));
-    let own = local(r"SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters");
-    let other = local(r"SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters");
+    let (server, client) = (smb("MSFT_SmbServerConfiguration"), smb("MSFT_SmbClientConfiguration"));
+    let own = local(SMB_SERVER);
+    let other = local(SMB_CLIENT);
     let own = |name: &str| own.as_ref().and_then(|key| key.dword(name));
     let other = |name: &str| other.as_ref().and_then(|key| key.dword(name));
     let root = std::env::var("SystemRoot").unwrap_or_default();
@@ -83,7 +112,7 @@ fn sharing() -> Vec<Entry> {
             setting("Exige assinatura dos outros", get(&client, "RequireSecuritySignature"), other("RequireSecuritySignature"), "sem ela, dá para alterar os dados no caminho"),
             setting("Cifra o que compartilha", get(&server, "EncryptData"), own("EncryptData"), "SMB 3"),
             setting("Recusa quem não cifra", get(&server, "RejectUnencryptedAccess"), own("RejectUnencryptedAccess"), "só vale com a cifra ligada"),
-            setting("Entra em servidores como convidado, sem senha", get(&client, "EnableInsecureGuestLogons"), other("AllowInsecureGuestAuth"), "inseguro: não dá para saber se o servidor é o certo"),
+            setting("Entra em servidores como convidado, sem senha", get(&client, "EnableInsecureGuestLogons"), guest(), "inseguro: não dá para saber se o servidor é o certo"),
         ],
     )
 }

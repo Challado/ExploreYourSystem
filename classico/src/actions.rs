@@ -42,6 +42,9 @@ const CLEAR_HISTORY: usize = 24;
 const SET_LIMIT: usize = 25;
 const ALL_LIMITS: usize = 26;
 const DETAILS: usize = 27;
+const CLOSE_HANDLE: usize = 28;
+const MEASURE: usize = 29;
+const IN_POPUP: usize = 30;
 const PRIORITY: usize = 30;
 const START_TYPE: usize = 40;
 
@@ -62,14 +65,28 @@ pub fn menu(main: H, at: Point) {
                 menu.item(REMOVE_ENTRY, "Excluir a entrada…").line();
             }
             UNINSTALL if !row.command.is_empty() => {
-                menu.item(UNINSTALL_IT, "Desinstalar…").line();
+                menu.item(UNINSTALL_IT, "Desinstalar…");
+                if row.cells.get(6).is_some_and(|cell| crate::measure::folder(&cell.text).is_some()) {
+                    menu.item(MEASURE, "Medir o tamanho da pasta");
+                }
+                menu.line();
             }
             SENSORS if row.target != Target::Nothing => {
-                menu.item(SET_LIMIT, "Limites e aviso deste sensor…").line();
+                menu.item(SET_LIMIT, "Limites e aviso deste sensor…");
+                if let Target::Sensor(key) = &row.target {
+                    menu.check(IN_POPUP, "Mostrar no popup", with(|app| crate::tray::chosen(&app.config).contains(key)).unwrap_or(false));
+                }
+                menu.line();
             }
             _ => {}
         }
         match &row.target {
+            Target::Handle(..) => {
+                menu.item(CLOSE_HANDLE, "Fechar identificador…").line();
+            }
+            Target::Task16(..) => {
+                menu.item(KILL, "Encerrar tarefa").line();
+            }
             Target::Service(_) => {
                 menu.item(START_SERVICE, "Iniciar serviço").item(STOP_SERVICE, "Parar serviço").item(RESTART_SERVICE, "Reiniciar serviço");
                 let kinds = Menu::popup();
@@ -121,6 +138,7 @@ pub fn menu(main: H, at: Point) {
 pub fn act(main: H, action: usize) {
     if action == CLEAR_HISTORY {
         with(|app| app.sys.events.clear());
+        crate::noted::clear();
         return window::refresh(true);
     }
     if action == ALL_LIMITS {
@@ -143,6 +161,14 @@ pub fn act(main: H, action: usize) {
     };
     let name = row.cells.first().map(|c| c.text.trim().to_string()).unwrap_or_default();
     let done = match action {
+        MEASURE => {
+            if let Some(folder) = row.cells.get(6).and_then(|cell| crate::measure::folder(&cell.text)) {
+                if !crate::measure::start(&folder) {
+                    tell(main, &tr("Ainda está medindo outra pasta."));
+                }
+            }
+            return;
+        }
         COPY => {
             let text = row.cells.iter().map(|c| c.text.trim()).filter(|text| !text.is_empty()).collect::<Vec<_>>().join("\t");
             copy(main, &text);
@@ -162,6 +188,14 @@ pub fn act(main: H, action: usize) {
             Some(_) => return run(main, "explorer.exe", &format!("/select,{}", row.path)),
             None => return,
         },
+        IN_POPUP => {
+            if let Target::Sensor(key) = &row.target
+                && !crate::tray::choose(key)
+            {
+                tell(main, &fill("O popup mostra até {0} sensores.", &[&crate::tray::MOST.to_string()]));
+            }
+            return;
+        }
         SET_LIMIT => {
             if let Target::Sensor(key) = &row.target {
                 limitbox::open(main, key);
@@ -200,6 +234,25 @@ pub fn act(main: H, action: usize) {
                 Some(done) => done,
                 None => return,
             },
+            Target::Task16(host, task) if action == KILL => {
+                // Só ele termina: o processo em que mora tem os outros programas de 16 bits.
+                if !confirm(main, &fill("Finalizar {0}?", &[&name])) {
+                    return;
+                }
+                unsafe { VDMTerminateTaskWOW(*host, *task) != 0 }
+            }
+            Target::Handle(pid, handle, object) if action == CLOSE_HANDLE => {
+                let path = row.cells.get(3).map_or("", |cell| cell.text.as_str());
+                let (question, risk) = if row.path.is_empty() {
+                    ("Fechar este objeto dentro de {0} (PID {1})?", "O programa não é avisado: ele pode falhar ou parar de responder.")
+                } else {
+                    ("Fechar este arquivo dentro de {0} (PID {1})?", "O programa não é avisado: ele pode falhar ou perder dados que ainda não gravou.")
+                };
+                if !confirm(main, &format!("{}\n\n{path}\n\n{}", fill(question, &[&name, &pid.to_string()]), tr(risk))) {
+                    return;
+                }
+                crate::handles::close(*pid, *handle, *object)
+            }
             Target::Connection(entry) if action == CLOSE_CONNECTION => (unsafe { SetTcpEntry(entry.as_ptr()) }) == 0,
             Target::Value(root, key, value) if action == REMOVE_ENTRY => {
                 if !confirm(main, &fill("Excluir \"{0}\" da inicialização?", &[value])) {

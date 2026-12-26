@@ -28,6 +28,7 @@ pub(super) fn read(data: &mut Data, items: &mut Vec<(usize, Item)>, finder: &Fin
     for (key_name, title) in HANDLERS {
         add_group(data, items, &PLACE, title, handlers(key_name, &blocked, finder));
     }
+    add_group(data, items, &PLACE, "Comandos do menu de contexto", verbs(finder));
     add_group(data, items, &PLACE, "Sobreposições dos ícones", overlays(&blocked, finder));
     add_group(data, items, &PLACE, "Explorer — objetos carregados com a área de trabalho", desktop(finder));
     add_group(data, items, &PLACE, "Protocolos e filtros de conteúdo", protocols(finder));
@@ -127,6 +128,40 @@ fn handler(name: &str, value: &str) -> Option<(String, String)> {
         return Some((value.to_string(), title.to_string()));
     }
     name.starts_with('{').then(|| (name.to_string(), value.to_string()))
+}
+
+/// Os comandos que o menu de contexto oferece sem extensão nenhuma: `shell\<nome>\command`.
+fn verbs(finder: &Finder) -> Vec<Item> {
+    const WHEN: &str = "Ao ser escolhido no menu de contexto";
+    let mut out = Vec::new();
+    for label in ["HKLM", "HKCU"] {
+        for (kind, what) in KINDS {
+            let list = format!("Software\\Classes\\{kind}\\shell");
+            for name in open(label, &list, KEY_WOW64_64KEY).map(|key| key.subkeys()).unwrap_or_default() {
+                let path = format!("{list}\\{name}");
+                let Some(key) = open(label, &path, KEY_WOW64_64KEY) else { continue };
+                let run = open(label, &format!("{path}\\command"), KEY_WOW64_64KEY);
+                let part = |value: &str| run.as_ref().map_or(String::new(), |run| run.text(value));
+                let command = part("");
+                // Quem não tem comando aponta para uma classe COM, no comando ou no próprio item.
+                let class = [part("DelegateExecute"), key.text("ExplorerCommandHandler")].into_iter().find(|text| text.starts_with('{')).unwrap_or_default();
+                let title = [key.text("MUIVerb"), key.text("")].into_iter().map(|text| crate::facts::indirect(&text)).find(|text| !text.trim().is_empty()).unwrap_or_else(|| name.clone()).replace('&', "");
+                let registry = person::shown(label, &path);
+                let item = match (command.trim().is_empty(), class.is_empty()) {
+                    (true, true) => continue,
+                    (true, false) => class_item(format!("fixo||{registry}|comando"), &title, &class, KEY_WOW64_64KEY, finder, WHEN),
+                    _ => {
+                        let found = finder.program(&command);
+                        Item::fixed(&registry, "comando", title, command, found, WHEN)
+                    }
+                };
+                let has = |name: &str| key.value(name).is_some();
+                let item = own_place(item, label).note(what).note(if has("Extended") { "só com a tecla Shift" } else { "" }).changed(key.written());
+                out.push(item.ignored(has("LegacyDisable"), "Desativado").ignored(has("ProgrammaticAccessOnly"), "Fora do menu: só para programas"));
+            }
+        }
+    }
+    out
 }
 
 /// As marcas sobre os ícones (sincronizado, com erro…): o Windows só usa as primeiras.

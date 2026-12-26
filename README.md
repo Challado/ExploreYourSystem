@@ -32,8 +32,9 @@ completa para investigar processos e o sistema.
   numa lista para ver, trocar e remover.
 - **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
   vídeo, se você quiser) em área, linha ou barras, página montável com
-  gráficos próprios (também de um disco, placa ou sensor só), tráfego por
-  processo e escolha entre bytes ou bits por segundo. A página Rede traz a ficha
+  gráficos próprios (também de um disco, placa ou sensor só), de 1 minuto a 24
+  horas, com o valor onde o mouse estiver, os números de agora e quem mais
+  consome, tráfego por processo e escolha entre bytes ou bits por segundo. A página Rede traz a ficha
   inteira de cada placa (endereços, DHCP, DNS, rotas, vizinhos, Wi-Fi e rede
   celular, driver, o que ela faz pelo processador, contadores, configurações) e a
   do computador (alcance da Internet, proxy, redes conhecidas, uso de dados, nomes
@@ -71,7 +72,8 @@ completa para investigar processos e o sistema.
   consumo, temperaturas e ventoinha. E a ficha da placa: chip, arquitetura,
   transistores, núcleos, barramento e tipo da memória, limites de consumo e de
   temperatura, conexão PCI Express, Resizable BAR, vídeo que ela decodifica e
-  codifica, DirectX, Vulkan, OpenGL e OpenCL, e a ficha de cada monitor.
+  codifica, DirectX, Vulkan, OpenGL e OpenCL, a ficha de cada monitor e a NPU,
+  onde houver.
 - **Discos**: a ficha de cada um, como a das placas de vídeo: carga e velocidade
   de agora, saúde, temperatura e SMART, modelo, série e firmware, capacidade,
   setores lógico e físico, rotação e cache, partições e volumes (espaço livre,
@@ -86,10 +88,10 @@ completa para investigar processos e o sistema.
 - **Sistema**: serviços (conta, DLL, dependências, gatilhos, falhas), drivers e
   todos os dispositivos, com os que estão com problema; conexões com o dono, o tráfego e o
   firewall; janelas, arquivos abertos e outros objetos; execuções automáticas, da chave
-  Run às extensões do Explorer e ao WMI; desinstaladores, inclusive da loja; contas, grupos,
-  sessões e histórico de entradas; segurança (antivírus, firewall, acesso remoto, atualizações, certificados);
+  Run às extensões do Explorer e dos navegadores e ao WMI; desinstaladores, inclusive da loja, com o último
+  uso de cada programa; contas, grupos, sessões, histórico de entradas e mudanças nas contas; segurança (antivírus, firewall, acesso remoto, atualizações, certificados);
   navegador WMI, informações do sistema, falhas e telas azuis, histórico de eventos, assinatura digital de
-  cada arquivo e imagens do sistema (fotografa arquivos e registro e compara duas imagens).
+  cada arquivo e imagens do sistema (fotografa arquivos e registro e compara duas imagens, ou uma com o estado de agora).
 
 ## Requisitos
 
@@ -114,7 +116,7 @@ completa para investigar processos e o sistema.
 
 ## Windows clássicos, do 95 ao XP
 
-`exploreyoursystem-classico.exe` é um arquivo só, de uns 4,5 MB, que não
+`exploreyoursystem-classico.exe` é um arquivo só, de uns 6 MB, que não
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 
@@ -123,7 +125,7 @@ foi feito para rodar a partir de um 486. Tem:
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
   lateral: tarefas, processos, módulos, performance, rede, processador e placa-mãe, GPU e DirectX, discos, sensores,
   serviços, drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
-  informações e histórico;
+  arquivos abertos, informações e histórico;
 - avisos de limite: cada sensor (CPU, memória, bateria, uso, espaço, temperatura e
   contagens de cada disco, tráfego de cada placa de rede, chip da placa-mãe) pode avisar ao passar de um valor ou cair abaixo dele, e o programa avisa
   sozinho de disco quente ou que prevê falhar;

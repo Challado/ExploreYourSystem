@@ -18,10 +18,11 @@ use windows::Win32::Foundation::{
     CloseHandle, DUPLICATE_CLOSE_SOURCE, DUPLICATE_SAME_ACCESS, DuplicateHandle, HANDLE,
 };
 use windows::Win32::Storage::FileSystem::{
-    FILE_ATTRIBUTE_DIRECTORY, FILE_STANDARD_INFO, FILE_TYPE_DISK, FileStandardInfo,
+    FILE_ATTRIBUTE_DIRECTORY, FILE_BASIC_INFO, FILE_STANDARD_INFO, FILE_TYPE_DISK, FILE_TYPE_PIPE, FileBasicInfo, FileStandardInfo,
     GETFINALPATHNAMEBYHANDLE_FLAGS, GetFileAttributesW, GetFileInformationByHandleEx, GetFileType,
     GetFinalPathNameByHandleW, INVALID_FILE_ATTRIBUTES, VOLUME_NAME_DOS, VOLUME_NAME_NT,
 };
+use windows::Win32::System::Pipes::{GetNamedPipeClientProcessId, GetNamedPipeServerProcessId};
 use windows::Win32::System::Threading::{
     GetCurrentProcess, GetCurrentProcessId, OpenProcess, PROCESS_DUP_HANDLE,
 };
@@ -58,12 +59,41 @@ const PILHA: usize = 256 * 1024;
 /// Marca "sem tarefa em andamento" em `Trab::atual`.
 const OCIOSO: u64 = u64::MAX;
 
-/// Um arquivo ou diretório aberto num processo.
+/// O que o Windows trata como arquivo.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Kind {
+    File,
+    Folder,
+    /// Uma porta serial: só um programa por vez a abre, e interessa saber qual.
+    Serial,
+    /// Outro dispositivo, pelo nome que o driver lhe deu.
+    Device,
+    Pipe,
+}
+
+impl Kind {
+    pub fn text(self) -> &'static str {
+        match self {
+            Self::File => "Arquivo",
+            Self::Folder => "Pasta",
+            Self::Serial => "Porta serial",
+            Self::Device => "Dispositivo",
+            Self::Pipe => "Pipe",
+        }
+    }
+
+    /// O nome por que `objects::access_text` conhece os direitos dele.
+    pub fn rights(self) -> &'static str {
+        if self == Self::Folder { crate::objects::FOLDER } else { "File" }
+    }
+}
+
+/// Um arquivo, diretório, dispositivo ou pipe aberto num processo.
 #[derive(Clone, Debug)]
 pub struct OpenFile {
     pub pid: u32,
     pub handle: u64,
-    pub directory: bool,
+    pub kind: Kind,
     /// Caminho DOS (`C:\dir\arquivo.txt`), sem o prefixo `\\?\`. Em volume sem
     /// letra de unidade vem o caminho do dispositivo (`\Device\...`).
     pub path: String,
@@ -72,6 +102,12 @@ pub struct OpenFile {
     /// Tamanho do arquivo agora e onde o programa está nele; pasta não tem.
     pub size: Option<u64>,
     pub position: Option<u64>,
+    /// Já foi apagado: o Windows só devolve o espaço quando o último programa o fechar.
+    pub deleted: bool,
+    /// Quando foi modificado, FILETIME (0 = não se sabe).
+    pub modified: i64,
+    /// Num pipe com nome, o processo da outra ponta.
+    pub other_end: Option<u32>,
 }
 
 /// Números da última varredura: dizem se a lista ficou incompleta.
@@ -193,7 +229,7 @@ fn presos() -> MutexGuard<'static, Presos> {
     PRESOS.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Todos os arquivos e diretórios de disco abertos nos processos que
+/// Todos os arquivos, diretórios, dispositivos e pipes abertos nos processos que
 /// conseguimos abrir, em ordem de (pid, caminho). Nunca bloqueia por muito
 /// tempo, mas leva décimos de segundo: chame fora da thread da janela.
 /// Com `only`, só os desse processo.
@@ -597,13 +633,15 @@ fn consultar(t: &Tarefa, em_uso: Option<&AtomicUsize>) -> Option<OpenFile> {
 }
 
 fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
-    // Pipes, consoles e dispositivos ficam de fora.
-    if unsafe { GetFileType(h) } != FILE_TYPE_DISK {
-        return None;
+    let tipo = unsafe { GetFileType(h) };
+    if tipo != FILE_TYPE_DISK {
+        // Quem respondeu a esta pergunta já não está preso numa leitura: o nome vem logo.
+        return special(t, h, tipo == FILE_TYPE_PIPE);
     }
     let path = caminho(h)?;
     let mut info = FILE_STANDARD_INFO::default();
     let mut size = None;
+    let mut deleted = false;
     let directory = match unsafe {
         GetFileInformationByHandleEx(
             h,
@@ -613,20 +651,73 @@ fn descrever(t: &Tarefa, h: HANDLE) -> Option<OpenFile> {
         )
     } {
         Ok(()) => {
+            deleted = info.DeletePending != 0;
             size = (info.Directory == 0).then_some(info.EndOfFile as u64);
             info.Directory != 0
         }
         Err(_) => atributo_diretorio(&path),
     };
+    let mut basic = FILE_BASIC_INFO::default();
+    let known = unsafe { GetFileInformationByHandleEx(h, FileBasicInfo, (&raw mut basic).cast(), size_of::<FILE_BASIC_INFO>() as u32) }.is_ok();
     Some(OpenFile {
         pid: t.pid,
         handle: t.handle,
-        directory,
+        kind: if directory { Kind::Folder } else { Kind::File },
         path,
         access: t.access,
         size,
         position: if directory { None } else { posicao(h) },
+        deleted,
+        modified: if known { basic.LastWriteTime } else { 0 },
+        other_end: None,
     })
+}
+
+/// O que não é de disco: porta serial, outro dispositivo ou pipe.
+fn special(t: &Tarefa, h: HANDLE, pipe: bool) -> Option<OpenFile> {
+    let (kind, path) = named(&crate::objects::name_of(h)?, pipe, &serial_ports())?;
+    let mut other_end = None;
+    if kind == Kind::Pipe {
+        let (mut server, mut client) = (0u32, 0u32);
+        // Cada ponta sabe quem está na outra; o próprio dono não é novidade.
+        unsafe {
+            let _ = GetNamedPipeServerProcessId(h, &mut server);
+            let _ = GetNamedPipeClientProcessId(h, &mut client);
+        }
+        other_end = [server, client].into_iter().find(|pid| *pid != 0 && *pid != t.pid);
+    }
+    Some(OpenFile { pid: t.pid, handle: t.handle, kind, path, access: t.access, size: None, position: None, deleted: false, modified: 0, other_end })
+}
+
+/// O tipo e o nome de sempre de um dispositivo, a partir do nome que o kernel lhe dá.
+fn named(name: &str, pipe: bool, serial: &[(String, String)]) -> Option<(Kind, String)> {
+    const PIPES: &str = "\\Device\\NamedPipe";
+    if name.get(..PIPES.len()).is_some_and(|start| start.eq_ignore_ascii_case(PIPES)) {
+        // Sem nada depois é o próprio sistema de pipes, que todo programa abre.
+        let own = name[PIPES.len()..].trim_start_matches('\\');
+        return (!own.is_empty()).then(|| (Kind::Pipe, format!("\\\\.\\pipe\\{own}")));
+    }
+    // Os de rede são as conexões, que têm a página delas; e um pipe sem nome não diz nada.
+    if pipe || name.get(..11).is_some_and(|start| start.eq_ignore_ascii_case("\\Device\\Afd")) {
+        return None;
+    }
+    match serial.iter().find(|(device, _)| device.eq_ignore_ascii_case(name)) {
+        Some((device, port)) => Some((Kind::Serial, format!("{port} ({device})"))),
+        None => Some((Kind::Device, name.to_string())),
+    }
+}
+
+/// As portas seriais que existem agora: o dispositivo e o nome ("COM3").
+fn serial_ports() -> Vec<(String, String)> {
+    static PORTS: Mutex<Option<(Instant, Vec<(String, String)>)>> = Mutex::new(None);
+    let mut ports = PORTS.lock().unwrap_or_else(|e| e.into_inner());
+    if ports.as_ref().is_none_or(|(at, _)| at.elapsed() > Duration::from_secs(5)) {
+        use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
+        let key = crate::sections::Key::open(HKEY_LOCAL_MACHINE, "HARDWARE\\DEVICEMAP\\SERIALCOMM", KEY_WOW64_64KEY);
+        let list = key.map_or(Vec::new(), |key| key.values().into_iter().map(|(device, kind, data)| (device, crate::sections::reg_text(kind, &data))).filter(|(_, port)| !port.is_empty()).collect());
+        *ports = Some((Instant::now(), list));
+    }
+    ports.as_ref().map_or(Vec::new(), |(_, list)| list.clone())
 }
 
 /// Onde o programa está lendo ou gravando. Perguntar assim (`FilePositionInformation`) não mexe
@@ -676,4 +767,33 @@ fn nome_final(h: HANDLE, flags: GETFINALPATHNAMEBYHANDLE_FLAGS) -> Option<String
     let mut grande = vec![0u16; n + 1];
     let m = unsafe { GetFinalPathNameByHandleW(h, &mut grande, flags) } as usize;
     (m > 0 && m < grande.len()).then(|| String::from_utf16_lossy(&grande[..m]))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn o_que_nao_e_de_disco() {
+        let serial = [("\\Device\\USBSER000".to_string(), "COM3".to_string())];
+        assert_eq!(named("\\Device\\usbser000", false, &serial), Some((Kind::Serial, "COM3 (\\Device\\USBSER000)".into())));
+        assert_eq!(named("\\Device\\NamedPipe\\canal\\1", true, &serial), Some((Kind::Pipe, "\\\\.\\pipe\\canal\\1".into())));
+        assert_eq!((named("\\Device\\NamedPipe\\", true, &[]), named("\\Device\\NamedPipe", false, &[])), (None, None));
+        assert_eq!(named("\\Device\\Afd\\Endpoint", false, &[]), None);
+        assert_eq!(named("\\Device\\Null", false, &[]), Some((Kind::Device, "\\Device\\Null".into())));
+    }
+
+    #[test]
+    fn abertos_neste_computador() {
+        let path = std::env::temp_dir().join("eys-aberto.txt");
+        let file = std::fs::File::create(&path).unwrap();
+        let found = open_files(Some(std::process::id()));
+        for file in found.iter().take(20) {
+            println!("{file:?}");
+        }
+        let mine = found.iter().find(|file| file.path.to_lowercase().ends_with("eys-aberto.txt"));
+        assert!(mine.is_none_or(|file| file.kind == Kind::File && !file.deleted && file.modified > 0));
+        drop(file);
+        let _ = std::fs::remove_file(path);
+    }
 }

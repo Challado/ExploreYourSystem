@@ -379,7 +379,7 @@ fn instance(driver: &str) -> String {
 /// O driver de cada placa. As que o TCP/IP não conhece vão com o número 0.
 pub fn cards(known: &[Card]) -> Vec<Card> {
     if windows().nt {
-        return known.iter().map(|card| Card { index: card.index, name: name(&card.id), entries: of_nt(&card.id), ..Default::default() }).collect();
+        return known.iter().map(|card| Card { index: card.index, name: name(&card.id), entries: of_nt(&card.id).into_iter().chain(saved(&card.id)).collect(), ..Default::default() }).collect();
     }
     let mut out = Vec::new();
     let listed = super::address::names();
@@ -399,6 +399,49 @@ pub fn cards(known: &[Card]) -> Vec<Card> {
         out.push(Card { index, name, entries, ..Default::default() });
     }
     out
+}
+
+/// As redes sem fio guardadas nesta placa, na ordem em que o Windows as tenta; do XP com o
+/// Service Pack 3 em diante. Só os nomes: o que abre cada uma nem é pedido.
+fn saved(id: &str) -> Vec<Entry> {
+    let Some(card) = number_of(id).filter(|_| !crate::sys::imitated()) else { return Vec::new() };
+    let (mut given, mut session, mut at, mut out) = (0, 0, 0usize, Vec::new());
+    unsafe {
+        if WlanOpenHandle(1, 0, &mut given, &mut session) != 0 {
+            return Vec::new();
+        }
+        if WlanGetProfileList(session, card.as_ptr(), 0, &mut at) == 0 && at != 0 {
+            let count = *(at as *const u32) as usize;
+            out = profiles(core::slice::from_raw_parts(at as *const u8, 8 + count.min(500) * 516));
+            WlanFreeMemory(at);
+        }
+        WlanCloseHandle(session, 0);
+    }
+    facts("", out)
+}
+
+/// `WLAN_PROFILE_INFO_LIST`: quantas e, de cada uma, o nome em 256 letras e as marcas.
+fn profiles(d: &[u8]) -> Vec<Line> {
+    d.get(8..)
+        .unwrap_or_default()
+        .chunks_exact(516)
+        .enumerate()
+        .map(|(i, one)| {
+            let name: Vec<u16> = one[..512].chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).take_while(|c| *c != 0).collect();
+            line(SAVED, &String::from_utf16_lossy(&name), format!("{}ª", i + 1), if u32_at(one, 512) & 1 != 0 { tr("imposta pela empresa") } else { String::new() })
+        })
+        .collect()
+}
+
+/// "{4D36E972-E325-11CE-BFC1-08002BE10318}" nos 16 bytes do Windows.
+fn number_of(id: &str) -> Option<[u32; 4]> {
+    let digits: String = id.strip_prefix('{')?.strip_suffix('}')?.chars().filter(|c| *c != '-').collect();
+    if digits.len() != 32 || !digits.bytes().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    let part = |from: usize| u32::from_str_radix(&digits[from..from + 8], 16).unwrap_or(0);
+    // Os três primeiros campos são números; os oito bytes do fim, uma fila.
+    Some([part(0), part(8).rotate_left(16), part(16).swap_bytes(), part(24).swap_bytes()])
 }
 
 /// Onde o 2000 e o XP guardam o nome da conexão ("Conexão local").
@@ -438,6 +481,16 @@ fn of_nt(id: &str) -> Vec<Entry> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn redes_guardadas() {
+        assert_eq!(number_of("{4D36E972-E325-11CE-BFC1-08002BE10318}"), Some([0x4D36_E972, 0x11CE_E325, 0x0008_C1BF, 0x1803_E12B]));
+        assert_eq!((number_of("El90x1"), number_of("{4D36}")), (None, None));
+        let mut d = std::vec![0u8; 8 + 516];
+        (d[0], d[8], d[10], d[520]) = (1, b'c', b'a', 1);
+        assert_eq!(profiles(&d), [line(SAVED, "ca", "1ª", tr("imposta pela empresa"))]);
+        assert!(profiles(&[]).is_empty());
+    }
 
     #[test]
     fn uma_rede_por_perto() {

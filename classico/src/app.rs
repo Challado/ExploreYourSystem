@@ -84,6 +84,8 @@ impl App {
         if watched || self.config.names("limit.net:").iter().any(|name| name.contains("Resposta") || name.contains("Nomes")) {
             self.sys.network.keep_measuring();
         }
+        // O que está no popup se lê enquanto ele está à vista, e de vez em quando fora dele.
+        let watched = watched || self.popup != 0 && unsafe { IsWindowVisible(self.popup) } != 0 && self.config.get(crate::tray::SENSORS).is_some_and(|list| !list.is_empty());
         for alert in self.sensors.update(&self.sys, &self.config, watched) {
             let name = alert.text.replace("\r\n", " — ");
             self.sys.note(Event { what: alert.title, name, ..Event::default() });

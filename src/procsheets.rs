@@ -49,6 +49,10 @@ pub const MODULES: Shape = Shape {
         ("Carregado em", 140, false),
         ("Motivo da carga", 200, false),
         ("Referências", 90, true),
+        ("Código .NET", 90, false),
+        ("Nome original do arquivo", 170, false),
+        ("Direitos autorais", 240, false),
+        ("Baixado de", 240, false),
     ],
     every: 0,
     folders: true,
@@ -165,6 +169,12 @@ fn signed(pid: u32) -> Vec<Row> {
     line("Signatário", raw(found.signer.clone()));
     line("Emissor do certificado", raw(found.issuer.clone()));
     line("Assinado em", ours(local_time(found.signed)));
+    let origin = crate::origin::of(&path);
+    line("Baixado de", ours(origin.text()));
+    if !origin.from.is_empty() {
+        line("Página do endereço", raw(origin.page));
+    }
+    line("Modo de compatibilidade", ours(crate::origin::compatibility_now(&path)));
     rows
 }
 
@@ -200,6 +210,9 @@ pub fn security(pid: u32) -> Page {
         rows.push(row("Proteções", [ours("Proteção"), ours(protection)]));
     }
     rows.push(row("Proteções", [ours("Essencial para o Windows"), yes(traits.critical)]));
+    for (title, state) in crate::consent::of_program(&process::image(pid).0.unwrap_or_default(), &traits.package) {
+        rows.push(row("Câmera, microfone e localização", [ours(title), ours(state)]));
+    }
     if let Some(buffer) = ask(TokenPrivileges) {
         let list = unsafe {
             let head = &*(buffer.as_ptr() as *const TOKEN_PRIVILEGES);
@@ -404,6 +417,15 @@ pub fn objects(pid: u32) -> Page {
         }
         rows.push(row(group, [ours("Processos agora"), value(job.active.to_string(), job.active as f64)]));
         rows.push(row(group, [ours("Processos desde o começo"), value(job.total.to_string(), job.total as f64)]));
+        for (title, time) in [("Tempo do usuário", job.time[0]), ("Tempo privilegiado", job.time[1])] {
+            rows.push(row(group, [ours(title), value(crate::facts::lasted(time / 10_000), time as f64)]));
+        }
+        for (title, bytes) in [("Pico de memória do conjunto", job.peaks[0]), ("Pico de memória de um só processo", job.peaks[1])] {
+            // Zero: o Windows só faz esta conta em alguns conjuntos.
+            if bytes > 0 {
+                rows.push(row(group, [ours(title), value(format!("{} K", thousands(bytes / 1024)), bytes as f64)]));
+            }
+        }
         if job.limits.is_empty() {
             rows.push(row(group, [ours("Limites"), ours("Nenhum")]));
         }
@@ -417,13 +439,113 @@ pub fn objects(pid: u32) -> Page {
     }
     let handle = |handle: u64| value(format!("0x{handle:X}"), handle as f64);
     for file in crate::handles::open_files(Some(pid)) {
-        rows.push(row("Arquivos e pastas", [ours(if file.directory { "Pasta" } else { "Arquivo" }), raw(file.path), handle(file.handle), ours(crate::objects::access_text(if file.directory { crate::objects::FOLDER } else { "File" }, file.access))]));
+        rows.push(row("Arquivos e pastas", [ours(file.kind.text()), raw(file.path), handle(file.handle), ours(crate::objects::access_text(file.kind.rights(), file.access))]));
     }
     for object in found.objects {
         let access = crate::objects::access_text(&object.kind, object.access);
         rows.push(row("Outros objetos", [ours(crate::objects::kind_text(&object.kind)), raw(object.name), handle(object.handle), ours(access)]));
     }
     Page { rows, pending: false }
+}
+
+// --- Processos abertos por ele ----------------------------------------------------------------------
+
+/// Um processo que este abriu, como estava no último tique.
+#[derive(Clone, PartialEq, Debug)]
+pub struct Child {
+    pid: u32,
+    create: i64,
+    name: String,
+    /// Quem o abriu, quando não foi diretamente este ("" = foi este).
+    through: String,
+    cpu: f32,
+    memory: u64,
+    ended: bool,
+}
+
+pub const CHILDREN: Shape = Shape {
+    key: "details.children",
+    columns: &[
+        ("Nome da imagem", 170, false),
+        ("PID", 60, true),
+        ("Estado", 100, false),
+        ("CPU (% do computador)", 100, true),
+        ("Mem usada (K)", 100, true),
+        ("Horário de inicialização", 140, false),
+        ("Aberto por meio de", 170, false),
+        ("Linha de comando", 420, false),
+    ],
+    every: 2,
+    folders: false,
+};
+
+/// Os que ele abriu e os que estes abriram, em qualquer profundidade.
+pub fn children_of(m: &crate::metrics::Metrics, pid: u32, create: i64) -> Vec<Child> {
+    let mut out: Vec<Child> = Vec::new();
+    let mut parents = vec![(pid, create, String::new())];
+    while let Some((parent, born, through)) = parents.pop() {
+        for p in m.procs.values() {
+            // Um número reaproveitado: quem nasceu antes não pode ser filho.
+            if p.starter != parent || p.pid == parent || p.create < born || out.iter().any(|known| known.pid == p.pid) {
+                continue;
+            }
+            out.push(Child { pid: p.pid, create: p.create, name: p.name.clone(), through: through.clone(), cpu: p.cpu, memory: p.working_set, ended: p.ended.is_some() });
+            parents.push((p.pid, p.create, format!("{} ({})", p.name, p.pid)));
+        }
+    }
+    out.sort_by_key(|child| (child.create, child.pid));
+    out
+}
+
+/// Atualiza a lista: os que saíram dela ficam, como encerrados.
+pub fn follow(known: &mut Vec<Child>, now: Vec<Child>) {
+    for old in known.iter_mut() {
+        match now.iter().find(|child| child.pid == old.pid && child.create == old.create) {
+            // Quando o do meio se encerra, perde-se quem abriu quem: vale o que já se sabia.
+            Some(child) => *old = Child { through: old.through.clone(), ..child.clone() },
+            None => (old.ended, old.cpu, old.memory) = (true, 0.0, 0),
+        }
+    }
+    let new: Vec<Child> = now.into_iter().filter(|child| !known.iter().any(|old| old.pid == child.pid && old.create == child.create)).collect();
+    known.extend(new);
+    // Um compilador abre milhares por hora: ficam os mais novos.
+    if known.len() > 2000 {
+        known.drain(..known.len() - 2000);
+    }
+}
+
+pub fn children(list: &std::sync::Mutex<Vec<Child>>) -> Page {
+    static LINES: std::sync::Mutex<Option<HashMap<(u32, i64), String>>> = std::sync::Mutex::new(None);
+    let list = list.lock().map(|list| list.clone()).unwrap_or_default();
+    if list.is_empty() {
+        return Page::notice("Ele não abriu nenhum processo que ainda exista.");
+    }
+    let rows = list.into_iter().map(|child| {
+        let key = (child.pid, child.create);
+        let known = LINES.lock().ok().and_then(|lines| lines.as_ref()?.get(&key).cloned());
+        let line = known.unwrap_or_else(|| {
+            let line = if child.ended { String::new() } else { process::image(child.pid).1.unwrap_or_default() };
+            if let Ok(mut lines) = LINES.lock() {
+                let lines = lines.get_or_insert_with(HashMap::new);
+                if lines.len() > 4000 {
+                    lines.clear();
+                }
+                lines.insert(key, line.clone());
+            }
+            line
+        });
+        row("", [
+            raw(child.name),
+            value(child.pid.to_string(), child.pid as f64),
+            ours(if child.ended { "Encerrado" } else { "Em execução" }),
+            value(if child.ended { String::new() } else { format!("{:.1}", child.cpu).replace('.', ",") }, child.cpu as f64),
+            value(if child.ended { String::new() } else { thousands(child.memory / 1024) }, child.memory as f64),
+            date(child.create),
+            raw(child.through),
+            raw(line),
+        ])
+    });
+    Page { rows: rows.collect(), pending: false }
 }
 
 // --- Módulos ---------------------------------------------------------------------------------------
@@ -477,6 +599,10 @@ pub fn modules(pid: u32, born: i64) -> Page {
                     Some(count) => value(count.to_string(), count as f64),
                     None => ours(""),
                 },
+                ours(if file.size == 0 { "" } else { crate::facts::yes_no(header.net) }),
+                raw(info.original),
+                raw(info.copyright),
+                ours(crate::origin::of(&module.path).text()),
             ],
         ));
     }
@@ -535,9 +661,21 @@ mod tests {
     }
 
     #[test]
+    fn os_que_ele_abriu() {
+        let child = |pid, through: &str, memory| Child { pid, create: pid as i64 * 10, name: format!("{pid}.exe"), through: through.into(), cpu: 1.0, memory, ended: false };
+        let mut known = vec![child(1, "", 5), child(2, "1.exe (1)", 5)];
+        // O 1 terminou; o 2 continua sabendo por quem foi aberto; o 3 é novo.
+        follow(&mut known, vec![child(2, "", 9), child(3, "", 7)]);
+        assert_eq!(known.iter().map(|c| (c.pid, c.ended, c.memory)).collect::<Vec<_>>(), [(1, true, 0), (2, false, 9), (3, false, 7)]);
+        assert_eq!(known[1].through, "1.exe (1)");
+        let page = children(&std::sync::Mutex::new(known));
+        assert_eq!((page.rows.len(), page.rows[0].cells[2].text.as_str(), page.rows[1].cells[2].text.as_str()), (3, "Encerrado", "Em execução"));
+    }
+
+    #[test]
     fn folhas_deste_processo() {
         let me = std::process::id();
-        for (name, page) in [("segurança", security(me)), ("ambiente", environment(me)), ("memória", memory(me)), ("identificadores", objects(me)), ("módulos", modules(me, 0))] {
+        for (name, page) in [("segurança", security(me)), ("ambiente", environment(me)), ("memória", memory(me)), ("identificadores", objects(me)), ("módulos", modules(me, 0)), ("janelas", crate::windowlist::of_process(me)), ("conexões", crate::connections::of_process(me))] {
             println!("== {name}: {}", page.rows.len());
             for row in page.rows.iter().take(14) {
                 println!("  [{}] {}", row.group, row.cells.iter().map(|cell| cell.text.as_str()).collect::<Vec<_>>().join(" | "));

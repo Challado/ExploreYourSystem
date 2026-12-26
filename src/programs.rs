@@ -26,8 +26,11 @@ pub const CELL_FOLDER: usize = 6;
 pub const CELL_OWNER: usize = 7;
 pub const CELL_BITS: usize = 8;
 pub const CELL_KIND: usize = 9;
+const CELL_SIZE: usize = 5;
+const CELL_DETAILS: usize = 17;
+const CELL_USED: usize = 20;
 #[cfg(test)]
-pub const CELLS: usize = 20;
+pub const CELLS: usize = 22;
 /// As que começam escondidas.
 pub const TUCKED: [usize; 6] = [11, 13, 14, 15, 16, 19];
 
@@ -67,6 +70,9 @@ struct Entry {
     language: String,
     details: Vec<String>,
     icon: String,
+    /// A família de um aplicativo da Loja: é por ela que o Windows anota o uso.
+    family: String,
+    used: Option<(i64, Option<u32>)>,
 }
 
 impl Entry {
@@ -79,6 +85,8 @@ impl Entry {
                 self.code, self.package, self.language, details,
                 // A assinatura e quem assinou: `sections::SIGNED`.
                 String::new(), String::new(),
+                self.used.map_or(String::new(), |(last, _)| crate::facts::when(last)),
+                self.used.and_then(|(_, times)| times).map_or(String::new(), |times| thousands(u64::from(times))),
             ],
             icon: self.icon,
             group: self.group,
@@ -105,6 +113,11 @@ pub fn section(_: Vec<u32>) -> Data {
     entries.extend(unlisted(&products, &seen));
     entries.extend(patches(&products, &seen));
     entries.extend(store());
+    let uses = crate::used::read();
+    for entry in entries.iter_mut().filter(|entry| entry.group != UPDATES) {
+        let icon = Some(&entry.icon).filter(|icon| !icon.to_lowercase().ends_with("\\msiexec.exe")).map_or("", |icon| icon.as_str());
+        entry.used = if entry.family.is_empty() { crate::used::of(&uses, &person::expand(&entry.folder), icon, &executable_of(&entry.uninstall)) } else { crate::used::of_family(&uses, &entry.family) };
+    }
 
     let mut data = Data::default();
     for (index, title) in GROUPS.into_iter().enumerate() {
@@ -158,9 +171,54 @@ fn registered(label: &str, products: &HashMap<String, Product>, seen: &mut HashS
             if let Some(product) = products.get(&subkey.to_lowercase()) {
                 product.complete(&mut entry);
             }
+            if let Some(file) = absent(&entry.uninstall, |file| std::path::Path::new(&*crate::compat::native(file)).exists()) {
+                entry.details.insert(0, format!("{LOST}: {file}"));
+            }
             out.push(entry);
         }
     }
+}
+
+/// O que abre os detalhes de uma entrada cujo desinstalador sumiu, e a de um pacote guardado.
+const LOST: &str = "o desinstalador não existe mais";
+const LOST_PACKAGE: &str = "o pacote guardado não existe mais: o Windows pode não conseguir desinstalar";
+const EVERY_NEW: &str = "o Windows o instala para cada conta nova";
+
+/// O programa da linha de desinstalação, se ele não existe. Só se diz isso com certeza: um
+/// caminho inteiro, deste computador, e sem dúvida de onde ele acaba.
+fn absent(command: &str, exists: impl Fn(&str) -> bool) -> Option<String> {
+    let file = person::expand(&executable_of(command));
+    let lower = file.to_lowercase();
+    let whole = file.get(1..3) == Some(":\\") && !file.contains('%') && (command.trim_start().starts_with('"') || lower.ends_with(".exe"));
+    // Sem aspas, "C:\A b.exe c.exe" podia ser as duas coisas; o primeiro é o que o Windows tenta.
+    (whole && !exists(&file)).then_some(file)
+}
+
+// --- O tamanho da pasta, a pedido -------------------------------------------------------------
+
+/// A pasta que vale medir: a do programa que não diz o tamanho, se é só dele e existe.
+pub fn measurable(key: &str, cells: &[String]) -> String {
+    let folder = person::expand(cells.get(CELL_FOLDER).map_or("", String::as_str).trim().trim_matches('"'));
+    // Os aplicativos da Loja ficam numa pasta fechada até para administradores.
+    if key.starts_with("loja\\") || !crate::used::own_folder(&folder.trim_end_matches('\\').to_lowercase()) { String::new() } else { folder }
+}
+
+/// Põe nas linhas o que já foi medido; `true` se algo mudou.
+pub fn fill_sizes(rows: &mut [Row]) -> bool {
+    let mut changed = false;
+    for row in rows.iter_mut().filter(|row| row.cells.len() > CELL_SIZE && !row.cells[CELL_FOLDER].is_empty()) {
+        let folder = person::expand(row.cells[CELL_FOLDER].trim().trim_matches('"'));
+        let cell = match crate::accounts::measured(&folder) {
+            Some(Some(size)) => thousands(size.div_ceil(1024)),
+            Some(None) => "medindo…".to_string(),
+            None => continue,
+        };
+        if row.cells[CELL_SIZE] != cell {
+            row.cells[CELL_SIZE] = cell;
+            changed = true;
+        }
+    }
+    changed
 }
 
 /// Os valores de uma entrada da lista.
@@ -314,7 +372,7 @@ impl Product {
         entry.details.push(if self.transforms.is_empty() { String::new() } else { format!("com as transformações {}", self.transforms) });
         entry.details.push(if self.twin { "instalado mais de uma vez".to_string() } else { String::new() });
         if !self.package.is_empty() && !std::path::Path::new(&*crate::compat::native(&self.package)).is_file() {
-            entry.details.push("o pacote guardado não existe mais: o Windows pode não conseguir desinstalar".to_string());
+            entry.details.push(LOST_PACKAGE.to_string());
         }
     }
 }
@@ -610,7 +668,11 @@ fn store() -> Vec<Entry> {
     let everyone: Vec<Package> = manager.FindPackages().map_or(Vec::new(), |list| list.into_iter().filter_map(|package| package_of(&package)).collect());
     let shared = !everyone.is_empty();
     let mut seen = HashSet::new();
-    let list = if shared { everyone } else { packages() };
+    let mut list = if shared { everyone } else { packages() };
+    // Os que cada conta nova recebe (Windows 10 em diante, só para administradores).
+    let given: Vec<Package> = manager.FindProvisionedPackages().map_or(Vec::new(), |list| list.into_iter().filter_map(|package| package_of(&package)).collect());
+    let families: HashSet<String> = given.iter().map(|package| package.family.to_lowercase()).collect();
+    list.extend(given.into_iter().filter(|package| !package.family.is_empty()));
     list.into_iter()
         .filter(|package| seen.insert(package.full.to_lowercase()))
         .map(|package| {
@@ -639,7 +701,8 @@ fn store() -> Vec<Entry> {
                 installer: "Loja".to_string(),
                 source: package.origin.to_string(),
                 code: package.full,
-                details: vec![if package.developer { "em desenvolvimento".to_string() } else { String::new() }, package.description.split_whitespace().collect::<Vec<_>>().join(" ")],
+                details: vec![if !part && families.contains(&package.family.to_lowercase()) { EVERY_NEW.to_string() } else { String::new() }, if package.developer { "em desenvolvimento".to_string() } else { String::new() }, package.description.split_whitespace().collect::<Vec<_>>().join(" ")],
+                family: package.family,
                 ..Default::default()
             }
         })
@@ -653,14 +716,34 @@ pub fn internal(row: &Row) -> bool {
     row.cells.get(CELL_KIND).is_some_and(|kind| matches!(kind.as_str(), "Componente" | "Biblioteca da Loja" | "Textos e imagens de um aplicativo"))
 }
 
+fn told(row: &Row, notes: &[&str]) -> bool {
+    row.cells.get(CELL_DETAILS).is_some_and(|details| notes.iter().any(|note| details.contains(note)))
+}
+
+/// O desinstalador, ou o pacote de que ele depende, não existe mais.
+pub fn stuck(row: &Row) -> bool {
+    told(row, &[LOST, LOST_PACKAGE])
+}
+
+pub fn provisioned(row: &Row) -> bool {
+    told(row, &[EVERY_NEW])
+}
+
+/// Usado, mas não nos últimos noventa dias. De quem o Windows nada anotou, não se afirma nada.
+pub fn unused(row: &Row) -> bool {
+    let Some(date) = row.cells.get(CELL_USED).and_then(|text| text.split(' ').next()).filter(|date| !date.is_empty()) else { return false };
+    sortable(date) < sortable(&day(crate::metrics::filetime_now() - 90 * 24 * 3600 * 10_000_000))
+}
+
+/// "24/12/2026" em "20261224".
+fn sortable(date: &str) -> String {
+    date.split('/').rev().collect()
+}
+
 /// Instalado (ou mudado, quando não há a data) nos últimos trinta dias.
 pub fn recent(row: &Row) -> bool {
     let Some(date) = row.cells.get(CELL_DATE).map(|date| date.trim_start_matches("≤ ")).filter(|date| !date.is_empty()) else { return false };
-    let sortable = |date: &str| date.split('/').rev().collect::<String>();
-    // SAFETY: só lê o relógio.
-    let clock = unsafe { windows::Win32::System::SystemInformation::GetSystemTimeAsFileTime() };
-    let now = (clock.dwHighDateTime as i64) << 32 | clock.dwLowDateTime as i64;
-    sortable(date) >= sortable(&day(now - 30 * 24 * 3600 * 10_000_000))
+    sortable(date) >= sortable(&day(crate::metrics::filetime_now() - 30 * 24 * 3600 * 10_000_000))
 }
 
 // --- Ações ----------------------------------------------------------------------------------
@@ -726,6 +809,48 @@ mod tests {
         assert_eq!(listed("X", &values(&[("DisplayName", "A"), ("UninstallString", "a.exe")], &[("SystemComponent", 1)])).unwrap().group, INTERNAL);
         let update = listed("X", &values(&[("DisplayName", "A"), ("UninstallString", "a.exe"), ("ParentKeyName", "B"), ("ParentDisplayName", "Editor"), ("ReleaseType", "Security Update")], &[("SystemComponent", 1)])).unwrap();
         assert_eq!((update.group, update.kind.as_str(), update.details[0].as_str()), (UPDATES, "Atualização de segurança", "atualiza Editor"));
+    }
+
+    #[test]
+    fn desinstalador_que_sumiu() {
+        let gone = |command: &str| absent(command, |_| false);
+        assert_eq!(gone(r#""C:\X y\u.exe" /s"#).as_deref(), Some(r"C:\X y\u.exe"));
+        assert_eq!(gone(r"C:\X y\u.exe /s").as_deref(), Some(r"C:\X y\u.exe"));
+        for unsure in ["MsiExec.exe /X{0}", r"C:\X y\u.cmd /s", "", r"\\pc\x\u.exe", "u.exe"] {
+            assert_eq!(gone(unsure), None, "{unsure}");
+        }
+        assert_eq!(absent(r"C:\X\u.exe", |_| true), None);
+    }
+
+    #[test]
+    fn uso_nos_filtros() {
+        let row = |last: i64| Entry { used: Some((last, Some(1500))), details: vec![format!("{LOST}: C:\\u.exe")], ..Default::default() }.row();
+        let now = crate::metrics::filetime_now();
+        const DAY: i64 = 24 * 3600 * 10_000_000;
+        assert!(unused(&row(now - 100 * DAY)) && !unused(&row(now - 10 * DAY)) && !unused(&Entry::default().row()));
+        assert!(stuck(&row(now)) && !stuck(&Entry::default().row()) && !provisioned(&row(now)));
+        assert_eq!(row(now).cells[21], "1.500");
+    }
+
+    #[test]
+    fn tamanho_a_pedido() {
+        let folder = std::env::temp_dir().join(format!("medir-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("a"), vec![0u8; 3000]).unwrap();
+        let mut rows = [Entry { folder: folder.to_string_lossy().into_owned(), ..Default::default() }.row()];
+        assert!(!fill_sizes(&mut rows), "ninguém pediu");
+        crate::accounts::measure(&rows[0].cells[CELL_FOLDER]);
+        for _ in 0..100 {
+            fill_sizes(&mut rows);
+            if rows[0].cells[CELL_SIZE] == "3" {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        assert_eq!(rows[0].cells[CELL_SIZE], "3");
+        let _ = std::fs::remove_dir_all(folder);
+        let cells = |folder: &str| Entry { folder: folder.into(), ..Default::default() }.row().cells;
+        assert_eq!((measurable("HKLM\\x", &cells("C:\\Jogo")).as_str(), measurable("HKLM\\x", &cells("C:\\Windows")).as_str(), measurable("loja\\x", &cells("C:\\Jogo")).as_str()), ("C:\\Jogo", "", ""));
     }
 
     #[test]

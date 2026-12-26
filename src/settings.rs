@@ -7,6 +7,8 @@
 
 use std::path::PathBuf;
 
+use crate::metrics::{RANKS, Rank};
+
 /// O conteúdo do arquivo: pares na ordem em que foram lidos ou definidos.
 #[cfg_attr(test, derive(Default))]
 pub struct Store {
@@ -267,7 +269,7 @@ pub const LINES: [LineDef; 14] = [
     line(Line::Gpu, "popup.gpu", "Uso de GPU", true),
 ];
 
-/// Máximo de processos listados sob a barra de CPU.
+/// Máximo de processos listados.
 pub const MAX_TOP: u8 = 5;
 
 /// Menos opaco que isto o popup não se lê, e não se acha para mudar.
@@ -276,8 +278,9 @@ pub const MIN_OPACITY: u32 = 10;
 #[derive(Clone)]
 pub struct PopupSettings {
     lines: [bool; LINES.len()],
-    /// Quantos processos listar sob a barra de CPU (0 a `MAX_TOP`).
+    /// Quantos processos listar (0 a `MAX_TOP`), e pelo que eles são escolhidos.
     pub top: u8,
+    pub rank: Rank,
     pub theme: Theme,
     /// Transparência da janela, em porcento.
     transparency: u8,
@@ -315,6 +318,12 @@ impl Devices {
 }
 
 impl PopupSettings {
+    /// As de quem nunca escolheu nada.
+    #[cfg(test)]
+    pub fn standard() -> Self {
+        Self::load(&Store { path: None, entries: Vec::new(), changed: false, failure: None })
+    }
+
     pub fn load(store: &Store) -> Self {
         let mut lines = [true; LINES.len()];
         for (slot, def) in lines.iter_mut().zip(&LINES) {
@@ -323,6 +332,7 @@ impl PopupSettings {
         Self {
             lines,
             top: store.number("popup.top", 3).min(MAX_TOP as u32) as u8,
+            rank: RANKS.iter().find(|(_, key, _)| store.get("popup.top.by") == Some(key)).map_or(Rank::default(), |(rank, ..)| *rank),
             theme: if store.get("popup.theme") == Some("light") { Theme::Light } else { Theme::Dark },
             transparency: store.number("popup.transparency", 5).min(90) as u8,
             mode: match store.get("popup.mode") {
@@ -342,6 +352,7 @@ impl PopupSettings {
             store.set(def.key, *on as u8);
         }
         store.set("popup.top", self.top);
+        store.set("popup.top.by", RANKS.iter().find(|(rank, ..)| *rank == self.rank).map_or("", |(_, key, _)| key));
         store.set("popup.theme", if self.theme == Theme::Light { "light" } else { "dark" });
         store.set("popup.transparency", self.transparency);
         store.set(
@@ -354,6 +365,11 @@ impl PopupSettings {
         );
         store.set("popup.side", if self.side == Side::Left { "left" } else { "right" });
         store.set("popup.sensors", self.sensors.join("\t"));
+    }
+
+    /// A lista de processos está à mostra e os escolhe por isto?
+    pub fn ranks(&self, rank: Rank) -> bool {
+        self.top > 0 && self.rank == rank
     }
 
     pub fn shows(&self, line: Line) -> bool {
@@ -407,7 +423,7 @@ mod store_tests {
         keys.extend(crate::window::switch_keys());
         keys.extend(crate::tray::EXTRA_KEYS);
         keys.extend(crate::trayicons::ICONS.iter().flat_map(|icon| icon.fields).map(|field| field.key));
-        keys.extend(["popup.top", "popup.theme", "popup.transparency", "popup.mode", crate::popup::ADDRESS_KEY]);
+        keys.extend(["popup.top", "popup.top.by", crate::window::STATUS_FIELDS_KEY, "popup.theme", "popup.transparency", "popup.mode", crate::popup::ADDRESS_KEY]);
         let count = keys.len();
         keys.sort_unstable();
         keys.dedup();

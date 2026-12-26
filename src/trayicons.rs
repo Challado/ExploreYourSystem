@@ -379,7 +379,7 @@ fn choice(app: &mut App, field: &Field) -> Choice {
         Items::GpuAdapters(automatic) => {
             let mut labels = vec![automatic.to_string()];
             let mut values = vec![String::new()];
-            for a in app.metrics.gpus.adapters.iter().take(16) {
+            for a in app.metrics.gpus.all().take(16) {
                 labels.push(a.name.clone());
                 values.push(a.key());
             }

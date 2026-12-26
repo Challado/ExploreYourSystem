@@ -14,9 +14,10 @@ use std::ffi::{CStr, c_void};
 use std::sync::OnceLock;
 
 use windows::Wdk::Graphics::Direct3D::{
-    D3DKMT_ADAPTERINFO, D3DKMT_CLOSEADAPTER, D3DKMT_ENUMADAPTERS2, D3DKMT_OPENADAPTERFROMGDIDISPLAYNAME, D3DKMT_OPENADAPTERFROMLUID,
+    D3DKMT_ADAPTERINFO, D3DKMT_CLOSEADAPTER, D3DKMT_ENUMADAPTERS_FILTER, D3DKMT_ENUMADAPTERS2, D3DKMT_ENUMADAPTERS3, D3DKMT_OPENADAPTERFROMGDIDISPLAYNAME, D3DKMT_OPENADAPTERFROMLUID,
     D3DKMTCloseAdapter, D3DKMTOpenAdapterFromGdiDisplayName,
 };
+use windows::Win32::Devices::Bluetooth::{BLUETOOTH_DEVICE_INFO, BLUETOOTH_DEVICE_SEARCH_PARAMS, BLUETOOTH_RADIO_INFO};
 use windows::Win32::Foundation::{E_NOTIMPL, ERROR_CALL_NOT_IMPLEMENTED, HANDLE, HMODULE, HWND, LUID, NTSTATUS, RECT};
 use windows::Win32::Graphics::Gdi::{
     DISPLAY_DEVICE_ACTIVE, DISPLAY_DEVICEW, EnumDisplayDevicesW, GetDC, GetDeviceCaps, HMONITOR, LOGFONTW, LOGPIXELSX, MONITOR_DEFAULTTONEAREST,
@@ -28,6 +29,7 @@ use windows::Win32::System::LibraryLoader::{
 };
 use windows::Win32::System::SystemInformation::GetSystemDirectoryW;
 use windows::Win32::System::Threading::{GetCurrentProcess, IsWow64Process, PROCESS_INFORMATION_CLASS, ProcessMemoryPriority};
+use windows::Win32::UI::Controls::POINTER_DEVICE_INFO;
 use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT, MDT_EFFECTIVE_DPI, MONITOR_DPI_TYPE};
 use windows::Win32::UI::WindowsAndMessaging::{
     AdjustWindowRectEx, GetSystemMetrics, NONCLIENTMETRICSW, SPI_GETNONCLIENTMETRICS, SYSTEM_METRICS_INDEX, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS,
@@ -148,6 +150,49 @@ macro_rules! optional {
     }};
 }
 
+/// As regras das senhas que só o banco das contas conta (`DOMAIN_PASSWORD_INFORMATION`): o
+/// tamanho mínimo, quantas ele lembra e as marcas. `None` = não respondeu.
+pub fn password_properties(domain: &[u8]) -> Option<(u16, u16, u32)> {
+    type Connect = unsafe extern "system" fn(*const c_void, *mut *mut c_void, u32, *const c_void) -> i32;
+    type Open = unsafe extern "system" fn(*mut c_void, u32, *const u8, *mut *mut c_void) -> i32;
+    type Query = unsafe extern "system" fn(*mut c_void, u32, *mut *mut c_void) -> i32;
+    type Release = unsafe extern "system" fn(*mut c_void) -> i32;
+    let connect = optional!("samlib.dll", c"SamConnect", Connect)?;
+    let open = optional!("samlib.dll", c"SamOpenDomain", Open)?;
+    let query = optional!("samlib.dll", c"SamQueryInformationDomain", Query)?;
+    let free = optional!("samlib.dll", c"SamFreeMemory", Release)?;
+    let close = optional!("samlib.dll", c"SamCloseHandle", Release)?;
+    if !real_windows() {
+        return None;
+    }
+    // Só conectar, achar um domínio e ler as regras dele: nada que mude algo.
+    const CONNECT: u32 = 0x1 | 0x20;
+    const READ_PASSWORD_RULES: u32 = 0x1;
+    const PASSWORD_INFORMATION: u32 = 1;
+    if domain.len() < 8 || domain.len() != 8 + 4 * domain[1] as usize {
+        return None;
+    }
+    // `OBJECT_ATTRIBUTES` sem nada dentro: só o tamanho dela.
+    let attributes = [size_of::<[usize; 6]>(), 0, 0, 0, 0, 0];
+    let (mut server, mut handle, mut found) = (std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut::<c_void>());
+    let mut out = None;
+    // SAFETY: o SID foi conferido; a resposta tem 24 bytes, é lida sem alinhamento e devolvida.
+    unsafe {
+        if connect(std::ptr::null(), &mut server, CONNECT, attributes.as_ptr().cast()) < 0 {
+            return None;
+        }
+        if open(server, READ_PASSWORD_RULES, domain.as_ptr(), &mut handle) >= 0 {
+            if query(handle, PASSWORD_INFORMATION, &mut found) >= 0 && !found.is_null() {
+                out = Some((found.cast::<u16>().read_unaligned(), found.cast::<u16>().add(1).read_unaligned(), found.cast::<u32>().add(1).read_unaligned()));
+                free(found);
+            }
+            close(handle);
+        }
+        close(server);
+    }
+    out
+}
+
 /// O que o Centro de Segurança acha de uma proteção (`WSC_SECURITY_PROVIDER`): 0 em ordem,
 /// 1 não vigiada, 2 ruim, 3 suspensa. Os servidores não têm o Centro de Segurança.
 pub fn security_health(provider: u32) -> Option<i32> {
@@ -155,6 +200,153 @@ pub fn security_health(provider: u32) -> Option<i32> {
     let mut health = 0;
     // `S_FALSE`: o serviço está parado, e a resposta não vale.
     (unsafe { ask(provider, &mut health) } == HRESULT(0)).then_some(health)
+}
+
+/// A ligação do computador ou da conta a uma empresa ou escola na nuvem (Windows 10 1607 em
+/// diante): `None` = este Windows não sabe responder; `Some(None)` = não há.
+pub fn cloud_account() -> Option<Option<CloudAccount>> {
+    use windows::Win32::NetworkManagement::NetManagement::DSREG_JOIN_INFO;
+    let ask = optional!("netapi32.dll", c"NetGetAadJoinInformation", unsafe extern "system" fn(PCWSTR, *mut *mut DSREG_JOIN_INFO) -> HRESULT)?;
+    let free = optional!("netapi32.dll", c"NetFreeAadJoinInformation", unsafe extern "system" fn(*mut DSREG_JOIN_INFO))?;
+    let mut found = std::ptr::null_mut();
+    // SAFETY: a ficha é do Windows: copiada aqui e devolvida em seguida.
+    unsafe {
+        // `S_FALSE`, ou a ficha vazia: não há ligação.
+        ask(PCWSTR::null(), &mut found).ok().ok()?;
+        if found.is_null() {
+            return Some(None);
+        }
+        let text = |text: windows::core::PWSTR| if text.is_null() { String::new() } else { text.to_string().unwrap_or_default() };
+        let info = &*found;
+        let user = if info.pUserInfo.is_null() { String::new() } else { text((*info.pUserInfo).pszUserEmail) };
+        let out = CloudAccount { kind: info.joinType.0, tenant: text(info.pszTenantDisplayName), domain: text(info.pszIdpDomain), email: text(info.pszJoinUserEmail), user, device: text(info.pszDeviceId), manager: text(info.pszMdmEnrollmentUrl) };
+        free(found);
+        Some(Some(out))
+    }
+}
+
+/// `kind`: 1 = o computador inteiro, 2 = só a conta.
+#[derive(Clone, Debug, Default)]
+pub struct CloudAccount {
+    pub kind: i32,
+    pub tenant: String,
+    pub domain: String,
+    /// Quem ligou o computador à empresa, e quem o usa.
+    pub email: String,
+    pub user: String,
+    pub device: String,
+    /// Quem administra o computador de longe.
+    pub manager: String,
+}
+
+/// A biblioteca do Bluetooth: no Windows 7, com outro nome; nos servidores, pode não haver.
+pub struct Bluetooth {
+    first_radio: unsafe extern "system" fn(*const u32, *mut HANDLE) -> *mut c_void,
+    next_radio: unsafe extern "system" fn(*mut c_void, *mut HANDLE) -> BOOL,
+    close_radios: unsafe extern "system" fn(*mut c_void) -> BOOL,
+    radio: unsafe extern "system" fn(HANDLE, *mut BLUETOOTH_RADIO_INFO) -> u32,
+    seen: unsafe extern "system" fn(HANDLE) -> BOOL,
+    first_device: unsafe extern "system" fn(*const BLUETOOTH_DEVICE_SEARCH_PARAMS, *mut BLUETOOTH_DEVICE_INFO) -> *mut c_void,
+    next_device: unsafe extern "system" fn(*mut c_void, *mut BLUETOOTH_DEVICE_INFO) -> BOOL,
+    close_devices: unsafe extern "system" fn(*mut c_void) -> BOOL,
+}
+
+impl Bluetooth {
+    pub fn open() -> Option<Self> {
+        macro_rules! function {
+            ($name:literal, $signature:ty) => {
+                optional!("bluetoothapis.dll", $name, $signature).or(optional!("bthprops.cpl", $name, $signature))?
+            };
+        }
+        Some(Self {
+            first_radio: function!(c"BluetoothFindFirstRadio", unsafe extern "system" fn(*const u32, *mut HANDLE) -> *mut c_void),
+            next_radio: function!(c"BluetoothFindNextRadio", unsafe extern "system" fn(*mut c_void, *mut HANDLE) -> BOOL),
+            close_radios: function!(c"BluetoothFindRadioClose", unsafe extern "system" fn(*mut c_void) -> BOOL),
+            radio: function!(c"BluetoothGetRadioInfo", unsafe extern "system" fn(HANDLE, *mut BLUETOOTH_RADIO_INFO) -> u32),
+            seen: function!(c"BluetoothIsDiscoverable", unsafe extern "system" fn(HANDLE) -> BOOL),
+            first_device: function!(c"BluetoothFindFirstDevice", unsafe extern "system" fn(*const BLUETOOTH_DEVICE_SEARCH_PARAMS, *mut BLUETOOTH_DEVICE_INFO) -> *mut c_void),
+            next_device: function!(c"BluetoothFindNextDevice", unsafe extern "system" fn(*mut c_void, *mut BLUETOOTH_DEVICE_INFO) -> BOOL),
+            close_devices: function!(c"BluetoothFindDeviceClose", unsafe extern "system" fn(*mut c_void) -> BOOL),
+        })
+    }
+
+    /// Os rádios ligados, abertos (quem recebe os fecha), e se cada um aparece para os outros.
+    pub fn radios(&self) -> Vec<(HANDLE, BLUETOOTH_RADIO_INFO, bool)> {
+        let mut out = Vec::new();
+        // A estrutura do pedido só tem o próprio tamanho.
+        let (ask, mut handle) = (4u32, HANDLE::default());
+        unsafe {
+            let find = (self.first_radio)(&ask, &mut handle);
+            if find.is_null() {
+                return out;
+            }
+            loop {
+                let mut info = BLUETOOTH_RADIO_INFO { dwSize: size_of::<BLUETOOTH_RADIO_INFO>() as u32, ..Default::default() };
+                let _ = (self.radio)(handle, &mut info);
+                out.push((handle, info, (self.seen)(handle).as_bool()));
+                handle = HANDLE::default();
+                if out.len() >= 16 || !(self.next_radio)(find, &mut handle).as_bool() {
+                    break;
+                }
+            }
+            let _ = (self.close_radios)(find);
+        }
+        out
+    }
+
+    /// Os aparelhos que o Windows guarda, de todos os rádios. Nenhuma procura é feita no ar.
+    pub fn devices(&self) -> Vec<BLUETOOTH_DEVICE_INFO> {
+        let ask = BLUETOOTH_DEVICE_SEARCH_PARAMS {
+            dwSize: size_of::<BLUETOOTH_DEVICE_SEARCH_PARAMS>() as u32,
+            fReturnAuthenticated: true.into(),
+            fReturnRemembered: true.into(),
+            fReturnConnected: true.into(),
+            fIssueInquiry: false.into(),
+            ..Default::default()
+        };
+        let blank = || BLUETOOTH_DEVICE_INFO { dwSize: size_of::<BLUETOOTH_DEVICE_INFO>() as u32, ..Default::default() };
+        let (mut out, mut info) = (Vec::new(), blank());
+        unsafe {
+            let find = (self.first_device)(&ask, &mut info);
+            if find.is_null() {
+                return out;
+            }
+            loop {
+                out.push(info);
+                info = blank();
+                if out.len() >= 256 || !(self.next_device)(find, &mut info).as_bool() {
+                    break;
+                }
+            }
+            let _ = (self.close_devices)(find);
+        }
+        out
+    }
+}
+
+/// As superfícies de toque e as canetas, cada uma com o monitor dela; `None` antes do Windows 8.
+pub fn pointer_devices() -> Option<Vec<POINTER_DEVICE_INFO>> {
+    type Signature = unsafe extern "system" fn(*mut u32, *mut POINTER_DEVICE_INFO) -> BOOL;
+    let ask = optional!("user32.dll", c"GetPointerDevices", Signature)?;
+    let mut count = 0;
+    if !unsafe { ask(&mut count, std::ptr::null_mut()) }.as_bool() || count > 64 {
+        return None;
+    }
+    let mut list = vec![POINTER_DEVICE_INFO::default(); count as usize];
+    if count > 0 && !unsafe { ask(&mut count, list.as_mut_ptr()) }.as_bool() {
+        return None;
+    }
+    list.truncate(count as usize);
+    Some(list)
+}
+
+/// De que arquivos um disco virtual depende: a estrutura vai em `room`, do tamanho de `size`.
+/// Procurada na hora só para não carregar a biblioteca em quem não tem um.
+pub fn storage_dependency(disk: HANDLE, flags: u32, size: u32, room: *mut c_void, used: &mut u32) -> Option<u32> {
+    type Signature = unsafe extern "system" fn(HANDLE, u32, u32, *mut c_void, *mut u32) -> u32;
+    let ask = optional!("virtdisk.dll", c"GetStorageDependencyInformation", Signature)?;
+    // SAFETY: quem chama entrega `size` bytes em `room`.
+    Some(unsafe { ask(disk, flags, size, room, used) })
 }
 
 /// A camada que imita o Windows traz algumas funções sem nada dentro, e chamá-las derruba o
@@ -199,6 +391,12 @@ pub unsafe fn GetDpiForWindow(hwnd: HWND) -> u32 {
         Ok(()) if x > 0 => x,
         _ => system_dpi(),
     }
+}
+
+/// A escala em que uma janela de qualquer programa se desenha; `None` no Windows que não diz.
+pub fn window_dpi(hwnd: HWND) -> Option<u32> {
+    let ask = optional!("user32.dll", c"GetDpiForWindow", unsafe extern "system" fn(HWND) -> u32)?;
+    Some(unsafe { ask(hwnd) }).filter(|dpi| *dpi > 0)
 }
 
 pub unsafe fn GetDpiForMonitor(monitor: HMONITOR, kind: MONITOR_DPI_TYPE, x: *mut u32, y: *mut u32) -> Result<()> {
@@ -337,6 +535,31 @@ pub fn open_adapters() -> Vec<D3DKMT_ADAPTERINFO> {
     let Some(enumerate) = optional!("gdi32.dll", c"D3DKMTEnumAdapters2", Signature) else { return adapters_with_display() };
     let mut list = D3DKMT_ENUMADAPTERS2::default();
     if unsafe { enumerate(&mut list) }.is_err() || list.NumAdapters == 0 {
+        return Vec::new();
+    }
+    let mut adapters = vec![D3DKMT_ADAPTERINFO::default(); list.NumAdapters as usize];
+    list.pAdapters = adapters.as_mut_ptr();
+    if unsafe { enumerate(&mut list) }.is_err() {
+        return Vec::new();
+    }
+    adapters.truncate(list.NumAdapters as usize);
+    for extra in compute_adapters() {
+        if adapters.iter().any(|known| same(known.AdapterLuid, extra.AdapterLuid)) {
+            close(extra.hAdapter);
+        } else {
+            adapters.push(extra);
+        }
+    }
+    adapters
+}
+
+/// As que só calculam (as NPUs), que o Windows 10 2004 em diante só põe na lista de quem as pede.
+fn compute_adapters() -> Vec<D3DKMT_ADAPTERINFO> {
+    type Signature = unsafe extern "system" fn(*mut D3DKMT_ENUMADAPTERS3) -> NTSTATUS;
+    let Some(enumerate) = optional!("gdi32.dll", c"D3DKMTEnumAdapters3", Signature) else { return Vec::new() };
+    // Bit 0: também as só de computação.
+    let mut list = D3DKMT_ENUMADAPTERS3 { Filter: D3DKMT_ENUMADAPTERS_FILTER { Value: 1 }, ..Default::default() };
+    if unsafe { enumerate(&mut list) }.is_err() || !(1..=256).contains(&list.NumAdapters) {
         return Vec::new();
     }
     let mut adapters = vec![D3DKMT_ADAPTERINFO::default(); list.NumAdapters as usize];
@@ -819,6 +1042,15 @@ pub fn thread_name(thread: HANDLE) -> Option<String> {
     let name = unsafe { text.to_string() }.unwrap_or_default();
     unsafe { windows::Win32::Foundation::LocalFree(Some(windows::Win32::Foundation::HLOCAL(text.0 as *mut c_void))) };
     Some(name)
+}
+
+/// A thread pediu para rodar economizando energia? `None` se o Windows não diz ou se é ele quem
+/// decide. Do Windows 10 de 2017 em diante.
+pub fn thread_eco(thread: HANDLE) -> Option<bool> {
+    // ThreadPowerThrottling (3): THREAD_POWER_THROTTLING_STATE, com a versão, o que ela controla e como.
+    let ask = optional!("kernel32.dll", c"GetThreadInformation", unsafe extern "system" fn(HANDLE, i32, *mut c_void, u32) -> BOOL)?;
+    let mut state = [1u32, 0, 0];
+    (unsafe { ask(thread, 3, state.as_mut_ptr().cast(), 12) }.as_bool() && state[1] & 1 != 0).then_some(state[2] & 1 != 0)
 }
 
 /// O serviço a que uma marca de thread pertence (`I_QueryTagInformation`). `None` se a marca

@@ -166,6 +166,9 @@ pub fn read(id: Reader) -> Cpu {
     let intel = vendor == "GenuineIntel";
     let bit = |register: u32, n: u32| register >> n & 1 != 0;
     let sized = leaf(0x8000_0008, 0);
+    // O que só os AMD contam aqui, e as partes novas do AMX, numa folha que só existe com ele.
+    let late = if amd { leaf(0x8000_0021, 0)[0] } else { 0 };
+    let tiles = if bit(seven[3], 24) && leaf(0x1E, 0)[0] >= 1 { leaf(0x1E, 1)[0] } else { 0 };
     // O AVX e o que vem dele só valem com o sistema guardando os registradores:
     // o que se mostra é o que o processador tem.
     let instructions = [
@@ -215,6 +218,9 @@ pub fn read(id: Reader) -> Cpu {
         (bit(seven[3], 22), "AMX-BF16"),
         (bit(seven1[0], 21), "AMX-FP16"),
         (bit(seven1[3], 8), "AMX-COMPLEX"),
+        (bit(tiles, 4), "AMX-FP8"),
+        (bit(tiles, 7), "AMX-AVX512"),
+        (bit(tiles, 8), "AMX-MOVRS"),
         (bit(seven1[3], 21), "APX"),
         (bit(one[2], 12), "FMA3"),
         (bit(ext[2], 16), "FMA4"),
@@ -240,7 +246,8 @@ pub fn read(id: Reader) -> Cpu {
         (bit(sized[1], 0) && amd, "CLZERO"),
         (bit(seven[2], 25), "CLDEMOTE"),
         (bit(ext[2], 8), "PREFETCHW"),
-        (bit(seven1[3], 14), "PREFETCHI"),
+        (bit(seven1[3], 14) || bit(late, 20), "PREFETCHI"),
+        (bit(seven1[0], 31), "MOVRS"),
         (bit(seven[2], 27), "MOVDIRI"),
         (bit(seven[2], 28), "MOVDIR64B"),
         (bit(seven[1], 9), "ERMS"),
@@ -259,6 +266,8 @@ pub fn read(id: Reader) -> Cpu {
         (bit(seven[2], 29), "ENQCMD"),
         (bit(seven[3], 5) && intel, "UINTR"),
         (bit(seven[3], 18) && intel, "PCONFIG"),
+        (bit(seven1[0], 18), "LKGS"),
+        (bit(seven1[0], 19), "WRMSRNS"),
     ]
     .into_iter()
     .filter_map(|(on, name)| on.then_some(name))
@@ -274,6 +283,9 @@ pub fn read(id: Reader) -> Cpu {
         ("Etiquetas de processo (PCID)", bit(one[2], 17), "trocar de programa não esvazia os endereços já traduzidos"),
         ("Páginas de 1 GB", bit(ext[3], 26), "bancos de dados e máquinas virtuais gastam menos com endereços"),
         ("Endereços de 57 bits (LA57)", bit(seven[2], 16), "um programa pode enxergar até 128 PB"),
+        ("Endereços com etiqueta (LAM)", bit(seven1[0], 26), "um programa guarda dados nos bits que sobram de um endereço"),
+        ("Endereços do kernel fora de alcance (LASS)", bit(seven1[0], 6), "um programa nem chega a tentar ler os endereços do kernel"),
+        ("Interrupções pela forma nova (FRED)", bit(seven1[0], 17), "entrar no kernel e sair dele fica mais rápido e mais simples"),
         ("x2APIC", bit(one[2], 21), "interrupções com mais de 255 processadores lógicos"),
     ];
     if intel {
@@ -453,12 +465,54 @@ pub fn host(signature: &str) -> &str {
     }
 }
 
+/// De que tipo é o núcleo que respondeu.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Breed {
+    pub kind: &'static str,
+    /// O número que o fabricante dá à variante do projeto; vazio nos que não o dizem.
+    pub variant: Option<u32>,
+    /// Há um cache L3 ao alcance dele: os de baixo consumo, numa pastilha à parte, não têm.
+    pub third: bool,
+}
+
+/// Folha 1Ah da Intel e 80000026h da AMD: cada núcleo só fala de si.
+pub fn breed(id: Reader) -> Option<Breed> {
+    let zero = id(0, 0);
+    let vendor = letters(&[zero[1], zero[3], zero[2]]);
+    if vendor == "GenuineIntel" && zero[0] >= 0x1A {
+        let about = id(0x1A, 0)[0];
+        let kind = match about >> 24 {
+            0x20 => "Eficiência (Intel Atom)",
+            0x40 => "Desempenho (Intel Core)",
+            _ => return None,
+        };
+        let third = traits(4, id).iter().any(|cache| cache.level == 3);
+        return Some(Breed { kind, variant: Some(about & 0xFF_FFFF), third });
+    }
+    if vendor == "AuthenticAMD" && (0x8000_0026..0x8000_1000).contains(&id(0x8000_0000, 0)[0]) {
+        let [about, core, ..] = id(0x8000_0026, 0);
+        // Sem o bit 30 todos os núcleos são iguais, e o campo do tipo não vale.
+        let kind = match core >> 28 {
+            _ if about >> 30 & 1 == 0 => return None,
+            0 => "Desempenho",
+            1 => "Eficiência",
+            2 => "Baixo consumo",
+            _ => return None,
+        };
+        let third = traits(0x8000_001D, id).iter().any(|cache| cache.level == 3);
+        return Some(Breed { kind, variant: Some(core >> 24 & 0xF), third });
+    }
+    None
+}
+
 /// O nome do projeto e o processo de fabricação, pelo fabricante, a família, o
-/// modelo e a revisão. O que não está aqui não aparece: nada é adivinhado.
+/// modelo e a revisão. O que não está aqui não aparece: nada é adivinhado. O processo
+/// vem vazio quando nem o fabricante o confirmou.
 pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
     const I14: &str = "14 nm (Intel)";
     const I10: &str = "10 nm (Intel)";
     const I7: &str = "Intel 7 (10 nm)";
+    const I18: &str = "Intel 18A";
     const I22: &str = "22 nm (Intel)";
     const I32: &str = "32 nm (Intel)";
     const I45: &str = "45 nm (Intel)";
@@ -515,7 +569,14 @@ pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
             // O dos notebooks finos sai das fábricas da própria Intel.
             (0xB5, _) => ("Arrow Lake-U", "Intel 3"),
             (0xBD, _) => ("Lunar Lake", "3 nm (TSMC)"),
-            (0xCC, _) => ("Panther Lake", "Intel 18A"),
+            (0xCC | 0xE5, _) => ("Panther Lake", I18),
+            (0xD5, _) => ("Wildcat Lake", I18),
+            (0xD7, _) => ("Bartlett Lake", ""),
+            (0xDD, _) => ("Clearwater Forest", I18),
+            (0xB6, _) => ("Grand Ridge", "Intel 4"),
+            (0x57, _) => ("Knights Landing", I14),
+            (0x85, _) => ("Knights Mill", I14),
+            (0x8A, _) => ("Lakefield", I10),
             (0x1C | 0x26, _) => ("Bonnell", I45),
             (0x27 | 0x35 | 0x36, _) => ("Saltwell", I32),
             (0x37 | 0x4A | 0x4D | 0x5A | 0x5D, _) => ("Silvermont", I22),
@@ -533,6 +594,11 @@ pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
             6 => ("Cedar Mill / Presler", I65),
             _ => return None,
         }),
+        // Depois da família 6 a Intel recomeçou a contagem.
+        ("GenuineIntel", 0x12, 1 | 3) => Some(("Nova Lake", "")),
+        ("GenuineIntel", 0x13, 1) => Some(("Diamond Rapids", "")),
+        // O primeiro Zen, feito sob licença.
+        ("HygonGenuine", 0x18, 0) => Some(("Dhyana", "")),
         ("AuthenticAMD", family, model) => Some(match (family, model) {
             (0xF, 0x00..=0x0F) => ("K8", "130 nm (AMD)"),
             (0xF, 0x10..=0x5F) => ("K8", "90 nm (AMD)"),
@@ -559,7 +625,8 @@ pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
             (0x17, 0x60) => ("Zen 2 (Renoir)", T7),
             (0x17, 0x68) => ("Zen 2 (Lucienne)", T7),
             (0x17, 0x71) => ("Zen 2 (Matisse)", T7),
-            (0x17, 0x90 | 0x91) => ("Zen 2 (Van Gogh)", T7),
+            (0x17, 0x90) => ("Zen 2 (Van Gogh)", T7),
+            (0x17, 0x91) => ("Zen 2 (Van Gogh)", ""),
             (0x17, 0xA0) => ("Zen 2 (Mendocino)", T6),
             (0x19, 0x01) => ("Zen 3 (Milan)", T7),
             (0x19, 0x08) => ("Zen 3 (Chagall)", T7),
@@ -572,6 +639,7 @@ pub fn design(cpu: &Cpu) -> Option<(&'static str, &'static str)> {
             (0x19, 0x74 | 0x75 | 0x78 | 0x7C) => ("Zen 4 (Phoenix / Hawk Point)", T4),
             (0x19, 0xA0..=0xAF) => ("Zen 4c (Bergamo)", T5),
             (0x1A, 0x02) => ("Zen 5 (Turin)", T4),
+            (0x1A, 0x08) => ("Zen 5 (Shimada Peak)", T4),
             (0x1A, 0x11) => ("Zen 5c (Turin Dense)", "3 nm (TSMC)"),
             (0x1A, 0x24) => ("Zen 5 (Strix Point)", T4),
             (0x1A, 0x44) => ("Zen 5 (Granite Ridge)", T4),
@@ -758,10 +826,71 @@ mod tests {
     }
 
     #[test]
+    fn tipo_do_nucleo() {
+        // Um híbrido da Intel: o de eficiência não tem L3.
+        let intel = |about: u32, caches: u32| {
+            move |leaf: u32, sub: u32| match leaf {
+                0 => [0x1F, 0x756E_6547, 0x6C65_746E, 0x4965_6E69],
+                4 if sub < caches => [3 | (sub + 1) << 5, 63, 63, 0],
+                0x1A => [about, 0, 0, 0],
+                _ => [0; 4],
+            }
+        };
+        assert_eq!(breed(&intel(0x4000_0003, 3)), Some(Breed { kind: "Desempenho (Intel Core)", variant: Some(3), third: true }));
+        assert_eq!(breed(&intel(0x2000_0002, 2)), Some(Breed { kind: "Eficiência (Intel Atom)", variant: Some(2), third: false }));
+        assert_eq!(breed(&intel(0, 3)), None);
+        let amd = |about: u32, core: u32| {
+            move |leaf: u32, _: u32| match leaf {
+                0 => [0x10, 0x6874_7541, 0x444D_4163, 0x6974_6E65],
+                0x8000_0000 => [0x8000_0028, 0, 0, 0],
+                0x8000_0026 => [about, core, 0, 0],
+                _ => [0; 4],
+            }
+        };
+        assert_eq!(breed(&amd(1 << 30, 1 << 28 | 1 << 24)).map(|b| (b.kind, b.variant)), Some(("Eficiência", Some(1))));
+        // Sem o aviso de que há mais de um tipo, o zero não quer dizer nada.
+        assert_eq!(breed(&amd(0, 0)), None);
+    }
+
+    /// Os bits que só um dos fabricantes usa, e a folha das partes novas do AMX.
+    #[test]
+    fn instrucoes_novas() {
+        let intel = read(&|leaf, sub| match (leaf, sub) {
+            (0, _) => [0x20, 0x756E_6547, 0x6C65_746E, 0x4965_6E69],
+            (7, 0) => [1, 0, 0, 1 << 24],
+            (7, 1) => [1 << 6 | 1 << 17 | 1 << 26 | 1 << 31, 0, 0, 0],
+            (0x1E, 0) => [1, 0, 0, 0],
+            (0x1E, 1) => [1 << 4 | 1 << 5 | 1 << 6 | 1 << 8, 0, 0, 0],
+            _ => [0; 4],
+        });
+        assert_eq!(intel.instructions, ["AMX-TILE", "AMX-FP8", "AMX-MOVRS", "MOVRS"]);
+        assert_eq!(intel.features.iter().filter(|(_, on, _)| *on).count(), 3);
+        let amd = |flags: u32| {
+            read(&move |leaf, _| match leaf {
+                0 => [0x10, 0x6874_7541, 0x444D_4163, 0x6974_6E65],
+                0x8000_0000 => [0x8000_0028, 0, 0, 0],
+                0x8000_0021 => [flags, 0, 0, 0],
+                _ => [0; 4],
+            })
+        };
+        assert_eq!((amd(1 << 20).instructions, amd(0).instructions.len()), (vec!["PREFETCHI"], 0));
+    }
+
+    #[test]
     fn modelo_desconhecido_nao_vira_palpite() {
         let cpu = |vendor: &str, family, model| Cpu { vendor: vendor.into(), family, model, ..Default::default() };
         assert_eq!(design(&cpu("AuthenticAMD", 0x19, 0x61)), Some(("Zen 4 (Raphael)", "5 nm (TSMC)")));
         assert_eq!(design(&cpu("GenuineIntel", 6, 0xB5)), Some(("Arrow Lake-U", "Intel 3")));
+        // A família vem somada: 0Fh mais a estendida.
+        let nova = read(&|leaf, _| match leaf {
+            0 => [1, 0x756E_6547, 0x6C65_746E, 0x4965_6E69],
+            1 => [0x0030_0F10, 0, 0, 0],
+            _ => [0; 4],
+        });
+        assert_eq!((nova.family, nova.model, design(&nova)), (18, 1, Some(("Nova Lake", ""))));
+        assert_eq!(design(&cpu("GenuineIntel", 0x13, 1)), Some(("Diamond Rapids", "")));
+        assert_eq!(design(&cpu("AuthenticAMD", 0x1A, 8)), Some(("Zen 5 (Shimada Peak)", "4 nm (TSMC)")));
+        assert!(design(&cpu("GenuineIntel", 0x12, 6)).is_none() && design(&cpu("HygonGenuine", 0x18, 4)).is_none());
         assert!(design(&cpu("AuthenticAMD", 0x2F, 1)).is_none() && design(&cpu("GenuineIntel", 6, 0xFE)).is_none());
         // Um processador que só conhece a folha 0.
         let old = read(&|leaf, _| if leaf == 0 { [0, 1, 2, 3] } else { [0; 4] });

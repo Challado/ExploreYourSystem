@@ -2,13 +2,14 @@
 //! velocidade, a que o aparelho alcança e quanta energia pede. Quem responde é o driver do hub,
 //! e não os aparelhos: os que estão dormindo continuam dormindo.
 
-use windows::Win32::Devices::Properties::DEVPKEY_Device_BusReportedDeviceDesc;
+use windows::Win32::Devices::DeviceAndDriverInstallation::{CM_GETIDLIST_FILTER_PRESENT, CM_GETIDLIST_FILTER_SERVICE, CM_Get_Device_ID_List_SizeW, CM_Get_Device_ID_ListW, CR_SUCCESS};
+use windows::Win32::Devices::Properties::{DEVPKEY_Device_BusReportedDeviceDesc, DEVPKEY_Device_Manufacturer};
 use windows::Win32::Foundation::GENERIC_WRITE;
 use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
-use windows::core::GUID;
+use windows::core::{GUID, PCWSTR};
 
 use super::{Line, line};
-use crate::disks::{ADDRESS, Node};
+use crate::disks::{ADDRESS, Node, usb_link};
 use crate::sections::{Key, tell_apart};
 use crate::sensors::{Handle, instance_id, interfaces};
 
@@ -38,6 +39,8 @@ struct Port {
     release: u16,
     /// O que ele pede, em mA; 0 = não perguntado.
     current: u32,
+    /// A velocidade exata e as pistas, de 10 Gb/s para cima; vazio = este Windows não diz.
+    link: String,
     /// Do conector: 1 = ao alcance da pessoa, 8 = tipo C.
     connector: u32,
 }
@@ -60,7 +63,10 @@ fn current(descriptor: &[u8], fast: bool) -> u32 {
     if descriptor.len() >= 9 && descriptor[0] == 9 && descriptor[1] == 2 { descriptor[8] as u32 * if fast { 8 } else { 2 } } else { 0 }
 }
 
-fn speed(port: &Port) -> &'static str {
+fn speed(port: &Port) -> &str {
+    if port.fast & 4 != 0 && !port.link.is_empty() {
+        return &port.link;
+    }
     match (port.fast, port.speed) {
         (fast, _) if fast & 4 != 0 => "USB 3 (10 Gb/s ou mais)",
         (fast, speed) if fast & 1 != 0 || speed == 3 => "USB 3 (5 Gb/s)",
@@ -149,6 +155,9 @@ fn ask(path: &str, awake: impl Fn(u32) -> bool) -> Option<Vec<Port>> {
         request.resize(35, 0);
         let mut found = port(&hub.ask(CONNECTION, &request, 35)?)?;
         found.fast = hub.ask(CONNECTION_V2, &[number.to_le_bytes(), 16u32.to_le_bytes(), 4u32.to_le_bytes(), [0; 4]].concat(), 16).map_or(0, |d| dword(&d, 12));
+        if found.fast & 4 != 0 {
+            found.link = usb_link(&hub, number).unwrap_or_default();
+        }
         found.connector = hub.ask(CONNECTOR, &[number.to_le_bytes(), [0; 4], [0; 4], [0; 4], [0; 4]].concat(), 20).map_or(0, |d| dword(&d, 8));
         if found.status == 1 && awake(number) {
             // O descritor da configuração em uso; o driver o pede ao aparelho, que está acordado.
@@ -160,6 +169,58 @@ fn ask(path: &str, awake: impl Fn(u32) -> bool) -> Option<Vec<Port>> {
         Some(found)
     });
     Some(ports.collect())
+}
+
+/// Os dispositivos presentes que um driver do Windows atende.
+fn served_by(service: &str) -> Vec<Node> {
+    let service: Vec<u16> = service.encode_utf16().chain([0]).collect();
+    let flags = CM_GETIDLIST_FILTER_SERVICE | CM_GETIDLIST_FILTER_PRESENT;
+    let mut length = 0;
+    let buffer = unsafe {
+        if CM_Get_Device_ID_List_SizeW(&mut length, PCWSTR(service.as_ptr()), flags) != CR_SUCCESS || length < 2 {
+            return Vec::new();
+        }
+        let mut buffer = vec![0u16; length as usize];
+        if CM_Get_Device_ID_ListW(PCWSTR(service.as_ptr()), &mut buffer, flags) != CR_SUCCESS {
+            return Vec::new();
+        }
+        buffer
+    };
+    buffer.split(|c| *c == 0).filter(|id| !id.is_empty()).filter_map(|id| Node::by_id(&String::from_utf16_lossy(id))).collect()
+}
+
+/// O que o computador tem de USB4 e de Thunderbolt: o controlador, as portas dele e o que está
+/// ligado nelas, cada um sob o de cima. Só os que o driver do próprio Windows atende.
+pub(super) fn routers() -> Vec<(Vec<String>, Vec<Line>)> {
+    let mut nodes: Vec<(Node, bool)> = served_by("Usb4HostRouter").into_iter().map(|node| (node, true)).collect();
+    nodes.extend(served_by("Usb4DeviceRouter").into_iter().map(|node| (node, false)));
+    nodes.sort_by_key(|(node, _)| node.id());
+    let names = tell_apart(nodes.iter().map(|(node, _)| Some(node.name()).filter(|name| !name.is_empty()).unwrap_or_else(|| "USB4".to_string())).collect());
+    let at = |node: Node| nodes.iter().position(|(known, _)| *known == node);
+    let mut out: Vec<(Vec<String>, Vec<Line>)> = Vec::new();
+    for (node, host) in &nodes {
+        let mut path = Vec::new();
+        let mut above = at(*node);
+        while let Some(index) = above.filter(|_| path.len() < 8) {
+            path.insert(0, names[index].clone());
+            above = nodes[index].0.parent().and_then(at);
+        }
+        // Logo abaixo do controlador o Windows põe uma raiz que representa as portas dele.
+        let root = !host && node.parent().and_then(at).is_some_and(|index| nodes[index].1);
+        path.insert(0, "USB4 e Thunderbolt".to_string());
+        let mut lines = vec![line("O que é", if *host { "Controlador" } else if root { "Portas do computador" } else { "Aparelho ligado" }, "")];
+        let maker = node.text(&DEVPKEY_Device_Manufacturer);
+        if !maker.is_empty() {
+            lines.push(line("Fabricante", maker, ""));
+        }
+        if let Some(on) = node.powered() {
+            lines.push(line("Energia", if on { "ligado" } else { "dormindo" }, ""));
+        }
+        lines.extend(node.notes().into_iter().map(|(name, value, why)| line(name, value, why)));
+        out.push((path, lines));
+    }
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out
 }
 
 /// Os aparelhos USB presentes, com o dispositivo de cada um.
@@ -238,13 +299,17 @@ mod tests {
         assert_eq!((l.item.as_str(), l.value.as_str()), ("Porta 3: Armazenamento USB", "USB 2 (480 Mb/s)"));
         assert_eq!(l.detail, "Extreme; aceita USB 3: veja a porta e o cabo; pede até 500 mA; VID 0781, PID 5581, revisão 1.10; segue o USB 3.2");
         assert_eq!((current(&[9, 2, 0, 0, 0, 0, 0, 0, 112], true), current(&[9, 4], false)), (896, 0));
+        let mut quick = Port { fast: 0xF, ..Default::default() };
+        assert_eq!(speed(&quick), "USB 3 (10 Gb/s ou mais)");
+        quick.link = "USB 3 (20 Gb/s, 2 pistas)".to_string();
+        assert_eq!(speed(&quick), "USB 3 (20 Gb/s, 2 pistas)");
         let broken = port_line(&Port { number: 1, status: 4, ..Default::default() }, "", "");
         assert_eq!((broken.item.as_str(), broken.value.as_str(), broken.detail.as_str()), ("Porta 1", "Com problema", "puxou energia demais e foi cortado"));
     }
 
     #[test]
     fn arvore_usb_desta_maquina() {
-        for (path, lines) in tree() {
+        for (path, lines) in routers().into_iter().chain(tree()) {
             println!("{}", path.join(" > "));
             lines.iter().for_each(|l| println!("  {} = {} ({})", l.item, l.value, l.detail));
         }

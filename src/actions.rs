@@ -471,6 +471,10 @@ use windows::Win32::System::Threading::{
     TerminateThread,
 };
 
+use windows::Win32::System::SystemInformation::GROUP_AFFINITY;
+use windows::Win32::System::Threading::GetThreadGroupAffinity;
+use windows::Win32::System::WindowsProgramming::QueryThreadCycleTime;
+
 #[link(name = "ntdll")]
 unsafe extern "system" {
     fn NtQueryInformationThread(thread: HANDLE, class: u32, buffer: *mut c_void, length: u32, return_length: *mut u32) -> i32;
@@ -498,6 +502,13 @@ pub struct Thread {
     pub memory_priority: Option<u32>,
     /// O Windows para se ela terminar.
     pub critical: Option<bool>,
+    /// Ciclos de processador que ela já usou.
+    pub cycles: Option<u64>,
+    /// Quantas vezes foi suspensa e ainda não retomada (Windows 8.1 em diante).
+    pub suspended: Option<u32>,
+    /// O grupo de processadores e, nele, em quais ela pode rodar.
+    pub affinity: Option<(u16, u64)>,
+    pub eco: Option<bool>,
 }
 
 /// As threads do processo, com o que o Windows deixar ler de cada uma.
@@ -537,7 +548,13 @@ pub fn threads(pid: u32) -> Vec<Thread> {
                     thread.critical = ask(18).map(|value| value != 0);
                     thread.io_priority = ask(22).filter(|value| *value <= 4);
                     thread.memory_priority = ask(24).filter(|value| *value <= 7);
+                    thread.suspended = ask(35).filter(|value| *value <= 127);
                     thread.name = crate::compat::thread_name(handle.0);
+                    let mut cycles = 0u64;
+                    thread.cycles = QueryThreadCycleTime(handle.0, &mut cycles).is_ok().then_some(cycles);
+                    let mut group = GROUP_AFFINITY::default();
+                    thread.affinity = GetThreadGroupAffinity(handle.0, &mut group).as_bool().then_some((group.Group, group.Mask as u64));
+                    thread.eco = crate::compat::thread_eco(handle.0);
                 }
                 list.push(thread);
             }

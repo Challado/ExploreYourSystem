@@ -7,13 +7,16 @@ use crate::journal::{self, Entry};
 
 pub fn read(facts: &mut Facts) {
     security(facts);
+    rules::security(facts);
     printers(facts);
     if windows().nt {
+        rules::crashes(facts);
         events(facts);
     } else {
         doctor(facts);
     }
     restore_points(facts);
+    rules::programs(facts);
 }
 
 // --- Segurança ---------------------------------------------------------------------------
@@ -123,6 +126,44 @@ unsafe fn paper(mode: u32) -> String {
     joined(vec![size.to_string(), if used & 0x400 != 0 && dots > 0 { fill("{0} pontos por polegada", &[&dots.to_string()]) } else { String::new() }])
 }
 
+/// O que cada bit do estado de um documento quer dizer.
+const JOBS: [(u32, &str); 8] = [
+    (0x1, "pausado"),
+    (0x2, "Erro"),
+    (0x4, "sendo excluído"),
+    (0x8, "chegando à fila"),
+    (0x10, "imprimindo"),
+    (0x20, "sem conexão"),
+    (0x40, "sem papel"),
+    (0x80, "impresso"),
+];
+
+fn job_state(bits: u32) -> String {
+    let found: Vec<String> = JOBS.iter().filter(|(bit, _)| bits & bit != 0).map(|(_, text)| tr(text)).collect();
+    if found.is_empty() { tr("esperando") } else { found.join(", ") }
+}
+
+/// Os documentos que esperam numa impressora (`JOB_INFO_1`).
+fn jobs(facts: &mut Facts, printer: &str) {
+    let (name, mut open) = (z(printer), 0);
+    if aw!(OpenPrinterA / OpenPrinterW(name.ptr(), &mut open, 0)) == 0 {
+        return;
+    }
+    spooler(|to, size, needed, count| aw!(EnumJobsA / EnumJobsW(open, 0, 200, 1, to, size, needed, count)), |job: &[u32; 16]| {
+        let (document, said) = (given(job[4]), given(job[6]));
+        let state = if said.is_empty() { job_state(job[7]) } else { said };
+        let pages = match (job[10], job[11]) {
+            (0, _) => String::new(),
+            (all, done) => fill("{0} de {1} páginas", &[&done.to_string(), &all.to_string()]),
+        };
+        let sent: [u16; 8] = core::array::from_fn(|at| (job[12 + at / 2] >> (at % 2 * 16)) as u16);
+        // A hora em que chegou vem no horário universal.
+        let sent = if sent[0] == 0 { String::new() } else { fill("enviado em {0}", &[&moment(file_time(&sent))]) };
+        facts.item(&document, joined(vec![state, pages]), joined(vec![printer.to_string(), given(job[3]), sent]), "");
+    });
+    unsafe { ClosePrinter(open) };
+}
+
 fn printers(facts: &mut Facts) {
     facts.group("Impressoras");
     // `DRIVER_INFO_2`: o nome e o arquivo de cada driver.
@@ -131,6 +172,7 @@ fn printers(facts: &mut Facts) {
     let device = if windows().nt { Key::open(HKCU, &format!("{NT}\\Windows")).and_then(|key| key.text("Device")) } else { None };
     let device = device.or_else(|| ini_values(&read_file(&format!("{}\\win.ini", sys::windows_folder())).map(|bytes| from_page(&bytes)).unwrap_or_default(), "windows").into_iter().find(|(name, _)| name.eq_ignore_ascii_case("device")).map(|(_, value)| value)).unwrap_or_default();
     let default = device.split(',').next().unwrap_or("").to_string();
+    let mut waiting: Vec<String> = Vec::new();
     // As deste computador e as de rede de quem está usando: `PRINTER_INFO_2`.
     spooler(|to, size, needed, count| aw!(EnumPrintersA / EnumPrintersW(2 | 4, 0, 2, to, size, needed, count)), |entry: &[u32; 21]| {
         let (name, driver) = (given(entry[1]), given(entry[4]));
@@ -151,7 +193,15 @@ fn printers(facts: &mut Facts) {
             n => fill("documentos na fila: {0}", &[&n.to_string()]),
         };
         facts.item(&name, joined(vec![condition(entry[18], entry[13]), queue]), joined(details), path);
+        // Perguntar de novo a uma impressora de rede sem fila seria esperar à toa.
+        if entry[19] > 0 {
+            waiting.push(name);
+        }
     });
+    facts.group("Documentos na fila");
+    for name in waiting {
+        jobs(facts, &name);
+    }
 }
 
 // --- Registro de eventos -----------------------------------------------------------------------
@@ -185,7 +235,8 @@ const STOPS: [(u32, &str); 22] = [
 /// Quantos de cada lista aparecem: os mais novos.
 const RECENT: usize = 30;
 
-fn stop(entry: &Entry) -> Option<(u32, String, String)> {
+/// Uma tela azul: o código, o nome dele, os outros números e o arquivo gravado.
+pub fn stop(entry: &Entry) -> Option<(u32, &'static str, String, String)> {
     // "Save Dump" traz "0x0000001e (0x…, …)" e o arquivo; "System Error", cada número num texto.
     let first = entry.text(0);
     let digits = first.trim_start_matches("0x").split([' ', '(']).next().unwrap_or("");
@@ -196,7 +247,8 @@ fn stop(entry: &Entry) -> Option<(u32, String, String)> {
         entry.texts.iter().skip(1).take(4).map(|text| format!("0x{}", text.trim())).collect::<Vec<_>>().join(", ")
     };
     let file = entry.texts.iter().skip(1).find(|text| text.contains(":\\")).cloned().unwrap_or_default();
-    Some((code, values, file))
+    let name = STOPS.iter().find(|(known, _)| *known == code & 0xFFFF).map_or("", |(_, name)| name);
+    Some((code, name, values, file))
 }
 
 fn events(facts: &mut Facts) {
@@ -205,13 +257,12 @@ fn events(facts: &mut Facts) {
     facts.group("Telas azuis");
     let mut seen: Vec<(u32, u32)> = Vec::new();
     for entry in &system {
-        let Some((code, values, file)) = Some(entry).filter(|e| matches!(e.id, 1001 | 1003)).and_then(stop) else { continue };
+        let Some((code, name, values, file)) = Some(entry).filter(|e| matches!(e.id, 1001 | 1003)).and_then(stop) else { continue };
         // O XP anota a mesma queda pelas duas fontes.
         if seen.len() >= RECENT || seen.iter().any(|(known, time)| *known == code && time.abs_diff(entry.time) < 600) {
             continue;
         }
         seen.push((code, entry.time));
-        let name = STOPS.iter().find(|(known, _)| *known == code & 0xFFFF).map_or("", |(_, name)| name);
         facts.item(&moment(since_1970(entry.time)), format!("0x{code:08X} {name}"), joined(vec![values, file]), "");
     }
 
@@ -290,15 +341,16 @@ mod tests {
     fn telas_azuis_das_duas_fontes() {
         let entry = |source: &str, texts: &[&str]| Entry { time: 0, id: 0, source: source.to_string(), texts: texts.iter().map(|t| t.to_string()).collect() };
         let dump = stop(&entry("Save Dump", &["0x0000001e (0xc0000005, 0x80466c1c, 0x00000000, 0x00000000)", "Microsoft Windows 2000 [v15.2195]", "C:\\WINNT\\MEMORY.DMP"])).unwrap();
-        assert_eq!((dump.0, dump.1.as_str(), dump.2.as_str()), (0x1E, "0xc0000005, 0x80466c1c, 0x00000000, 0x00000000", "C:\\WINNT\\MEMORY.DMP"));
+        assert_eq!((dump.0, dump.2.as_str(), dump.3.as_str()), (0x1E, "0xc0000005, 0x80466c1c, 0x00000000, 0x00000000", "C:\\WINNT\\MEMORY.DMP"));
         let error = stop(&entry("System Error", &["1000008e", "c0000005", "bf80a1b2", "0", "1"])).unwrap();
-        assert_eq!((error.0, error.1.as_str()), (0x1000_008E, "0xc0000005, 0xbf80a1b2, 0x0, 0x1"));
+        assert_eq!((error.0, error.2.as_str()), (0x1000_008E, "0xc0000005, 0xbf80a1b2, 0x0, 0x1"));
         assert!(stop(&entry("System Error", &["%1"])).is_none() && stop(&entry("Save Dump", &[])).is_none());
     }
 
     #[test]
     fn estado_da_impressora() {
         assert_eq!(condition(0, 0), "Pronta");
+        assert_eq!([job_state(0), job_state(0x51)], [tr("esperando"), ["pausado", "imprimindo", "sem papel"].map(tr).join(", ")]);
         assert_eq!(condition(0x10 | 0x2_0000, 0x400), "sem papel, sem conexão, toner no fim");
     }
 

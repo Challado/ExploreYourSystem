@@ -8,7 +8,7 @@
 pub struct Chip {
     pub name: &'static str,
     pub architecture: &'static str,
-    /// O processo, em nanômetros, e quem fabrica.
+    /// O processo, em nanômetros, e quem fabrica; vazio (como a arquitetura) se não se sabe ao certo.
     pub process: &'static str,
     /// Área em mm² (0 = não se sabe ao certo) e transistores, em milhões.
     pub area: u32,
@@ -102,6 +102,7 @@ const AMD: &[Entry] = &[
     chip(0x1309, 0x1313, "Kaveri", "GCN 2", "28 nm (GlobalFoundries)", 245, 2411, 2014, 0),
     chip(0x1315, 0x131D, "Kaveri", "GCN 2", "28 nm (GlobalFoundries)", 245, 2411, 2014, 0),
     chip(0x13C0, 0x13C0, "Granite Ridge", "RDNA 2", "6 nm (TSMC)", 0, 0, 2024, 0),
+    chip(0x1435, 0x1435, "Sephiroth", "RDNA 2", "6 nm (TSMC)", 0, 0, 2023, 0),
     chip(0x1506, 0x1506, "Mendocino", "RDNA 2", "6 nm (TSMC)", 0, 0, 2022, 0),
     chip(0x150E, 0x150E, "Strix Point", "RDNA 3.5", "4 nm (TSMC)", 0, 0, 2024, 0),
     chip(0x1586, 0x1586, "Strix Halo", "RDNA 3.5", "4 nm (TSMC)", 0, 0, 2025, 0),
@@ -196,6 +197,8 @@ const INTEL: &[Entry] = &[
     chip(0x0150, 0x016F, "Ivy Bridge", "Gen 7", "22 nm (Intel)", 0, 0, 2012, 0),
     chip(0x0400, 0x042F, "Haswell", "Gen 7.5", "22 nm (Intel)", 0, 0, 2013, 0),
     chip(0x0A00, 0x0A2F, "Haswell", "Gen 7.5", "22 nm (Intel)", 0, 0, 2013, 0),
+    chip(0x0B69, 0x0B6E, "Ponte Vecchio", "Xe-HPC", "", 0, 0, 0, 0),
+    chip(0x0BD4, 0x0BE5, "Ponte Vecchio", "Xe-HPC", "", 0, 0, 0, 0),
     chip(0x0C00, 0x0C2F, "Haswell", "Gen 7.5", "22 nm (Intel)", 0, 0, 2013, 0),
     chip(0x0D00, 0x0D2F, "Haswell", "Gen 7.5", "22 nm (Intel)", 0, 0, 2013, 0),
     chip(0x0F30, 0x0F33, "Bay Trail", "Gen 7", "22 nm (Intel)", 0, 0, 2013, 0),
@@ -222,9 +225,14 @@ const INTEL: &[Entry] = &[
     chip(0x56A5, 0x56A6, "DG2-128 (ACM-G11)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 157, 7200, 2022, 0),
     chip(0x56B0, 0x56B1, "DG2-128 (ACM-G11)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 157, 7200, 2022, 0),
     chip(0x56B2, 0x56B3, "DG2-256 (ACM-G12)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 0, 0, 2023, 0),
+    chip(0x56BA, 0x56BD, "DG2-128 (ACM-G11)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 157, 7200, 2022, 0),
+    chip(0x56BE, 0x56C0, "DG2-512 (ACM-G10)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 406, 21700, 2022, 0),
+    chip(0x56C1, 0x56C1, "DG2-128 (ACM-G11)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 157, 7200, 2022, 0),
+    chip(0x56C2, 0x56C2, "DG2-512 (ACM-G10)", "Xe-HPG (Alchemist)", "6 nm (TSMC)", 406, 21700, 2022, 0),
     chip(0x5900, 0x593F, "Kaby Lake", "Gen 9.5", "14 nm (Intel)", 0, 0, 2016, 0),
     chip(0x5A84, 0x5A85, "Apollo Lake", "Gen 9", "14 nm (Intel)", 0, 0, 2016, 0),
     chip(0x6420, 0x64B0, "Lunar Lake", "Xe2-LPG", "3 nm (TSMC)", 0, 0, 2024, 0),
+    chip(0x674C, 0x6756, "Crescent Island", "", "", 0, 0, 0, 0),
     chip(0x7D40, 0x7D40, "Meteor Lake", "Xe-LPG", "5 nm (TSMC)", 0, 0, 2023, 0),
     chip(0x7D41, 0x7D41, "Arrow Lake", "Xe-LPG", "5 nm (TSMC)", 0, 0, 2024, 0),
     chip(0x7D45, 0x7D45, "Meteor Lake", "Xe-LPG", "5 nm (TSMC)", 0, 0, 2023, 0),
@@ -242,8 +250,14 @@ const INTEL: &[Entry] = &[
     chip(0xA720, 0xA7AF, "Raptor Lake", "Gen 12 (Xe-LP)", "Intel 7 (10 nm)", 0, 0, 2022, 0),
     chip(0xB080, 0xB0BF, "Panther Lake", "Xe3-LPG", "Intel 3 / 3 nm (TSMC)", 0, 0, 2026, 0),
     chip(0xB640, 0xB640, "Arrow Lake", "Xe-LPG", "5 nm (TSMC)", 0, 0, 0, 0),
+    chip(0xD740, 0xD743, "Nova Lake", "", "", 0, 0, 0, 0),
+    chip(0xD745, 0xD745, "Nova Lake", "", "", 0, 0, 0, 0),
+    chip(0xD74A, 0xD74B, "Nova Lake", "", "", 0, 0, 0, 0),
+    chip(0xD74F, 0xD757, "Nova Lake", "", "", 0, 0, 0, 0),
+    chip(0xD75F, 0xD75F, "Nova Lake", "", "", 0, 0, 0, 0),
     chip(0xE200, 0xE21F, "BMG-G21", "Xe2-HPG (Battlemage)", "5 nm (TSMC)", 272, 19600, 2024, 0),
     chip(0xE220, 0xE223, "BMG-G31", "Xe2-HPG (Battlemage)", "5 nm (TSMC)", 368, 27700, 2026, 0),
+    chip(0xFD80, 0xFD81, "Wildcat Lake", "Xe3-LPG", "", 0, 0, 2026, 0),
 ];
 
 /// O chip de uma placa, pelos números PCI do fabricante e do dispositivo.
@@ -320,6 +334,7 @@ mod tests {
         assert_eq!(name(0x8086, 0x9A60), Some("Tiger Lake"));
         assert_eq!(name(0x1002, 0x73DF), Some("Navi 22"));
         assert_eq!([name(0x10DE, 0x1244), name(0x1002, 0x9614), name(0x1002, 0x73F0), name(0x1002, 0x1308), name(0x8086, 0xB081)], [Some("GF116"), Some("RS780"), Some("Navi 33"), None, Some("Panther Lake")]);
+        assert_eq!([name(0x1002, 0x1435), name(0x8086, 0x56BF), name(0x8086, 0xFD80), name(0x8086, 0xD744), name(0x8086, 0xD750)], [Some("Sephiroth"), Some("DG2-512 (ACM-G10)"), Some("Wildcat Lake"), None, Some("Nova Lake")]);
         assert_eq!((name(0x1414, 0x8C), name(0x10DE, 0x0001)), (None, None));
     }
 }

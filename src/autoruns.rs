@@ -23,6 +23,7 @@ use crate::sections::{Data, Key, Row, executable_of, reg_text, windows_directory
 use crate::ui::wide;
 use crate::{person, process};
 
+mod browsers;
 mod explorer;
 mod points;
 
@@ -34,8 +35,11 @@ pub const CELL_STATE: usize = 6;
 pub const CELL_RESULT: usize = 10;
 pub const CELL_ACCOUNT: usize = 11;
 const CELL_DETAILS: usize = 19;
+/// Os PIDs de quem roda o arquivo da linha, separados por vírgula.
+pub const CELL_RUNNING: usize = 22;
+pub const CELL_IMPACT: usize = 23;
 #[cfg(test)]
-pub const CELLS: usize = 22;
+pub const CELLS: usize = 24;
 /// As que começam escondidas: a versão, a data e o caminho do arquivo.
 pub const TUCKED: [usize; 4] = [14, 15, 18, 21];
 
@@ -69,6 +73,8 @@ struct Item {
     disabled: String,
     changed: String,
     details: Vec<String>,
+    /// "" = a que o arquivo declara.
+    version: String,
     /// De quem é o tempo gasto na partida ("" = quem usa o computador); `None` = não se mede.
     weighs: Option<String>,
 }
@@ -124,7 +130,7 @@ fn add_group(data: &mut Data, items: &mut Vec<(usize, Item)>, category: &[&str],
 }
 
 /// Lê os arquivos citados (de uma vez, que é o demorado) e monta as linhas.
-fn finish(data: &mut Data, items: Vec<(usize, Item)>) {
+fn finish(data: &mut Data, items: Vec<(usize, Item)>, running: &HashMap<String, Vec<u32>>) {
     let mut files: Vec<String> = items.iter().map(|(_, item)| item.found.file.clone()).filter(|file| !file.is_empty() && !is_network(file)).collect();
     files.sort_unstable();
     files.dedup();
@@ -160,7 +166,7 @@ fn finish(data: &mut Data, items: Vec<(usize, Item)>) {
                 item.account,
                 item.disabled,
                 item.changed,
-                info.version,
+                if item.version.is_empty() { info.version } else { item.version },
                 dated,
                 weight.map_or(String::new(), |(micros, _)| thousands(micros / 1000)),
                 weight.map_or(String::new(), |(_, bytes)| thousands(bytes / 1024)),
@@ -169,10 +175,51 @@ fn finish(data: &mut Data, items: Vec<(usize, Item)>) {
                 // A assinatura e quem assinou: `sections::SIGNED`.
                 String::new(),
                 String::new(),
+                running.get(&item.found.file.to_lowercase()).map_or(String::new(), |pids| pids_text(pids)),
+                weight.map_or("", |(micros, bytes)| impact(micros, bytes)).to_string(),
             ],
             icon: item.found.file,
             group,
         });
+    }
+}
+
+/// Os processos abertos agora, pelo arquivo deles em minúsculas.
+fn running(pids: &[u32]) -> HashMap<String, Vec<u32>> {
+    let mut out: HashMap<String, Vec<u32>> = HashMap::new();
+    for pid in pids {
+        if let Some(path) = process::image(*pid).0 {
+            out.entry(path.to_lowercase()).or_default().push(*pid);
+        }
+    }
+    out.values_mut().for_each(|pids| pids.sort_unstable());
+    out
+}
+
+/// "120, 4512"; de quem abre dezenas de processos, só os primeiros e quantos faltam.
+fn pids_text(pids: &[u32]) -> String {
+    const SHOWN: usize = 6;
+    let first = pids.iter().take(SHOWN).map(u32::to_string).collect::<Vec<_>>().join(", ");
+    if pids.len() > SHOWN { format!("{first} e mais {}", pids.len() - SHOWN) } else { first }
+}
+
+/// O primeiro dos processos que rodam o arquivo da linha (0 = nenhum).
+pub fn pid(cells: &[String]) -> u32 {
+    cells.get(CELL_RUNNING).and_then(|cell| cell.split(',').next()?.trim().parse().ok()).unwrap_or(0)
+}
+
+/// O arquivo da linha está rodando agora.
+pub fn is_running(row: &Row) -> bool {
+    pid(&row.cells) != 0
+}
+
+/// O peso na partida, com os limites que a Microsoft publica para o "impacto na inicialização":
+/// alto, mais de 1 s de processador ou de 3 MB de disco; baixo, menos de 300 ms e de 300 KB.
+fn impact(micros: u64, bytes: u64) -> &'static str {
+    match (micros, bytes) {
+        (1_000_001.., _) | (_, 3_145_729..) => "Alto",
+        (300_000.., _) | (_, 307_200..) => "Médio",
+        _ => "Baixo",
     }
 }
 
@@ -186,7 +233,7 @@ fn file_date(file: &str) -> String {
     std::fs::metadata(Path::new(&*crate::compat::native(file))).map_or(String::new(), |data| process::local_time(data.last_write_time() as i64))
 }
 
-pub fn section(_: Vec<u32>) -> Data {
+pub fn section(pids: Vec<u32>) -> Data {
     let mut data = Data::default();
     let mut items = Vec::new();
     let finder = Finder::new();
@@ -199,9 +246,10 @@ pub fn section(_: Vec<u32>) -> Data {
     explorer::read(&mut data, &mut items, &finder);
     points::read(&mut data, &mut items, &finder);
     subscriptions(&mut data, &mut items, &finder);
+    browsers::read(&mut data, &mut items);
     others(&mut data, &mut items, &finder);
 
-    finish(&mut data, items);
+    finish(&mut data, items, &running(&pids));
     data.rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
     data
 }
@@ -591,6 +639,7 @@ fn run_keys(data: &mut Data, items: &mut Vec<(usize, Item)>, finder: &Finder) {
             items.extend(new.into_iter().map(|item| (group, item)));
         }
     }
+    add_group(data, items, &["Registro"], "Desativados na Configuração do Sistema (msconfig)", configured(finder));
     // RunOnceEx: uma subchave por etapa, com vários comandos em cada uma.
     for (view, node) in [(KEY_WOW64_64KEY, ""), (KEY_WOW64_32KEY, "Wow6432Node\\")] {
         let base = format!("{CURRENT}\\RunOnceEx");
@@ -617,6 +666,35 @@ fn run_keys(data: &mut Data, items: &mut Vec<(usize, Item)>, finder: &Finder) {
         let place = format!("HKLM\\Software\\{node}Microsoft\\Windows\\CurrentVersion\\RunOnceEx");
         add_group(data, items, &["Registro"], &place, new);
     }
+}
+
+/// O que alguém desligou na Configuração do Sistema do Windows 7: ela tira a entrada do lugar e
+/// a guarda aqui, com o dia em que fez isso. Depois dele, quem desliga é o Gerenciador de Tarefas.
+fn configured(finder: &Finder) -> Vec<Item> {
+    let mut out = Vec::new();
+    for list in ["startupreg", "startupfolder"] {
+        let base = format!("SOFTWARE\\Microsoft\\Shared Tools\\MSConfig\\{list}");
+        for name in open("HKLM", &base, KEY_WOW64_64KEY).map(|key| key.subkeys()).unwrap_or_default() {
+            let path = format!("{base}\\{name}");
+            let Some(key) = open("HKLM", &path, KEY_WOW64_64KEY) else { continue };
+            let (command, title) = (key.text("command"), key.text("item"));
+            let found = finder.program(&command);
+            // De onde saiu: a chave Run ou o atalho.
+            let from = if list == "startupreg" { format!("{}\\{}", key.text("hkey"), key.text("key")) } else { key.text("path") };
+            let mut item = Item::fixed(&person::shown("HKLM", &path), "msconfig", if title.is_empty() { name } else { title }, command, found, LOGON).note(from.trim_matches('\\'));
+            (item.off, item.state) = (true, "Desativado pelo usuário".to_string());
+            let part = |name: &str| key.dword(name).unwrap_or(0);
+            item.disabled = clock([part("YEAR"), part("MONTH"), part("DAY"), part("HOUR"), part("MINUTE"), part("SECOND")]);
+            out.push(item);
+        }
+    }
+    out
+}
+
+/// Uma data em partes, já na hora daqui ("" se ela não existe).
+fn clock([year, month, day, hour, minute, second]: [u32; 6]) -> String {
+    let real = (2000..=9999).contains(&year) && (1..=12).contains(&month) && (1..=31).contains(&day) && hour < 24 && minute < 60 && second < 60;
+    if real { format!("{day:02}/{month:02}/{year} {hour:02}:{minute:02}:{second:02}") } else { String::new() }
 }
 
 /// O que é de outras contas: as pastas de todas, e o registro das que estão abertas (as
@@ -956,7 +1034,8 @@ pub fn link_file(key: &str) -> Option<String> {
 pub fn registry_path(key: &str) -> Option<String> {
     let (label, _, source, name) = parts(key);
     match origin(key) {
-        Origin::Fixed => (!source.starts_with("wmi:")).then(|| source.to_string()),
+        // As outras são de uma classe do WMI ou de um arquivo.
+        Origin::Fixed => source.starts_with("HKEY_").then(|| source.to_string()),
         // As da lista de aprovação têm só o nome dela; as outras, a chave que as registra.
         Origin::Extension => Some(source.trim_start_matches(NARROW).to_string()).filter(|path| path.starts_with("HKEY_")),
         Origin::Store => Some(person::shown("HKCU", &format!("{APPS}\\{source}\\{name}"))),
@@ -1175,6 +1254,17 @@ mod tests {
         assert_eq!(read.len(), 1, "outra unidade é recusada");
         let wide: Vec<u8> = [0xFFu8, 0xFE].into_iter().chain("á<".encode_utf16().flat_map(u16::to_le_bytes)).collect();
         assert_eq!((decode(&wide), decode("á".as_bytes())), ("á<".to_string(), "á".to_string()));
+    }
+
+    #[test]
+    fn impacto_e_processos() {
+        assert_eq!([impact(1_000_001, 0), impact(0, 4 << 20), impact(1_000_000, 0), impact(300_000, 0), impact(0, 300 << 10), impact(299_999, 1024)], ["Alto", "Alto", "Médio", "Médio", "Médio", "Baixo"]);
+        assert_eq!((pids_text(&[4, 80]).as_str(), pids_text(&[1, 2, 3, 4, 5, 6, 7, 8]).as_str()), ("4, 80", "1, 2, 3, 4, 5, 6 e mais 2"));
+        let mut row = Row { cells: vec![String::new(); CELLS], ..Default::default() };
+        assert!(!is_running(&row));
+        row.cells[CELL_RUNNING] = "4512, 80".into();
+        assert_eq!(pid(&row.cells), 4512);
+        assert_eq!((clock([2014, 3, 9, 8, 5, 0]).as_str(), clock([0; 6]).as_str(), clock([2014, 13, 1, 0, 0, 0]).as_str()), ("09/03/2014 08:05:00", "", ""));
     }
 
     #[test]

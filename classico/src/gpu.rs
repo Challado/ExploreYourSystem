@@ -227,6 +227,20 @@ fn modes(screen: &str) -> Vec<Line> {
     grouped((0..2000).map_while(|index| settings(screen, index)).collect())
 }
 
+/// O arquivo com as cores do monitor, que os programas de imagem usam; do 98 em diante.
+fn color_profile(screen: &str, main: bool) -> String {
+    let (mut path, mut size) = ([0u8; 260], 260u32);
+    let name = z(screen);
+    let found = unsafe {
+        // No NT e no 98, o nome da tela basta; a principal é a da área de trabalho.
+        let dc = if main { GetDC(0) } else { CreateDCA(name.at() as *const u8, core::ptr::null(), 0, 0) };
+        let found = dc != 0 && GetICMProfileA(dc, &mut size, path.as_mut_ptr()) != 0;
+        if main { ReleaseDC(0, dc) } else { DeleteDC(dc) };
+        found
+    };
+    if found { crate::config::name_of(&from_page(&path)).to_string() } else { String::new() }
+}
+
 /// As telas de agora; `hertz`, o que o DirectDraw disse, para quando o Windows não diz.
 fn screens(outputs: &[Output], modes: &[Vec<Line>], hertz: u32) -> Vec<Sheet> {
     let names: Vec<(&str, bool)> = outputs.iter().filter(|one| one.flags & 1 != 0).map(|one| (one.screen.as_str(), one.flags & 4 != 0)).collect();
@@ -259,6 +273,7 @@ fn screens(outputs: &[Output], modes: &[Vec<Line>], hertz: u32) -> Vec<Sheet> {
                 };
                 add(&mut lines, "", "Pontos por polegada", density.to_string(), tr("o tamanho das letras do Windows; 96 é o comum"));
             }
+            add(&mut lines, "", "Perfil de cor", color_profile(screen, *main), String::new());
             lines.extend(modes.get(i).into_iter().flatten().cloned());
             let number = (i + 1).to_string();
             let name = if names.len() == 1 { tr("Tela") } else { fill(if *main { "Tela {0} (a principal)" } else { "Tela {0}" }, &[&number]) };

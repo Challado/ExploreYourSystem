@@ -25,6 +25,7 @@ macro_rules! wait {
 }
 
 mod address;
+mod bluetooth;
 mod card;
 mod mobile;
 mod replies;
@@ -98,6 +99,7 @@ const IDENTITY: &str = "Identificação";
 const INTERNET: &str = "Internet";
 const ROUTER: &str = "Roteador";
 const PROXY: &str = "Proxy";
+const BLUETOOTH: &str = "Bluetooth";
 const PROGRAMS: &str = "Rede por processo";
 const QUESTIONS: &str = "Nomes perguntados (DNS)";
 const KNOWN: &str = "Redes conhecidas";
@@ -122,13 +124,14 @@ const HTTP: &str = "Endereços HTTP reservados";
 const BITS: &str = "Transferências em segundo plano";
 
 /// Os do computador inteiro.
-const SYSTEM_SUBJECTS: [&str; 27] = [
-    IDENTITY, INTERNET, ROUTER, PROXY, PROGRAMS, QUESTIONS, USAGE, BITS, PATHS, KNOWN, CACHE, HOSTS, CIPHERED, RULES, NEARBY_NAMES, PORTS, NAT, HTTP, LIMITS, PROTOCOLS, IP, TCP, LIBRARY, SHARES, SWITCHES, REMOTE, FAULTS,
+const SYSTEM_SUBJECTS: [&str; 28] = [
+    IDENTITY, INTERNET, ROUTER, PROXY, BLUETOOTH, PROGRAMS, QUESTIONS, USAGE, BITS, PATHS, KNOWN, CACHE, HOSTS, CIPHERED, RULES, NEARBY_NAMES, PORTS, NAT, HTTP, LIMITS, PROTOCOLS, IP, TCP, LIBRARY, SHARES, SWITCHES, REMOTE, FAULTS,
 ];
 /// O nó do que não é de placa nenhuma.
 pub const COMPUTER: &str = "Este computador";
 
 pub use address::{own_addresses, span};
+pub use services::share_rules;
 pub use mobile::strongest;
 pub use system::cached_addresses;
 pub use wifi::links;
@@ -301,6 +304,7 @@ fn slow() -> Sheet {
     sheet.system.extend(system::library());
     sheet.system.extend(system::shares());
     sheet.system.extend(services::gather());
+    sheet.system.extend(bluetooth::gather());
     sheet.system.extend(system::faults());
     sheet
 }

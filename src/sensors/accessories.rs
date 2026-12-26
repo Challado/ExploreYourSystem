@@ -53,6 +53,19 @@ impl Part {
     }
 }
 
+/// Os aparelhos Bluetooth de baixo consumo que o Windows conhece: o endereço, o nome e se estão
+/// conectados agora.
+pub fn low_energy() -> Vec<(u64, String, bool)> {
+    present("BTHLE").iter().filter_map(|id| Some((radio_address(id)?, Part::of(id)?))).map(|(address, part)| (address, part.name, part.connected == Some(true))).collect()
+}
+
+/// O endereço num identificador de aparelho inteiro: "BTHLE\\DEV_AABBCCDDEEFF\\…".
+fn radio_address(id: &str) -> Option<u64> {
+    let part = id.split('\\').nth(1)?.to_uppercase();
+    let digits = part.strip_prefix("DEV_").filter(|digits| digits.len() == 12)?;
+    u64::from_str_radix(digits, 16).ok()
+}
+
 /// Os identificadores dos dispositivos presentes de um barramento.
 fn present(bus: &str) -> Vec<String> {
     let bus = wide(bus);
@@ -123,6 +136,12 @@ mod tests {
         assert_eq!(found.iter().map(|d| d.title.as_str()).collect::<Vec<_>>(), ["Fone", "Aparelho Bluetooth"]);
         assert_eq!(found[0].readings[0].value, Value::Number(70.0));
         assert_eq!(found[0].readings.len(), 1);
+    }
+
+    #[test]
+    fn endereco_no_identificador() {
+        assert_eq!(radio_address("BTHLE\\Dev_c47c8d010203\\7&1&0&C47C8D010203"), Some(0xC47C_8D01_0203));
+        assert!(radio_address("BTHLE\\{1812}\\7&1").is_none() && radio_address("BTHLE").is_none());
     }
 
     #[test]

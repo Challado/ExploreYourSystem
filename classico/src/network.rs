@@ -60,9 +60,10 @@ const CARD: &str = "Placa e driver";
 const SETTINGS: &str = "Configurações do driver";
 const COUNTERS: &str = "Contadores da placa";
 const NEARBY: &str = "Redes por perto";
+const SAVED: &str = "Redes salvas";
 
 /// Os assuntos de uma placa, na ordem do programa principal.
-const SUBJECTS: [&str; 15] = [NOW, WIFI, ADDRESSES, NAMES, REPLIES, INTERFACE, LINK, RECEIVE, SEND, ROUTES, NEIGHBOURS, CARD, SETTINGS, COUNTERS, NEARBY];
+const SUBJECTS: [&str; 16] = [NOW, WIFI, ADDRESSES, NAMES, REPLIES, INTERFACE, LINK, RECEIVE, SEND, ROUTES, NEIGHBOURS, CARD, SETTINGS, COUNTERS, NEARBY, SAVED];
 
 const IDENTITY: &str = "Identificação";
 const INTERNET: &str = "Internet";

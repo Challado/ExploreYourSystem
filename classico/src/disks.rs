@@ -893,7 +893,7 @@ const COMPLAINTS: [(&[u8], u32, &str); 9] = [
     (b"ntfs", 55, "Sistema de arquivos com defeito"),
 ];
 
-fn complaint(source: &[u8], id: u32) -> Option<&'static str> {
+pub fn complaint(source: &[u8], id: u32) -> Option<&'static str> {
     COMPLAINTS.iter().find(|(name, number, _)| name.eq_ignore_ascii_case(source) && *number == id).map(|(.., text)| *text)
 }
 
@@ -963,6 +963,44 @@ fn allocation(d: &[u8]) -> Option<(u64, u32, u32)> {
     ((1..=256).contains(&sectors) && matches!(bytes, 512..=4096) && all > 0 && open <= all).then_some((sectors as u64 * bytes as u64, open, all))
 }
 
+/// O que o sistema de arquivos sabe fazer, pelas marcas que ele dá.
+fn accepted(flags: u32) -> Vec<(&'static str, String, String)> {
+    let able: Vec<String> = [(0x10, "compressão"), (0x20000, "criptografia de arquivos (EFS)"), (0x20, "cotas"), (0x40, "arquivos esparsos")].iter().filter(|(bit, _)| flags & bit != 0).map(|(_, name)| tr(name)).collect();
+    let mut out = Vec::from([("Recursos do sistema de arquivos", able.join(", "), String::new())]);
+    if flags & 0x8000 != 0 {
+        // No NT, a marca é a da compressão do próprio NTFS.
+        out.push(("Volume compactado", tr("Sim"), if windows().nt { String::new() } else { tr("pelo DriveSpace: o volume inteiro é um arquivo de outra unidade") }));
+    }
+    if flags & 0x80000 != 0 {
+        out.push(("Somente leitura", tr("Sim"), String::new()));
+    }
+    out
+}
+
+/// A tabela de arquivos do NTFS e se há uma verificação marcada; do 2000 em diante.
+fn tables(letter: char) -> Vec<(&'static str, String, String)> {
+    let mut out = Vec::new();
+    // Para a tabela é preciso ler o volume; sem poder, ainda se sabe da verificação.
+    let path = format!("\\\\.\\{letter}:");
+    let Some(device) = open(&path, 0x8000_0000, 3).or_else(|| open(&path, 0, 3)) else { return out };
+    // `FSCTL_GET_NTFS_VOLUME_DATA` e `FSCTL_IS_VOLUME_DIRTY`.
+    if let Some((bytes, record)) = ask(device, 0x90064, &[], 96).and_then(|d| table(&d)) {
+        out.push(("Tabela de arquivos (MFT)", size(bytes), fill("registros de {0} bytes", &[&record.to_string()])));
+    }
+    if let Some(d) = ask(device, 0x90078, &[], 4).filter(|d| d.len() == 4) {
+        let dirty = u32_at(&d, 0) & 1 != 0;
+        out.push(("Verificação pendente", yes_no(dirty), if dirty { tr("o Windows verifica o volume na próxima partida") } else { String::new() }));
+    }
+    unsafe { CloseHandle(device) };
+    out
+}
+
+/// O tamanho da tabela e o de cada registro dela.
+fn table(d: &[u8]) -> Option<(u64, u32)> {
+    let record = u32_at(d.get(..64)?, 48);
+    (record.is_power_of_two() && (512..=65536).contains(&record)).then(|| (u64_at(d, 56), record))
+}
+
 fn volume_lines(drive: &Drive) -> Vec<Line> {
     let mut out = Vec::new();
     let mut add = |name: &str, value: String, detail: String| {
@@ -990,7 +1028,16 @@ fn volume_lines(drive: &Drive) -> Vec<Line> {
         }
         let (mut label, mut system, mut serial, mut b, mut c) = ([0u16; 64], [0u16; 64], 0u32, 0, 0);
         if unsafe { GetVolumeInformationA(root.as_ptr(), label.as_mut_ptr(), 128, &mut serial, &mut b, &mut c, system.as_mut_ptr(), 128) } != 0 {
+            for (name, value, detail) in accepted(c) {
+                add(name, value, detail);
+            }
             add("Número de série do volume", format!("{:04X}-{:04X}", serial >> 16, serial & 0xFFFF), String::new());
+        }
+        // Só leitura; e só do que está sempre no lugar, para não acordar um disquete.
+        if windows().nt && windows().major >= 5 && drive.kind == "Disco local" {
+            for (name, value, detail) in tables(drive.letter) {
+                add(name, value, detail);
+            }
         }
     }
     out
@@ -1157,6 +1204,15 @@ pub fn node(key: &str, parent: Option<&str>, name: String) -> Row {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn o_que_o_volume_aceita() {
+        assert_eq!(accepted(0x30).remove(0).1, [tr("compressão"), tr("cotas")].join(", "));
+        assert_eq!((accepted(0x8006).len(), accepted(0x80000)[1].0, accepted(0).len()), (2, "Somente leitura", 1));
+        let mut d = [0u8; 96];
+        (d[49], d[59]) = (4, 1);
+        assert_eq!((table(&d), table(&[0; 96]), table(&d[..60])), (Some((1 << 24, 1024)), None, None));
+    }
 
     fn value<'a>(lines: &'a [Line], name: &str) -> &'a str {
         lines.iter().find(|l| l.1 == name).map_or("", |l| &l.2)

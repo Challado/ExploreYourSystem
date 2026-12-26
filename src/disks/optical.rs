@@ -76,6 +76,7 @@ fn read(path: String, handle: &Handle, seen: (Option<u32>, String)) -> Option<Dr
         lines.push(line("Barramento", bus, ""));
     }
     lines.extend(Node::of(&path).and_then(Node::parent).filter(|above| above.id().to_uppercase().starts_with("USB\\")).and_then(usb_speed));
+    lines.extend(super::volumes::backing(handle));
     // Perguntar de verdade exige abrir para leitura, e o resto, como administrador.
     if let Some(handle) = Handle::open(&path, GENERIC_READ.0) {
         // Todos os recursos, a partir do primeiro; dois ponteiros reservados no fim.

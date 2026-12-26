@@ -21,11 +21,15 @@ mod com;
 mod config;
 mod connections;
 mod details;
+mod digest;
 mod disks;
 mod draw;
 mod fetch;
 mod gpu;
+mod handles;
 mod hardware;
+mod image;
+mod measure;
 mod info;
 mod journal;
 mod limitbox;
@@ -33,6 +37,7 @@ mod limits;
 mod media;
 mod network;
 mod notice;
+mod noted;
 mod options;
 mod pages;
 mod past;
@@ -41,10 +46,12 @@ mod reg;
 mod rt;
 mod sensors;
 mod services;
+mod signature;
 mod sys;
 mod text;
 mod tray;
 mod ui;
+mod used;
 mod users;
 mod win;
 mod window;
@@ -175,6 +182,7 @@ fn run() {
         (app.owner, app.popup, app.notice) = (owner, popup, notice);
         // Do XP em diante: logon, bloqueio e troca de usuário, de todas as sessões.
         unsafe { WTSRegisterSessionNotification(owner, 1) };
+        noted::watch_devices(owner);
         app.read_sensors();
     });
     start_clock();
@@ -355,8 +363,12 @@ fn note_system(message: u32, w: usize, l: isize) {
             };
             fill("{0} (sessão {1})", &[&tr(what), &l.to_string()])
         }
-        // Só volumes: `DEV_BROADCAST_VOLUME`, com uma letra em cada bit.
+        // `DEV_BROADCAST_VOLUME`, com uma letra em cada bit, ou um aparelho USB.
         (0x219, 0x8000 | 0x8004) if l != 0 => {
+            if let Some((name, details)) = noted::device(l as *const u32) {
+                with(|app| app.sys.note(sys::Event { what: if w == 0x8000 { "Dispositivo conectado" } else { "Dispositivo removido" }, name, details, ..Default::default() }));
+                return;
+            }
             let fields = unsafe { core::slice::from_raw_parts(l as *const u32, 4) };
             if fields[0] < 16 || fields[1] != 2 {
                 return;
@@ -388,10 +400,11 @@ fn tray_menu(owner: H, which: usize) {
     const LINE: usize = 40;
     const POPUP: usize = 60;
     const DARK: usize = 61;
+    const CHOSEN: usize = 62;
     let icon = &ICONS[which];
     let Some((style, colors, shown, lines, popup, dark)) = with(|app| {
         let shown: Vec<bool> = ICONS.iter().map(|i| i.shown(app)).collect();
-        let lines: Vec<bool> = LINES.iter().map(|(key, _)| app.config.on(key, true)).collect();
+        let lines: Vec<bool> = (0..LINES.len()).map(|line| tray::shows(app, line)).collect();
         (icon.style(app), [icon.color(app, 0), icon.color(app, 1)], shown, lines, app.config.on("popup.on", true), app.config.on("popup.dark", true))
     }) else {
         return;
@@ -413,9 +426,10 @@ fn tray_menu(owner: H, which: usize) {
     }
     let balloon = ui::Menu::popup();
     balloon.check(POPUP, "Mostrar o popup ao passar o mouse pelos ícones", popup).check(DARK, "Escuro", dark).line();
-    for (i, (_, name)) in LINES.iter().enumerate() {
+    for (i, (_, name, _)) in LINES.iter().enumerate() {
         balloon.check(LINE + i, name, lines[i]);
     }
+    balloon.line().item(CHOSEN, "Sensores no popup…");
     menu.sub("Ícones da bandeja", icons).sub("Popup", balloon).line().item(EXIT, "Sair");
 
     match menu.ask(owner) {
@@ -425,6 +439,7 @@ fn tray_menu(owner: H, which: usize) {
         EXIT => quit(),
         POPUP => save("popup.on", !popup as i32),
         DARK => save("popup.dark", !dark as i32),
+        CHOSEN => limitbox::pick(with(|app| app.main).unwrap_or(0)),
         id if id >= LINE => save(LINES[id - LINE].0, !lines[id - LINE] as i32),
         id if id >= ICON => save(ICONS[id - ICON].key, !shown[id - ICON] as i32),
         id if id >= COLOR => {

@@ -159,7 +159,18 @@ pub fn activation() -> Vec<Entry> {
             line("Servidor de ativação da empresa", get("KeyManagementServiceMachine"), ""),
         ]
     });
-    under(ACTIVATION, lines.collect::<Vec<_>>())
+    let mut lines = lines.collect::<Vec<_>>();
+    // Só a edição: a chave que está no BIOS nunca é pedida. O Windows 7 não tem este dado.
+    if let Ok(found) = wmi::query(r"root\cimv2", "SELECT OA3xOriginalProductKeyDescription FROM SoftwareLicensingService", 1) {
+        let edition = found.first().map_or("", |one| field(one, "OA3xOriginalProductKeyDescription"));
+        lines.push(line("Edição da chave gravada no BIOS", if edition.is_empty() { "Nenhuma chave no BIOS" } else { key_edition(edition) }, "o instalador do Windows a usa sozinho"));
+    }
+    under(ACTIVATION, lines)
+}
+
+/// "[4.0] Professional OEM:DM" → "Professional OEM:DM".
+fn key_edition(text: &str) -> &str {
+    text.strip_prefix('[').and_then(|rest| rest.split_once(']')).map_or(text, |(_, name)| name).trim()
 }
 
 // --- Partida ------------------------------------------------------------------------------------
@@ -453,6 +464,11 @@ mod tests {
         assert_eq!((build("7601", ""), build("22631", "4602")), ("7601".into(), "22631.4602".into()));
         let names = ["Microsoft.X_1.0.0.0_x64__a", "MicrosoftWindows.Client.CBS_1000.22700.9.0_x64__c", "MicrosoftWindows.Client.CBS_1000.26100.36.0_x64__c", "MicrosoftWindows.Client.CBS_x_x64__c"].map(String::from);
         assert_eq!((experience(&names), experience(&names[..1])), ("1000.26100.36.0".into(), String::new()));
+    }
+
+    #[test]
+    fn a_chave_do_bios() {
+        assert_eq!((key_edition("[4.0] Professional OEM:DM"), key_edition("Core")), ("Professional OEM:DM", "Core"));
     }
 
     #[test]

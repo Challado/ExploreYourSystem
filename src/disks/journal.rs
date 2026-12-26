@@ -17,6 +17,51 @@ const DISK_FAULTS: [(u32, &str, &str); 7] = [
     (157, "Retiradas sem aviso", "sumiu com o Windows ligado: cabo, energia ou desconexão"),
 ];
 
+/// Um defeito para o Histórico: o que foi, onde e o que quer dizer.
+pub struct Noted {
+    pub name: &'static str,
+    pub about: &'static str,
+    pub place: String,
+    /// É do volume (o sistema de arquivos), e não do disco.
+    pub volume: bool,
+}
+
+const RESETS: (&str, &str) = ("Reinícios da controladora", "um disco dela parou de responder: cabo, energia ou o próprio disco");
+const DAMAGE: (&str, &str) = ("Danos no sistema de arquivos", "o Windows achou uma estrutura estragada; vale conferir com o chkdsk");
+const LATE: (&str, &str) = ("Falhas ao gravar o diário", "o Windows não conseguiu gravar a tabela de arquivos na hora");
+
+/// O 98 também diz que está tudo bem; só com ação pedida é defeito.
+fn damaged(event: &Event) -> bool {
+    event.id == 55 || event.id == 98 && event.number("CorruptionActionState").is_some_and(|state| state != 0)
+}
+
+/// O que um evento quer dizer, sozinho.
+fn noted_of(event: &Event) -> Option<Noted> {
+    if PORTS.contains(&event.provider.as_str()) {
+        return Some(Noted { name: RESETS.0, about: RESETS.1, place: event.provider.clone(), volume: false });
+    }
+    if event.provider == "disk" {
+        let (_, name, about) = DISK_FAULTS.iter().find(|(id, ..)| *id == event.id)?;
+        return Some(Noted { name, about, place: disk_number(event).map_or(String::new(), |number| format!("disco {number}")), volume: false });
+    }
+    let (name, about) = if damaged(event) { DAMAGE } else if matches!(event.id, 137 | 140) { LATE } else { return None };
+    // A letra, se ele a traz; senão, o nome do dispositivo.
+    let letter = |value: &&str| value.trim_end_matches('\\').len() == 2 && value.as_bytes()[1] == b':';
+    let values = || event.data.iter().map(|(_, value)| value.trim());
+    let place = values().find(letter).or_else(|| values().find(|value| names_volume(value))).unwrap_or("").to_string();
+    Some(Noted { name, about, place, volume: true })
+}
+
+/// Os defeitos dos últimos dias, um a um.
+pub fn noted(days: u64, limit: usize) -> Vec<(Event, Noted)> {
+    let ids = DISK_FAULTS.map(|(id, ..)| id);
+    let mut sources: Vec<(&str, &[u32])> = vec![("disk", &ids), ("Ntfs", &[55, 98, 137, 140]), ("Microsoft-Windows-Ntfs", &[55, 98, 137, 140])];
+    sources.extend(PORTS.map(|port| (port, &[129u32][..])));
+    // O Windows recusa um filtro com perguntas demais: vão aos poucos.
+    let events = sources.chunks(3).flat_map(|some| query("System", &crate::eventlog::filter(some, days), limit).unwrap_or_default());
+    events.filter_map(|event| noted_of(&event).map(|about| (event, about))).collect()
+}
+
 /// Quem fala com os discos: o evento 129 é dele.
 const PORTS: [&str; 14] = ["storahci", "stornvme", "msahci", "UASPStor", "iaStorA", "iaStorAC", "iaStorAVC", "iaStorV", "iaStorVD", "iaStor", "amd_sata", "amdsata", "nvstor", "secnvme"];
 
@@ -72,7 +117,7 @@ impl Journal {
             out.extend(counted(name, about, own.iter().copied().filter(|event| event.id == id)));
         }
         let same = |event: &&Event| !port.is_empty() && event.data.iter().any(|(_, value)| value.trim_end_matches('\0').eq_ignore_ascii_case(port));
-        out.extend(counted("Reinícios da controladora", "um disco dela parou de responder: cabo, energia ou o próprio disco", self.ports.iter().filter(same)));
+        out.extend(counted(RESETS.0, RESETS.1, self.ports.iter().filter(same)));
         out
     }
 
@@ -80,10 +125,8 @@ impl Journal {
     pub fn of_volume(&self, letter: &str, device: &str, id: &str) -> Vec<Line> {
         let mut out = Vec::new();
         let own: Vec<&Event> = self.volumes.iter().filter(|event| about_volume(event, letter, device, id)).collect();
-        // O 98 também diz que está tudo bem; só com ação pedida é defeito.
-        let damage = own.iter().copied().filter(|event| event.id == 55 || event.id == 98 && event.number("CorruptionActionState").is_some_and(|state| state != 0));
-        out.extend(counted("Danos no sistema de arquivos", "o Windows achou uma estrutura estragada; vale conferir com o chkdsk", damage));
-        out.extend(counted("Falhas ao gravar o diário", "o Windows não conseguiu gravar a tabela de arquivos na hora", own.iter().copied().filter(|event| matches!(event.id, 137 | 140))));
+        out.extend(counted(DAMAGE.0, DAMAGE.1, own.iter().copied().filter(|event| damaged(event))));
+        out.extend(counted(LATE.0, LATE.1, own.iter().copied().filter(|event| matches!(event.id, 137 | 140))));
         if let Some(last) = self.tuned.iter().find(|event| about_volume(event, letter, device, id)) {
             // O nome da operação já vem no idioma do Windows.
             let kind = last.data.iter().map(|(_, value)| value.trim()).find(|value| value.len() > 2 && !names_volume(value) && value.chars().any(char::is_alphabetic)).unwrap_or("");
@@ -218,6 +261,16 @@ mod tests {
         assert_eq!(values("C:", r"\Device\HarddiskVolume3"), ["Falhas ao gravar o diário=1", "Última otimização=retrim"]);
         assert_eq!(values("D:", ""), ["Danos no sistema de arquivos=1", "Falhas ao gravar o diário=1", "Última otimização=desfragmentação"]);
         assert_eq!(values("", ""), ["Falhas ao gravar o diário=1", "Última otimização=análise"]);
+    }
+
+    #[test]
+    fn cada_defeito_no_historico() {
+        let of = |provider: &str, id, data: &[(&str, &str)]| noted_of(&Event { provider: provider.into(), ..event(id, 1, data) }).map(|one| (one.name, one.place, one.volume));
+        assert_eq!(of("disk", 153, &[("", r"\Device\Harddisk2\DR2")]), Some(("Pedidos repetidos", "disco 2".into(), false)));
+        assert_eq!(of("storahci", 129, &[]), Some((RESETS.0, "storahci".into(), false)));
+        assert_eq!(of("Ntfs", 98, &[("DriveName", "D:"), ("DeviceName", r"\Device\HarddiskVolume3"), ("CorruptionActionState", "2")]), Some((DAMAGE.0, "D:".into(), true)));
+        assert_eq!(of("Ntfs", 98, &[("DriveName", "D:"), ("CorruptionActionState", "0")]), None);
+        assert_eq!(of("Microsoft-Windows-Ntfs", 140, &[("VolumeId", ""), ("DeviceName", r"\Device\HarddiskVolume9")]), Some((LATE.0, r"\Device\HarddiskVolume9".into(), true)));
     }
 
     #[test]

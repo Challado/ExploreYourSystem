@@ -178,6 +178,27 @@ fn with_known<R>(work: impl FnOnce(&mut Known) -> R) -> R {
     KNOWN.with(|known| work(known.get_or_insert_with(Known::default)))
 }
 
+/// O processo de cada soquete, e se ele está esperando ligações: as portas de escuta do TCP e
+/// todas as do UDP. `None` = este Windows não diz de quem são.
+pub fn counts() -> Option<Vec<(u32, bool)>> {
+    let mut out = Vec::new();
+    for tcp in [true, false] {
+        let table = table(tcp)?;
+        let owner = table.owner?;
+        out.extend(table.rows().map(|row| (u32_at(row, owner * 4), !tcp || u32_at(row, 0) == 2)));
+    }
+    Some(out)
+}
+
+/// Quem começou: a ligação que chega numa porta em que este computador espera veio de fora.
+fn direction(state: usize, port: u32, listening: &[u32]) -> &'static str {
+    match state {
+        2 => "Esperando",
+        _ if listening.contains(&port) => "Recebida",
+        _ => "Feita daqui",
+    }
+}
+
 pub fn rows(sys: &Sys) -> Vec<Row> {
     let (mut rows, mut known, mut remote) = (Vec::new(), false, Vec::new());
     let mut about = [0u8; 512];
@@ -185,6 +206,7 @@ pub fn rows(sys: &Sys) -> Vec<Row> {
     for tcp in [true, false] {
         let Some(table) = table(tcp) else { continue };
         known = true;
+        let listening: Vec<u32> = table.rows().filter(|row| tcp && u32_at(row, 0) == 2).map(|row| u32_at(row, 8) & 0xFFFF).collect();
         for row in table.rows() {
             let at = |i: usize| u32_at(row, i * 4);
             let (state, first) = if tcp { (at(0) as usize, 1) } else { (0, 0) };
@@ -223,6 +245,13 @@ pub fn rows(sys: &Sys) -> Vec<Row> {
                     t(name),
                     t(owner),
                     when(Some(opened)),
+                    t(if tcp { tr(direction(state, at(2) & 0xFFFF, &listening)) } else { String::new() }),
+                    t(process.map_or("", |p| &p.info.path)),
+                    t(process.map_or("", |p| &p.info.user)),
+                    t(""),
+                    t(""),
+                    t(process.map_or("", |p| &p.info.company)),
+                    t(process.map_or("", |p| &p.info.command)),
                 ],
                 path: process.map_or(String::new(), |p| p.info.path.clone()),
                 pid: pid.unwrap_or(0),
@@ -272,4 +301,19 @@ pub fn follow(sys: &mut Sys, on: bool) {
     };
     tell("Conexão fechada", &before, &now);
     tell("Conexão aberta", &now, &before);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn quem_comecou() {
+        assert_eq!([direction(2, 80, &[80]), direction(5, 80, &[80]), direction(5, 1025, &[80])], ["Esperando", "Recebida", "Feita daqui"]);
+    }
+
+    #[test]
+    fn soquetes_desta_maquina() {
+        std::println!("{:?}", counts());
+    }
 }

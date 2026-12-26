@@ -41,6 +41,11 @@ pub fn set_delay(on: bool) {
 
 pub const CELL_FIREWALL: usize = 19;
 pub const CELL_SERVICE: usize = 8;
+pub const CELL_WAY: usize = 22;
+pub const CELL_COMPANY: usize = 24;
+pub const CELL_USER: usize = 25;
+pub const CELL_VERDICT: usize = 27;
+pub const CELL_SIGNER: usize = 28;
 const NOT_MEASURED: &str = "não medido";
 
 /// A linha do Windows, guardada inteira: só com ela ele diz de que serviço a conexão é.
@@ -93,7 +98,7 @@ impl Socket {
     }
 
     /// À espera de quem chegue: porta TCP que escuta, ou qualquer UDP.
-    fn waits(&self) -> bool {
+    pub fn waits(&self) -> bool {
         !self.tcp || self.state == 2
     }
 
@@ -138,6 +143,77 @@ unsafe fn rows<T>(buf: &[u64], from: usize) -> &[T] {
 /// As portas vêm em ordem de rede, nos 16 bits baixos.
 fn port(raw: u32) -> u16 {
     u16::from_be(raw as u16)
+}
+
+pub const OF_PROCESS: crate::sheet::Shape = crate::sheet::Shape {
+    key: "details.connections",
+    columns: &[
+        ("Tipo", 60, false),
+        ("De", 160, false),
+        ("Porta de origem", 90, true),
+        ("Para", 160, false),
+        ("Porta de destino", 90, true),
+        ("Estado", 100, false),
+        ("Nome do destino", 200, false),
+        ("Serviço da porta", 110, false),
+        ("Aberta em", 140, false),
+        ("Aberta há", 100, true),
+    ],
+    every: 3,
+    folders: false,
+};
+
+/// As conexões e as portas de um processo, para os Detalhes dele. Chamada fora da thread da tela.
+pub fn of_process(pid: u32) -> crate::sheet::Page {
+    use crate::sheet::{Page, raw, row, value};
+    let mut own: Vec<Socket> = sockets().into_iter().filter(|socket| socket.pid == pid).collect();
+    if own.is_empty() {
+        return Page::notice("Ele não tem conexões nem portas abertas.");
+    }
+    own.sort_by_key(|socket| (socket.waits(), socket.key()));
+    let names = gather(crate::network::cached_addresses().into_iter().chain(crate::etwnet::answers()));
+    let now = crate::metrics::filetime_now();
+    let rows = own.iter().map(|socket| {
+        let [from, from_port, to, to_port] = socket.ends();
+        let far = socket.remote.and_then(|(ip, _)| names.get(&ip).cloned()).unwrap_or_default();
+        let service = match socket.remote {
+            Some((_, port)) if !socket.waits() => Some(port_name(port, socket.tcp)).filter(|name| !name.is_empty()).unwrap_or_else(|| port_name(socket.local_port, socket.tcp)),
+            _ => port_name(socket.local_port, socket.tcp),
+        };
+        let age = (now - socket.since).max(0) / 10_000_000;
+        let port = |text: String| {
+            let order = text.parse().unwrap_or(0.0);
+            value(text, order)
+        };
+        row(if socket.waits() { "Portas em escuta" } else { "Conexões abertas" }, [
+            raw(socket.kind()),
+            raw(from),
+            port(from_port),
+            raw(to),
+            port(to_port),
+            raw(state(socket.state)),
+            raw(far),
+            raw(service),
+            value(crate::process::local_time(socket.since), socket.since as f64),
+            value(if socket.since > 0 { span(age as u64) } else { String::new() }, age as f64),
+        ])
+    });
+    Page { rows: rows.collect(), pending: false }
+}
+
+/// Quantas conexões cada processo tem abertas e em quantas portas espera por outras.
+static COUNTS: crate::kept::Kept<HashMap<u32, (u32, u32)>> = crate::kept::Kept::new(std::time::Duration::from_secs(3), || {
+    let mut out: HashMap<u32, (u32, u32)> = HashMap::new();
+    for socket in sockets() {
+        let (open, ports) = out.entry(socket.pid).or_default();
+        *(if socket.waits() { ports } else { open }) += 1;
+    }
+    out
+});
+
+/// (conexões abertas, portas em escuta) de um processo; `None` enquanto não chega.
+pub fn counts(pid: u32) -> Option<(u32, u32)> {
+    Some(COUNTS.get()?.get(&pid).copied().unwrap_or_default())
 }
 
 pub fn sockets() -> Vec<Socket> {
@@ -269,6 +345,8 @@ fn path_measures(d: &[u8]) -> Option<Pace> {
 
 #[derive(Default)]
 struct Known {
+    /// O que se diz do programa, pelo PID e a hora em que nasceu.
+    programs: HashMap<(u32, i64), Program>,
     /// Pela chave da linha e a hora em que se abriu.
     owners: HashMap<String, String>,
     /// Pelo executável, versão do IP, porta e protocolo.
@@ -293,9 +371,35 @@ fn known() -> MutexGuard<'static, Known> {
     KNOWN.lock().unwrap_or_else(|poison| poison.into_inner())
 }
 
+/// De quem é a conexão: a empresa do executável, a conta e a linha de comando.
+#[derive(Clone, Default)]
+struct Program {
+    company: String,
+    user: String,
+    command: String,
+}
+
+/// Abre o processo e lê o arquivo dele: por isso, fora da tela.
+fn programs(wanted: Vec<(u32, i64, String)>) -> Vec<((u32, i64), Program)> {
+    let mut owners = None;
+    wanted
+        .into_iter()
+        .map(|(pid, create, path)| {
+            let mut user = crate::process::identity(pid).user;
+            if user.is_empty() {
+                // O processo não deixou ler: o serviço de sessões sabe de quem ele é.
+                user = owners.get_or_insert_with(crate::process::session_users).get(&pid).cloned().unwrap_or_default();
+            }
+            let company = crate::process::file_info(&path).company;
+            ((pid, create), Program { company, user, command: crate::process::image(pid).1.unwrap_or_default() })
+        })
+        .collect()
+}
+
 /// O que falta descobrir.
 #[derive(Default)]
 struct Wanted {
+    programs: Vec<(u32, i64, String)>,
     owners: Vec<(String, Owner)>,
     firewall: Vec<(String, String, bool, bool, u16)>,
     reverse: Vec<IpAddr>,
@@ -304,7 +408,7 @@ struct Wanted {
 
 impl Wanted {
     fn is_empty(&self) -> bool {
-        self.owners.is_empty() && self.firewall.is_empty() && self.reverse.is_empty() && !self.places
+        self.programs.is_empty() && self.owners.is_empty() && self.firewall.is_empty() && self.reverse.is_empty() && !self.places
     }
 }
 
@@ -402,6 +506,10 @@ fn look(wanted: Wanted) {
     let com = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) }.is_ok();
     let owners: Vec<(String, String)> = wanted.owners.into_iter().map(|(key, owner)| (key, owner_name(&owner))).collect();
     known().owners.extend(owners);
+    if !wanted.programs.is_empty() {
+        let found = programs(wanted.programs);
+        known().programs.extend(found);
+    }
     if wanted.places {
         let names = gather(crate::network::cached_addresses().into_iter().chain(crate::etwnet::answers()));
         let (cards, indexes) = crate::network::own_addresses();
@@ -477,12 +585,33 @@ fn traffic(socket: &Socket, flows: &HashMap<(bool, u32, u16), Vec<&(Flow, Tally)
         sum.sent += tally.sent;
         sum.again += tally.again;
         sum.last = sum.last.max(tally.last);
+        sum.at = sum.at.max(tally.at);
     }
     (sum, peer)
 }
 
+/// As portas em que cada processo atende. O PID 0 (de quem já fechou) vale por todos.
+fn listening(sockets: &[Socket]) -> HashSet<(u32, bool, u16)> {
+    let ports = sockets.iter().filter(|socket| socket.tcp && socket.state == 2);
+    ports.flat_map(|socket| [socket.pid, 0].map(|pid| (pid, socket.local.is_ipv6(), socket.local_port))).collect()
+}
+
+/// Quem começou uma conexão TCP. O Windows não diz: chegou de fora a que está numa porta em
+/// que o próprio processo atende.
+fn way(socket: &Socket, listening: &HashSet<(u32, bool, u16)>) -> &'static str {
+    if socket.waits() || socket.remote.is_none() {
+        return "";
+    }
+    match (listening.contains(&(socket.pid, socket.local.is_ipv6(), socket.local_port)), socket.pid) {
+        (true, _) => "Recebida",
+        (false, 0) => "",
+        (false, _) => "Iniciada aqui",
+    }
+}
+
 pub fn section(m: &Metrics) -> Data {
     let sockets = sockets();
+    let listening = listening(&sockets);
     let measured = crate::etwnet::running();
     let flows = if measured { crate::etwnet::flows() } else { Vec::new() };
     let mut by_port: HashMap<(bool, u32, u16), Vec<&(Flow, Tally)>> = HashMap::new();
@@ -510,6 +639,13 @@ pub fn section(m: &Metrics) -> Data {
         }
         alive.insert(id);
         let owner = owner.filter(|owner| !owner.eq_ignore_ascii_case(&name)).unwrap_or_default();
+        // De quem é o programa.
+        let born = m.procs.get(&socket.pid).map(|p| (socket.pid, p.create));
+        let program = born.and_then(|id| known.programs.get(&id)).cloned();
+        if let Some((pid, create)) = born.filter(|(pid, _)| program.is_none() && !wanted.programs.iter().any(|(asked, ..)| asked == pid)) {
+            wanted.programs.push((pid, create, path.clone()));
+        }
+        let program = program.unwrap_or_default();
         // Quanto passa por ela.
         let (tally, peer) = traffic(socket, &by_port);
         let remote = socket.remote.or(peer);
@@ -601,12 +737,25 @@ pub fn section(m: &Metrics) -> Data {
             wall.to_string(),
             card,
             load.map_or("", |state| state).to_string(),
+            way(socket, &listening).to_string(),
+            path.clone(),
+            program.company,
+            program.user,
+            program.command,
+            String::new(), // a assinatura e o signatário: quem os põe é a janela
+            String::new(),
+            match tally.at {
+                _ if !measured => NOT_MEASURED.to_string(),
+                0 => String::new(),
+                at => span((m.now - at).max(0) as u64 / 10_000_000),
+            },
         ];
         out.push(Row { key, cells, icon: path, group: 0 });
     }
     WAS_ON.store(measures_delay(), Ordering::Relaxed);
     known.before = Some((now, totals));
     known.owners.retain(|id, _| alive.contains(id));
+    known.programs.retain(|(pid, create), _| m.procs.get(pid).is_some_and(|p| p.create == *create));
     if known.reverse.len() > 4000 {
         known.reverse.clear();
     }
@@ -636,7 +785,7 @@ mod tests {
     }
 
     fn flow(tcp: bool, local: (&str, u16), remote: (&str, u16), received: u64, sent: u64, last: u64) -> (Flow, Tally) {
-        (Flow { tcp, pid: 7, local: (local.0.parse().unwrap(), local.1), remote: (remote.0.parse().unwrap(), remote.1) }, Tally { received, sent, again: 1, last })
+        (Flow { tcp, pid: 7, local: (local.0.parse().unwrap(), local.1), remote: (remote.0.parse().unwrap(), remote.1) }, Tally { received, sent, again: 1, last, at: last as i64 * 10 })
     }
 
     #[test]
@@ -655,6 +804,20 @@ mod tests {
         let (tally, peer) = traffic(&socket(false, "0.0.0.0", 53, None), &by_port);
         assert_eq!((tally.received, tally.sent, peer), (6, 7, Some(("8.8.8.8".parse().unwrap(), 53))));
         assert_eq!(traffic(&socket(false, "::", 53, None), &by_port).0, Tally::default());
+    }
+
+    #[test]
+    fn quem_comecou_a_conexao() {
+        let mut server = socket(true, "0.0.0.0", 80, None);
+        server.state = 2;
+        let ports = listening(&[server.clone(), socket(true, "10.0.0.2", 5000, Some(("1.1.1.1", 443)))]);
+        assert_eq!(way(&server, &ports), "");
+        assert_eq!(way(&socket(true, "10.0.0.2", 80, Some(("10.0.0.9", 5555))), &ports), "Recebida");
+        assert_eq!(way(&socket(true, "10.0.0.2", 5000, Some(("1.1.1.1", 443))), &ports), "Iniciada aqui");
+        // Já fechada, sem dono: só se sabe a que chegou a uma porta que atende.
+        let closed = |port: u16| Socket { pid: 0, state: 11, ..socket(true, "10.0.0.2", port, Some(("1.1.1.1", 443))) };
+        assert_eq!((way(&closed(80), &ports), way(&closed(5000), &ports)), ("Recebida", ""));
+        assert_eq!(way(&socket(false, "10.0.0.2", 53, None), &ports), "");
     }
 
     #[test]

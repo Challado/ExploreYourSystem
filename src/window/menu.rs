@@ -49,6 +49,7 @@ const M_KEEP_LIST: usize = 3072;
 const M_ABOUT: usize = 3080;
 /// Mais o índice em `SWITCHES`.
 const M_SWITCH: usize = 3100;
+const M_STATUS_FIELDS: usize = 3073;
 /// O idioma do Windows; a seguir, mais a posição em `lang::languages`.
 const M_LANGUAGE: usize = 3110;
 
@@ -138,6 +139,7 @@ pub(super) fn attach(hwnd: HWND) {
             for (i, switch) in SWITCHES.iter().enumerate() {
                 item(menu, M_SWITCH + i, switch.menu);
             }
+            item(menu, M_STATUS_FIELDS, super::STATUS_FIELDS);
             separator(menu);
             sub(menu, &crate::lang::title(), &|menu| {
                 item(menu, M_LANGUAGE, crate::lang::AUTOMATIC);
@@ -287,6 +289,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             }
         }
         c if (M_LANGUAGE..=M_LANGUAGE + crate::lang::languages().count()).contains(&c) => crate::lang::choose(c - M_LANGUAGE),
+        M_STATUS_FIELDS => super::statusbar::open(hwnd),
         M_TREE => switch_tree(),
         M_EXPAND | M_COLLAPSE => expand_all(command == M_EXPAND),
         M_NAV_TABS | M_NAV_TREE => set_navigation(command == M_NAV_TREE),

@@ -49,6 +49,8 @@ pub struct Sheet {
     pub times: Vec<(&'static str, u32)>,
     /// A versão da norma que o chip segue: 0x11 = 1.1.
     pub revision: u8,
+    /// O formato do pente (DDR5): o nome e o que ele tem de diferente.
+    pub shape: Option<(&'static str, &'static str)>,
     /// Milímetros de altura.
     pub height: u32,
     /// O número que o fabricante dá à fábrica dele.
@@ -469,6 +471,7 @@ fn ddr5(d: &[u8]) -> Option<Sheet> {
             ("tRTP", long(91, 1)),
         ]),
         revision: d[1],
+        shape: shape(d[3]),
         height: height(byte(d, 230)),
         width: 4 << (byte(d, 6) >> 5),
         megabits: [0, 4096, 8192, 12_288, 16_384, 24_576, 32_768, 49_152, 65_536].get(byte(d, 4) as usize & 0x1F).copied().unwrap_or(0),
@@ -523,6 +526,20 @@ fn ddr5(d: &[u8]) -> Option<Sheet> {
         accepted(profile, &[], true);
     }
     Some(out)
+}
+
+/// O formato de um pente DDR5, pela metade de baixo do byte 3; fora da lista, não aparece.
+fn shape(code: u8) -> Option<(&'static str, &'static str)> {
+    Some(match code & 0xF {
+        1 => ("RDIMM", "de servidor, com um chip que repete os comandos"),
+        2 => ("UDIMM", "de computador de mesa"),
+        3 => ("SODIMM", "de notebook"),
+        5 => ("CUDIMM", "de computador de mesa, com um chip que refaz o clock"),
+        6 => ("CSODIMM", "de notebook, com um chip que refaz o clock"),
+        7 => ("MRDIMM", "de servidor, com dois conjuntos de chips trabalhando ao mesmo tempo"),
+        8 => ("CAMM2", "deitado sobre a placa-mãe"),
+        _ => return None,
+    })
 }
 
 /// A temperatura do termômetro de um pente DDR3 ou DDR4 (registrador 5) e a do
@@ -594,6 +611,7 @@ mod tests {
         let s = parse(&d).unwrap();
         assert_eq!((s.kind, s.maker.as_str(), s.made, s.megabits, s.width), ("DDR5", "SK hynix", Some((5, 2026)), 16_384, 8));
         assert_eq!((s.profiles[0].speed, s.profiles[0].cycles[0]), (4800, 40));
+        assert_eq!((s.shape.map(|(name, _)| name), shape(0x95).map(|(name, _)| name), shape(0), shape(9)), (Some("UDIMM"), Some("CUDIMM"), None, None));
         for (profile, name) in s.profiles[1..].iter().zip(["XMP 1", "EXPO 1"]) {
             assert_eq!((profile.name.as_str(), profile.speed, profile.millivolts, profile.cycles), (name, 6000, 1350, [30, 36, 36, 76, 112]));
         }

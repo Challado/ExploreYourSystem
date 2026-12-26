@@ -187,6 +187,11 @@ fn element<'a>(text: &'a str, name: &str, from: usize) -> Option<(&'a str, &'a s
     }
 }
 
+/// O conteúdo de um elemento dentro do valor de um dado (os que o Windows aninha).
+pub fn inside(text: &str, name: &str) -> Option<String> {
+    element(text, name, 0).map(|(_, value, _)| plain(value).trim().to_string())
+}
+
 /// O valor de um atributo, com aspas simples (as do Windows) ou duplas.
 fn attribute(attributes: &str, name: &str) -> String {
     let find = |quote: char| {

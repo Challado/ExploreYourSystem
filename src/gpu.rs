@@ -142,7 +142,7 @@ fn engine_type(kind: i32) -> &'static str {
 }
 
 /// O tipo de um motor como os contadores o escrevem ("VideoDecode").
-fn counter_engine_type(kind: &str) -> String {
+pub fn counter_engine_type(kind: &str) -> String {
     match kind {
         "3D" => "3D",
         "Copy" => "Cópia",
@@ -306,6 +306,8 @@ struct Adapter {
     /// O quanto da memória dela o processador enxerga de uma vez.
     window: u64,
     software: bool,
+    /// Só faz contas de inteligência artificial: não é placa de vídeo.
+    npu: bool,
 }
 
 #[derive(Default)]
@@ -355,16 +357,25 @@ impl ClassInfo {
     }
 }
 
-/// Acha a chave do driver da placa pelo fabricante e pelo dispositivo.
+/// Acha a chave do driver da placa pelo fabricante e pelo dispositivo: entre os adaptadores de
+/// vídeo e, para as NPUs, entre os aceleradores de computação.
 fn class_info(vendor: u32, device: u32) -> Option<ClassInfo> {
-    const CLASS: &str = "SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}";
     let wanted = format!("ven_{vendor:04x}&dev_{device:04x}");
-    let list = Key::open(HKEY_LOCAL_MACHINE, CLASS, KEY_WOW64_64KEY)?;
-    list.subkeys().into_iter().filter(|name| name.len() == 4 && name.chars().all(|c| c.is_ascii_digit())).find_map(|name| {
-        let key = Key::open(HKEY_LOCAL_MACHINE, &format!("{CLASS}\\{name}"), KEY_WOW64_64KEY)?;
-        let info = ClassInfo { values: key.values() };
-        info.text("MatchingDeviceId").to_lowercase().contains(&wanted).then_some(info)
+    ["{4d36e968-e325-11ce-bfc1-08002be10318}", "{f01a9d53-3ff6-48d2-9f97-c8a7004be10c}"].iter().find_map(|class| {
+        let class = format!("SYSTEM\\CurrentControlSet\\Control\\Class\\{class}");
+        let list = Key::open(HKEY_LOCAL_MACHINE, &class, KEY_WOW64_64KEY)?;
+        list.subkeys().into_iter().filter(|name| name.len() == 4 && name.chars().all(|c| c.is_ascii_digit())).find_map(|name| {
+            let key = Key::open(HKEY_LOCAL_MACHINE, &format!("{class}\\{name}"), KEY_WOW64_64KEY)?;
+            let info = ClassInfo { values: key.values() };
+            info.text("MatchingDeviceId").to_lowercase().contains(&wanted).then_some(info)
+        })
     })
+}
+
+/// O tipo diz "só computação" (bit 11). As da NVIDIA que se apresentam assim são placas de vídeo
+/// de servidor, sem saída; de quem mais faz isso, é a NPU.
+fn is_npu(kind: u32, vendor: u32) -> bool {
+    kind & (1 << 11) != 0 && kind & 1 << 2 == 0 && vendor != crate::gpuvendor::NVIDIA
 }
 
 /// A versão e a biblioteca de um driver Vulkan, lidas do manifesto dele.
@@ -445,6 +456,7 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
     let mut ids = D3DKMT_QUERY_DEVICE_IDS::default();
     let has_ids = k.query(KMTQAITYPE_PHYSICALADAPTERDEVICEIDS, &mut ids);
     let device = ids.DeviceIds;
+    a.npu = has_kind && is_npu(kind, device.VendorID);
     if has_ids && device.VendorID != 0 {
         info.push(line("Fabricante", vendor(device.VendorID), ""));
         info.push(line(
@@ -488,11 +500,18 @@ fn read_adapter(luid: u64, sources: u32) -> Adapter {
     if k.query(KMTQAITYPE_GETSEGMENTSIZE, &mut segments) {
         a.dedicated = segments.DedicatedVideoMemorySize;
         a.shared = segments.SharedSystemMemorySize;
-        info.push(line("Memória de vídeo dedicada", size(segments.DedicatedVideoMemorySize), "na própria placa (VRAM)"));
+        if a.npu {
+            // Uma NPU raramente tem memória própria, e dizer "0 MB de vídeo" não diz nada.
+            if segments.DedicatedVideoMemorySize > 0 {
+                info.push(line("Memória dedicada", size(segments.DedicatedVideoMemorySize), ""));
+            }
+        } else {
+            info.push(line("Memória de vídeo dedicada", size(segments.DedicatedVideoMemorySize), "na própria placa (VRAM)"));
+        }
         if segments.DedicatedSystemMemorySize > 0 {
             info.push(line("Memória do sistema reservada", size(segments.DedicatedSystemMemorySize), "RAM separada para a placa na partida"));
         }
-        info.push(line("Memória compartilhada", size(segments.SharedSystemMemorySize), "RAM que a placa pode usar quando precisar"));
+        info.push(line("Memória compartilhada", size(segments.SharedSystemMemorySize), if a.npu { "RAM que a NPU pode usar quando precisar" } else { "RAM que a placa pode usar quando precisar" }));
         // Numa dedicada, a janela comum é de 256 MB; a inteira é o Resizable BAR.
         if a.window > 0 && a.dedicated >= 1 << 30 {
             let whole = a.window >= a.dedicated / 8 * 7;
@@ -610,6 +629,7 @@ fn on_pci(address: &D3DKMT_ADAPTERADDRESS) -> bool {
 /// O que se sabe do projeto do chip.
 fn chip_lines(chip: &crate::gpuchips::Chip) -> Vec<Line> {
     let mut out = vec![line("Codinome", chip.name, ""), line("Arquitetura", chip.architecture, ""), line("Processo de fabricação", chip.process, "")];
+    out.retain(|known| !known.value.is_empty());
     if chip.area > 0 {
         out.push(line("Área do chip", format!("{} mm²", chip.area), ""));
     }
@@ -1005,7 +1025,9 @@ fn gather() -> Static {
         adapter.probe = probe.rows.iter().filter(|(luid, _, _)| *luid == adapter.luid).map(|(_, group, l)| (group.clone(), l.clone())).collect();
         // Integrada ou dedicada: a memória unificada do Direct3D 12 decide;
         // sem ela, a memória dedicada (integradas reservam pouca).
-        if !adapter.software && adapter.dedicated > 0 {
+        if adapter.npu {
+            adapter.info.insert(0, line("Tipo", "Acelerador de inteligência artificial (NPU)", ""));
+        } else if !adapter.software && adapter.dedicated > 0 {
             let integrated = probe.unified.contains(&adapter.luid) || adapter.dedicated < 512 << 20;
             let kind = if integrated { "Integrada (usa a memória do sistema)" } else { "Dedicada (memória própria)" };
             adapter.info.insert(0, line("Tipo", kind, ""));
@@ -1013,8 +1035,8 @@ fn gather() -> Static {
             adapter.info.insert(0, line("Tipo", "Software", "o Windows desenha na CPU quando não há driver de vídeo"));
         }
     }
-    // A placa de software do Windows vai para o fim.
-    adapters.sort_by_key(|a| a.software);
+    // A NPU depois das placas de vídeo, e a de software do Windows no fim.
+    adapters.sort_by_key(|a| (a.software, a.npu));
     let mut system = probe.system;
     if let Some(error) = probe_error {
         system.push(("DirectX no sistema".to_string(), line("Consulta ao Direct3D", "Falhou", error)));
@@ -1050,6 +1072,8 @@ pub struct GpuLive {
     pub shared_limit: u64,
     /// Integrada: quase não tem memória própria e usa a do sistema.
     pub integrated: bool,
+    /// Só faz contas de inteligência artificial (`Meter::npus`).
+    pub npu: bool,
     /// O fabricante (PCI) e o barramento, para achar a placa nas bibliotecas
     /// dos fabricantes.
     pub vendor_id: u32,
@@ -1104,7 +1128,8 @@ impl GpuLive {
         let k = Kmt::open(luid)?;
         // A placa de software do Windows (desenho na CPU) não entra.
         let mut kind = 0u32;
-        if k.query(KMTQAITYPE_ADAPTERTYPE, &mut kind) && kind & (1 << 2) != 0 {
+        let has_kind = k.query(KMTQAITYPE_ADAPTERTYPE, &mut kind);
+        if has_kind && kind & (1 << 2) != 0 {
             return None;
         }
         let mut stats: D3DKMT_QUERYSTATISTICS = zeroed();
@@ -1185,6 +1210,7 @@ impl GpuLive {
             shared: 0,
             shared_limit: 0,
             integrated: false,
+            npu: has_kind && is_npu(kind, vendor_id),
             vendor_id,
             bus,
             place,
@@ -1374,6 +1400,9 @@ fn engine_group(name: &str, kind: i32) -> String {
 #[derive(Default)]
 pub struct Meter {
     pub adapters: Vec<GpuLive>,
+    /// As NPUs, medidas do mesmo jeito. À parte, para nunca passarem por placa de vídeo no
+    /// conjunto nem no "automático"; quem oferece as placas à escolha oferece estas também (`all`).
+    pub npus: Vec<GpuLive>,
     /// O conjunto: uso da placa mais ocupada, memória da placa principal
     /// (a de mais memória própria) e a maior temperatura.
     pub usage_hist: History,
@@ -1500,7 +1529,8 @@ impl Meter {
             self.enumerated = true;
             let luids: Vec<u64> = enum_adapters().into_iter().map(|(luid, _)| luid).collect();
             self.adapters.retain(|a| luids.contains(&a.luid));
-            for adapter in &mut self.adapters {
+            self.npus.retain(|a| luids.contains(&a.luid));
+            for adapter in self.adapters.iter_mut().chain(&mut self.npus) {
                 // Uma falha passageira não tira os sensores de cena para sempre.
                 if adapter.kmt.is_none() {
                     adapter.kmt = Kmt::open(adapter.luid);
@@ -1510,10 +1540,10 @@ impl Meter {
             }
             self.showing = showing();
             for luid in luids {
-                if !self.adapters.iter().any(|a| a.luid == luid)
+                if !self.all().any(|a| a.luid == luid)
                     && let Some(adapter) = GpuLive::open(luid)
                 {
-                    self.adapters.push(adapter);
+                    if adapter.npu { self.npus.push(adapter) } else { self.adapters.push(adapter) }
                 }
             }
         }
@@ -1521,11 +1551,11 @@ impl Meter {
         let now = Instant::now();
         let elapsed = self.last.map(|t| now.duration_since(t).as_secs_f64() * 1e7).filter(|e| *e > 0.0);
         self.last = Some(now);
-        for adapter in &mut self.adapters {
+        for adapter in self.adapters.iter_mut().chain(&mut self.npus) {
             adapter.read(elapsed);
         }
         self.read_vendors();
-        for adapter in &mut self.adapters {
+        for adapter in self.adapters.iter_mut().chain(&mut self.npus) {
             adapter.record();
         }
         self.usage_hist.push(self.usage());
@@ -1611,11 +1641,16 @@ impl Meter {
         self.adapters.iter().max_by_key(|a| a.dedicated_limit)
     }
 
-    /// A placa que uma escolha gravada indica (`GpuLive::key`). As antigas
+    /// Tudo o que se pode escolher: as placas de vídeo e, depois, as NPUs.
+    pub fn all(&self) -> impl Iterator<Item = &GpuLive> {
+        self.adapters.iter().chain(&self.npus)
+    }
+
+    /// A placa, ou a NPU, que uma escolha gravada indica (`GpuLive::key`). As antigas
     /// guardavam o LUID, que o Windows troca a cada partida.
     pub fn find(&self, key: &str) -> Option<&GpuLive> {
-        let by_luid = || u64::from_str_radix(key, 16).ok().and_then(|luid| self.adapters.iter().find(|a| a.luid == luid));
-        self.adapters.iter().find(|a| a.key() == key).or_else(by_luid)
+        let by_luid = || u64::from_str_radix(key, 16).ok().and_then(|luid| self.all().find(|a| a.luid == luid));
+        self.all().find(|a| a.key() == key).or_else(by_luid)
     }
 }
 
@@ -1696,13 +1731,14 @@ pub const RESTING: &str = "a placa está desligada para economizar energia; ler 
 /// que a biblioteca do fabricante diz e cada motor (três grupos na seção).
 fn live_lines(adapter: &Adapter, m: &Metrics) -> [Vec<Line>; 3] {
     let mut out = Vec::new();
+    let usage = if adapter.npu { "Uso da NPU" } else { "Uso da GPU" };
     let loads: Vec<_> = m.gpu_engines.iter().filter(|e| e.luid == adapter.luid).collect();
     match m.gpu_ready {
-        None => out.push(line("Uso da GPU", "medindo…", "os contadores do Windows estão abrindo")),
-        Some(false) => out.push(line("Uso da GPU", "indisponível", "o Windows não oferece os contadores de GPU (\"GPU Engine\")")),
+        None => out.push(line(usage, "medindo…", "os contadores do Windows estão abrindo")),
+        Some(false) => out.push(line(usage, "indisponível", "o Windows não oferece os contadores de GPU (\"GPU Engine\")")),
         Some(true) => {
             let top = loads.iter().map(|e| e.percent).fold(0.0f32, f32::max);
-            out.push(line("Uso da GPU", format!("{top:.0} %"), "o motor mais ocupado, como no Gerenciador de Tarefas"));
+            out.push(line(usage, format!("{top:.0} %"), "o motor mais ocupado, como no Gerenciador de Tarefas"));
             let (dedicated, shared) = m.gpu_adapter_memory.get(&adapter.luid).copied().unwrap_or_default();
             let of = |used: u64, total: u64| if total > 0 { format!("de {} ({:.0} %)", size(total), used as f64 * 100.0 / total as f64) } else { String::new() };
             if adapter.dedicated > 0 || dedicated > 0 {
@@ -1711,7 +1747,7 @@ fn live_lines(adapter: &Adapter, m: &Metrics) -> [Vec<Line>; 3] {
             out.push(line("Memória compartilhada em uso", size(shared), of(shared, adapter.shared)));
         }
     }
-    let live = m.gpus.adapters.iter().find(|a| a.luid == adapter.luid);
+    let live = m.gpus.all().find(|a| a.luid == adapter.luid);
     let asleep = live.is_some_and(|a| a.asleep);
     let vendor = live.and_then(|a| a.vendor.as_ref()).filter(|_| !asleep);
     if live.is_some_and(|a| a.node.is_some()) {
@@ -1724,7 +1760,7 @@ fn live_lines(adapter: &Adapter, m: &Metrics) -> [Vec<Line>; 3] {
             let suffix = if adapter.physical > 1 { format!(" (placa física {physical})") } else { String::new() };
             any |= sensor_lines(k, adapter.luid, physical, &suffix, &mut out);
         }
-        if !any && !adapter.software && vendor.is_none() {
+        if !any && !adapter.software && !adapter.npu && vendor.is_none() {
             out.push(line("Sensores", "não informados pelo driver", "temperatura, ventoinha e clocks só chegam de drivers WDDM 2.4 em diante, e nem todos os enviam (integradas costumam não enviar)"));
         }
     }
@@ -1803,9 +1839,9 @@ pub fn section(m: &Metrics) -> Data {
     let mut data = Data::default();
     let group_of = |data: &mut Data, title: String, path: &[&str]| (0..data.groups.len()).find(|&known| data.path(known) == path).unwrap_or_else(|| data.group(title, path));
     // Os assuntos de uma placa ficam sob ela, e as placas, juntas.
-    let of_card = |data: &mut Data, card: &str, subject: &str| {
+    let of_card = |data: &mut Data, family: &str, card: &str, subject: &str| {
         let directx = matches!(subject, "DXGI" | "Direct3D 12" | "Direct3D 11");
-        let path = ["Placas de vídeo", card, if directx { "DirectX" } else { subject }, subject];
+        let path = [family, card, if directx { "DirectX" } else { subject }, subject];
         group_of(data, format!("{card} — {subject}"), &path[..if directx { 4 } else { 3 }])
     };
     let push = |data: &mut Data, index: usize, scope: &str, l: Line| {
@@ -1818,9 +1854,11 @@ pub fn section(m: &Metrics) -> Data {
     let names = crate::sections::tell_apart(info.adapters.iter().map(|adapter| adapter.name.clone()).collect());
     for (adapter, card) in info.adapters.iter().zip(&names) {
         let scope = format!("{:X}", adapter.luid);
+        // Uma NPU não é placa de vídeo: tem o galho dela.
+        let family = if adapter.npu { "NPU" } else { "Placas de vídeo" };
         let [now, from_vendor, engines] = live_lines(adapter, m);
         // O que a biblioteca do fabricante sabe da ficha vale mesmo em repouso.
-        let live = m.gpus.adapters.iter().find(|a| a.luid == adapter.luid);
+        let live = m.gpus.all().find(|a| a.luid == adapter.luid);
         let facts = live.and_then(|a| a.vendor.as_ref()).map(|vendor| vendor.sheet.clone()).unwrap_or_default();
         let (mut chip, mut about) = (adapter.chip.clone(), adapter.info.clone());
         for fact in facts.iter() {
@@ -1834,16 +1872,16 @@ pub fn section(m: &Metrics) -> Data {
         }
         for (group, lines) in [("Agora", now), ("Sensores do fabricante", from_vendor), ("Motores", engines), ("Chip e memória", chip)] {
             for l in lines {
-                let index = of_card(&mut data, card, group);
+                let index = of_card(&mut data, family, card, group);
                 push(&mut data, index, &scope, l);
             }
         }
         for l in about {
-            let index = of_card(&mut data, card, "Placa e driver");
+            let index = of_card(&mut data, family, card, "Placa e driver");
             push(&mut data, index, &scope, l);
         }
         for (group, l) in &adapter.probe {
-            let index = of_card(&mut data, card, group);
+            let index = of_card(&mut data, family, card, group);
             push(&mut data, index, &scope, l.clone());
         }
         // Os processos que mais usam a placa.
@@ -1851,7 +1889,7 @@ pub fn section(m: &Metrics) -> Data {
         processes.sort_by(|a, b| b.percent.total_cmp(&a.percent).then(b.dedicated.cmp(&a.dedicated)));
         for p in processes.into_iter().take(15) {
             let name = m.procs.get(&p.pid).map_or_else(|| format!("PID {}", p.pid), |proc| proc.name.clone());
-            let index = of_card(&mut data, card, "Processos que mais a usam");
+            let index = of_card(&mut data, family, card, "Processos que mais a usam");
             data.rows.push(Row {
                 key: format!("gpuproc|{}|{scope}", p.pid),
                 cells: vec![name, usage_text(p.percent).map_or_else(|| "0 %".to_string(), |text| format!("{text} %")), format!("PID {} · dedicada {} · compartilhada {}", p.pid, size(p.dedicated), size(p.shared))],
@@ -1915,7 +1953,7 @@ mod probe {
         DISPLAYCONFIG_DEVICE_INFO_GET_ADVANCED_COLOR_INFO, DISPLAYCONFIG_DEVICE_INFO_GET_SDR_WHITE_LEVEL, DISPLAYCONFIG_SDR_WHITE_LEVEL, DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME, DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME,
         DISPLAYCONFIG_DEVICE_INFO_HEADER, DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO, DISPLAYCONFIG_MODE_INFO, DISPLAYCONFIG_PATH_INFO,
         DISPLAYCONFIG_SOURCE_DEVICE_NAME, DISPLAYCONFIG_TARGET_DEVICE_NAME, DisplayConfigGetDeviceInfo, GetDisplayConfigBufferSizes,
-        QDC_ALL_PATHS, QDC_ONLY_ACTIVE_PATHS, QueryDisplayConfig, DISPLAYCONFIG_DEVICE_INFO_TYPE,
+        DISPLAYCONFIG_MODE_INFO_TYPE_TARGET, DISPLAYCONFIG_RATIONAL, QDC_ALL_PATHS, QDC_ONLY_ACTIVE_PATHS, QDC_VIRTUAL_REFRESH_RATE_AWARE, QueryDisplayConfig, DISPLAYCONFIG_DEVICE_INFO_TYPE,
     };
     use windows::Win32::Foundation::HMODULE;
     use windows::Win32::Graphics::Direct3D::D3D_FEATURE_LEVEL;
@@ -1926,10 +1964,12 @@ mod probe {
         DXGI_ENUM_MODES, DXGI_FEATURE_PRESENT_ALLOW_TEARING, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, DXGI_GPU_PREFERENCE_MINIMUM_POWER,
         IDXGIAdapter1, IDXGIAdapter4, IDXGIDevice, IDXGIFactory1, IDXGIFactory5, IDXGIFactory6, IDXGIOutput, IDXGIOutput3, IDXGIOutput6,
     };
-    use windows::Win32::Graphics::Gdi::{DEVMODEW, ENUM_CURRENT_SETTINGS, EnumDisplaySettingsW};
+    use windows::Win32::Graphics::Gdi::{CreateDCW, DEVMODEW, DeleteDC, ENUM_CURRENT_SETTINGS, EnumDisplaySettingsW};
     use windows::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
+    use windows::Win32::UI::ColorSystem::GetICMProfileW;
     use windows::Win32::UI::HiDpi::MDT_EFFECTIVE_DPI;
-    use windows::core::{GUID, HRESULT, Interface, PCWSTR, s, w};
+    use windows::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_DIGITIZER, SM_MAXIMUMTOUCHES};
+    use windows::core::{GUID, HRESULT, Interface, PCWSTR, PWSTR, s, w};
 
     use super::{luid_key, size, vendor, wtext, yes_no};
     use crate::edid::Edid;
@@ -2000,6 +2040,68 @@ mod probe {
         edid: Option<Edid>,
         /// O caminho do monitor no Windows.
         path: String,
+        /// Se a taxa muda sozinha, e as duas: a que os programas veem e a da tela.
+        dynamic: Option<(bool, f64, f64)>,
+    }
+
+    /// A taxa dinâmica do Windows 11 de cada monitor ativo. Os anteriores recusam a pergunta.
+    unsafe fn dynamic_rates() -> Vec<((u64, u32), (bool, f64, f64))> {
+        let how = QDC_ONLY_ACTIVE_PATHS | QDC_VIRTUAL_REFRESH_RATE_AWARE;
+        let (mut paths, mut modes) = (0u32, 0u32);
+        unsafe {
+            if GetDisplayConfigBufferSizes(how, &mut paths, &mut modes).is_err() {
+                return Vec::new();
+            }
+            let mut path_list = vec![DISPLAYCONFIG_PATH_INFO::default(); paths as usize];
+            let mut mode_list = vec![DISPLAYCONFIG_MODE_INFO::default(); modes as usize];
+            if QueryDisplayConfig(how, &mut paths, path_list.as_mut_ptr(), &mut modes, mode_list.as_mut_ptr(), None).is_err() {
+                return Vec::new();
+            }
+            path_list.truncate(paths as usize);
+            mode_list.truncate(modes as usize);
+            let hz = |rate: DISPLAYCONFIG_RATIONAL| if rate.Denominator > 0 { rate.Numerator as f64 / rate.Denominator as f64 } else { 0.0 };
+            let look = |path: &DISPLAYCONFIG_PATH_INFO| {
+                let target = &path.targetInfo;
+                let mode = mode_list.get(target.Anonymous.modeInfoIdx as usize).filter(|mode| mode.infoType == DISPLAYCONFIG_MODE_INFO_TYPE_TARGET)?;
+                // O bit 0x10 do caminho: a taxa sobe sozinha da que os programas veem até a da tela.
+                let rates = (path.flags & 0x10 != 0, hz(target.refreshRate), hz(mode.Anonymous.targetMode.targetVideoSignalInfo.vSyncFreq));
+                Some(((luid_key(target.adapterId), target.id), rates))
+            };
+            path_list.iter().filter_map(look).collect()
+        }
+    }
+
+    /// O toque e a caneta de um monitor, dos aparelhos que o Windows liga a ele: os tipos são 1 e 2,
+    /// caneta da tela e externa, e 3, o toque.
+    pub(super) fn touch_lines(devices: &[(i32, u16, String)]) -> Vec<(&'static str, String, String)> {
+        let mut out: Vec<(&'static str, String, String)> = Vec::new();
+        for (kind, contacts, name) in devices {
+            out.extend(match kind {
+                1 | 2 => Some(("Caneta na tela", yes_no(true).to_string(), name.clone())),
+                3 => Some(("Toque na tela", format!("{contacts} toques ao mesmo tempo"), name.clone())),
+                _ => None,
+            });
+        }
+        if !out.iter().any(|(item, ..)| *item == "Toque na tela") {
+            out.push(("Toque na tela", yes_no(false).to_string(), String::new()));
+        }
+        out
+    }
+
+    /// O perfil de cor que o Windows usa neste monitor: o arquivo dele.
+    fn color_profile(device: &str) -> Option<String> {
+        let device: Vec<u16> = device.encode_utf16().chain([0]).collect();
+        unsafe {
+            let screen = CreateDCW(PCWSTR(device.as_ptr()), PCWSTR(device.as_ptr()), None, None);
+            if screen.is_invalid() {
+                return None;
+            }
+            let mut path = [0u16; 520];
+            let mut length = path.len() as u32;
+            let found = GetICMProfileW(screen, &mut length, Some(PWSTR(path.as_mut_ptr()))).as_bool();
+            let _ = DeleteDC(screen);
+            found.then(|| wtext(&path)).filter(|path| !path.is_empty())
+        }
     }
 
     /// A resposta do Windows 11 24H2, que diz em que modo a tela está; a `windows` não a traz.
@@ -2056,6 +2158,7 @@ mod probe {
     /// Os monitores ativos, pelo nome GDI ("\\\\.\\DISPLAY1").
     unsafe fn monitors() -> HashMap<String, Monitor> {
         let mut out = HashMap::new();
+        let rates = unsafe { dynamic_rates() };
         unsafe {
             let (mut paths, mut modes) = (0u32, 0u32);
             if GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &mut paths, &mut modes).is_err() {
@@ -2115,7 +2218,8 @@ mod probe {
                 let hz = if rate.Denominator > 0 { rate.Numerator as f64 / rate.Denominator as f64 } else { 0.0 };
                 let device = if named { wtext(&target.monitorDevicePath) } else { String::new() };
                 let edid = edid_of(&device);
-                out.insert(wtext(&source.viewGdiDeviceName), Monitor { name, connection, hdr, encoding, hz, white, edid, path: device });
+                let dynamic = rates.iter().find(|(id, _)| *id == (luid_key(path.targetInfo.adapterId), path.targetInfo.id)).map(|(_, rates)| *rates);
+                out.insert(wtext(&source.viewGdiDeviceName), Monitor { name, connection, hdr, encoding, hz, white, edid, path: device, dynamic });
             }
         }
         out
@@ -2263,6 +2367,9 @@ mod probe {
             };
             let (fast, saving) = (preferred(DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE), preferred(DXGI_GPU_PREFERENCE_MINIMUM_POWER));
             let displays = monitors();
+            let pointers = crate::compat::pointer_devices();
+            // Os perfis são de cada conta: noutra, o daqui não é o da pessoa.
+            let own_profiles = crate::elevate::owner().is_none();
             let unused = unused();
 
             for index in 0..32 {
@@ -2350,6 +2457,9 @@ mod probe {
                         let hz = if known.hz > 1.0 { format!("{:.2} Hz", known.hz).replace('.', ",") } else { format!("{} Hz", mode.dmDisplayFrequency) };
                         monitor!("Taxa de atualização", &hz, &format!("{} bits por pixel", mode.dmBitsPerPel));
                     }
+                    if let Some((on, seen, real)) = known.dynamic {
+                        monitor!("Taxa de atualização dinâmica", if on { "Ligada" } else { "Desligada" }, &if on { format!("os programas veem {seen:.0} Hz, e a tela sobe até {real:.0} Hz") } else { String::new() });
+                    }
                     let rotation = match basic.Rotation.0 {
                         2 => "90°",
                         3 => "180°",
@@ -2404,6 +2514,27 @@ mod probe {
                             let largest = list.iter().max_by_key(|m| m.Width as u64 * m.Height as u64);
                             let detail = largest.map_or(String::new(), |m| format!("maior {} × {}; mais rápido {:.0} Hz", m.Width, m.Height, fastest));
                             monitor!("Modos de vídeo", &count.to_string(), &detail);
+                        }
+                    }
+                    if let Some(path) = color_profile(&device).filter(|_| own_profiles) {
+                        monitor!("Perfil de cor (ICC)", path.rsplit('\\').next().unwrap_or(&path), &path);
+                    }
+                    if let Some(pointers) = &pointers {
+                        let own = pointers.iter().filter(|known| known.monitor == basic.Monitor).map(|known| (known.pointerDeviceType.0, known.maxActiveContacts, wtext(&known.productString)));
+                        for (item, value, detail) in touch_lines(&own.collect::<Vec<_>>()) {
+                            monitor!(item, &value, &detail);
+                        }
+                    } else if displays.len() == 1 && GetSystemMetrics(SM_DIGITIZER) & 0x80 != 0 {
+                        // O Windows 7 só responde pelo computador todo: serve se há um monitor só.
+                        let (kinds, contacts) = (GetSystemMetrics(SM_DIGITIZER), GetSystemMetrics(SM_MAXIMUMTOUCHES));
+                        let kinds = [(3, kinds & 3 != 0), (1, kinds & 12 != 0)].into_iter().filter(|(_, there)| *there).map(|(kind, _)| (kind, contacts as u16, String::new()));
+                        for (item, value, detail) in touch_lines(&kinds.collect::<Vec<_>>()) {
+                            monitor!(item, &value, &detail);
+                        }
+                    }
+                    if desc.VendorId == crate::gpuvendor::NVIDIA {
+                        for (item, value, detail) in crate::gpuvendor::nvidia_screen(&device) {
+                            monitor!(item, &value, &detail);
                         }
                     }
                     for (item, value, detail) in known.edid.iter().flat_map(edid_lines) {
@@ -2651,7 +2782,7 @@ mod probe {
                 }
             }
             if let Some(o5) = feature::<D3D12_FEATURE_DATA_D3D12_OPTIONS5>(device, D3D12_FEATURE_D3D12_OPTIONS5) {
-                row!("Ray tracing (DXR)", &tier(o5.RaytracingTier.0, &[(10, "Tier 1.0"), (11, "Tier 1.1")]), "");
+                row!("Ray tracing (DXR)", &tier(o5.RaytracingTier.0, &[(10, "Tier 1.0"), (11, "Tier 1.1"), (12, "Tier 1.2")]), "");
                 row!("Render passes", &tier(o5.RenderPassesTier.0, &[(1, "Tier 1"), (2, "Tier 2")]), "");
             }
             if let Some(o7) = feature::<D3D12_FEATURE_DATA_D3D12_OPTIONS7>(device, D3D12_FEATURE_D3D12_OPTIONS7) {
@@ -2800,6 +2931,13 @@ mod tests {
         assert!(due(false, Some(true), true, ago(1)) && !due(false, Some(true), false, ago(5)) && due(false, Some(true), false, ago(30)));
         assert_eq!(pnp_id("\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Enum\\PCI\\VEN_10DE&DEV_1F91\\4&1\\Device Parameters"), Some("PCI\\VEN_10DE&DEV_1F91\\4&1"));
         assert_eq!(pnp_id("PCI\\VEN_10DE"), None);
+    }
+
+    #[test]
+    fn toque_e_caneta() {
+        let lines = probe::touch_lines(&[(3, 10, "Painel".into()), (1, 1, "Painel".into()), (4, 5, "Touchpad".into())]);
+        assert_eq!(lines.iter().map(|(item, value, _)| (*item, value.as_str())).collect::<Vec<_>>(), [("Toque na tela", "10 toques ao mesmo tempo"), ("Caneta na tela", "Sim")]);
+        assert_eq!(probe::touch_lines(&[])[0].1, "Não");
     }
 
     /// A ficha do monitor em texto: o tamanho em polegadas e a densidade.

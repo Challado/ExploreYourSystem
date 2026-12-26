@@ -2,12 +2,15 @@
 //! sombra, o diário de alterações, o uso dos arquivos de paginação e as regras gerais do
 //! sistema de arquivos. O que passa pelo WMI é lento e corre à parte, com os demais.
 
-use windows::Win32::System::Ioctl::{FSCTL_GET_REFS_VOLUME_DATA, FSCTL_QUERY_PERSISTENT_VOLUME_STATE, FSCTL_QUERY_USN_JOURNAL};
+use windows::Win32::Foundation::ERROR_INSUFFICIENT_BUFFER;
+use windows::Win32::Storage::Vhd::{STORAGE_DEPENDENCY_INFO, STORAGE_DEPENDENCY_INFO_TYPE_2};
+use windows::Win32::System::Ioctl::{FSCTL_GET_REFS_VOLUME_DATA, FSCTL_MANAGE_BYPASS_IO, FSCTL_QUERY_PERSISTENT_VOLUME_STATE, FSCTL_QUERY_USN_JOURNAL};
 use windows::Win32::System::ProcessStatus::{ENUM_PAGE_FILE_INFORMATION, K32EnumPageFilesW};
 use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
-use windows::core::{BOOL, PCWSTR};
+use windows::core::{BOOL, PCWSTR, PWSTR};
 
 use super::{Line, line, space, yes_no};
+use crate::compat;
 use crate::perf::{percent_text, thousands};
 use crate::sections::Key;
 use crate::sensors::{Handle, u32_at, u64_at};
@@ -161,6 +164,88 @@ pub fn inside(handle: &Handle) -> Vec<Line> {
     let ask: Vec<u8> = [0, ASKED, 1, 0].iter().flat_map(|v: &u32| v.to_le_bytes()).collect();
     out.extend(handle.ask(FSCTL_QUERY_PERSISTENT_VOLUME_STATE, &ask, 16).filter(|d| d.len() >= 16).map(|d| kept_state(u32_at(&d, 0))).unwrap_or_default());
     out
+}
+
+/// O caminho curto das leituras (BypassIO, do Windows 11 em diante), que o DirectStorage usa: se
+/// este volume o aceita e, quando não, que driver o impede. Só pergunta; nada é ligado.
+pub fn direct_path(volume: &str) -> Option<Line> {
+    // 3 é perguntar; o resto da estrutura de 24 bytes fica em zero.
+    let mut ask = [0u8; 24];
+    ask[0] = 3;
+    Handle::folder(volume)?.ask(FSCTL_MANAGE_BYPASS_IO, &ask, 352).and_then(|d| direct_text(&d))
+}
+
+fn direct_text(d: &[u8]) -> Option<Line> {
+    if d.len() < 32 || u32_at(d, 0) != 3 {
+        return None;
+    }
+    // Os textos vêm com o tamanho na frente, e nem sempre com um zero no fim.
+    let text = |at: usize, most: usize| {
+        let length = crate::sensors::u16_at(d, at) as usize;
+        let words = d.get(at + 2..at + 2 + length.min(most) * 2).unwrap_or(&[]).as_chunks::<2>().0.iter().map(|b| u16::from_le_bytes(*b)).take_while(|c| *c != 0);
+        String::from_utf16_lossy(&words.collect::<Vec<_>>()).trim().to_string()
+    };
+    let (flags, status, driver, reason) = (u32_at(d, 4), u32_at(d, 24), text(28, 32), text(94, 128));
+    // O bit 0: só a parte do volume está fora do caminho, como com o BitLocker ligado.
+    let value = if flags & 1 != 0 { "Em parte" } else if status == 0 { "Sim" } else { "Não" };
+    let who = if driver.is_empty() || value == "Sim" { String::new() } else { format!("quem impede é o {driver}") };
+    let why = if value == "Sim" { "os jogos com DirectStorage leem sem passar pelos filtros".to_string() } else { reason };
+    Some(line("Caminho direto de leitura (BypassIO)", value, [who, why].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(": ")))
+}
+
+/// O arquivo por trás de um disco virtual montado (VHD, VHDX) ou de uma imagem de CD (ISO).
+pub fn backing(disk: &Handle) -> Vec<Line> {
+    // Um disco, e não um volume (2), e de quem ele depende (1).
+    const FLAGS: u32 = 1 | 2;
+    let mut room = vec![0u64; 512];
+    let mut used = 0;
+    for _ in 0..2 {
+        let size = size_of_val(&room[..]) as u32;
+        // A versão da resposta: a que traz os nomes.
+        room[0] = 2;
+        match compat::storage_dependency(disk.raw(), FLAGS, size, room.as_mut_ptr() as *mut _, &mut used) {
+            Some(0) => break,
+            Some(code) if code == ERROR_INSUFFICIENT_BUFFER.0 && used > size && used < 1 << 20 => room = vec![0u64; used.div_ceil(8) as usize],
+            _ => return Vec::new(),
+        }
+    }
+    let size = size_of_val(&room[..]);
+    let entry = size_of::<STORAGE_DEPENDENCY_INFO_TYPE_2>();
+    let mut found = Vec::new();
+    // SAFETY: o Windows preencheu `room`; a contagem é limitada ao que cabe nele, e os textos
+    // apontam para dentro dele.
+    unsafe {
+        let info = room.as_ptr() as *const STORAGE_DEPENDENCY_INFO;
+        let first = &raw const (*info).Anonymous as *const STORAGE_DEPENDENCY_INFO_TYPE_2;
+        for index in 0..((*info).NumberEntries as usize).min((size - 8) / entry) {
+            let one = first.add(index).read_unaligned();
+            let text = |text: PWSTR| if text.is_null() { String::new() } else { text.to_string().unwrap_or_default() };
+            found.push((one.AncestorLevel, one.VirtualStorageType.DeviceId, text(one.HostVolumeName), text(one.DependentVolumeRelativePath)));
+        }
+    }
+    found.sort_by_key(|(level, ..)| *level);
+    let place = |volume: &str, path: &str| {
+        let root = super::mounts(volume).into_iter().next().unwrap_or_else(|| volume.to_string());
+        format!("{}\\{}", root.trim_end_matches('\\'), path.trim_start_matches('\\'))
+    };
+    let files: Vec<(u32, String)> = found.into_iter().filter(|(.., path)| !path.is_empty()).map(|(_, kind, volume, path)| (kind, place(&volume, &path))).collect();
+    backing_lines(&files)
+}
+
+/// O primeiro é o arquivo do disco; os outros, os discos virtuais em que ele próprio está.
+fn backing_lines(files: &[(u32, String)]) -> Vec<Line> {
+    let one = |(index, (kind, path)): (usize, &(u32, String))| {
+        let kind = match kind {
+            1 => "imagem de CD ou DVD (ISO)",
+            2 => "disco virtual VHD",
+            3 => "disco virtual VHDX",
+            4 => "conjunto de discos virtuais (VHD Set)",
+            _ => "",
+        };
+        let name = if index == 0 { "Arquivo por trás".to_string() } else { format!("Arquivo por trás, nível {}", index + 1) };
+        Line { icon: path.clone(), ..line(name, path, kind) }
+    };
+    files.iter().enumerate().map(one).collect()
 }
 
 fn change_journal(d: &[u8]) -> Option<Line> {
@@ -337,6 +422,29 @@ mod tests {
         assert_eq!((l[0].value.as_str(), l[1].value.as_str()), ("3.14", "CRC-64"));
         assert!(refs_lines(&[0; 160]).is_empty() && refs_lines(&refs[..60]).is_empty());
         assert_eq!([kept_state(0).len(), kept_state(0x6001).len()], [0, 2]);
+    }
+
+    #[test]
+    fn caminho_direto_e_arquivo_por_tras() {
+        let reply = |flags: u8, status: u32, driver: &str, reason: &str| {
+            let mut d = vec![0u8; 352];
+            (d[0], d[4]) = (3, flags);
+            d[24..28].copy_from_slice(&status.to_le_bytes());
+            for (at, text) in [(28, driver), (94, reason)] {
+                let words: Vec<u8> = text.encode_utf16().flat_map(u16::to_le_bytes).collect();
+                d[at..at + 2].copy_from_slice(&(text.len() as u16).to_le_bytes());
+                d[at + 2..at + 2 + words.len()].copy_from_slice(&words);
+            }
+            direct_text(&d).unwrap()
+        };
+        assert_eq!(reply(8, 0, "", "").value, "Sim");
+        let no = reply(0, 0xC000_0001, "wof.sys", "The filter does not support it.");
+        assert_eq!((no.value.as_str(), no.detail.as_str()), ("Não", "quem impede é o wof.sys: The filter does not support it."));
+        assert_eq!(reply(9, 0xC000_0001, "fvevol.sys", "").value, "Em parte");
+        assert!(direct_text(&[0; 352]).is_none() && direct_text(&[3]).is_none());
+        let lines = backing_lines(&[(3, "D:\\a.vhdx".into()), (2, "C:\\b.vhd".into())]);
+        assert_eq!((lines[0].value.as_str(), lines[0].icon.as_str(), lines[1].item.as_str()), ("D:\\a.vhdx", "D:\\a.vhdx", "Arquivo por trás, nível 2"));
+        assert!(size_of::<STORAGE_DEPENDENCY_INFO>() >= 8 + size_of::<STORAGE_DEPENDENCY_INFO_TYPE_2>());
     }
 
     #[test]

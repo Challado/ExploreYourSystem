@@ -4,11 +4,13 @@
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
+use core::sync::atomic::{AtomicU32, Ordering};
 
 use crate::app::with;
 use crate::aw;
-use crate::cell::Global;
+use crate::cell::{Global, Shared};
 use crate::config::name_of;
+use crate::network::Job;
 use crate::pages::{self, *};
 use crate::sys::{self, Sys, Thread, u32_at, windows};
 use crate::text::*;
@@ -23,8 +25,38 @@ const LIST: usize = 20;
 /// Um título (sem valor) ou um nome e o que se diz dele.
 type Line = (String, Option<String>);
 
-/// A caixa e o texto dela, para copiar.
-static OPEN: Global<Option<(H, String)>> = Global::new(None);
+/// A caixa aberta.
+struct Open {
+    text: String,
+    list: H,
+    path: String,
+    /// As linhas que esperam ler o arquivo inteiro.
+    late: Vec<usize>,
+}
+
+static OPEN: Global<Option<Open>> = Global::new(None);
+
+/// O arquivo a ler por inteiro, a vez em que foi pedido (muda quando a caixa fecha, e aí a
+/// leitura para), e quem o lê: a assinatura, quem assinou e os resumos.
+static WHOLE: Shared<String> = Shared::new(String::new());
+static TURN: AtomicU32 = AtomicU32::new(0);
+static READING: Job<(String, Vec<String>)> = Job::new(|given| {
+    let path = WHOLE.with(|path| path.clone());
+    let mut out = Vec::new();
+    if crate::signature::available() {
+        let found = crate::signature::check(&path);
+        out.extend([tr(found.sentence()), found.signer]);
+    }
+    let digests = crate::digest::of(&path, || TURN.load(Ordering::Relaxed) != given[0]);
+    out.extend(if digests.is_empty() { alloc::vec![tr("Não foi possível ler"); crate::digest::kinds().len()] } else { digests });
+    (path, out)
+});
+
+/// As linhas que só saem depois de ler o arquivo, na ordem em que `READING` responde.
+fn late_names() -> Vec<String> {
+    let signed: &[&str] = if crate::signature::available() { &["Assinatura", "Signatário"] } else { &[] };
+    signed.iter().map(|name| tr(name)).chain(crate::digest::kinds().into_iter().map(String::from)).collect()
+}
 
 pub fn open(owner: H, row: &Row) {
     if OPEN.with(|open| open.is_some()) {
@@ -50,9 +82,12 @@ pub fn open(owner: H, row: &Row) {
         send_text(list, 0x101B, 0x1061, at, item.as_ptr() as isize);
     }
     send(list, 0x000B, 0, 0);
-    let mut at = 0;
+    let (mut at, mut late, waiting) = (0, Vec::new(), tr("Lendo…"));
     for (name, value) in &lines {
         let title = value.is_none();
+        if value.as_ref() == Some(&waiting) {
+            late.push(at);
+        }
         for (i, part) in wrapped(value.as_deref().unwrap_or("")).into_iter().enumerate() {
             // Um título fica na margem; o que é dele, para dentro.
             let first = z(&if i > 0 { String::new() } else if title { name.clone() } else { format!("    {name}") });
@@ -75,8 +110,39 @@ pub fn open(owner: H, row: &Row) {
         control("BUTTON", &tr(text), style, Rect::new(right - left, y, right - left + width, y + button), made, id, font);
     }
     let text = lines.iter().map(|(name, value)| value.as_ref().map_or_else(|| format!("\r\n{name}"), |value| format!("{name}\t{value}"))).collect::<Vec<_>>().join("\r\n");
-    OPEN.set(Some((made, text.trim_start().to_string())));
+    if !late.is_empty() {
+        unsafe { SetTimer(made, 1, 200, 0) };
+    }
+    OPEN.set(Some(Open { text: text.trim_start().to_string(), list, path: row.path.clone(), late }));
     begin_dialog(made, owner, list);
+}
+
+/// Pede a leitura do arquivo, ou põe no lugar o que ela respondeu.
+fn follow(window: H) {
+    let Some((list, path, late)) = OPEN.with(|open| open.as_ref().map(|open| (open.list, open.path.clone(), open.late.clone()))) else { return };
+    match READING.take() {
+        Some((of, values)) if of == path => {
+            unsafe { KillTimer(window, 1) };
+            for (at, value) in late.into_iter().zip(&values) {
+                let text = z(value);
+                let item = [1usize, at, 1, 0, 0, text.at(), 0, 0, 0, 0];
+                send_text(list, 0x1006, 0x104C, 0, item.as_ptr() as isize);
+            }
+            let waiting = tr("Lendo…");
+            OPEN.with(|open| {
+                if let Some(open) = open {
+                    for (name, value) in late_names().iter().zip(&values) {
+                        open.text = open.text.replacen(&format!("{name}\t{waiting}"), &format!("{name}\t{value}"), 1);
+                    }
+                }
+            });
+        }
+        // Era de uma caixa que já fechou: pede-se de novo.
+        _ => {
+            WHOLE.with(|whole| *whole = path);
+            READING.start(alloc::vec![TURN.load(Ordering::Relaxed)]);
+        }
+    }
 }
 
 /// A lista mostra só o começo de um texto muito longo: ele continua nas linhas de baixo.
@@ -96,13 +162,15 @@ fn wrapped(text: &str) -> Vec<String> {
 pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) -> isize {
     match (message, w & 0xFFFF) {
         (0x111, COPY) => {
-            let text = OPEN.with(|open| open.as_ref().map_or(String::new(), |(_, text)| text.clone()));
+            let text = OPEN.with(|open| open.as_ref().map_or(String::new(), |open| open.text.clone()));
             copy(window, &text);
         }
         (0x111, CLOSE) | (0x10, _) => {
             OPEN.set(None);
+            TURN.fetch_add(1, Ordering::Relaxed);
             end_dialog(window);
         }
+        (0x113, _) => follow(window),
         _ => return aw!(DefWindowProcA / DefWindowProcW(window, message, w, l)),
     }
     0
@@ -137,6 +205,7 @@ fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
             }
             if subject == "Arquivo" {
                 file(&mut sheet, &row.path);
+                late(&mut sheet, &row.path);
             }
             if subject == "Segurança" {
                 security(&mut sheet, row.pid);
@@ -152,6 +221,25 @@ fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
             sheet.title(tr("Arquivo"));
             sheet.add(tr("Caminho"), &row.path);
             file(&mut sheet, &row.path);
+            if !matches!(page, MODULES) {
+                let file = sys::file(&row.path);
+                sheet.add(tr("Nome original do arquivo"), file.original);
+                sheet.add(tr("Direitos autorais"), file.copyright);
+                sheet.add(tr("Baixado da Internet"), tr(crate::image::downloaded(&row.path)));
+            }
+            let (kind, platform) = if sys::at_hand(&row.path) { crate::image::kind_of(&row.path) } else { ("", "") };
+            sheet.add(tr("Tipo de programa"), tr(kind));
+            sheet.add(tr("Plataforma"), tr(platform));
+            late(&mut sheet, &row.path);
+        }
+        if page == pages::WINDOWS || page == TASKS {
+            sheet.title(tr("Janelas filhas"));
+            for child in children(row.window) {
+                let area = area_of(child);
+                let hidden = if unsafe { IsWindowVisible(child) } == 0 { tr("oculta") } else { String::new() };
+                let parts = [title(child), format!("{} × {}", area.width(), area.height()), hidden];
+                sheet.add(format!("{child:08X}  {}", class_of(child)), joined(parts));
+            }
         }
         if page == MODULES {
             sheet.title(tr("Processos"));
@@ -172,6 +260,31 @@ fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
         out.pop();
     }
     out
+}
+
+fn joined(parts: impl IntoIterator<Item = String>) -> String {
+    parts.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ")
+}
+
+/// As janelas de dentro de uma, na ordem em que o Windows as dá.
+fn children(window: H) -> Vec<H> {
+    unsafe extern "system" fn each(window: H, list: isize) -> i32 {
+        unsafe { (*(list as *mut Vec<H>)).push(window) };
+        1
+    }
+    let mut list: Vec<H> = Vec::new();
+    if window != 0 {
+        unsafe { EnumChildWindows(window, each, &mut list as *mut _ as isize) };
+    }
+    list.truncate(500);
+    list
+}
+
+/// O que só se sabe lendo o arquivo inteiro: as linhas ficam esperando.
+fn late(sheet: &mut Sheet, path: &str) {
+    if sys::at_hand(path) && sys::stamp_of(path).is_some() {
+        late_names().into_iter().for_each(|name| sheet.add(name, tr("Lendo…")));
+    }
 }
 
 fn file(sheet: &mut Sheet, path: &str) {
@@ -268,16 +381,54 @@ fn start_of(thread: &Thread) -> u32 {
     if at == 0 { thread.address } else { at }
 }
 
+/// Os milissegundos de cada batida do relógio do Windows, em centésimos de milésimo (100 ns).
+fn beat() -> u64 {
+    sys::ask(0, 64).map_or(0, |(data, _)| u32_at(&data, 4) as u64)
+}
+
+/// Há quanto tempo uma thread espera, em segundos, da batida em que começou.
+fn waited(since: u32, ticks_ms: u32, beat: u64) -> Option<u64> {
+    let now = (ticks_ms as u64 * 10_000).checked_div(beat)?;
+    let beats = (now as u32).checked_sub(since)?;
+    Some(beats as u64 * beat / 10_000_000)
+}
+
+/// Os processadores em que uma thread pode rodar (`THREAD_BASIC_INFORMATION`).
+fn thread_mask(id: u32) -> u32 {
+    let handle = unsafe { OpenThread(0x40, 0, id) };
+    let mut basic = [0u32; 7];
+    if handle != 0 {
+        unsafe {
+            NtQueryInformationThread(handle, 0, basic.as_mut_ptr(), 28, core::ptr::null_mut());
+            CloseHandle(handle);
+        }
+    }
+    basic[4]
+}
+
 fn process(sheet: &mut Sheet, pid: u32, sys: &Sys) {
+    let start = sys::Parameters::of(pid);
+    if !start.folder.is_empty() && !sys.wanted.contains(&45) {
+        sheet.title(tr("Processo"));
+        sheet.add(tr("Pasta de trabalho"), &start.folder);
+    }
     let modules = modules_of(pid);
     sheet.title(tr("Threads"));
     if windows().nt {
+        let (before, now, beat) = (&sys.marks[0], unsafe { GetTickCount() }, beat());
+        let ms = if before.0 == 0 { 0 } else { now.wrapping_sub(before.0) };
         for thread in sys::threads(pid) {
+            let pace = sys::thread_pace(&thread, &before.1, ms, sys.processors);
+            let mask = if sys.processors > 1 { thread_mask(thread.id) } else { 0 };
             let parts = [
                 thread_state(thread.state, thread.waiting),
                 fill("prioridade {0} (base {1})", &[&thread.priority.to_string(), &thread.base.to_string()]),
+                pace.filter(|pace| pace.0 > 0).map_or(String::new(), |pace| fill("{0} do processador agora", &[&percent(pace.0)])),
                 fill("CPU: {0}", &[&duration((thread.user + thread.kernel) / 10_000_000)]),
                 fill("{0} trocas de contexto", &[&thousands(thread.switches as u64)]),
+                pace.filter(|pace| pace.1 > 0).map_or(String::new(), |pace| fill("{0} por segundo agora", &[&thousands(pace.1 as u64)])),
+                if thread.state == 5 { waited(thread.since, now, beat).filter(|seconds| *seconds > 0).map_or(String::new(), |seconds| fill("parada há {0}", &[&duration(seconds)])) } else { String::new() },
+                if mask == 0 { String::new() } else { Some(processors(mask, sys.processors)).filter(|text| *text != tr("Todos")).map_or(String::new(), |text| fill("só nos processadores {0}", &[&text])) },
                 if thread.started == 0 { String::new() } else { fill("desde {0}", &[&moment(thread.started)]) },
                 place(start_of(&thread), &modules),
             ];
@@ -305,6 +456,21 @@ fn process(sheet: &mut Sheet, pid: u32, sys: &Sys) {
             sheet.add(&child.name, id(child.pid).text);
         }
     }
+    sheet.title(tr("Conexões"));
+    for row in crate::connections::rows(sys).into_iter().filter(|row| row.pid == pid && pid != 0) {
+        let cell = |at: usize| row.cells[at].text.as_str();
+        let there = if cell(5).is_empty() { String::new() } else { format!("{}:{}", cell(5), cell(6)) };
+        let known = joined([there, cell(7).to_string(), cell(12).to_string(), cell(8).to_string(), cell(9).to_string()]);
+        sheet.add(format!("{} {}:{}", cell(2), cell(3), cell(4)), if known.is_empty() { tr("Esperando") } else { known });
+    }
+    sheet.title(tr("Arquivos abertos"));
+    for (path, about) in crate::handles::files_of(pid) {
+        sheet.add(path, about);
+    }
+    sheet.title(tr("Variáveis de ambiente"));
+    for (name, value) in start.variables(pid) {
+        sheet.add(name, value);
+    }
 }
 
 fn snapshot_threads(pid: u32, mut each: impl FnMut(u32, i32, i32)) {
@@ -327,6 +493,12 @@ mod tests {
         let long = "palavra ".repeat(30);
         let lines = wrapped(&long);
         assert!(lines.len() == 3 && lines.iter().all(|line| line.len() <= 90) && lines.concat() == long);
+    }
+
+    #[test]
+    fn ha_quanto_tempo_espera() {
+        // Uma batida de 15,625 ms: 64 por segundo.
+        assert_eq!([waited(0, 10_000, 156_250), waited(320, 10_000, 156_250), waited(641, 10_000, 156_250), waited(0, 10_000, 0)], [Some(10), Some(5), None, None]);
     }
 
     #[test]

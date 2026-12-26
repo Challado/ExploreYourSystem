@@ -508,6 +508,35 @@ fn crash(text: &str) -> Option<(String, &'static str)> {
     Some((format!("0x{code:08X}"), name))
 }
 
+/// Como o NT trata a placa-mãe (a HAL), escolhido na instalação: explica por que um computador
+/// não se desliga sozinho ou só usa um processador. Do 2000 em diante.
+fn abstraction() -> (String, String) {
+    const CLASS: &str = "{4D36E966-E325-11CE-BFC1-08002BE10318}";
+    if !windows().nt {
+        return Default::default();
+    }
+    let root = "System\\CurrentControlSet\\Enum\\Root";
+    // O computador é um "dispositivo" sem barramento; a classe guarda também os que já foram.
+    let kinds = Key::open(HKLM, root).map_or(Vec::new(), |key| key.keys());
+    let device = kinds.iter().filter_map(|kind| Key::open(HKLM, &format!("{root}\\{kind}\\0000"))).find_map(|key| key.text("Driver").filter(|driver| driver.to_ascii_uppercase().starts_with(CLASS)));
+    let driver = device.unwrap_or_else(|| format!("{CLASS}\\0000"));
+    let Some(key) = Key::open(HKLM, &format!("System\\CurrentControlSet\\Control\\Class\\{driver}")) else { return Default::default() };
+    (key.text("DriverDesc").unwrap_or_default(), tr(layer(&key.text("MatchingDeviceId").unwrap_or_default())))
+}
+
+fn layer(id: &str) -> &'static str {
+    match id.to_ascii_lowercase().as_str() {
+        "acpiapic_mp" => "com ACPI e APIC, para vários processadores",
+        "acpiapic_up" => "com ACPI e APIC, para um processador",
+        "acpiapic" => "com ACPI e APIC",
+        "acpipic_up" => "com ACPI e sem APIC, para um processador",
+        "mps_mp" => "sem ACPI e com APIC, para vários processadores",
+        "mps_up" => "sem ACPI e com APIC, para um processador",
+        "e_isa_up" => "sem ACPI nem APIC: o computador pode não se desligar sozinho",
+        _ => "",
+    }
+}
+
 fn board_lines(version: &str, items: &[smbios::Item], devices: &[Device]) -> Vec<Line> {
     let first = |kind: u8| items.iter().find(|item| item.kind == kind);
     let mut out: Vec<Line> = Vec::new();
@@ -539,6 +568,8 @@ fn board_lines(version: &str, items: &[smbios::Item], devices: &[Device]) -> Vec
     if let Some((supply, watts)) = items.iter().filter(|item| item.kind == 39).find_map(|item| Some((item, item.word(0x0C).filter(|watts| *watts > 0 && *watts < 0x8000)?))) {
         add(PLATE, &tr("Fonte de alimentação"), format!("{} W", thousands(watts as u64)), [supply.text(7), supply.text(5)].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" "));
     }
+    let (layer, detail) = abstraction();
+    add(PLATE, &tr("Camada do hardware (HAL)"), layer, detail);
     let joined = |parts: &[String]| parts.iter().filter(|part| !part.is_empty()).cloned().collect::<Vec<_>>().join("; ");
     let revised = |pci: &Device| joined(&[pci.id.clone(), fill("revisão {0}", &[&pci.revision]), pci.driver.clone()]);
     for (class, name) in [(0x0600, "Ponte do processador"), (0x0601, "Chipset")] {
@@ -935,6 +966,12 @@ fn arrange(now: &[(&'static str, Line)], sheet: &Sheet) -> Vec<Row> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn camada_do_hardware() {
+        assert_eq!((layer("ACPIAPIC_MP"), layer("outra")), ("com ACPI e APIC, para vários processadores", ""));
+        std::println!("{:?}", abstraction());
+    }
 
     #[test]
     fn registro_de_eventos() {

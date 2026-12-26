@@ -81,7 +81,7 @@ pub fn groups(m: &Metrics, brief: Option<&Brief>, disk: &str) -> Vec<Group> {
     add(RAM, "RAM disponível", size(m.mem_total.saturating_sub(m.mem_used)));
     add(RAM, "Memória comprometida", of(m.commit_used as f64, m.commit_total as f64));
     if counters.commit_peak > 0 {
-        add(RAM, "O maior comprometimento", size(counters.commit_peak));
+        add(RAM, "Maior uso da swap", size(counters.commit_peak));
     }
     if let Some(squeezed) = counters.compressed {
         add(RAM, "Memória comprimida", size(squeezed));
@@ -137,12 +137,13 @@ pub fn groups(m: &Metrics, brief: Option<&Brief>, disk: &str) -> Vec<Group> {
     }
 
     const GPU: &str = "Placas de vídeo";
-    for adapter in m.gpus.adapters.iter().take(MAX_GPU_ROWS) {
-        add(GPU, &adapter.name, if adapter.asleep { "em repouso".to_string() } else { percent_text(adapter.usage as f64) });
+    for adapter in m.gpus.all().take(MAX_GPU_ROWS) {
+        let title = if adapter.npu { "NPU" } else { GPU };
+        add(title, &adapter.name, if adapter.asleep { "em repouso".to_string() } else { percent_text(adapter.usage as f64) });
         let (used, limit) = if adapter.integrated { (adapter.shared, adapter.shared_limit) } else { (adapter.dedicated, adapter.dedicated_limit) };
-        add(GPU, "Memória da GPU", if limit > 0 { of(used as f64, limit as f64) } else { size(used) });
+        add(title, if adapter.npu { "Memória da NPU" } else { "Memória da GPU" }, if limit > 0 { of(used as f64, limit as f64) } else { size(used) });
         if adapter.temperature > 0.0 && !adapter.asleep {
-            add(GPU, "Temperatura", unit_text(Unit::Celsius, adapter.temperature));
+            add(title, "Temperatura", unit_text(Unit::Celsius, adapter.temperature));
         }
     }
     out

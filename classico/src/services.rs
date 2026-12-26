@@ -183,11 +183,23 @@ fn same_file(a: &str, b: &str) -> bool {
     name_of(a).eq_ignore_ascii_case(name_of(b))
 }
 
-/// As vezes que cada serviço caiu ou não iniciou, pelo nome por extenso, e a última.
-fn failures() -> Vec<(String, u32, u32)> {
+/// As mudanças do tipo de início: o serviço, quando, e de qual para qual, nas palavras do Windows.
+type Changed = (String, u32, String, String);
+
+/// As vezes que cada serviço caiu ou não iniciou, pelo nome por extenso, e a última; e a última
+/// mudança do tipo de início de cada um.
+fn noted() -> (Vec<(String, u32, u32)>, Vec<Changed>) {
     let mut found: Vec<(String, u32, u32)> = Vec::new();
-    let events = journal::read(b"System\0", &[("Service Control Manager", &[7000, 7001, 7009, 7011, 7022, 7023, 7024, 7031, 7034])]);
+    let mut changed: Vec<Changed> = Vec::new();
+    let events = journal::read(b"System\0", &[("Service Control Manager", &[7000, 7001, 7009, 7011, 7022, 7023, 7024, 7031, 7034, 7040])]);
     for event in events.map_or(Vec::new(), |(_, list)| list) {
+        // Do mais novo para o mais velho: a primeira que aparece é a última que houve.
+        if event.id == 7040 {
+            if !changed.iter().any(|(name, ..)| name == event.text(0)) {
+                changed.push((event.text(0).to_string(), event.time, event.text(1).to_string(), event.text(2).to_string()));
+            }
+            continue;
+        }
         // Nos dois de espera esgotada o nome é o segundo texto.
         let name = event.text(matches!(event.id, 7009 | 7011) as usize);
         match found.iter_mut().find(|(known, ..)| known == name) {
@@ -195,7 +207,34 @@ fn failures() -> Vec<(String, u32, u32)> {
             None => found.push((name.to_string(), 1, event.time)),
         }
     }
-    found
+    (found, changed)
+}
+
+/// O que o modo de segurança carrega: por serviço, arquivo ou grupo, sem rede e com ela.
+fn safe_boot() -> [Vec<String>; 2] {
+    ["Minimal", "Network"].map(|mode| Key::open(HKLM, &format!("System\\CurrentControlSet\\Control\\SafeBoot\\{mode}")).map_or(Vec::new(), |key| key.keys()))
+}
+
+/// O caminho tem espaços e não tem aspas? O Windows tenta antes "C:\Arquivos.exe".
+fn unquoted(command: &str) -> bool {
+    let command = command.trim();
+    !command.starts_with('"') && command.contains('\\') && executable(command).contains(' ')
+}
+
+/// O que mais se sabe de um serviço, cada coisa numa frase.
+fn notes(kind: u32, service: bool, setup: &Setup, names: [&str; 3], safe: &[Vec<String>; 2], leaving: bool) -> Vec<String> {
+    let [plain, network] = [0, 1].map(|mode| safe[mode].iter().any(|one| names.iter().any(|name| !name.is_empty() && one.eq_ignore_ascii_case(name))));
+    [
+        (leaving, "excluído: some quando parar ou quando o Windows reiniciar"),
+        (kind & 0x100 != 0, "pode mostrar janelas na área de trabalho"),
+        (plain, "roda também no modo de segurança"),
+        (network && !plain, "roda também no modo de segurança com rede"),
+        (service && unquoted(&setup.path), "caminho com espaços e sem aspas: um programa de nome parecido pode abrir no lugar dele"),
+    ]
+    .into_iter()
+    .filter(|(is, _)| *is)
+    .map(|(_, text)| tr(text))
+    .collect()
 }
 
 pub fn rows(page: usize) -> Vec<Row> {
@@ -208,15 +247,18 @@ pub fn rows(page: usize) -> Vec<Row> {
         return message("Este Windows não informa isto.", PAGES[page].columns.len());
     }
     let mut found: Vec<(Vec<u32>, String, String, Setup)> = Vec::new();
-    enumerate(manager, if drivers { DRIVER } else { SERVICE }, 3, |entry| unsafe {
+    // Os dois juntos: um serviço pode depender de um driver, e o contrário.
+    enumerate(manager, DRIVER | SERVICE, 3, |entry| unsafe {
         // Um nome que o Windows devolve sem achar o texto dele: vale o curto.
         let shown = Some(from_wide(entry[1] as *const u16)).filter(|name| !name.starts_with('@')).unwrap_or_else(|| from_wide(entry[0] as *const u16));
         found.push((entry.to_vec(), from_wide(entry[0] as *const u16), shown, setup(manager, entry[0] as *const u16)));
     });
     unsafe { CloseServiceHandle(manager) };
-    let (failures, mut images) = (failures(), if drivers { loaded() } else { Vec::new() });
+    let (failures, moved) = noted();
+    let mut images = if drivers { loaded() } else { Vec::new() };
+    let (safe, processes) = (safe_boot(), if drivers { Vec::new() } else { sys::nt_processes() });
     let mut rows: Vec<Row> = Vec::new();
-    for (entry, short, long, setup) in &found {
+    for (entry, short, long, setup) in found.iter().filter(|(entry, ..)| (entry[2] & DRIVER != 0) == drivers) {
         // Quem precisa deste; "+" na frente é um grupo inteiro.
         let group = format!("+{}", setup.group);
         let wanted = |need: &String| need.eq_ignore_ascii_case(short) || group.len() > 1 && need.eq_ignore_ascii_case(&group);
@@ -228,7 +270,7 @@ pub fn rows(page: usize) -> Vec<Row> {
         // Num processo dividido (svchost), quem faz o serviço é a DLL.
         let main = if library.is_empty() { path.clone() } else { library.clone() };
         let file = sys::file(&main);
-        let changed = key("").map_or(0, |key| key.changed());
+        let (changed, leaving) = key("").map_or((0, false), |key| (key.changed(), key.number("DeleteFlag") == Some(1)));
         let failed = failures.iter().find(|(name, ..)| name == long || name == short);
         let kind = match entry[2] {
             kind if kind & 1 != 0 => "KERNEL_DRIVER",
@@ -266,6 +308,21 @@ pub fn rows(page: usize) -> Vec<Row> {
             when(Some(changed)),
             t(missing(&main)),
         ]);
+        let mut known = notes(entry[2], !drivers, setup, [short, name_of(&path), &setup.group], &safe, leaving);
+        if let Some((_, at, from, to)) = moved.iter().find(|(name, ..)| name == long || name == short) {
+            known.push(fill("tipo de início mudado em {0}: de {1} para {2}", &[&moment(since_1970(*at)), from, to]));
+        }
+        cells.push(t(known.join(" · ")));
+        if !drivers {
+            // São do processo inteiro, que pode hospedar outros serviços.
+            let process = processes.iter().find(|p| p.pid != 0 && entry.get(9) == Some(&p.pid));
+            cells.extend([
+                when(process.map(|p| p.started)),
+                process.and_then(|p| p.time).map_or(t(""), |time| valued(duration(time / 10_000_000), time)),
+                process.map_or(t(""), |p| n(p.memory_k)),
+            ]);
+        }
+        cells.extend([t(""), t("")]);
         rows.push(Row { key: short.clone(), cells, path: main, pid: entry.get(9).copied().unwrap_or(0), target: Target::Service(short.clone()), ..Row::default() });
     }
     // O que está na memória sem ser um serviço: o próprio núcleo, a HAL, as partes de outros.
@@ -300,9 +357,27 @@ fn virtual_drivers() -> Vec<Row> {
             let path = if file.starts_with('*') || file.is_empty() { String::new() } else { search(&file) };
             let about = sys::file(&path);
             let mut cells = vec![t(&name), t(""), t(tr(START.get(start as usize).unwrap_or(&""))), t(&name), t(if path.is_empty() { &file } else { &path }), t(&about.description), t(&about.company), t(""), t(""), t(""), t(&about.version), when(about.modified)];
-            cells.resize(PAGES[DRIVERS].columns.len() - 1, t(""));
-            cells.push(t(missing(&path)));
+            cells.resize(PAGES[DRIVERS].columns.len() - 4, t(""));
+            cells.extend([t(missing(&path)), t(""), t(""), t("")]);
             Row { key: name.clone(), cells, path, ..Row::default() }
+        })
+        .chain(io_drivers())
+        .collect()
+}
+
+/// Os que cuidam dos discos no 95, 98 e Me: estão numa pasta, e não no registro.
+fn io_drivers() -> Vec<Row> {
+    let folder = format!("{}\\SYSTEM\\IOSUBSYS", sys::windows_folder());
+    let drivers = files_in(&folder).into_iter().filter(|file| [".vxd", ".pdr", ".mpd", ".386"].iter().any(|end| file.to_ascii_lowercase().ends_with(end)));
+    drivers
+        .map(|file| {
+            let path = format!("{folder}\\{file}");
+            let about = sys::file(&path);
+            let short = file.split('.').next().unwrap_or("").to_string();
+            let mut cells = vec![t(&file), t(""), t(""), t(short), t(&path), t(&about.description), t(&about.company), t(""), t(""), t(""), t(&about.version), when(about.modified)];
+            cells.resize(PAGES[DRIVERS].columns.len(), t(""));
+            (cells[17], cells[21]) = (t("IOSUBSYS"), t(tr("o Windows o carrega ao iniciar, se o aparelho dele existir")));
+            Row { key: format!("IOSUBSYS\\{file}"), cells, path, ..Row::default() }
         })
         .collect()
 }
@@ -324,6 +399,16 @@ mod tests {
         assert_eq!((state(&entry(1, 0), 2), state(&entry(1, 1067), 2), state(&entry(1, 1067), 3), state(&entry(1, 1077), 2), state(&entry(3, 0), 2)), ("Parado", "Parado com erro", "Parado", "Parado", "Parando"));
         assert_eq!((exit(&entry(4, 5)).text.as_str(), exit(&entry(1, 1077)).text.as_str(), exit(&entry(1, 1066)).number), ("", "", Some(42)));
         assert!(exit(&entry(1, 1067)).text.starts_with("1067"));
+    }
+
+    #[test]
+    fn o_que_mais_se_sabe() {
+        let safe = [vec!["Eventlog".to_string(), "Base".to_string()], vec!["Eventlog".to_string(), "Dhcp".to_string()]];
+        let setup = |path: &str| Setup { path: path.to_string(), ..Setup::default() };
+        assert_eq!(notes(0x110, true, &setup("C:\\Meus Programas\\a.exe /x"), ["eventlog", "a.exe", ""], &safe, true).len(), 4);
+        assert_eq!(notes(0x10, true, &setup("\"C:\\Meus Programas\\a.exe\" /x"), ["dhcp", "a.exe", ""], &safe, false), [tr("roda também no modo de segurança com rede")]);
+        assert_eq!(notes(1, false, &setup("C:\\a b\\c.sys"), ["x", "c.sys", "Base"], &safe, false), [tr("roda também no modo de segurança")]);
+        assert!(!unquoted("system32\\svchost.exe -k a b") && !unquoted("C:\\a.exe C:\\b c.txt") && unquoted("C:\\a b\\c.exe"));
     }
 
     #[test]

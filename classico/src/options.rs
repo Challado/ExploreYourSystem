@@ -16,9 +16,11 @@ use crate::win::*;
 use crate::{aw, draw, limits, window};
 
 pub const CLASS: &str = "ExploreYourSystemClassicoOpcoes";
-const TABS: [&str; 5] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores"];
+const TABS: [&str; 6] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores", "Barra de status"];
 /// O botão que abre a lista dos limites.
 const LIMITS: usize = 50;
+/// O que abre a lista dos sensores do popup.
+const CHOSEN: usize = 51;
 const FIRST: usize = 100;
 const RISK: &str = "O programa vai conversar direto com o chip de sensores da placa-mãe, só para ler temperaturas, ventoinhas e tensões. Se outra placa usar as mesmas portas, ou se outro programa estiver lendo o chip ao mesmo tempo, o computador pode travar: salve o que estiver aberto antes. Quer ligar mesmo assim?";
 const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
@@ -107,8 +109,11 @@ impl Builder {
         self.out.labels.push((self.tab, made));
     }
     fn check(&mut self, key: &str, text: &str, on: bool) {
+        self.check_in(0, 400, key, text, on);
+    }
+    fn check_in(&mut self, left: i32, width: i32, key: &str, text: &str, on: bool) {
         // Num idioma de palavras longas, em duas linhas.
-        let mut at = self.row(0, 400, 17);
+        let mut at = self.row(left, width, 17);
         let tall = crate::notice::height(self.window, self.font, at.width() - self.px(20), &tr(text));
         at.bottom = at.bottom.max(at.top + tall + self.px(2));
         self.check_at(key, text, on, at);
@@ -199,9 +204,11 @@ fn fields(b: &mut Builder) {
     b.y += b.px(4);
     b.check("lists.tree", "Exibir itens em árvore", config.on("lists.tree", true));
     b.check("window.topmost", "Manter a janela por cima das outras", config.on("window.topmost", false));
-    b.check("window.status", "Barra de status", config.on("window.status", true));
     b.check("", "Iniciar com o Windows", starts_with_windows());
     b.check(crate::connections::FOLLOW, "Anotar no Histórico as conexões que abrem e fecham", config.on(crate::connections::FOLLOW, false));
+    if crate::sys::windows().nt {
+        b.check(crate::noted::KEY, crate::noted::NAME, config.on(crate::noted::KEY, true));
+    }
     b.check(crate::network::MEASURE, "Medir as respostas da rede e do roteador", config.on(crate::network::MEASURE, false));
     let at = b.row(18, 385, 50);
     b.label("Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
@@ -231,9 +238,17 @@ fn fields(b: &mut Builder) {
     let at = b.row(0, 400, 17);
     b.label("Linhas do popup", at);
     b.y += b.px(20);
-    for (key, name) in LINES {
-        b.check(key, name, config.on(key, true));
+    // Em duas colunas: numa só não caberiam em 640x480.
+    let mut ends = [b.y; 2];
+    for (i, (key, name, usual)) in LINES.into_iter().enumerate() {
+        let half = i / LINES.len().div_ceil(2);
+        b.y = ends[half];
+        b.check_in(half as i32 * 205, 190, key, name, config.on(key, usual));
+        ends[half] = b.y;
     }
+    b.y = ends[0].max(ends[1]) + b.px(6);
+    let at = b.row(0, 200, 23);
+    b.button(CHOSEN, "Sensores no popup…", at);
 
     (b.tab, b.y) = (3, b.area.top);
     let at = b.row(0, 400, 17);
@@ -272,6 +287,16 @@ fn fields(b: &mut Builder) {
     if !crate::sys::windows().nt {
         b.y += b.px(54);
         b.check(DIRECT, "Ler o chip de sensores da placa-mãe (pode travar o computador)", config.on(DIRECT, false));
+    }
+
+    (b.tab, b.y) = (5, b.area.top);
+    b.check("window.status", "Mostrar a barra de status", config.on("window.status", true));
+    b.y += b.px(6);
+    let at = b.row(0, 400, 17);
+    b.label("O que a barra mostra", at);
+    b.y += b.px(20);
+    for (key, name, usual) in window::STATUS_PARTS {
+        b.check(key, name, config.on(key, usual));
     }
 }
 
@@ -348,6 +373,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     }
                     2 => close(window),
                     LIMITS => crate::limitbox::choose(window),
+                    CHOSEN => crate::limitbox::pick(window),
                     id if id >= FIRST && w >> 16 == 0 => {
                         // O que pode fazer mal ao computador só se liga depois do aviso.
                         let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);

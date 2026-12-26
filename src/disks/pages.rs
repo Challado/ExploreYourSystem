@@ -485,6 +485,12 @@ impl Nvme {
         // Em potências de duas páginas de 4 KB, a menor que os controladores usam.
         let maker = |at: usize| format!("{:04X}", u16_at(&self.0, at));
         out.push(line("Fabricante no PCI", maker(0), if maker(0) == maker(2) { String::new() } else { format!("montado por {}", maker(2)) }));
+        let oui = u32_at(&self.0, 73) & 0xFF_FFFF;
+        if oui != 0 && oui != 0xFF_FFFF {
+            let name = registered(oui);
+            let code = format!("{:02X}-{:02X}-{:02X}", oui >> 16, oui >> 8 & 0xFF, oui & 0xFF);
+            out.push(if name.is_empty() { line("Fabricante no IEEE", code, "") } else { line("Fabricante no IEEE", name, code) });
+        }
         out.push(line("Número do controlador", u16_at(&self.0, 78), ""));
         if (1..=20).contains(&self.byte(77)) {
             out.push(line("Maior transferência", bytes(4096.0 * (1u64 << self.byte(77)) as f64), ""));
@@ -518,6 +524,12 @@ impl Nvme {
         let wipes = u32_at(&self.0, 328);
         let ways: Vec<&str> = [(1, "troca da chave"), (2, "apagamento dos blocos"), (4, "regravação")].into_iter().filter(|(bit, _)| wipes & bit != 0).map(|(_, name)| name).collect();
         out.push(line("Limpeza total (sanitize)", yes_no(!ways.is_empty()), ways.join(", ")));
+        // Formatar sempre pode apagar os dados; os outros bits dizem como e até onde.
+        let (formats, how) = (admin & 2 != 0, self.byte(524));
+        let mut parts = vec!["apagamento dos blocos"];
+        parts.extend((how & 4 != 0).then_some("troca da chave"));
+        parts.extend((how & 3 != 0).then_some("atinge todas as divisões do disco"));
+        out.push(line("Apagar ao formatar (Format NVM)", yes_no(formats), if formats { parts.join(", ") } else { String::new() }));
         out.push(line("Várias divisões (namespaces)", yes_no(admin & 8 != 0), ""));
         let slots = self.byte(260) >> 1 & 7;
         if slots > 0 {
@@ -570,6 +582,11 @@ impl Nvme {
             out.push(line(format!("Estado de energia {state}"), text, detail.join(" · ")));
         }
         out
+    }
+
+    /// Pede um pedaço da RAM do computador?
+    pub fn wants_memory(&self) -> bool {
+        u32_at(&self.0, 272) != 0
     }
 
     /// Quantos erros o registro guarda.
@@ -663,6 +680,55 @@ pub fn nvme_settings(cache: Option<u32>, idle: Option<u32>, heat: Option<u32>) -
         power.extend(celsius(kelvin).map(|text| line(name, text, "o disco fica mais lento para esfriar")));
     }
     (features, power)
+}
+
+/// O pedaço da RAM que o Windows emprestou ao SSD (ajuste 13): `now` é a resposta curta e
+/// `about` a página que a acompanha, com o tamanho em páginas de 4 KB.
+pub fn borrowed_memory(now: u32, about: Option<&[u8]>) -> Line {
+    // Nenhum SSD pede perto de 1 GB: acima disso a página não é a esperada.
+    let size = about.filter(|_| now & 1 != 0).map(|d| u32_at(d, 0) as u64 * 4096).filter(|size| (1..=1 << 30).contains(size));
+    match size {
+        Some(size) => line("RAM do computador em uso agora (HMB)", bytes(size as f64), "o Windows a emprestou ao SSD, que guarda nela o mapa dos dados"),
+        None => line("RAM do computador em uso agora (HMB)", yes_no(now & 1 != 0), if now & 1 != 0 { "" } else { "o SSD a pede, mas o Windows não a emprestou: ele fica mais lento" }),
+    }
+}
+
+/// O dono de um número do registro público do IEEE, dos que fazem SSDs e controladores.
+fn registered(oui: u32) -> &'static str {
+    match oui {
+        0x002538 | 0x18BFB3 => "Samsung",
+        0x00A075 => "Micron",
+        0x001B44 | 0x001E82 => "SanDisk",
+        0x0014EE | 0x0090A9 => "Western Digital",
+        0x000CCA => "HGST",
+        0xACE42E => "SK hynix",
+        0xACA32F | 0xC8D6B7 => "Solidigm",
+        0x8CE38E => "KIOXIA",
+        0x00080D => "Toshiba",
+        0x000C50 => "Seagate",
+        0x6479A7 => "Phison",
+        0x486834 => "Silicon Motion",
+        0x00E04C => "Realtek",
+        0x40FE0D | 0x78BB88 => "Maxio",
+        0xA84397 => "InnoGrit",
+        0x005043 => "Marvell",
+        0x0026B7 => "Kingston",
+        0x707C18 => "ADATA",
+        0x7C3548 => "Transcend",
+        0x807B1E => "Corsair",
+        0xA428B7 => "YMTC",
+        0x50C68E => "Biwin",
+        0x38F601 => "SSSTC",
+        0x002303 => "Lite-On",
+        0x24693E => "Innodisk",
+        0x000E0B => "Netac",
+        0x5CDFB8 => "Union Memory",
+        0x806940 => "Lexar",
+        0x8C1553 => "Memblaze",
+        0xD8BC59 => "DapuStor",
+        0x5CD2E4 => "Intel",
+        _ => "",
+    }
 }
 
 /// As versões de firmware que o NVMe guarda (registro 3).
@@ -952,6 +1018,9 @@ mod tests {
         assert_eq!(errors[0].detail, "nº 12 · código 2/81 · setor 4.096");
         assert_eq!(value(&nvme_errors(&[0; 64]), "Erros anotados"), "nenhum");
         assert_eq!(nvme_wipe(&[0, 128, 2, 0]).unwrap().detail, "50 %");
+        let hmb = borrowed_memory(1, Some(&[0, 0x40, 0, 0]));
+        assert_eq!([hmb.value.as_str(), &borrowed_memory(1, None).value, &borrowed_memory(0, Some(&[0, 0x40, 0, 0])).value], ["64,0 MB", "Sim", "Não"]);
+        assert_eq!([registered(0x002538), registered(0x123456)], ["Samsung", ""]);
         let (features, power) = nvme_settings(Some(1), Some(0), Some(355 << 16 | 0));
         assert_eq!([value(&features, "Cache de gravação agora"), value(&power, "Troca de estado agora (APST)"), value(&power, "Começa a se conter em"), value(&power, "Contém-se de vez em")], ["Ligado", "Desligado", "82 °C", "(nada)"]);
     }

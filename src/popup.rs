@@ -44,7 +44,7 @@ use windows::core::{Result, w};
 use windows_numerics::Vector2;
 
 use crate::compat::GetDpiForMonitor;
-use crate::metrics::{History, Metrics, RECENT};
+use crate::metrics::{History, Metrics, RECENT, Rank};
 use crate::settings::{Line, Mode, PopupSettings, Side, Theme};
 
 // --- Layout, em DIPs (1/96 de polegada) -----------------------------------
@@ -150,13 +150,18 @@ fn shortened(name: &str, room: usize) -> String {
     if name.chars().count() > room { format!("{}…", name.chars().take(room - 1).collect::<String>().trim_end()) } else { name.to_string() }
 }
 
+/// Quantos processos a lista mostra: as escolhas do menu e das Opções.
+pub fn counts() -> Vec<String> {
+    (0..=crate::settings::MAX_TOP).map(|n| if n == 0 { "Nenhum".to_string() } else { n.to_string() }).collect()
+}
+
 /// Uma faixa do popup, de cima para baixo.
 #[derive(Clone, Copy)]
 enum Item {
     Title,
     Frequency,
     Cpu,
-    /// Lista dos maiores consumidores de CPU, com este número de linhas.
+    /// Lista dos maiores consumidores, com este número de linhas, sob a linha do que os escolhe.
     Top(u8),
     Memory,
     Swap,
@@ -203,22 +208,36 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
     };
     add(Line::Frequency, Item::Frequency);
     add(Line::Cpu, Item::Cpu);
-    if s.top > 0 {
-        items.push(Item::Top(s.top));
-    }
+    // A lista vale mesmo com a linha do assunto dela escondida.
+    let ranked = |items: &mut Vec<Item>, rank: Rank| {
+        if s.top > 0 && s.rank == rank {
+            items.push(Item::Top(s.top));
+        }
+    };
+    ranked(&mut items, Rank::Cpu);
     let mut add = |line: Line, item: Item| {
         if s.shows(line) {
             items.push(item);
         }
     };
     add(Line::Memory, Item::Memory);
-    add(Line::Swap, Item::Swap);
-    if chosen_disk(m, s).is_some() {
-        add(Line::Disk, Item::Disk);
+    ranked(&mut items, Rank::Memory);
+    if s.shows(Line::Swap) {
+        items.push(Item::Swap);
     }
-    if !m.gpus.adapters.is_empty() {
-        add(Line::Gpu, Item::Gpu);
+    if chosen_disk(m, s).is_some() && s.shows(Line::Disk) {
+        items.push(Item::Disk);
     }
+    ranked(&mut items, Rank::Disk);
+    if !m.gpus.adapters.is_empty() && s.shows(Line::Gpu) {
+        items.push(Item::Gpu);
+    }
+    ranked(&mut items, Rank::Gpu);
+    let mut add = |line: Line, item: Item| {
+        if s.shows(line) {
+            items.push(item);
+        }
+    };
     if s.devices.sensors.iter().any(|saved| !saved.is_empty()) {
         for (place, saved) in s.devices.sensors.iter().enumerate() {
             // O que já tem a sua própria linha não aparece duas vezes.
@@ -240,6 +259,12 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
         }
     };
     add(Line::Network, Item::Network);
+    ranked(&mut items, Rank::Network);
+    let mut add = |line: Line, item: Item| {
+        if s.shows(line) {
+            items.push(item);
+        }
+    };
     if m.battery.is_some() {
         add(Line::Battery, Item::Battery);
         add(Line::BatteryTime, Item::BatteryTime);
@@ -532,11 +557,14 @@ impl Popup {
                     c.history_bar(y, &m.cpu_hist)?;
                     c.text(&format!("{:.0} %", m.cpu), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                 }
-                // Quem está consumindo a CPU agora.
+                // Quem está consumindo agora o que a pessoa escolheu.
                 Item::Top(count) => {
+                    if let Some(why) = unranked(m, s.rank) {
+                        c.text(why, &gfx.left, left, right, y, TOP_ROW, p.text_dim);
+                    }
                     for slot in 0..count as usize {
                         if let Some(proc) = m.top.get(slot).and_then(|pid| m.procs.get(pid)) {
-                            let line = format!("{} %  {}", decimal(proc.cpu as f64), proc.name);
+                            let line = format!("{}  {}", consumed(proc, s.rank), proc.name);
                             c.text(&line, &gfx.left, BAR_LEFT, right, y + slot as f32 * TOP_ROW, TOP_ROW, p.text_dim);
                         }
                     }
@@ -563,9 +591,10 @@ impl Popup {
                     }
                 }
                 Item::Gpu => {
-                    let usage = m.gpus.find(&s.devices.gpu).map_or_else(|| m.gpus.usage(), |a| a.usage);
-                    let name = m.gpus.find(&s.devices.gpu).filter(|_| m.gpus.adapters.len() > 1).map(|a| a.name.as_str());
-                    c.text(&of_device("Uso de GPU:", "GPU", name), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
+                    let chosen = m.gpus.find(&s.devices.gpu);
+                    let usage = chosen.map_or_else(|| m.gpus.usage(), |a| a.usage);
+                    let name = chosen.filter(|_| m.gpus.all().count() > 1).map(|a| a.name.as_str());
+                    c.text(&of_device("Uso de GPU:", if chosen.is_some_and(|a| a.npu) { "NPU" } else { "GPU" }, name), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
                     c.bar(y, usage / 100.0);
                     c.text(&format!("{usage:.0} %"), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);
                 }
@@ -790,6 +819,36 @@ impl Canvas<'_> {
 
 // --- Formatação (pt-BR: vírgula decimal) -----------------------------------
 
+/// Quanto um processo consome do que os escolhe, com a unidade.
+fn consumed(proc: &crate::metrics::Proc, rank: Rank) -> String {
+    let amount = rank.of(proc) as f64;
+    match rank {
+        Rank::Cpu | Rank::Gpu => format!("{} %", decimal(amount)),
+        Rank::Memory => crate::perf::bytes(amount),
+        Rank::Disk => format!("{}/s", crate::perf::bytes(amount)),
+        Rank::Network => crate::perf::traffic(amount),
+    }
+}
+
+/// Por que a lista está vazia, quando não é por ninguém estar consumindo.
+fn unranked(m: &Metrics, rank: Rank) -> Option<&'static str> {
+    if !m.top.is_empty() {
+        return None;
+    }
+    let answer = |ready: Option<bool>| match ready {
+        None => Some("Lendo…"),
+        Some(false) => Some("Este Windows não informa o de cada processo."),
+        Some(true) => None,
+    };
+    match rank {
+        Rank::Cpu | Rank::Memory => None,
+        Rank::Disk => answer(m.disk_ready),
+        Rank::Gpu => answer(m.gpu_ready),
+        Rank::Network if crate::etwnet::running() => None,
+        Rank::Network => Some("Falta ligar a medição de rede por processo, nas Opções."),
+    }
+}
+
 fn decimal(v: f64) -> String {
     format!("{v:.1}").replace('.', ",")
 }
@@ -862,6 +921,27 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A lista de processos vem sob a linha do que os escolhe, e uma só vez.
+    #[test]
+    fn a_lista_sob_o_seu_assunto() {
+        let m = Metrics::new();
+        let mut s = PopupSettings::standard();
+        assert_eq!((s.top, s.rank), (3, Rank::Cpu));
+        let place = |s: &PopupSettings, wanted: fn(&Item) -> bool| plan(s, &m).iter().position(wanted);
+        for (rank, ..) in crate::metrics::RANKS {
+            s.rank = rank;
+            assert_eq!(plan(&s, &m).iter().filter(|item| matches!(item, Item::Top(3))).count(), 1);
+        }
+        s.rank = Rank::Cpu;
+        assert_eq!(place(&s, |item| matches!(item, Item::Top(_))), place(&s, |item| matches!(item, Item::Cpu)).map(|at| at + 1));
+        s.rank = Rank::Memory;
+        assert_eq!(place(&s, |item| matches!(item, Item::Top(_))), place(&s, |item| matches!(item, Item::Memory)).map(|at| at + 1));
+        s.rank = Rank::Network;
+        assert_eq!(place(&s, |item| matches!(item, Item::Top(_))), place(&s, |item| matches!(item, Item::Network)).map(|at| at + 1));
+        s.top = 0;
+        assert_eq!(place(&s, |item| matches!(item, Item::Top(_))), None);
+    }
 
     #[test]
     fn o_popup_cabe_na_tela() {

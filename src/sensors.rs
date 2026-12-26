@@ -39,7 +39,7 @@ use windows::Win32::Devices::DeviceAndDriverInstallation::{
     CM_GET_DEVICE_INTERFACE_LIST_PRESENT, CM_Get_Device_Interface_List_SizeW, CM_Get_Device_Interface_ListW, CR_SUCCESS,
 };
 use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE};
-use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, GetDriveTypeW, GetLogicalDrives, OPEN_EXISTING};
+use windows::Win32::Storage::FileSystem::{CreateFileW, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAGS_AND_ATTRIBUTES, FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FILE_SHARE_WRITE, GetDriveTypeW, GetLogicalDrives, OPEN_EXISTING};
 use windows::Win32::Storage::IscsiDisc::{ATA_PASS_THROUGH_EX, IOCTL_ATA_PASS_THROUGH, IOCTL_SCSI_PASS_THROUGH, SCSI_PASS_THROUGH};
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx};
 use windows::Win32::System::IO::DeviceIoControl;
@@ -65,6 +65,7 @@ use crate::sections::{Data, Row};
 use crate::ui::wide;
 
 mod accessories;
+pub use accessories::low_energy;
 mod ambient;
 pub mod live;
 mod radio;
@@ -328,6 +329,7 @@ pub enum Class {
     Memory,
     System,
     Gpu,
+    Npu,
     Screen,
     Disk,
     Network,
@@ -976,8 +978,19 @@ pub struct Handle(HANDLE);
 unsafe impl Send for Handle {}
 
 impl Handle {
-    fn raw(&self) -> HANDLE {
+    /// Fica com um identificador já aberto, e o fecha no fim.
+    pub(crate) fn own(handle: HANDLE) -> Self {
+        Self(handle)
+    }
+
+    pub(crate) fn raw(&self) -> HANDLE {
         self.0
+    }
+
+    /// O Windows parou este disco para poupar energia? Não toca nele.
+    pub fn resting(&self) -> bool {
+        let mut on = BOOL(1);
+        unsafe { GetDevicePowerState(self.0, &mut on) }.as_bool() && !on.as_bool()
     }
 
     /// `access`: 0 basta para as consultas que não leem o conteúdo.
@@ -986,6 +999,12 @@ impl Handle {
         unsafe { CreateFileW(PCWSTR(path.as_ptr()), access, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(0), None) }
             .ok()
             .map(Self)
+    }
+
+    /// Uma pasta aberta para se perguntar ao sistema de arquivos dela; nada dentro é lido.
+    pub fn folder(path: &str) -> Option<Self> {
+        let path = wide(path);
+        unsafe { CreateFileW(PCWSTR(path.as_ptr()), FILE_READ_ATTRIBUTES.0, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, None) }.ok().map(Self)
     }
 
     /// Um pedido ao driver: devolve o que ele escreveu, até `room` bytes.
@@ -1444,8 +1463,7 @@ impl Disk {
         if let Some(port) = &self.port {
             return port.registers(CHECK_POWER_MODE).is_some_and(Registers::standby);
         }
-        let mut on = BOOL(1);
-        if unsafe { GetDevicePowerState(handle.0, &mut on) }.as_bool() && !on.as_bool() {
+        if handle.resting() {
             return true;
         }
         // Os USB nem sempre dizem se têm pratos: pergunta-se a todos.
@@ -2681,7 +2699,7 @@ fn day(at: i64) -> u32 {
 }
 
 /// A posição de cada uma vai para o arquivo dos sensores conhecidos: as novas, no fim.
-const CLASSES: [Class; 10] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen, Class::System, Class::Cooling];
+const CLASSES: [Class; 11] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen, Class::System, Class::Cooling, Class::Npu];
 
 impl Probe {
     /// A linha dele no arquivo dos sensores conhecidos.
@@ -2962,7 +2980,7 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
     }
     // O uso, que toda placa tem: o total, a memória e cada motor.
     let share = |name: &str, used: u64, limit: u64| (limit > 0).then(|| number(name, Kind::Percent, (used as f64 * 100.0 / limit as f64).min(100.0) as f32, format!("{} de {}", crate::perf::bytes(used as f64), crate::perf::bytes(limit as f64))));
-    out.push(number("Uso da GPU", Kind::Percent, adapter.usage, "o motor mais ocupado"));
+    out.push(number(if adapter.npu { "Uso da NPU" } else { "Uso da GPU" }, Kind::Percent, adapter.usage, "o motor mais ocupado"));
     if !adapter.integrated {
         out.extend(share("Memória dedicada em uso", adapter.dedicated, adapter.dedicated_limit));
     }
@@ -3063,13 +3081,13 @@ impl Board {
         }
         self.live = live;
         let (mut temperatures, mut powers) = (Vec::new(), Vec::new());
-        for (adapter, card) in gpus.adapters.iter().zip(card_names(gpus)) {
-            let key = adapter.key();
+        for (adapter, card) in gpus.all().zip(card_names(gpus)) {
+            let (key, class) = (adapter.key(), class_of(adapter));
             for reading in gpu_readings(adapter) {
                 if let Value::Number(value) = reading.value {
                     self.note(range_key(&key, reading.kind, &reading.name), value, now);
-                    self.probe(&key, Class::Gpu, &card, &adapter.name, &reading);
-                    self.guard.judge(&key, &adapter.name, Class::Gpu, None, &reading, now);
+                    self.probe(&key, class, &card, &adapter.name, &reading);
+                    self.guard.judge(&key, &adapter.name, class, None, &reading, now);
                 }
             }
             if adapter.temperature > 0.0 {
@@ -3177,7 +3195,7 @@ impl Board {
         let id = rule_id(device, reading.kind, &reading.name);
         let main = reading.kind == Kind::Temperature && reading.alarm == Alarm::Main;
         // A de uma placa de vídeo tem dois nomes: o do fabricante e, sem ele, "Placa".
-        let same = |probe: &Probe| main && class == Class::Gpu && probe.main && probe.now.is_none() && probe.device == device && (probe.name == CARD || reading.name == CARD);
+        let same = |probe: &Probe| main && matches!(class, Class::Gpu | Class::Npu) && probe.main && probe.now.is_none() && probe.device == device && (probe.name == CARD || reading.name == CARD);
         if let Some(at) = self.probes.iter().position(|probe| probe.id == id).or_else(|| self.probes.iter().position(same)) {
             let probe = &mut self.probes[at];
             probe.now = Some(value);
@@ -3665,9 +3683,9 @@ pub fn limit_texts(m: &Metrics) -> HashMap<String, String> {
 /// Passa por todas as leituras de agora: a chave e o nome do dispositivo, a
 /// classe, o limite usual e a leitura.
 fn each_reading(m: &Metrics, mut each: impl FnMut(&str, &str, Class, Option<f32>, &Reading)) {
-    for adapter in &m.gpus.adapters {
+    for adapter in m.gpus.all() {
         let key = adapter.key();
-        gpu_readings(adapter).iter().chain(m.sensors.live_of(&key)).for_each(|reading| each(&key, &adapter.name, Class::Gpu, None, reading));
+        gpu_readings(adapter).iter().chain(m.sensors.live_of(&key)).for_each(|reading| each(&key, &adapter.name, class_of(adapter), None, reading));
     }
     for device in devices(m) {
         device.readings.iter().for_each(|reading| each(&device.key, &device.short, device.class, device.limit, reading));
@@ -3678,7 +3696,7 @@ fn each_reading(m: &Metrics, mut each: impl FnMut(&str, &str, Class, Option<f32>
 /// coletor mede. As placas de vídeo ficam de fora: quem as lê é `gpu`.
 fn devices(m: &Metrics) -> Vec<Device> {
     let mut list = snapshot().map_or(Vec::new(), |snapshot| snapshot.devices.clone());
-    for live in m.sensors.live.iter().filter(|live| live.class != Class::Gpu) {
+    for live in m.sensors.live.iter().filter(|live| !matches!(live.class, Class::Gpu | Class::Npu)) {
         match list.iter_mut().find(|device| device.key == live.key) {
             // O uso na frente; a energia gasta, junto do consumo.
             Some(device) => {
@@ -3747,6 +3765,7 @@ impl Guard {
                 let title = match (reading.alarm, class, limit.below) {
                     (Alarm::Main, Class::Disk, false) => "Disco quente",
                     (Alarm::Main, Class::Gpu, false) => "Placa de vídeo quente",
+                    (Alarm::Main, Class::Npu, false) => "NPU quente",
                     (Alarm::Main, _, false) => "Processador quente",
                     (_, _, false) => "Sensor acima do limite",
                     (_, _, true) if reading.kind == Kind::Fan && value < 1.0 => "Ventoinha parada",
@@ -3852,7 +3871,7 @@ pub fn log(m: &Metrics) {
     for device in devices(m) {
         device.readings.iter().for_each(|reading| add(&device.key, &device.title, reading));
     }
-    for (adapter, name) in m.gpus.adapters.iter().zip(card_names(&m.gpus)) {
+    for (adapter, name) in m.gpus.all().zip(card_names(&m.gpus)) {
         gpu_readings(adapter).iter().chain(m.sensors.live_of(&adapter.key())).for_each(|reading| add(&adapter.key(), &name, reading));
     }
     if text.is_empty() {
@@ -3928,7 +3947,7 @@ pub fn kind_branch(kind: Kind) -> (usize, &'static str) {
 }
 
 /// As categorias que juntam os dispositivos de que pode haver vários.
-pub const GATHERED: [&str; 6] = ["Placas de vídeo", "Discos", "Baterias", "Placas de rede", "Refrigeração e fontes", "Telas"];
+pub const GATHERED: [&str; 7] = ["Placas de vídeo", "Discos", "Baterias", "Placas de rede", "Refrigeração e fontes", "Telas", "NPU"];
 
 /// O caminho de um dispositivo na árvore: os que podem ser vários ficam juntos,
 /// sob o nome do que são. `title` é o nome dele.
@@ -3939,6 +3958,7 @@ pub fn device_path(class: Class, title: &str) -> Vec<&str> {
         Class::Network => vec![GATHERED[3], title],
         Class::Cooling => vec![GATHERED[4], title],
         Class::Screen => vec![GATHERED[5], title],
+        Class::Npu => vec![GATHERED[6], title],
         // Com uma só, o título não leva número, e ela não precisa de um nó a mais.
         Class::Battery if title != "Bateria" => vec![GATHERED[2], title],
         _ => vec![title],
@@ -3989,9 +4009,13 @@ pub fn guarded(row: &Row) -> bool {
     row.cells.get(CELL_ALARM).is_some_and(|alarm| !alarm.is_empty())
 }
 
-/// O nome de cada placa de vídeo; o de placas iguais leva um número.
+/// O nome de cada placa de vídeo e de cada NPU; o de placas iguais leva um número.
 fn card_names(gpus: &crate::gpu::Meter) -> Vec<String> {
-    crate::sections::tell_apart(gpus.adapters.iter().map(|adapter| adapter.name.clone()).collect())
+    crate::sections::tell_apart(gpus.all().map(|adapter| adapter.name.clone()).collect())
+}
+
+fn class_of(adapter: &GpuLive) -> Class {
+    if adapter.npu { Class::Npu } else { Class::Gpu }
 }
 
 pub fn section(m: &Metrics) -> Data {
@@ -4010,13 +4034,14 @@ pub fn section(m: &Metrics) -> Data {
     };
     let before = |device: &&Device| (device.class as usize) < Class::Gpu as usize;
     all.iter().filter(before).for_each(|device| push(&mut data, device));
-    for (adapter, name) in m.gpus.adapters.iter().zip(card_names(&m.gpus)) {
-        let group = data.group(format!("Placa de vídeo — {name}"), &device_path(Class::Gpu, &name));
+    for (adapter, name) in m.gpus.all().zip(card_names(&m.gpus)) {
+        let class = class_of(adapter);
+        let group = data.group(if adapter.npu { format!("NPU — {name}") } else { format!("Placa de vídeo — {name}") }, &device_path(class, &name));
         let key = adapter.key();
         let count = data.rows.len();
-        data.rows.extend(gpu_readings(adapter).iter().chain(m.sensors.live_of(&key)).map(|reading| m.sensors.row(&key, Class::Gpu, None, group, reading, &today)));
+        data.rows.extend(gpu_readings(adapter).iter().chain(m.sensors.live_of(&key)).map(|reading| m.sensors.row(&key, class, None, group, reading, &today)));
         if data.rows.len() == count {
-            data.rows.push(m.sensors.row(&key, Class::Gpu, None, group, &words("Sensores", Kind::Temperature, NOT_REPORTED, "o driver desta placa não os informa"), &today));
+            data.rows.push(m.sensors.row(&key, class, None, group, &words("Sensores", Kind::Temperature, NOT_REPORTED, "o driver desta placa não os informa"), &today));
         }
     }
     all.iter().filter(|device| !before(device)).for_each(|device| push(&mut data, device));
@@ -4031,6 +4056,7 @@ mod tests {
     fn os_varios_ficam_juntos() {
         assert_eq!(device_path(Class::Disk, "SSD — disco 0, C:"), ["Discos", "SSD — disco 0, C:"]);
         assert_eq!(device_path(Class::Gpu, "GTX"), ["Placas de vídeo", "GTX"]);
+        assert_eq!(device_path(Class::Npu, "AI Boost"), ["NPU", "AI Boost"]);
         assert_eq!((device_path(Class::Board, "Placa-mãe").len(), device_path(Class::Battery, "Bateria").len(), device_path(Class::Battery, "Bateria 2").len()), (1, 1, 2));
     }
 

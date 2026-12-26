@@ -169,6 +169,8 @@ pub struct Tally {
     /// Pacotes que tiveram de ser repetidos.
     pub again: u64,
     pub last: u64,
+    /// FILETIME da última passagem.
+    pub at: i64,
 }
 
 static FLOWS: LazyLock<Mutex<HashMap<Flow, Tally>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
@@ -206,7 +208,7 @@ fn ends(data: &[u8], v6: bool) -> Option<[(IpAddr, u16); 2]> {
 }
 
 /// Anota um evento no caminho dele.
-fn count_flow(flows: &mut HashMap<Flow, Tally>, id: u16, pid: u32, size: u64, data: &[u8], now: u64) {
+fn count_flow(flows: &mut HashMap<Flow, Tally>, id: u16, pid: u32, size: u64, data: &[u8], now: u64, at: i64) {
     let v6 = matches!(id, 26..=31 | 58 | 59);
     let Some([local, remote]) = ends(data, v6) else { return };
     let flow = Flow { tcp: id < 42, pid, local, remote };
@@ -222,7 +224,7 @@ fn count_flow(flows: &mut HashMap<Flow, Tally>, id: u16, pid: u32, size: u64, da
         flows.retain(|_, tally| tally.last > middle);
     }
     let tally = flows.entry(flow).or_default();
-    tally.last = now;
+    (tally.last, tally.at) = (now, at);
     match id {
         14 | 30 => tally.again += 1,
         10 | 26 | 42 | 58 => tally.sent += size,
@@ -474,7 +476,7 @@ unsafe extern "system" fn on_event(record: *mut EVENT_RECORD) {
     }
     let (pid, size) = (u32::from_le_bytes([data[0], data[1], data[2], data[3]]), u32::from_le_bytes([data[4], data[5], data[6], data[7]]));
     if matches!(id, 10..=12 | 14 | 15 | 26..=28 | 30 | 31 | 42 | 43 | 58 | 59) {
-        count_flow(&mut lock(&FLOWS), id, pid, size as u64, data, now + 1);
+        count_flow(&mut lock(&FLOWS), id, pid, size as u64, data, now + 1, record.EventHeader.TimeStamp);
     }
     let sent = match id {
         10 | 26 | 42 | 58 => true,
@@ -657,7 +659,7 @@ mod tests {
         let mut data = vec![0u8; 28];
         for index in 0..MOST_FLOWS as u32 + 10 {
             data[8..12].copy_from_slice(&index.to_be_bytes());
-            count_flow(&mut flows, 43, 1, 1, &data, index as u64 + 1);
+            count_flow(&mut flows, 43, 1, 1, &data, index as u64 + 1, 0);
         }
         assert!(flows.len() <= MOST_FLOWS / 2 + 10 && flows.values().any(|tally| tally.last == MOST_FLOWS as u64 + 10));
     }

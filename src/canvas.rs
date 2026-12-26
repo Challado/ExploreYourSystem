@@ -327,6 +327,19 @@ impl Frame<'_> {
         }
     }
 
+    /// A largura de um texto numa linha, em DIPs.
+    pub fn measure(&mut self, text: &str, size: f32, bold: bool) -> f32 {
+        let Some(f) = format(self.dwrite, self.formats, size, bold, Align::Left) else { return 0.0 };
+        line_width(&crate::lang::tr(text).encode_utf16().collect::<Vec<_>>(), f)
+    }
+
+    /// Desenha só dentro do retângulo.
+    pub fn clipped(&mut self, left: f32, top: f32, right: f32, bottom: f32, draw: impl FnOnce(&mut Self)) {
+        unsafe { self.rt.PushAxisAlignedClip(&D2D_RECT_F { left, top, right, bottom }, D2D1_ANTIALIAS_MODE_ALIASED) };
+        draw(self);
+        unsafe { self.rt.PopAxisAlignedClip() };
+    }
+
     /// Um ícone do Windows no retângulo. Os pixels são lidos do ícone
     /// (cor e, nos ícones sem transparência própria, a máscara) e viram um
     /// bitmap do Direct2D; sem WIC, que pediria COM na linha da janela.
@@ -455,16 +468,21 @@ const NARROWEST: f32 = 0.64;
 /// A largura do texto numa linha só; zero no que pode quebrar em várias ou já
 /// termina em reticências.
 pub fn natural_width(text: &[u16], format: &IDWriteTextFormat) -> f32 {
+    let (mut trimming, mut sign) = (DWRITE_TRIMMING::default(), None);
+    let _ = unsafe { format.GetTrimming(&mut trimming, &mut sign) };
+    if unsafe { format.GetWordWrapping() } != DWRITE_WORD_WRAPPING_NO_WRAP || trimming.granularity != DWRITE_TRIMMING_GRANULARITY_NONE {
+        return 0.0;
+    }
+    line_width(text, format)
+}
+
+/// A largura do texto sem quebras.
+fn line_width(text: &[u16], format: &IDWriteTextFormat) -> f32 {
     thread_local! {
         static FACTORY: Option<IDWriteFactory> = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED) }.ok();
     }
     FACTORY.with(|factory| unsafe {
         let Some(factory) = factory else { return 0.0 };
-        let (mut trimming, mut sign) = (DWRITE_TRIMMING::default(), None);
-        let _ = format.GetTrimming(&mut trimming, &mut sign);
-        if format.GetWordWrapping() != DWRITE_WORD_WRAPPING_NO_WRAP || trimming.granularity != DWRITE_TRIMMING_GRANULARITY_NONE {
-            return 0.0;
-        }
         let mut metrics = DWRITE_TEXT_METRICS::default();
         let measured = factory.CreateTextLayout(text, format, 10_000.0, 100.0).and_then(|layout| layout.GetMetrics(&mut metrics));
         if measured.is_ok() { metrics.widthIncludingTrailingWhitespace } else { 0.0 }

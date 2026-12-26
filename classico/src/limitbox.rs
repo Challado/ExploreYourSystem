@@ -168,6 +168,8 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
 
 struct List {
     window: H,
+    /// Escolhe o que vai ao popup, em vez dos limites.
+    popup: bool,
     tree: H,
     /// O sensor, o item dele e o texto que está lá.
     items: Vec<(String, H, String)>,
@@ -192,33 +194,53 @@ struct Device {
 
 /// Cada sensor de agora: o aparelho, a chave e o que mostrar dele.
 fn entries() -> Vec<(Device, String, String)> {
+    let popup = list(|l| l.popup).unwrap_or(false);
     with(|app| {
         let describe = |unit: Unit, limits: &[limits::Limit]| if limits.is_empty() { String::new() } else { format!(" · {}", limits_text(unit, limits)) };
-        app.sensors.all().iter().map(|(r, limits)| (Device { root: r.root, group: r.group.clone(), name: r.device.clone() }, r.key.clone(), format!("{} ({}){}", r.label, r.unit.text(r.value), describe(r.unit, limits)))).collect()
+        let chosen = popup.then(|| crate::tray::chosen(&app.config));
+        app.sensors
+            .all()
+            .iter()
+            .map(|(r, limits)| {
+                // Uma caixinha escrita: a dos ramos de verdade só existe do IE 3 em diante.
+                let mark = chosen.as_ref().map_or("", |list| if list.contains(&r.key) { "[x] " } else { "[  ] " });
+                let limits = if popup { String::new() } else { describe(r.unit, limits) };
+                (Device { root: r.root, group: r.group.clone(), name: r.device.clone() }, r.key.clone(), format!("{mark}{} ({}){limits}", r.label, r.unit.text(r.value)))
+            })
+            .collect()
     })
     .unwrap_or_default()
 }
 
 /// Todos os sensores e o limite de cada um: daqui se define qualquer um.
 pub fn choose(owner: H) {
+    show(owner, false);
+}
+
+/// A mesma árvore, para escolher os sensores que o popup mostra.
+pub fn pick(owner: H) {
+    show(owner, true);
+}
+
+fn show(owner: H, popup: bool) {
     if let Some(window) = list(|l| l.window) {
         unsafe { SetForegroundWindow(window) };
         return;
     }
     let Some((font, unit)) = with(|app| (app.font, app.unit)) else { return };
     let s = |v: i32| v * unit / 13;
-    let made = frame(LIST_CLASS, "Limites dos sensores", s(420), s(340), owner);
+    let made = frame(LIST_CLASS, if popup { "Sensores no popup" } else { "Limites dos sensores" }, s(420), s(340), owner);
     let inside = client(made);
     let (margin, button) = (s(8), s(23));
     // Ramos, linhas e botões de abrir, e a escolha sempre à vista.
     let tree = control("SysTreeView32", "", 0x1_0027, Rect::new(margin, margin, inside.right - margin, inside.bottom - margin * 2 - button), made, TREE, font);
-    LIST.set(Some(List { window: made, tree, items: Vec::new() }));
+    LIST.set(Some(List { window: made, popup, tree, items: Vec::new() }));
     // Lê na hora, com os discos: a página de Sensores pode nunca ter sido aberta.
     with(|app| app.read_sensors());
     fill_tree(tree);
     let y = inside.bottom - margin - button;
     let right = inside.right - margin;
-    for (id, text, left, width, style) in [(OK, "Definir limite…", s(82 + 8 + 130), s(130), 0x1_0001), (CANCEL, "Fechar", s(82), s(82), 0x1_0000)] {
+    for (id, text, left, width, style) in [(OK, if popup { "Pôr ou tirar" } else { "Definir limite…" }, s(82 + 8 + 130), s(130), 0x1_0001), (CANCEL, "Fechar", s(82), s(82), 0x1_0000)] {
         control("BUTTON", &tr(text), style, Rect::new(right - left, y, right - left + width, y + button), made, id, font);
     }
     begin_dialog(made, owner, tree);
@@ -289,6 +311,12 @@ fn define(window: H) {
     let Some(tree) = list(|l| l.tree) else { return };
     let chosen = send(tree, 0x110A, 9, 0) as H;
     match list(|l| l.items.iter().find(|(_, item, _)| *item == chosen).map(|(key, ..)| key.clone())).flatten() {
+        Some(key) if list(|l| l.popup) == Some(true) => {
+            if !crate::tray::choose(&key) {
+                tell(window, &fill("O popup mostra até {0} sensores.", &[&crate::tray::MOST.to_string()]));
+            }
+            tick();
+        }
         Some(key) => open(window, &key),
         None => tell(window, &tr("Selecione um sensor na lista.")),
     }

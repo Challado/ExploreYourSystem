@@ -45,9 +45,11 @@ const ID_CHAIN: usize = 41;
 /// O texto com o estado do rastreamento de processadores.
 const ID_TRACE: usize = 15;
 
-const COLUMNS: [(&str, i32, bool); 20] = [
+const COLUMNS: [(&str, i32, bool); 27] = [
     ("TID", 70, true),
-    ("CPU (%)", 76, true),
+    // Aqui 100 é um processador inteiro, o mais que uma thread usa; na lista de processos, o
+    // computador todo. As duas contas ficam à vista.
+    ("CPU (% de um processador)", 150, true),
     ("Tempo de CPU", 96, true),
     ("Prioridade", 120, false),
     ("Base", 48, true),
@@ -66,6 +68,13 @@ const COLUMNS: [(&str, i32, bool); 20] = [
     ("Prioridade de E/S", 110, false),
     ("Prioridade de memória", 130, false),
     ("Essencial para o Windows", 150, false),
+    ("CPU (% do computador)", 130, true),
+    ("Parada há", 110, true),
+    ("Trocas de contexto por segundo", 180, true),
+    ("Ciclos de CPU", 130, true),
+    ("Suspensões", 80, true),
+    ("Afinidade", 140, false),
+    ("Modo de eficiência", 120, false),
 ];
 
 /// Onde ficam gravadas as larguras e a ordenação.
@@ -118,12 +127,29 @@ fn wait_text(state: u32, reason: u32) -> &'static str {
 /// O que se sabe de uma thread além do que ela mesma informa.
 type Known<'a> = (&'a HashMap<u32, crate::metrics::ThreadCount>, &'a HashMap<u32, String>);
 
-/// A ordem das linhas na coluna escolhida; `used` é a CPU de agora.
-fn compare(a: &(Thread, f64), b: &(Thread, f64), column: usize, known: Known, now: &dyn Fn(u32) -> Option<u32>, start: &dyn Fn(usize) -> String) -> std::cmp::Ordering {
+/// O que ela gastou desde a leitura anterior: a parte de um processador, em %, e as trocas de
+/// contexto por segundo.
+#[derive(Clone, Copy, Default)]
+struct Pace {
+    cpu: f64,
+    switches: f64,
+}
+
+/// Os processadores em que ela pode rodar, contados como na coluna do ideal: 64 por grupo.
+fn affinity_text(affinity: Option<(u16, u64)>) -> String {
+    match affinity {
+        Some((0, mask)) => actions::cpu_list(mask),
+        Some((group, mask)) => format!("Grupo {group}: {}", actions::cpu_list(mask)),
+        None => String::new(),
+    }
+}
+
+/// A ordem das linhas na coluna escolhida; o segundo de cada par é o ritmo de agora.
+fn compare(a: &(Thread, Pace), b: &(Thread, Pace), column: usize, known: Known, now: &dyn Fn(u32) -> Option<u32>, start: &dyn Fn(usize) -> String) -> std::cmp::Ordering {
     let ((a, a_used), (b, b_used)) = (a, b);
     match column {
         0 => a.id.cmp(&b.id),
-        1 => a_used.total_cmp(b_used),
+        1 | 20 => a_used.cpu.total_cmp(&b_used.cpu),
         2 => a.cpu.cmp(&b.cpu),
         3 => a.priority.cmp(&b.priority),
         4 => a.base_priority.cmp(&b.base_priority),
@@ -147,6 +173,15 @@ fn compare(a: &(Thread, f64), b: &(Thread, f64), column: usize, known: Known, no
         17 => a.io_priority.cmp(&b.io_priority),
         18 => a.memory_priority.cmp(&b.memory_priority),
         19 => a.critical.cmp(&b.critical),
+        21 => {
+            let of = |id: u32| known.0.get(&id).and_then(crate::metrics::ThreadCount::stopped_for);
+            of(a.id).cmp(&of(b.id))
+        }
+        22 => a_used.switches.total_cmp(&b_used.switches),
+        23 => a.cycles.cmp(&b.cycles),
+        24 => a.suspended.cmp(&b.suspended),
+        25 => a.affinity.cmp(&b.affinity),
+        26 => a.eco.cmp(&b.eco),
         _ => start(a.start).to_lowercase().cmp(&start(b.start).to_lowercase()),
     }
 }
@@ -157,8 +192,8 @@ struct State {
     list: HWND,
     /// As threads na ordem em que estão na lista.
     threads: Vec<Thread>,
-    /// Tempo de CPU de cada uma na leitura anterior, e quando ela foi feita.
-    previous: HashMap<u32, u64>,
+    /// Tempo de CPU e trocas de contexto de cada uma na leitura anterior, e quando ela foi feita.
+    previous: HashMap<u32, (u64, Option<u32>)>,
     at: Instant,
     /// Os módulos do processo (base, tamanho, nome), para dar nome ao início.
     modules: Vec<(usize, usize, String)>,
@@ -230,6 +265,12 @@ fn priority_text(priority: Option<i32>) -> String {
     }
 }
 
+/// Vazio quando não chega a aparecer com as casas pedidas.
+fn percent(value: f64, places: usize) -> String {
+    let text = format!("{value:.places$}").replace('.', ",");
+    if text.bytes().any(|c| c.is_ascii_digit() && c != b'0') { text } else { String::new() }
+}
+
 /// "ntdll.dll+0x1a2b" quando o endereço cai dentro de um módulo conhecido.
 fn start_text(state: &State, address: usize) -> String {
     if address == 0 {
@@ -257,10 +298,16 @@ fn update(hwnd: HWND) {
     }
     let elapsed = state.at.elapsed().as_secs_f64().max(0.001);
     // Cada thread com a parte de um núcleo usada desde a leitura anterior.
-    let used = |thread: &Thread| state.previous.get(&thread.id).map_or(0.0, |before| thread.cpu.saturating_sub(*before) as f64 / 1e7 / elapsed * 100.0);
-    let mut threads: Vec<(Thread, f64)> = actions::threads(state.pid).into_iter().map(|t| { let used = used(&t); (t, used) }).collect();
-    threads.sort_by_key(|(t, _)| t.id);
     let counts = crate::metrics::thread_counts(state.pid);
+    let used = |thread: &Thread| {
+        state.previous.get(&thread.id).map_or(Pace::default(), |(cpu, switches)| Pace {
+            cpu: thread.cpu.saturating_sub(*cpu) as f64 / 1e7 / elapsed * 100.0,
+            switches: switches.zip(counts.get(&thread.id)).map_or(0.0, |(before, now)| now.switches.wrapping_sub(before) as f64 / elapsed),
+        })
+    };
+    let processors = crate::with_app(|app| app.metrics.cores).unwrap_or(1).max(1) as f64;
+    let mut threads: Vec<(Thread, Pace)> = actions::threads(state.pid).into_iter().map(|t| { let used = used(&t); (t, used) }).collect();
+    threads.sort_by_key(|(t, _)| t.id);
     // Só um processo que hospeda serviços tem o que perguntar, e a resposta não muda.
     if crate::with_app(|app| app.metrics.services.contains_key(&state.pid)) == Some(true) {
         state.services.retain(|id, _| threads.iter().any(|(t, _)| t.id == *id));
@@ -293,7 +340,7 @@ fn update(hwnd: HWND) {
             let told = |text: &dyn Fn(&crate::metrics::ThreadCount) -> String| count.as_ref().map_or(String::new(), text);
             [
                 thread.id.to_string(),
-                if *used >= 0.05 { format!("{used:.1}").replace('.', ",") } else { String::new() },
+                percent(used.cpu, 1),
                 clock(thread.cpu),
                 priority_text(thread.priority),
                 thread.base_priority.to_string(),
@@ -316,6 +363,14 @@ fn update(hwnd: HWND) {
                 actions::io_text(thread.io_priority).to_string(),
                 actions::memory_text(thread.memory_priority).to_string(),
                 actions::yes_no(thread.critical).to_string(),
+                // Dividida por todos, a de uma thread só costuma ser pequena.
+                percent(used.cpu / processors, 2),
+                told(&|count| count.stopped_for().map_or(String::new(), crate::facts::lasted)),
+                if used.switches >= 0.5 { crate::perf::thousands(used.switches.round() as u64) } else { String::new() },
+                thread.cycles.map_or(String::new(), crate::perf::thousands),
+                thread.suspended.map_or(String::new(), |count| count.to_string()),
+                affinity_text(thread.affinity),
+                actions::yes_no(thread.eco).to_string(),
             ]
         })
         .collect();
@@ -333,7 +388,7 @@ fn update(hwnd: HWND) {
         }
     }
     state.shown = rows;
-    state.previous = threads.iter().map(|(t, _)| (t.id, t.cpu)).collect();
+    state.previous = threads.iter().map(|(t, _)| (t.id, (t.cpu, counts.get(&t.id).map(|count| count.switches)))).collect();
     state.at = Instant::now();
     state.threads = threads.into_iter().map(|(t, _)| t).collect();
     if moved && let Some(id) = selected {
@@ -367,8 +422,13 @@ fn estados_e_motivos() {
     assert_eq!((state_text(5), wait_text(5, 6), wait_text(2, 6)), ("Esperando", "Um objeto ou uma mensagem", ""));
     // As duas séries do Windows dizem o mesmo.
     assert!((0..7).all(|reason| wait_text(5, reason) == wait_text(5, reason + 7)));
+    assert_eq!((percent(0.04, 1), percent(12.34, 1), percent(0.034, 2)), (String::new(), "12,3".into(), "0,03".into()));
+    assert_eq!((affinity_text(Some((0, 0b1011))), affinity_text(Some((1, 3))), affinity_text(None)), ("0–1, 3".into(), "Grupo 1: 0–1".into(), String::new()));
     let mine = crate::metrics::thread_counts(std::process::id());
-    println!("{:?}", mine.iter().take(4).collect::<Vec<_>>());
+    println!("{:?}", mine.iter().take(4).map(|(id, count)| (id, count, count.stopped_for())).collect::<Vec<_>>());
+    for thread in actions::threads(std::process::id()) {
+        println!("{} ciclos {:?} suspensa {:?} afinidade {:?} economia {:?}", thread.id, thread.cycles, thread.suspended, thread.affinity, thread.eco);
+    }
 }
 
 /// O menu de prioridades (e, com `full`, as outras ações), aberto em `at`.

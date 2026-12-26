@@ -133,18 +133,54 @@ pub fn remove() {
 
 // --- O popup -------------------------------------------------------------------------------------
 
-pub const LINES: [(&str, &str); 10] = [
-    ("popup.cpu", "Utilização de CPU"),
-    ("popup.top", "Processos que mais usam CPU"),
-    ("popup.ram", "Memória RAM ocupada"),
-    ("popup.swap", "Utilização de SWAP"),
-    ("popup.disk", "Disco"),
-    ("popup.net", "Uso de rede"),
-    ("popup.address", "Endereço da rede"),
-    ("popup.battery", "Bateria"),
-    ("popup.uptime", "Sistema ligado há"),
-    ("popup.chart", "Gráfico do uso"),
+/// Cada linha: a chave, o nome e se ela já vem ligada.
+pub const LINES: [(&str, &str, bool); 13] = [
+    ("popup.cpu", "Utilização de CPU", true),
+    ("popup.top", "Processos que mais usam CPU", true),
+    ("popup.ram", "Memória RAM ocupada", true),
+    ("popup.swap", "Utilização de SWAP", true),
+    ("popup.disk", "Disco", true),
+    ("popup.net", "Uso de rede", true),
+    ("popup.address", "Endereço da rede", true),
+    ("popup.battery", "Bateria", true),
+    ("popup.uptime", "Sistema ligado há", true),
+    ("popup.chart", "Gráfico do uso", true),
+    ("popup.idle", "Sistema ocioso", true),
+    ("popup.topmem", "Processos que mais usam memória", false),
+    ("popup.topdisk", "Processos que mais leem e gravam", false),
 ];
+
+/// Os sensores que a pessoa escolheu para o popup, pelas chaves deles, com um tab no meio.
+pub const SENSORS: &str = "popup.sensors";
+/// Mais do que isto não cabe em 640x480.
+pub const MOST: usize = 8;
+
+pub fn chosen(config: &crate::config::Config) -> Vec<String> {
+    config.get(SENSORS).unwrap_or("").split('\t').filter(|key| !key.is_empty()).map(String::from).collect()
+}
+
+/// Põe ou tira um sensor do popup e grava; `false` = já são muitos.
+pub fn choose(key: &str) -> bool {
+    let mut list = with(|app| chosen(&app.config)).unwrap_or_default();
+    match list.iter().position(|own| own == key) {
+        Some(at) => drop(list.remove(at)),
+        None if list.len() >= MOST => return false,
+        None => list.push(key.to_string()),
+    }
+    crate::app::save(SENSORS, list.join("\t"));
+    true
+}
+
+pub fn shows(app: &App, line: usize) -> bool {
+    app.config.on(LINES[line].0, LINES[line].2)
+}
+
+/// Os três primeiros de uma medida, com ela por extenso; quem está em zero não entra.
+fn first(sys: &crate::sys::Sys, measure: impl Fn(&crate::sys::Process) -> u64, text: impl Fn(u64) -> String) -> Vec<Line> {
+    let mut top: Vec<_> = sys.processes.iter().filter(|p| p.pid != 0).map(|p| (measure(p), p)).filter(|(value, _)| *value > 0).collect();
+    top.sort_by_key(|(value, _)| core::cmp::Reverse(*value));
+    top.iter().take(3).map(|(value, p)| Line { label: format!("   {}", p.name), value: text(*value), bar: None }).collect()
+}
 
 struct Line {
     label: String,
@@ -155,19 +191,20 @@ struct Line {
 /// As linhas que cabem agora: a escolhida que não tem leitura fica de fora.
 fn lines(app: &App) -> Vec<Line> {
     let (sys, mut out) = (&app.sys, Vec::new());
-    let on = |i: usize| app.config.on(LINES[i].0, true);
+    let on = |i: usize| shows(app, i);
     let line = |label: &str, value: String, bar: Option<u32>| Line { label: format!("{}:", tr(label)), value, bar };
     if on(0) {
         out.push(line(LINES[0].1, sys.cpu.map_or(tr("indisponível"), percent), sys.cpu));
     }
     if on(1) {
-        let mut top: Vec<_> = sys.processes.iter().filter(|p| p.pid != 0 && p.cpu.unwrap_or(0) > 0).collect();
-        top.sort_by_key(|p| core::cmp::Reverse(p.cpu));
-        out.extend(top.iter().take(3).map(|p| Line { label: format!("   {}", p.name), value: percent(p.cpu.unwrap_or(0)), bar: None }));
+        out.extend(first(sys, |p| p.cpu.unwrap_or(0) as u64, |value| percent(value as u32)));
     }
     if on(2) {
         let used = permille(sys.ram_used_k as u64, sys.ram_total_k as u64);
         out.push(line(LINES[2].1, percent(used), Some(used)));
+    }
+    if on(11) {
+        out.extend(first(sys, |p| (p.private_k.unwrap_or(p.memory_k) as u64) << 10, size));
     }
     if on(3) {
         let used = permille(sys.swap_used_k as u64, sys.swap_total_k as u64);
@@ -175,6 +212,9 @@ fn lines(app: &App) -> Vec<Line> {
     }
     if let Some((read, written)) = sys.disk.filter(|_| on(4)) {
         out.push(line(LINES[4].1, format!("{} / {}", rate(read, false), rate(written, false)), None));
+    }
+    if on(12) {
+        out.extend(first(sys, |p| p.more.moved_rate, |value| rate(value, false)));
     }
     let bits = app.config.on("net.bits", false);
     if let Some((down, up)) = sys.net.filter(|_| on(5)) {
@@ -189,8 +229,19 @@ fn lines(app: &App) -> Vec<Line> {
     if on(8) {
         out.push(line(LINES[8].1, duration(crate::sys::uptime()), None));
     }
+    // Com o popup aberto por quem acabou de mexer no mouse, menos de um minuto não diz nada.
+    if let Some(seconds) = crate::users::idle().filter(|seconds| on(10) && *seconds >= 60) {
+        out.push(line(LINES[10].1, duration(seconds), None));
+    }
+    for (reading, _) in chosen(&app.config).iter().filter_map(|key| app.sensors.find(key)) {
+        let bar = matches!(reading.unit, crate::limits::Unit::PerMille).then(|| reading.value.clamp(0, 1000) as u32);
+        out.push(Line { label: format!("{}:", reading.short()), value: reading.unit.text(reading.value), bar });
+    }
     out
 }
+
+/// A largura do popup em duas colunas.
+const WIDE: i32 = 570;
 
 /// O mouse passou sobre um ícone.
 pub fn hover() {
@@ -202,11 +253,13 @@ pub fn hover() {
             return (0, Rect::default());
         }
         let count = lines(app).len() as i32;
-        let chart = if app.config.on(LINES[9].0, true) { app.px(54) } else { 0 };
-        let (w, h) = (app.px(290), count * app.px(18) + app.px(16) + chart);
-        // Acima ou abaixo do ícone, conforme o lado da tela em que a barra está.
+        let chart = if shows(app, 9) { app.px(54) } else { 0 };
         let mut work = Rect::default();
         unsafe { SystemParametersInfoA(48, 0, &mut work as *mut Rect as *mut u8, 0) };
+        let tall = |count: i32| count * app.px(18) + app.px(16) + chart;
+        // Com muita coisa escolhida, numa tela de 640x480, só cabe em duas colunas.
+        let (w, h) = if tall(count) > work.height() - app.px(24) { (app.px(WIDE), tall((count + 1) / 2)) } else { (app.px(290), tall(count)) };
+        // Acima ou abaixo do ícone, conforme o lado da tela em que a barra está.
         let left = (at.x - w / 2).min(work.right - w).max(work.left);
         let top = if at.y > (work.top + work.bottom) / 2 { (at.y - h - app.px(12)).min(work.bottom - h) } else { (at.y + app.px(20)).max(work.top) };
         (app.popup, Rect::new(left, top, left + w, top + h))
@@ -265,19 +318,28 @@ fn paint(window: H) {
             let (back, text, dim, frame_color) = if dark { (0x1A1A1A, 0xF0F0F0, 0xA0A0A0, 0x606060) } else { (0xF6F6F6, 0x101010, 0x606060, 0x909090) };
             let frame = Frame::new(dc, all, back);
             let (margin, step) = (app.px(10), app.px(18));
+            let lines = lines(app);
+            let columns = if all.width() >= app.px(WIDE) { 2 } else { 1 };
+            let (half, width) = (lines.len().div_ceil(columns), all.width() / columns as i32);
             let mut y = app.px(8);
-            for line in lines(app) {
-                let value_left = all.right - margin - app.px(if line.bar.is_some() { 48 } else { 150 });
-                frame.text(app.font, Rect::new(margin, y, if line.bar.is_some() { app.px(150) } else { value_left }, y + step), &line.label, dim, 0);
-                frame.text(app.font, Rect::new(value_left, y, all.right - margin, y + step), &line.value, text, 2);
+            for (at, line) in lines.iter().enumerate() {
+                if at > 0 && at == half {
+                    y = app.px(8);
+                }
+                let from = if at < half { 0 } else { width };
+                let right = from + width - margin;
+                let value_left = right - app.px(if line.bar.is_some() { 48 } else { 150 });
+                frame.text(app.font, Rect::new(from + margin, y, if line.bar.is_some() { from + app.px(150) } else { value_left }, y + step), &line.label, dim, 0);
+                frame.text(app.font, Rect::new(value_left, y, right, y + step), &line.value, text, 2);
                 if let Some(part) = line.bar {
-                    let bar = Rect::new(app.px(154), y + step / 2 - app.px(4), value_left - app.px(4), y + step / 2 + app.px(4));
+                    let bar = Rect::new(from + app.px(154), y + step / 2 - app.px(4), value_left - app.px(4), y + step / 2 + app.px(4));
                     frame.fill(Rect { right: bar.left + bar.width() * part as i32 / 1000, ..bar }, dim);
                     frame.frame(bar, frame_color);
                 }
                 y += step;
             }
-            if app.config.on(LINES[9].0, true) {
+            let y = app.px(8) + half as i32 * step;
+            if shows(app, 9) {
                 let chart = Rect::new(margin, y + app.px(4), all.right - margin, all.bottom - app.px(8));
                 let color = ICONS[0].color(app, 0);
                 frame.series(chart, app.sys.cpu_history.iter(), 1000, color, Some(draw::blend(back, color, 90)));

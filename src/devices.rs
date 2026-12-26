@@ -7,8 +7,8 @@
 
 use std::collections::{HashMap, HashSet};
 
-use windows::Win32::Devices::DeviceAndDriverInstallation::{CM_Get_Device_ID_List_SizeW, CM_Get_Device_ID_ListW, CR_SUCCESS, SetupDiGetClassDescriptionW, SetupGetInfDriverStoreLocationW};
-use windows::Win32::Foundation::DEVPROPKEY;
+use windows::Win32::Devices::DeviceAndDriverInstallation::{CM_Get_Device_ID_List_SizeW, CM_Get_Device_ID_ListW, CR_SUCCESS, SP_INF_SIGNER_INFO_V2_W, SetupDiGetClassDescriptionW, SetupGetInfDriverStoreLocationW, SetupVerifyInfFileW};
+use windows::Win32::Foundation::{DEVPROPKEY, GetLastError};
 use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
 use windows::Win32::System::Services::SERVICE_DRIVER;
 use windows::core::{GUID, PCWSTR};
@@ -25,7 +25,8 @@ pub const CELL_KIND: usize = 3;
 pub const CELL_COMPANY: usize = 6;
 pub const CELL_STATE: usize = 8;
 pub const CELL_NOTES: usize = 27;
-const COLUMNS: usize = 30;
+pub const CELL_POWER: usize = 32;
+const COLUMNS: usize = 37;
 
 /// Uma linha da página, com os nomes no lugar dos números das colunas.
 #[derive(Default)]
@@ -60,6 +61,16 @@ struct Line {
     order: String,
     device: String,
     notes: Vec<String>,
+    /// A assinatura do pacote e quem assinou; a dos outros é `Table::sign` quem preenche.
+    signature: &'static str,
+    signer: String,
+    reported: String,
+    parent: String,
+    power: &'static str,
+    wake: &'static str,
+    provider: String,
+    safe: &'static str,
+    switched: String,
 }
 
 impl Line {
@@ -68,7 +79,8 @@ impl Line {
             self.name, self.start, self.short, self.kind, self.path, self.product, self.company, self.description, self.state, self.version, self.date, self.memory, self.address, self.package,
             self.altitude, self.depends, self.above, self.exit, self.faults, self.installed, self.changed, self.error_control, self.load_group, self.changers, self.size, self.order, self.device, self.notes.join("; "),
             // A assinatura e quem assinou: `sections::SIGNED`.
-            String::new(), String::new(),
+            self.signature.to_string(), self.signer,
+            self.reported, self.parent, self.power.to_string(), self.wake.to_string(), self.provider, self.safe.to_string(), self.switched,
         ];
         Row { key: self.key, cells: cells.to_vec(), icon: self.icon, group }
     }
@@ -253,10 +265,20 @@ const INSTALLED: DEVPROPKEY = key(TIMES, 100);
 const FIRST_SEEN: DEVPROPKEY = key(TIMES, 101);
 const LAST_ARRIVAL: DEVPROPKEY = key(TIMES, 102);
 const LAST_REMOVAL: DEVPROPKEY = key(TIMES, 103);
-const PROBLEM_STATUS: DEVPROPKEY = key(0x4340a6c5_93fa_4706_972c_7b648008a5a7, 12);
+const RELATIONS: u128 = 0x4340a6c5_93fa_4706_972c_7b648008a5a7;
+const PARENT: DEVPROPKEY = key(RELATIONS, 8);
+const PROBLEM_STATUS: DEVPROPKEY = key(RELATIONS, 12);
+/// O nome que o próprio aparelho disse ao ser ligado, e não o que o driver dá a todos iguais.
+const REPORTED: DEVPROPKEY = key(0x540b947e_8b40_45bc_a8a2_6a0b894cbda2, 4);
+const POWER_DATA: DEVPROPKEY = key(DEVICE, 32);
+
+/// Escrito nos detalhes de quem espera o computador reiniciar.
+pub const RESTART: &str = "falta reiniciar o computador para a mudança valer";
 
 /// Não está no computador agora: é o que o Windows guarda de quem já esteve.
 const ABSENT: &str = "Desconectado";
+/// DN_NEED_RESTART: uma mudança espera o computador reiniciar.
+const NEED_RESTART: u32 = 0x100;
 
 /// O que o número do problema quer dizer, os mesmos do Gerenciador de Dispositivos.
 fn problem_text(code: u32) -> &'static str {
@@ -379,10 +401,53 @@ struct Device {
     trouble: bool,
 }
 
+/// O estado de energia em que o dispositivo está e se ele é capaz de acordar o computador,
+/// de um `CM_POWER_DATA`: o tamanho, o estado (1 = D0 … 4 = D3) e o que ele sabe fazer.
+fn power_of(data: &[u8]) -> (&'static str, bool) {
+    // PDCAP_WAKE_FROM_D0 a D3 e _S0 a S3.
+    const WAKES: u32 = 0xF0 | 0xF0_0000;
+    let word = |at: usize| data.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    if data.len() < 12 || (word(0) as usize) < 12 {
+        return ("", false);
+    }
+    let state = match word(4) {
+        1 => "Ligado (D0)",
+        2 => "Economia leve (D1)",
+        3 => "Economia (D2)",
+        4 => "Desligado (D3)",
+        _ => "",
+    };
+    (state, word(8) & WAKES != 0)
+}
+
+/// Quem o Windows deixa (ou deixaria) acordar o computador, pelo identificador em minúsculas:
+/// a caixa "Permitir que este dispositivo acorde o computador" do Gerenciador de Dispositivos.
+fn wakers() -> HashMap<String, bool> {
+    crate::wmi::query("root\\wmi", "SELECT InstanceName, Enable FROM MSPower_DeviceWakeEnable", 0).map_or_else(|_| HashMap::new(), |found| wakers_from(&found))
+}
+
+fn wakers_from(found: &[Vec<(String, String)>]) -> HashMap<String, bool> {
+    found
+        .iter()
+        .filter_map(|object| {
+            // O WMI põe um número no fim do identificador: "USB\\VID_…\\5&1_0".
+            let id = crate::facts::field(object, "InstanceName").rsplit_once('_')?.0.to_lowercase();
+            Some((id, crate::facts::field(object, "Enable") == "Sim"))
+        })
+        .collect()
+}
+
+/// Quem fez o dispositivo. Nos de driver genérico o fabricante é só um rótulo entre
+/// parênteses ("(Dispositivos de sistema padrão)"): aí vale quem fez o driver.
+fn maker(manufacturer: String, provider: &str) -> String {
+    let named = !manufacturer.is_empty() && !manufacturer.starts_with('(');
+    if named || provider.is_empty() { manufacturer } else { provider.to_string() }
+}
+
 /// O que se sabe de um driver pelo nome curto dele.
 type Drivers<'a> = HashMap<String, (&'a Entry, &'a File)>;
 
-fn device(id: &str, drivers: &Drivers) -> Option<Device> {
+fn device(id: &str, drivers: &Drivers, wakers: &HashMap<String, bool>) -> Option<Device> {
     let node = Node::remembered(id).or_else(|| Node::by_id(id))?;
     let status = node.status();
     let (state, trouble) = state_of(status);
@@ -392,6 +457,9 @@ fn device(id: &str, drivers: &Drivers) -> Option<Device> {
     let package = node.text(&DRIVER_INF);
     let date = node.property(&DRIVER_DATE);
     let mut notes = Vec::new();
+    if present && status.is_some_and(|(flags, _)| flags & NEED_RESTART != 0) {
+        notes.push(RESTART.to_string());
+    }
     if trouble {
         // O número que o núcleo devolveu, quando o Windows (8 em diante) o guarda.
         if let Some(code) = node.number(&PROBLEM_STATUS).filter(|code| *code != 0) {
@@ -419,16 +487,32 @@ fn device(id: &str, drivers: &Drivers) -> Option<Device> {
     if let Some(hardware) = list(&HARDWARE_IDS).into_iter().next().filter(|hardware| !id.to_lowercase().starts_with(&hardware.to_lowercase())) {
         notes.push(hardware);
     }
+    // De quem já não está aqui, a energia é a de quando saiu.
+    let (power, wakes) = if present { power_of(&node.property(&POWER_DATA)) } else { ("", false) };
+    let wake = match wakers.get(&id.to_lowercase()).filter(|_| present) {
+        Some(true) => "Autorizado",
+        Some(false) => "Não autorizado",
+        None if wakes => "Capaz",
+        None => "",
+    };
+    let provider = node.text(&PROVIDER);
+    let name = Some(node.name()).filter(|name| !name.is_empty()).unwrap_or_else(|| id.to_string());
     let line = Line {
         key: format!("device\\{id}"),
+        // Igual ao nome de sempre, não diz nada a mais.
+        reported: Some(node.text(&REPORTED)).filter(|said| *said != name).unwrap_or_default(),
+        parent: Some(node.text(&PARENT)).filter(|id| !id.is_empty()).and_then(|id| Node::remembered(&id)).map_or(String::new(), Node::name),
+        power,
+        wake,
         icon: owner.map_or(String::new(), |(e, _)| e.file.clone()),
-        name: Some(node.name()).filter(|name| !name.is_empty()).unwrap_or_else(|| id.to_string()),
+        name,
         start: owner.map_or(String::new(), |(e, _)| e.start.to_string()),
         short: service,
         kind: class_name(&guid(&node.property(&CLASS_ID)), &node.text(&CLASS)),
         path: owner.map_or(String::new(), |(e, _)| e.file.clone()),
         product: owner.map_or(String::new(), |(_, file)| file.info.product.clone()),
-        company: Some(node.text(&PROVIDER)).filter(|name| !name.is_empty()).unwrap_or_else(|| node.text(&MANUFACTURER)),
+        company: maker(node.text(&MANUFACTURER), &provider),
+        provider,
         description: node.text(&DRIVER_NAME),
         state,
         version: node.text(&DRIVER_VERSION),
@@ -562,6 +646,32 @@ pub fn folder_size(folder: &std::path::Path) -> u64 {
         .sum()
 }
 
+/// Quem assinou um pacote, conferido pelo Windows no catálogo que o acompanha.
+fn package_signature(inf: &str) -> (&'static str, String) {
+    let mut info = SP_INF_SIGNER_INFO_V2_W { cbSize: size_of::<SP_INF_SIGNER_INFO_V2_W>() as u32, ..Default::default() };
+    let path = wide(inf);
+    // SAFETY: o caminho termina em zero e a estrutura vai com o tamanho dela.
+    let code = unsafe { if SetupVerifyInfFileW(PCWSTR(path.as_ptr()), None, &mut info).as_bool() { 0 } else { GetLastError().0 } };
+    // Copiado antes: em 32 bits a estrutura não é alinhada.
+    let signer = info.DigitalSigner;
+    let verdict = signature_text(code);
+    (verdict, if matches!(verdict, "" | "Sem assinatura") { String::new() } else { text(&signer) })
+}
+
+/// O que se conclui da resposta do Windows, com as palavras da coluna "Assinatura".
+fn signature_text(code: u32) -> &'static str {
+    use windows::Win32::Foundation as f;
+    const NO_SIGNATURE: u32 = 0x800B_0100;
+    match f::WIN32_ERROR(code) {
+        f::WIN32_ERROR(0) | f::ERROR_AUTHENTICODE_TRUSTED_PUBLISHER => "Válida",
+        // Assinado por quem o fez, sem que ninguém neste computador tenha dito que confia nele.
+        f::ERROR_AUTHENTICODE_TRUST_NOT_ESTABLISHED | f::ERROR_AUTHENTICODE_PUBLISHER_NOT_TRUSTED => "Não confirmada",
+        f::ERROR_AUTHENTICODE_DISALLOWED => "Inválida",
+        f::ERROR_NO_CATALOG_FOR_OEM_INF | f::ERROR_NO_AUTHENTICODE_CATALOG | f::WIN32_ERROR(NO_SIGNATURE) => "Sem assinatura",
+        _ => "",
+    }
+}
+
 fn packages() -> Vec<Line> {
     let folder = format!("{}\\INF", windows_directory());
     let Ok(entries) = std::fs::read_dir(&folder) else { return Vec::new() };
@@ -577,8 +687,12 @@ fn packages() -> Vec<Line> {
         let mut buffer = [0u16; 520];
         let stored = if unsafe { SetupGetInfDriverStoreLocationW(PCWSTR(wide(&path).as_ptr()), None, PCWSTR::null(), &mut buffer, None) }.is_ok() { text(&buffer) } else { String::new() };
         let size = std::path::Path::new(&*crate::compat::native(&stored)).parent().filter(|_| !stored.is_empty()).map_or(0, folder_size);
+        let (signature, signer) = package_signature(&path);
         out.push(Line {
             key: format!("package\\{name}"),
+            signature,
+            signer,
+            provider: inf.provider.clone(),
             name: stored.rsplit('\\').next().filter(|name| !name.is_empty()).unwrap_or(&name).to_string(),
             short: name.clone(),
             kind: class_name(&parse_guid(&inf.class_id).unwrap_or_default(), &inf.class),
@@ -628,15 +742,16 @@ fn judge_packages(packages: &mut [Line], devices: &[Device]) {
 
 pub fn drivers(_: Vec<u32>) -> Data {
     // As leituras demoradas correm ao mesmo tempo.
-    let (diary, stored, modules) = (std::thread::spawn(Diary::read), std::thread::spawn(packages), std::thread::spawn(loaded));
+    let (diary, stored, modules, wakers) = (std::thread::spawn(Diary::read), std::thread::spawn(packages), std::thread::spawn(loaded), std::thread::spawn(wakers));
     let listed = services::list(SERVICE_DRIVER, true);
     let entries = listed.as_deref().unwrap_or(&[]);
     let paths: Vec<&str> = entries.iter().map(|e| e.file.as_str()).collect();
     let files = services::files(&paths);
     let known: Drivers = entries.iter().zip(&files).map(|(e, file)| (e.name.to_lowercase(), (e, file))).collect();
     let ids = device_ids();
+    let wakers = wakers.join().unwrap_or_default();
     let devices: Vec<Device> = std::thread::scope(|scope| {
-        let parts: Vec<_> = ids.chunks(ids.len().div_ceil(4).max(1)).map(|part| scope.spawn(|| part.iter().filter_map(|id| device(id, &known)).collect::<Vec<_>>())).collect();
+        let parts: Vec<_> = ids.chunks(ids.len().div_ceil(4).max(1)).map(|part| scope.spawn(|| part.iter().filter_map(|id| device(id, &known, &wakers)).collect::<Vec<_>>())).collect();
         parts.into_iter().flat_map(|part| part.join().unwrap_or_default()).collect()
     });
     let (diary, mut stored, modules) = (diary.join().unwrap_or_default(), stored.join().unwrap_or_default(), modules.join().unwrap_or_default());
@@ -657,7 +772,7 @@ pub fn drivers(_: Vec<u32>) -> Data {
     for row in summary_lines(&modules, &devices, &stored) {
         rows.push(row.row(summary));
     }
-    let above = services::dependents(entries);
+    let (above, safe) = (services::Dependents::read(), services::SafeMode::read());
     let by_file: HashMap<String, &Loaded> = modules.iter().map(|module| (file_name(&module.path), module)).collect();
     let mut seen: HashSet<String> = HashSet::new();
     for (e, file) in entries.iter().zip(&files) {
@@ -669,7 +784,9 @@ pub fn drivers(_: Vec<u32>) -> Data {
         line.key = e.name.clone();
         line.kind = e.kind.to_string();
         line.depends = e.depends.join(", ");
-        line.above = above.get(&e.name.to_lowercase()).map_or(String::new(), |names| names.join(", "));
+        line.above = above.of(&e.name);
+        line.safe = safe.of(e, true);
+        line.switched = diary.switched(e);
         line.exit = e.exit.clone();
         line.faults = diary.faults(e);
         line.installed = diary.installed(e);
@@ -889,6 +1006,25 @@ mod tests {
         assert_eq!((state_of(None), state_of(Some((0x400, 45)))), ((ABSENT.into(), false), (ABSENT.into(), false)));
         // Todos os números que o Windows define têm explicação.
         assert!((1..=57).filter(|code| *code != 45).all(|code| !problem_text(code).is_empty()));
+    }
+
+    #[test]
+    fn energia_de_um_dispositivo() {
+        let data = |state: u32, abilities: u32| [56u32, state, abilities, 0, 0, 0].iter().flat_map(|word| word.to_le_bytes()).collect::<Vec<u8>>();
+        assert_eq!([power_of(&data(1, 0x1)), power_of(&data(4, 0x89)), power_of(&data(0, 0x80_0000))], [("Ligado (D0)", false), ("Desligado (D3)", true), ("", true)]);
+        assert_eq!((power_of(&data(1, 1)[..8]), power_of(&[]), power_of(&[0; 24])), (("", false), ("", false), ("", false)));
+        let object = |name: &str, on: &str| vec![("Enable".to_string(), on.to_string()), ("InstanceName".to_string(), name.to_string())];
+        let found = wakers_from(&[object("USB\\VID_046D&PID_C52B\\5&1_0", "Sim"), object("PCI\\VEN_8086\\3&2_0", "Não"), object("", "Sim")]);
+        assert_eq!((found.get("usb\\vid_046d&pid_c52b\\5&1"), found.get("pci\\ven_8086\\3&2"), found.len()), (Some(&true), Some(&false), 2));
+    }
+
+    #[test]
+    fn quem_fez_o_dispositivo() {
+        // O driver é da Microsoft, mas o pendrive não.
+        assert_eq!(maker("SanDisk".into(), "Microsoft"), "SanDisk");
+        assert_eq!(maker("(Dispositivos de sistema padrão)".into(), "Microsoft"), "Microsoft");
+        assert_eq!((maker(String::new(), "Intel"), maker("(padrão)".into(), "")), ("Intel".to_string(), "(padrão)".to_string()));
+        assert_eq!([0, 0xE000_0241, 0xE000_0242, 0xE000_022F, 0x800B_0100, 5].map(signature_text), ["Válida", "Válida", "Não confirmada", "Sem assinatura", "Sem assinatura", ""]);
     }
 
     #[test]

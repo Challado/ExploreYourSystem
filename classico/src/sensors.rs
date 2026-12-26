@@ -73,6 +73,13 @@ pub struct Reading {
     pub disk_heat: bool,
 }
 
+impl Reading {
+    /// Numa linha só, com o aparelho quando ele não é o próprio ramo.
+    pub fn short(&self) -> String {
+        if self.group == self.root { self.label.clone() } else { format!("{} · {}", self.label, self.device) }
+    }
+}
+
 struct Seen {
     key: String,
     low: i64,
@@ -439,7 +446,8 @@ impl Sensors {
         let now = unsafe { GetTickCount() };
         // Discos só se alguém vai usar a leitura.
         let failure = config.on("alert.failure", true);
-        let wanted = watched || failure || limits::disk_choice(config) > 0 || ["limit.", "chart."].iter().any(|start| !config.names(start).is_empty());
+        let chosen = ["limit.", "chart."].iter().any(|start| !config.names(start).is_empty()) || config.get(crate::tray::SENSORS).is_some_and(|list| !list.is_empty());
+        let wanted = watched || failure || chosen || limits::disk_choice(config) > 0;
         if wanted && self.read_at.is_none_or(|at| now.wrapping_sub(at) >= if watched { EVERY_MS } else { GUARD_MS }) {
             self.disks = read_disks();
             self.spaces = drives().into_iter().filter(|drive| drive.kind == "Disco local").filter_map(|drive| drive.space.map(|(free, total)| (drive.letter, free, total))).collect();

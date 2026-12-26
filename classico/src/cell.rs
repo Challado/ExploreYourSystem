@@ -3,7 +3,8 @@
 //! de mandar mensagem a um controle. Se a regra falhar, `try_with` não encontra
 //! o estado livre e a mensagem segue sem ele, em vez de derrubar o programa.
 
-use core::cell::RefCell;
+use core::cell::{RefCell, UnsafeCell};
+use core::sync::atomic::{AtomicU32, Ordering};
 
 /// Os testes, ao contrário do programa, usam várias threads: cada uma espera a vez.
 #[cfg(test)]
@@ -35,5 +36,25 @@ impl<T> Global<T> {
         #[cfg(test)]
         let _turn = self.1.lock().unwrap_or_else(|e| e.into_inner());
         *self.0.borrow_mut() = value;
+    }
+}
+
+/// Um valor de duas linhas de execução: quem chega depois espera a vez. O trabalho tem de ser
+/// curto e nunca pedir o mesmo valor de novo.
+pub struct Shared<T>(AtomicU32, UnsafeCell<T>);
+
+unsafe impl<T> Sync for Shared<T> {}
+
+impl<T> Shared<T> {
+    pub const fn new(value: T) -> Self {
+        Self(AtomicU32::new(0), UnsafeCell::new(value))
+    }
+    pub fn with<R>(&self, work: impl FnOnce(&mut T) -> R) -> R {
+        while self.0.swap(1, Ordering::Acquire) != 0 {
+            unsafe { crate::win::Sleep(1) };
+        }
+        let result = work(unsafe { &mut *self.1.get() });
+        self.0.store(0, Ordering::Release);
+        result
     }
 }

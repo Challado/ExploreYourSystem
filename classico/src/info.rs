@@ -2,6 +2,9 @@
 //! impressoras, o registro de eventos, o WMI) está em `info/late.rs` e chega depois.
 
 mod late;
+mod rules;
+
+pub use late::stop;
 
 use alloc::format;
 use alloc::string::{String, ToString};
@@ -115,6 +118,8 @@ fn quick(facts: &mut Facts) {
         let space = drive.space.map_or(String::new(), |(free, total)| fill("{0} livres de {1}", &[&size(free), &size(total)]));
         facts.item(&format!("{}:", drive.letter), joined(vec![name, drive.system]), space, "");
     }
+
+    rules::recycle_bin(facts);
 
     regional(facts);
     folders(facts);
@@ -271,6 +276,8 @@ fn regional(facts: &mut Facts) {
     let clock = format!("UTC{}{:02}:{:02}", if shift > 0 { "-" } else { "+" }, shift.unsigned_abs() / 60, shift.unsigned_abs() % 60);
     facts.more("Fuso horário", clock, joined(vec![name, if summer { tr("horário de verão") } else { String::new() }]));
 
+    rules::time_server(facts);
+    rules::languages(facts);
     let mut layouts = [0usize; 32];
     let count = unsafe { GetKeyboardLayoutList(32, layouts.as_mut_ptr()) }.clamp(0, 32) as usize;
     let root = format!("{CONTROL}\\Keyboard Layouts");

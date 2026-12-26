@@ -7,10 +7,14 @@
 //!
 //! ```text
 //! EXPLOREYOURSYSTEM-SNAPSHOT \t 1 \t <F|R|B> \t <unix> \t <arquivos> \t <chaves> \t <valores> \t <nome>
+//! R \t <D|K|S> \t <raiz> \t <0|1 = com as subpastas> [\t <excluída>]…    (o que esta imagem cobre)
 //! D \t <caminho completo da pasta>
-//! F \t <nome> \t <tamanho> \t <última gravação (FILETIME)>      (arquivo da última pasta "D")
+//! F \t <nome> \t <tamanho> \t <última gravação (FILETIME)> \t <atributos> \t <criação> \t <versão>
+//!                                                                (arquivo da última pasta "D")
 //! K \t <caminho completo da chave>
 //! V \t <nome> \t <tipo> \t <tamanho> \t <hash FNV-1a dos dados> [\t <dados em texto>]  (valor da última chave "K")
+//! S \t <assunto>                                                 (o que está em funcionamento)
+//! I \t <nome> \t <como está>                                     (item do último "S")
 //! E \t <total de registros>                                       (fim; sem ela o arquivo está truncado)
 //! ```
 //!
@@ -18,7 +22,10 @@
 //! final, então `list` só precisa ler a primeira linha.
 //!
 //! Os dados só vão com os valores pequenos, e nunca com os que têm nome de senha. O campo é
-//! opcional: as imagens de antes dele continuam abrindo, e quem não o conhece o ignora.
+//! opcional: as imagens de antes dele continuam abrindo, e quem não o conhece o ignora. O mesmo
+//! vale para as linhas "R", "S" e "I" e para os três últimos campos de "F": uma imagem sem "R" é
+//! das que ainda não olhavam as raízes de `added_folders` e `added_keys`. Na comparação só entra
+//! o que as duas imagens cobrem; o resto apareceria como adicionado sem ter sido.
 //!
 //! Ordem: a varredura já percorre tudo ordenado (em cada pasta/chave: primeiro
 //! os arquivos/valores, depois as subpastas/subchaves, por nome), de modo que
@@ -26,7 +33,10 @@
 //!
 //! A criação usa várias threads (ver "Gravação"); o arquivo gerado é idêntico
 //! ao da varredura sequencial. Do resto do programa, só o que diz de quem é o
-//! registro e por onde se lê o `System32` (`person` e `compat`).
+//! registro, por onde se lê o `System32` e a versão de um arquivo (`person`,
+//! `compat` e `process`); o que está em funcionamento vem de `state`.
+
+mod state;
 
 use std::cmp::Ordering;
 use std::collections::{BinaryHeap, VecDeque};
@@ -78,6 +88,8 @@ pub struct Info {
     pub files: u64,
     pub keys: u64,
     pub values: u64,
+    /// O tamanho do próprio arquivo da imagem, em bytes.
+    pub size: u64,
 }
 
 #[derive(Default)]
@@ -108,6 +120,12 @@ pub enum Item {
     Folder,
     Key,
     Value,
+    /// Uma porta à escuta.
+    Port,
+    Account,
+    Group,
+    /// Um serviço em execução.
+    Service,
 }
 
 #[derive(Clone, Debug)]
@@ -148,6 +166,11 @@ pub fn create_with(
     create_impl(dir, name, scope, &folders, &keys, progress)
 }
 
+/// O que uma imagem guarda; `None` = não é uma imagem.
+pub fn scope_of(path: &Path) -> Option<Scope> {
+    read_header(path).map(|header| header.scope)
+}
+
 /// Imagens encontradas em `dir`, da mais nova para a mais antiga (lê só o
 /// cabeçalho de cada arquivo).
 pub fn list(dir: &Path) -> Vec<Info> {
@@ -161,8 +184,8 @@ pub fn list(dir: &Path) -> Vec<Info> {
             continue;
         }
         if let Some(h) = read_header(&path) {
-            let written = entry.metadata().map(|m| m.last_write_time()).unwrap_or(0);
-            found.push((h.unix, written, h.into_info(path)));
+            let (written, size) = entry.metadata().map(|m| (m.last_write_time(), m.file_size())).unwrap_or_default();
+            found.push((h.unix, written, h.into_info(path, size)));
         }
     }
     found.sort_by(|a, b| (b.0, b.1).cmp(&(a.0, a.1)).then_with(|| cmp_name(&a.2.name, &b.2.name)));
@@ -178,11 +201,12 @@ pub fn compare(old: &Path, new: &Path, limit: usize) -> Result<Vec<Difference>, 
     let mut b = Reader::open(new)?;
     let files = has_files(a.scope) && has_files(b.scope);
     let reg = has_registry(a.scope) && has_registry(b.scope);
-    if !files && !reg {
+    let live = a.live() && b.live();
+    if !files && !reg && !live {
         return Err("As imagens não têm conteúdo em comum (uma é de arquivos e a outra do registro)".into());
     }
-    a.want = [files, reg];
-    b.want = [files, reg];
+    a.want = [files, reg, live];
+    b.want = [files, reg, live];
 
     let mut out = Vec::new();
     let mut has_a = a.next()?;
@@ -195,11 +219,15 @@ pub fn compare(old: &Path, new: &Path, limit: usize) -> Result<Vec<Difference>, 
         };
         match ord {
             Ordering::Less => {
-                out.push(a.difference(Change::Removed, a.describe()));
+                if b.covers(a.domain, &a.cont, a.leaf) {
+                    out.push(a.difference(Change::Removed, a.describe()));
+                }
                 has_a = a.next()?;
             }
             Ordering::Greater => {
-                out.push(b.difference(Change::Added, b.describe()));
+                if a.covers(b.domain, &b.cont, b.leaf) {
+                    out.push(b.difference(Change::Added, b.describe()));
+                }
                 has_b = b.next()?;
             }
             Ordering::Equal => {
@@ -268,7 +296,29 @@ fn default_folders() -> Vec<FolderRoot> {
         // (DLL/EXE/SYS que instaladores e malware soltam ali) e "drivers" vai inteira.
         add(format!("{w}\\System32"), false);
     }
+    v.extend(added_folders());
     v
+}
+
+/// As pastas que as primeiras imagens não olhavam.
+fn added_folders() -> Vec<FolderRoot> {
+    let mut v = Vec::new();
+    if let Some(w) = windows_folder() {
+        // As tarefas agendadas são um arquivo cada uma. Do resto, só o primeiro nível, pelo
+        // mesmo motivo do System32.
+        v.push(FolderRoot { path: format!("{w}\\System32\\Tasks"), recursive: true });
+        v.push(FolderRoot { path: format!("{w}\\SysWOW64"), recursive: false });
+        v.push(FolderRoot { path: w, recursive: false });
+    }
+    // Onde se instalam os programas de uma conta só.
+    if let Some(p) = crate::person::folder("Local AppData") {
+        v.push(FolderRoot { path: format!("{}\\Programs", p.to_string_lossy()), recursive: true });
+    }
+    v
+}
+
+fn windows_folder() -> Option<String> {
+    ["WINDIR", "SystemRoot"].iter().find_map(|name| std::env::var(name).ok().filter(|value| !value.trim().is_empty()))
 }
 
 fn default_keys() -> Vec<KeyRoot> {
@@ -277,14 +327,32 @@ fn default_keys() -> Vec<KeyRoot> {
         subkey: subkey.into(),
         exclude: exclude.iter().map(|s| s.to_string()).collect(),
     };
-    vec![
+    let mut v = vec![
         // "Classes" fica de fora por ser enorme (e WOW6432Node\Classes é só um
         // link para Classes\WOW6432Node). WOW6432Node entra pela visão de 64 bits.
         root("HKLM", "SOFTWARE", &["HKLM\\SOFTWARE\\Classes", "HKLM\\SOFTWARE\\WOW6432Node\\Classes"]),
         root("HKLM", "SYSTEM\\CurrentControlSet\\Services", &[]),
         root("HKLM", "SYSTEM\\CurrentControlSet\\Control\\Session Manager", &[]),
         root("HKCU", "Software", &["HKCU\\Software\\Classes"]),
-    ]
+    ];
+    v.extend(added_keys());
+    v
+}
+
+/// As chaves que as primeiras imagens não olhavam: segurança, impressão, modo de segurança,
+/// acesso remoto, variáveis e, de "Classes", só por onde um programa entra nos outros (os
+/// verbos e as extensões do Explorador, os protocolos e os componentes COM).
+fn added_keys() -> Vec<KeyRoot> {
+    const TYPES: [&str; 9] = ["*", "AllFilesystemObjects", "Directory", "Directory\\Background", "DesktopBackground", "Drive", "Folder", "exefile", "lnkfile"];
+    const OTHERS: [&str; 6] = ["CLSID", "WOW6432Node\\CLSID", "Protocols\\Filter", "Protocols\\Handler", "batfile\\shell", "cmdfile\\shell"];
+    let root = |hive: &str, subkey: String| KeyRoot { hive: hive.into(), subkey, exclude: Vec::new() };
+    let mut v: Vec<KeyRoot> = ["Lsa", "Print", "SafeBoot", "Terminal Server"].iter().map(|name| root("HKLM", format!("SYSTEM\\CurrentControlSet\\Control\\{name}"))).collect();
+    v.push(root("HKCU", "Environment".to_string()));
+    for (hive, classes) in [("HKLM", "SOFTWARE\\Classes"), ("HKCU", "Software\\Classes")] {
+        v.extend(TYPES.iter().flat_map(|kind| ["shell", "shellex"].map(|part| root(hive, format!("{classes}\\{kind}\\{part}")))));
+        v.extend(OTHERS.iter().map(|name| root(hive, format!("{classes}\\{name}"))));
+    }
+    v
 }
 
 // ───────────────────────────── Ordenação ─────────────────────────────
@@ -487,8 +555,8 @@ impl Slot {
     }
 }
 
-/// Arquivo lido: nome, tamanho e última gravação (FILETIME).
-type FileRec = (String, u64, u64);
+/// Arquivo lido: nome, tamanho, última gravação (FILETIME), atributos e criação (FILETIME).
+type FileRec = (String, u64, u64, u32, u64);
 /// Subpasta a visitar: nome gravado, caminho real e se é junção/link.
 type DirSub = (String, PathBuf, bool);
 /// Subchave a visitar: nome gravado e, só quando ele não serve para abrir a
@@ -719,10 +787,10 @@ impl<'a, 's> Worker<'a, 's> {
         Ok(())
     }
 
-    fn file(&mut self, name: &str, size: u64, mtime: u64) -> Result<(), Stop> {
+    fn file(&mut self, (name, size, mtime, attributes, created): &FileRec, version: &str) -> Result<(), Stop> {
         self.tick()?;
         self.files += 1;
-        let _ = writeln!(self.cur, "F\t{name}\t{size}\t{mtime}"); // em memória: não falha
+        let _ = writeln!(self.cur, "F\t{name}\t{size}\t{mtime}\t{attributes:x}\t{created}\t{}", clean(version)); // em memória: não falha
         Ok(())
     }
 
@@ -856,7 +924,8 @@ fn create_impl(
                 let _ = fs::remove_file(&tmp);
                 return Err(format!("Não foi possível gravar a imagem: {e}"));
             }
-            Ok(Info { path, name: shown.to_string(), created: format_local(unix), scope, files, keys, values })
+            let size = fs::metadata(&path).map_or(0, |data| data.file_size());
+            Ok(Info { size, path, name: shown.to_string(), created: format_local(unix), scope, files, keys, values })
         }
         Err(stop) => {
             let _ = fs::remove_file(&tmp);
@@ -892,6 +961,18 @@ fn write_snapshot(
     let mut w = BufWriter::with_capacity(1 << 20, file);
     // Cabeçalho provisório, com as contagens zeradas (mesmo tamanho do final).
     w.write_all(header_line(scope, unix, 0, 0, 0, name).as_bytes())?;
+
+    // Primeiro o que está em funcionamento agora: a varredura pode levar minutos.
+    let live = state::read();
+    for f in folders.iter().filter(|_| has_files(scope)) {
+        writeln!(w, "R\tD\t{}\t{}", clean(f.path.trim_end_matches('\\')), f.recursive as u8)?;
+    }
+    for k in keys.iter().filter(|_| has_registry(scope)) {
+        writeln!(w, "R\tK\t{}\\{}\t1{}", k.hive, clean(k.subkey.trim_matches('\\')), k.exclude.iter().map(|path| format!("\t{path}")).collect::<String>())?;
+    }
+    for (subject, _) in &live {
+        writeln!(w, "R\tS\t{subject}\t1")?;
+    }
 
     let mut dir_tree = Node::new("");
     if has_files(scope) {
@@ -940,6 +1021,12 @@ fn write_snapshot(
         write_parallel(&sh, roots, &mut w)?;
     }
 
+    for (subject, items) in &live {
+        writeln!(w, "S\t{subject}")?;
+        for (name, how) in items {
+            writeln!(w, "I\t{}\t{}", escape(name), escape(how))?;
+        }
+    }
     writeln!(w, "E\t{}", sh.total.load(Atomico::Relaxed))?;
     let counts =
         (sh.files.load(Atomico::Relaxed), sh.keys.load(Atomico::Relaxed), sh.values.load(Atomico::Relaxed));
@@ -1077,7 +1164,7 @@ fn list_dir(os: &Path) -> Option<(Vec<FileRec>, Vec<DirSub>)> {
         if attr & FILE_ATTRIBUTE_DIRECTORY != 0 {
             dirs.push((name, os.join(&os_name), attr & FILE_ATTRIBUTE_REPARSE_POINT != 0));
         } else {
-            files.push((name, md.file_size(), md.last_write_time()));
+            files.push((name, md.file_size(), md.last_write_time(), attr, md.creation_time()));
         }
     }
     files.sort_unstable_by(|a, b| cmp_name(&a.0, &b.0));
@@ -1085,6 +1172,19 @@ fn list_dir(os: &Path) -> Option<(Vec<FileRec>, Vec<DirSub>)> {
     dirs.sort_unstable_by(|a, b| cmp_name(&a.0, &b.0));
     dirs.dedup_by(|a, b| a.0 == b.0);
     Some((files, dirs))
+}
+
+/// Nas pastas do Windows guarda-se a versão de cada programa: são poucos milhares, e é onde um
+/// trocado por outro mais importa. Nas dos programas, abrir cada um levaria minutos num HD.
+fn keeps_versions(path: &str) -> bool {
+    windows_folder().is_some_and(|w| path.get(..w.len()).is_some_and(|start| start.eq_ignore_ascii_case(&w)))
+}
+
+fn versions(os: &Path, files: &[FileRec]) -> Vec<String> {
+    let has = |name: &str| name.rsplit_once('.').is_some_and(|(_, end)| ["exe", "dll", "sys", "ocx", "cpl", "scr", "drv"].iter().any(|one| end.eq_ignore_ascii_case(one)));
+    // Vazio para os que não têm: a leitura deles volta na hora.
+    let paths: Vec<String> = files.iter().map(|file| if has(&file.0) { os.join(&file.0).to_string_lossy().into_owned() } else { String::new() }).collect();
+    crate::process::file_infos(&paths.iter().map(String::as_str).collect::<Vec<_>>()).into_iter().map(|info| info.version).collect()
 }
 
 /// Grava a pasta: ela mesma (se `emit_self`), os arquivos em ordem e depois as
@@ -1102,8 +1202,9 @@ fn walk_dir<'a>(
         w.dir(path)?;
     }
     let Some((files, dirs)) = list_dir(os) else { return Ok(()) };
-    for (name, size, mtime) in &files {
-        w.file(name, *size, *mtime)?;
+    let versions = if keeps_versions(path) { versions(os, &files) } else { Vec::new() };
+    for (index, file) in files.iter().enumerate() {
+        w.file(file, versions.get(index).map_or("", |version| version.as_str()))?;
     }
     drop(files);
     process_dirs(w, path, dirs, recursive, node, depth)
@@ -1229,7 +1330,7 @@ const KEPT_DATA: usize = 64;
 /// Senhas e chaves de acesso nunca vão para um arquivo: o nome já as denuncia.
 fn secret(name: &str) -> bool {
     let name = name.to_lowercase();
-    ["pass", "pwd", "senha", "secret", "token", "credential", "apikey", "privatekey", "cookie", "auth", "serial", "productkey", "license"].iter().any(|word| name.contains(word))
+    ["pass", "pwd", "senha", "secret", "token", "credential", "apikey", "api_key", "access_key", "accesskey", "privatekey", "cookie", "auth", "serial", "productkey", "license"].iter().any(|word| name.contains(word))
 }
 
 /// Os dados de um valor em texto; `None` = grandes demais ou secretos.
@@ -1617,7 +1718,7 @@ struct Header {
 }
 
 impl Header {
-    fn into_info(self, path: PathBuf) -> Info {
+    fn into_info(self, path: PathBuf, size: u64) -> Info {
         let name = if self.name.is_empty() {
             path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
         } else {
@@ -1631,6 +1732,7 @@ impl Header {
             files: self.files,
             keys: self.keys,
             values: self.values,
+            size,
         }
     }
 }
@@ -1669,12 +1771,14 @@ struct Reader {
     r: BufReader<File>,
     shown: String,
     scope: Scope,
-    /// O que interessa à comparação: [arquivos, registro].
-    want: [bool; 2],
+    /// O que interessa à comparação: [arquivos, registro, em funcionamento].
+    want: [bool; 3],
+    /// O que a imagem cobre; vazio = é das primeiras, que não o diziam.
+    roots: Vec<Root>,
     line: String,
     ended: bool,
     skipping: bool,
-    /// Registro atual: 0 = pastas/arquivos, 1 = registro.
+    /// Registro atual: 0 = pastas/arquivos, 1 = registro, 2 = em funcionamento.
     domain: u8,
     kind: u8,
     /// Pasta ou chave atual (a dona dos "F"/"V" seguintes).
@@ -1684,8 +1788,57 @@ struct Reader {
     name: String,
     spare: String,
     nums: [u64; 3],
-    /// Os dados do valor, quando a imagem os guarda.
+    /// Os dados do valor, a versão do arquivo ou o estado do item, quando a imagem os guarda.
     data: Option<String>,
+    /// Do arquivo: atributos e criação, quando a imagem os guarda.
+    marks: Option<(u32, u64)>,
+}
+
+/// Uma raiz que a imagem percorreu.
+struct Root {
+    domain: u8,
+    path: String,
+    recursive: bool,
+    exclude: Vec<String>,
+}
+
+/// "R \t K \t HKLM\SOFTWARE \t 1 \t HKLM\SOFTWARE\Classes".
+fn parse_root(line: &str) -> Option<Root> {
+    let mut fields = line.trim_end_matches('\n').split('\t').skip(1);
+    let domain = match fields.next()? {
+        "D" => 0,
+        "K" => 1,
+        "S" => 2,
+        _ => return None,
+    };
+    Some(Root { domain, path: fields.next()?.to_string(), recursive: fields.next()? == "1", exclude: fields.map(str::to_string).collect() })
+}
+
+/// `path` é `root` ou está abaixo dela? Devolve o que sobra ("" = é ela mesma).
+fn below<'a>(root: &str, path: &'a str) -> Option<&'a str> {
+    let rest = path.get(root.len()..)?;
+    (path.get(..root.len())?.eq_ignore_ascii_case(root) && (rest.is_empty() || rest.starts_with('\\'))).then(|| rest.trim_start_matches('\\'))
+}
+
+/// Um item (`leaf`, se é arquivo ou valor de `path`) está no que estas raízes percorrem?
+fn covered(roots: &[Root], domain: u8, path: &str, leaf: bool) -> bool {
+    roots.iter().filter(|root| root.domain == domain).any(|root| match below(&root.path, path) {
+        Some("") => true,
+        // Do primeiro nível só se anotam os nomes das subpastas.
+        Some(rest) if !root.recursive => !leaf && !rest.contains('\\'),
+        Some(_) => !root.exclude.iter().any(|out| below(out, path).is_some()),
+        None => false,
+    })
+}
+
+/// As raízes que as primeiras imagens não tinham.
+fn added_roots() -> &'static [Root] {
+    static ROOTS: std::sync::OnceLock<Vec<Root>> = std::sync::OnceLock::new();
+    ROOTS.get_or_init(|| {
+        let folders = added_folders().into_iter().map(|root| Root { domain: 0, path: root.path, recursive: root.recursive, exclude: Vec::new() });
+        let keys = added_keys().into_iter().map(|root| Root { domain: 1, path: format!("{}\\{}", root.hive, root.subkey), recursive: true, exclude: Vec::new() });
+        folders.chain(keys).collect()
+    })
 }
 
 impl Reader {
@@ -1701,11 +1854,19 @@ impl Reader {
         let Some(header) = header else {
             return Err(format!("O arquivo {shown} não é uma imagem do sistema válida"));
         };
+        // As raízes vêm logo depois do cabeçalho.
+        let mut roots = Vec::new();
+        while r.fill_buf().is_ok_and(|next| next.first() == Some(&b'R')) {
+            line.clear();
+            r.read_line(&mut line).map_err(|e| format!("Não foi possível abrir a imagem {shown}: {e}"))?;
+            roots.extend(parse_root(&line));
+        }
         Ok(Reader {
             r,
             shown,
             scope: header.scope,
-            want: [true, true],
+            want: [true; 3],
+            roots,
             line,
             ended: false,
             skipping: false,
@@ -1717,7 +1878,18 @@ impl Reader {
             spare: String::new(),
             nums: [0; 3],
             data: None,
+            marks: None,
         })
+    }
+
+    /// Guarda também o que estava em funcionamento?
+    fn live(&self) -> bool {
+        self.roots.iter().any(|root| root.domain == 2)
+    }
+
+    /// Se o item existisse, esta imagem o teria?
+    fn covers(&self, domain: u8, path: &str, leaf: bool) -> bool {
+        if self.roots.is_empty() { !covered(added_roots(), domain, path, leaf) } else { covered(&self.roots, domain, path, leaf) }
     }
 
     fn bad(&self) -> String {
@@ -1755,8 +1927,8 @@ impl Reader {
             }
             let rest = &l[2..];
             match kind {
-                b'D' | b'K' => {
-                    let domain = (kind == b'K') as u8;
+                b'D' | b'K' | b'S' => {
+                    let domain = domain_of(kind);
                     self.skipping = !self.want[domain as usize];
                     if self.skipping {
                         continue;
@@ -1775,17 +1947,17 @@ impl Reader {
                     self.name.clear();
                     return Ok(true);
                 }
-                b'F' | b'V' => {
+                b'F' | b'V' | b'I' => {
                     if self.skipping {
                         continue;
                     }
-                    let domain = (kind == b'V') as u8;
+                    let domain = domain_of(kind);
                     if self.cont.is_empty() || domain != self.domain {
                         return Err(self.bad());
                     }
                     let mut f = rest.split('\t');
                     let raw_name = f.next().unwrap_or("");
-                    if kind == b'V' {
+                    if kind != b'F' {
                         unescape_into(raw_name, &mut self.spare);
                     } else {
                         self.spare.clear();
@@ -1796,7 +1968,11 @@ impl Reader {
                     }
                     std::mem::swap(&mut self.name, &mut self.spare);
                     let mut nums = [0u64; 3];
-                    let count = if kind == b'F' { 2 } else { 3 };
+                    let count = match kind {
+                        b'F' => 2,
+                        b'V' => 3,
+                        _ => 0,
+                    };
                     for (i, n) in nums.iter_mut().enumerate().take(count) {
                         let field = f.next().ok_or_else(|| self.bad())?;
                         let parsed = if kind == b'V' && i == 2 {
@@ -1807,7 +1983,8 @@ impl Reader {
                         *n = parsed.map_err(|_| self.bad())?;
                     }
                     self.nums = nums;
-                    self.data = f.next().filter(|_| kind == b'V').map(|raw| {
+                    self.marks = if kind == b'F' { f.next().zip(f.next()).and_then(|(attributes, created)| Some((u32::from_str_radix(attributes, 16).ok()?, created.parse().ok()?))) } else { None };
+                    self.data = f.next().map(|raw| {
                         let mut data = String::new();
                         unescape_into(raw, &mut data);
                         data
@@ -1836,6 +2013,12 @@ impl Reader {
 
     fn item(&self) -> Item {
         match self.kind {
+            b'I' | b'S' => match self.cont.as_str() {
+                state::PORTS => Item::Port,
+                state::ACCOUNTS => Item::Account,
+                state::GROUPS => Item::Group,
+                _ => Item::Service,
+            },
             b'D' => Item::Folder,
             b'F' => Item::File,
             b'K' => Item::Key,
@@ -1844,7 +2027,9 @@ impl Reader {
     }
 
     fn path(&self) -> String {
-        if !self.leaf {
+        if self.kind == b'I' {
+            self.name.clone()
+        } else if !self.leaf {
             self.cont.clone()
         } else if self.kind == b'V' && self.name.is_empty() {
             format!("{}\\(Padrão)", self.cont)
@@ -1857,6 +2042,7 @@ impl Reader {
     fn describe(&self) -> String {
         match self.kind {
             b'F' => bytes_text(self.nums[0]),
+            b'I' => self.data.clone().unwrap_or_default(),
             b'V' => {
                 let what = format!("{}, {}", reg_type_name(self.nums[0]), bytes_text(self.nums[1]));
                 match self.data.as_deref().filter(|data| !data.is_empty()) {
@@ -1873,18 +2059,57 @@ impl Reader {
     }
 }
 
+fn domain_of(kind: u8) -> u8 {
+    match kind {
+        b'D' | b'F' => 0,
+        b'K' | b'V' => 1,
+        _ => 2,
+    }
+}
+
+/// Os atributos que dizem algo de um arquivo; os outros (arquivamento, indexação) mudam sozinhos.
+fn attributes(bits: u32) -> &'static str {
+    match (bits & 2 != 0, bits & 4 != 0, bits & 1 != 0) {
+        (false, false, false) => "nenhum",
+        (true, false, false) => "oculto",
+        (false, true, false) => "do sistema",
+        (false, false, true) => "somente leitura",
+        (true, true, false) => "oculto e do sistema",
+        (true, false, true) => "oculto e somente leitura",
+        (false, true, true) => "do sistema e somente leitura",
+        (true, true, true) => "oculto, do sistema e somente leitura",
+    }
+}
+
 /// Mesmo item nas duas imagens: devolve o detalhe se algo mudou.
 fn modified(a: &Reader, b: &Reader) -> Option<String> {
     match a.kind {
         b'F' => {
-            if a.nums[0] != b.nums[0] {
-                Some(format!("{} → {}", thousands(a.nums[0]), bytes_text(b.nums[0])))
+            // Só se as duas imagens guardam a versão, e o arquivo a tem nas duas.
+            let versions = a.data.as_deref().zip(b.data.as_deref()).filter(|(old, new)| old != new && !old.is_empty() && !new.is_empty());
+            let base = if a.nums[0] != b.nums[0] {
+                format!("{} → {}", thousands(a.nums[0]), bytes_text(b.nums[0]))
             } else if a.nums[1] != b.nums[1] {
-                Some("data de modificação alterada".to_string())
+                "data de modificação alterada".to_string()
             } else {
-                None
-            }
+                let (old, new) = a.marks.zip(b.marks)?;
+                return if let Some((old, new)) = versions {
+                    Some(format!("trocado: versão {old} → {new}, com o mesmo tamanho e a mesma data"))
+                } else if attributes(old.0) != attributes(new.0) {
+                    Some(format!("atributos: {} → {}", attributes(old.0), attributes(new.0)))
+                } else if old.1 != new.1 {
+                    // Outro arquivo com o nome dele: a data de criação não acompanha a imitação.
+                    Some("trocado por outro com o mesmo tamanho e a mesma data".to_string())
+                } else {
+                    None
+                };
+            };
+            Some(match versions {
+                Some((old, new)) => format!("{base}, versão {old} → {new}"),
+                None => base,
+            })
         }
+        b'I' => (a.data != b.data).then(|| format!("{} → {}", a.data.as_deref().unwrap_or(""), b.data.as_deref().unwrap_or(""))),
         b'V' => {
             if a.nums[0] != b.nums[0] {
                 Some(format!("tipo: {} → {}", reg_type_name(a.nums[0]), reg_type_name(b.nums[0])))
@@ -1922,6 +2147,56 @@ mod tests {
         assert_eq!((shown_data("a", 3, &[0; 65]), shown_data("DefaultPassword", 1, &text("x"))), (None, None));
     }
 
+    #[test]
+    fn o_que_cada_imagem_cobre() {
+        let roots: Vec<Root> = [
+            "R\tD\tC:\\Windows\t0\n",
+            "R\tD\tC:\\Windows\\System32\\Tasks\t1\n",
+            "R\tK\tHKLM\\SOFTWARE\t1\tHKLM\\SOFTWARE\\Classes\n",
+            "R\tK\tHKLM\\SOFTWARE\\Classes\\CLSID\t1\n",
+            "R\tX\ty\t1\n",
+        ]
+        .iter()
+        .filter_map(|line| parse_root(line))
+        .collect();
+        assert_eq!(roots.len(), 4);
+        let is = |domain, path, leaf| covered(&roots, domain, path, leaf);
+        assert!(is(0, "c:\\windows", true) && is(0, "C:\\Windows\\System32", false) && is(0, "C:\\Windows\\System32\\Tasks\\a\\b", true));
+        assert!(!is(0, "C:\\Windows\\System32", true) && !is(0, "C:\\Windows\\a\\b", false) && !is(0, "C:\\WindowsX", false));
+        assert!(is(1, "HKLM\\SOFTWARE\\Um", true) && is(1, "HKLM\\SOFTWARE\\Classes\\CLSID\\{a}", false));
+        assert!(!is(1, "HKLM\\SOFTWARE\\Classes\\.txt", false) && !is(2, "ports", false));
+    }
+
+    /// Uma imagem das primeiras, sem raízes, atributos nem o que estava em funcionamento.
+    #[test]
+    fn imagem_antiga_com_uma_nova() {
+        let dir = std::env::temp_dir().join(format!("eys-antiga-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let environment = "K\tHKCU\\Environment\nV\tTEMP\t1\t4\t0\tx\n";
+        let write = |name: &str, body: &str| {
+            let path = dir.join(name);
+            fs::write(&path, format!("{MAGIC}\t1\tB\t0\t000000000000\t000000000000\t000000000000\tx\n{body}E\t1\n")).unwrap();
+            path
+        };
+        let old = write("a.snap", "D\tC:\\X\nF\ta\t1\t2\nF\tb\t1\t2\n");
+        let new = write("b.snap", &format!("R\tD\tC:\\X\t1\nR\tK\tHKCU\\Environment\t1\nR\tS\tports\t1\nD\tC:\\X\nF\ta\t1\t2\t20\t5\t1.0\nF\tc\t7\t2\t20\t5\t\n{environment}S\tports\nI\tTCP 80\ta.exe\n"));
+        let later = write("c.snap", &format!("R\tD\tC:\\X\t1\nR\tK\tHKCU\\Environment\t1\nR\tS\tports\t1\nD\tC:\\X\nF\ta\t1\t2\t20\t5\t2.0\nF\tc\t7\t2\t22\t5\t\n{environment}S\tports\nI\tTCP 80\tb.exe\nI\tTCP 81\tc.exe\n"));
+        let found = |old: &Path, new: &Path| compare(old, new, 0).unwrap().into_iter().map(|one| (one.change, one.item, one.path, one.detail)).collect::<Vec<_>>();
+        let first = found(&old, &new);
+        let second = found(&new, &later);
+        let _ = fs::remove_dir_all(&dir);
+        assert_eq!(first, [(Change::Removed, Item::File, "C:\\X\\b".into(), "1 byte".into()), (Change::Added, Item::File, "C:\\X\\c".into(), "7 bytes".into())]);
+        assert_eq!(
+            second,
+            [
+                (Change::Modified, Item::File, "C:\\X\\a".into(), "trocado: versão 1.0 → 2.0, com o mesmo tamanho e a mesma data".to_string()),
+                (Change::Modified, Item::File, "C:\\X\\c".into(), "atributos: nenhum → oculto".into()),
+                (Change::Modified, Item::Port, "TCP 80".into(), "a.exe → b.exe".into()),
+                (Change::Added, Item::Port, "TCP 81".into(), "c.exe".into()),
+            ]
+        );
+    }
+
     /// Duas imagens de uma chave e de uma pasta que o próprio teste cria.
     #[test]
     fn comparacao_diz_de_quanto_para_quanto() {
@@ -1953,7 +2228,7 @@ mod tests {
         let new = take("depois");
         let _ = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, PCWSTR(wide(KEY).as_ptr())) };
         let saved = fs::read_to_string(&new).unwrap();
-        let found: Vec<(String, String)> = compare(&old, &new, 0).unwrap().into_iter().map(|one| (one.path.rsplit('\\').next().unwrap().to_string(), one.detail)).collect();
+        let found: Vec<(String, String)> = compare(&old, &new, 0).unwrap().into_iter().filter(|one| matches!(one.item, Item::File | Item::Folder | Item::Key | Item::Value)).map(|one| (one.path.rsplit('\\').next().unwrap().to_string(), one.detail)).collect();
         let _ = fs::remove_dir_all(&dir);
         let pairs: Vec<(&str, &str)> = found.iter().map(|(name, detail)| (name.as_str(), detail.as_str())).collect();
         assert_eq!(

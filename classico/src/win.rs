@@ -65,6 +65,7 @@ imports! {
     fn WaitForSingleObject(object: H, ms: u32) -> u32;
     fn GetCurrentThread() -> H;
     fn SetThreadAffinityMask(thread: H, mask: usize) -> usize;
+    fn SetThreadPriority(thread: H, priority: i32) -> i32;
     fn QueryPerformanceCounter(count: *mut u64) -> i32;
     fn QueryPerformanceFrequency(per_second: *mut u64) -> i32;
     fn GlobalMemoryStatus(status: *mut u32);
@@ -75,6 +76,10 @@ imports! {
     fn GetCommandLineA() -> *const u8;
     fn GetEnvironmentVariableA(name: T, to: *mut u16, size: u32) -> u32;
     fn GetLogicalDrives() -> u32;
+    fn CreateEventA(security: usize, manual: i32, on: i32, name: usize) -> H;
+    fn SetEvent(event: H) -> i32;
+    fn DuplicateHandle(from: H, handle: H, to: H, made: *mut H, access: u32, inherit: i32, options: u32) -> i32;
+    fn GetFileInformationByHandle(file: H, about: *mut u32) -> i32;
     fn GetDriveTypeA(root: *const u8) -> u32;
     fn GetDiskFreeSpaceA(root: *const u8, sectors: *mut u32, bytes: *mut u32, free: *mut u32, total: *mut u32) -> i32;
     fn GetVolumeInformationA(root: *const u8, name: *mut u16, size: u32, serial: *mut u32, longest: *mut u32, flags: *mut u32, system: *mut u16, system_size: u32) -> i32;
@@ -152,6 +157,8 @@ imports! {
     fn GetCursorPos(point: *mut Point) -> i32;
     fn SetForegroundWindow(window: H) -> i32;
     fn GetForegroundWindow() -> H;
+    fn OemToCharBuffA(from: *const u8, to: *mut u8, size: u32) -> i32;
+    fn GetDesktopWindow() -> H;
     fn SetFocus(window: H) -> H;
     fn GetFocus() -> H;
     fn GetKeyState(key: i32) -> i16;
@@ -174,6 +181,8 @@ imports! {
     fn EmptyClipboard() -> i32;
     fn SetClipboardData(format: u32, data: H) -> H;
     fn CloseClipboard() -> i32;
+    fn GetClipboardOwner() -> H;
+    fn GetWindowPlacement(window: H, to: *mut u32) -> i32;
 }
 "gdi32" {
     fn CreateCompatibleDC(dc: H) -> H;
@@ -285,6 +294,10 @@ late! {
     fn GetProcessTimes(process: H, born: *mut u64, died: *mut u64, kernel: *mut u64, user: *mut u64) -> i32 = 0;
     fn Thread32First(snapshot: H, entry: *mut u32) -> i32 = 0;
     fn Thread32Next(snapshot: H, entry: *mut u32) -> i32 = 0;
+    fn EnumUILanguagesA(call: unsafe extern "system" fn(*const u8, isize) -> i32, flags: u32, with: isize) -> i32 = 0;
+    fn QueryDosDeviceW(name: T, to: *mut u16, size: u32) -> u32 = 0;
+    fn GetProcessAffinityMask(process: H, own: *mut usize, all: *mut usize) -> i32 = 0;
+    fn IsProcessInJob(process: H, job: H, inside: *mut i32) -> i32 = 0;
     fn CreateToolhelp32Snapshot(flags: u32, pid: u32) -> H = INVALID;
     fn Process32First(snapshot: H, entry: *mut u32) -> i32 = 0;
     fn Process32Next(snapshot: H, entry: *mut u32) -> i32 = 0;
@@ -311,6 +324,10 @@ late! {
     fn IsHungAppWindow(window: H) -> i32 = 0;
     fn IsHungThread(thread: u32) -> i32 = 0;
     fn LockWorkStation() -> i32 = 0;
+    fn FindWindowExA(above: isize, after: H, class: usize, title: usize) -> H = 0;
+    fn RegisterDeviceNotificationA(window: H, filter: *const u32, flags: u32) -> H = 0;
+    fn GetAncestor(window: H, which: u32) -> H = 0;
+    fn GetMonitorInfoA(monitor: H, to: *mut u32) -> i32 = 0;
     fn GetLastInputInfo(info: *mut u32) -> i32 = 0;
     fn GetLayeredWindowAttributes(window: H, color: *mut u32, opacity: *mut u8, used: *mut u32) -> i32 = 0;
     fn IsWindowUnicode(window: H) -> i32 = 0;
@@ -332,6 +349,11 @@ late! {
     fn OpenProcessToken(process: H, access: u32, token: *mut H) -> i32 = 0;
     fn GetTokenInformation(token: H, class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = 0;
     fn LookupAccountSidW(system: usize, sid: usize, name: *mut u16, name_size: *mut u32, domain: *mut u16, domain_size: *mut u32, kind: *mut u32) -> i32 = 0;
+    fn LookupPrivilegeDisplayNameW(system: usize, name: *const u16, to: *mut u16, size: *mut u32, language: *mut u32) -> i32 = 0;
+    fn LsaOpenPolicy(system: usize, attributes: *const u32, access: u32, to: *mut usize) -> i32 = -1;
+    fn LsaEnumerateAccountsWithUserRight(policy: usize, right: *const usize, to: *mut usize, count: *mut u32) -> i32 = -1;
+    fn LsaFreeMemory(block: usize) -> i32 = 0;
+    fn LsaClose(policy: usize) -> i32 = 0;
     fn LookupPrivilegeNameA(system: usize, luid: *const u32, name: *mut u8, size: *mut u32) -> i32 = 0;
     fn LookupPrivilegeValueA(system: usize, name: *const u8, luid: *mut u32) -> i32 = 0;
     fn AdjustTokenPrivileges(token: H, disable: i32, new: *const u32, size: u32, old: usize, old_size: usize) -> i32 = 0;
@@ -346,6 +368,12 @@ late! {
     fn StartServiceA(service: H, count: u32, arguments: usize) -> i32 = 0;
     fn QueryServiceStatus(service: H, status: *mut u32) -> i32 = 0;
     fn ControlService(service: H, control: u32, status: *mut u32) -> i32 = 0;
+    fn CryptAcquireContextA(provider: *mut usize, name: usize, maker: usize, kind: u32, flags: u32) -> i32 = 0;
+    fn CryptReleaseContext(provider: usize, flags: u32) -> i32 = 0;
+    fn CryptCreateHash(provider: usize, kind: u32, key: usize, flags: u32, hash: *mut usize) -> i32 = 0;
+    fn CryptHashData(hash: usize, data: *const u8, size: u32, flags: u32) -> i32 = 0;
+    fn CryptGetHashParam(hash: usize, which: u32, to: *mut u8, size: *mut u32, flags: u32) -> i32 = 0;
+    fn CryptDestroyHash(hash: usize) -> i32 = 0;
     fn WmiOpenBlock(which: *const u8, access: u32, to: *mut H) -> u32 = 120;
     fn WmiQueryAllDataW(block: H, size: *mut u32, to: *mut u8) -> u32 = 120;
 }
@@ -356,6 +384,7 @@ late! {
     fn SetupDiDestroyDeviceInfoList(set: H) -> i32 = 0;
 }
 "shell32" {
+    fn SHQueryRecycleBinA(root: usize, about: *mut u32) -> i32 = -1;
     fn Shell_NotifyIconW(what: u32, data: *const u8) -> i32 = 0;
     fn ShellExecuteW(window: H, verb: T, file: T, parameters: T, folder: T, show: i32) -> usize = 0;
     fn ShellExecuteExA(info: *mut [usize; 15]) -> i32 = 0;
@@ -374,10 +403,17 @@ late! {
     fn NtMapViewOfSection(section: H, process: H, base: *mut usize, zeros: usize, commit: usize, at: *mut u64, size: *mut usize, inherit: u32, kind: u32, protect: u32) -> i32 = -1;
     fn NtUnmapViewOfSection(process: H, base: usize) -> i32 = -1;
     fn NtQuerySystemInformation(class: u32, to: *mut u8, size: u32, got: *mut u32) -> i32 = -1;
+    fn NtQueryObject(object: H, class: u32, to: *mut u32, size: u32, got: *mut u32) -> i32 = -1;
+    fn NtQueryInformationFile(file: H, status: *mut u32, to: *mut u64, size: u32, class: u32) -> i32 = -1;
     fn NtQueryInformationThread(thread: H, class: u32, to: *mut u32, size: u32, got: *mut u32) -> i32 = -1;
     fn NtQueryInformationProcess(process: H, class: u32, to: *mut u32, size: u32, got: *mut u32) -> i32 = -1;
 }
 "winspool" {
+    fn OpenPrinterA(name: T, printer: *mut H, defaults: usize) -> i32 = 0;
+    fn OpenPrinterW(name: T, printer: *mut H, defaults: usize) -> i32 = 0;
+    fn ClosePrinter(printer: H) -> i32 = 0;
+    fn EnumJobsA(printer: H, first: u32, most: u32, level: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32) -> i32 = 0;
+    fn EnumJobsW(printer: H, first: u32, most: u32, level: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32) -> i32 = 0;
     fn EnumPrintersA(flags: u32, name: usize, level: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32) -> i32 = 0;
     fn EnumPrintersW(flags: u32, name: usize, level: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32) -> i32 = 0;
     fn EnumPrinterDriversA(name: usize, system: usize, level: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32) -> i32 = 0;
@@ -392,10 +428,22 @@ late! {
     fn GetPwrCapabilities(to: *mut u8) -> u8 = 0;
     fn CallNtPowerInformation(which: u32, input: usize, input_size: u32, to: *mut u32, size: u32) -> i32 = -1;
 }
+"wlanapi" {
+    fn WlanOpenHandle(version: u32, reserved: usize, given: *mut u32, to: *mut H) -> u32 = 120;
+    fn WlanCloseHandle(session: H, reserved: usize) -> u32 = 0;
+    fn WlanGetProfileList(session: H, card: *const u32, reserved: usize, to: *mut usize) -> u32 = 120;
+    fn WlanFreeMemory(block: usize) -> () = ();
+}
 "gdi32" {
+    fn CreateDCA(driver: *const u8, device: *const u8, port: usize, settings: usize) -> H = 0;
+    fn GetICMProfileA(dc: H, size: *mut u32, to: *mut u8) -> i32 = 0;
     fn ChoosePixelFormat(dc: H, about: *const u8) -> i32 = 0;
     fn SetPixelFormat(dc: H, which: i32, about: *const u8) -> i32 = 0;
     fn DescribePixelFormat(dc: H, which: i32, size: u32, to: *mut u8) -> i32 = 0;
+}
+"vdmdbg" {
+    fn VDMEnumTaskWOWEx(pid: u32, call: unsafe extern "system" fn(u32, u32, u32, *const u8, *const u8, isize) -> i32, with: isize) -> i32 = 0;
+    fn VDMTerminateTaskWOW(pid: u32, task: u32) -> i32 = 0;
 }
 "opengl32" {
     fn wglCreateContext(dc: H) -> H = 0;
@@ -485,6 +533,14 @@ late! {
     fn DnsRecordListFree(list: usize, how: i32) -> i32 = 0;
     fn DnsFree(block: usize, how: i32) -> i32 = 0;
 }
+"samlib" {
+    fn SamConnect(server: usize, to: *mut usize, access: u32, attributes: *const u32) -> i32 = -1;
+    fn SamLookupDomainInSamServer(server: usize, name: *const usize, sid: *mut usize) -> i32 = -1;
+    fn SamOpenDomain(server: usize, access: u32, sid: usize, to: *mut usize) -> i32 = -1;
+    fn SamQueryInformationDomain(domain: usize, class: u32, to: *mut usize) -> i32 = -1;
+    fn SamFreeMemory(block: usize) -> i32 = 0;
+    fn SamCloseHandle(handle: usize) -> i32 = 0;
+}
 "netapi32" {
     fn NetApiBufferFree(block: usize) -> u32 = 0;
     fn NetGetJoinInformation(server: usize, name: *mut usize, kind: *mut u32) -> u32 = 120;
@@ -510,6 +566,19 @@ late! {
     fn RasGetConnectionStatistics(connection: H, to: *mut u32) -> u32 = 120;
     fn RasEnumEntriesA(reserved: usize, book: usize, to: *mut u32, size: *mut u32, count: *mut u32) -> u32 = 120;
 }
+"wintrust" {
+    fn WinVerifyTrust(window: H, action: *const u32, data: *mut usize) -> i32 = -1;
+    fn WTHelperProvDataFromStateData(state: usize) -> usize = 0;
+    fn WTHelperGetProvSignerFromChain(provider: usize, signer: u32, counter: i32, which: u32) -> usize = 0;
+    fn WTHelperGetProvCertFromChain(signer: usize, which: u32) -> *const usize = core::ptr::null();
+    fn CryptCATAdminAcquireContext(admin: *mut usize, system: usize, flags: u32) -> i32 = 0;
+    fn CryptCATAdminReleaseContext(admin: usize, flags: u32) -> i32 = 0;
+    fn CryptCATAdminCalcHashFromFileHandle(file: H, size: *mut u32, to: *mut u8, flags: u32) -> i32 = 0;
+    fn CryptCATAdminEnumCatalogFromHash(admin: usize, hash: *const u8, size: u32, flags: u32, before: usize) -> usize = 0;
+    fn CryptCATAdminReleaseCatalogContext(admin: usize, catalog: usize, flags: u32) -> i32 = 0;
+    fn CryptCATCatalogInfoFromContext(catalog: usize, to: *mut u32, flags: u32) -> i32 = 0;
+}
+"crypt32" { fn CertGetNameStringW(certificate: usize, kind: u32, flags: u32, extra: usize, to: *mut u16, size: u32) -> u32 = 0; }
 "wtsapi32" {
     fn WTSEnumerateSessionsW(server: H, reserved: u32, version: u32, to: *mut *mut u32, count: *mut u32) -> i32 = 0;
     fn WTSQuerySessionInformationW(server: H, session: u32, class: u32, to: *mut *mut u16, size: *mut u32) -> i32 = 0;

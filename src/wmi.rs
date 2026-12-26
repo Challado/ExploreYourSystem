@@ -51,6 +51,10 @@ const MAX_MEMBROS: usize = 16_384;
 pub struct ClassInfo {
     /// O que a classe é, nas palavras do Windows e no idioma dele ("" se não diz).
     pub description: String,
+    /// De quem ela herda ("" = de ninguém).
+    pub parent: String,
+    /// O componente do Windows que responde por ela ("" = só guardada no repositório).
+    pub provider: String,
     /// Por nome.
     pub properties: Vec<Property>,
     /// Nome e descrição de cada método, por nome.
@@ -66,6 +70,8 @@ pub struct Property {
     pub description: String,
     /// Em inglês, como a classe a declara ("bytes", "Megahertz").
     pub units: String,
+    /// É das que dizem de qual instância se fala.
+    pub key: bool,
     /// Os valores que têm nome: (valor, nome).
     pub values: Vec<(String, String)>,
 }
@@ -101,6 +107,22 @@ pub fn query(namespace: &str, wql: &str, limit: usize) -> Result<Vec<Vec<(String
         })?;
         Ok(instancias)
     })
+}
+
+/// A consulta que a pessoa escreveu só lê? As três formas de perguntar da WQL; o resto (apagar,
+/// gravar, chamar um método) não passa daqui.
+pub fn only_reads(wql: &str) -> bool {
+    let mut words = wql.trim_start().split(|c: char| !c.is_ascii_alphanumeric() && c != '*' && c != '_');
+    let first = words.next().unwrap_or("");
+    ["SELECT", "ASSOCIATORS", "REFERENCES"].iter().any(|verb| first.eq_ignore_ascii_case(verb)) && words.any(|word| !word.is_empty())
+}
+
+/// A classe de um "SELECT … FROM classe", para achar a definição dela.
+pub fn class_of(wql: &str) -> Option<&str> {
+    let mut words = wql.split_whitespace();
+    words.next().filter(|word| word.eq_ignore_ascii_case("SELECT"))?;
+    words.by_ref().find(|word| word.eq_ignore_ascii_case("FROM"))?;
+    words.next().filter(|word| word.chars().all(|c| c.is_alphanumeric() || c == '_'))
 }
 
 /// Nomes das classes de um namespace, sem diferenciar maiúsculas na ordem.
@@ -182,7 +204,7 @@ pub fn class_info(namespace: &str, class: &str) -> Result<ClassInfo, String> {
                 let nome = BSTR::from(&name);
                 let conjunto = unsafe { objeto.GetPropertyQualifierSet(PCWSTR(nome.as_ptr())) }.ok();
                 let ler = |qual: PCWSTR| conjunto.as_ref().map_or(Vec::new(), |conjunto| qualificador(conjunto, qual));
-                Property { name, kind, description: texto(ler(w!("Description"))), units: texto(ler(w!("Units"))), values: nomes_dos_valores(ler(w!("ValueMap")), ler(w!("Values"))) }
+                Property { name, kind, description: texto(ler(w!("Description"))), units: texto(ler(w!("Units"))), key: ler(w!("key")).first().is_some_and(|text| text == "Sim"), values: nomes_dos_valores(ler(w!("ValueMap")), ler(w!("Values"))) }
             })
             .collect();
         let methods = metodos(&objeto)
@@ -194,8 +216,10 @@ pub fn class_info(namespace: &str, class: &str) -> Result<ClassInfo, String> {
                 (name, description)
             })
             .collect();
-        let description = unsafe { objeto.GetQualifierSet() }.map_or(String::new(), |conjunto| texto(qualificador(&conjunto, w!("Description"))));
-        Ok(ClassInfo { description, properties, methods })
+        let conjunto = unsafe { objeto.GetQualifierSet() }.ok();
+        let ler = |qual: PCWSTR| conjunto.as_ref().map_or(String::new(), |conjunto| texto(qualificador(conjunto, qual)));
+        let parent = texto_da_propriedade(&objeto, w!("__SUPERCLASS"));
+        Ok(ClassInfo { description: ler(w!("Description")), parent, provider: ler(w!("provider")), properties, methods })
     })
 }
 
@@ -980,6 +1004,20 @@ mod tests {
         .unwrap();
         assert!(matches!(resposta.as_deref(), Ok([Output::Number(_)])), "{resposta:?}");
         assert!(with_object("root\\cimv2", "ClasseQueNaoExiste", "", |_| ()).is_err());
+    }
+
+    #[test]
+    fn consulta_da_pessoa() {
+        for reads in ["SELECT * FROM Win32_Process", "  select Name from Win32_Service where State='Running'", "ASSOCIATORS OF {Win32_LogicalDisk.DeviceID='C:'}", "references of {Win32_Service.Name='Dhcp'}"] {
+            assert!(only_reads(reads), "{reads}");
+        }
+        for other in ["", "SELECT", "SELECTED x", "DELETE FROM Win32_Process", "UPDATE x", "Win32_Process.Create('x')", "; SELECT * FROM x"] {
+            assert!(!only_reads(other), "{other}");
+        }
+        assert_eq!(class_of("select Name, State from Win32_Service where x"), Some("Win32_Service"));
+        assert_eq!(class_of("ASSOCIATORS OF {Win32_LogicalDisk.DeviceID='C:'}"), None);
+        assert_eq!(class_of("SELECT * FROM"), None);
+        assert!(query("root\\cimv2", "SELECT Name FROM Win32_OperatingSystem", 10).is_ok_and(|rows| rows.len() == 1));
     }
 
     #[test]

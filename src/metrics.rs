@@ -420,6 +420,12 @@ pub struct Proc {
     pub gpu: f32,
     pub gpu_memory: u64,
     pub gpu_shared: u64,
+    /// A placa que mais trabalha para ele e os motores dela que usa, do mais ocupado ao menos.
+    pub gpu_card: String,
+    pub gpu_engine: String,
+    /// O mesmo para a NPU: uso e memória (a dela e a do sistema, somadas).
+    pub npu: f32,
+    pub npu_memory: u64,
     /// Tempo em modo privilegiado e em modo usuário, em unidades de 100 ns.
     pub kernel_time: u64,
     pub user_time: u64,
@@ -448,6 +454,42 @@ pub struct Proc {
     pub disk: Option<([f32; 2], [u64; 2])>,
     pub growth: Growth,
     generation: u32,
+}
+
+/// Pelo que se escolhem os processos que mais consomem, na lista do popup.
+#[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
+pub enum Rank {
+    #[default]
+    Cpu,
+    Memory,
+    Disk,
+    Network,
+    Gpu,
+}
+
+/// Na ordem do menu e das Opções: a escolha, o que se grava e o nome.
+pub const RANKS: [(Rank, &str, &str); 5] = [(Rank::Cpu, "cpu", "CPU"), (Rank::Memory, "memory", "Memória"), (Rank::Disk, "disk", "Disco"), (Rank::Network, "network", "Rede"), (Rank::Gpu, "gpu", "GPU")];
+
+impl Rank {
+    /// Quanto um processo consome disto; sem leitura, nada.
+    pub fn of(self, p: &Proc) -> f32 {
+        match self {
+            Rank::Cpu => p.cpu,
+            // A mesma conta da coluna "Mem usada" da lista de processos.
+            Rank::Memory => p.working_set as f32,
+            Rank::Disk => p.disk.map_or(0.0, |(rates, _)| rates[0] + rates[1]),
+            Rank::Network => p.net[0] + p.net[1],
+            Rank::Gpu => p.gpu,
+        }
+    }
+
+    /// Abaixo disto apareceria como zero.
+    fn least(self) -> f32 {
+        match self {
+            Rank::Cpu | Rank::Gpu => 0.05,
+            _ => 1.0,
+        }
+    }
 }
 
 /// Quanto a memória privada de um processo cresceu enquanto o programa olhava.
@@ -551,8 +593,11 @@ pub struct Metrics {
     address_age: u8,
     adapter_buf: Vec<u64>,
     pub procs: HashMap<u32, Proc>,
-    /// PIDs dos maiores consumidores de CPU, em ordem decrescente.
+    /// PIDs dos maiores consumidores, em ordem decrescente, do que `rank` diz.
     pub top: Vec<u32>,
+    pub rank: Rank,
+    /// O Windows disse o que cada processo leva aos discos? `None` = ainda não se perguntou.
+    pub disk_ready: Option<bool>,
     /// Processos vivos (`procs` também guarda, por instantes, os recém-encerrados).
     pub live: usize,
     pub threads: u32,
@@ -673,6 +718,8 @@ impl Metrics {
             adapter_buf: Vec::new(),
             procs: HashMap::new(),
             top: Vec::with_capacity(TOP_N),
+            rank: Rank::default(),
+            disk_ready: None,
             threads: 0,
             handles: 0,
             now: 0,
@@ -1069,21 +1116,50 @@ impl Metrics {
             }
             Gpu::Opening(handle) => self.gpu = Gpu::Opening(handle),
             Gpu::Ready(mut counter) => {
-                if counter.read() {
+                let npus: Vec<u64> = self.gpus.npus.iter().map(|npu| npu.luid).collect();
+                if counter.read(&npus) {
                     for proc in self.procs.values_mut() {
                         let (gpu, memory, shared) = counter.usage.get(&proc.pid).copied().unwrap_or_default();
                         proc.gpu = gpu.clamp(0.0, 100.0);
                         proc.gpu_memory = memory;
                         proc.gpu_shared = shared;
+                        proc.gpu_card.clear();
+                        proc.gpu_engine.clear();
+                        (proc.npu, proc.npu_memory) = (0.0, 0);
+                    }
+                    for load in counter.processes.iter().filter(|load| npus.contains(&load.luid)) {
+                        if let Some(proc) = self.procs.get_mut(&load.pid) {
+                            proc.npu = proc.npu.max(load.percent);
+                            proc.npu_memory += load.dedicated + load.shared;
+                        }
                     }
                     self.gpu_engines = std::mem::take(&mut counter.engines);
                     self.gpu_adapter_memory = std::mem::take(&mut counter.adapters);
                     self.gpu_processes = std::mem::take(&mut counter.processes);
                     self.gpu_ready = Some(true);
+                    self.place_gpu();
                 }
                 self.gpu = Gpu::Ready(counter);
             }
             Gpu::Failed => self.gpu_ready = Some(false),
+        }
+    }
+
+    /// Diz a cada processo em que placa e em que motores ele trabalha.
+    fn place_gpu(&mut self) {
+        // De quem está em mais de uma, vale a mais ocupada; de quem só tem memória nelas, a de mais.
+        let mut best: HashMap<u32, &GpuProcessLoad> = HashMap::new();
+        for load in &self.gpu_processes {
+            let weight = |load: &GpuProcessLoad| (load.percent, (load.dedicated + load.shared) as f32);
+            let entry = best.entry(load.pid).or_insert(load);
+            if weight(load) > weight(entry) {
+                *entry = load;
+            }
+        }
+        for (pid, load) in best {
+            let Some(proc) = self.procs.get_mut(&pid).filter(|_| load.percent > 0.0 || load.dedicated + load.shared > 0) else { continue };
+            proc.gpu_card = self.gpus.adapters.iter().find(|card| card.luid == load.luid).map_or(String::new(), |card| card.name.clone());
+            proc.gpu_engine = load.engines.iter().map(|(kind, _)| crate::gpu::counter_engine_type(kind)).collect::<Vec<_>>().join(", ");
         }
     }
 
@@ -1159,6 +1235,10 @@ impl Metrics {
                     gpu: 0.0,
                     gpu_memory: 0,
                     gpu_shared: 0,
+                    gpu_card: String::new(),
+                    gpu_engine: String::new(),
+                    npu: 0.0,
+                    npu_memory: 0,
                     kernel_time: 0,
                     user_time: 0,
                     switches: u64::MAX, // primeira vez: delta zero
@@ -1311,10 +1391,15 @@ impl Metrics {
             }
         }
 
-        // Maiores consumidores, por inserção ordenada num vetor minúsculo.
+        self.rank_now();
+    }
+
+    /// Maiores consumidores, por inserção ordenada num vetor minúsculo.
+    pub fn rank_now(&mut self) {
+        let rank = self.rank;
         self.top.clear();
-        for p in self.procs.values().filter(|p| p.cpu >= 0.05 && p.ended.is_none()) {
-            let pos = self.top.iter().position(|pid| p.cpu > self.procs[pid].cpu).unwrap_or(self.top.len());
+        for p in self.procs.values().filter(|p| rank.of(p) >= rank.least() && p.ended.is_none()) {
+            let pos = self.top.iter().position(|pid| rank.of(p) > rank.of(&self.procs[pid])).unwrap_or(self.top.len());
             if pos < TOP_N {
                 self.top.truncate(TOP_N - 1);
                 self.top.insert(pos, p.pid);
@@ -1346,7 +1431,9 @@ impl Metrics {
         if !self.want_disk {
             return;
         }
-        let Some(totals) = self.disk_reader.read() else { return };
+        let totals = self.disk_reader.read();
+        self.disk_ready = Some(totals.is_some());
+        let Some(totals) = totals else { return };
         for p in self.procs.values_mut().filter(|p| p.ended.is_none()) {
             p.disk = totals.get(&p.pid).map(|now| {
                 let rate = |i: usize| p.disk.map_or(0.0, |(_, before)| now[i].saturating_sub(before[i]) as f32 / dt);
@@ -1814,6 +1901,35 @@ pub struct ThreadCount {
     /// KTHREAD_STATE e KWAIT_REASON.
     pub state: u32,
     pub wait: u32,
+    /// Quando ela parou, no relógio de tiques do Windows (`stopped_for`).
+    pub since: u32,
+}
+
+/// Há quantos milissegundos uma thread está parada: `since` são os tiques do relógio do Windows
+/// quando ela parou, contados desde que ele ligou, e `tick`, os 100 ns de cada um. `None` se não
+/// cabe na vida dela, `age`: o campo não é documentado.
+fn stopped(since: u32, up: u64, tick: u32, age: u64) -> Option<u64> {
+    let ticks = ((up * 10_000 / tick.max(1) as u64) as u32).wrapping_sub(since);
+    // Adiantado por um tique: ela acaba de parar.
+    let ticks = if ticks > u32::MAX - 16 { 0 } else { ticks };
+    let passed = ticks as u64 * tick as u64 / 10_000;
+    (passed <= age + 1000).then_some(passed)
+}
+
+impl ThreadCount {
+    /// Há quanto tempo está parada, em milissegundos; `None` se está rodando ou não se sabe.
+    pub fn stopped_for(&self) -> Option<u64> {
+        use windows::Win32::System::SystemInformation::{GetSystemTimeAdjustment, GetTickCount64};
+        if !matches!(self.state, 5 | 8 | 9) || self.since == 0 || self.created <= 0 {
+            return None;
+        }
+        static TICK: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+        let tick = *TICK.get_or_init(|| {
+            let (mut adjustment, mut increment, mut disabled) = (0, 0, windows::core::BOOL::default());
+            unsafe { GetSystemTimeAdjustment(&mut adjustment, &mut increment, &mut disabled) }.map_or(0, |()| increment)
+        });
+        (tick > 0).then(|| stopped(self.since, unsafe { GetTickCount64() }, tick, (filetime_now() - self.created).max(0) as u64 / 10_000)).flatten()
+    }
 }
 
 /// As threads de um processo, pelo número de cada uma. Uma leitura da lista inteira: só com a
@@ -1845,7 +1961,7 @@ fn counts_of(buffer: &[u64], pid: u32) -> HashMap<u32, ThreadCount> {
             return (0..(entry.number_of_threads as usize).min(room))
                 .map(|i| {
                     let t = unsafe { (base.add(first + i * size_of::<ThreadEntry>()) as *const ThreadEntry).read_unaligned() };
-                    let count = ThreadCount { kernel: t.kernel_time as u64, user: t.user_time as u64, created: t.create_time, switches: t.context_switches, state: t.state, wait: t.wait_reason };
+                    let count = ThreadCount { kernel: t.kernel_time as u64, user: t.user_time as u64, created: t.create_time, switches: t.context_switches, state: t.state, wait: t.wait_reason, since: t.wait_time };
                     (t.thread as u32, count)
                 })
                 .collect();
@@ -1936,6 +2052,8 @@ pub struct GpuProcessLoad {
     pub percent: f32,
     pub dedicated: u64,
     pub shared: u64,
+    /// Os tipos de motor que ele ocupa, com o uso, do mais ocupado ao menos.
+    pub engines: Vec<(String, f32)>,
 }
 
 /// As partes de um nome de instância dos contadores de GPU:
@@ -2030,8 +2148,9 @@ impl GpuCounter {
         }
     }
 
-    /// Coleta e preenche `usage`. `false` se a coleta falhou.
-    fn read(&mut self) -> bool {
+    /// Coleta e preenche `usage`, que é só das placas de vídeo: o que é das `npus` (LUID) fica em
+    /// `processes`. `false` se a coleta falhou.
+    fn read(&mut self, npus: &[u64]) -> bool {
         unsafe {
             if PdhCollectQueryData(self.query) != 0 {
                 return false;
@@ -2042,6 +2161,7 @@ impl GpuCounter {
             let mut engines: HashMap<(u64, u32, u32), (String, f32)> = HashMap::new();
             // (PID, placa) → (motor mais ocupado, dedicada, compartilhada).
             let mut processes: HashMap<(u32, u64), (f32, u64, u64)> = HashMap::new();
+            let mut kinds: HashMap<(u32, u64), Vec<(String, f32)>> = HashMap::new();
             for (which, counter) in self.counters.into_iter().enumerate() {
                 let (mut bytes, mut count) = (0u32, 0u32);
                 if PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &mut bytes, &mut count, None) != PDH_MORE_DATA {
@@ -2074,6 +2194,14 @@ impl GpuCounter {
                         }
                         if let Some(pid) = instance.pid {
                             let entry = processes.entry((pid, luid)).or_default();
+                            // Menos que isto a coluna do uso também não mostra.
+                            if which == 0 && value >= 0.05 {
+                                let kinds = kinds.entry((pid, luid)).or_default();
+                                match kinds.iter_mut().find(|(kind, _)| *kind == instance.kind) {
+                                    Some((_, percent)) => *percent = percent.max(value as f32),
+                                    None => kinds.push((instance.kind.clone(), value as f32)),
+                                }
+                            }
                             match which {
                                 0 => entry.0 = entry.0.max(value as f32),
                                 1 => entry.1 += value.max(0.0) as u64,
@@ -2082,8 +2210,8 @@ impl GpuCounter {
                             }
                         }
                     }
-                    if which >= 3 {
-                        continue; // memória da placa: não é de processo
+                    if which >= 3 || instance.luid.is_some_and(|luid| npus.contains(&luid)) {
+                        continue; // memória da placa, que não é de processo, ou uso da NPU
                     }
                     let Some(pid) = instance_pid(item.szName.0) else { continue };
                     let entry = self.usage.entry(pid).or_default();
@@ -2102,7 +2230,11 @@ impl GpuCounter {
             self.engines.sort_by_key(|e| (e.luid, e.phys, e.engine));
             self.processes = processes
                 .into_iter()
-                .map(|((pid, luid), (percent, dedicated, shared))| GpuProcessLoad { pid, luid, percent: percent.clamp(0.0, 100.0), dedicated, shared })
+                .map(|((pid, luid), (percent, dedicated, shared))| {
+                    let mut engines = kinds.remove(&(pid, luid)).unwrap_or_default();
+                    engines.sort_by(|a, b| b.1.total_cmp(&a.1));
+                    GpuProcessLoad { pid, luid, percent: percent.clamp(0.0, 100.0), dedicated, shared, engines }
+                })
                 .collect();
             true
         }
@@ -2338,6 +2470,17 @@ mod tests {
         assert_eq!((near.values[59], near.values[28], history.tail(2).next(), history.last()), (7.0, 23.0, Some(0.0), Some(7.0)));
         assert!(near.values[29..59].iter().all(|v| v.is_nan()));
         assert_eq!([missed(1.1, 1.0), missed(4.0, 0.5), missed(8.0, 2.0), missed(61.0, 1.0)], [0, 0, 0, 60]);
+    }
+
+    #[test]
+    fn thread_parada_ha_quanto() {
+        // Tiques de 15,625 ms: 6400 deles são 100 segundos.
+        assert_eq!(stopped(6_336, 100_000, 156_250, 90_000), Some(1000));
+        // Um tique adiantado é "acaba de parar"; mais que a vida da thread não é este campo.
+        assert_eq!((stopped(6_401, 100_000, 156_250, 90_000), stopped(64, 100_000, 156_250, 50_000)), (Some(0), None));
+        // O contador do Windows é de 32 bits e dá a volta.
+        let up = (u32::MAX as u64 + 65) * 156_250 / 10_000;
+        assert_eq!(stopped(1, up, 156_250, 90_000).map(|ms| ms / 100), Some(9));
     }
 
     #[test]

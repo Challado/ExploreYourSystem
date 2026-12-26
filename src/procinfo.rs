@@ -81,11 +81,26 @@ pub enum Datum {
     GdiShare,
     UserShare,
     Upscalers,
+    // O que veio depois: do arquivo, do que o processo usa agora e de como foi aberto.
+    Net,
+    Original,
+    Copyright,
+    Origin,
+    Compat,
+    Sha256,
+    Devices,
+    Sound,
+    Connections,
+    Listening,
+    GpuCard,
+    GpuEngine,
+    Debugged,
+    Shortcut,
 }
 
 /// As proteções contra ataques que um processo pode ligar para si: a chave, o título, a
 /// política (`PROCESS_MITIGATION_POLICY`) e os bits que dizem que está ligada.
-pub const GUARDS: [(&str, &str, i32, u32); 12] = [
+pub const GUARDS: [(&str, &str, i32, u32); 14] = [
     ("guard_dep", "DEP", 0, 1),
     ("guard_aslr", "ASLR", 1, 0b111),
     ("guard_cfg", "Controle de fluxo (CFG)", 7, 1),
@@ -98,6 +113,8 @@ pub const GUARDS: [(&str, &str, i32, u32); 12] = [
     ("guard_extension", "Extensões de outros programas proibidas", 6, 1),
     ("guard_font", "Só fontes do sistema", 9, 1),
     ("guard_image", "Módulos da rede proibidos", 10, 1),
+    ("guard_sehop", "Tratadores de erro conferidos (SEHOP)", 18, 1),
+    ("guard_redirection", "Desvios de pasta sem administrador recusados", 16, 1),
 ];
 
 /// O que não muda enquanto o processo vive.
@@ -109,6 +126,8 @@ pub struct Traits {
     pub critical: Option<bool>,
     pub dpi: Option<u32>,
     pub guards: [Option<u32>; GUARDS.len()],
+    /// O atalho em que se clicou para abri-lo.
+    pub shortcut: String,
 }
 
 /// Idem, da conta: quem é, em que sessão de logon, o que pode.
@@ -129,6 +148,7 @@ pub struct Pulse {
     pub cpu_sets: Option<Vec<u32>>,
     pub groups: Vec<u16>,
     pub directory: String,
+    pub debugged: Option<bool>,
 }
 
 struct Known {
@@ -236,6 +256,7 @@ fn read_traits(pid: u32) -> Traits {
         critical: read_critical(&handle),
         dpi: crate::compat::dpi_awareness(handle.0),
         guards,
+        shortcut: process::Parameters::of(pid).and_then(|parameters| parameters.shortcut()).unwrap_or_default(),
     }
 }
 
@@ -325,6 +346,8 @@ fn read_pulse(pid: u32) -> Pulse {
         }
     }
     if let Ok(handle) = process::open(pid, PROCESS_QUERY_INFORMATION) {
+        let mut debugged = windows::core::BOOL::default();
+        out.debugged = unsafe { windows::Win32::System::Diagnostics::Debug::CheckRemoteDebuggerPresent(handle.0, &mut debugged) }.is_ok().then(|| debugged.as_bool());
         // 0 e 1: objetos agora; 2 e 4: os picos (do Windows 7 em diante).
         out.gui = Some([0u32, 1, 2, 4].map(|kind| unsafe { GetGuiResources(handle.0, GET_GUI_RESOURCES_FLAGS(kind)) }));
     }
@@ -535,6 +558,9 @@ pub fn text(datum: Datum, p: &Proc, path: &str, tick: u64) -> String {
     let header = |f: &dyn Fn(&crate::pe::Header) -> String| crate::pe::known(path).header.as_ref().map_or(String::new(), f);
     let count = |n: Option<u32>| n.map_or(String::new(), |n| thousands(n as u64));
     let gui = |i: usize| pulse(p, tick).gui.map(|gui| gui[i]);
+    let arrived = |text: Option<String>| text.unwrap_or_else(|| WAITING.to_string());
+    // Zero fica em branco, como nas outras contagens que quase todos têm vazias.
+    let some = |n: u32| if n == 0 { String::new() } else { thousands(n as u64) };
     match datum {
         Datum::Version => file().version,
         Datum::Product => file().product,
@@ -578,9 +604,28 @@ pub fn text(datum: Datum, p: &Proc, path: &str, tick: u64) -> String {
         Datum::Dpi => dpi_text(traits(p).dpi).to_string(),
         Datum::PeakGdi => count(gui(2)),
         Datum::PeakUser => count(gui(3)),
+        Datum::Net => header(&|h| yes(Some(h.net))),
+        Datum::Original => file().original,
+        Datum::Copyright => file().copyright,
+        Datum::Origin => crate::origin::of(path).text(),
+        Datum::Compat => arrived(crate::origin::compatibility(path)),
+        Datum::Sha256 => arrived(crate::origin::sha256(path).map(|sum| sum.to_string())),
+        Datum::Devices => arrived(crate::consent::text(path, &traits(p).package)),
+        Datum::Sound => arrived(crate::sound::text(p.pid)),
+        Datum::Connections => arrived(crate::connections::counts(p.pid).map(|(open, _)| some(open))),
+        Datum::Listening => arrived(crate::connections::counts(p.pid).map(|(_, ports)| some(ports))),
+        Datum::GpuCard => p.gpu_card.clone(),
+        Datum::GpuEngine => p.gpu_engine.clone(),
+        Datum::Debugged => yes(pulse(p, tick).debugged),
+        Datum::Shortcut => traits(p).shortcut,
         Datum::GdiShare => gui(0).map_or(String::new(), |now| percent(share(now, quotas().0))),
         Datum::UserShare => gui(1).map_or(String::new(), |now| percent(share(now, quotas().1))),
     }
+}
+
+/// O programa está com a câmera, o microfone ou a localização agora?
+pub fn uses_devices(p: &Proc, path: &str) -> bool {
+    crate::consent::using(path, &traits(p).package)
 }
 
 fn rate(bytes: Option<f32>) -> String {
@@ -613,6 +658,8 @@ pub fn number(datum: Datum, p: &Proc, path: &str, tick: u64) -> Option<f64> {
         Datum::PeakGdi => gui(2),
         Datum::PeakUser => gui(3),
         Datum::GdiShare => gui(0),
+        Datum::Connections => crate::connections::counts(p.pid).map_or(-1.0, |(open, _)| open as f64),
+        Datum::Listening => crate::connections::counts(p.pid).map_or(-1.0, |(_, ports)| ports as f64),
         Datum::UserShare => gui(1),
         _ => return None,
     })
@@ -621,7 +668,7 @@ pub fn number(datum: Datum, p: &Proc, path: &str, tick: u64) -> Option<f64> {
 impl Datum {
     /// O texto veio do Windows ou de um programa: não se traduz.
     pub fn raw(self) -> bool {
-        matches!(self, Self::Version | Self::Product | Self::Package | Self::AppId | Self::Directory | Self::Sid | Self::Logon | Self::Container | Self::CpuSets | Self::CpuGroups)
+        matches!(self, Self::Version | Self::Product | Self::Package | Self::AppId | Self::Directory | Self::Sid | Self::Logon | Self::Container | Self::CpuSets | Self::CpuGroups | Self::Original | Self::Copyright | Self::GpuCard | Self::Shortcut)
     }
 
     /// Precisa da contagem do que chegou aos discos (`Metrics::want_disk`).

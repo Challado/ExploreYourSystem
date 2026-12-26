@@ -19,6 +19,7 @@ mod compat;
 mod counters;
 mod crashes;
 mod connections;
+mod consent;
 mod details;
 mod discovered;
 mod diskio;
@@ -35,8 +36,10 @@ mod frames;
 mod icon;
 mod information;
 mod journal;
+mod json;
 mod keep;
 mod keeplist;
+mod kept;
 mod limits;
 mod message;
 mod memory;
@@ -48,12 +51,14 @@ mod nic;
 mod pack;
 mod objects;
 mod options;
+mod origin;
 mod perf;
 mod person;
 mod popup;
 mod pe;
 mod process;
 mod procsheets;
+mod procgraphs;
 mod procinfo;
 mod programs;
 mod schtasks;
@@ -77,6 +82,7 @@ mod lang;
 mod sensors;
 mod services;
 mod sensortree;
+mod sound;
 mod superio;
 mod settings;
 mod sheet;
@@ -89,9 +95,11 @@ mod tools;
 mod tray;
 mod trayicons;
 mod ui;
+mod used;
 mod window;
 mod windowlist;
 mod wmi;
+mod wmiquery;
 
 use std::cell::RefCell;
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -115,7 +123,7 @@ use crate::lang::localized;
 use windows::Win32::UI::Input::KeyboardAndMouse::{MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, RegisterHotKey, UnregisterHotKey, VK_INSERT};
 
 use icon::IconRenderer;
-use metrics::Metrics;
+use metrics::{Metrics, RANKS, Rank};
 use popup::Popup;
 use settings::{LINES, Line, MAX_TOP, MIN_OPACITY, Mode, PopupSettings, Side, Store, Theme};
 use tray::{Tray, WM_TRAY};
@@ -153,6 +161,7 @@ const GRACE_TICKS: u8 = 25;
 const CMD_LINE: usize = 100;
 const CMD_TOP: usize = 200;
 const CMD_THEME: usize = 300;
+const CMD_RANK: usize = 400;
 const CMD_MODE: usize = 500;
 const CMD_SIDE: usize = 520;
 /// Mais a posição em `Metrics::address_choices`.
@@ -694,8 +703,10 @@ impl App {
             frames::show();
         }
         if self.popup.visible() || window_live || details::any_open() || choosing || keeplist::is_open() {
-            self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu));
-            self.metrics.want_disk = details::wants_disk() || (window_live && self.window.as_ref().is_some_and(Window::wants_disk));
+            let ranked = self.popup.visible();
+            self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu)) || (ranked && self.settings.ranks(Rank::Gpu));
+            self.metrics.want_disk = details::wants_disk() || (window_live && self.window.as_ref().is_some_and(Window::wants_disk)) || (ranked && self.settings.ranks(Rank::Disk));
+            self.metrics.rank = self.settings.rank;
             self.metrics.sample_detail();
         } else if extras::history_background() {
             // O histórico pediu para acompanhar os processos o tempo todo.
@@ -707,6 +718,10 @@ impl App {
             self.metrics.want_gpu = false;
             self.metrics.want_disk = false;
             self.metrics.sample_detail();
+        } else {
+            // Ninguém olhando: o que custa ler não fica pedido para a próxima leitura avulsa.
+            self.metrics.want_gpu = false;
+            self.metrics.want_disk = false;
         }
         // O ícone de rede precisa das taxas mesmo sem ninguém olhando o detalhe.
         if self.extra[tray::NETWORK].is_some() || (self.popup.visible() && !self.settings.devices.net.is_empty()) {
@@ -819,12 +834,20 @@ impl App {
         if self.menu_open || self.popup.visible() {
             return;
         }
+        self.want_ranked();
         self.metrics.sample_detail();
         self.icon_rect = self.tray.rect();
         self.popup.show(self.icon_rect, &self.metrics, &self.settings);
         self.away = 0;
         // Sempre visível, não há o que vigiar: o popup não depende do mouse.
         self.watch_hover(!self.settings.always_visible());
+    }
+
+    /// O popup vai aparecer: a primeira leitura já traz o que a lista de processos dele pede.
+    fn want_ranked(&mut self) {
+        self.metrics.rank = self.settings.rank;
+        self.metrics.want_gpu |= self.settings.ranks(Rank::Gpu);
+        self.metrics.want_disk |= self.settings.ranks(Rank::Disk);
     }
 
     /// Uma opção liga/desliga das configurações.
@@ -928,7 +951,8 @@ impl App {
             .unwrap_or_default();
         let (used, limit) = main.memory();
         let kind = if main.integrated { "compartilhada" } else { "dedicada" };
-        let mut tip = format!("GPU ({name}) — uso {usage:.0} %{engine} · memória {kind} {} de {}", perf::bytes(used as f64), perf::bytes(limit as f64));
+        let (used, limit) = (perf::bytes(used as f64), perf::bytes(limit as f64));
+        let mut tip = if main.npu { format!("NPU ({name}) — uso {usage:.0} %{engine} · memória {kind} {used} de {limit}") } else { format!("GPU ({name}) — uso {usage:.0} %{engine} · memória {kind} {used} de {limit}") };
         let temperature = chosen.map_or_else(|| gpus.temperature(), |a| a.temperature);
         if temperature > 0.0 {
             tip.push_str(&format!(" · {temperature:.0} °C"));
@@ -1047,6 +1071,7 @@ impl App {
     /// Os dispositivos escolhidos nos ícones mudaram (ou o programa abriu).
     pub fn load_devices(&mut self) {
         self.settings.devices = settings::Devices::load(&self.store);
+        window::load_status_fields(&self.store);
         // Um sensor só é lido à parte se o ícone dele ou o popup o mostra.
         let shown = self.option(tray::EXTRA_KEYS[tray::HEAT], false) || self.settings.shows(Line::Heat);
         let keys: Vec<&str> = self.settings.devices.sensors.iter().filter(|_| shown).chain(&self.settings.sensors).map(String::as_str).collect();
@@ -1168,6 +1193,7 @@ impl App {
         match command {
             c if (CMD_LINE..CMD_LINE + LINES.len()).contains(&c) => self.settings.toggle(LINES[c - CMD_LINE].line),
             c if (CMD_TOP..=CMD_TOP + MAX_TOP as usize).contains(&c) => self.settings.top = (c - CMD_TOP) as u8,
+            c if (CMD_RANK..CMD_RANK + RANKS.len()).contains(&c) => self.settings.rank = RANKS[c - CMD_RANK].0,
             c if c == CMD_THEME => self.settings.theme = Theme::Dark,
             c if c == CMD_THEME + 1 => self.settings.theme = Theme::Light,
             c if c == CMD_MODE => self.settings.mode = Mode::AutoHide,
@@ -1189,7 +1215,10 @@ impl App {
         self.load_devices();
 
         self.popup.apply(&self.settings);
+        self.metrics.rank = self.settings.rank;
+        self.metrics.rank_now();
         if self.popup.visible() {
+            self.want_ranked();
             // Mostrar de novo acerta tamanho, posição e ordem entre as janelas.
             self.popup.show(self.icon_rect, &self.metrics, &self.settings);
             self.watch_hover(!self.settings.always_visible());
@@ -1226,6 +1255,7 @@ impl App {
         if !self.popup.visible() && !self.menu_open && !self.hover_timer {
             // Linha de base já agora: quando o popup abrir, instantes depois,
             // o consumo por processo já terá um intervalo para ser calculado.
+            self.want_ranked();
             self.metrics.sample_detail();
             self.icon_rect = self.tray.rect();
             self.watch_hover(true);
@@ -1286,7 +1316,7 @@ pub fn drawing_changed() {
     use windows::Win32::UI::WindowsAndMessaging::EnumThreadWindows;
     with_app(|app| app.popup.release());
     window::release_drawing();
-    details::release();
+    procgraphs::release();
     extern "system" fn redraw(hwnd: HWND, _: LPARAM) -> windows::core::BOOL {
         unsafe {
             let _ = RedrawWindow(Some(hwnd), None, None, RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN);
@@ -1827,8 +1857,8 @@ pub fn popup_menu() {
         separator(menu);
         line(menu, Line::Frequency);
         line(menu, Line::Cpu);
-        let counts: Vec<String> = (0..=MAX_TOP).map(|n| n.to_string()).collect();
-        choice("Processos que mais usam CPU", CMD_TOP, &counts, s.top as usize);
+        choice("Processos que mais usam", CMD_RANK, &RANKS.map(|(_, _, name)| name.to_string()), RANKS.iter().position(|(rank, ..)| *rank == s.rank).unwrap_or(0));
+        choice("Quantos processos mostrar", CMD_TOP, &popup::counts(), s.top as usize);
         separator(menu);
         line(menu, Line::Memory);
         line(menu, Line::Swap);

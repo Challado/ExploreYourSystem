@@ -513,7 +513,7 @@ fn draw_chart(app: &App, frame: &Frame, chart: &Chart, area: Rect, first: bool, 
         texts.push((chart.note.clone(), None));
     }
     if chart.series.is_empty() {
-        texts.push((tr("sem leitura"), None));
+        texts.push((tr("indisponível"), None));
     }
     let square = |color: &Option<u32>| if color.is_some() { s(12) } else { 0 };
     let widths: Vec<i32> = texts.iter().map(|(text, color)| frame.width(app.font, text) + square(color) + 2).collect();
