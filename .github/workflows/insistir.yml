@@ -7,12 +7,17 @@ on:
       alvo:
         description: O alvo do compilador
         default: i686-win7-windows-msvc
+      pronto:
+        description: Execução de onde tirar o programa já compilado (vazio compila)
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   compilar:
+    if: ${{ !inputs.pronto }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
@@ -40,6 +45,7 @@ jobs:
 
   abrir:
     needs: compilar
+    if: ${{ !cancelled() && needs.compilar.result != 'failure' }}
     name: máquina ${{ matrix.qual }}
     runs-on: windows-latest
     timeout-minutes: 20
@@ -52,6 +58,8 @@ jobs:
         with:
           name: programa
           path: pronto
+          run-id: ${{ inputs.pronto || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Abrir
         run: |
           $quedas = Join-Path $env:RUNNER_TEMP 'quedas'
@@ -83,8 +91,10 @@ jobs:
             Start-Sleep 14
             foreach ($um in $abertos) {
               $um.Refresh()
-              if ($um.HasExited) { $caiu++; "Rodada ${vez}: fechou sozinho, código $('{0:X8}' -f $um.ExitCode)" } else { Stop-Process -Id $um.Id -Force }
+              if ($um.HasExited) { $caiu++; "Rodada ${vez}: fechou sozinho em $([int]($um.ExitTime - $um.StartTime).TotalMilliseconds) ms, código $('{0:X8}' -f $um.ExitCode)" } else { Stop-Process -Id $um.Id -Force }
             }
+            # Só com a rodada anterior fora de verdade: quem ainda está saindo segura o nome.
+            foreach ($um in $abertos) { if (-not $um.WaitForExit(20000)) { "Rodada ${vez}: uma cópia demorou a sair" } }
             if ($caiu -ge 3) { break }
           }
           "Quedas: $caiu"
