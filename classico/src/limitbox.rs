@@ -14,6 +14,7 @@ use crate::sensors::limits_text;
 use crate::text::*;
 use crate::ui::*;
 use crate::win::*;
+use crate::window::device_color;
 
 pub const CLASS: &str = "ExploreYourSystemClassicoLimite";
 pub const LIST_CLASS: &str = "ExploreYourSystemClassicoLimites";
@@ -43,7 +44,7 @@ fn target<R>(work: impl FnOnce(&mut Target) -> R) -> Option<R> {
 }
 
 /// A moldura de uma caixa com `width` × `height` por dentro.
-fn frame(class: &str, name: &str, width: i32, height: i32, owner: H) -> H {
+pub fn frame(class: &str, name: &str, width: i32, height: i32, owner: H) -> H {
     let (edge, caption) = unsafe { (GetSystemMetrics(7) * 2, GetSystemMetrics(8) * 2 + GetSystemMetrics(4)) };
     window(class, &tr(name), 0x80C8_0000, 0x1, centered(width + edge, height + caption), owner, 0)
 }
@@ -246,11 +247,19 @@ fn show(owner: H, popup: bool) {
     begin_dialog(made, owner, tree);
 }
 
-fn insert(tree: H, parent: H, text: &str, bold: bool) -> H {
+/// O que é um ramo da árvore: a categoria, em negrito; o aparelho, também em azul; ou o sensor.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Kind {
+    Sensor,
+    Category,
+    Device,
+}
+
+pub fn insert(tree: H, parent: H, text: &str, kind: Kind) -> H {
     let text = z(text);
-    // TVINSERTSTRUCT: em que ramo, no fim dele, e o item com texto e estado.
-    let state = if bold { 0x30 } else { 0 };
-    let item = [parent, 0xFFFF_0002, 1 | 8, 0, state, 0x30, text.at(), 0, 0, 0, 0, 0];
+    // TVINSERTSTRUCT: em que ramo, no fim dele, e o item com texto, estado e o que ele é.
+    let state = if kind == Kind::Sensor { 0 } else { 0x30 };
+    let item = [parent, 0xFFFF_0002, 1 | 4 | 8, 0, state, 0x30, text.at(), 0, 0, 0, 0, kind as usize];
     send_text(tree, 0x1100, 0x1132, 0, item.as_ptr() as isize) as H
 }
 
@@ -262,16 +271,16 @@ fn fill_tree(tree: H) {
     for (of, key, text) in entries() {
         // Os mesmos ramos da página de Sensores: os discos juntos, as placas de rede também.
         if of.root != root {
-            trunk = insert(tree, 0xFFFF_0000, &crate::sensors::root_name(of.root), true);
+            trunk = insert(tree, 0xFFFF_0000, &crate::sensors::root_name(of.root), Kind::Category);
             branches.push(trunk);
             (root, branch, device) = (of.root, trunk, of.root.to_string());
         }
         if of.group != device {
-            branch = insert(tree, trunk, &of.name, false);
+            branch = insert(tree, trunk, &of.name, Kind::Device);
             branches.push(branch);
             device = of.group;
         }
-        let item = insert(tree, branch, &text, false);
+        let item = insert(tree, branch, &text, Kind::Sensor);
         items.push((key, item, text));
     }
     // Só agora: um ramo ainda vazio não abre.
@@ -341,6 +350,16 @@ pub unsafe extern "system" fn list_call(window: H, message: u32, w: usize, l: is
                 unsafe { PostMessageA(window, 0x111, OK, 0) };
             }
         }
+        // `NMTVCUSTOMDRAW`: antes da árvore, perguntar por ramo; antes de um, a cor dele. O
+        // escolhido fica com as da escolha.
+        0x4E if w == TREE && unsafe { *(l as *const i32).add(2) } == -12 => unsafe {
+            let request = l as *mut u32;
+            match (*request.add(3), device_color()) {
+                (1, Some(_)) => return 0x20,
+                (0x1_0001, Some(color)) if *request.add(11) == Kind::Device as u32 && *request.add(10) & 1 == 0 => *request.add(12) = color,
+                _ => {}
+            }
+        },
         0x10 => close(),
         _ => return aw!(DefWindowProcA / DefWindowProcW(window, message, w, l)),
     }

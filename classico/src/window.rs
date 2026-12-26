@@ -14,7 +14,7 @@ use crate::sys::permille;
 use crate::text::*;
 use crate::ui::*;
 use crate::win::*;
-use crate::{actions, aw, charts, options};
+use crate::{actions, aw, charts, divider, options};
 
 pub const CLASS: &str = "ExploreYourSystemClassicoJanela";
 pub const CHART_CLASS: &str = "ExploreYourSystemClassicoGraficos";
@@ -39,10 +39,15 @@ const REBOOT: usize = 14;
 const SHUTDOWN: usize = 15;
 const CLOSE: usize = 16;
 const SET_LIMIT: usize = 17;
+const RESTORE: usize = 18;
 const SPEED: usize = 20;
-const VISIBLE: usize = 40;
+const VISIBLE: usize = 140;
+const KEPT: usize = 19;
 const TOOLS: usize = 60;
 const LANGUAGE: usize = 200;
+/// Daqui em diante, os comandos do menu "Partes da página".
+pub const PARTS: usize = 0x7000;
+const PART_SIZES: usize = PARTS + divider::PARTS.len();
 
 /// Os utilitários do Windows: só entram no menu os que este tem.
 const UTILITIES: [(&str, &str); 14] = [
@@ -124,6 +129,7 @@ fn build() {
     let Some((main, font, bold, tree, status)) = with(|app| (app.main, app.font, app.bold, app.config.on("nav.tree", false), app.config.on("window.status", true))) else { return };
     let none = Rect::default();
     let nav = if tree { control("SysTreeView32", "", 0x1_0027, none, main, 0, font) } else { control("SysTabControl32", "", 0x1_0240, none, main, 0, font) };
+    let divider = if tree { control(divider::CLASS, "", 0, none, main, 0, font) } else { 0 };
     let title = control("STATIC", "", 0x80, none, main, 0, bold);
     let hint = control("STATIC", &tr("Filtrar (Ctrl+F)"), 0x82, none, main, 0, font);
     let filter = control("EDIT", "", 0x1_0080, none, main, 1, font);
@@ -134,7 +140,7 @@ fn build() {
     let choose = control("BUTTON", &tr("O que esta página mostra…"), 0x1_0000, none, main, CONTENT, font);
     let status = if status { control("msctls_statusbar32", "", 0x100, none, main, 0, font) } else { 0 };
     with(|app| {
-        app.controls = Controls { nav, title, hint, filter, list, chart, choose, status };
+        app.controls = Controls { nav, divider, title, hint, filter, list, chart, choose, status };
         app.filter.clear();
         app.columns.clear();
         app.rows.clear();
@@ -201,7 +207,12 @@ fn mark_navigation(nav: H, tree: bool, page: usize) {
 }
 
 pub fn layout() {
-    let Some((main, unit, tree, page)) = with(|app| (app.main, app.unit, app.config.on("nav.tree", false), app.page)) else { return };
+    let Some((main, unit, tree, page, wanted, navigation, top)) = with(|app| {
+        let c = &app.config;
+        (app.main, app.unit, c.on("nav.tree", false), app.page, c.get(divider::WIDTH).and_then(|v| v.parse().ok()), c.on(divider::NAVIGATION, true), c.on(divider::TOP, true))
+    }) else {
+        return;
+    };
     let Some(c) = with(|app| Controls { ..app.controls }) else { return };
     if c.list == 0 {
         return;
@@ -214,10 +225,18 @@ pub fn layout() {
         area.bottom -= bar.height();
     }
     let s = |v: i32| v * unit / 13;
-    if tree {
-        let width = s(178).min(area.width() / 3);
+    let charts = page == CHARTS;
+    let shown = [(c.nav, navigation), (c.divider, navigation), (c.title, top), (c.hint, top && !charts), (c.filter, top && !charts), (c.choose, top && charts), (c.list, !charts), (c.chart, charts)];
+    for (window, on) in shown.into_iter().filter(|(window, _)| *window != 0) {
+        unsafe { ShowWindow(window, if on { 5 } else { 0 }) };
+    }
+    if !navigation {
+        // A página fica com a janela inteira.
+    } else if tree {
+        let (width, thick) = (divider::split(wanted, area.width(), unit), s(divider::THICK));
         place(c.nav, Rect { right: width, ..area });
-        area.left = width;
+        place(c.divider, Rect { left: width, right: width + thick, ..area });
+        area.left = width + thick;
     } else {
         // As abas ocupam quantas linhas precisarem: nenhuma some.
         place(c.nav, Rect { bottom: area.bottom, ..area });
@@ -226,6 +245,9 @@ pub fn layout() {
         let height = inside.top - area.top;
         place(c.nav, Rect { bottom: area.top + height, ..area });
         area.top += height;
+    }
+    if !top {
+        return place(if charts { c.chart } else { c.list }, area);
     }
     let (gap, row) = (s(6), s(21));
     let filter = s(190).min(area.width() / 2);
@@ -239,7 +261,14 @@ pub fn layout() {
         place(right, Rect::new(area.right - filter - gap, area.top + gap, area.right - gap, area.top + gap + row));
     }
     area.top += row + gap * 2;
-    place(if page == CHARTS { c.chart } else { c.list }, area);
+    place(if charts { c.chart } else { c.list }, area);
+}
+
+/// Uma parte mudou de tamanho, apareceu ou sumiu: o que se mexeu se pinta inteiro, que um
+/// controle passa por cima do outro no caminho.
+pub fn rearrange() {
+    layout();
+    unsafe { RedrawWindow(with(|app| app.main).unwrap_or(0), core::ptr::null(), 0, 0x1 | 0x4 | 0x80 | 0x100) };
 }
 
 /// Passa para uma página.
@@ -261,15 +290,10 @@ pub fn select(page: usize) {
     set_text(c.title, &tr(PAGES[page].name));
     mark_navigation(c.nav, tree, page);
     let charts = page == CHARTS;
-    unsafe {
-        ShowWindow(c.chart, if charts { 5 } else { 0 });
-        ShowWindow(c.choose, if charts { 5 } else { 0 });
-        ShowWindow(c.list, if charts { 0 } else { 5 });
-        ShowWindow(c.filter, if charts { 0 } else { 5 });
-        ShowWindow(c.hint, if charts { 0 } else { 5 });
-    }
     layout();
-    if !charts {
+    if charts {
+        update_status();
+    } else {
         build_columns(c.list);
         // Numa máquina lenta a leitura demora: mostra logo a página e a ampulheta.
         unsafe {
@@ -354,8 +378,22 @@ pub fn remember_widths() {
     let _ = changed;
 }
 
+/// A pessoa segura a lista, com Ctrl, para ler ou clicar no que não para quieto?
+pub fn held() -> bool {
+    let main = with(|app| if app.page == CHARTS { 0 } else { app.main }).unwrap_or(0);
+    main != 0 && unsafe { GetAsyncKeyState(0x11) < 0 && GetForegroundWindow() == main }
+}
+
+fn paused(app: &crate::app::App) -> bool {
+    SPEEDS.get(app.config.number("speed", 1) as usize).is_some_and(|(_, ms)| *ms == 0)
+}
+
 /// Relê a página se já passou o tempo dela (ou se `now`), e mostra.
 pub fn refresh(now: bool) {
+    if let Some(chart) = with(|app| (now && app.page == CHARTS).then_some(app.controls.chart)).flatten() {
+        unsafe { InvalidateRect(chart, core::ptr::null(), 0) };
+        return update_status();
+    }
     let due = with(|app| {
         let page = app.page;
         let passed = unsafe { GetTickCount() }.wrapping_sub(app.loaded_at);
@@ -397,8 +435,9 @@ pub fn refresh(now: bool) {
         if page == pages::HARDWARE && now {
             app.sys.hardware.forget();
         }
-        if now && !crate::sys::windows().nt {
-            app.sys.read_processes();
+        // Em pausa ninguém os lê; no 95, 98 e Me, só de vez em quando.
+        if now && (!crate::sys::windows().nt || paused(app)) {
+            app.read_processes();
         }
         app.sys.wanted = app.columns.clone();
         app.sys.noted = app.config.on(crate::noted::KEY, true);
@@ -529,7 +568,8 @@ pub fn show_rows() {
     }
     let selected = send(list, 0x100C, usize::MAX, 2);
     let Some((changed, before, after, select)) = with(|app| {
-        let tree = app.config.on("lists.tree", true);
+        // Sem os períodos, as linhas do uso não diriam de quando são.
+        let tree = app.config.on("lists.tree", true) || app.page == pages::USAGE;
         let (rows, depths) = arrange(&app.loaded, &app.filter, app.sort, tree);
         let key = app.rows.get(selected as usize).map(|row| row.key.clone());
         let changed: Vec<usize> = (0..rows.len()).filter(|&i| app.rows.get(i) != Some(&rows[i]) || app.depths.get(i) != depths.get(i)).collect();
@@ -646,6 +686,57 @@ unsafe fn answer(item: *mut usize) {
     }
 }
 
+/// Como se escreve uma linha: os nós de cima em negrito, os aparelhos também e em azul.
+#[derive(PartialEq, Debug)]
+pub enum Look {
+    Plain,
+    Strong,
+    Device,
+}
+
+fn look(row: &Row, depth: u8) -> Look {
+    match row.node {
+        Node::No => Look::Plain,
+        _ if depth == 0 => Look::Strong,
+        _ if row.device => Look::Device,
+        _ => Look::Plain,
+    }
+}
+
+/// O azul dos aparelhos, se o fundo das listas é claro o bastante para ele.
+pub fn device_color() -> Option<u32> {
+    let back = unsafe { GetSysColor(5) };
+    let light: u32 = [0, 8, 16].iter().map(|bit| back >> bit & 0xFF).sum();
+    (light > 3 * 150).then(|| rgb(0x1F4E79))
+}
+
+/// Uma lista vai pintar (`NMLVCUSTOMDRAW`): diz que linhas têm letra ou cor próprias.
+pub unsafe fn dress(request: *mut u32, look: impl FnOnce(usize) -> Look) -> isize {
+    unsafe {
+        let (list, stage, dc, at) = (*request as H, *request.add(3), *request.add(4) as H, *request.add(9) as usize);
+        match stage {
+            // Antes da lista: perguntar por cada linha.
+            1 => 0x20,
+            // Antes de uma linha.
+            0x1_0001 => {
+                let (look, font) = (look(at), with(|app| app.strong).unwrap_or(0));
+                if look == Look::Plain || font == 0 {
+                    return 0;
+                }
+                SelectObject(dc, font);
+                // A escolhida fica com as cores da escolha.
+                if look == Look::Device && send(list, 0x102C, at, 2) == 0 {
+                    if let Some(color) = device_color() {
+                        *request.add(12) = color;
+                    }
+                }
+                2
+            }
+            _ => 0,
+        }
+    }
+}
+
 /// Um clique na coluna "Seu limite" abre a caixa dele. A lista do Windows 95 não
 /// diz em que coluna foi: as medidas dela dizem.
 fn limit_clicked(main: H, list: H) {
@@ -730,11 +821,17 @@ fn status_part(app: &crate::App, which: usize) -> Option<String> {
     }
 }
 
+const HELD: &str = "Lista parada enquanto a tecla Ctrl estiver apertada";
+const PAUSED: &str = "Atualização pausada (F5 lê de novo)";
+
 pub fn update_status() {
+    let held = held();
     let Some((bar, text)) = with(|app| {
         let list = if app.page == CHARTS { String::new() } else { format!("{}: {}   ", tr(PAGES[app.page].name), app.rows.iter().filter(|row| row.node == Node::No).count()) };
         let parts: Vec<String> = (0..STATUS_PARTS.len()).filter(|which| app.config.on(STATUS_PARTS[*which].0, STATUS_PARTS[*which].2)).filter_map(|which| status_part(app, which)).collect();
-        (app.controls.status, format!("{list}{}", parts.join("   ")))
+        // Números parados se passam por números de agora: a barra avisa.
+        let still = if paused(app) { tr(PAUSED) + "   " } else if held { tr(HELD) + "   " } else { String::new() };
+        (app.controls.status, format!("{still}{list}{}", parts.join("   ")))
     }) else {
         return;
     };
@@ -779,7 +876,7 @@ pub fn rebuild_menu() {
         return;
     }
     let file = Menu::popup();
-    file.item(SAVE_LIST, "&Salvar lista em arquivo…").item(OPTIONS, "&Opções…").line();
+    file.item(SAVE_LIST, "&Salvar lista em arquivo…").item(OPTIONS, "&Opções…").item(RESTORE, "Restaurar tudo ao padrão…").line();
     if crate::sys::windows().nt && crate::sys::windows().major >= 5 {
         file.item(LOCK, "&Bloquear o computador");
     }
@@ -809,7 +906,7 @@ pub fn rebuild_menu() {
     let view = Menu::popup();
     view.with_key(REFRESH, "&Atualizar agora", "F5").sub("&Velocidade de atualização", speeds).line();
     view.check(TREE, "Exibir itens em árvore", lists).item(CONTENT, "O &que esta página mostra…").line();
-    view.check(NAV_TABS, "Navegar por abas", !tree).check(NAV_TREE, "Navegar pela árvore lateral", tree).sub("Abas visíveis", visible).line();
+    view.check(NAV_TABS, "Navegar por abas", !tree).check(NAV_TREE, "Navegar pela árvore lateral", tree).sub("Abas visíveis", visible).sub("Partes da página", parts_menu()).line();
     let parts = Menu::popup();
     parts.check(STATUS, "Mostrar a barra de status", status).line();
     for (i, (key, name, usual)) in STATUS_PARTS.into_iter().enumerate() {
@@ -831,6 +928,10 @@ pub fn rebuild_menu() {
         }
         first += count;
     }
+    if first > 0 {
+        tools.line();
+    }
+    tools.item(KEPT, crate::keeplist::OPEN);
     let help = Menu::popup();
     help.item(ABOUT, "&Sobre o Explore your System");
 
@@ -845,12 +946,43 @@ pub fn rebuild_menu() {
     }
 }
 
-/// O que a página mostra: as colunas da lista, ou as seções da Performance.
-fn content_menu() {
+/// As partes que a pessoa pode esconder, e a volta da divisória ao lugar de fábrica.
+pub fn parts_menu() -> Menu {
+    let (shown, tree) = with(|app| (divider::PARTS.map(|(key, _)| app.config.on(key, true)), app.config.on("nav.tree", false))).unwrap_or_default();
+    let menu = Menu::popup();
+    for (i, (_, name)) in divider::PARTS.into_iter().enumerate() {
+        menu.check(PARTS + i, name, shown[i]);
+    }
+    if tree {
+        menu.line().item(PART_SIZES, "Restaurar o tamanho das divisórias");
+    }
+    menu
+}
+
+/// Mostra ou esconde uma parte. O teclado não fica no que sumiu.
+fn turn_part(key: &str) {
+    let on = toggle(key, true);
+    let Some((filter, list, chart)) = with(|app| (app.controls.filter, app.controls.list, app.controls.chart)) else { return };
+    if !on && key == divider::TOP {
+        // Um filtro que não se vê não esconde nada.
+        set_text(filter, "");
+    }
+    rearrange();
+    rebuild_menu();
+    unsafe {
+        if IsWindowVisible(GetFocus()) == 0 {
+            SetFocus(if IsWindowVisible(list) != 0 { list } else { chart });
+        }
+    }
+}
+
+/// O que a página mostra: as colunas da lista, ou as seções da Performance. `at`: onde foi o
+/// clique, se foi num gráfico.
+fn content_menu(at: Option<Point>) {
     let Some((main, page)) = with(|app| (app.main, app.page)) else { return };
     let menu = Menu::popup();
     if page == CHARTS {
-        charts::menu(main, menu);
+        charts::menu(main, menu, at);
         return tick();
     }
     let shown = with(|app| app.columns.clone()).unwrap_or_default();
@@ -873,9 +1005,13 @@ fn content_menu() {
     if page == pages::HISTORY && crate::sys::windows().nt {
         menu.line().check(501, crate::noted::NAME, with(|app| app.config.on(crate::noted::KEY, true)).unwrap_or(true));
     }
+    menu.line().sub("Partes da página", parts_menu());
     let chosen = menu.ask(main);
     if chosen == 0 {
         return;
+    }
+    if chosen >= PARTS {
+        return command(main, chosen);
     }
     if chosen == 501 {
         toggle(crate::noted::KEY, true);
@@ -946,8 +1082,13 @@ pub fn apply() {
     }
 }
 
-fn command(main: H, id: usize) {
+pub fn command(main: H, id: usize) {
     match id {
+        PART_SIZES => {
+            crate::app::forget(divider::WIDTH);
+            rearrange();
+        }
+        RESTORE => crate::restore_all(main),
         EXIT => crate::quit(),
         CLOSE => unsafe {
             PostMessageA(main, 0x10, 0, 0);
@@ -966,7 +1107,8 @@ fn command(main: H, id: usize) {
             inform(main, &text.join("\r\n"));
         }
         REFRESH => refresh(true),
-        CONTENT => content_menu(),
+        KEPT => crate::keeplist::open(main),
+        CONTENT => content_menu(None),
         NAV_TABS | NAV_TREE => {
             if with(|app| app.config.on("nav.tree", false)) != Some(id == NAV_TREE) {
                 save("nav.tree", (id == NAV_TREE) as i32);
@@ -978,6 +1120,7 @@ fn command(main: H, id: usize) {
             unsafe { SetWindowPos(main, if on { -1 } else { -2 }, 0, 0, 0, 0, 0x13) };
             rebuild_menu();
         }
+        _ if (PARTS..PART_SIZES).contains(&id) => turn_part(divider::PARTS[id - PARTS].0),
         STATUS => {
             toggle("window.status", true);
             reopen();
@@ -1004,6 +1147,7 @@ fn command(main: H, id: usize) {
             save("speed", id - SPEED);
             crate::start_clock();
             rebuild_menu();
+            update_status();
         }
         _ if (VISIBLE..VISIBLE + PAGES.len()).contains(&id) => {
             toggle(&format!("page.{}", PAGES[id - VISIBLE].key), true);
@@ -1047,6 +1191,11 @@ fn save_list(main: H) {
 /// Teclas da janela, antes de irem para o controle que está em uso.
 pub fn key(message: &Message) -> bool {
     let Some((main, filter, list)) = with(|app| (app.main, app.controls.filter, app.controls.list)) else { return false };
+    // Ctrl desce ou sobe: a barra diz na hora que a lista parou, e ela volta a andar.
+    if main != 0 && message.w == 0x11 && (message.message == 0x100 && message.l & 1 << 30 == 0 || message.message == 0x101) {
+        if message.message == 0x101 { tick() } else { update_status() }
+        return false;
+    }
     if main == 0 || message.message != 0x100 || unsafe { GetForegroundWindow() } != main {
         return false;
     }
@@ -1056,9 +1205,15 @@ pub fn key(message: &Message) -> bool {
         0x09 if ctrl => turn_page(unsafe { GetKeyState(0x10) } < 0),
         0x09 => next_control(focus, unsafe { GetKeyState(0x10) } < 0),
         0x74 => refresh(true),
-        0x46 if ctrl => unsafe {
-            SetFocus(filter);
-        },
+        0x46 if ctrl => {
+            // Quem pede o filtro o quer à vista.
+            if with(|app| app.config.on(divider::TOP, true)) == Some(false) {
+                turn_part(divider::TOP);
+            }
+            if unsafe { IsWindowVisible(filter) } != 0 {
+                unsafe { SetFocus(filter) };
+            }
+        }
         0x54 if ctrl => command(main, TREE),
         0x43 if ctrl && focus == list => actions::act(main, actions::COPY),
         0x2E if focus == list => actions::act(main, actions::DELETE_KEY),
@@ -1136,9 +1291,20 @@ pub unsafe extern "system" fn call(main: H, message: u32, w: usize, l: isize) ->
             0x4E => return notified(main, l),
             0x7B => {
                 // Menu de contexto do cabeçalho das colunas.
-                let list = with(|app| app.controls.list).unwrap_or(0);
-                if w != 0 && w != list && w == GetWindow(list, 5) || Some(w) == with(|app| app.controls.chart) {
-                    content_menu();
+                let Some((list, chart, nav, divider)) = with(|app| (app.controls.list, app.controls.chart, app.controls.nav, app.controls.divider)) else { return 0 };
+                let mut at = Point { x: l as i16 as i32, y: (l >> 16) as i16 as i32 };
+                if w != 0 && w != list && w == GetWindow(list, 5) || w == chart {
+                    content_menu((w == chart && l != -1).then_some(at));
+                    return 0;
+                }
+                // Na navegação, na barra ou no alto da página: as partes. O título da janela
+                // tem o menu dele.
+                ScreenToClient(main, &mut at);
+                if w == nav || w == divider && w != 0 || w == main && l != -1 && (0..client(main).bottom).contains(&at.y) {
+                    let chosen = parts_menu().ask(main);
+                    if chosen != 0 {
+                        command(main, chosen);
+                    }
                     return 0;
                 }
                 if w == list && l == -1 {
@@ -1202,6 +1368,8 @@ unsafe fn notified(main: H, l: isize) -> isize {
             });
             show_rows();
         }
+        // O Windows 95 de fábrica não pergunta: ali os nós ficam com a letra comum.
+        -12 if from == list => return unsafe { dress(l as *mut u32, |at| with(|app| app.rows.get(at).map(|row| look(row, app.depths.get(at).copied().unwrap_or(0)))).flatten().unwrap_or(Look::Plain)) },
         -2 if from == list && with(|app| app.page) == Some(pages::SENSORS) => limit_clicked(main, list),
         -3 if from == list => actions::act(main, actions::MAIN),
         -4 if from == list => actions::act(main, actions::MAIN),
@@ -1271,6 +1439,13 @@ mod tests {
         assert_eq!(keys(&arrange(&rows, "2", (0, false), true)), "m0 21");
         let rows = [node("b", Node::Fixed), node("a", Node::Fixed), row("1", Some("a"), 5), row("2", Some("b"), 1)];
         assert_eq!(keys(&arrange(&rows, "", (0, true), true)), "b0 21 a0 11", "os de lugar certo não saem dele");
+    }
+
+    #[test]
+    fn destaque_dos_nos() {
+        let node = Row { node: Node::Fixed, ..Row::default() };
+        let device = Row { device: true, ..node.clone() };
+        assert_eq!([look(&node, 0), look(&device, 1), look(&node, 1), look(&row("a", None, 0), 0)], [Look::Strong, Look::Device, Look::Plain, Look::Plain]);
     }
 
     #[test]

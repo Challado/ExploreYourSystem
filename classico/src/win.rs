@@ -45,6 +45,8 @@ imports! {
     fn WriteFile(file: H, from: *const u8, size: u32, written: *mut u32, overlapped: usize) -> i32;
     fn GetFileSize(file: H, high: *mut u32) -> u32;
     fn CreateDirectoryA(name: T, security: usize) -> i32;
+    fn DeleteFileA(name: T) -> i32;
+    fn MoveFileA(from: T, to: T) -> i32;
     fn FindFirstFileA(pattern: T, data: *mut u8) -> H;
     fn FindNextFileA(find: H, data: *mut u8) -> i32;
     fn FindClose(find: H) -> i32;
@@ -160,8 +162,11 @@ imports! {
     fn OemToCharBuffA(from: *const u8, to: *mut u8, size: u32) -> i32;
     fn GetDesktopWindow() -> H;
     fn SetFocus(window: H) -> H;
+    fn SetCapture(window: H) -> H;
+    fn ReleaseCapture() -> i32;
     fn GetFocus() -> H;
     fn GetKeyState(key: i32) -> i16;
+    fn GetAsyncKeyState(key: i32) -> i16;
     fn MessageBeep(kind: u32) -> i32;
     fn MessageBoxA(window: H, text: T, title: T, flags: u32) -> i32;
     fn GetWindowTextA(window: H, to: *mut u16, size: i32) -> i32;
@@ -201,6 +206,8 @@ imports! {
     fn SetTextColor(dc: H, color: u32) -> u32;
     fn GetTextMetricsA(dc: H, metrics: *mut i32) -> i32;
     fn CreateFontA(h: i32, w: i32, angle: i32, base: i32, weight: i32, italic: u32, underline: u32, strike: u32, charset: u32, out: u32, clip: u32, quality: u32, pitch: u32, face: *const u8) -> H;
+    fn GetObjectA(object: H, size: i32, to: *mut u8) -> i32;
+    fn CreateFontIndirectA(about: *const u8) -> H;
     fn GetDeviceCaps(dc: H, index: i32) -> i32;
 }
 "advapi32" {
@@ -273,6 +280,8 @@ late! {
 "kernel32" {
     fn CreateFileW(name: T, access: u32, share: u32, security: usize, how: u32, flags: u32, model: H) -> H = INVALID;
     fn CreateDirectoryW(name: T, security: usize) -> i32 = 0;
+    fn DeleteFileW(name: T) -> i32 = 0;
+    fn MoveFileW(from: T, to: T) -> i32 = 0;
     fn FindFirstFileW(pattern: T, data: *mut u8) -> H = INVALID;
     fn FindNextFileW(find: H, data: *mut u8) -> i32 = 0;
     fn SearchPathW(path: usize, name: T, extension: usize, size: u32, to: *mut u16, part: *mut usize) -> u32 = 0;

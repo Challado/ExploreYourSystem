@@ -6,9 +6,10 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use crate::app::{APP, App, forget, save, with};
+use crate::app::{APP, App, change, forget, save, with};
 use crate::aw;
 use crate::cell::Global;
+use crate::config::Config;
 use crate::draw::{BLUE, Frame, GREEN, OLIVE, RED, blend, spot};
 use crate::limits::Unit;
 use crate::past::{History, PERIODS, Trace, UNKNOWN};
@@ -16,6 +17,7 @@ use crate::sensors::{chart_setting, undrawn};
 use crate::sys::permille;
 use crate::text::*;
 use crate::ui::{Menu, copy};
+use crate::usage::{self, Measure};
 use crate::win::*;
 
 /// As seções da página: a chave gravada e o nome. A ordem na página é a de `items`.
@@ -70,6 +72,7 @@ struct Chart {
     top: u32,
     /// Quantas colunas da página ocupa (de 12).
     span: i32,
+    who: Option<Measure>,
 }
 
 enum Item {
@@ -77,16 +80,104 @@ enum Item {
     Block(blocks::Block),
 }
 
+/// Uma coisa da página, e de quem ela é: a seção ("charts.cpu"), uma das várias da seção
+/// ("charts.cores#2") ou um gráfico que a pessoa acrescentou ("chart.…").
+struct Piece {
+    id: String,
+    item: Item,
+}
+
+/// O que se tirou de uma seção de vários gráficos.
+const OFF: &str = "charts.off.";
+
+fn off_key(id: &str) -> String {
+    format!("{OFF}{}", id.strip_prefix("charts.").unwrap_or(id))
+}
+
+fn section_of(id: &str) -> &str {
+    id.split('#').next().unwrap_or(id)
+}
+
+fn is_shown(config: &Config, id: &str) -> bool {
+    id.starts_with("chart.") || config.on(section_of(id), true) && !config.on(&off_key(id), false)
+}
+
+/// Mostra ou esconde a seção inteira.
+fn turn(config: &mut Config, section: &str, on: bool) {
+    config.set(section, on as i32);
+    for key in config.names(&off_key(&format!("{section}#"))) {
+        config.remove(&key);
+    }
+}
+
+/// Tira um gráfico. `all`: todos os da página, com os escondidos: ao sair o último da seção, é
+/// ela que sai.
+fn take(config: &mut Config, id: &str, all: &[String]) {
+    let section = section_of(id);
+    if id.starts_with("chart.") {
+        config.remove(id);
+    } else if all.iter().any(|other| other != id && section_of(other) == section && is_shown(config, other)) {
+        config.set(&off_key(id), 1);
+    } else {
+        turn(config, section, false);
+    }
+}
+
+/// Traz de volta um gráfico de uma seção: se ela estava escondida, vem só ele.
+fn bring(config: &mut Config, id: &str, all: &[String]) {
+    let section = section_of(id);
+    if !config.on(section, true) {
+        turn(config, section, true);
+        all.iter().filter(|other| *other != id && section_of(other) == section).for_each(|other| config.set(&off_key(other), 1));
+    }
+    config.remove(&off_key(id));
+}
+
+/// Nenhum gráfico, nem os que a pessoa acrescentou.
+fn clear(config: &mut Config) {
+    config.names("chart.").iter().for_each(|key| config.remove(key));
+    SECTIONS.iter().for_each(|(key, _)| turn(config, key, false));
+}
+
+/// A página como vem de fábrica.
+fn usual(config: &mut Config) {
+    ["chart.", "charts."].iter().flat_map(|start| config.names(start)).collect::<Vec<_>>().iter().for_each(|key| config.remove(key));
+}
+
 /// O que cada gráfico precisa saber para nascer.
 struct Maker<'a> {
     app: &'a App,
     period: usize,
-    items: Vec<Item>,
+    /// Também o que está escondido: é a lista do menu.
+    every: bool,
+    /// A seção de agora e, nas de vários gráficos, qual deles é o próximo.
+    section: &'static str,
+    part: String,
+    items: Vec<Piece>,
+    /// De que medida o quadro do próximo gráfico diz quem mais usou.
+    who: Option<Measure>,
 }
 
 impl Maker<'_> {
     fn on(&self, section: &str) -> bool {
-        self.app.config.on(SECTIONS.iter().find(|(key, _)| key.strip_prefix("charts.") == Some(section)).map_or("", |s| s.0), true)
+        self.every || self.app.config.on(SECTIONS.iter().find(|(key, _)| key.strip_prefix("charts.") == Some(section)).map_or("", |s| s.0), true)
+    }
+
+    /// Começa uma seção, se ela aparece.
+    fn begin(&mut self, section: &'static str) -> bool {
+        (self.section, self.part, self.who) = (section, String::new(), None);
+        self.on(section)
+    }
+
+    fn push(&mut self, item: Item) {
+        let id = match self.part.as_str() {
+            _ if self.section.starts_with("chart.") => self.part.clone(),
+            "" => format!("charts.{}", self.section),
+            part => format!("charts.{}#{}", self.section, part.replace(['=', '\r', '\n'], "-").trim()),
+        };
+        if self.every || is_shown(&self.app.config, &id) {
+            self.items.push(Piece { id, item });
+        }
     }
 
     fn series(&self, name: &str, history: &History, color: u32, filled: bool, unit: Unit) -> Series {
@@ -98,7 +189,7 @@ impl Maker<'_> {
     fn chart(&mut self, title: String, series: Vec<Series>, least: u32, most: Option<u32>, span: i32) {
         let peak = series.iter().map(|one| one.trace.max()).max().unwrap_or(0);
         let top = most.unwrap_or_else(|| (peak as u64 * 11 / 10).min(UNKNOWN as u64) as u32).max(least);
-        self.items.push(Item::Chart(Chart { title, series, note: String::new(), top, span }));
+        self.push(Item::Chart(Chart { title, series, note: String::new(), top, span, who: self.who }));
     }
 
     fn one(&mut self, title: String, history: &History, color: u32, unit: Unit, least: u32, most: Option<u32>, span: i32) {
@@ -114,10 +205,11 @@ impl Maker<'_> {
 
     /// Um gráfico para cada medida, na mesma linha.
     fn each(&mut self, keys: &[(&str, &'static str)]) {
-        let found = self.measures(keys);
+        let found: Vec<_> = keys.iter().flat_map(|one| self.measures(&[*one]).into_iter().map(|series| (one.0, series))).collect();
         let span = 12 / (found.len().max(1) as i32);
-        for mut series in found {
+        for (key, mut series) in found {
             (series.color, series.filled) = (BLUE, true);
+            self.part = key.to_string();
             self.chart(series.name.clone(), Vec::from([series]), 10, None, span);
         }
     }
@@ -132,77 +224,85 @@ impl Maker<'_> {
             })
             .collect();
         if !found.is_empty() {
+            self.part = title.to_string();
             self.chart(tr(title), found, least, None, span);
         }
     }
 }
 
-fn items(app: &App) -> Vec<Item> {
+/// O que a página mostra; com `every`, também o que está escondido.
+fn items(app: &App, every: bool) -> Vec<Piece> {
     let sys = &app.sys;
-    let mut make = Maker { app, period: PERIODS[period(app)], items: Vec::new() };
-    if make.on("cpu") {
+    let mut make = Maker { app, period: PERIODS[period(app)], every, section: "", part: String::new(), items: Vec::new(), who: None };
+    if make.begin("cpu") {
+        make.who = Some(Measure::Cpu);
         make.one(tr("Uso de CPU"), &sys.cpu_history, BLUE, Unit::PerMille, 1000, Some(1000), 12);
         let top = sys.processes.iter().filter(|p| p.pid != 0).max_by_key(|p| p.cpu).filter(|p| p.cpu.unwrap_or(0) > 0);
-        if let (Some(process), Some(Item::Chart(chart))) = (top, make.items.last_mut()) {
+        if let (Some(process), Some(Piece { item: Item::Chart(chart), .. })) = (top, make.items.last_mut()) {
             chart.note = fill("Maior consumo: {0} ({1} %)", &[&process.name, &tenths(process.cpu.unwrap_or(0) as u64)]);
         }
     }
-    if make.on("cores") && sys.cores.len() > 1 {
+    if make.begin("cores") && sys.cores.len() > 1 {
         let span = match sys.cores.len() {
             2 => 6,
             3 => 4,
             4 => 3,
             _ => 2,
         };
+        make.who = Some(Measure::Cpu);
         for (i, history) in sys.core_history.iter().enumerate() {
+            make.part = i.to_string();
             make.one(fill("Processador lógico {0}", &[&(i + 1).to_string()]), history, BLUE, Unit::PerMille, 1000, Some(1000), span);
         }
     }
-    if make.on("numbers") {
-        make.items.push(Item::Block(blocks::numbers(app)));
+    if make.begin("numbers") {
+        make.push(Item::Block(blocks::numbers(app)));
     }
-    if make.on("top") {
-        make.items.push(Item::Block(blocks::consumers(app)));
+    if make.begin("top") {
+        make.push(Item::Block(blocks::consumers(app)));
     }
     let (clock, kernel) = (
         if make.on("clock") { make.measures(&[("cpu|Frequência", "Frequência do processador")]) } else { Vec::new() },
         if make.on("kernel") { make.measures(&[("cpu|Tempo privilegiado", "Tempo privilegiado"), ("cpu|Tempo em DPC", "Tempo em DPC"), ("cpu|Tempo em interrupções", "Tempo em interrupções")]) } else { Vec::new() },
     );
     let span = if clock.is_empty() || kernel.is_empty() { 12 } else { 6 };
-    if !clock.is_empty() {
+    if make.begin("clock") && !clock.is_empty() {
         make.chart(tr("Frequência do processador"), clock, 100, None, span);
     }
-    if !kernel.is_empty() {
+    if make.begin("kernel") && !kernel.is_empty() {
         make.chart(tr("Tempo do Windows e dos drivers"), kernel, 50, None, span);
     }
-    if make.on("activity") {
+    if make.begin("activity") {
         make.each(&[("cpu|Trocas de contexto por segundo", "Trocas de contexto por segundo"), ("cpu|Chamadas ao sistema por segundo", "Chamadas ao sistema por segundo"), ("cpu|Interrupções por segundo", "Interrupções por segundo")]);
     }
-    if make.on("counts") {
+    if make.begin("counts") {
         make.each(&[("windows|Processos", "Processos"), ("windows|Threads", "Threads"), ("windows|Identificadores", "Identificadores")]);
     }
     let faults = make.on("faults") && sys.faults.is_some();
-    if make.on("memory") {
+    if make.begin("memory") {
+        make.who = Some(Measure::Memory);
         let series = Vec::from([make.series("RAM", &sys.ram_history, BLUE, true, Unit::PerMille), make.series("Swap", &sys.swap_history, OLIVE, false, Unit::PerMille)]);
         make.chart(tr("RAM / swap usadas"), series, 1000, Some(1000), if faults { 6 } else { 12 });
     }
-    if faults {
+    if make.begin("faults") && faults {
         let span = if make.on("memory") { 6 } else { 12 };
         make.one(tr("Páginas buscadas por segundo"), &sys.fault_history, OLIVE, Unit::Count, 100, None, span);
     }
-    if make.on("composition") {
-        make.items.push(Item::Block(blocks::composition(app)));
+    if make.begin("composition") {
+        make.push(Item::Block(blocks::composition(app)));
     }
-    if make.on("io") && sys.files.is_some() {
+    if make.begin("io") && sys.files.is_some() {
         for (history, name) in sys.file_history.iter().zip(["Leituras E/S", "Gravações E/S", "Outros E/S"]) {
+            make.part = name.to_string();
             make.one(tr(name), history, BLUE, Unit::Rate, 10_240, None, 4);
         }
     }
-    if make.on("disk") {
+    if make.begin("disk") {
+        make.who = Some(Measure::Disk);
         let series = Vec::from([make.series(&tr("leituras"), &sys.read_history, GREEN, true, Unit::Rate), make.series(&tr("gravações"), &sys.write_history, RED, false, Unit::Rate)]);
         make.chart(tr("Disco"), series, 10_240, None, if make.on("net") { 6 } else { 12 });
     }
-    if make.on("net") {
+    if make.begin("net") {
         let unit = Unit::Traffic(app.config.on("net.bits", false));
         let series = Vec::from([make.series(&tr("Recebimento"), &sys.down_history, BLUE, true, unit), make.series(&tr("Envio"), &sys.up_history, RED, false, unit)]);
         make.chart(tr("Uso de rede"), series, 10_240, None, if make.on("disk") { 6 } else { 12 });
@@ -212,23 +312,27 @@ fn items(app: &App) -> Vec<Item> {
         if drive.name.is_empty() { name } else { format!("{name}: {}", drive.name) }
     };
     // Com um disco só, o de cima já é ele.
-    if make.on("drives") && sys.drives.len() > 1 {
-        for drive in &sys.drives {
+    if make.begin("drives") && sys.drives.len() > 1 {
+        for (i, drive) in sys.drives.iter().enumerate() {
+            // Pelo nome, que o número muda; discos iguais, pela ordem entre eles.
+            let twins = sys.drives[..i].iter().filter(|other| other.name == drive.name).count();
+            make.part = format!("{} {}", drive.name, twins + 1);
             let series = Vec::from([make.series(&tr("leituras"), &drive.read_history, GREEN, true, Unit::Rate), make.series(&tr("gravações"), &drive.write_history, RED, false, Unit::Rate)]);
             make.chart(named(drive), series, 10_240, None, if sys.drives.len() == 2 { 6 } else { 4 });
         }
     }
-    if make.on("response") && !sys.drives.is_empty() {
+    if make.begin("response") && !sys.drives.is_empty() {
         for (title, unit, least, most) in [("Carga dos discos (tempo ocupado)", Unit::PerMille, 1000, Some(1000)), ("Tempo por operação dos discos", Unit::Wait, 100, None)] {
             let series = sys.drives.iter().take(MOST).enumerate().map(|(i, drive)| {
                 let history = if unit == Unit::Wait { &drive.wait_history } else { &drive.load_history };
                 make.series(&named(drive), history, PALETTE[i % PALETTE.len()], sys.drives.len() == 1, unit)
             });
             let series = series.collect();
+            make.part = title.to_string();
             make.chart(tr(title), series, least, most, 6);
         }
     }
-    if make.on("sensors") {
+    if make.begin("sensors") {
         let has = |unit: Unit| app.sensors.all().iter().any(|(reading, _)| reading.unit == unit);
         let span = if has(Unit::Celsius) && has(Unit::Power) { 6 } else { 12 };
         make.every("Temperaturas", Unit::Celsius, 60, span);
@@ -238,6 +342,7 @@ fn items(app: &App) -> Vec<Item> {
     let chosen = app.config.names("chart.");
     let span = if chosen.len() == 1 { 12 } else { 6 };
     for (i, setting) in chosen.iter().enumerate() {
+        (make.section, make.part) = ("chart.", setting.clone());
         let (reading, past) = app.sensors.charted(setting);
         let name = match reading {
             Some(reading) => full_name(reading),
@@ -455,24 +560,37 @@ struct Probe {
     /// Há quantos milésimos de segundo foi.
     ago: u64,
     lines: Vec<Line>,
+    /// Quem mais usava aquilo.
+    leader: Option<String>,
+}
+
+/// O que a página mostra, onde fica cada coisa e a altura de tudo.
+fn placed(app: &App, all: Rect) -> (Vec<Piece>, Vec<Place>, i32) {
+    let items = items(app, false);
+    let columns = all.width();
+    let spans: Vec<_> = items.iter().map(|piece| match &piece.item {
+        Item::Chart(chart) => (chart.span, None),
+        Item::Block(block) => (12, Some(block.height(app, columns - 2 * app.px(8)))),
+    }).collect();
+    let (places, tall) = arrange(&spans, all.width(), all.height(), app.px(8), app.px(96));
+    (items, places, tall)
 }
 
 /// Desenha a página, rolada, e devolve a altura dela toda.
 fn paint(app: &App, dc: H, all: Rect, scroll: i32) -> i32 {
     let frame = Frame::new(dc, all, 0xFFFFFF);
-    let items = items(app);
-    let columns = all.width();
-    let spans: Vec<_> = items.iter().map(|item| match item {
-        Item::Chart(chart) => (chart.span, None),
-        Item::Block(block) => (12, Some(block.height(app, columns - 2 * app.px(8)))),
-    }).collect();
-    let (places, tall) = arrange(&spans, all.width(), all.height(), app.px(8), app.px(96));
+    let (items, places, tall) = placed(app, all);
+    if items.is_empty() {
+        let (line, middle) = (app.px(16), all.height() * 2 / 5);
+        frame.text(app.bold, Rect { top: middle - line, bottom: middle, ..all }, &tr("Nenhum gráfico à mostra."), TEXT, 1);
+        frame.paragraph(app.font, Rect { left: all.left + line, right: all.right - line, top: middle + line / 4, ..all }, &tr("Clique com o botão direito para escolher o que mostrar."), DIM);
+    }
     let mouse = MOUSE.with(|at| *at);
     let (mut probe, mut first) = (None, true);
     for place in places {
         let area = Rect { top: place.area.top - scroll, bottom: place.area.bottom - scroll, ..place.area };
         let shown = area.bottom > 0 && area.top < all.bottom;
-        match &items[place.item] {
+        match &items[place.item].item {
             Item::Block(block) if shown => block.draw(app, &frame, area),
             Item::Chart(chart) => {
                 if shown {
@@ -579,7 +697,11 @@ fn draw_chart(app: &App, frame: &Frame, chart: &Chart, area: Rect, first: bool, 
         lines.push(Line { color: one.color, name: one.name.clone(), texts: [say(Some(value).filter(|v| *v != UNKNOWN)), say(average), say(average.map(|_| one.trace.max()))], value });
     }
     if !lines.is_empty() {
-        *probe = Some(Probe { x, plot, ago, lines });
+        let every = app.sys.every;
+        // Um ponto que junta várias leituras vai até esse tanto para trás.
+        let length = chart.series.first().map_or(0, |one| (one.trace.every as u64 - 1) * every as u64);
+        let leader = chart.who.and_then(|who| usage::leader(who, ago, length, every)).map(|(name, value)| fill("Maior consumo: {0} ({1})", &[&name, &value]));
+        *probe = Some(Probe { x, plot, ago, lines, leader });
     }
 }
 
@@ -608,7 +730,10 @@ fn tooltip(app: &App, frame: &Frame, mut probe: Probe, all: Rect, mouse: i32) {
     let columns = [0, 1, 2].map(|i| probe.lines.iter().map(|line| &line.texts[i]).chain([&titles[i]]).map(|text| frame.width(app.font, text)).max().unwrap_or(0) + s(10));
     let name = probe.lines.iter().map(|line| frame.width(app.font, &line.name) + s(14)).chain([frame.width(app.font, &when)]).max().unwrap_or(0) + s(4);
     let name = name.min(all.width() - columns.iter().sum::<i32>() - s(16)).max(s(40));
-    let (width, height) = (name + columns.iter().sum::<i32>() + s(10), row * (1 + probe.lines.len() as i32) + s(6));
+    let leader = probe.leader.as_deref().unwrap_or("");
+    let wide = (name + columns.iter().sum::<i32>()).max(frame.width(app.font, leader)).min(all.width() - s(10));
+    let name = wide - columns.iter().sum::<i32>();
+    let (width, height) = (wide + s(10), row * (1 + probe.lines.len() + probe.leader.is_some() as usize) as i32 + s(6));
     // Ao lado do ponto, sem cobri-lo, e sempre dentro da página.
     let left = if probe.x + s(12) + width <= all.right { probe.x + s(12) } else { (probe.x - s(12) - width).max(0) };
     let top = (mouse + s(14)).min(all.bottom - height).max(0);
@@ -631,22 +756,61 @@ fn tooltip(app: &App, frame: &Frame, mut probe: Probe, all: Rect, mouse: i32) {
         frame.text(app.font, Rect::new(left + s(17), y, left + s(5) + name, y + row), &line.name, TEXT, 0);
         cells(y, &line.texts, true);
     }
+    frame.text(app.font, Rect::new(left + s(5), y + row, left + s(5) + wide, y + row * 2), leader, TEXT, 0);
 }
 
-/// O que a página mostra: as seções, o período, os gráficos que a pessoa acrescenta.
-pub fn menu(owner: H, menu: Menu) {
+/// O que está neste ponto da tela: um gráfico ou um bloco da página.
+fn under(app: &App, mut at: Point) -> Option<String> {
+    let mut all = Rect::default();
+    unsafe {
+        ScreenToClient(app.controls.chart, &mut at);
+        GetClientRect(app.controls.chart, &mut all);
+    }
+    let y = at.y + SCROLL.with(|scroll| *scroll);
+    let (mut items, places, _) = placed(app, all);
+    let place = places.iter().find(|place| at.x >= place.area.left && at.x < place.area.right && y >= place.area.top && y < place.area.bottom)?;
+    Some(items.swap_remove(place.item).id)
+}
+
+/// O que a página mostra: as seções, o período, os gráficos que a pessoa acrescenta. `at`: onde
+/// foi o clique, se foi na página.
+pub fn menu(owner: H, menu: Menu, at: Option<Point>) {
     const PERIOD: usize = 40;
     const COPY: usize = 50;
+    const REMOVE: usize = 51;
+    const CLEAR: usize = 52;
+    const USUAL: usize = 53;
     const OWN: usize = 100;
-    let Some((shown, chosen, every, now)) = with(|app| {
+    /// Um gráfico de uma seção de vários.
+    const PIECE: usize = 0x4000;
+    let Some((shown, pieces, chosen, every, now, this)) = with(|app| {
         let shown = SECTIONS.map(|(key, _)| app.config.on(key, true));
+        let pieces: Vec<(String, String, bool)> = items(app, true).into_iter().map(|piece| {
+            let on = is_shown(&app.config, &piece.id);
+            (piece.id, if let Item::Chart(chart) = piece.item { chart.title } else { String::new() }, on)
+        }).collect();
         let chosen: Vec<(String, String)> = app.config.names("chart.").into_iter().map(|key| (app.config.get(&key).unwrap_or("").to_string(), key)).map(|(name, key)| (key, name)).collect();
-        (shown, chosen, app.sys.every, period(app))
+        (shown, pieces, chosen, app.sys.every, period(app), at.and_then(|at| under(app, at)))
     }) else {
         return;
     };
-    for (i, (_, name)) in SECTIONS.iter().enumerate() {
-        menu.check(i + 1, name, shown[i]);
+    if this.is_some() {
+        menu.item(REMOVE, "Remover este gráfico").line();
+    }
+    let sections = Menu::popup();
+    for (i, (key, name)) in SECTIONS.iter().enumerate() {
+        let inside: Vec<_> = pieces.iter().enumerate().filter(|(_, (id, ..))| section_of(id) == *key).collect();
+        if inside.len() < 2 {
+            sections.check(i + 1, name, shown[i]);
+            continue;
+        }
+        // De vários, cada um pode ficar ou sair.
+        let sub = Menu::popup();
+        sub.check(i + 1, "Todos", inside.iter().all(|(_, (.., on))| *on)).line();
+        for (at, (_, title, on)) in &inside {
+            sub.literal(PIECE + at, title, *on);
+        }
+        sections.sub_marked(name, sub, inside.iter().any(|(_, (.., on))| *on));
     }
     let periods = Menu::popup();
     for (i, period) in PERIODS.into_iter().enumerate() {
@@ -685,9 +849,23 @@ pub fn menu(owner: H, menu: Menu) {
         own.check(OWN + list.len(), &absent(&name), true);
         list.push((setting, name));
     }
-    menu.line().sub("Período dos gráficos", periods).sub_marked("+ Novo gráfico", own, !chosen.is_empty()).item(COPY, "Copiar os números de agora");
+    menu.sub_marked("+ Novo gráfico", own, !chosen.is_empty()).sub("Seções da página", sections).sub("Período dos gráficos", periods).line();
+    menu.item(COPY, "Copiar os números de agora").item(CLEAR, "Remover todos os gráficos").item(USUAL, "Restaurar a página padrão").line().sub("Partes da página", crate::window::parts_menu());
+    let ids: Vec<String> = pieces.iter().map(|piece| piece.0.clone()).collect();
     match menu.ask(owner) {
         0 => {}
+        REMOVE => {
+            if let Some(id) = this {
+                change(|config| take(config, &id, &ids));
+            }
+        }
+        CLEAR => change(clear),
+        USUAL => change(usual),
+        id if id >= crate::window::PARTS => crate::window::command(owner, id),
+        id if id >= PIECE => {
+            let Some((id, _, on)) = pieces.get(id - PIECE) else { return };
+            change(|config| if *on { take(config, id, &ids) } else { bring(config, id, &ids) });
+        }
         id @ PERIOD..COPY => save("charts.period", id - PERIOD),
         COPY => {
             if let Some(text) = with(|app| blocks::numbers(app).text()) {
@@ -699,8 +877,10 @@ pub fn menu(owner: H, menu: Menu) {
             if chosen.iter().any(|(there, _)| there == setting) { forget(setting) } else { save(setting, name) }
         }
         id => {
-            if let Some(((key, _), on)) = SECTIONS.iter().zip(shown).nth(id - 1) {
-                save(key, !on as i32);
+            if let Some((key, _)) = SECTIONS.get(id - 1) {
+                // Com algum escondido, a seção volta inteira.
+                let whole = pieces.iter().filter(|(id, ..)| section_of(id) == *key).all(|(.., on)| *on) && shown[id - 1];
+                change(|config| turn(config, key, !whole));
             }
         }
     }
@@ -715,6 +895,32 @@ mod tests {
         assert_eq!([10, 60, 90, 600, 3600, 5400].map(span_text), ["10 s", "1 min", "1 min 30 s", "10 min", "1 h", "1 h 30 min"]);
         assert_eq!((step(599, 600, 56), step(599, 100, 56), step(86_000, 600, 56)), (60, 600, 14_400));
         assert_eq!((lasting(60, 1000), lasting(PERIODS[3], 1000), period_name(PERIODS[4], 500)), (59_000, 3_588_000, "12 h".to_string()));
+    }
+
+    #[test]
+    fn tirar_e_trazer_graficos() {
+        let mut config = Config::load(Some("Z:\\nao\\existe.ini".to_string()));
+        let all: Vec<String> = ["charts.cpu", "charts.cores#0", "charts.cores#1", "charts.cores#2", "chart.HD|Temperatura"].iter().map(|id| id.to_string()).collect();
+        config.set(&all[4], "HD: Temperatura");
+        let shown = |config: &Config| all[..4].iter().map(|id| if is_shown(config, id) { '1' } else { '0' }).collect::<String>();
+        assert_eq!(shown(&config), "1111");
+        take(&mut config, &all[0], &all);
+        take(&mut config, &all[2], &all);
+        assert_eq!(shown(&config), "0101");
+        take(&mut config, &all[1], &all);
+        take(&mut config, &all[3], &all);
+        assert_eq!((shown(&config).as_str(), config.on("charts.cores", true), config.names(OFF).len()), ("0000", false, 0), "saiu o último: a seção é que está escondida");
+        bring(&mut config, &all[2], &all);
+        assert_eq!(shown(&config), "0010", "só o que se pediu");
+        turn(&mut config, "charts.cores", true);
+        assert_eq!(shown(&config), "0111");
+        take(&mut config, &all[4], &all);
+        assert!(config.names("chart.").is_empty());
+        config.set(&all[4], "HD: Temperatura");
+        clear(&mut config);
+        assert!(shown(&config) == "0000" && SECTIONS.iter().all(|(key, _)| !config.on(key, true)) && config.names("chart.").is_empty());
+        usual(&mut config);
+        assert!(shown(&config) == "1111" && config.names("chart").is_empty());
     }
 
     #[test]

@@ -17,6 +17,8 @@ const FILE: &str = "exploreyoursystem-classico.ini";
 pub struct Config {
     path: String,
     entries: Vec<(String, String)>,
+    /// O arquivo já foi zerado para a próxima vez: nada mais se grava nele.
+    closed: bool,
 }
 
 impl Config {
@@ -25,7 +27,7 @@ impl Config {
         let path = given.unwrap_or_else(place);
         let text = read_file(&path).map(|bytes| String::from_utf8_lossy(&bytes).to_string()).unwrap_or_default();
         let entries = text.lines().filter_map(|line| line.split_once('=')).map(|(k, v)| (k.trim().to_string(), v.trim().to_string())).collect();
-        let mut config = Self { path, entries };
+        let mut config = Self { path, entries, closed: false };
         config.make_room();
         config
     }
@@ -87,8 +89,28 @@ impl Config {
     }
 
     pub fn save(&self) -> bool {
-        let text: String = self.entries.iter().map(|(k, v)| format!("{k}={v}\r\n")).collect();
-        write_file(&self.path, text.as_bytes())
+        self.closed || write_file(&self.path, self.text().as_bytes())
+    }
+
+    fn text(&self) -> String {
+        self.entries.iter().map(|(k, v)| format!("{k}={v}\r\n")).collect()
+    }
+
+    /// Onde fica a cópia das escolhas quando tudo volta ao padrão.
+    pub fn copy_path(&self) -> String {
+        format!("{}.anterior", self.path)
+    }
+
+    /// Guarda uma cópia, esvazia o arquivo (sem apagá-lo: é ele que diz que o programa é
+    /// portátil) e não grava mais nada. No erro, o arquivo que não se conseguiu gravar.
+    pub fn reset(&mut self) -> Result<(), String> {
+        for (path, text) in [(self.copy_path(), self.text()), (self.path.clone(), String::new())] {
+            if !write_file(&path, text.as_bytes()) {
+                return Err(path);
+            }
+        }
+        self.closed = true;
+        Ok(())
     }
     pub fn path(&self) -> &str {
         &self.path
@@ -162,6 +184,18 @@ pub fn write_file(path: &str, bytes: &[u8]) -> bool {
     }
 }
 
+/// Um arquivo nosso ao lado das configurações, com o nome delas no começo.
+pub fn beside(ini: &str, name: &str) -> String {
+    format!("{}-{name}", ini.strip_suffix(".ini").unwrap_or(ini))
+}
+
+/// Troca o arquivo `to` pelo `from`, que deixa de existir.
+pub fn replace(from: &str, to: &str) -> bool {
+    let (from, to) = (z(from), z(to));
+    aw!(DeleteFileA / DeleteFileW(to.ptr()));
+    aw!(MoveFileA / MoveFileW(from.ptr(), to.ptr())) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -169,7 +203,7 @@ mod tests {
     #[test]
     fn coluna_nova_nos_sensores() {
         for (before, after) in [("0,1,4", "0,1,3,5,6"), ("0,1,2", "0,1,2,3,5")] {
-            let mut config = Config { path: String::new(), entries: Vec::new() };
+            let mut config = Config { path: String::new(), entries: Vec::new(), closed: false };
             config.set("sensors.columns", before);
             config.set("sensors.width4", 77);
             config.make_room();
@@ -177,11 +211,40 @@ mod tests {
             assert_eq!((config.get("sensors.columns"), config.get("sensors.width4"), config.number("sensors.width6", 0)), (Some(after), None, 77));
         }
         // Quem já tinha a do limite só ganha a do meio.
-        let mut config = Config { path: String::new(), entries: Vec::new() };
+        let mut config = Config { path: String::new(), entries: Vec::new(), closed: false };
         for (key, value) in [("sensors.layout", "2"), ("sensors.columns", "0,1,3,4"), ("sensors.width3", "60"), ("sensors.sort", "3")] {
             config.set(key, value);
         }
         config.make_room();
         assert_eq!((config.get("sensors.columns"), config.get("sensors.width4"), config.get("sensors.sort")), (Some("0,1,3,4,5"), Some("60"), Some("4")));
+    }
+    #[test]
+    fn um_arquivo_no_lugar_do_outro() {
+        let ini = std::env::temp_dir().join("eys-classico-troca.ini").to_string_lossy().to_string();
+        let (old, fresh) = (beside(&ini, "usage.txt"), beside(&ini, "novo.txt"));
+        assert!(old.ends_with("eys-classico-troca-usage.txt"));
+        assert!(write_file(&old, b"velho") && write_file(&fresh, b"novo") && replace(&fresh, &old));
+        assert_eq!((read_file(&old).as_deref(), exists(&fresh)), (Some(&b"novo"[..]), false));
+    }
+    #[test]
+    fn tudo_ao_padrao() {
+        let path = std::env::temp_dir().join("eys-classico-padrao.ini").to_string_lossy().to_string();
+        let mut config = Config::load(Some(path.clone()));
+        config.set("nav.tree", 1);
+        for key in ["tray.hint", crate::usage::KEY, crate::alerts::STARTUP_KEY] {
+            config.set(key, 0);
+        }
+        config.set(crate::alerts::KINDS[0].1, "a.exe:1");
+        assert!(config.save() && config.reset().is_ok());
+        // O que o programa ainda gravar ao fechar não chega ao arquivo.
+        config.set("window.width", 300);
+        assert!(config.save());
+        assert_eq!(read_file(&path), Some(Vec::new()));
+        assert_eq!(Config::load(Some(config.copy_path())).get("nav.tree"), Some("1"));
+        let after = Config::load(Some(path));
+        assert_eq!((after.get("nav.tree"), after.on("tray.hint", true), after.on(crate::usage::KEY, true), crate::alerts::any(&after)), (None, true, true, false));
+        config.path = "Z:\\nao\\existe.ini".to_string();
+        config.closed = false;
+        assert!(config.reset().is_err() && !config.closed);
     }
 }

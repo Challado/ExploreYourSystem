@@ -464,7 +464,7 @@ impl Sensors {
             if !self.told.contains(&disk.key) {
                 self.told.push(disk.key.clone());
                 let why = fill("no limite: {0}; faça uma cópia do que importa", &[&disk.failing.join(", ")]);
-                alerts.push(Alert { title: "Disco prestes a falhar", text: format!("{}\r\n{why}", disk.name), key: format!("{}|state", disk.key) });
+                alerts.push(Alert { title: "Disco prestes a falhar", text: format!("{}\r\n{why}", disk.name), page: crate::pages::SENSORS, key: format!("{}|state", disk.key) });
             }
         }
         self.readings = self.measure(sys, config.on("net.bits", false)).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
@@ -780,7 +780,7 @@ impl Sensors {
                 for (reading, _) in self.readings.iter().filter(|(reading, _)| reading.root == root && reading.group != root) {
                     if reading.group != last {
                         last = &reading.group;
-                        rows.push(node(last, Some(root), reading.device.clone()));
+                        rows.push(Row { device: true, ..node(last, Some(root), reading.device.clone()) });
                         self.group(last, &mut rows);
                     }
                 }
@@ -794,7 +794,7 @@ impl Sensors {
     }
 
     fn disk(&self, disk: &Disk, rows: &mut Vec<Row>) {
-        rows.push(node(&disk.key, Some("disk"), disk.name.clone()));
+        rows.push(Row { device: true, ..node(&disk.key, Some("disk"), disk.name.clone()) });
         let (state, detail) = match (disk.failing.is_empty(), disk.worrying.is_empty()) {
             _ if !disk.smart => ("indisponível", tr("este disco não responde ao SMART")),
             (false, _) => ("Falha prevista", fill("no limite: {0}; faça uma cópia do que importa", &[&disk.failing.join(", ")])),

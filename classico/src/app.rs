@@ -19,6 +19,8 @@ pub const WM_SHOW: u32 = 0x8002;
 #[derive(Clone, Default)]
 pub struct Controls {
     pub nav: H,
+    /// Entre a árvore lateral e a página.
+    pub divider: H,
     pub title: H,
     pub hint: H,
     pub filter: H,
@@ -46,6 +48,8 @@ pub struct App {
     pub hover: Option<Point>,
     pub font: H,
     pub bold: H,
+    /// A letra das listas em negrito, do mesmo tamanho dela.
+    pub strong: H,
     /// A altura da letra: 13 numa tela comum. Todas as medidas saem dela.
     pub unit: i32,
 
@@ -87,10 +91,27 @@ impl App {
         // O que está no popup se lê enquanto ele está à vista, e de vez em quando fora dele.
         let watched = watched || self.popup != 0 && unsafe { IsWindowVisible(self.popup) } != 0 && self.config.get(crate::tray::SENSORS).is_some_and(|list| !list.is_empty());
         for alert in self.sensors.update(&self.sys, &self.config, watched) {
-            let name = alert.text.replace("\r\n", " — ");
-            self.sys.note(Event { what: alert.title, name, ..Event::default() });
-            self.alerts.push(alert);
+            self.warn(alert, String::new());
         }
+        for (alert, path) in crate::alerts::startup(&self.config) {
+            self.warn(alert, path);
+        }
+    }
+
+    /// Lê os processos, e soma e vigia o que cada um faz.
+    pub fn read_processes(&mut self) {
+        self.sys.read_processes();
+        crate::usage::observe(&self.sys, self.config.on(crate::usage::KEY, true));
+        for (alert, path) in crate::alerts::track(&self.sys, &self.config) {
+            self.warn(alert, path);
+        }
+    }
+
+    /// Um aviso para a tela e para o Histórico.
+    fn warn(&mut self, alert: Alert, path: String) {
+        let name = alert.text.replace("\r\n", " — ");
+        self.sys.note(Event { what: alert.title, name, path, ..Event::default() });
+        self.alerts.push(alert);
     }
 }
 
@@ -111,7 +132,8 @@ pub fn forget(key: &str) {
     change(|config| config.remove(key));
 }
 
-fn change(work: impl FnOnce(&mut Config)) {
+/// Muda várias opções de uma vez e grava.
+pub fn change(work: impl FnOnce(&mut Config)) {
     let ok = with(|app| {
         work(&mut app.config);
         app.config.save()

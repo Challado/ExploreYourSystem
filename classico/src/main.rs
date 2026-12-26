@@ -13,6 +13,7 @@
 extern crate alloc;
 
 mod actions;
+mod alerts;
 mod app;
 mod autoruns;
 mod cell;
@@ -22,6 +23,7 @@ mod config;
 mod connections;
 mod details;
 mod digest;
+mod divider;
 mod disks;
 mod draw;
 mod fetch;
@@ -32,6 +34,7 @@ mod image;
 mod measure;
 mod info;
 mod journal;
+mod keeplist;
 mod limitbox;
 mod limits;
 mod media;
@@ -51,6 +54,7 @@ mod sys;
 mod text;
 mod tray;
 mod ui;
+mod usage;
 mod used;
 mod users;
 mod win;
@@ -116,7 +120,7 @@ fn run() {
     unsafe {
         SetErrorMode(0x8001); // sem "insira um disco na unidade A:"
         // Um programa só por vez: a segunda cópia chama a janela da primeira.
-        CreateMutexA(0, 0, c"ExploreYourSystemClassico".as_ptr() as *const u8);
+        ALONE.set(CreateMutexA(0, 0, c"ExploreYourSystemClassico".as_ptr() as *const u8));
         if GetLastError() == 183 && file.is_none() {
             let other = FindWindowA(c"ExploreYourSystemClassico".as_ptr() as *const u8, core::ptr::null());
             if other != 0 {
@@ -135,16 +139,21 @@ fn run() {
     ui::class(POPUP_CLASS, tray::popup_call, 0, 0);
     ui::class(window::CLASS, window::call, icon, 16);
     ui::class(window::CHART_CLASS, charts::call, 0, 0);
+    // Com duplo clique e o ponteiro das duas setas.
+    ui::class_with(divider::CLASS, divider::call, 0, 16, 8, 32644);
     ui::class(options::CLASS, options::call, icon, 16);
     ui::class(details::CLASS, details::call, icon, 16);
     ui::class(limitbox::CLASS, limitbox::call, icon, 16);
     ui::class(limitbox::LIST_CLASS, limitbox::list_call, icon, 16);
+    ui::class(keeplist::CLASS, keeplist::call, icon, 16);
     ui::class(notice::CLASS, notice::call, 0, 0);
 
     let (font, unit) = system_font();
     let bold = unsafe { CreateFontA(-unit, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 0, 0, c"MS Shell Dlg".as_ptr() as *const u8) };
+    let strong = in_bold(font);
     let mut sys = sys::Sys::new();
     sys.read_processes();
+    usage::load(config.path());
     APP.set(Some(App {
         owner: 0,
         popup: 0,
@@ -158,6 +167,7 @@ fn run() {
         hover: None,
         font,
         bold,
+        strong: if strong != 0 { strong } else { bold },
         unit,
         controls: Controls::default(),
         menu: 0,
@@ -207,6 +217,55 @@ fn run() {
         aw!(DispatchMessageA / DispatchMessageW(&message));
     }
     tray::remove();
+    usage::save();
+    if AGAIN.with(|again| *again) {
+        // A cópia nova não pode achar que esta ainda está aberta.
+        unsafe { CloseHandle(ALONE.with(|alone| *alone)) };
+        actions::run(0, &config::program(), &joined(&given));
+    }
+}
+
+/// O sinal de que há uma cópia aberta, e se o programa abre de novo ao sair.
+static ALONE: Global<H> = Global::new(0);
+static AGAIN: Global<bool> = Global::new(false);
+
+/// Os argumentos numa linha só, sem o que esconderia a janela.
+fn joined(given: &[String]) -> String {
+    given.iter().filter(|part| *part != "--tray").map(|part| if part.contains([' ', '\t']) || part.is_empty() { format!("\"{part}\"") } else { part.clone() }).collect::<Vec<_>>().join(" ")
+}
+
+/// Tudo volta a ser como no primeiro uso, depois de perguntar: guarda uma cópia das escolhas,
+/// esvazia o arquivo delas e abre o programa de novo.
+pub fn restore_all(owner: H) {
+    window::remember_widths();
+    let Some(copy) = with(|app| app.config.copy_path()) else { return };
+    let texts = [
+        tr("Restaurar tudo ao padrão? O idioma, as abas, as colunas, os tamanhos, os gráficos, os ícones, o popup, os limites dos sensores e os avisos voltam a ser como no primeiro uso, e o programa abre de novo."),
+        tr("O Histórico, o Uso por programa e o início com o Windows ficam como estão."),
+        fill("As escolhas de agora ficam guardadas em \"{0}\".", &[&copy]),
+    ];
+    if !ui::confirm(owner, &texts.join("\r\n\r\n")) {
+        return;
+    }
+    if let Some(Err(path)) = with(|app| app.config.reset()) {
+        return ui::tell(owner, &fill("Não foi possível gravar \"{0}\".", &[&path]));
+    }
+    options::dismiss();
+    AGAIN.set(true);
+    quit();
+}
+
+/// A mesma letra, em negrito; 0 se não der.
+fn in_bold(font: H) -> H {
+    // LOGFONT: o peso é o quinto número.
+    let mut about = [0i32; 15];
+    unsafe {
+        if GetObjectA(font, 60, about.as_mut_ptr() as *mut u8) == 0 {
+            return 0;
+        }
+        about[4] = 700;
+        CreateFontIndirectA(about.as_ptr() as *const u8)
+    }
 }
 
 /// A letra das caixas do Windows e a altura dela: 13 numa tela comum, mais com
@@ -261,7 +320,7 @@ fn tick() {
         // tela, basta de vez em quando.
         let listed = app.main != 0 && matches!(app.page, pages::PROCESSES | pages::TASKS | pages::HISTORY);
         if sys::windows().nt || listed || app.ticks % 5 == 0 {
-            app.sys.read_processes();
+            app.read_processes();
         }
         let follow = app.config.on(connections::FOLLOW, false);
         connections::follow(&mut app.sys, follow);
@@ -270,7 +329,11 @@ fn tick() {
     limitbox::tick();
     notice::next();
     tray::update();
-    window::tick();
+    if window::held() {
+        window::update_status();
+    } else {
+        window::tick();
+    }
     let popup = with(|app| app.popup).unwrap_or(0);
     unsafe {
         if IsWindowVisible(popup) != 0 {
@@ -292,6 +355,10 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             0x113 if w == 2 => {
                 with(|app| {
                     app.sys.tick();
+                    // A tela para; os avisos e o uso de cada programa, não.
+                    if alerts::any(&app.config) || usage::due(app.config.on(usage::KEY, true)) {
+                        app.read_processes();
+                    }
                     app.read_sensors();
                 });
                 limitbox::tick();
@@ -318,7 +385,10 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
                 note_system(message, w, l);
                 return (message == 0x218 || message == 0x219) as isize;
             }
-            0x16 if w != 0 => tray::remove(),
+            0x16 if w != 0 => {
+                usage::save();
+                tray::remove();
+            }
             _ if message == returned => {
                 // O Explorer reabriu com a bandeja vazia.
                 with(|app| app.icons = [false; 4]);
@@ -398,14 +468,14 @@ fn tray_menu(owner: H, which: usize) {
     const COLOR: usize = 20;
     const ICON: usize = 30;
     const LINE: usize = 40;
-    const POPUP: usize = 60;
+    const HINT: usize = 70;
     const DARK: usize = 61;
     const CHOSEN: usize = 62;
     let icon = &ICONS[which];
-    let Some((style, colors, shown, lines, popup, dark)) = with(|app| {
+    let Some((style, colors, shown, lines, hints, dark)) = with(|app| {
         let shown: Vec<bool> = ICONS.iter().map(|i| i.shown(app)).collect();
         let lines: Vec<bool> = (0..LINES.len()).map(|line| tray::shows(app, line)).collect();
-        (icon.style(app), [icon.color(app, 0), icon.color(app, 1)], shown, lines, app.config.on("popup.on", true), app.config.on("popup.dark", true))
+        (icon.style(app), [icon.color(app, 0), icon.color(app, 1)], shown, lines, [0, 1].map(|i| tray::hint(app, i)), app.config.on("popup.dark", true))
     }) else {
         return;
     };
@@ -425,21 +495,25 @@ fn tray_menu(owner: H, which: usize) {
         icons.check(ICON + i, icon.show, shown[i]);
     }
     let balloon = ui::Menu::popup();
-    balloon.check(POPUP, "Mostrar o popup ao passar o mouse pelos ícones", popup).check(DARK, "Escuro", dark).line();
+    balloon.check(DARK, "Escuro", dark).line();
     for (i, (_, name, _)) in LINES.iter().enumerate() {
         balloon.check(LINE + i, name, lines[i]);
     }
     balloon.line().item(CHOSEN, "Sensores no popup…");
-    menu.sub("Ícones da bandeja", icons).sub("Popup", balloon).line().item(EXIT, "Sair");
+    menu.sub("Ícones da bandeja", icons).sub("Popup", balloon).line();
+    for (i, (_, text)) in tray::HINTS.iter().enumerate() {
+        menu.check(HINT + i, text, hints[i]);
+    }
+    menu.line().item(EXIT, "Sair");
 
     match menu.ask(owner) {
         0 => {}
         OPEN => window::open(),
         OPTIONS => options::open(with(|app| app.main).unwrap_or(0)),
         EXIT => quit(),
-        POPUP => save("popup.on", !popup as i32),
         DARK => save("popup.dark", !dark as i32),
         CHOSEN => limitbox::pick(with(|app| app.main).unwrap_or(0)),
+        id if id >= HINT => save(tray::HINTS[id - HINT].0, !hints[id - HINT] as i32),
         id if id >= LINE => save(LINES[id - LINE].0, !lines[id - LINE] as i32),
         id if id >= ICON => save(ICONS[id - ICON].key, !shown[id - ICON] as i32),
         id if id >= COLOR => {
@@ -461,5 +535,7 @@ mod tests {
         assert_eq!(split("\"C:\\a b\\x.exe\" --config \"D:\\y z.ini\"  -v"), ["C:\\a b\\x.exe", "--config", "D:\\y z.ini", "-v"]);
         assert_eq!(split("x.exe"), ["x.exe"]);
         assert_eq!(split(""), [""]);
+        let given = ["--tray", "--config", "D:\\y z.ini"].map(String::from);
+        assert_eq!(joined(&given), "--config \"D:\\y z.ini\"");
     }
 }

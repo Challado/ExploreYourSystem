@@ -12,16 +12,21 @@ pub const TITLE: &str = "Explore your System";
 
 /// Registra uma classe de janela nossa.
 pub fn class(name: &str, call: Proc, icon: H, background: H) {
+    // Repinta inteira ao mudar de tamanho; a seta de sempre.
+    class_with(name, call, icon, background, 3, 32512);
+}
+
+pub fn class_with(name: &str, call: Proc, icon: H, background: H, style: u32, cursor: usize) {
     let name = z(name);
     let class = WindowClass {
         size: core::mem::size_of::<WindowClass>() as u32,
-        style: 3, // repinta inteira ao mudar de tamanho
+        style,
         call,
         class_extra: 0,
         window_extra: 0,
         instance: unsafe { GetModuleHandleA(core::ptr::null()) },
         icon,
-        cursor: unsafe { LoadCursorA(0, 32512) },
+        cursor: unsafe { LoadCursorA(0, cursor) },
         background,
         menu: 0,
         name: name.ptr(),

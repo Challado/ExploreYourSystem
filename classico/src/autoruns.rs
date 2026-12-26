@@ -51,12 +51,24 @@ fn library(file: &str) -> String {
 }
 
 #[derive(Default)]
-struct List(Vec<Row>, Vec<(u32, String)>);
+struct List(Vec<Row>, Vec<(u32, String)>, Option<Vec<Starter>>);
+
+/// O que inicia sozinho, para quem só quer saber se há algo novo: o que o identifica entre
+/// uma leitura e outra; e o nome, o comando e o arquivo.
+pub type Starter = (String, [String; 3]);
 
 impl List {
     /// Um lugar, sob a categoria dele, que nasce com o primeiro.
     fn add(&mut self, category: &str, place: &str, entries: Vec<Entry>) {
         if entries.is_empty() {
+            return;
+        }
+        if let Some(found) = &mut self.2 {
+            // O que roda uma vez só é de uma instalação que terminou, não de quem fica.
+            if !place.contains("Once") {
+                let own = |entry: &Entry| entry.name == crate::ui::TITLE && entry.path.eq_ignore_ascii_case(&crate::config::program());
+                found.extend(entries.into_iter().filter(|entry| !own(entry)).map(|entry| (format!("{place}|{}|{}", entry.name, entry.command).to_lowercase(), [entry.name, entry.command, entry.path])));
+            }
             return;
         }
         let (category, place, columns) = (tr(category), tr(place), PAGES[AUTORUNS].columns.len());
@@ -93,7 +105,7 @@ fn keys(root: H, path: &str) -> Vec<String> {
 }
 
 pub fn rows() -> Vec<Row> {
-    let mut list = List(Vec::new(), sys::running());
+    let mut list = List(Vec::new(), sys::running(), None);
     let library = com::Library::open();
     registry(&mut list);
     folders(&mut list, library.as_ref());
@@ -106,6 +118,16 @@ pub fn rows() -> Vec<Row> {
     associations(&mut list);
     points::read(&mut list);
     list.0
+}
+
+/// O que inicia com o Windows pelo registro, pelas pastas de inicialização e pelas tarefas.
+pub fn starters() -> Vec<Starter> {
+    let mut list = List(Vec::new(), Vec::new(), Some(Vec::new()));
+    let library = com::Library::open();
+    registry(&mut list);
+    folders(&mut list, library.as_ref());
+    scheduled(&mut list, library.as_ref());
+    list.2.unwrap_or_default()
 }
 
 /// As chaves Run de todos, a de quem está usando e a de quem ainda não entrou.

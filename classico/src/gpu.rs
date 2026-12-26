@@ -432,7 +432,7 @@ fn place(rows: &mut Vec<Row>, group: &str, sheets: &[Sheet]) {
     for sheet in sheets {
         // Com uma só, o nome do tipo diz o que ela é.
         let name = if above.is_some() || group == SCREENS { sheet.name.clone() } else { format!("{}: {}", tr(single(group)), sheet.name) };
-        rows.push(node(&sheet.key, above, name));
+        rows.push(Row { device: above.is_some(), ..node(&sheet.key, above, name) });
         let mut subjects: Vec<&'static str> = Vec::new();
         sheet.lines.iter().filter(|line| !subjects.contains(&line.0)).map(|line| line.0).collect::<Vec<_>>().into_iter().for_each(|subject| if !subjects.contains(&subject) { subjects.push(subject) });
         for subject in subjects {

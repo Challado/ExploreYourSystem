@@ -10,17 +10,22 @@ use crate::pages::PAGES;
 use crate::reg::Key;
 use crate::sensors::DIRECT;
 use crate::text::*;
-use crate::tray::{ICONS, LINES};
+use crate::tray::{HINTS, ICONS, LINES};
 use crate::ui::*;
 use crate::win::*;
-use crate::{aw, draw, limits, window};
+use crate::{alerts, aw, divider, draw, limits, usage, window};
 
 pub const CLASS: &str = "ExploreYourSystemClassicoOpcoes";
-const TABS: [&str; 6] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores", "Barra de status"];
+const TABS: [&str; 7] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores", "Histórico", "Barra de status"];
+pub const HISTORY_TAB: usize = 5;
 /// O botão que abre a lista dos limites.
 const LIMITS: usize = 50;
 /// O que abre a lista dos sensores do popup.
 const CHOSEN: usize = 51;
+/// O que põe tudo como no primeiro uso.
+const RESTORE: usize = 52;
+/// O que abre a lista dos avisos de cada programa.
+const KEPT: usize = 53;
 const FIRST: usize = 100;
 const RISK: &str = "O programa vai conversar direto com o chip de sensores da placa-mãe, só para ler temperaturas, ventoinhas e tensões. Se outra placa usar as mesmas portas, ou se outro programa estiver lendo o chip ao mesmo tempo, o computador pode travar: salve o que estiver aberto antes. Quer ligar mesmo assim?";
 const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
@@ -104,12 +109,26 @@ impl Builder {
         let made = control("STATIC", &tr(text), 0, at, self.window, 0, self.font);
         self.out.labels.push((self.tab, made));
     }
+    /// O nome de um assunto, um pouco abaixo do anterior.
+    fn title(&mut self, text: &str) {
+        self.y += self.px(10);
+        let at = self.row(0, 400, 17);
+        self.label(text, at);
+        self.y += self.px(20);
+    }
+    /// Uma explicação, em quantas linhas precisar.
+    fn note(&mut self, text: &str) {
+        let mut at = self.row(18, 440, 17);
+        at.bottom = at.top + crate::notice::height(self.window, self.font, at.width(), &tr(text)) + self.px(2);
+        self.label(text, at);
+        self.y += at.height() + self.px(5);
+    }
     fn button(&mut self, id: usize, text: &str, at: Rect) {
         let made = control("BUTTON", &tr(text), 0x1_0000, at, self.window, id, self.font);
         self.out.labels.push((self.tab, made));
     }
     fn check(&mut self, key: &str, text: &str, on: bool) {
-        self.check_in(0, 400, key, text, on);
+        self.check_in(0, 460, key, text, on);
     }
     fn check_in(&mut self, left: i32, width: i32, key: &str, text: &str, on: bool) {
         // Num idioma de palavras longas, em duas linhas.
@@ -145,6 +164,11 @@ impl Builder {
 }
 
 pub fn open(owner: H) {
+    open_at(owner, 0);
+}
+
+/// Abre a caixa numa das abas.
+pub fn open_at(owner: H, tab: usize) {
     let already = window_open();
     if already != 0 {
         unsafe { SetForegroundWindow(already) };
@@ -154,13 +178,13 @@ pub fn open(owner: H) {
     let s = |v: i32| v * unit / 13;
     // A borda e o título variam de um Windows para outro.
     let (edge, caption) = unsafe { (GetSystemMetrics(7) * 2, GetSystemMetrics(8) * 2 + GetSystemMetrics(4)) };
-    let area = centered(s(440) + edge, s(400) + caption);
+    let (width, height) = (s(500) + edge, s(400) + caption);
     let title = format!("{TITLE} — {}", tr("Opções…").trim_end_matches('…'));
-    let made = window(CLASS, &title, 0x80C8_0000, 0x1, area, owner, 0);
-    let inside = client(made);
+    let made = window(CLASS, &title, 0x80C8_0000, 0x1, centered(width, height), owner, 0);
+    let mut inside = client(made);
     let (margin, button) = (s(8), s(23));
     let around = Rect::new(margin, margin, inside.right - margin, inside.bottom - margin * 2 - button);
-    let tabs = control("SysTabControl32", "", 0x1_0000, around, made, 0, font);
+    let tabs = control("SysTabControl32", "", 0x1_0240, around, made, 0, font);
     for (i, name) in TABS.iter().enumerate() {
         let name = tz(name);
         let item = [1usize, 0, 0, name.at(), 0, 0, 0];
@@ -168,6 +192,14 @@ pub fn open(owner: H) {
     }
     let mut page = around;
     send(tabs, 0x1328, 0, &mut page as *mut Rect as isize);
+    // Num idioma de palavras longas as abas vão em duas fileiras, e a caixa cresce com elas.
+    let more = page.top - around.top - s(28);
+    if more > 0 {
+        let area = centered(width, height + more);
+        unsafe { SetWindowPos(made, 0, area.left, area.top, area.width(), area.height(), 0x14) };
+        inside = client(made);
+        page.bottom += more;
+    }
     // Só a fileira das abas: o corpo delas muda de cor com o tema do XP, e os
     // textos por cima ficariam com um fundo diferente.
     place(tabs, Rect { bottom: page.top, ..around });
@@ -175,6 +207,10 @@ pub fn open(owner: H) {
     let out = Dialog { window: made, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new() };
     let mut b = Builder { tab: 0, window: made, font, unit, area: page, y: page.top, out };
     fields(&mut b);
+    // Na linha dos botões, só com a aba "Geral": no corpo dela falta altura em alguns idiomas.
+    b.tab = 0;
+    let bottom = inside.bottom - margin;
+    b.button(RESTORE, "Restaurar tudo ao padrão…", Rect::new(margin, bottom - button, margin + s(200), bottom));
 
     let y = inside.bottom - margin - button;
     for (i, (id, text)) in [(1, "OK".to_string()), (2, tr("Cancelar"))].into_iter().enumerate() {
@@ -182,7 +218,8 @@ pub fn open(owner: H) {
         control("BUTTON", &text, if id == 1 { 0x1_0001 } else { 0x1_0000 }, Rect::new(x, y, x + s(82), y + button), made, id, font);
     }
     DIALOG.set(Some(b.out));
-    show_tab(0);
+    send(tabs, 0x130C, tab, 0);
+    show_tab(tab);
     begin_dialog(made, owner, tabs);
 }
 
@@ -205,16 +242,12 @@ fn fields(b: &mut Builder) {
     b.check("lists.tree", "Exibir itens em árvore", config.on("lists.tree", true));
     b.check("window.topmost", "Manter a janela por cima das outras", config.on("window.topmost", false));
     b.check("", "Iniciar com o Windows", starts_with_windows());
-    b.check(crate::connections::FOLLOW, "Anotar no Histórico as conexões que abrem e fecham", config.on(crate::connections::FOLLOW, false));
-    if crate::sys::windows().nt {
-        b.check(crate::noted::KEY, crate::noted::NAME, config.on(crate::noted::KEY, true));
-    }
     b.check(crate::network::MEASURE, "Medir as respostas da rede e do roteador", config.on(crate::network::MEASURE, false));
     let at = b.row(18, 385, 50);
     b.label("Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
 
     (b.tab, b.y) = (1, b.area.top);
-    for (i, icon) in ICONS.iter().enumerate() {
+    for icon in &ICONS {
         if icon.show.is_empty() {
             let at = b.row(0, 400, 17);
             b.label(icon.name, at);
@@ -229,11 +262,13 @@ fn fields(b: &mut Builder) {
                 b.color(&key, icon.labels[n], config.number(&key, icon.colors[n] as i32) as u32, if n == 0 { 16 } else { 180 });
             }
         }
-        b.y += b.px(if i + 1 < ICONS.len() { 30 } else { 0 });
+        b.y += b.px(24);
+    }
+    for (key, text) in HINTS {
+        b.check(key, text, config.on(key, true));
     }
 
     (b.tab, b.y) = (2, b.area.top);
-    b.check("popup.on", "Mostrar o popup ao passar o mouse pelos ícones", config.on("popup.on", true));
     b.combo("popup.dark", "Aparência", &texts(&["Claro", "Escuro"]), config.on("popup.dark", true) as usize, 0);
     let at = b.row(0, 400, 17);
     b.label("Linhas do popup", at);
@@ -272,6 +307,12 @@ fn fields(b: &mut Builder) {
         }
         b.y += b.px(6);
     }
+    let at = b.row(205, 190, 17);
+    b.label("Partes da página", at);
+    b.y += b.px(19);
+    for (key, name) in divider::PARTS {
+        b.check_in(219, 176, key, name, config.on(key, true));
+    }
 
     (b.tab, b.y) = (4, b.area.top);
     b.check("alert.failure", "Avisar quando um disco prever que vai falhar", config.on("alert.failure", true));
@@ -289,7 +330,21 @@ fn fields(b: &mut Builder) {
         b.check(DIRECT, "Ler o chip de sensores da placa-mãe (pode travar o computador)", config.on(DIRECT, false));
     }
 
-    (b.tab, b.y) = (5, b.area.top);
+    (b.tab, b.y) = (HISTORY_TAB, b.area.top);
+    b.check(crate::connections::FOLLOW, "Anotar no Histórico as conexões que abrem e fecham", config.on(crate::connections::FOLLOW, false));
+    if crate::sys::windows().nt {
+        b.check(crate::noted::KEY, crate::noted::NAME, config.on(crate::noted::KEY, true));
+    }
+    b.title("Uso por programa");
+    b.check(usage::KEY, usage::LABEL, config.on(usage::KEY, true));
+    b.note("É o que a página \"Uso por programa\" e o \"Maior consumo\" dos gráficos mostram: 24 horas, uma a uma, e 30 dias.");
+    b.title("Avisos");
+    b.check(alerts::STARTUP_KEY, alerts::STARTUP_LABEL, config.on(alerts::STARTUP_KEY, true));
+    b.note("Os de cada programa (abrir, fechar, usar muito processador ou muita memória) ficam no botão direito do processo, em \"Avisar quando…\".");
+    let at = b.row(18, 260, 23);
+    b.button(KEPT, crate::keeplist::OPEN, at);
+
+    (b.tab, b.y) = (HISTORY_TAB + 1, b.area.top);
     b.check("window.status", "Mostrar a barra de status", config.on("window.status", true));
     b.y += b.px(6);
     let at = b.row(0, 400, 17);
@@ -374,6 +429,8 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     2 => close(window),
                     LIMITS => crate::limitbox::choose(window),
                     CHOSEN => crate::limitbox::pick(window),
+                    RESTORE => crate::restore_all(window),
+                    KEPT => crate::keeplist::open(window),
                     id if id >= FIRST && w >> 16 == 0 => {
                         // O que pode fazer mal ao computador só se liga depois do aviso.
                         let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);
@@ -432,6 +489,14 @@ unsafe fn draw_color(request: *const usize) {
             let inside = Rect::new(area.left + 3, area.top + 3, area.right - 3, area.bottom - 3);
             DrawFocusRect(dc, &inside);
         }
+    }
+}
+
+/// Fecha a caixa, se está aberta, sem gravar nada.
+pub fn dismiss() {
+    let window = window_open();
+    if window != 0 {
+        close(window);
     }
 }
 

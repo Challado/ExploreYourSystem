@@ -49,21 +49,22 @@ pub const TASKS: usize = 0;
 pub const PROCESSES: usize = 1;
 pub const MODULES: usize = 2;
 pub const CHARTS: usize = 3;
-pub const NETWORK: usize = 4;
-pub const HARDWARE: usize = 5;
-pub const GPU: usize = 6;
-pub const DISKS: usize = 7;
-pub const SENSORS: usize = 8;
-pub const SERVICES: usize = 9;
-pub const DRIVERS: usize = 10;
-pub const CONNECTIONS: usize = 11;
-pub const WINDOWS: usize = 12;
-pub const AUTORUNS: usize = 13;
-pub const UNINSTALL: usize = 14;
-pub const USERS: usize = 15;
-pub const INFO: usize = 16;
-pub const HISTORY: usize = 17;
-pub const FILES: usize = 18;
+pub const USAGE: usize = 4;
+pub const NETWORK: usize = 5;
+pub const HARDWARE: usize = 6;
+pub const GPU: usize = 7;
+pub const DISKS: usize = 8;
+pub const SENSORS: usize = 9;
+pub const SERVICES: usize = 10;
+pub const DRIVERS: usize = 11;
+pub const CONNECTIONS: usize = 12;
+pub const WINDOWS: usize = 13;
+pub const AUTORUNS: usize = 14;
+pub const UNINSTALL: usize = 15;
+pub const USERS: usize = 16;
+pub const INFO: usize = 17;
+pub const HISTORY: usize = 18;
+pub const FILES: usize = 19;
 /// A coluna "Seu limite" dos Sensores: um clique nela o define.
 pub const LIMIT: usize = 5;
 
@@ -80,7 +81,7 @@ pub const SUBJECTS: [(&str, &[usize]); 6] = [
     ("E/S", &[17, 18, 34, 31, 32, 33]),
 ];
 
-pub static PAGES: [Page; 19] = [
+pub static PAGES: [Page; 20] = [
     Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
     Page {
         key: "processes",
@@ -163,6 +164,27 @@ pub static PAGES: [Page; 19] = [
         columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280), col("Versão", 90), num("Processos", 60), more(num("Base", 90)), more(num("Tamanho (K)", 80)), more(num("Modificado em", 130)), more(num("Usos", 60)), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Nome original do arquivo", 130)), more(col("Direitos autorais", 200)), more(col("Baixado da Internet", 110))],
     },
     Page { key: "charts", name: "Performance", branch: 1, every: 1, sort: -1, columns: &[] },
+    Page {
+        key: "usage",
+        name: "Uso por programa",
+        branch: 1,
+        every: 5,
+        sort: -1,
+        columns: &[
+            col("Programa", 220),
+            num("CPU média", 90),
+            num("Tempo de CPU", 90),
+            num("Maior uso de CPU", 100),
+            num("Hora do máximo", 100),
+            num("Maior memória (K)", 110),
+            num("Lido", 90),
+            num("Gravado", 90),
+            more(num("Recebido", 95)),
+            more(num("Enviado", 95)),
+            num("Tempo aberto", 90),
+            col("Caminho", 260),
+        ],
+    },
     Page { key: "network", name: "Rede", branch: 1, every: 1, sort: -1, columns: &[col("Item", 260), col("Valor", 170), col("Detalhes", 300)] },
     Page { key: "hardware", name: "Processador e placa-mãe", branch: 1, every: 1, sort: -1, columns: &[col("Item", 230), col("Valor", 200), col("Detalhes", 300)] },
     Page { key: "gpu", name: "GPU e DirectX", branch: 1, every: 2, sort: -1, columns: &[col("Item", 230), col("Valor", 220), col("Detalhes", 300)] },
@@ -361,6 +383,8 @@ pub struct Row {
     /// A linha de cima na árvore.
     pub parent: Option<String>,
     pub node: Node,
+    /// O nó é um aparelho debaixo do seu tipo: a lista o destaca.
+    pub device: bool,
     pub cells: Vec<Cell>,
     /// O arquivo que dá o ícone.
     pub path: String,
@@ -501,6 +525,7 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
     let mut rows = match page {
         TASKS => tasks(sys),
         PROCESSES => processes(sys),
+        USAGE => crate::usage::rows(),
         NETWORK => crate::network::rows(sys, bits),
         SENSORS => sensors.rows(),
         DISKS => sys.disks.rows(),
@@ -1311,6 +1336,8 @@ mod tests {
             }
         }
         assert_eq!(PAGES[PROCESSES].key, "processes");
+        assert_eq!(PAGES[USAGE].key, "usage");
+        assert_eq!(PAGES[AUTORUNS].key, "autoruns");
         assert_eq!(PAGES[HISTORY].key, "history");
         assert_eq!(PAGES[INFO].key, "info");
         assert_eq!(PAGES[SENSORS].key, "sensors");

@@ -66,6 +66,18 @@ impl Frame {
         }
     }
 
+    /// Um texto no meio da largura, em quantas linhas precisar.
+    pub fn paragraph(&self, font: H, mut area: Rect, text: &str, color: u32) {
+        let text = z(text);
+        unsafe {
+            let before = SelectObject(self.dc, font);
+            SetTextColor(self.dc, rgb(color));
+            // DT_CENTER, DT_WORDBREAK e DT_NOPREFIX.
+            aw!(DrawTextA / DrawTextW(self.dc, text.ptr(), -1, &mut area, 1 | 0x10 | 0x800));
+            SelectObject(self.dc, before);
+        }
+    }
+
     /// A linha de um gráfico (e a área debaixo dela), com a leitura mais nova à
     /// direita. Os valores vão de 0 a `top`.
     pub fn series(&self, area: Rect, values: impl DoubleEndedIterator<Item = u32>, top: u32, line: u32, below: Option<u32>) {

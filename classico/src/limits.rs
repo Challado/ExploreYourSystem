@@ -310,7 +310,8 @@ pub struct Alert {
     pub title: &'static str,
     /// Já traduzido.
     pub text: String,
-    /// A linha dele na página de Sensores.
+    /// A página a que um clique leva, e a linha dela.
+    pub page: usize,
     pub key: String,
 }
 
@@ -323,7 +324,7 @@ impl Alert {
         };
         let what = if reading.disk_heat { reading.device.clone() } else { format!("{}, {}", reading.device, reading.label) };
         let limit = fill("limite {0}", &[&limit.value(reading.unit)]);
-        Self { title, text: format!("{what}: {} ({limit})", reading.unit.text(reading.value)), key: reading.key.clone() }
+        Self { title, text: format!("{what}: {} ({limit})", reading.unit.text(reading.value)), page: crate::pages::SENSORS, key: reading.key.clone() }
     }
 }
 

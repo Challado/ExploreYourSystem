@@ -16,6 +16,7 @@ use crate::sys::{self, Sys, Thread, u32_at, windows};
 use crate::text::*;
 use crate::ui::*;
 use crate::win::*;
+use crate::window::Look;
 
 pub const CLASS: &str = "ExploreYourSystemClassicoDetalhes";
 const CLOSE: usize = 2;
@@ -32,6 +33,8 @@ struct Open {
     path: String,
     /// As linhas que esperam ler o arquivo inteiro.
     late: Vec<usize>,
+    /// As linhas que são títulos, em negrito como os nós das páginas.
+    titles: Vec<usize>,
 }
 
 static OPEN: Global<Option<Open>> = Global::new(None);
@@ -82,11 +85,14 @@ pub fn open(owner: H, row: &Row) {
         send_text(list, 0x101B, 0x1061, at, item.as_ptr() as isize);
     }
     send(list, 0x000B, 0, 0);
-    let (mut at, mut late, waiting) = (0, Vec::new(), tr("Lendo…"));
+    let (mut at, mut late, mut titles, waiting) = (0, Vec::new(), Vec::new(), tr("Lendo…"));
     for (name, value) in &lines {
         let title = value.is_none();
         if value.as_ref() == Some(&waiting) {
             late.push(at);
+        }
+        if title {
+            titles.push(at);
         }
         for (i, part) in wrapped(value.as_deref().unwrap_or("")).into_iter().enumerate() {
             // Um título fica na margem; o que é dele, para dentro.
@@ -113,7 +119,7 @@ pub fn open(owner: H, row: &Row) {
     if !late.is_empty() {
         unsafe { SetTimer(made, 1, 200, 0) };
     }
-    OPEN.set(Some(Open { text: text.trim_start().to_string(), list, path: row.path.clone(), late }));
+    OPEN.set(Some(Open { text: text.trim_start().to_string(), list, path: row.path.clone(), late, titles }));
     begin_dialog(made, owner, list);
 }
 
@@ -171,6 +177,9 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
             end_dialog(window);
         }
         (0x113, _) => follow(window),
+        (0x4E, LIST) if unsafe { *(l as *const i32).add(2) } == -12 => {
+            return unsafe { crate::window::dress(l as *mut u32, |at| if OPEN.with(|open| open.as_ref().is_some_and(|open| open.titles.contains(&at))) { Look::Strong } else { Look::Plain }) };
+        }
         _ => return aw!(DefWindowProcA / DefWindowProcW(window, message, w, l)),
     }
     0

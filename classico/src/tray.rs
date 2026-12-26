@@ -29,6 +29,13 @@ pub static ICONS: [Icon; 4] = [
     Icon { key: "tray.network", name: "Ícone de rede", show: "Mostrar o ícone de rede", colors: [0x50B4FF, 0xFFB050], labels: ["Recebimento", "Envio"] },
 ];
 
+/// O que acontece ao parar o mouse num ícone, em todos eles: a chave gravada e o nome.
+pub const HINTS: [(&str, &str); 2] = [("tray.hint", "Mostrar a dica ao parar o mouse nos ícones"), ("popup.on", "Mostrar o popup ao passar o mouse pelos ícones")];
+
+pub fn hint(app: &App, which: usize) -> bool {
+    app.config.on(HINTS[which].0, true)
+}
+
 impl Icon {
     pub fn shown(&self, app: &App) -> bool {
         self.show.is_empty() || app.config.on(self.key, false)
@@ -115,7 +122,7 @@ pub fn update() {
             continue;
         }
         // O popup já diz tudo: a dica por cima dele só atrapalharia.
-        let tip = if with(|app| app.config.on("popup.on", true)) == Some(true) { String::new() } else { tip };
+        let tip = if with(|app| hint(app, 0) && !hint(app, 1)) == Some(true) { tip } else { String::new() };
         // Se o Explorer reabriu, o ícone que estava lá não existe mais.
         let ok = on_tray && notify(1, window, which as u32, icon, &tip) || notify(0, window, which as u32, icon, &tip);
         unsafe { DestroyIcon(icon) };
@@ -249,7 +256,7 @@ pub fn hover() {
     unsafe { GetCursorPos(&mut at) };
     let Some((popup, size)) = with(|app| {
         app.hover = Some(at);
-        if !app.config.on("popup.on", true) {
+        if !hint(app, 1) {
             return (0, Rect::default());
         }
         let count = lines(app).len() as i32;

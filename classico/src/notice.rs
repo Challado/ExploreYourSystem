@@ -8,7 +8,6 @@ use crate::aw;
 use crate::cell::Global;
 use crate::draw::Frame;
 use crate::limits::Alert;
-use crate::pages::SENSORS;
 use crate::text::{tr, z};
 use crate::ui::*;
 use crate::win::*;
@@ -101,8 +100,8 @@ fn dismiss() -> Option<Alert> {
     Some(gone.alert)
 }
 
-/// Leva à linha do sensor.
-fn show_sensor(key: &str) {
+/// Leva à linha de que o aviso fala.
+fn show(alert: &Alert) {
     let dialog = front_dialog();
     if dialog != 0 {
         // Há uma pergunta aberta: ela vem antes.
@@ -110,10 +109,10 @@ fn show_sensor(key: &str) {
         return;
     }
     crate::window::open();
-    if with(|app| app.page) != Some(SENSORS) {
-        crate::window::select(SENSORS);
+    if with(|app| app.page) != Some(alert.page) {
+        crate::window::select(alert.page);
     }
-    crate::window::choose(key);
+    crate::window::choose(&alert.key);
 }
 
 pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) -> isize {
@@ -146,7 +145,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
             let closing = x >= area.left && y <= area.bottom;
             let alert = dismiss();
             if let Some(alert) = alert.filter(|_| !closing) {
-                show_sensor(&alert.key);
+                show(&alert);
             }
             next();
         }

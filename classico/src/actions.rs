@@ -1,7 +1,7 @@
 //! O que se pode fazer com a linha escolhida.
 
 use alloc::format;
-use alloc::string::ToString;
+use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use crate::app::with;
@@ -47,6 +47,22 @@ const MEASURE: usize = 29;
 const IN_POPUP: usize = 30;
 const PRIORITY: usize = 30;
 const START_TYPE: usize = 40;
+const CLEAR_USAGE: usize = 60;
+const USAGE_OPTIONS: usize = 61;
+const KEPT: usize = 62;
+/// Mais o que `alerts::menu` usa.
+const ALERT: usize = 100;
+
+/// O programa de que a linha fala, para os avisos dele.
+fn program_of(page: usize, row: &pages::Row) -> Option<String> {
+    match page {
+        MODULES => None,
+        USAGE if row.node == pages::Node::No && row.parent.is_some() => row.cells.first().map(|cell| cell.text.clone()),
+        _ if row.pid != 0 => with(|app| app.sys.process_name(row.pid)),
+        _ => None,
+    }
+    .filter(|name| !name.is_empty())
+}
 
 /// O menu da linha escolhida.
 pub fn menu(main: H, at: Point) {
@@ -115,6 +131,14 @@ pub fn menu(main: H, at: Point) {
                 }
                 menu.sub("Prioridade do processo", levels);
             }
+        }
+        let program = program_of(page, &row);
+        if let Some(program) = &program {
+            let alerts = crate::alerts::menu(ALERT, program);
+            alerts.line().item(KEPT, crate::keeplist::OPEN);
+            menu.sub("Avisar quando…", alerts);
+        }
+        if row.pid != 0 || program.is_some() {
             menu.line();
         }
         menu.item(DETAILS, "Detalhes…");
@@ -128,6 +152,9 @@ pub fn menu(main: H, at: Point) {
     }
     if page == HISTORY {
         menu.item(CLEAR_HISTORY, "Limpar o histórico");
+    }
+    if page == USAGE {
+        menu.item(CLEAR_USAGE, "Limpar o que foi guardado…").item(USAGE_OPTIONS, "Opções do histórico…");
     }
     let chosen = menu.ask_at(main, at);
     if chosen != 0 {
@@ -144,7 +171,27 @@ pub fn act(main: H, action: usize) {
     if action == ALL_LIMITS {
         return limitbox::choose(main);
     }
+    if action == CLEAR_USAGE {
+        let question = [tr("Limpar o que foi guardado?"), tr("O uso de cada programa nas últimas horas e nos últimos dias se perde.")];
+        if confirm(main, &question.join("\r\n\r\n")) {
+            crate::usage::clear();
+            window::refresh(true);
+        }
+        return;
+    }
+    if action == USAGE_OPTIONS {
+        return crate::options::open_at(main, crate::options::HISTORY_TAB);
+    }
+    if action == KEPT {
+        return crate::keeplist::open(main);
+    }
     let (Some(page), Some(row)) = (with(|app| app.page), window::selected()) else { return };
+    if (ALERT..ALERT + crate::alerts::COMMANDS).contains(&action) {
+        if let Some(program) = program_of(page, &row) {
+            crate::alerts::chosen(action - ALERT, &program);
+        }
+        return;
+    }
     let action = match action {
         MAIN if page == TASKS || page == pages::WINDOWS => SWITCH,
         MAIN if page == UNINSTALL => UNINSTALL_IT,

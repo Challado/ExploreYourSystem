@@ -948,7 +948,7 @@ fn arrange(now: &[(&'static str, Line)], sheet: &Sheet) -> Vec<Row> {
                 }
                 for (place, lines) in &sheet.modules {
                     let inside = format!("{key}|{place}");
-                    rows.push(node(&inside, Some(&key), place.clone()));
+                    rows.push(Row { device: true, ..node(&inside, Some(&key), place.clone()) });
                     lines.iter().for_each(|l| rows.push(item(&inside, l)));
                 }
                 continue;
