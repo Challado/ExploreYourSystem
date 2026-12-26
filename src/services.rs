@@ -6,10 +6,10 @@ use std::collections::HashMap;
 use std::ffi::c_void;
 use std::time::Duration;
 
-use windows::Win32::Security::{DACL_SECURITY_INFORMATION, PSECURITY_DESCRIPTOR, PSID};
+use windows::Win32::Security::{DACL_SECURITY_INFORMATION, GetFileSecurityW, PSECURITY_DESCRIPTOR, PSID};
 use windows::Win32::Storage::FileSystem::READ_CONTROL;
 use windows::Win32::System::Diagnostics::Debug::{FORMAT_MESSAGE_FROM_SYSTEM, FORMAT_MESSAGE_IGNORE_INSERTS, FormatMessageW};
-use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY};
+use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, KEY_WOW64_64KEY, RegGetKeySecurity};
 use windows::Win32::System::Services::{
     CloseServiceHandle, ENUM_SERVICE_STATUS_PROCESSW, ENUM_SERVICE_TYPE, EnumServicesStatusExW, OpenSCManagerW, OpenServiceW, QUERY_SERVICE_CONFIGW,
     QueryServiceConfig2W, QueryServiceConfigW, QueryServiceObjectSecurity, SC_ENUM_PROCESS_INFO, SC_HANDLE, SC_MANAGER_ENUMERATE_SERVICE, SERVICE_CONFIG,
@@ -21,7 +21,7 @@ use windows::Win32::System::Services::{
 use windows::core::{GUID, PCWSTR, PWSTR};
 
 use crate::process::{self, FileInfo, local_time};
-use crate::sections::{Data, Key, Row, executable_of, expand, pwstr, reg_list, windows_directory};
+use crate::sections::{Data, Key, Row, executable_of, expand, own, pwstr, reg_list, windows_directory};
 use crate::ui::wide;
 
 /// As colunas da página Serviços que os filtros e os menus procuram pelo número.
@@ -33,12 +33,18 @@ pub const CELL_TRIGGERS: usize = 17;
 pub const CELL_EXIT: usize = 16;
 pub const CELL_FAULTS: usize = 28;
 pub const CELL_NOTES: usize = 32;
+pub const CELL_CHANGERS: usize = 20;
+pub const CELL_PORTS: usize = 49;
+pub const CELL_WRITERS: usize = 53;
 /// As que andam com o processo do serviço, preenchidas pela janela (`follow`).
 const CELL_CPU: usize = 35;
 const CELL_MEMORY: usize = 36;
 const CELL_SINCE: usize = 37;
 const CELL_AGE: usize = 38;
-pub const FOLLOWED: [usize; 4] = [CELL_SINCE, CELL_AGE, CELL_CPU, CELL_MEMORY];
+/// O tempo de processador, as threads, os identificadores, a memória só dele e o que lê e grava.
+const CELL_MORE: usize = 43;
+pub const FOLLOWED: [usize; 10] =
+    [CELL_SINCE, CELL_AGE, CELL_CPU, CELL_MEMORY, CELL_MORE, CELL_MORE + 1, CELL_MORE + 2, CELL_MORE + 3, CELL_MORE + 4, CELL_MORE + 5];
 
 /// Escrito nos detalhes de quem aponta para um arquivo que não existe.
 pub const MISSING: &str = "arquivo não encontrado";
@@ -152,6 +158,9 @@ pub struct Entry {
     pub accepts: String,
     pub protection: String,
     pub changers: String,
+    /// Quem mais pode iniciá-lo ou pará-lo.
+    pub starters: String,
+    pub environment: Vec<String>,
     pub privileges: String,
     pub sid: &'static str,
     pub patience: String,
@@ -193,6 +202,9 @@ pub fn list(kind: ENUM_SERVICE_TYPE, driver: bool) -> Option<Vec<Entry>> {
                 }
                 if status.dwServiceFlags.0 & 1 != 0 {
                     notes.push("roda dentro de um processo do sistema".to_string());
+                }
+                if status.dwServiceType.0 & 0x200 != 0 {
+                    notes.push("faz parte de um aplicativo empacotado (MSIX)".to_string());
                 }
                 if status.dwServiceType.0 & 0x100 != 0 {
                     notes.push("pode mostrar janelas na área de trabalho".to_string());
@@ -269,11 +281,8 @@ unsafe fn configuration(service: &Handle, buf: &mut [u64], driver: bool, e: &mut
         let descriptor = PSECURITY_DESCRIPTOR(buf.as_mut_ptr() as *mut c_void);
         if QueryServiceObjectSecurity(service.0, DACL_SECURITY_INFORMATION.0, Some(descriptor), size, &mut sd_size).is_ok() {
             let bytes = std::slice::from_raw_parts(buf.as_ptr() as *const u8, size.min(sd_size) as usize);
-            e.changers = changers(bytes).map_or_else(|| "Todos".to_string(), |sids| {
-                let mut names: Vec<String> = sids.iter().map(|sid| account_name(sid)).collect();
-                names.dedup();
-                names.join(", ")
-            });
+            e.changers = named(allowed(bytes, CONFIGURE));
+            e.starters = named(allowed(bytes, RUN));
         }
         if driver {
             return;
@@ -281,10 +290,13 @@ unsafe fn configuration(service: &Handle, buf: &mut [u64], driver: bool, e: &mut
         if query(service, SERVICE_CONFIG_FAILURE_ACTIONS, buf) {
             let info = *(buf.as_ptr() as *const SERVICE_FAILURE_ACTIONSW);
             let actions: Vec<(i32, u32)> = if info.lpsaActions.is_null() { Vec::new() } else { std::slice::from_raw_parts(info.lpsaActions, info.cActions.min(16) as usize).iter().map(|a| (a.Type.0, a.Delay)).collect() };
-            let command = pwstr(info.lpCommand);
+            let (command, told) = (pwstr(info.lpCommand), pwstr(info.lpRebootMsg));
             let reset = info.dwResetPeriod;
             let any = query(service, SERVICE_CONFIG_FAILURE_ACTIONS_FLAG, buf) && buf[0] as u32 != 0;
             e.failure = failure_text(&actions, &command, reset, any);
+            if !told.is_empty() && actions.iter().any(|(kind, _)| *kind == 2) {
+                e.failure += &format!("; avisa antes de reiniciar o computador: “{told}”");
+            }
         }
         if query(service, SERVICE_CONFIG_TRIGGER_INFO, buf) {
             let info = *(buf.as_ptr() as *const SERVICE_TRIGGER_INFO);
@@ -365,6 +377,31 @@ fn registry(e: &mut Entry, driver: bool) {
     if key.as_ref().and_then(|key| key.dword("DeleteFlag")).is_some_and(|flag| flag != 0) {
         e.notes.insert(0, LEAVING.to_string());
     }
+    // Quem escreve na chave muda o serviço do mesmo jeito; em "Parameters" está a DLL dele. Ali as
+    // contas dos próprios serviços guardam as suas coisas, e isso é o normal.
+    let mut writers = key.as_ref().map_or(Some(Vec::new()), |key| key_writers(key, SET_VALUE));
+    if !driver && let Some(inside) = open(&format!("{}\\Parameters", e.name)) {
+        writers = writers.zip(key_writers(&inside, SET_VALUE)).map(|(mut all, more)| {
+            all.extend(more);
+            all
+        });
+    }
+    let writers = writers.map(|sids| sids.into_iter().filter(|sid| !of_service(sid)).collect());
+    e.changers = joined(&e.changers, &named(writers));
+    let Some(key) = key else { return };
+    if !driver {
+        e.environment = registry_list(&key, "Environment").into_iter().map(|line| match line.split_once('=') {
+            Some((name, value)) if crate::procsheets::secret(name, value) => format!("{name}=•••"),
+            _ => line,
+        }).collect();
+        if key.dword("SvcHostSplitDisable") == Some(1) {
+            e.notes.push("pede para dividir o processo com outros serviços".to_string());
+        }
+        if key.value("ServiceAccountManaged").is_some_and(|(_, data)| data.first() == Some(&1)) {
+            e.notes.push("o Windows cuida da senha da conta".to_string());
+        }
+    }
+    let key = Some(key);
     if driver {
         e.file = e.command.clone();
         return;
@@ -542,11 +579,73 @@ fn device_class(id: &str) -> &'static str {
 
 // --- Quem pode mudar ---------------------------------------------------------------------
 
-/// As contas que podem trocar a configuração do serviço, fora as que já mandam em
+/// Mudar as permissões, o dono, ou tudo.
+const OWNING: u32 = 0x4_0000 | 0x8_0000 | 0x1000_0000;
+/// Mudar a configuração de um serviço; um valor de uma chave do registro; o conteúdo de um arquivo.
+const CONFIGURE: u32 = 0x2 | OWNING | 0x4000_0000;
+const SET_VALUE: u32 = CONFIGURE;
+const WRITE: u32 = CONFIGURE;
+/// Iniciar ou parar um serviço.
+const RUN: u32 = 0x10 | 0x20 | 0x1000_0000 | 0x2000_0000;
+
+/// Os nomes das contas, sem repetir. `None` = qualquer um pode.
+fn named(sids: Option<Vec<Vec<u8>>>) -> String {
+    let Some(sids) = sids else { return own("Todos") };
+    let mut names: Vec<String> = Vec::new();
+    for name in sids.iter().map(|sid| account_name(sid)) {
+        if !names.contains(&name) {
+            names.push(name);
+        }
+    }
+    names.join(", ")
+}
+
+/// Duas listas de contas numa só, sem repetir.
+fn joined(one: &str, other: &str) -> String {
+    let all = own("Todos");
+    if one == all || other == all {
+        return all;
+    }
+    let mut names: Vec<&str> = Vec::new();
+    for name in one.split(", ").chain(other.split(", ")).filter(|name| !name.is_empty()) {
+        if !names.contains(&name) {
+            names.push(name);
+        }
+    }
+    names.join(", ")
+}
+
+/// As contas que o Windows cria para os serviços: LOCAL SERVICE, NETWORK SERVICE e "NT SERVICE\…".
+fn of_service(sid: &[u8]) -> bool {
+    let text = sid_text(sid);
+    matches!(text.as_str(), "S-1-5-19" | "S-1-5-20") || text.starts_with("S-1-5-80-")
+}
+
+/// Quem mais pode escrever numa chave do registro. Sem resposta, não se diz nada.
+fn key_writers(key: &Key, mask: u32) -> Option<Vec<Vec<u8>>> {
+    let mut buf = vec![0u64; 512];
+    let mut size = size_of_val(&buf[..]) as u32;
+    let read = unsafe { RegGetKeySecurity(key.raw(), DACL_SECURITY_INFORMATION, Some(PSECURITY_DESCRIPTOR(buf.as_mut_ptr().cast())), &mut size) };
+    if read.is_err() { Some(Vec::new()) } else { allowed(bytes_of(&buf, size), mask) }
+}
+
+/// Quem mais pode trocar o conteúdo de um arquivo.
+fn file_writers(path: &str) -> Option<Vec<Vec<u8>>> {
+    let name = wide(&crate::compat::native(path));
+    let mut buf = vec![0u64; 512];
+    let mut needed = 0;
+    let read = unsafe { GetFileSecurityW(PCWSTR(name.as_ptr()), DACL_SECURITY_INFORMATION.0, Some(PSECURITY_DESCRIPTOR(buf.as_mut_ptr().cast())), size_of_val(&buf[..]) as u32, &mut needed) };
+    if read.as_bool() { allowed(bytes_of(&buf, needed), WRITE) } else { Some(Vec::new()) }
+}
+
+fn bytes_of(buf: &[u64], size: u32) -> &[u8] {
+    unsafe { std::slice::from_raw_parts(buf.as_ptr() as *const u8, size_of_val(buf).min(size as usize)) }
+}
+
+/// As contas a que um descritor de segurança permite algo de `mask`, fora as que já mandam em
 /// tudo: por aí uma conta comum viraria administradora. `None` = qualquer um pode.
-fn changers(descriptor: &[u8]) -> Option<Vec<Vec<u8>>> {
-    /// Mudar a configuração, as permissões, o dono, ou tudo.
-    const POWERFUL: u32 = 0x2 | 0x4_0000 | 0x8_0000 | 0x1000_0000 | 0x4000_0000;
+fn allowed(descriptor: &[u8], mask: u32) -> Option<Vec<Vec<u8>>> {
+    let powerful = mask;
     let half = |at: usize| descriptor.get(at..at + 2).map(|b| u16::from_le_bytes([b[0], b[1]]) as usize);
     let word = |at: usize| descriptor.get(at..at + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
     let (Some(control), Some(dacl)) = (half(2), word(16)) else { return Some(Vec::new()) };
@@ -560,7 +659,7 @@ fn changers(descriptor: &[u8]) -> Option<Vec<Vec<u8>>> {
         let (Some(head), Some(size), Some(mask)) = (descriptor.get(at..at + 2), half(at + 2), word(at + 4)) else { break };
         let sid = descriptor.get(at + 8..at + size.max(8)).unwrap_or(&[]);
         // Só as entradas que permitem, e que valem para o próprio serviço.
-        if head[0] == 0 && head[1] & 8 == 0 && mask & POWERFUL != 0 && sid.len() >= 8 {
+        if head[0] == 0 && head[1] & 8 == 0 && mask & powerful != 0 && sid.len() >= 8 {
             let sid = &sid[..(8 + 4 * sid[1] as usize).min(sid.len())];
             if !trusted(sid) && !out.iter().any(|known| known == sid) {
                 out.push(sid.to_vec());
@@ -607,18 +706,25 @@ pub struct File {
     pub found: bool,
     pub date: String,
     pub size: u64,
+    /// Quem mais pode trocar o arquivo.
+    pub writers: String,
+    /// Para que processador ele foi feito.
+    pub machine: Option<u16>,
 }
 
-/// Abrir centenas de arquivos é o que demora aqui: `file_infos` reparte entre threads.
+/// Abrir centenas de arquivos é o que demora aqui: o trabalho se reparte entre threads.
 pub fn files(paths: &[&str]) -> Vec<File> {
-    process::file_infos(paths)
-        .into_iter()
-        .zip(paths)
-        .map(|(info, path)| {
-            let meta = (!path.is_empty()).then(|| std::fs::metadata(&*crate::compat::native(path)).ok()).flatten();
-            File { info, found: meta.is_some(), date: meta.as_ref().and_then(|m| m.modified().ok()).map_or(String::new(), |time| local_time(filetime(time))), size: meta.map_or(0, |m| m.len()) }
-        })
-        .collect()
+    process::spread(paths, |path| {
+        let meta = (!path.is_empty()).then(|| std::fs::metadata(&*crate::compat::native(path)).ok()).flatten();
+        File {
+            info: process::file_info(path),
+            found: meta.is_some(),
+            date: meta.as_ref().and_then(|m| m.modified().ok()).map_or(String::new(), |time| local_time(filetime(time))),
+            size: meta.as_ref().map_or(0, |m| m.len()),
+            writers: if meta.is_some() { named(file_writers(path)) } else { String::new() },
+            machine: if meta.is_some() { crate::pe::read(path).header.map(|header| header.machine) } else { None },
+        }
+    })
 }
 
 pub fn filetime(time: std::time::SystemTime) -> i64 {
@@ -633,10 +739,14 @@ pub fn filetime(time: std::time::SystemTime) -> i64 {
 #[derive(Default)]
 pub struct Diary {
     installed: HashMap<String, String>,
+    /// A conta que o instalou.
+    installers: HashMap<String, String>,
     /// Quantas, quando foi a última e qual foi.
     faults: HashMap<String, (usize, String, &'static str)>,
     /// A última troca do tipo de início: quando, de qual e para qual.
     switched: HashMap<String, String>,
+    /// A última vez em que ele mudou de estado, e para qual.
+    moved: HashMap<String, String>,
 }
 
 impl Diary {
@@ -646,9 +756,17 @@ impl Diary {
         // Um serviço do Windows troca o próprio início várias vezes por dia: à parte, para não
         // tomar o lugar das falhas.
         const SWITCHES: &str = "*[System[Provider[@Name='Service Control Manager'] and (EventID=7040)]]";
+        // Do Windows 10 em diante só alguns serviços ainda anotam isto.
+        const MOVES: &str = "*[System[Provider[@Name='Service Control Manager'] and (EventID=7036)]]";
         let ask = |filter, limit, seconds| crate::eventlog::query_within("System", filter, limit, Duration::from_secs(seconds)).map_or_else(Vec::new, |(events, _)| events);
         let mut diary = Self::from(&ask(FILTER, 4000, 4));
         diary.note_switches(&ask(SWITCHES, 3000, 3));
+        diary.note_moves(&ask(MOVES, 3000, 3));
+        // Quase todos são de umas poucas contas: cada uma se pergunta uma vez.
+        let mut names: HashMap<String, String> = HashMap::new();
+        for account in diary.installers.values_mut().filter(|sid| !sid.is_empty()) {
+            *account = names.entry(account.clone()).or_insert_with(|| crate::network::account(account)).clone();
+        }
         diary
     }
 
@@ -664,12 +782,25 @@ impl Diary {
         }
     }
 
+    /// Os 7036, do mais novo para o mais antigo: o nome de exibição e o estado, já escrito pelo
+    /// Windows no idioma dele.
+    fn note_moves(&mut self, events: &[crate::eventlog::Event]) {
+        for event in events.iter().filter(|event| !event.at(0).is_empty() && !event.at(1).is_empty()) {
+            self.moved.entry(event.at(0).to_lowercase()).or_insert_with(|| format!("{}: “{}”", event.when(), event.at(1)));
+        }
+    }
+
+    pub fn moved(&self, e: &Entry) -> String {
+        Self::find(&self.moved, e).cloned().unwrap_or_default()
+    }
+
     /// Dos eventos, do mais novo para o mais antigo.
     fn from(events: &[crate::eventlog::Event]) -> Self {
         let mut diary = Self::default();
         for event in events {
             if event.id == 7045 {
                 diary.installed.entry(event.at(0).to_lowercase()).or_insert_with(|| event.when());
+                diary.installers.entry(event.at(0).to_lowercase()).or_insert_with(|| event.user.clone());
                 continue;
             }
             let (subject, what) = match event.id {
@@ -699,6 +830,10 @@ impl Diary {
         Self::find(&self.installed, e).cloned().unwrap_or_default()
     }
 
+    pub fn installer(&self, e: &Entry) -> String {
+        Self::find(&self.installers, e).cloned().unwrap_or_default()
+    }
+
     pub fn switched(&self, e: &Entry) -> String {
         Self::find(&self.switched, e).cloned().unwrap_or_default()
     }
@@ -708,30 +843,47 @@ impl Diary {
     }
 }
 
+/// O início "Desativado".
+const DISABLED: u32 = 4;
+
+const ABSENT: &str = "depende de {0}, que não existe";
+const TURNED_OFF: &str = "depende de {0}, que está desativado";
+
+/// Depende de algo que não existe ou que está desativado.
+pub fn needs_missing(notes: &str) -> bool {
+    let one = |note: &str| [ABSENT, TURNED_OFF].iter().filter_map(|model| model.split_once("{0}")).any(|(before, after)| note.starts_with(before) && note.ends_with(after));
+    notes.split("; ").any(one)
+}
+
 /// De quem um serviço ou driver depende, e o grupo de carga em que ele está.
 struct Link {
     name: String,
     group: String,
     services: Vec<String>,
     groups: Vec<String>,
+    /// O tipo de início; `None` se a chave não é de um serviço, ou não se deixou ler.
+    start: Option<u32>,
 }
 
 /// De todos, serviços e drivers juntos: um serviço também depende de drivers.
 fn links() -> Vec<Link> {
     let Some(root) = Key::open(HKEY_LOCAL_MACHINE, ROOT, KEY_WOW64_64KEY) else { return Vec::new() };
     let read = |name: String| {
-        let key = Key::open(HKEY_LOCAL_MACHINE, &format!("{ROOT}\\{name}"), KEY_WOW64_64KEY)?;
-        let values = key.values();
+        let values = Key::open(HKEY_LOCAL_MACHINE, &format!("{ROOT}\\{name}"), KEY_WOW64_64KEY).map_or(Vec::new(), |key| key.values());
+        let word = |wanted: &str| values.iter().find(|(found, kind, data)| found.eq_ignore_ascii_case(wanted) && *kind == 4 && data.len() >= 4).map(|(.., data)| u32::from_le_bytes([data[0], data[1], data[2], data[3]]));
         let list = |wanted: &str| values.iter().find(|(found, ..)| found.eq_ignore_ascii_case(wanted)).map_or(Vec::new(), |(_, kind, data)| reg_list(*kind, data));
         // Sem tipo, a chave é só de configurações: não é um serviço.
-        values.iter().any(|(found, ..)| found.eq_ignore_ascii_case("Type")).then(|| Link { name, group: list("Group").pop().unwrap_or_default(), services: list("DependOnService"), groups: list("DependOnGroup") })
+        if word("Type").is_none() {
+            return Link { name, group: String::new(), services: Vec::new(), groups: Vec::new(), start: None };
+        }
+        Link { name, group: list("Group").pop().unwrap_or_default(), services: list("DependOnService"), groups: list("DependOnGroup"), start: word("Start") }
     };
-    root.subkeys().into_iter().filter_map(read).collect()
+    root.subkeys().into_iter().map(read).collect()
 }
 
 /// Quem depende de cada um, pelo nome curto em minúsculas: as dependências ao contrário.
 /// Quem depende de um grupo de carga depende de todos os que estão nele.
-pub struct Dependents(HashMap<String, Vec<String>>);
+pub struct Dependents(HashMap<String, Vec<String>>, HashMap<String, Vec<String>>);
 
 impl Dependents {
     pub fn read() -> Self {
@@ -753,7 +905,21 @@ impl Dependents {
                 }
             }
         }
-        Self(out)
+        // Uma chave que não se deixou ler conta como existente: não se acusa o que não se viu.
+        let starts: HashMap<String, Option<u32>> = links.iter().map(|link| (link.name.to_lowercase(), link.start)).collect();
+        let trouble = |on: &String| match starts.get(&on.to_lowercase()) {
+            None => Some(ABSENT.replace("{0}", on)),
+            Some(Some(DISABLED)) => Some(TURNED_OFF.replace("{0}", on)),
+            _ => None,
+        };
+        // Quem está desativado não ia iniciar de qualquer jeito.
+        let hurt = links.iter().filter(|link| link.start != Some(DISABLED)).map(|link| (link.name.to_lowercase(), link.services.iter().filter_map(trouble).collect::<Vec<_>>()));
+        Self(out, hurt.filter(|(_, list)| !list.is_empty()).collect())
+    }
+
+    /// O que impede um serviço de iniciar, entre aqueles de que ele depende.
+    pub fn trouble(&self, name: &str) -> &[String] {
+        self.1.get(&name.to_lowercase()).map_or(&[], Vec::as_slice)
     }
 
     pub fn of(&self, name: &str) -> String {
@@ -793,14 +959,71 @@ impl SafeMode {
 
 pub fn services(_: Vec<u32>) -> Data {
     let diary = std::thread::spawn(Diary::read);
+    let rules = std::thread::spawn(Rule::read);
     let Some(entries) = list(SERVICE_WIN32, false) else { return Data::default() };
     let paths: Vec<&str> = entries.iter().map(|e| e.file.as_str()).collect();
     let files = files(&paths);
     let (above, safe) = (Dependents::read(), SafeMode::read());
-    let diary = diary.join().unwrap_or_default();
-    let mut rows: Vec<Row> = entries.iter().zip(files).map(|(e, file)| row(e, file, &above, &diary, safe.of(e, false), &roommates(&entries, e))).collect();
+    let mut hosts: HashMap<u32, usize> = HashMap::new();
+    entries.iter().filter(|e| e.pid != 0).for_each(|e| *hosts.entry(e.pid).or_default() += 1);
+    let around = Around { above, diary: diary.join().unwrap_or_default(), rules: rules.join().unwrap_or_default(), sockets: crate::connections::of_services(&hosts), hosts };
+    let mut rows: Vec<Row> = entries.iter().zip(files).map(|(e, file)| row(e, file, &around, safe.of(e, false), &roommates(&entries, e))).collect();
     rows.sort_by_cached_key(|row| (row.group, row.cells[0].to_lowercase()));
     Data { groups: GROUPS.map(String::from).to_vec(), rows, ..Default::default() }
+}
+
+/// O que se sabe de um serviço fora do Gerenciador de Serviços.
+struct Around {
+    above: Dependents,
+    diary: Diary,
+    rules: Vec<Rule>,
+    sockets: HashMap<(u32, String), (Vec<String>, usize)>,
+    hosts: HashMap<u32, usize>,
+}
+
+/// Uma regra ligada do firewall que é de um serviço ou de um programa.
+struct Rule {
+    service: String,
+    program: String,
+    inbound: bool,
+    allow: bool,
+}
+
+impl Rule {
+    fn read() -> Vec<Self> {
+        const PLACES: [&str; 2] = [r"SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules", r"SOFTWARE\Policies\Microsoft\WindowsFirewall\FirewallRules"];
+        PLACES.iter().filter_map(|place| crate::facts::local(place)).flat_map(|key| key.values()).filter_map(|(_, kind, data)| Self::parse(reg_list(kind, &data).first()?)).collect()
+    }
+
+    /// "v2.31|Action=Allow|Active=TRUE|Dir=In|App=C:\\x.exe|Svc=Spooler|Name=…|"
+    fn parse(text: &str) -> Option<Self> {
+        let field = |name: &str| text.split('|').find_map(|part| part.split_once('=').filter(|(found, _)| found.eq_ignore_ascii_case(name))).map_or("", |(_, value)| value);
+        // "*" é qualquer serviço, o que não diz nada de nenhum.
+        let service = Some(field("Svc")).filter(|name| *name != "*").unwrap_or("");
+        let on = field("Active").eq_ignore_ascii_case("TRUE") && (!service.is_empty() || !field("App").is_empty());
+        on.then(|| Self { service: service.to_string(), program: expand(field("App")), inbound: field("Dir").eq_ignore_ascii_case("In"), allow: field("Action").eq_ignore_ascii_case("Allow") })
+    }
+
+    /// Vale para o serviço: pelo nome dele, ou pelo programa que é só dele.
+    fn covers(&self, e: &Entry) -> bool {
+        if self.service.is_empty() { e.dll.is_empty() && e.host.is_empty() && self.program.eq_ignore_ascii_case(&e.file) } else { self.service.eq_ignore_ascii_case(&e.name) }
+    }
+}
+
+/// Quantas regras do firewall tratam do serviço, e o que fazem.
+fn rules_text(rules: &[Rule], e: &Entry) -> String {
+    let count = |inbound: bool, allow: bool| rules.iter().filter(|rule| (rule.inbound, rule.allow) == (inbound, allow) && rule.covers(e)).count();
+    [
+        (count(true, true), "deixam entrar"),
+        (count(true, false), "barram a entrada"),
+        (count(false, true), "deixam sair"),
+        (count(false, false), "barram a saída"),
+    ]
+    .into_iter()
+    .filter(|(count, _)| *count > 0)
+    .map(|(count, what)| format!("{what}: {count}"))
+    .collect::<Vec<_>>()
+    .join(", ")
 }
 
 /// Os outros serviços do mesmo processo: o tempo, a CPU e a memória dele são de todos.
@@ -812,14 +1035,25 @@ fn roommates(entries: &[Entry], e: &Entry) -> String {
 pub fn follow(rows: &mut [Row], m: &crate::metrics::Metrics) -> bool {
     let now = crate::metrics::filetime_now();
     let mut changed = false;
-    for row in rows.iter_mut().filter(|row| row.cells.len() > CELL_AGE) {
+    for row in rows.iter_mut().filter(|row| row.cells.len() > CELL_MORE + 5) {
         let process = row.cells[CELL_PID].parse().ok().and_then(|pid: u32| m.procs.get(&pid)).filter(|p| p.ended.is_none());
         let since = process.map_or(String::new(), |p| crate::facts::when(p.create));
         // Um PID que já é de outro processo não é mais o do serviço.
         let process = process.filter(|_| matches!(row.cells[CELL_SINCE].as_str(), known if known.is_empty() || known == since));
-        let cells = process.map_or_else(|| [row.cells[CELL_SINCE].clone(), String::new(), String::new(), String::new()], |p| {
+        let cells = process.map_or_else(|| std::array::from_fn(|at| if at == 0 { row.cells[CELL_SINCE].clone() } else { String::new() }), |p| {
             let age = if p.create > 0 { crate::facts::lasted((now - p.create).max(0) as u64 / 10_000) } else { String::new() };
-            [since, age, format!("{:.0}", p.cpu), crate::perf::thousands(p.working_set / 1024)]
+            [
+                since,
+                age,
+                format!("{:.0}", p.cpu),
+                crate::perf::thousands(p.working_set / 1024),
+                crate::window::clock(p.cpu_time),
+                p.threads.to_string(),
+                crate::perf::thousands(p.handles as u64),
+                crate::perf::thousands(p.private_bytes / 1024),
+                crate::window::rate(p.io[0]),
+                crate::window::rate(p.io[1]),
+            ]
         });
         for (column, cell) in FOLLOWED.into_iter().zip(cells) {
             if row.cells[column] != cell {
@@ -831,8 +1065,12 @@ pub fn follow(rows: &mut [Row], m: &crate::metrics::Metrics) -> bool {
     changed
 }
 
-fn row(e: &Entry, file: File, above: &Dependents, diary: &Diary, safe: &str, roommates: &str) -> Row {
+fn row(e: &Entry, file: File, around: &Around, safe: &str, roommates: &str) -> Row {
+    let Around { above, diary, .. } = around;
     let mut notes = e.notes.clone();
+    notes.splice(0..0, above.trouble(&e.name).iter().cloned());
+    let alone = around.hosts.get(&e.pid) == Some(&1);
+    let sockets = around.sockets.get(&(e.pid, if alone { String::new() } else { e.name.to_lowercase() })).filter(|_| e.pid != 0);
     if !roommates.is_empty() {
         notes.push(format!("divide o processo com: {roommates}"));
     }
@@ -886,6 +1124,24 @@ fn row(e: &Entry, file: File, above: &Dependents, diary: &Diary, safe: &str, roo
             String::new(),
             diary.switched(e),
             safe.to_string(),
+            file.machine.map_or(String::new(), |machine| crate::pe::machine_text(machine).to_string()),
+            if file.found { crate::perf::thousands(file.size.div_ceil(1024)) } else { String::new() },
+            // Os outros seis de `follow`.
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            sockets.map_or(String::new(), |(ports, _)| ports.join(", ")),
+            sockets.map_or(0, |(_, open)| *open).to_string().trim_start_matches('0').to_string(),
+            rules_text(&around.rules, e),
+            e.starters.clone(),
+            file.writers,
+            crate::compat::service_sid(&e.name).map_or(String::new(), |sid| sid_text(&sid)),
+            e.environment.join("; "),
+            diary.installer(e),
+            diary.moved(e),
         ],
         icon: e.file.clone(),
         group: group_of(e.state),
@@ -946,7 +1202,7 @@ mod tests {
 
     #[test]
     fn quem_depende_de_quem() {
-        let link = |name: &str, group: &str, services: &[&str], groups: &[&str]| Link { name: name.into(), group: group.into(), services: services.iter().map(|s| s.to_string()).collect(), groups: groups.iter().map(|s| s.to_string()).collect() };
+        let link = |name: &str, group: &str, services: &[&str], groups: &[&str]| Link { name: name.into(), group: group.into(), services: services.iter().map(|s| s.to_string()).collect(), groups: groups.iter().map(|s| s.to_string()).collect(), start: Some(3) };
         let above = Dependents::from(&[
             link("afd", "PNP_TDI", &[], &[]),
             link("Dhcp", "TDI", &["Afd", "NSI"], &[]),
@@ -956,6 +1212,50 @@ mod tests {
         // O driver mostra o serviço, e o membro do grupo, quem pede o grupo inteiro.
         assert_eq!((above.of("AFD").as_str(), above.of("nsi").as_str()), ("Dhcp, LanmanWorkstation", "Dhcp, LanmanWorkstation"));
         assert_eq!((above.of("dhcp").as_str(), above.of("Eu").as_str(), above.of("x").as_str()), ("LanmanWorkstation, Eu", "LanmanWorkstation", ""));
+    }
+
+    #[test]
+    fn dependencia_com_problema() {
+        let link = |name: &str, start: Option<u32>, services: &[&str]| Link { name: name.into(), group: String::new(), services: services.iter().map(|s| s.to_string()).collect(), groups: Vec::new(), start };
+        let all = Dependents::from(&[link("Spooler", Some(2), &["RPCSS", "http", "sumiu", "fechado"]), link("RpcSs", Some(2), &[]), link("HTTP", Some(4), &[]), link("Fechado", None, &[]), link("Parado", Some(4), &["sumiu"])]);
+        assert_eq!(all.trouble("spooler"), ["depende de http, que está desativado", "depende de sumiu, que não existe"]);
+        assert!(all.trouble("Parado").is_empty() && all.trouble("RpcSs").is_empty());
+        assert!(needs_missing("roda dentro de um processo do sistema; depende de sumiu, que não existe") && !needs_missing("divide o processo com: depende"));
+    }
+
+    #[test]
+    fn regras_do_firewall() {
+        let rule = |text: &str| Rule::parse(text);
+        let all: Vec<Rule> = [
+            "v2.31|Action=Allow|Active=TRUE|Dir=In|Protocol=6|App=%SystemRoot%\\System32\\svchost.exe|Svc=Dhcp|Name=x|",
+            "v2.31|Action=Allow|Active=TRUE|Dir=In|Svc=dhcp|",
+            "v2.31|Action=Block|Active=TRUE|Dir=Out|Svc=Dhcp|",
+            "v2.31|Action=Allow|Active=TRUE|Dir=In|App=C:\\a\\b.exe|",
+        ]
+        .into_iter()
+        .filter_map(rule)
+        .collect();
+        assert_eq!(all.len(), 4);
+        assert!(rule("v2.31|Action=Allow|Active=FALSE|Dir=In|Svc=Dhcp|").is_none() && rule("v2.31|Action=Allow|Active=TRUE|Dir=In|Svc=*|").is_none());
+        let entry = |name: &str, file: &str, host: &str| Entry { name: name.into(), file: file.into(), host: host.into(), ..Default::default() };
+        assert_eq!(rules_text(&all, &entry("Dhcp", "C:\\dhcp.dll", "x")), "deixam entrar: 2, barram a saída: 1");
+        assert_eq!((rules_text(&all, &entry("Meu", "c:\\A\\b.exe", "")).as_str(), rules_text(&all, &entry("Outro", "c:\\A\\b.exe", "grupo")).as_str()), ("deixam entrar: 1", ""));
+    }
+
+    #[test]
+    fn contas_sem_repetir() {
+        assert_eq!((joined("A, B", "B, C").as_str(), joined("", "").as_str(), joined("A", &own("Todos"))), ("A, B, C", "", own("Todos")));
+        assert_eq!(named(Some(Vec::new())), "");
+        let words = |parts: &[u32]| [vec![1, parts.len() as u8, 0, 0, 0, 0, 0, 5], parts.iter().flat_map(|part| part.to_le_bytes()).collect()].concat();
+        assert!(of_service(&words(&[19])) && of_service(&words(&[80, 1, 2, 3, 4, 5])) && !of_service(&words(&[32, 545])));
+    }
+
+    /// O do TrustedInstaller é público e nunca muda.
+    #[test]
+    fn identificador_do_servico() {
+        if let Some(sid) = crate::compat::service_sid("TrustedInstaller") {
+            assert_eq!(sid_text(&sid), "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464");
+        }
     }
 
     #[test]
@@ -1000,16 +1300,17 @@ mod tests {
     #[test]
     fn quem_pode_mudar_um_servico() {
         let (system, admins, users, everyone): (&[u32], &[u32], &[u32], &[u32]) = (&[18], &[32, 544], &[32, 545], &[11]);
-        let found = |entries: &[(u8, u8, u32, &[u32])]| changers(&descriptor(entries)).unwrap().iter().map(|sid| sid_text(sid)).collect::<Vec<_>>();
+        let found = |entries: &[(u8, u8, u32, &[u32])]| allowed(&descriptor(entries), CONFIGURE).unwrap().iter().map(|sid| sid_text(sid)).collect::<Vec<_>>();
         // Ler e iniciar não é mudar; negar também não.
         assert!(found(&[(0, 0, 0xF01FF, system), (0, 0, 0xF01FF, admins), (0, 0, 0x2009D, users), (1, 0, 0xF01FF, everyone)]).is_empty());
         assert_eq!(found(&[(0, 0, 0xF01FF, admins), (0, 0, 0x2, users), (0, 0, 0x40000, users), (0, 8, 0x2, everyone)]), ["S-1-5-32-545"]);
         // Sem lista nenhuma, qualquer um pode; cortado, não se inventa nada.
         let mut none = descriptor(&[]);
         none[16..20].fill(0);
-        assert_eq!(changers(&none), None);
+        assert_eq!(allowed(&none, CONFIGURE), None);
+        assert_eq!(allowed(&descriptor(&[(0, 0, 0x2009D, users), (0, 0, 0x8F, everyone)]), RUN).map(|sids| sids.iter().map(|sid| sid_text(sid)).collect::<Vec<_>>()), Some(vec!["S-1-5-32-545".to_string()]));
         let cut = descriptor(&[(0, 0, 2, users)]);
-        assert_eq!(changers(&cut[..32]).map(|sids| sids.len()), Some(0));
+        assert_eq!(allowed(&cut[..32], CONFIGURE).map(|sids| sids.len()), Some(0));
         assert_eq!((sid_text(&[1, 9, 0]), sid_text(&[])), (String::new(), String::new()));
     }
 

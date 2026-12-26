@@ -26,7 +26,9 @@ pub const CELL_COMPANY: usize = 6;
 pub const CELL_STATE: usize = 8;
 pub const CELL_NOTES: usize = 27;
 pub const CELL_POWER: usize = 32;
-const COLUMNS: usize = 37;
+pub const CELL_CHANGERS: usize = 23;
+pub const CELL_WRITERS: usize = 38;
+const COLUMNS: usize = 40;
 
 /// Uma linha da página, com os nomes no lugar dos números das colunas.
 #[derive(Default)]
@@ -71,6 +73,9 @@ struct Line {
     provider: String,
     safe: &'static str,
     switched: String,
+    starters: String,
+    writers: String,
+    installer: String,
 }
 
 impl Line {
@@ -80,7 +85,7 @@ impl Line {
             self.altitude, self.depends, self.above, self.exit, self.faults, self.installed, self.changed, self.error_control, self.load_group, self.changers, self.size, self.order, self.device, self.notes.join("; "),
             // A assinatura e quem assinou: `sections::SIGNED`.
             self.signature.to_string(), self.signer,
-            self.reported, self.parent, self.power.to_string(), self.wake.to_string(), self.provider, self.safe.to_string(), self.switched,
+            self.reported, self.parent, self.power.to_string(), self.wake.to_string(), self.provider, self.safe.to_string(), self.switched, self.starters, self.writers, self.installer,
         ];
         Row { key: self.key, cells: cells.to_vec(), icon: self.icon, group }
     }
@@ -794,9 +799,12 @@ pub fn drivers(_: Vec<u32>) -> Data {
         line.error_control = e.error_control.to_string();
         line.load_group = e.load_group.clone();
         line.changers = e.changers.clone();
+        line.starters = e.starters.clone();
+        line.writers = file.writers.clone();
+        line.installer = diary.installer(e);
         line.size = if file.found { thousands(file.size.div_ceil(1024)) } else { String::new() };
         line.altitude = filters.iter().find(|filter| filter.name.eq_ignore_ascii_case(&e.name)).map_or(String::new(), |filter| filter.altitude.clone());
-        line.notes = e.notes.clone();
+        line.notes = above.trouble(&e.name).iter().chain(&e.notes).cloned().collect();
         if !file.found && !e.file.is_empty() {
             line.notes.insert(0, services::MISSING.to_string());
         }

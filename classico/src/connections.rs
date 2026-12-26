@@ -190,6 +190,41 @@ pub fn counts() -> Option<Vec<(u32, bool)>> {
     Some(out)
 }
 
+/// Onde os processos esperam por ligações ("TCP 135") e quantas conexões cada um tem abertas.
+/// `None` = este Windows não diz de quem são.
+pub fn waiting() -> Option<Vec<(u32, Vec<String>, usize)>> {
+    let mut ports: Vec<(u32, bool, u16, bool)> = Vec::new();
+    let mut open: Vec<u32> = Vec::new();
+    for tcp in [true, false] {
+        let table = table(tcp)?;
+        let owner = table.owner?;
+        for row in table.rows() {
+            let pid = u32_at(row, owner * 4);
+            if tcp && u32_at(row, 0) != 2 {
+                open.push(pid);
+                continue;
+            }
+            let at = tcp as usize * 4;
+            let (inward, port) = (row[at] == 127, (u32_at(row, at + 4) as u16).swap_bytes());
+            // A mesma porta pode estar em vários endereços: basta um que os outros alcancem.
+            match ports.iter_mut().find(|(known, udp, other, _)| (*known, *udp, *other) == (pid, !tcp, port)) {
+                Some((.., all)) => *all &= inward,
+                None => ports.push((pid, !tcp, port, inward)),
+            }
+        }
+    }
+    ports.sort_unstable();
+    let mut pids: Vec<u32> = ports.iter().map(|(pid, ..)| *pid).chain(open.iter().copied()).collect();
+    pids.sort_unstable();
+    pids.dedup();
+    let text = |udp: bool, port: u16, inward: bool| {
+        let port = format!("{} {port}", if udp { "UDP" } else { "TCP" });
+        if inward { fill("{0} (só deste computador)", &[&port]) } else { port }
+    };
+    let of = |pid: u32| (pid, ports.iter().filter(|(known, ..)| *known == pid).map(|(_, udp, port, inward)| text(*udp, *port, *inward)).collect(), open.iter().filter(|known| **known == pid).count());
+    Some(pids.into_iter().map(of).collect())
+}
+
 /// Quem começou: a ligação que chega numa porta em que este computador espera veio de fora.
 fn direction(state: usize, port: u32, listening: &[u32]) -> &'static str {
     match state {
@@ -306,6 +341,19 @@ pub fn follow(sys: &mut Sys, on: bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn portas_de_quem_escuta() {
+        extern crate std;
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = format!("TCP {}", listener.local_addr().unwrap().port());
+        let port = fill("{0} (só deste computador)", &[&port]);
+        // Sem saber de quem é cada porta não há lista; ou o dono vem como zero.
+        if let Some(all) = waiting() {
+            let me = std::process::id();
+            assert!(all.iter().any(|(pid, ports, _)| (*pid == me || *pid == 0) && ports.contains(&port)), "{port}: {all:?}");
+        }
+    }
 
     #[test]
     fn quem_comecou() {

@@ -1096,6 +1096,25 @@ pub fn service_of_tag(pid: u32, tag: u32) -> Option<String> {
     name.filter(|name| !name.is_empty())
 }
 
+/// O identificador de segurança de um serviço, que sai do nome dele: 68 bytes chegam para qualquer um.
+pub fn service_sid(name: &str) -> Option<Vec<u8>> {
+    #[repr(C)]
+    struct Text {
+        length: u16,
+        room: u16,
+        start: *const u16,
+    }
+    let ask = optional!("ntdll.dll", c"RtlCreateServiceSid", unsafe extern "system" fn(*const Text, *mut c_void, *mut u32) -> i32)?;
+    let name: Vec<u16> = name.encode_utf16().collect();
+    let length = u16::try_from(name.len() * 2).ok()?;
+    let text = Text { length, room: length, start: name.as_ptr() };
+    let (mut sid, mut size) = ([0u32; 17], 68u32);
+    if unsafe { ask(&text, sid.as_mut_ptr().cast(), &mut size) } < 0 {
+        return None;
+    }
+    Some(sid.iter().flat_map(|word| word.to_le_bytes()).take(size as usize).collect())
+}
+
 // --- Contas da rede em 64 bits ---------------------------------------------------------------
 
 /// Os segmentos TCP recebidos e enviados nesta família (2 = IPv4, 23 = IPv6), sem dar a volta nos 32 bits.

@@ -17,6 +17,13 @@ impl Drop for Key {
 }
 
 impl Key {
+    /// O descritor de segurança: quem pode o quê nesta chave. Só no NT.
+    pub fn security(&self) -> Vec<u8> {
+        let (mut data, mut size) = (vec![0u8; 4096], 4096);
+        let ok = unsafe { RegGetKeySecurity(self.0, 4, data.as_mut_ptr(), &mut size) } == 0;
+        data.truncate(if ok { size as usize } else { 0 });
+        data
+    }
     pub fn open(root: H, path: &str) -> Option<Self> {
         Self::with(root, path, 0x20019)
     }

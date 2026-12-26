@@ -369,6 +369,9 @@ late! {
     fn OpenSCManagerA(machine: usize, database: usize, access: u32) -> H = 0;
     fn OpenServiceW(manager: H, name: T, access: u32) -> H = 0;
     fn CloseServiceHandle(service: H) -> i32 = 0;
+    fn QueryServiceObjectSecurity(service: H, what: u32, to: *mut u8, size: u32, needed: *mut u32) -> i32 = 0;
+    fn RegGetKeySecurity(key: H, what: u32, to: *mut u8, size: *mut u32) -> u32 = 120;
+    fn GetFileSecurityW(path: *const u16, what: u32, to: *mut u8, size: u32, needed: *mut u32) -> i32 = 0;
     fn EnumServicesStatusW(manager: H, kind: u32, state: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32, resume: *mut u32) -> i32 = 0;
     fn EnumServicesStatusExW(manager: H, level: u32, kind: u32, state: u32, to: *mut u8, size: u32, needed: *mut u32, count: *mut u32, resume: *mut u32, group: usize) -> i32 = 0;
     fn QueryServiceConfig2W(service: H, level: u32, to: *mut u8, size: u32, needed: *mut u32) -> i32 = 0;

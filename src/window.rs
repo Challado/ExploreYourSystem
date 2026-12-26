@@ -3230,7 +3230,7 @@ fn matches(filter: &str, p: &Proc) -> bool {
 }
 
 /// Tempo de CPU (unidades de 100 ns) como h:mm:ss.
-fn clock(time: u64) -> String {
+pub fn clock(time: u64) -> String {
     let s = time / 10_000_000;
     format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
 }
@@ -3438,7 +3438,7 @@ fn compare_names(a: &str, b: &str) -> Ordering {
 }
 
 /// Taxa de E/S em K por segundo; zero fica em branco.
-fn rate(bytes_per_sec: f32) -> String {
+pub fn rate(bytes_per_sec: f32) -> String {
     if bytes_per_sec < 512.0 {
         String::new()
     } else {

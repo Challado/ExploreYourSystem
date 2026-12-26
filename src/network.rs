@@ -131,7 +131,7 @@ const SYSTEM_SUBJECTS: [&str; 28] = [
 pub const COMPUTER: &str = "Este computador";
 
 pub use address::{own_addresses, span};
-pub use services::share_rules;
+pub use services::{account, share_rules};
 pub use mobile::strongest;
 pub use system::cached_addresses;
 pub use wifi::links;

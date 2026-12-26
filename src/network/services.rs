@@ -286,7 +286,7 @@ fn allowed(sddl: &str) -> Vec<&str> {
     sddl.split('(').skip(1).filter_map(|ace| ace.split(')').next()).filter(|ace| ace.starts_with('A')).filter_map(|ace| ace.split(';').nth(5)).collect()
 }
 
-fn account(code: &str) -> String {
+pub fn account(code: &str) -> String {
     let mut sid = PSID::default();
     // SAFETY: o SID que vem é nosso, e solto depois de lido.
     unsafe {

@@ -216,6 +216,30 @@ pub fn counts(pid: u32) -> Option<(u32, u32)> {
     Some(COUNTS.get()?.get(&pid).copied().unwrap_or_default())
 }
 
+/// Onde cada serviço espera por ligações ("TCP 135") e quantas conexões tem abertas, pelo processo e
+/// pelo nome dele em minúsculas. `hosts` diz quantos serviços há em cada processo: num só dele o
+/// nome fica vazio; nos divididos, pergunta-se ao Windows de quem é cada porta.
+pub fn of_services(hosts: &HashMap<u32, usize>) -> HashMap<(u32, String), (Vec<String>, usize)> {
+    let mut found: HashMap<(u32, String), (std::collections::BTreeMap<(bool, u16), bool>, usize)> = HashMap::new();
+    for socket in sockets() {
+        let Some(count) = hosts.get(&socket.pid) else { continue };
+        let name = if *count == 1 { String::new() } else { owner_name(&socket.owner).to_lowercase() };
+        let (ports, open) = found.entry((socket.pid, name)).or_default();
+        if socket.waits() {
+            // A mesma porta pode estar em vários endereços: basta um que os outros alcancem.
+            let inward = ports.entry((!socket.tcp, socket.local_port)).or_insert(true);
+            *inward &= socket.inward();
+        } else {
+            *open += 1;
+        }
+    }
+    let text = |((udp, port), inward): ((bool, u16), bool)| {
+        let port = format!("{} {port}", if udp { "UDP" } else { "TCP" });
+        if inward { format!("{port} (só deste computador)") } else { port }
+    };
+    found.into_iter().map(|(key, (ports, open))| (key, (ports.into_iter().map(text).collect(), open))).collect()
+}
+
 pub fn sockets() -> Vec<Socket> {
     let v4 = |raw: u32| IpAddr::from(Ipv4Addr::from(raw.to_ne_bytes()));
     let v6 = |raw: [u8; 16]| IpAddr::from(Ipv6Addr::from(raw));
@@ -786,6 +810,17 @@ mod tests {
 
     fn flow(tcp: bool, local: (&str, u16), remote: (&str, u16), received: u64, sent: u64, last: u64) -> (Flow, Tally) {
         (Flow { tcp, pid: 7, local: (local.0.parse().unwrap(), local.1), remote: (remote.0.parse().unwrap(), remote.1) }, Tally { received, sent, again: 1, last, at: last as i64 * 10 })
+    }
+
+    #[test]
+    fn portas_de_quem_escuta() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        // Quando não se sabe de quem é a porta, o dono vem como zero.
+        let found = of_services(&HashMap::from([(std::process::id(), 1), (0, 1)]));
+        let text = format!("TCP {port} (só deste computador)");
+        assert!(found.values().any(|(ports, _)| ports.contains(&text)), "{text}: {found:?}");
+        assert!(of_services(&HashMap::new()).is_empty());
     }
 
     #[test]

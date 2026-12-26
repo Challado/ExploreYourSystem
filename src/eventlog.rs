@@ -15,6 +15,8 @@ pub struct Event {
     /// Quando, em FILETIME.
     pub time: i64,
     pub process: u32,
+    /// O identificador da conta de quem fez aquilo; vazio se o Windows não o anotou.
+    pub user: String,
     /// O que o evento carrega, na ordem: o nome ("" nos antigos) e o valor.
     pub data: Vec<(String, String)>,
     /// A frase do próprio Windows, no idioma dele; só em `query_told`.
@@ -237,6 +239,7 @@ pub fn parse(text: &str) -> Option<Event> {
         record: element(system, "EventRecordID", 0).and_then(|(_, id, _)| id.trim().parse().ok()).unwrap_or(0),
         time: crate::facts::iso_time(&attribute(element(system, "TimeCreated", 0)?.0, "SystemTime")),
         process: element(system, "Execution", 0).and_then(|(attributes, ..)| attribute(attributes, "ProcessID").parse().ok()).unwrap_or(0),
+        user: element(system, "Security", 0).map(|(attributes, ..)| attribute(attributes, "UserID")).unwrap_or_default(),
         data: Vec::new(),
         told: String::new(),
     };

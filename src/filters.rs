@@ -136,6 +136,7 @@ const PROCESS_FACETS: &[Facet] = &[
 
 const SERVICE_FACETS: &[Facet] = &[
     facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::services::CELL_COMPANY)))),
+    facet("Mostrar:", Source::Toggle("Escutando na rede", |row| filled(row, crate::services::CELL_PORTS))),
     facet("Estado:", Source::Group(whole)),
     facet("Início:", Source::Column(1)),
     facet("Tipo:", Source::Column(3)),
@@ -148,7 +149,13 @@ const SERVICE_FACETS: &[Facet] = &[
     facet("", Source::Toggle("Arquivo ausente", |row| says(row, crate::services::CELL_NOTES, crate::services::MISSING))),
     facet("", Source::Toggle("Caminho sem aspas", |row| says(row, crate::services::CELL_NOTES, crate::services::UNQUOTED))),
     facet("", Source::Toggle("Marcados para exclusão", |row| says(row, crate::services::CELL_NOTES, crate::services::LEAVING))),
+    facet("", Source::Toggle("Dependência com problema", |row| troubled(row, crate::services::CELL_NOTES))),
+    facet("", Source::Toggle("Abertos a outras contas", |row| filled(row, crate::services::CELL_CHANGERS) || filled(row, crate::services::CELL_WRITERS))),
 ];
+
+fn troubled(row: &Row, cell: usize) -> bool {
+    row.cells.get(cell).is_some_and(|text| crate::services::needs_missing(text))
+}
 
 fn filled(row: &Row, cell: usize) -> bool {
     row.cells.get(cell).is_some_and(|text| !text.is_empty())
@@ -171,6 +178,8 @@ const DRIVER_FACETS: &[Facet] = &[
     facet("Problemas:", Source::Toggle("Arquivo ausente", |row| says(row, crate::devices::CELL_NOTES, crate::services::MISSING))),
     facet("", Source::Toggle("Falta reiniciar", |row| says(row, crate::devices::CELL_NOTES, crate::devices::RESTART))),
     facet("", Source::Toggle("Marcados para exclusão", |row| says(row, crate::devices::CELL_NOTES, crate::services::LEAVING))),
+    facet("", Source::Toggle("Dependência com problema", |row| troubled(row, crate::devices::CELL_NOTES))),
+    facet("", Source::Toggle("Abertos a outras contas", |row| filled(row, crate::devices::CELL_CHANGERS) || filled(row, crate::devices::CELL_WRITERS))),
     facet("Energia:", Source::Column(crate::devices::CELL_POWER)),
 ];
 
@@ -393,9 +402,8 @@ pub fn clicked(view: &View, chip: usize) -> Option<String> {
 fn store_key(section: usize, facet: usize) -> String {
     // O número gravado de cada faceta não muda quando uma nova entra antes dela.
     let facet = match (section, facet) {
-        (4, 0) => 3,
-        (4, 1..=3) => facet - 1,
-        (5, _) => [3, 7, 0, 1, 2, 4, 5, 6, 8, 9, 10, 11][facet],
+        (4, _) => [3, 13, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15][facet],
+        (5, _) => [3, 7, 0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 11][facet],
         (7, _) => [0, 2, 3, 4, 1, 5][facet],
         (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
         (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],
@@ -528,7 +536,7 @@ mod tests {
     #[test]
     fn numeros_gravados() {
         let keys: Vec<String> = (0..SERVICE_FACETS.len()).map(|facet| store_key(4, facet)).collect();
-        assert_eq!(keys[..5], ["filters.4.3", "filters.4.0", "filters.4.1", "filters.4.2", "filters.4.4"]);
+        assert_eq!(keys[..6], ["filters.4.3", "filters.4.13", "filters.4.0", "filters.4.1", "filters.4.2", "filters.4.4"]);
         // Nenhum número serve a duas facetas.
         assert!((0..keys.len()).all(|i| !keys[i + 1..].contains(&keys[i])));
         assert_eq!(store_key(6, 2), "filters.6.2");

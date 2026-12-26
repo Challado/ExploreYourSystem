@@ -38,10 +38,10 @@ pub struct Column {
 
 /// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
 /// se traduzem, mesmo que o texto coincida com um nosso.
-const RAW: [&str; 52] = [
+const RAW: [&str; 56] = [
     // Dos serviços, dos drivers, das janelas e das contas.
     "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
-    "Pasta do cliente", "Quem mais pode mudar", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
+    "Pasta do cliente", "Quem mais pode mudar", "Quem mais pode iniciar ou parar", "Quem mais pode trocar o arquivo", "Instalado por", "SID do serviço", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
     "Nome dito pelo aparelho", "Ligado a", "Fornecedor do driver",
     // Das execuções automáticas e dos desinstaladores.
     "Pasta", "Site", "Código", "Pacote guardado",
@@ -287,6 +287,23 @@ pub const SECTIONS: [Section; 24] = [
             column("Processo aberto há", 110, true),
             column("Início trocado em", 260, false),
             column("No modo de segurança", 120, false),
+            column("Arquitetura", 90, false),
+            column("No disco (K)", 90, true),
+            column("Tempo CPU", 90, true),
+            column("Threads", 64, true),
+            column("Identificadores", 100, true),
+            column("Tam. VM (K)", 96, true),
+            column("Leitura por segundo", 110, true),
+            column("Gravação por segundo", 120, true),
+            column("Portas em escuta", 200, false),
+            column("Conexões abertas", 110, true),
+            column("Regras do firewall", 230, false),
+            column("Quem mais pode iniciar ou parar", 210, false),
+            column("Quem mais pode trocar o arquivo", 210, false),
+            column("SID do serviço", 330, false),
+            column("Variáveis de ambiente", 240, false),
+            column("Instalado por", 170, false),
+            column("Última mudança de estado", 230, false),
         ],
         kind: Kind::Slow(crate::services::services),
     },
@@ -330,6 +347,9 @@ pub const SECTIONS: [Section; 24] = [
             column("Fornecedor do driver", 170, false),
             column("No modo de segurança", 120, false),
             column("Início trocado em", 260, false),
+            column("Quem mais pode iniciar ou parar", 210, false),
+            column("Quem mais pode trocar o arquivo", 210, false),
+            column("Instalado por", 170, false),
         ],
         kind: Kind::Slow(crate::devices::drivers),
     },
@@ -613,8 +633,8 @@ pub struct Layout {
 pub const LAYOUTS: [Layout; 11] = [
     // Tarefas: a imagem e o PID logo depois do estado.
     Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1), (21, 11), (22, 21), (23, 19)], hidden: &[6, 7, 10, 15, 16, 17, 18, 19, 23] },
-    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7), (35, 4), (36, 35), (37, 36), (38, 37)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34] },
-    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6), (30, 6), (31, 30), (32, 27), (33, 32), (34, 30)], hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29, 36] },
+    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7), (35, 4), (36, 35), (37, 36), (38, 37), (49, 11), (52, 20), (53, 20), (56, 26), (57, 37)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 54, 55, 56, 57] },
+    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6), (30, 6), (31, 30), (32, 27), (33, 32), (34, 30), (37, 23), (38, 23), (39, 19)], hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29, 36, 37, 39] },
     // Conexões: o serviço junto do programa, e o nome do destino junto do endereço dele.
     Layout { section: 6, beside: &[(8, 1), (17, 5), (18, 6), (9, 7), (10, 7), (22, 2), (24, 0), (29, 14)], hidden: &[9, 21, 23, 26, 27, 28] },
     Layout { section: 7, beside: &[(5, 2), (18, 8), (19, 18), (20, 16)], hidden: &[12, 14, 15, 16, 20] },

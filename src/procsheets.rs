@@ -245,7 +245,7 @@ pub fn security(pid: u32) -> Page {
 // --- Ambiente --------------------------------------------------------------------------------------
 
 /// O nome sugere uma senha ou uma chave, ou o próprio valor traz uma: não se mostra.
-fn secret(name: &str, content: &str) -> bool {
+pub fn secret(name: &str, content: &str) -> bool {
     const HINTS: [&str; 14] =
         ["PASS", "SENHA", "PWD", "SECRET", "TOKEN", "KEY", "CREDENTIAL", "AUTH", "PRIVATE", "COOKIE", "SESSION_ID", "CONNECTIONSTRING", "CONNECTION_STRING", "SIGNATURE"];
     const HARMLESS: [&str; 5] = ["PWD", "OLDPWD", "KEYBOARD", "KEYMAP", "SSH_AUTH_SOCK"];
