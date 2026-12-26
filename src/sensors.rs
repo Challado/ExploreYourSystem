@@ -4155,7 +4155,11 @@ mod tests {
     fn sensores_desta_maquina() {
         let mut m = Metrics::new();
         // A espera cobre as duas leituras que uma taxa pede e a resposta dos discos.
-        for _ in 0..6 {
+        // A primeira leitura vem de outra thread, e a máquina pode estar ocupada com os outros testes.
+        for turn in 0..60 {
+            if turn >= 6 && !section(&m).pending {
+                break;
+            }
             section(&m);
             m.sample_detail();
             m.sample_network();
