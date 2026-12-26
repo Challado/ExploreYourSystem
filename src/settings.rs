@@ -18,6 +18,8 @@ pub struct Store {
     changed: bool,
     /// Por que a última gravação falhou, se falhou.
     failure: Option<String>,
+    /// O padrão foi restaurado no arquivo: o que está aqui já não vale, e não vai para lá.
+    frozen: bool,
 }
 
 impl Store {
@@ -35,7 +37,7 @@ impl Store {
                 Some((key.trim().to_string(), value.trim().to_string()))
             })
             .collect();
-        Self { path, entries, changed: false, failure: None }
+        Self { path, entries, changed: false, failure: None, frozen: false }
     }
 
     /// A pasta onde o arquivo de configurações fica.
@@ -94,7 +96,7 @@ impl Store {
     /// exemplo) o programa segue funcionando, `failure` diz o motivo, e a
     /// próxima mudança tenta de novo.
     pub fn save(&mut self) {
-        if !self.changed {
+        if !self.changed || self.frozen {
             return;
         }
         self.changed = false;
@@ -102,6 +104,25 @@ impl Store {
             Some(path) => format!("{}: {error}", path.display()),
             None => error.to_string(),
         });
+    }
+
+    /// Deixa no arquivo só as entradas que passam por `stays`; o arquivo de antes fica ao
+    /// lado, com o fim `.anterior`. Daqui em diante nada mais é gravado: quem reabrir o
+    /// programa lê o que ficou.
+    pub fn reset(&mut self, stays: impl Fn(&str) -> bool) -> std::io::Result<()> {
+        let path = self.path.clone().ok_or_else(|| std::io::Error::other("o programa não tem pasta de configurações"))?;
+        self.write()?;
+        let mut before = path.into_os_string();
+        before.push(".anterior");
+        std::fs::copy(self.path.as_ref().unwrap(), PathBuf::from(before))?;
+        let all = self.entries.clone();
+        self.entries.retain(|(key, _)| stays(key));
+        if let Err(error) = self.write() {
+            self.entries = all;
+            return Err(error);
+        }
+        self.frozen = true;
+        Ok(())
     }
 
     /// Por que as escolhas não estão sendo gravadas, se não estão.
@@ -321,7 +342,7 @@ impl PopupSettings {
     /// As de quem nunca escolheu nada.
     #[cfg(test)]
     pub fn standard() -> Self {
-        Self::load(&Store { path: None, entries: Vec::new(), changed: false, failure: None })
+        Self::load(&Store { path: None, entries: Vec::new(), changed: false, failure: None, frozen: false })
     }
 
     pub fn load(store: &Store) -> Self {
@@ -413,7 +434,7 @@ mod store_tests {
     use super::*;
 
     fn at(path: PathBuf) -> Store {
-        Store { path: Some(path), entries: Vec::new(), changed: false, failure: None }
+        Store { path: Some(path), entries: Vec::new(), changed: false, failure: None, frozen: false }
     }
 
     /// Duas escolhas com a mesma chave gravariam uma por cima da outra.

@@ -50,6 +50,8 @@ const M_ABOUT: usize = 3080;
 /// Mais o índice em `SWITCHES`.
 const M_SWITCH: usize = 3100;
 const M_STATUS_FIELDS: usize = 3073;
+const M_SPLITS: usize = 3074;
+const M_DEFAULTS: usize = 3075;
 /// O idioma do Windows; a seguir, mais a posição em `lang::languages`.
 const M_LANGUAGE: usize = 3110;
 
@@ -103,6 +105,7 @@ pub(super) fn attach(hwnd: HWND) {
         sub(bar, "&Principal", &|menu| {
             item(menu, M_SAVE, "&Salvar lista em arquivo…");
             item(menu, M_OPTIONS, "&Opções…");
+            item(menu, M_DEFAULTS, crate::defaults::LABEL);
             separator(menu);
             sub(menu, "&Desligar", &|menu| {
                 item(menu, M_LOCK, "&Bloquear o computador");
@@ -140,6 +143,7 @@ pub(super) fn attach(hwnd: HWND) {
                 item(menu, M_SWITCH + i, switch.menu);
             }
             item(menu, M_STATUS_FIELDS, super::STATUS_FIELDS);
+            item(menu, M_SPLITS, super::RESTORE_SPLITS);
             separator(menu);
             sub(menu, &crate::lang::title(), &|menu| {
                 item(menu, M_LANGUAGE, crate::lang::AUTOMATIC);
@@ -227,6 +231,8 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     match command {
         M_SAVE => save(hwnd),
         M_OPTIONS => crate::options::open(),
+        M_DEFAULTS => crate::defaults::open(hwnd),
+        M_SPLITS => super::split::restore(hwnd),
         M_CLOSE => unsafe {
             let _ = PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0));
         },
@@ -282,6 +288,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 app.store.save();
             });
             crate::set_speed(speed);
+            super::refresh_now();
         }
         c if (M_SWITCH..M_SWITCH + SWITCHES.len()).contains(&c) => {
             if !set_switch(c - M_SWITCH, !switch_on(c - M_SWITCH)) {

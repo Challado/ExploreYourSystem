@@ -29,6 +29,12 @@ pub const GPU: usize = 3;
 pub const HEAT: usize = 4;
 const TIP: &str = "Explore your System";
 
+/// O que acontece ao parar o mouse num ícone: a chave e o nome de cada opção, no menu do
+/// ícone e na aba "Bandeja" das Opções. As duas nascem ligadas.
+pub const HINTS: [(&str, &str); 2] = [(HINT_KEY, "Mostrar a dica ao parar o mouse nos ícones"), (HOVER_KEY, "Abrir o popup ao parar o mouse no ícone principal")];
+pub const HINT_KEY: &str = "tray.hint";
+pub const HOVER_KEY: &str = "popup.hover";
+
 pub struct Tray {
     hwnd: HWND,
     icon: HICON,
@@ -44,8 +50,18 @@ impl Tray {
     }
 
     /// Um ícone extra: com tooltip de texto comum.
-    pub fn extra(hwnd: HWND, icon: HICON, index: usize) -> Self {
-        Self { hwnd, icon, id: EXTRA_ID + index as u32, tip: EXTRA_NAMES[index].to_string(), show_tip: true }
+    pub fn extra(hwnd: HWND, icon: HICON, index: usize, show_tip: bool) -> Self {
+        Self { hwnd, icon, id: EXTRA_ID + index as u32, tip: EXTRA_NAMES[index].to_string(), show_tip }
+    }
+
+    /// Liga ou desliga a dica de texto.
+    pub fn show_tip(&mut self, on: bool) {
+        if on != self.show_tip {
+            self.show_tip = on;
+            unsafe {
+                let _ = Shell_NotifyIconW(NIM_MODIFY, &self.data(NIF_TIP));
+            }
+        }
     }
 
     /// Troca o texto do tooltip, se mudou.
@@ -60,9 +76,9 @@ impl Tray {
 
     /// Registra o ícone. Também é chamado quando o Explorer reinicia.
     pub fn add(&self) {
-        // NIF_SHOWTIP fica de fora de propósito: sem ele o shell não mostra o
-        // tooltip de texto e nos avisa do hover (NIN_POPUPOPEN) para abrirmos
-        // o nosso popup no lugar.
+        // NIF_SHOWTIP só entra com a dica ligada (ver `data`): sem ele o shell não
+        // mostra o tooltip de texto e nos avisa do hover (NIN_POPUPOPEN) para
+        // abrirmos o nosso popup no lugar.
         let mut data = self.data(NIF_MESSAGE | NIF_ICON | NIF_TIP);
         data.Anonymous.uVersion = NOTIFYICON_VERSION_4;
         unsafe {

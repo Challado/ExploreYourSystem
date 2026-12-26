@@ -135,7 +135,7 @@ fn percent(value: f32) -> String {
 
 /// Todos os campos que a aba Detalhes sabe mostrar; o usuário escolhe quais
 /// pelo botão direito.
-const FIELDS: [Field; 140] = [
+const FIELDS: [Field; 142] = [
     field("parent", "Processo pai", true, |c| c.parent.to_string()),
     field("user", "Usuário", true, |c| c.fixed.user.clone()),
     field("elevation", "Elevado", true, |c| c.fixed.elevation.clone()),
@@ -201,6 +201,8 @@ const FIELDS: [Field; 140] = [
     field("suspended", "Suspenso", false, |c| if c.p.suspended { "Sim" } else { "Não" }.to_string()),
     field("switches", "Trocas de contexto", false, |c| if c.p.switches == u64::MAX { String::new() } else { thousands(c.p.switches) }),
     field("switches_rate", "Trocas de contexto por segundo", false, |c| thousands(c.p.switches_rate.round() as u64)),
+    field("family_cpu", "CPU com os filhos", false, |c| format!("{:.2} %", c.p.family.0).replace('.', ",")),
+    field("family_memory", "Mem usada com os filhos (K)", false, |c| kilobytes(c.p.family.1)),
     field("peak_virtual", "Pico de espaço virtual (K)", false, |c| kilobytes(c.p.peak_virtual)),
     field("peak_paged_pool", "Pico de pool paginado (K)", false, |c| kilobytes(c.p.peak_paged_pool)),
     field("peak_nonpaged_pool", "Pico de pool não paginado (K)", false, |c| kilobytes(c.p.peak_nonpaged_pool)),

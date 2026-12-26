@@ -51,10 +51,10 @@ pub struct Probe {
     /// O lugar do ponto, em DIPs, e há quantas leituras ele foi lido.
     x: f32,
     back: usize,
-    /// Cada ponto é uma leitura só? Então se sabe quem mais usava o processador nela.
-    exact: bool,
-    /// É um gráfico de uso do processador.
-    pub leader: bool,
+    /// Quantas leituras há em cada ponto. Com uma só, sabe-se quem mais usava o processador nela.
+    every: usize,
+    /// O que o gráfico mede, se há quem mais o consome.
+    leader: Option<Measure>,
     lines: Vec<Line>,
 }
 
@@ -93,15 +93,15 @@ impl Painter<'_> {
         let say = |value: f32| if value.is_nan() { "—".to_string() } else { (look.say)(value) };
         let average = if known.is_empty() { f32::NAN } else { known.iter().sum::<f32>() / known.len() as f32 };
         let line = Line { color: look.color, name: look.name.clone(), value: trace.values[index], texts: [say(trace.values[index]), say(average), say(if known.is_empty() { f32::NAN } else { trace.max() })] };
-        let probe = self.probe.get_or_insert_with(|| Probe { area: g, x: g.left + 1.0 + index as f32 * dx, back, exact: trace.every == 1, leader: false, lines: Vec::new() });
+        let probe = self.probe.get_or_insert_with(|| Probe { area: g, x: g.left + 1.0 + index as f32 * dx, back, every: trace.every, leader: None, lines: Vec::new() });
         probe.lines.push(line);
         Ok(())
     }
 
-    /// O gráfico recém-desenhado é de uso do processador: o quadro diz também quem mais o usava.
-    pub fn mark_leader(&mut self, g: Rect) {
+    /// O gráfico recém-desenhado é do consumo de `measure`: o quadro diz também quem mais consumia.
+    pub fn mark_leader(&mut self, g: Rect, measure: Measure) {
         if let Some(probe) = self.probe.as_mut().filter(|probe| probe.area.left == g.left && probe.area.top == g.top) {
-            probe.leader = true;
+            probe.leader = Some(measure);
         }
     }
 
@@ -122,7 +122,10 @@ impl Painter<'_> {
         if ago >= 1.0 {
             when = format!("{when} · {}", crate::lang::tr(&format!("há {}", brief_time(ago as u64))));
         }
-        let leader = (probe.leader && probe.exact).then(|| m.leader(probe.back)).flatten().map(|(name, cpu)| format!("Maior consumo: {name} ({} %)", decimal(cpu as f64, 2)));
+        // Do instante, se a lista de processos era lida; senão, do minuto (ou dos minutos) do ponto.
+        let exact = (probe.leader == Some(Measure::Cpu) && probe.every == 1).then(|| m.leader(probe.back)).flatten().map(|(name, cpu)| (name.to_string(), format!("{} %", decimal(cpu as f64, 2))));
+        let length = (probe.every - 1) as f32 * interval();
+        let leader = exact.or_else(|| crate::usage::leader(probe.leader?, (ago + length) as u64, ago as u64)).map(|(name, amount)| format!("Maior consumo: {name} ({amount})"));
 
         const NAME: f32 = 190.0;
         const VALUE: f32 = 78.0;

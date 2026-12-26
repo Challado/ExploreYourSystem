@@ -27,7 +27,7 @@ const SUBJECTS: [(&str, &[&str]); 12] = [
     ("Processos", &["Processo iniciado", "Processo encerrado"]),
     ("Conexões", &["Conexão aberta", "Conexão fechada"]),
     ("Arquivos", &["Arquivo"]),
-    ("Sistema", &["Sistema", "Sensor"]),
+    ("Sistema", &["Sistema", "Sensor", "Aviso"]),
 ];
 
 /// O assunto de um tipo de evento e o lugar dele.

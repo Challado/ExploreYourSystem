@@ -131,6 +131,8 @@ pub struct Step {
     /// O lugar entre os irmãos; `LOOSE` = pela ordem alfabética.
     pub place: usize,
     pub keep: Keep,
+    /// É o nome de um dispositivo: ver `device_level`.
+    pub device: bool,
 }
 
 /// Quando um nível aparece: o que não separa nada só gasta uma linha e um recuo.
@@ -150,15 +152,15 @@ pub const LOOSE: usize = usize::MAX;
 
 impl Step {
     pub fn fixed(place: usize, name: &str) -> Step {
-        Step { name: name.to_string(), place, keep: Keep::Always }
+        Step { name: name.to_string(), place, keep: Keep::Always, device: false }
     }
 
     pub fn several(place: usize, name: impl Into<String>) -> Step {
-        Step { name: name.into(), place, keep: Keep::Several }
+        Step { name: name.into(), place, keep: Keep::Several, device: false }
     }
 
     pub fn many(name: impl Into<String>) -> Step {
-        Step { name: name.into(), place: LOOSE, keep: Keep::Many }
+        Step { name: name.into(), place: LOOSE, keep: Keep::Many, device: false }
     }
 }
 
@@ -183,7 +185,7 @@ pub struct Section {
 pub const PROCESSES: usize = 0;
 
 /// As seções, pelo número gravado nas preferências.
-pub const SECTIONS: [Section; 23] = [
+pub const SECTIONS: [Section; 24] = [
     Section { title: "Processos", columns: &[], kind: Kind::Processes },
     Section { title: "Performance", columns: &[], kind: Kind::Performance },
     Section {
@@ -493,7 +495,7 @@ pub const SECTIONS: [Section; 23] = [
     },
     Section {
         title: "Histórico",
-        columns: &[column("Tempo", 150, false), column("Tipo", 170, false), column("Evento", 420, false), column("PID", 70, true), column("Detalhes", 420, false)],
+        columns: &[column("Tempo", 185, false), column("Tipo", 170, false), column("Evento", 420, false), column("PID", 70, true), column("Detalhes", 420, false)],
         kind: Kind::Live(crate::extras::history, 1),
     },
     Section {
@@ -577,6 +579,25 @@ pub const SECTIONS: [Section; 23] = [
         columns: &[column("Item", 300, false), column("Valor", 280, false), column("Detalhes", 520, false)],
         kind: Kind::Live(crate::hardware::section, 1),
     },
+    // Quem consumiu o quê em cada hora e em cada dia.
+    Section {
+        title: "Uso por programa",
+        columns: &[
+            column("Programa", 230, false),
+            column("CPU média", 80, true),
+            column("Tempo de CPU", 100, true),
+            column("Maior uso de CPU", 110, true),
+            column("Hora do máximo", 100, false),
+            column("Maior memória (K)", 115, true),
+            column("Lido", 80, true),
+            column("Gravado", 80, true),
+            column("Recebido", 95, true),
+            column("Enviado", 95, true),
+            column("Tempo aberto", 100, true),
+            column("Caminho", 460, false),
+        ],
+        kind: Kind::Live(crate::usage::section, 5),
+    },
 ];
 
 /// Como nascem as colunas que uma seção ganhou depois das primeiras (as novas vão sempre
@@ -634,6 +655,7 @@ pub const GPU: usize = 19;
 pub const SENSORS: usize = 20;
 pub const DISKS: usize = 21;
 pub const HARDWARE: usize = 22;
+pub const USAGE: usize = 23;
 pub const COMPARISON: usize = 18;
 
 pub const NETWORK: usize = 11;
@@ -641,11 +663,11 @@ pub const INFORMATION: usize = 13;
 pub const SECURITY: usize = 15;
 
 /// A ordem das abas e do menu "Abas visíveis".
-pub const NAVIGATION: [usize; 22] = [2, 0, 3, 1, 11, 22, 19, 21, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
+pub const NAVIGATION: [usize; 23] = [2, 0, 3, 1, USAGE, 11, 22, 19, 21, 20, 4, 5, 6, 7, 14, 8, 9, 10, 15, 13, 12, 17, 16];
 /// Os ramos da árvore lateral, com as seções de cada um.
 pub const BRANCHES: [(&str, &[usize]); 4] = [
     ("Programas", &[2, 0, 3, 7, 14, 6]),
-    ("Monitoramento", &[1, NETWORK, HARDWARE, GPU, DISKS, SENSORS]),
+    ("Monitoramento", &[1, USAGE, NETWORK, HARDWARE, GPU, DISKS, SENSORS]),
     ("Sistema", &[4, 5, 8, 9, 10, 15, 13, 12]),
     ("Ferramentas", &[IMAGES, 16]),
 ];
@@ -666,6 +688,19 @@ pub fn steady(section: usize) -> bool {
 /// As seções sem grupos cujas linhas se juntam pelo que dizem (veja `divide`).
 pub fn divides(section: usize) -> bool {
     matches!(section, 2 | 3 | 6 | 7 | 9 | 12 | 14)
+}
+
+/// Em que nível do caminho de um grupo está o nome do dispositivo: ele sai destacado,
+/// para se ver de qual placa ou de qual disco são as linhas. `None`: não há um.
+pub fn device_level(section: usize, path: &[&str]) -> Option<usize> {
+    match section {
+        SENSORS => path.len().checked_sub(1),
+        DISKS | GPU => (path.len() > 1).then_some(1),
+        NETWORK => Some(0),
+        // Os pentes de memória, e o que mais tem ficha própria.
+        HARDWARE => (path.len() > 2).then_some(2),
+        _ => None,
+    }
 }
 
 /// O nó de cada tipo de início, na ordem em que o Windows os usa.

@@ -115,6 +115,10 @@ const T_TOOL: usize = 2150;
 pub(super) const CMD_TABLE_LAST: usize = 2199;
 /// As janelas dentro da selecionada (Tarefas e Janelas).
 const T_INSIDE: usize = CMD_LATE;
+/// Esquece o que foi guardado em "Uso por programa".
+const T_USAGE_CLEAR: usize = CMD_LATE + 1;
+/// Deixar, ou não, o aparelho da linha acordar o computador (Informações).
+const T_WAKER: usize = CMD_LATE + 2;
 /// Liga (…+1) ou desliga a árvore lateral; só para testes por mensagem.
 /// As ações de processo sobre a linha de outra aba: + (comando − 1000).
 pub(super) const CMD_ROW_PROCESS: usize = 2600;
@@ -302,6 +306,10 @@ impl Window {
         let mut relayout = false;
         if self.view.page == sections::NETWORK {
             let adapters = &m.net.adapters;
+            // O que a caixa de filtro deixa na lista fica também nos gráficos.
+            if changed || self.perf.net.matching.is_some() == self.table.filter.is_empty() {
+                self.perf.net.matching = (!self.table.filter.is_empty()).then(|| self.table.passing().filter_map(|row| crate::network::card_of(&row.key)).collect::<std::collections::BTreeSet<_>>().into_iter().collect());
+            }
             self.perf.net_names = self.perf.net.names(adapters);
             let views = self.perf.net.views(adapters, &self.perf.layout);
             if views != self.graph_facets || chips.is_some() || self.process_facets_stale {
@@ -1089,15 +1097,16 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                     let node = with_app(|app| {
                         let w = app.window.as_ref()?;
                         let node = w.table.node(index)?;
-                        // O primeiro nível em negrito, como os processos com filhos.
-                        let font = if node.depth == 0 { w.bold } else { w.font };
+                        // O primeiro nível em negrito, como os processos com filhos; o nome
+                        // do dispositivo também, e na cor dele.
+                        let font = if node.depth == 0 || node.device { w.bold } else { w.font };
                         let arrows = unsafe { send(w.list, LVM_GETIMAGELIST, LVSIL_STATE as usize, 0) };
-                        Some((w.node_title(index)?, font, node.depth, node.expanded, HIMAGELIST(arrows), w.table.selected_index == Some(index)))
+                        Some((w.node_title(index)?, font, node.device, node.depth, node.expanded, HIMAGELIST(arrows), w.table.selected_index == Some(index)))
                     })
                     .flatten();
                     match node {
                         // O título do nó atravessa todas as colunas, com a seta na frente.
-                        Some((title, font, depth, expanded, arrows, selected)) => unsafe {
+                        Some((title, font, device, depth, expanded, arrows, selected)) => unsafe {
                             let hdc = draw.nmcd.hdc;
                             let mut rect = RECT::default(); // left = LVIR_BOUNDS
                             send(header.hwndFrom, LVM_GETITEMRECT, index, &mut rect as *mut _ as isize);
@@ -1117,7 +1126,7 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
                             let _ = ImageList_Draw(arrows, i32::from(expanded), hdc, rect.left, (rect.top + rect.bottom - side) / 2, ILD_TRANSPARENT);
                             let old = SelectObject(hdc, font.into());
                             SetBkMode(hdc, TRANSPARENT);
-                            SetTextColor(hdc, COLORREF(GetSysColor(COLOR_WINDOWTEXT)));
+                            SetTextColor(hdc, COLORREF(if device { DEVICE_COLOR } else { GetSysColor(COLOR_WINDOWTEXT) }));
                             rect.left += side + side / 8;
                             let mut text: Vec<u16> = title.encode_utf16().collect();
                             DrawTextW(hdc, &mut text, &mut rect, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -1224,6 +1233,9 @@ pub(super) fn notify(hwnd: HWND, header: &NMHDR, lparam: LPARAM) -> LRESULT {
     }
     LRESULT(0)
 }
+
+/// A cor do nome de um dispositivo na árvore (0xBBGGRR): um azul escuro.
+const DEVICE_COLOR: u32 = 0x00794E1F;
 
 /// O lado da seta da árvore, e o recuo de cada nível: o dos ícones da lista.
 fn arrow_side(list: HWND) -> i32 {
@@ -1670,6 +1682,12 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
                 }
+                sections::INFORMATION => {
+                    if let Some((_, allowed)) = crate::awake::waker(&row.key, &row.cells) {
+                        check(menu, T_WAKER, "Pode acordar o computador", allowed, true);
+                        separator();
+                    }
+                }
                 sections::NETWORK => {
                     add(T_GOTO, "Ir para o processo", has_pid);
                     separator();
@@ -1710,6 +1728,11 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
             separator();
         }
+        if page == sections::USAGE {
+            add(T_USAGE_CLEAR, "Limpar o que foi guardado…", true);
+            add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
+            separator();
+        }
         if page == SECTION_CONNECTIONS {
             check(menu, T_DELAY, crate::connections::DELAY_LABEL, crate::connections::measures_delay(), true);
             separator();
@@ -1719,6 +1742,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         if page == sections::NETWORK {
             let of_row = row.as_ref().and_then(|row| crate::network::card_of(&row.key));
             interface = of_row.or_else(|| with_app(|app| app.window.as_ref().map(|w| w.perf.net.interface.clone())).flatten()).unwrap_or_default();
+            if let Some(view) = with_app(|app| app.window.as_ref().map(|w| w.perf.net.clone())).flatten() {
+                crate::perf::parts_menu(menu, &view);
+            }
             crate::perf::net_tools(menu, &interface);
             separator();
         }
@@ -1746,6 +1772,10 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         let _ = DestroyMenu(menu);
         if crate::perf::is_net_tool(command) && page == sections::NETWORK {
             crate::perf::net_tool(hwnd, command, interface);
+        } else if crate::perf::is_net_part(command) && page == sections::NETWORK {
+            if let Some(perf) = with_app(|app| app.window.as_ref().map(|w| w.perf.hwnd)).flatten() {
+                crate::perf::command(perf, command);
+            }
         } else if command >= MODULE_PROCESS {
             if let Some(&pid) = module_pids.get((command - MODULE_PROCESS) / 1000) {
                 match (command - MODULE_PROCESS) % 1000 {
@@ -2006,6 +2036,21 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                     }
                     reload();
                 }
+            }
+        }
+        T_WAKER if row.section == sections::INFORMATION => {
+            if let Some((name, allowed)) = crate::awake::waker(&row.key, &row.cells) {
+                if let Err(error) = crate::awake::allow(name, !allowed) {
+                    warn(&format!("Não foi possível mudar \"{name}\".\n\n{error}"));
+                }
+                crate::information::invalidate();
+                reload();
+            }
+        }
+        T_USAGE_CLEAR if row.section == sections::USAGE => {
+            if confirm("Limpar o que foi guardado?\n\nO uso de cada programa nas últimas horas e nos últimos dias se perde.") {
+                crate::usage::clear();
+                reload();
             }
         }
         T_HISTORY_CLEAR if row.section == SECTION_HISTORY => {

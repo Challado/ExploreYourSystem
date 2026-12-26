@@ -17,6 +17,7 @@ mod callstack;
 mod canvas;
 mod compat;
 mod counters;
+mod defaults;
 mod crashes;
 mod connections;
 mod consent;
@@ -95,6 +96,9 @@ mod tools;
 mod tray;
 mod trayicons;
 mod ui;
+mod alerts;
+mod awake;
+mod usage;
 mod used;
 mod window;
 mod windowlist;
@@ -152,6 +156,8 @@ const CMD_TRAY_OPTIONS: usize = 6;
 const CMD_BACK: usize = 900;
 const CMD_BACK_NUMBERS: usize = 940;
 const CMD_BACK_OPTIONS: usize = 950;
+/// Mais a posição em `tray::HINTS`.
+const CMD_HINT: usize = 955;
 /// No menu de configurações do popup: abre as Opções na aba "Popup".
 const CMD_POPUP_OPTIONS: usize = 7;
 /// Tiques de `HOVER_MS` em que o popup fica na tela depois que o menu de
@@ -454,6 +460,9 @@ fn main() -> Result<()> {
         // Sem o arquivo (disco cheio, pasta protegida) o histórico segue só na lista.
         let _ = metrics::set_history_log(Some(&dir.join(HISTORY_LOG)));
     }
+    usage::load(store.dir());
+    usage::set_enabled(store.flag(usage::KEY, true));
+    alerts::watch_startup(store.flag(alerts::STARTUP_KEY, true), store.dir());
     sensors::load_rules(&store);
     kernel::set_folder(store.dir());
     kernel::set_modules(store.flag(kernel::MODULES_KEY, false));
@@ -673,6 +682,11 @@ impl App {
     /// Um tique do timer de amostragem. Devolve o que a janela de processos
     /// precisa aplicar aos seus controles, se ela estiver em uso.
     fn tick(&mut self) -> Option<window::Sync> {
+        self.tick_held(false)
+    }
+
+    /// `held`: tudo é medido, mas a janela fica como está (ver `window::held`).
+    fn tick_held(&mut self, held: bool) -> Option<window::Sync> {
         self.metrics.sample();
         // O que mudou e ainda não foi para o arquivo.
         self.store.save();
@@ -713,6 +727,11 @@ impl App {
             self.metrics.want_gpu = false;
             self.metrics.want_disk = false;
             self.metrics.sample_detail();
+        } else if usage::due() {
+            // Uma vez por minuto, para saber quem consumiu o quê com ninguém olhando.
+            self.metrics.want_gpu = false;
+            self.metrics.want_disk = false;
+            self.metrics.sample_detail();
         } else if keep::any() && keep::due() {
             // Há prioridades permanentes: de vez em quando olha quem abriu.
             self.metrics.want_gpu = false;
@@ -722,6 +741,13 @@ impl App {
             // Ninguém olhando: o que custa ler não fica pedido para a próxima leitura avulsa.
             self.metrics.want_gpu = false;
             self.metrics.want_disk = false;
+        }
+        usage::observe(&self.metrics);
+        for alert in alerts::track(&self.metrics).into_iter().chain(alerts::startup()) {
+            if !window::OFFSCREEN.load(Ordering::Relaxed) {
+                self.tray.notify(&alert.title, &alert.text);
+            }
+            self.metrics.note("Aviso", format!("{}: {}", alert.title, alert.text), 0, alert.path);
         }
         // O ícone de rede precisa das taxas mesmo sem ninguém olhando o detalhe.
         if self.extra[tray::NETWORK].is_some() || (self.popup.visible() && !self.settings.devices.net.is_empty()) {
@@ -772,6 +798,11 @@ impl App {
         if let Some(icon) = self.cpu_icon(size) {
             self.tray.set_icon(icon);
         }
+        // Sem o popup, o ícone principal diz o que há com um texto, como os outros.
+        if !self.option(tray::HOVER_KEY, true) {
+            self.tray.set_tip(format!("Processador: {:.0}% · Memória: {:.0}%", self.metrics.cpu, self.metrics.ram_percent()));
+        }
+        self.apply_hints();
         for index in 0..tray::EXTRAS {
             if self.extra[index].is_none() {
                 continue;
@@ -819,7 +850,7 @@ impl App {
             self.popup.paint(&self.metrics, &self.settings);
         }
 
-        if window_live { self.window.as_mut().map(|w| w.refresh(&self.metrics)) } else { None }
+        if window_live && !held { self.window.as_mut().map(|w| w.refresh(&self.metrics)) } else { None }
     }
 
     /// O fundo dos ícones mudou (a escolha ou a cor da barra): na próxima
@@ -828,6 +859,22 @@ impl App {
         icon::set_style(self.back.style(self.backdrop.bar));
         self.icon.invalidate();
         self.extra_shown = [(0, 0, 0); tray::EXTRAS];
+    }
+
+    /// A dica de cada ícone, conforme as opções (`tray::HINTS`).
+    fn apply_hints(&mut self) {
+        let (hint, hover) = (self.option(tray::HINT_KEY, true), self.option(tray::HOVER_KEY, true));
+        self.tray.show_tip(hint && !hover);
+        self.extra.iter_mut().flatten().for_each(|icon| icon.show_tip(hint));
+    }
+
+    /// Grava uma das opções de `tray::HINTS`, e a põe em prática.
+    pub fn set_hint(&mut self, index: usize, on: bool) {
+        self.set_option(tray::HINTS[index].0, on);
+        self.apply_hints();
+        if !self.option(tray::HOVER_KEY, true) && !self.settings.always_visible() {
+            self.hide_popup();
+        }
     }
 
     fn show_popup(&mut self) {
@@ -1252,7 +1299,7 @@ impl App {
 
     /// O mouse passou pelo ícone: começa a contar a permanência.
     fn mouse_over_icon(&mut self) {
-        if !self.popup.visible() && !self.menu_open && !self.hover_timer {
+        if self.option(tray::HOVER_KEY, true) && !self.popup.visible() && !self.menu_open && !self.hover_timer {
             // Linha de base já agora: quando o popup abrir, instantes depois,
             // o consumo por processo já terá um intervalo para ser calculado.
             self.want_ranked();
@@ -1328,7 +1375,11 @@ pub fn drawing_changed() {
     }
 }
 
+/// A atualização está pausada.
+pub static PAUSED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub fn set_speed(ms: u32) {
+    PAUSED.store(ms == 0, Ordering::Relaxed);
     let Some(hwnd) = with_app(|app| app.hwnd) else { return };
     unsafe {
         let _ = KillTimer(Some(hwnd), TIMER_SAMPLE);
@@ -1386,7 +1437,7 @@ pub fn set_extra_icon(index: usize, on: bool) {
     with_app(|app| match (on, app.extra[index].is_some()) {
         (true, false) => {
             let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
-            let tray = Tray::extra(app.hwnd, icon::extra(index, size, 0, 0).unwrap_or_default(), index);
+            let tray = Tray::extra(app.hwnd, icon::extra(index, size, 0, 0).unwrap_or_default(), index, app.option(tray::HINT_KEY, true));
             tray.add();
             app.extra[index] = Some(tray);
             app.extra_shown[index] = (size, 0, 0);
@@ -1419,10 +1470,13 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         WM_TIMER => {
             match wparam.0 {
                 TIMER_SAMPLE => {
-                    if let Some(Some(sync)) = with_app(App::tick) {
+                    let held = window::held();
+                    if let Some(Some(sync)) = with_app(|app| app.tick_held(held)) {
                         window::apply(sync);
                     }
-                    window::tick();
+                    if !held {
+                        window::tick();
+                    }
                     discovered::save(false);
                     with_app(|app| app.metrics.sensors.keep_known(false));
                     details::refresh();
@@ -1565,6 +1619,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             windowlist::show_hidden_windows();
             filewatch::set_enabled(false);
             discovered::save(true);
+            usage::set_enabled(false);
             with_app(|app| app.metrics.sensors.keep_known(true));
             unsafe { PostQuitMessage(0) };
             LRESULT(0)
@@ -1601,7 +1656,9 @@ fn on_tray(hwnd: HWND, wparam: WPARAM, lparam: LPARAM) {
         NIN_POPUPOPEN => {
             with_app(|app| {
                 app.shell_hover = true;
-                app.show_popup();
+                if app.option(tray::HOVER_KEY, true) {
+                    app.show_popup();
+                }
             });
         }
         NIN_POPUPCLOSE => {
@@ -1764,6 +1821,10 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
         append_back_menu(menu);
         append_opacity_menu(menu);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
+        for (i, (key, label)) in tray::HINTS.iter().enumerate() {
+            branch::check(menu, CMD_HINT + i, label, with_app(|app| app.option(key, true)).unwrap_or(true));
+        }
+        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         let _ = AppendMenuW(menu, MF_STRING, CMD_EXIT, PCWSTR(localized("Sair").as_ptr()));
         // Sem isto o menu não fecha ao clicar fora dele.
         let _ = SetForegroundWindow(hwnd);
@@ -1792,6 +1853,12 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
             }
         }
         CMD_BACK_OPTIONS => options::open_page(options::PAGE_LOOKS),
+        c if (CMD_HINT..CMD_HINT + tray::HINTS.len()).contains(&c) => {
+            with_app(|app| {
+                let on = app.option(tray::HINTS[c - CMD_HINT].0, true);
+                app.set_hint(c - CMD_HINT, !on);
+            });
+        }
         c if (CMD_BACK..CMD_BACK + backdrop::MODES.len()).contains(&c) => {
             if let Some(back) = with_app(|app| app.back) {
                 set_back(backdrop::Choice { mode: c - CMD_BACK, ..back });

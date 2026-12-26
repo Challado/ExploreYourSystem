@@ -112,6 +112,12 @@ const TBS_NOTICKS: u32 = 0x10;
 const SS_OWNERDRAW: u32 = 0x0D;
 /// Mais a posição em `settings::LINES`: as linhas do popup (180 a 191).
 const ID_POPUP_LINE: usize = 180;
+/// Mais a posição em `tray::HINTS`.
+const ID_HINT: usize = 342;
+const ID_USAGE: usize = 338;
+const ID_STARTUP_ALERT: usize = 339;
+const ID_DEFAULTS: usize = 345;
+const ID_SPLITS: usize = 329;
 const ID_POPUP_TOP: usize = 141;
 const ID_POPUP_RANK: usize = 325;
 const ID_STATUS_FIELDS: usize = 327;
@@ -321,7 +327,8 @@ pub fn open() {
         unsafe { send(control, BM_SETCHECK, crate::window::switch_on(i) as usize, 0) };
         top += 22;
     }
-    top += 14;
+    on(0, d.add(w!("BUTTON"), crate::window::RESTORE_SPLITS, WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_SPLITS, LEFT, top + 4, 300, 24));
+    top += 42;
     column_heading(0, LEFT, "Velocidade de atualização", top);
     combo(0, ID_SPEED, LEFT, top + 22, &crate::window::SPEEDS, speed);
     column_label(0, LEFT, "Vale para o ícone, o popup e a janela. Os gráficos guardam 600 leituras: 5 minutos na rápida, 10 na normal e 20 na lenta.", top + 50, 52);
@@ -457,7 +464,13 @@ pub fn open() {
     TRAY.with_borrow_mut(|saved| *saved = tray);
     MARKS.set([0, 1, 2].map(crate::window::highlight));
 
-    label(page, "Opacidade, cores e bordas: aba \"Aparência\".", back_top(), 18);
+    let mut hint_boxes = Vec::new();
+    for (i, (key, text)) in crate::tray::HINTS.iter().enumerate() {
+        let style = check | if i == 0 { WS_GROUP.0 } else { 0 };
+        let control = on(page, d.add(w!("BUTTON"), text, style, none, ID_HINT + i, 24, back_top() + 22 * i as i32, WIDTH - 48, 20));
+        hint_boxes.push((control, with_app(|app| app.option(key, true)).unwrap_or(true)));
+    }
+    label(page, "Opacidade, cores e bordas: aba \"Aparência\".", back_top() + 50, 18);
 
     // --- Popup ----------------------------------------------------------------------
     // O que aparece nele: as linhas de um lado, os sensores do outro.
@@ -602,6 +615,12 @@ pub fn open() {
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
     };
     label(PAGE_HISTORY, &log_note, 358, 52);
+    heading(PAGE_HISTORY, "Uso por programa", 418);
+    let usage_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::usage::LABEL, check | WS_GROUP.0, none, ID_USAGE, 24, 440, body, 20));
+    label(PAGE_HISTORY, "É o que a página \"Uso por programa\" e o \"Maior consumo\" dos gráficos mostram: 24 horas, uma a uma, e 30 dias.", 462, 36);
+    heading(PAGE_HISTORY, "Avisos", 506);
+    let startup_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::alerts::STARTUP_LABEL, check | WS_GROUP.0, none, ID_STARTUP_ALERT, 24, 528, body, 20));
+    label(PAGE_HISTORY, "Os de cada programa (abrir, fechar, usar muito processador ou muita memória) ficam no botão direito do processo, em \"Avisar quando…\".", 550, 36);
 
     // --- Sensores --------------------------------------------------------------------
     let page = PAGE_SENSORS;
@@ -659,6 +678,8 @@ pub fn open() {
     let dell_box = on(page, d.add(w!("BUTTON"), "Ler dos computadores Dell de antes de 2020 (pode dar engasgos)", check, none, ID_DELL, x, 632, TRAY_WIDTH, 20));
 
     let button = WS_TABSTOP.0;
+    // À vista em todas as abas: vale para elas todas.
+    d.add(w!("BUTTON"), crate::defaults::LABEL, button | BS_PUSHBUTTON as u32 | WS_GROUP.0, none, ID_DEFAULTS, 16, ok_top(), 300, 26);
     d.add(w!("BUTTON"), "OK", button | BS_DEFPUSHBUTTON as u32 | WS_GROUP.0, none, ID_OK, WIDTH - 196, ok_top(), 86, 26);
     d.add(w!("BUTTON"), "Cancelar", button | BS_PUSHBUTTON as u32, none, ID_CANCEL, WIDTH - 102, ok_top(), 86, 26);
     // Só a faixa das abas: o conteúdo fica sobre o fundo da própria caixa, como
@@ -698,6 +719,8 @@ pub fn open() {
         send(dell_box, BM_SETCHECK, crate::kernel::dell_wanted() as usize, 0);
         send(usb_box, BM_SETCHECK, sensors::usb::asks() as usize, 0);
         send(sensors_box, BM_SETCHECK, sensors::logging() as usize, 0);
+        send(startup_box, BM_SETCHECK, crate::alerts::watches_startup() as usize, 0);
+        send(usage_box, BM_SETCHECK, crate::usage::enabled() as usize, 0);
         send(log_box, BM_SETCHECK, crate::metrics::history_logging() as usize, 0);
         send(connections_box, BM_SETCHECK, crate::extras::history_connections() as usize, 0);
         send(net_box, BM_SETCHECK, net_process as usize, 0);
@@ -711,6 +734,9 @@ pub fn open() {
         send(monitors_box, BM_SETCHECK, crate::gpu::ask_monitors() as usize, 0);
         for (index, control) in &extra_boxes {
             send(*control, BM_SETCHECK, extras[*index] as usize, 0);
+        }
+        for (control, on) in &hint_boxes {
+            send(*control, BM_SETCHECK, *on as usize, 0);
         }
         enable_tray_fields(d.hwnd);
         show_back(d.hwnd, &back);
@@ -751,7 +777,7 @@ fn back_top() -> i32 {
 /// Onde ficam os botões OK e Cancelar: abaixo da aba mais alta. A "Bandeja"
 /// cresce com a tabela dos ícones; as outras cabem até 630.
 fn ok_top() -> i32 {
-    (back_top() + 34).max(664)
+    (back_top() + 84).max(676)
 }
 
 /// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
@@ -771,6 +797,14 @@ fn enable_tray_fields(dialog: HWND) {
 
 /// Grava as escolhas dos ícones que mudaram desde que a caixa abriu.
 fn apply_tray(dialog: HWND) {
+    for (i, (key, _)) in crate::tray::HINTS.iter().enumerate() {
+        let wanted = checked(dialog, ID_HINT + i);
+        with_app(|app| {
+            if app.option(key, true) != wanted {
+                app.set_hint(i, wanted);
+            }
+        });
+    }
     let before = TRAY.with_borrow(|saved| saved.clone());
     for (i, (def, state)) in ICONS.iter().zip(&before).enumerate() {
         for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
@@ -1147,6 +1181,19 @@ fn apply_general(dialog: HWND) {
     let history = checked(dialog, ID_HISTORY);
     with_app(|app| app.set_option("history.background", history));
     crate::extras::set_history_background(history);
+    let startup = checked(dialog, ID_STARTUP_ALERT);
+    if startup != crate::alerts::watches_startup() {
+        let folder = with_app(|app| {
+            app.set_option(crate::alerts::STARTUP_KEY, startup);
+            app.store.dir()
+        });
+        crate::alerts::watch_startup(startup, folder.flatten());
+    }
+    let usage = checked(dialog, ID_USAGE);
+    if usage != crate::usage::enabled() {
+        with_app(|app| app.set_option(crate::usage::KEY, usage));
+        crate::usage::set_enabled(usage);
+    }
     let net_process = checked(dialog, ID_NET_PROCESS);
     if with_app(|app| app.option("net.perprocess", false)) != Some(net_process) {
         with_app(|app| app.set_option("net.perprocess", net_process));
@@ -1358,6 +1405,8 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 }
                 ID_KEEP_LIST if code == BN_CLICKED => crate::keeplist::open(hwnd),
                 ID_STATUS_FIELDS if code == BN_CLICKED => crate::window::choose_status_fields(hwnd),
+                ID_DEFAULTS if code == BN_CLICKED => crate::defaults::open(hwnd),
+                ID_SPLITS if code == BN_CLICKED => crate::window::restore_splits(),
                 ID_TOOLS if code == BN_CLICKED => crate::tools::open(Some(hwnd)),
                 ID_SENSOR_LIMITS if code == BN_CLICKED => crate::limits::choose(hwnd),
                 ID_CANCEL => unsafe {
@@ -1498,7 +1547,7 @@ mod tests {
         }
         assert!(seen.len() > 50);
         // As que vêm de tabela: o primeiro número mais o índice.
-        let tables = [(ID_EXTRA, crate::tray::EXTRA_KEYS.len()), (ID_SWITCH, crate::window::SWITCHES.len()), (ID_BACK, 1), (ID_POPUP_LINE, LINES.len()), (ID_COLOR, 3), (ID_TAB, crate::sections::SECTIONS.len())];
+        let tables = [(ID_EXTRA, crate::tray::EXTRA_KEYS.len()), (ID_SWITCH, crate::window::SWITCHES.len()), (ID_HINT, crate::tray::HINTS.len()), (ID_BACK, 1), (ID_POPUP_LINE, LINES.len()), (ID_COLOR, 3), (ID_TAB, crate::sections::SECTIONS.len())];
         for (first, count) in tables {
             for id in first + 1..first + count {
                 assert!(!seen.contains_key(&id.to_string()), "o {id} é da tabela que começa em {first} e de {}", seen[&id.to_string()]);

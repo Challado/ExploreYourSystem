@@ -12,7 +12,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use crate::metrics::Metrics;
 use crate::perf::thousands;
 use crate::process;
-use crate::sections::{Data, Keep, Key, Row, Step, reg_text};
+use crate::sections::{Data, Key, Row, Step, reg_text};
 
 // --- Histórico de ações -----------------------------------------------------------
 
@@ -418,13 +418,13 @@ pub fn wmi_browser(_: Vec<u32>) -> Data {
 /// Na árvore: as classes pelo começo do nome ("Win32", e dentro dele
 /// "Win32_PerfRawData") e a definição de uma em propriedades e métodos.
 pub fn wmi_steps(row: &Row) -> Vec<Step> {
-    let several = |place, name: &str| vec![Step { name: name.to_string(), place, keep: Keep::Several }];
+    let several = |place, name: &str| vec![Step::several(place, name)];
     if let Some(class) = row.key.strip_prefix("class:") {
         let start = class.len() - class.trim_start_matches('_').len();
         // Os cortes em cada "_", depois do primeiro nome.
         let cuts: Vec<usize> = class[start..].match_indices('_').map(|(at, _)| start + at).take(2).collect();
         let whole = if cuts.is_empty() && start > 0 { vec![&class[..start]] } else { cuts.iter().map(|&at| &class[..at]).collect() };
-        return whole.into_iter().map(|name| Step { name: name.to_string(), place: crate::sections::LOOSE, keep: Keep::Many }).collect();
+        return whole.into_iter().map(|name| Step::many(name)).collect();
     }
     match row.key.split_once(':') {
         Some(("p", _)) => several(0, "Propriedades"),
@@ -448,7 +448,7 @@ pub fn comparison_steps(row: &Row) -> Vec<Step> {
     ];
     let step = |names: &[(&str, &str)], cell: usize| {
         let place = names.iter().position(|(one, _)| row.cells.get(cell).is_some_and(|text| text == one))?;
-        Some(Step { name: names[place].1.to_string(), place, keep: Keep::Several })
+        Some(Step::several(place, names[place].1))
     };
     [step(&CHANGES, 0), step(&ITEMS, 1)].into_iter().flatten().collect()
 }

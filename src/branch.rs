@@ -221,12 +221,12 @@ const SUBJECTS: [(&str, &[&str]); 13] = [
     ("Processo", &["name", "pid", "parent", "parent_name", "starter", "services", "start", "discovered", "uptime", "handles", "peak_handles", "critical", "directory", "package", "app_id", "runtime", "debugged", "shortcut", "sound"]),
     ("Arquivo", &["company", "description", "path", "args", "bits", "architecture", "version", "product", "file_size", "file_created", "file_modified", "built", "signature", "signer", "subsystem", "file_guards", "dotnet", "original", "copyright", "origin", "compatibility", "sha256"]),
     ("Segurança", &["user", "session", "elevated", "elevation", "integrity", "virtualized", "protection", "in_job", "sid", "logon", "ui_access", "container", "devices"]),
-    ("Processador", &["cpu", "cpu_avg", "cpu_time", "kernel_time", "user_time", "cycles", "cpu_now", "cpus_recent", "ideal_cpus", "cpu_sets", "cpu_groups"]),
+    ("Processador", &["cpu", "family_cpu", "cpu_avg", "cpu_time", "kernel_time", "user_time", "cycles", "cpu_now", "cpus_recent", "ideal_cpus", "cpu_sets", "cpu_groups"]),
     ("Prioridade", &["priority", "priority_class", "base_priority", "io_priority", "memory_priority", "affinity", "eco", "boost"]),
     (
         "Memória",
         &[
-            "memory", "private", "vm", "private_ws", "peak_memory", "peak_private", "peak_vm", "virtual", "peak_virtual", "paged_pool", "peak_paged_pool",
+            "memory", "family_memory", "private", "vm", "private_ws", "peak_memory", "peak_private", "peak_vm", "virtual", "peak_virtual", "paged_pool", "peak_paged_pool",
             "nonpaged_pool", "peak_nonpaged_pool", "faults", "faults_rate", "hard_faults", "hard_rate",
             "shared_ws", "grown", "growth_rate", "min_ws", "max_ws",
         ],

@@ -254,6 +254,21 @@ pub fn section(pids: Vec<u32>) -> Data {
     data
 }
 
+/// O que o Windows abre sozinho a cada vez: as pastas de inicialização, o registro, as tarefas
+/// agendadas e os aplicativos da Loja. Sem o que roda uma vez só, que some depois.
+pub fn starters() -> Vec<Row> {
+    let mut data = Data::default();
+    let mut items = Vec::new();
+    let finder = Finder::new();
+    folders(&mut data, &mut items, &finder);
+    run_keys(&mut data, &mut items, &finder);
+    tasks(&mut data, &mut items, &finder);
+    store_tasks(&mut data, &mut items, &crate::programs::packages());
+    items.retain(|(_, item)| item.when != ONCE && item.when != "");
+    finish(&mut data, items, &HashMap::new());
+    data.rows
+}
+
 // --- Achar o arquivo de um comando ------------------------------------------------
 
 /// O arquivo que um comando usa, e se ele falta no disco.

@@ -43,7 +43,8 @@ const INFO_FONT: f32 = 12.0;
 #[derive(Default)]
 struct Info {
     path: String,
-    lines: [String; 3],
+    /// As três primeiras cabem na altura normal; as outras, quando o painel é aumentado.
+    lines: Vec<String>,
     icon: HICON,
 }
 
@@ -252,7 +253,7 @@ pub(super) fn update(hwnd: HWND) {
     if !changed {
         return;
     }
-    let mut lines = [String::new(), String::new(), String::new()];
+    let mut lines = vec![String::new(); 3];
     let mut icon = HICON::default();
     if !path.is_empty() {
         let file = process::file_info(&path);
@@ -277,6 +278,14 @@ pub(super) fn update(hwnd: HWND) {
         }
         lines[1] = second.join(" · ");
         lines[2] = path.clone();
+        let known = crate::pe::known(&path);
+        let more = [
+            ("Arquivo criado em", process::local_time(known.created)),
+            ("Arquivo modificado em", process::local_time(known.modified)),
+            ("Nome original do arquivo", file.original.clone()),
+            ("Direitos autorais", file.copyright.clone()),
+        ];
+        lines.extend(more.into_iter().filter(|(_, value)| !value.is_empty()).map(|(label, value)| format!("{}: {value}", crate::lang::tr(label))));
         unsafe {
             let mut shell = SHFILEINFOW::default();
             let found = SHGetFileInfoW(PCWSTR(wide(&crate::compat::native(&path)).as_ptr()), Default::default(), Some(&mut shell), size_of::<SHFILEINFOW>() as u32, SHGFI_ICON | SHGFI_LARGEICON);
@@ -308,7 +317,7 @@ pub(super) fn forget() {
     }
 }
 
-/// O painel: ícone grande à esquerda e três linhas de texto.
+/// O painel: ícone grande à esquerda e as linhas de texto que couberem.
 fn paint_info(f: &mut Frame, info: &Info) {
     // Uma linha separa o painel da lista.
     f.fill(0.0, 0.0, f.width, 1.0, system(COLOR_3DSHADOW));
@@ -317,13 +326,15 @@ fn paint_info(f: &mut Frame, info: &Info) {
     }
     let side = 32.0;
     if !info.icon.is_invalid() {
-        let top = ((f.height - side) / 2.0).round();
+        // Ao lado das três primeiras linhas, também num painel mais alto.
+        let top = ((f.height.min(INFO_HEIGHT as f32) - side) / 2.0).round();
         f.icon(info.icon, 10.0, top, 10.0 + side, top + side);
     }
-    let row = (f.height - 8.0) / 3.0;
+    let row = (f.height.min(INFO_HEIGHT as f32) - 8.0) / 3.0;
+    let fits = (((f.height - 8.0) / row) + 0.01) as usize;
     let (main, dim) = (system(COLOR_WINDOWTEXT), system(COLOR_GRAYTEXT));
     let right = f.width - 8.0;
-    for (i, text) in info.lines.iter().enumerate() {
+    for (i, text) in info.lines.iter().take(fits.max(3)).enumerate() {
         let top = 4.0 + row * i as f32;
         f.text(text, 52.0, top, right, top + row, if i == 0 { main } else { dim }, INFO_FONT, false, Align::Left);
     }

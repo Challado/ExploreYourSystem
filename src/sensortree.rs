@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Gdi::{COLOR_WINDOW, GetSysColor};
 use windows::Win32::UI::Controls::{
-    HTREEITEM, SetWindowTheme, TVE_EXPAND, TVGN_CARET, TVGN_CHILD, TVI_FIRST, TVI_LAST, TVI_ROOT, TVIF_STATE, TVIF_TEXT, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVIS_STATEIMAGEMASK, TVITEMW, TVM_DELETEITEM,
+    HTREEITEM, SetWindowTheme, TVE_EXPAND, TVGN_CARET, TVGN_CHILD, TVI_FIRST, TVI_LAST, TVI_ROOT, TVIF_STATE, TVIF_TEXT, TVIS_BOLD, TVINSERTSTRUCTW, TVINSERTSTRUCTW_0, TVIS_STATEIMAGEMASK, TVITEMW, TVM_DELETEITEM,
     TVM_ENSUREVISIBLE, TVM_EXPAND, TVM_GETITEMSTATE, TVM_GETNEXTITEM, TVM_INSERTITEMW, TVM_SETBKCOLOR, TVM_SETITEMW, TVS_CHECKBOXES, TVS_HASBUTTONS, TVS_HASLINES, TVS_LINESATROOT, TVS_SHOWSELALWAYS, WC_TREEVIEWW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{GWL_STYLE, GetWindowLongPtrW, IsWindow, SetWindowLongPtrW, WS_EX_CLIENTEDGE, WS_GROUP, WS_TABSTOP};
@@ -79,6 +79,8 @@ struct Now {
     key: String,
     /// Os ramos até ele: o lugar entre os irmãos e o nome.
     path: Vec<(usize, String)>,
+    /// Qual dos ramos é o dispositivo: o nome dele sai em negrito.
+    device: usize,
     text: String,
 }
 
@@ -108,7 +110,7 @@ fn now(limits: bool) -> Vec<Now> {
                 if kinds.get(&(title.clone(), kind)).is_some_and(|count| *count > 1) {
                     path.push((kind, branch.to_string()));
                 }
-                Now { key: probe.key.clone(), path, text: format!("{} ({value}){limit}", sensors::shown_name(&probe.device, &probe.name)) }
+                Now { key: probe.key.clone(), path, device: device.len() - 1, text: format!("{} ({value}){limit}", sensors::shown_name(&probe.device, &probe.name)) }
             })
             .collect();
         list.sort_by_key(|sensor| sensor.path[0].0);
@@ -173,13 +175,17 @@ pub fn sync(tree: HWND) {
         let mut up = TVI_ROOT.0;
         let mut above = Vec::with_capacity(sensor.path.len());
         let path = sensor.path.iter().map(|(_, name)| name.clone()).collect();
-        for (place, name) in sensor.path {
+        for (depth, (place, name)) in sensor.path.into_iter().enumerate() {
             up = match state.branches.iter().find(|(parent, _, known, _)| *parent == up && *known == name) {
                 Some((_, _, _, item)) => *item,
                 None => {
                     // Depois do último irmão que vem antes dele ou no mesmo lugar.
                     let before = state.branches.iter().filter(|(parent, known, _, _)| *parent == up && *known <= place).max_by_key(|(_, known, _, _)| *known);
                     let item = insert(tree, up, before.map_or(TVI_FIRST, |(_, _, _, item)| HTREEITEM(*item)), &name, NO_BOX);
+                    if depth == sensor.device {
+                        let entry = TVITEMW { mask: TVIF_STATE, hItem: HTREEITEM(item), state: TVIS_BOLD, stateMask: TVIS_BOLD, ..Default::default() };
+                        unsafe { send(tree, TVM_SETITEMW, 0, &entry as *const _ as isize) };
+                    }
                     state.branches.push((up, place, name, item));
                     item
                 }

@@ -31,7 +31,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, GetClientRect, GetWindowRect, HMENU,
     IDC_ARROW, LoadCursorW, MENU_ITEM_FLAGS, MF_CHECKED, MF_MENUBARBREAK, MF_POPUP, MF_SEPARATOR, MF_STRING,
     RegisterClassExW, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, WINDOW_EX_STYLE, WM_COMMAND, WM_CONTEXTMENU,
-    WM_ERASEBKGND, WM_MOUSEMOVE, WM_PAINT, WNDCLASSEXW, WS_CHILD,
+    WM_ERASEBKGND, WM_LBUTTONDOWN, WM_MOUSEMOVE, WM_PAINT, WNDCLASSEXW, WS_CHILD,
 };
 use windows::core::{PCWSTR, Result, w};
 use windows::Win32::UI::Controls::{SetScrollInfo, WM_MOUSELEAVE};
@@ -48,6 +48,7 @@ use crate::lang::localized;
 use crate::metrics::{HISTORY, History, Metrics, PERIODS, Proc};
 use crate::sensors::Kind;
 use crate::settings::Store;
+use crate::usage::Measure;
 use crate::with_app;
 
 mod numbers;
@@ -96,8 +97,10 @@ pub struct Perf {
     pub layout: Layout,
     /// Mostra a página Rede em vez da de Performance.
     pub network: bool,
-    /// Onde cada gráfico personalizado ficou na última pintura, em DIPs.
-    custom_rects: Vec<Rect>,
+    /// Onde cada gráfico ficou na última pintura, em DIPs, e o comando que o tira.
+    places: Vec<Place>,
+    /// O que a caixa de filtro diz (em minúsculas): só ficam os gráficos que falam disso.
+    pub filter: String,
     /// As escolhas da página Rede: interface e forma dos gráficos.
     pub net: NetView,
     /// Os botões de escolha da página Rede (onde ficaram e o comando de cada um)
@@ -127,21 +130,41 @@ const NET_FOOT: f32 = 26.0;
 const NET_BLOCK: f32 = 78.0;
 const NET_SIDE: f32 = 760.0;
 
-/// A altura dos gráficos da Rede numa largura útil, com um bloco por interface.
-fn net_height(width: f32, blocks: usize) -> f32 {
+/// Até quanto os gráficos encolhem numa área baixa, antes de a página rolar, e
+/// até quanto crescem numa alta.
+const NET_SHRINK: f32 = 0.45;
+const NET_GROW: f32 = 4.0;
+/// Sem gráfico nenhum para mostrar, a linha que diz por quê.
+const NET_NOTICE: f32 = 40.0;
+
+/// Os gráficos da Rede numa largura útil: a altura dos dois grandes, a dos de cada
+/// placa e a do conteúdo. `view` é a altura que há para eles (`None`: a de sempre).
+fn net_sizes(width: f32, total: bool, blocks: usize, view: Option<f32>) -> (f32, f32, f32) {
     let side = width >= NET_SIDE;
-    let pair = NET_TOP + (TITLE + NET_GRAPH + NET_FOOT) * if side { 1.0 } else { 2.0 };
-    let rows = if side { blocks.div_ceil(2) } else { blocks };
-    pair + rows as f32 * (TITLE + NET_BLOCK + 14.0)
+    let pairs = if !total { 0.0 } else if side { 1.0 } else { 2.0 };
+    let rows = if side { blocks.div_ceil(2) } else { blocks } as f32;
+    let fixed = NET_TOP + pairs * (TITLE + NET_FOOT) + rows * (TITLE + 14.0);
+    let flexible = pairs * NET_GRAPH + rows * NET_BLOCK;
+    if flexible == 0.0 {
+        return (0.0, 0.0, NET_NOTICE);
+    }
+    let ratio = view.map_or(1.0, |view| ((view - fixed) / flexible).clamp(NET_SHRINK, NET_GROW));
+    let (graph, block) = ((NET_GRAPH * ratio).floor(), (NET_BLOCK * ratio).floor());
+    (graph, block, fixed + pairs * graph + rows * block)
 }
 
 /// As escolhas da página Rede.
-#[derive(Clone, Default)]
+#[derive(Clone, Default, PartialEq)]
 pub struct NetView {
     /// A interface, pelo nome ("" = todas e o computador; "*" = só o computador).
     pub interface: String,
-    /// 0 área, 1 linha, 2 barras, 3 nenhum (só a lista).
+    /// 0 área, 1 linha, 2 barras.
     pub style: usize,
+    /// As partes da página que aparecem (posições em `NET_PARTS`).
+    pub parts: [bool; NET_PARTS.len()],
+    /// Com um texto na caixa de filtro, as placas com alguma linha na lista: as outras
+    /// saem também dos gráficos. Não é gravado.
+    pub matching: Option<Vec<String>>,
     /// 0 tráfego (na unidade global das Opções: bytes ou bits por segundo,
     /// `net_bits`), 2 pacotes por segundo, 3 percentual da velocidade da
     /// placa. O 1 (bits) é só o que `measure` devolve.
@@ -159,8 +182,13 @@ pub struct NetView {
 /// O período, entre os seletores da Rede: a escolha é a mesma da Performance.
 pub const NET_FACET_PERIOD: usize = 6;
 
-/// Os tipos de gráfico: os de todos e nenhum, para a lista ficar com a página.
-const NET_STYLES: [&str; 4] = [STYLES[0], STYLES[1], STYLES[2], "Nenhum"];
+/// As partes da página, cada uma com a sua chave: a pessoa escolhe quais quer.
+pub const NET_PARTS: [(&str, &str); 3] = [("total", "Gráficos do total"), ("cards", "Um gráfico por placa"), ("list", "Lista de dados")];
+const NET_TOTAL: usize = 0;
+const NET_CARDS: usize = 1;
+const NET_LIST: usize = 2;
+/// Mais a posição em `NET_PARTS`: os seletores das partes.
+const NET_FACET_PART: usize = 7;
 
 /// As escalas dos gráficos de rede, na ordem dos comandos.
 const NET_SCALES: [&str; 3] = ["Velocidade da placa", "Pico do período", "Logarítmica"];
@@ -180,9 +208,17 @@ fn net_kind(a: &crate::netinfo::Adapter) -> usize {
 
 impl NetView {
     pub fn load(store: &Store) -> Self {
+        // O antigo tipo "Nenhum" deixava a página só com a lista.
+        let only_list = store.number("net.graph", 0) == 3;
+        let parts = match store.get("net.parts") {
+            Some(list) => NET_PARTS.map(|(key, _)| list.split(',').any(|part| part == key)),
+            None => [!only_list, !only_list, true],
+        };
         Self {
+            parts,
+            matching: None,
             interface: store.get("net.interface").unwrap_or("").trim_start_matches('?').to_string(),
-            style: (store.number("net.graph", 0) as usize).min(NET_STYLES.len() - 1),
+            style: Some(store.number("net.graph", 0) as usize).filter(|style| *style < STYLES.len()).unwrap_or(0),
             // O antigo 1 (bits) virou a opção global (`net.bits`, lida no início).
             unit: match store.number("net.unit", 0) as usize {
                 1 => 0,
@@ -216,6 +252,11 @@ impl NetView {
         if self.active && !a.connected {
             return false;
         }
+        self.of_kind(a)
+    }
+
+    /// Ela é do tipo escolhido?
+    fn of_kind(&self, a: &crate::netinfo::Adapter) -> bool {
         match self.kind {
             1 => a.hardware,
             2 => a.hardware && a.kind_code == 6,
@@ -233,14 +274,37 @@ impl NetView {
         }
     }
 
-    /// O que é do computador inteiro aparece na lista?
+    /// O que é do computador inteiro aparece na lista? Com um tipo de placa escolhido,
+    /// só ficam as placas dele.
     pub fn lists_computer(&self) -> bool {
-        matches!(self.interface.as_str(), "" | "*")
+        match self.interface.as_str() {
+            "" => self.kind == 0,
+            chosen => chosen == "*",
+        }
+    }
+
+    /// A placa entra nos gráficos: passa pelos seletores e pela caixa de filtro.
+    fn draws(&self, a: &crate::netinfo::Adapter) -> bool {
+        self.shows(a) && self.matching.as_ref().is_none_or(|names| names.contains(&a.name))
+    }
+
+    /// Há gráficos na página? E a lista?
+    pub fn shows_graphs(&self) -> bool {
+        self.parts[NET_TOTAL] || self.parts[NET_CARDS]
+    }
+
+    pub fn shows_list(&self) -> bool {
+        self.parts[NET_LIST]
+    }
+
+    /// Só entram algumas das placas? Então o total é o delas, e não o do computador.
+    fn narrows(&self) -> bool {
+        self.interface.is_empty() && (self.kind != 0 || self.matching.is_some())
     }
 
     /// Os seletores da página, na faixa de filtros da janela (a mesma das
     /// outras seções). `View::facet`: 0 mostrar, 1 tipo, 2 interface,
-    /// 3 gráfico, 4 medida, 5 escala.
+    /// 3 gráfico, 4 medida, 5 escala, 7 a 9 as partes da página.
     pub fn views(&self, adapters: &[crate::netinfo::Adapter], layout: &Layout) -> Vec<crate::filters::View> {
         use crate::filters::{Chip, View};
         let chip = |label: &str, value: String, count: usize, selected: bool| Chip { label: label.to_string(), value, count, selected };
@@ -278,8 +342,9 @@ impl NetView {
         let display = |facet: usize, title: &str, names: &[&str], current: usize| {
             view(facet, title, names.iter().enumerate().map(|(i, name)| chip(name, i.to_string(), 0, current == i)).collect(), false, false, false)
         };
+        out.extend(NET_PARTS.iter().enumerate().map(|(i, (_, label))| view(NET_FACET_PART + i, "Exibir:", vec![chip(label, "1".into(), 0, self.parts[i])], true, false, false)));
         out.push(layout.period_view(NET_FACET_PERIOD));
-        out.push(display(3, "Gráfico:", &NET_STYLES, self.style));
+        out.push(display(3, "Gráfico:", &STYLES, self.style));
         // Tráfego segue a unidade das Opções (bytes ou bits por segundo).
         let measures = [("Tráfego", 0), ("Pacotes/s", 2), ("% da placa", 3)];
         let unit = if self.unit == 1 { 0 } else { self.unit };
@@ -290,17 +355,25 @@ impl NetView {
 
     /// A altura dos gráficos numa janela desta largura (em DIPs); 0 sem eles.
     pub fn height(&self, width: f32, adapters: &[crate::netinfo::Adapter]) -> f32 {
-        if self.style == 3 {
+        if !self.shows_graphs() {
             return 0.0;
         }
-        net_height(width - 2.0 * MARGIN, self.blocks(adapters).len())
+        net_sizes(width - 2.0 * MARGIN, self.draws_total(adapters), self.blocks(adapters).len(), None).2
+    }
+
+    /// Os dois gráficos grandes têm o que mostrar?
+    fn draws_total(&self, adapters: &[crate::netinfo::Adapter]) -> bool {
+        self.parts[NET_TOTAL] && (!self.narrows() || adapters.iter().any(|a| self.draws(a)))
     }
 
     /// As interfaces com gráfico próprio embaixo dos do total: em "Todas", se há
-    /// mais de uma (com uma só, seria o mesmo gráfico de novo).
+    /// mais de uma (com uma só, seria o mesmo gráfico de novo). Sem os do total,
+    /// também a escolhida.
     fn blocks<'a>(&self, adapters: &'a [crate::netinfo::Adapter]) -> Vec<&'a crate::netinfo::Adapter> {
-        let all: Vec<_> = adapters.iter().filter(|a| self.interface.is_empty() && self.shows(a)).collect();
-        if all.len() > 1 { all } else { Vec::new() }
+        let least = if self.parts[NET_TOTAL] { 1 } else { 0 };
+        let wanted = |a: &&crate::netinfo::Adapter| if self.interface.is_empty() { self.draws(a) } else { least == 0 && a.name == self.interface };
+        let all: Vec<_> = adapters.iter().filter(|_| self.parts[NET_CARDS]).filter(wanted).collect();
+        if all.len() > least { all } else { Vec::new() }
     }
 
     /// Os nomes e os tipos das interfaces que os menus oferecem: as do filtro e
@@ -318,7 +391,8 @@ impl NetView {
             0 => self.active = value == "1",
             1 => self.kind = number.min(NET_KINDS.len() - 1),
             2 => self.interface = value.to_string(),
-            3 => self.style = number.min(NET_STYLES.len() - 1),
+            3 => self.style = number.min(STYLES.len() - 1),
+            part @ NET_FACET_PART..=9 => self.parts[part - NET_FACET_PART] ^= true,
             4 => self.unit = if number == 1 { 0 } else { number.min(3) },
             5 => self.scale = number.min(2),
             _ => {}
@@ -336,6 +410,8 @@ impl NetView {
     pub fn save(&self, store: &mut Store) {
         store.set("net.interface", self.interface.clone());
         store.set("net.graph", self.style as u32);
+        let parts: Vec<&str> = NET_PARTS.iter().zip(self.parts).filter(|(_, on)| *on).map(|(part, _)| part.0).collect();
+        store.set("net.parts", parts.join(","));
         store.set("net.unit", self.unit as u32);
         // A unidade global também, para o antigo "Bits/s" da página não se perder.
         store.set(NET_BITS_KEY, u32::from(net_bits()));
@@ -354,6 +430,8 @@ impl NetView {
 const CMD_NET: usize = 20000;
 /// +160… o período dos gráficos.
 const NET_PERIOD: usize = 160;
+/// +170… as partes da página (`NET_PARTS`).
+const NET_PART: usize = 170;
 
 // --- Gráficos personalizados ---------------------------------------------------
 
@@ -695,6 +773,41 @@ const S_COMPOSITION: usize = 14;
 const S_RESPONSE: usize = 15;
 const S_NETWORK: usize = 16;
 
+/// O que mais há escrito em cada seção, para a caixa de filtro.
+const SECTION_TEXTS: [&[&str]; SECTIONS.len()] = [
+    &["Processador"],
+    &["Processador", "Núcleo"],
+    &["Memória"],
+    &["Memória"],
+    &["Leituras E/S", "Gravações E/S", "Outros E/S"],
+    &["Uso de GPU", "Memória da GPU", "NPU"],
+    &["Temperaturas", "Consumo"],
+    &["Carga dos discos (tempo ocupado)", "Carga em leituras", "Carga em gravações"],
+    &["Processador", "Memória", "Discos", "Rede"],
+    &["Processos"],
+    &["Processador"],
+    &["Processador", "Tempo privilegiado", "Tempo em DPC", "Tempo em interrupções"],
+    &["Trocas de contexto", "Chamadas ao sistema", "Interrupções"],
+    &["Processos", "Threads", "Identificadores"],
+    &["Memória"],
+    &["Tempo por operação dos discos", "Todos os discos: velocidade"],
+    &["Rede recebida", "Rede enviada"],
+];
+
+/// Os dispositivos que uma seção desenha.
+fn section_devices(m: &Metrics, section: usize) -> Vec<String> {
+    match section {
+        S_GPU => m.gpus.all().map(|card| card.name.clone()).collect(),
+        S_SENSORS => m.sensors.temperatures.iter().chain(&m.sensors.powers).map(|track| track.name.clone()).collect(),
+        S_DISKS | S_RESPONSE => m.disks.disks.iter().map(|disk| disk.name.clone()).collect(),
+        _ => Vec::new(),
+    }
+}
+
+fn graph_title(index: usize) -> String {
+    format!("Gráfico personalizado {}", index + 1)
+}
+
 /// As seções que existiam antes de a lista conhecida ser gravada: uma seção
 /// nova fora desta lista aparece ligada para quem já tinha escolhido as suas.
 const SECTIONS_BEFORE_KNOWN: [&str; 5] = ["cpu", "cores", "memory", "faults", "io"];
@@ -706,6 +819,10 @@ const PALETTE: [u32; 8] = [BLUE, 0xC0392B, 0x2E8B57, OLIVE, 0x8E44AD, 0xE67E22, 
 const CMD_NEW_GRAPH: usize = 1;
 const CMD_RESET: usize = 2;
 const CMD_COPY: usize = 3;
+/// Tira todos os gráficos: a página pode ficar vazia.
+const CMD_CLEAR: usize = 4;
+/// Mais a posição da placa em `gpus.all()`: mostra ou esconde só ela.
+const CMD_GPU: usize = 300;
 /// Mais o número da seção: mostra ou esconde.
 const CMD_SECTION: usize = 200;
 /// Mais o modo do gráfico de uso de CPU (0 a 2).
@@ -731,6 +848,7 @@ const CMD_DISK: usize = 100;
 const MAX_GRAPHS: usize = 12;
 /// Placas de vídeo com faixa própria na página (as demais ficam de fora).
 const MAX_GPU_ROWS: usize = 4;
+const MAX_GPU_CHOICES: usize = 16;
 
 #[derive(Clone, Default, PartialEq, Debug)]
 pub struct Graph {
@@ -756,11 +874,13 @@ pub struct Layout {
     disk: String,
     /// O período dos gráficos, da Performance e da Rede (posição em `PERIODS`).
     pub period: u8,
+    /// As placas de vídeo tiradas da página (`GpuLive::key`).
+    gpus_off: Vec<String>,
 }
 
 impl Default for Layout {
     fn default() -> Self {
-        Self { sections: [true; SECTIONS.len()], graphs: Vec::new(), cpu_mode: 0, style: 0, disk: String::new(), period: 2 }
+        Self { sections: [true; SECTIONS.len()], graphs: Vec::new(), cpu_mode: 0, style: 0, disk: String::new(), period: 2, gpus_off: Vec::new() }
     }
 }
 
@@ -882,6 +1002,7 @@ impl Layout {
         layout.cpu_mode = store.get("perf.cpu").and_then(|mode| mode.parse().ok()).filter(|mode| *mode <= 2).unwrap_or(0);
         layout.style = style(store);
         layout.disk = store.get("perf.disk").unwrap_or("").to_string();
+        layout.gpus_off = store.get("perf.gpus.off").map_or(Vec::new(), |list| list.split(';').filter(|key| !key.is_empty()).map(unescape).collect());
         layout.period = store.number("perf.period", 2).min(PERIODS.len() as u32 - 1) as u8;
         if let Some(list) = store.get("perf.graphs") {
             for entry in list.split(';').filter(|e| !e.is_empty()).take(MAX_GRAPHS) {
@@ -915,6 +1036,7 @@ impl Layout {
         store.set("perf.style", self.style);
         store.set("perf.disk", &self.disk);
         store.set("perf.period", self.period);
+        store.set("perf.gpus.off", self.gpus_off.iter().map(|key| escape(key)).collect::<Vec<_>>().join(";"));
         store.save();
     }
 
@@ -930,6 +1052,10 @@ impl Layout {
         };
         let mut out: Vec<View> =
             SECTIONS.iter().enumerate().map(|(i, (_, label))| view(CMD_SECTION + i, "Mostrar:", vec![chip(label.to_string(), "1".to_string(), self.sections[i])], true)).collect();
+        // Com mais de uma placa de vídeo, cada uma tem o seu botão.
+        if self.sections[S_GPU] && m.gpus.all().count() > 1 {
+            out.extend(m.gpus.all().take(MAX_GPU_CHOICES).enumerate().map(|(i, card)| view(CMD_GPU + i, "Placas:", vec![chip(card.name.clone(), "1".to_string(), !self.gpus_off.contains(&card.key()))], true)));
+        }
         out.push(self.period_view(14));
         out.push(choice(10, "Gráfico:", STYLES.to_vec(), self.style));
         out.push(choice(11, "Uso de CPU:", CPU_MODES.iter().map(|(name, _)| *name).collect(), self.cpu_mode));
@@ -977,11 +1103,51 @@ impl Layout {
         self.apply(command, m)
     }
 
+    /// Nada escolhido: a página fica em branco, com um recado.
+    fn empty(&self) -> bool {
+        self.graphs.is_empty() && !self.sections.contains(&true)
+    }
+
+    /// Só o que fala do que a caixa de filtro diz: as seções e os gráficos da pessoa que
+    /// continuam (pela posição).
+    fn filtered(&self, m: &Metrics, filter: &str) -> (Self, Vec<usize>) {
+        let has = |text: &str| crate::lang::tr(text).to_lowercase().contains(filter);
+        let mut shown = self.clone();
+        let mut graphs: Vec<usize> = (0..self.graphs.len()).collect();
+        if filter.is_empty() {
+            return (shown, graphs);
+        }
+        for (i, (_, label)) in SECTIONS.iter().enumerate() {
+            shown.sections[i] &= has(label) || SECTION_TEXTS[i].iter().any(|text| has(text)) || section_devices(m, i).iter().any(|name| has(name));
+        }
+        // Das placas de vídeo ficam as que têm o nome, se foi pelo nome que passaram.
+        if shown.sections[S_GPU] && !has(SECTIONS[S_GPU].1) && !SECTION_TEXTS[S_GPU].iter().any(|text| has(text)) {
+            shown.gpus_off.extend(m.gpus.all().filter(|card| !has(&card.name)).map(|card| card.key()));
+        }
+        graphs.retain(|&i| has(&graph_title(i)) || self.graphs[i].series.iter().any(|key| has(&series_label(m, key))));
+        (shown, graphs)
+    }
+
     /// Aplica um comando do menu. Devolve se algo mudou.
     fn apply(&mut self, command: usize, m: &Metrics) -> bool {
         match command {
             CMD_NEW_GRAPH if self.graphs.len() < MAX_GRAPHS => self.graphs.push(Graph { series: vec!["cpu".to_string()], style: 1 }),
             CMD_RESET => *self = Self::default(),
+            CMD_CLEAR => (self.sections, self.graphs) = ([false; SECTIONS.len()], Vec::new()),
+            c if (CMD_GPU..CMD_GPU + MAX_GPU_CHOICES).contains(&c) => {
+                let Some(key) = m.gpus.all().nth(c - CMD_GPU).map(|card| card.key()) else { return false };
+                match self.gpus_off.iter().position(|off| *off == key) {
+                    Some(at) => {
+                        self.gpus_off.remove(at);
+                    }
+                    None => self.gpus_off.push(key),
+                }
+                // Sem nenhuma placa presente à mostra, a seção sai inteira, e volta com todas.
+                if m.gpus.all().all(|card| self.gpus_off.contains(&card.key())) {
+                    self.sections[S_GPU] = false;
+                    self.gpus_off.retain(|key| m.gpus.find(key).is_none());
+                }
+            }
             c if (CMD_CPU_MODE..CMD_CPU_MODE + 3).contains(&c) => self.cpu_mode = (c - CMD_CPU_MODE) as u8,
             c if (CMD_STYLE..CMD_STYLE + STYLES.len()).contains(&c) => self.style = (c - CMD_STYLE) as u8,
             c if (CMD_PERIOD..CMD_PERIOD + PERIODS.len()).contains(&c) => self.period = (c - CMD_PERIOD) as u8,
@@ -1049,12 +1215,15 @@ fn period_menu(menu: HMENU, current: u8, base: usize) {
 }
 
 /// Executa um comando do menu da página e grava a escolha.
-fn command(hwnd: HWND, id: usize) {
+pub fn command(hwnd: HWND, id: usize) {
     if id == CMD_COPY {
         let text = with_app(|app| app.window.as_ref().map(|w| numbers::text(&app.metrics, w.perf.brief.as_ref(), &w.perf.layout.disk))).flatten();
         if let Some(text) = text {
             let _ = crate::process::copy_text(hwnd, &text);
         }
+        return;
+    }
+    if id == CMD_CLEAR && !confirm_clear(hwnd) {
         return;
     }
     if is_net_tool(id) {
@@ -1075,7 +1244,8 @@ fn command(hwnd: HWND, id: usize) {
                 0 => perf.net.interface.clear(),
                 99 => perf.net.interface = "*".to_string(),
                 i @ 1..=90 => perf.net.interface = perf.net_names.get(i - 1)?.0.clone(),
-                i @ 100..=103 => perf.net.style = i - 100,
+                i @ 100..=102 => perf.net.style = i - 100,
+                part if (NET_PART..NET_PART + NET_PARTS.len()).contains(&part) => perf.net.parts[part - NET_PART] ^= true,
                 110 | 111 => perf.net.unit = 0,
                 i @ 112..=113 => perf.net.unit = i - 110,
                 i @ 120..=122 => perf.net.scale = i - 120,
@@ -1103,6 +1273,17 @@ fn command(hwnd: HWND, id: usize) {
     }
 }
 
+/// As seções voltam pelo menu; os gráficos que a pessoa montou, não: só por eles se pergunta.
+fn confirm_clear(hwnd: HWND) -> bool {
+    use windows::Win32::UI::WindowsAndMessaging::{IDYES, MB_DEFBUTTON2, MB_ICONWARNING, MB_YESNO, MessageBoxW};
+    let own = with_app(|app| app.window.as_ref().map_or(0, |w| w.perf.layout.graphs.len())).unwrap_or(0);
+    if own == 0 || crate::window::OFFSCREEN.load(Atomic::Relaxed) {
+        return true;
+    }
+    let question = "Remover todos os gráficos, inclusive os que você montou?\n\nOs do programa voltam por \"Restaurar a página padrão\"; os montados por você, não.";
+    unsafe { MessageBoxW(Some(hwnd), PCWSTR(localized(question).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES }
+}
+
 /// Botão direito na página: monta os gráficos e escolhe as seções.
 pub fn on_menu(hwnd: HWND, screen: POINT) {
     // A página Rede tem o menu dela: as mesmas escolhas dos botões do alto.
@@ -1116,14 +1297,16 @@ pub fn on_menu(hwnd: HWND, screen: POINT) {
         GetDpiForWindow(hwnd).max(96) as f32
     };
     let (x, y) = (point.x as f32 * 96.0 / dpi, point.y as f32 * 96.0 / dpi);
-    let Some(Some((layout, over, cores, devices, disks))) = with_app(|app| {
+    let Some(Some((layout, over, cores, devices, disks, removal, cards))) = with_app(|app| {
         app.window.as_ref().map(|w| {
             // Os retângulos são do conteúdo; o clique é da janela, que pode estar rolada.
             let y = y + w.perf.scroll;
-            let over = w.perf.custom_rects.iter().position(|r| x >= r.left && x < r.right && y >= r.top && y < r.bottom);
+            let removal = w.perf.places.iter().find(|(_, area)| inside(*area, x, y)).map(|place| place.0);
+            let over = removal.filter(|id| *id >= CMD_GRAPH).map(|id| id / CMD_GRAPH - 1);
             let devices = over.and_then(|i| w.perf.layout.graphs.get(i)).map_or(Vec::new(), |graph| menu_series(&app.metrics, graph));
             let disks = w.perf.layout.disk_choices(&app.metrics);
-            (w.perf.layout.clone(), over, app.metrics.core_hist.len(), devices, disks)
+            let cards: Vec<(String, bool)> = app.metrics.gpus.all().take(MAX_GPU_CHOICES).map(|card| (card.name.clone(), !w.perf.layout.gpus_off.contains(&card.key()))).collect();
+            (w.perf.layout.clone(), over, app.metrics.core_hist.len(), devices, disks, removal, cards)
         })
     }) else {
         return;
@@ -1181,7 +1364,12 @@ pub fn on_menu(hwnd: HWND, screen: POINT) {
                 }
                 let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Tipo deste gráfico").as_ptr()));
             }
-            add(menu, base + CMD_GRAPH_REMOVE, "Remover este gráfico", false);
+        }
+        if let Some(removal) = removal {
+            add(menu, removal, "Remover este gráfico", false);
+        }
+        if !layout.empty() {
+            add(menu, CMD_CLEAR, "Remover todos os gráficos", false);
             separator(menu);
         }
         add(menu, CMD_NEW_GRAPH, "Novo gráfico personalizado", false);
@@ -1190,6 +1378,13 @@ pub fn on_menu(hwnd: HWND, screen: POINT) {
                 add(sub, CMD_SECTION + i, label, layout.sections[i]);
             }
             let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(localized("Seções da página").as_ptr()));
+        }
+        if cards.len() > 1 && layout.sections[S_GPU] {
+            submenu(menu, "Placas de vídeo", false, |sub| {
+                for (i, (name, on)) in cards.iter().enumerate() {
+                    add(sub, CMD_GPU + i, name, *on);
+                }
+            });
         }
         period_menu(menu, layout.period, CMD_PERIOD);
         if let Ok(sub) = CreatePopupMenu() {
@@ -1309,6 +1504,21 @@ pub fn is_net_tool(command: usize) -> bool {
     (CMD_NET + 150..CMD_NET + 160).contains(&command)
 }
 
+/// O submenu "Partes da página", nos gráficos, na lista e na divisória.
+pub fn parts_menu(menu: HMENU, view: &NetView) {
+    submenu(menu, "Partes da página", false, |sub| {
+        for (i, (_, label)) in NET_PARTS.iter().enumerate() {
+            let flags = if view.parts[i] { MF_STRING | MF_CHECKED } else { MF_STRING };
+            let _ = unsafe { AppendMenuW(sub, flags, CMD_NET + NET_PART + i, PCWSTR(localized(label).as_ptr())) };
+        }
+    });
+}
+
+/// O comando é de uma das partes da página Rede?
+pub fn is_net_part(command: usize) -> bool {
+    (CMD_NET + NET_PART..CMD_NET + NET_PART + NET_PARTS.len()).contains(&command)
+}
+
 /// Botão direito na página Rede: interface, tipo de gráfico, medida e escala.
 fn net_menu(hwnd: HWND, screen: POINT) {
     let Some(Some((view, names, period))) = with_app(|app| app.window.as_ref().map(|w| (w.perf.net.clone(), w.perf.net_names.clone(), w.perf.layout.period))) else {
@@ -1360,7 +1570,7 @@ fn net_menu(hwnd: HWND, screen: POINT) {
             }
         });
         sub("Tipo de gráfico", &|sub| {
-            for (i, name) in NET_STYLES.into_iter().enumerate() {
+            for (i, name) in STYLES.into_iter().enumerate() {
                 add(sub, CMD_NET + 100 + i, name, view.style == i);
             }
         });
@@ -1378,6 +1588,7 @@ fn net_menu(hwnd: HWND, screen: POINT) {
             }
         });
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+        parts_menu(menu, &view);
         net_tools(menu, &view.interface);
         let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, hwnd, None).0 as usize;
         let _ = DestroyMenu(menu);
@@ -1404,6 +1615,21 @@ struct Target {
     dpi: f32,
     /// O valor de `gpu_epoch` com que foi criado.
     epoch: u32,
+}
+
+/// Um gráfico (ou bloco) da página: o comando que o tira e a área dele.
+type Place = (usize, Rect);
+
+/// O lado do "×" que tira o gráfico sob o mouse.
+const CROSS: f32 = 16.0;
+
+/// Onde fica o "×" de um gráfico: no canto, na linha do título.
+fn cross(place: Rect) -> Rect {
+    Rect { left: place.right - CROSS - 2.0, top: place.top + 2.0, right: place.right - 2.0, bottom: place.top + 2.0 + CROSS }
+}
+
+fn inside(r: Rect, x: f32, y: f32) -> bool {
+    x >= r.left && x < r.right && y >= r.top && y < r.bottom
 }
 
 #[derive(Clone, Copy)]
@@ -1449,7 +1675,8 @@ impl Perf {
                 points: Vec::with_capacity(HISTORY + 2),
                 layout: Layout::default(),
                 network: false,
-                custom_rects: Vec::new(),
+                places: Vec::new(),
+                filter: String::new(),
                 net: NetView::default(),
                 net_names: Vec::new(),
                 scroll: 0.0,
@@ -1519,12 +1746,20 @@ impl Perf {
         }
         let mouse = self.mouse.map(|(x, y)| (x, y + self.scroll));
         let mut p = Painter { gfx, target, scratch: &mut self.scratch, points: &mut self.points, style: 0, period: PERIODS[self.layout.period as usize], faint: false, mouse, probe: None };
+        self.places.clear();
         let drawn = if self.network {
-            self.custom_rects.clear();
-            p.network(m, &self.net, wide)
+            p.network(m, &self.net, wide, view)
         } else {
-            p.page(m, &self.layout, self.brief.as_ref(), &mut self.custom_rects, wide, view.max(MIN_PAGE))
+            let (layout, graphs) = self.layout.filtered(m, &self.filter);
+            let shown = Shown { layout: &layout, graphs: &graphs, brief: self.brief.as_ref(), empty: self.layout.empty() };
+            p.page(m, &shown, &mut self.places, wide, view.max(MIN_PAGE), view)
         };
+        // O "×" do gráfico sob o mouse.
+        if let Some((x, y)) = mouse
+            && let Some((_, area)) = self.places.iter().find(|(_, area)| inside(*area, x, y))
+        {
+            p.cross(cross(*area), inside(cross(*area), x, y));
+        }
         // Por cima de tudo, o que há sob o mouse.
         p.tooltip(m, Rect { left: 0.0, top: self.scroll, right: wide, bottom: self.scroll + view });
         self.probing = p.probe.is_some();
@@ -1721,6 +1956,16 @@ fn by_choice<T>(dpi: f32, make: impl Fn(&D2D1_RENDER_TARGET_PROPERTIES) -> Resul
     make(&props(D2D1_RENDER_TARGET_TYPE_SOFTWARE))
 }
 
+/// O que a página mostra agora: o que foi escolhido e passou pela caixa de filtro.
+struct Shown<'a> {
+    layout: &'a Layout,
+    /// Os gráficos montados pela pessoa, pela posição em `Layout::graphs`.
+    graphs: &'a [usize],
+    brief: Option<&'a crate::hardware::Brief>,
+    /// A pessoa tirou tudo.
+    empty: bool,
+}
+
 struct Painter<'a> {
     gfx: &'a Gfx,
     target: &'a Target,
@@ -1738,15 +1983,43 @@ struct Painter<'a> {
 }
 
 impl Painter<'_> {
-    /// A página inteira, para uma área cliente de `width` × `height` DIPs. Devolve a
-    /// altura do que desenhou e, em `rects`, a área de cada gráfico personalizado.
-    fn page(&mut self, m: &Metrics, layout: &Layout, brief: Option<&crate::hardware::Brief>, rects: &mut Vec<Rect>, width: f32, height: f32) -> Result<f32> {
+    /// Um recado no meio de uma área sem gráficos.
+    fn notice(&mut self, lines: &[&str], width: f32, view: f32) {
+        let gfx = self.gfx;
+        let mut y = ((view - 20.0 * lines.len() as f32) / 2.0).max(4.0);
+        for line in lines {
+            self.text(line, &gfx.center, MARGIN, y, (width - MARGIN).max(MARGIN + 100.0), y + 20.0, TEXT_DIM);
+            y += 20.0;
+        }
+    }
+
+    /// O "×" que tira um gráfico; com o mouse em cima, vermelho.
+    fn cross(&mut self, r: Rect, hot: bool) {
+        self.fill(r, if hot { rgb(0xC0392B, 1.0) } else { rgb(0xE8E8E8, 0.95) });
+        let color = rgb(if hot { 0xFFFFFF } else { 0x5C5C5C }, 1.0);
+        let (rt, brush) = (&self.target.rt, &self.target.brush);
+        let point = |x: f32, y: f32| Vector2 { x, y };
+        unsafe {
+            brush.SetColor(&color);
+            rt.DrawLine(point(r.left + 4.5, r.top + 4.5), point(r.right - 4.5, r.bottom - 4.5), brush, 1.5, None);
+            rt.DrawLine(point(r.right - 4.5, r.top + 4.5), point(r.left + 4.5, r.bottom - 4.5), brush, 1.5, None);
+        }
+    }
+
+    /// A página inteira, para uma área cliente de `width` × `height` DIPs (`view` à vista).
+    /// Devolve a altura do que desenhou e, em `places`, a área de cada gráfico.
+    fn page(&mut self, m: &Metrics, shown: &Shown, places: &mut Vec<Place>, width: f32, height: f32, view: f32) -> Result<f32> {
+        let Shown { layout, graphs, brief, empty } = *shown;
+        if empty || (graphs.is_empty() && !layout.sections.contains(&true)) {
+            let filter = ["Nenhum gráfico fala do que a caixa de filtro diz."];
+            self.notice(if empty { &["Nenhum gráfico à mostra.", "Clique com o botão direito para escolher o que mostrar."] } else { &filter }, width, view);
+            return Ok(view.min(48.0));
+        }
         let gfx = self.gfx;
         self.style = layout.style;
         let (left, right) = (MARGIN, (width - MARGIN).max(MARGIN + 200.0));
         let mut y = 8.0;
         let on = |section: usize| layout.sections[section];
-        rects.clear();
 
         // Grade dos núcleos: quantos cabem por linha na largura disponível.
         let cores = m.core_usage.len().max(1);
@@ -1757,8 +2030,9 @@ impl Painter<'_> {
 
         // As faixas de gráficos dividem a altura que sobrar na janela; quando não cabem,
         // ficam no tamanho de sempre e a página rola.
-        let custom_rows = layout.graphs.len().div_ceil(2);
-        let gpu_rows = if on(S_GPU) { m.gpus.all().count().min(MAX_GPU_ROWS) } else { 0 };
+        let custom_rows = graphs.len().div_ceil(2);
+        let cards: Vec<_> = m.gpus.all().enumerate().filter(|(_, card)| on(S_GPU) && !layout.gpus_off.contains(&card.key())).take(MAX_GPU_ROWS).collect();
+        let gpu_rows = cards.len();
         // Sem nenhum sensor informado, a faixa não ocupa lugar.
         let show_sensors = on(S_SENSORS) && !(m.sensors.temperatures.is_empty() && m.sensors.powers.is_empty());
         let show_disks = on(S_DISKS) && !m.disks.tracks.is_empty();
@@ -1785,6 +2059,7 @@ impl Painter<'_> {
 
         // --- Uso de CPU ---------------------------------------------------
         if on(S_CPU) {
+            places.push((CMD_SECTION + S_CPU, Rect { left, top: y, right, bottom: y + TITLE + cpu_height }));
             self.text("Uso de CPU", &gfx.title, left, y, right, y + TITLE, TEXT);
             y += TITLE;
             let g = Rect { left, top: y, right: right - AXIS, bottom: y + cpu_height };
@@ -1805,7 +2080,7 @@ impl Painter<'_> {
                 _ if by_core => {}
                 _ => self.curve(&m.cpu_hist, scale, g, BLUE, true, "Uso de CPU", Unit::Percent)?,
             }
-            self.mark_leader(g);
+            self.mark_leader(g, Measure::Cpu);
             self.frame(g);
             self.axis(g, |f| format!("{:.0} %", scale * f));
             if let Some(top) = m.top.first().and_then(|pid| m.procs.get(pid)) {
@@ -1817,6 +2092,7 @@ impl Painter<'_> {
 
         // --- Um quadro por processador lógico -------------------------------
         if on(S_CORES) {
+            places.push((CMD_SECTION + S_CORES, Rect { left, top: y, right, bottom: y + core_rows as f32 * CORE_HEIGHT }));
             let sets = crate::compat::cpu_sets();
             // Dois minutos bastam num quadro pequeno; nos períodos longos, o período.
             let whole = self.period;
@@ -1838,7 +2114,7 @@ impl Painter<'_> {
                             None => format!("Núcleo {}", index + 1),
                         };
                         self.curve(&m.core_hist[index], 100.0, c, color, true, &name, Unit::Percent)?;
-                        self.mark_leader(c);
+                        self.mark_leader(c, Measure::Cpu);
                         self.text(&format!("Núcleo {}", index + 1), &gfx.left, c.left + 5.0, c.top + 2.0, c.right, c.top + 16.0, TEXT);
                         // Uso à direita do nome; embaixo, a frequência do núcleo.
                         self.text(&format!("{:.0} %", m.core_usage[index]), &gfx.right, c.left, c.top + 2.0, c.right - 5.0, c.top + 16.0, TEXT);
@@ -1868,8 +2144,12 @@ impl Painter<'_> {
 
         // --- Os números, e quem mais consome agora ----------------------------
         self.numbers(&facts, left, right, y);
+        if on(S_NUMBERS) {
+            places.push((CMD_SECTION + S_NUMBERS, Rect { left, top: y, right, bottom: y + facts_height }));
+        }
         y += facts_height;
         if on(S_TOP) {
+            places.push((CMD_SECTION + S_TOP, Rect { left, top: y, right, bottom: y + top_height }));
             self.consumers(m, left, right, y);
             y += top_height;
         }
@@ -1886,11 +2166,13 @@ impl Painter<'_> {
         if on(S_CLOCK) || on(S_KERNEL) {
             let of = usize::from(on(S_CLOCK)) + usize::from(on(S_KERNEL));
             if on(S_CLOCK) {
+                places.push((CMD_SECTION + S_CLOCK, place(y, 0, of)));
                 let effective = m.counters.series(0).filter(|_| m.counters.effective > 0);
                 let lines: Vec<_> = [("Frequência média", Some(&m.extra_hist[8]), BLUE), ("Frequência efetiva", effective, 0xE67E22)].into_iter().filter_map(|(name, history, color)| Some((name, history?, color))).collect();
                 self.group("Frequência do processador", &lines, Unit::Mhz, place(y, 0, of))?;
             }
             if on(S_KERNEL) {
+                places.push((CMD_SECTION + S_KERNEL, place(y, of - 1, of)));
                 let lines = [("Tempo privilegiado", &m.extra_hist[2], 0xC0392B), ("Tempo em DPC", &m.extra_hist[0], 0x8E44AD), ("Tempo em interrupções", &m.extra_hist[1], OLIVE)];
                 self.group("Tempo do Windows e dos drivers", &lines, Unit::Percent, place(y, of - 1, of))?;
             }
@@ -1899,12 +2181,14 @@ impl Painter<'_> {
 
         // --- O ritmo do Windows, e o que está aberto ---------------------------
         if on(S_ACTIVITY) {
+            places.push((CMD_SECTION + S_ACTIVITY, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             for (i, (name, series)) in [("Trocas de contexto", 10), ("Chamadas ao sistema", 11), ("Interrupções", 12)].into_iter().enumerate() {
                 self.group(name, &[(name, &m.counters.hist[series], BLUE)], Unit::Rate, place(y, i, 3))?;
             }
             y += TITLE + band_height + 14.0;
         }
         if on(S_COUNTS) {
+            places.push((CMD_SECTION + S_COUNTS, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             for (i, name) in ["Processos", "Threads", "Identificadores"].into_iter().enumerate() {
                 self.group(name, &[(name, &m.extra_hist[5 + i], BLUE)], Unit::Count, place(y, i, 3))?;
             }
@@ -1915,6 +2199,7 @@ impl Painter<'_> {
         // Lado a lado; se só uma das duas está ligada, ela ocupa a largura toda.
         if on(S_MEMORY) {
             let end = if on(S_FAULTS) { left + half } else { right };
+            places.push((CMD_SECTION + S_MEMORY, Rect { left, top: y, right: end, bottom: y + TITLE + band_height }));
             self.text("RAM / swap usadas", &gfx.title, left, y, end, y + TITLE, TEXT);
             let g = Rect { left, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + band_height };
             // Escala fixa de 0 a 100 %: em memória importa o quanto falta para encher.
@@ -1922,6 +2207,7 @@ impl Painter<'_> {
             self.time_grid(g, false);
             self.curve(&m.ram_hist, scale, g, BLUE, true, "RAM usada", Unit::Percent)?;
             self.curve(&m.swap_hist, scale, g, OLIVE, false, "Swap usada", Unit::Percent)?;
+            self.mark_leader(g, Measure::Memory);
             self.frame(g);
             self.axis(g, |f| format!("{:.0} %", scale * f));
             // A legenda diz também quem mais pesa em cada medida.
@@ -1932,6 +2218,7 @@ impl Painter<'_> {
         }
         if on(S_FAULTS) {
             let x = if on(S_MEMORY) { left + half + GAP } else { left };
+            places.push((CMD_SECTION + S_FAULTS, Rect { left: x, top: y, right, bottom: y + TITLE + band_height }));
             self.text("Páginas faltantes", &gfx.title, x, y, right, y + TITLE, TEXT);
             let g = Rect { left: x, top: y + TITLE, right: right - AXIS, bottom: y + TITLE + band_height };
             let scale = self.peak(&m.faults_hist).max(100.0);
@@ -1949,12 +2236,14 @@ impl Painter<'_> {
 
         // --- A memória por estado ----------------------------------------------
         if on(S_COMPOSITION) {
+            places.push((CMD_SECTION + S_COMPOSITION, Rect { left, top: y, right, bottom: y + composition }));
             self.composition(m, brief, left, right, y);
             y += composition;
         }
 
         // --- E/S do sistema -----------------------------------------------------
         if on(S_IO) {
+            places.push((CMD_SECTION + S_IO, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             let third = (right - left - 2.0 * GAP) / 3.0;
             for (i, title) in ["Leituras E/S", "Gravações E/S", "Outros E/S"].into_iter().enumerate() {
                 let x = left + i as f32 * (third + GAP);
@@ -1963,6 +2252,9 @@ impl Painter<'_> {
                 let scale = self.peak(&m.io_hist[i]).max(1024.0);
                 self.time_grid(g, false);
                 self.curve(&m.io_hist[i], scale, g, BLUE, true, title, Unit::Bytes)?;
+                if i < 2 {
+                    self.mark_leader(g, Measure::Disk);
+                }
                 self.frame(g);
                 self.axis(g, |f| bytes((scale * f) as f64));
                 if let Some(top) = largest(m, |p| p.io[i]).filter(|p| p.io[i] > 0.0) {
@@ -1976,6 +2268,7 @@ impl Painter<'_> {
         // --- Discos: o tempo ocupado de cada um; ao lado, o mais ocupado em
         // leituras e gravações --------------------------------------------------
         if show_disks {
+            places.push((CMD_SECTION + S_DISKS, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             self.tracks("Carga dos discos (tempo ocupado)", &m.disks.tracks, Unit::Percent, Rect { left, top: y, right: left + half, bottom: y + TITLE + band_height })?;
             let x = left + half + GAP;
             // O disco escolhido; sem escolha (ou com ele ausente), o mais ocupado.
@@ -2004,6 +2297,7 @@ impl Painter<'_> {
 
         // --- Discos: quanto demoram a responder, e a velocidade ----------------
         if show_response {
+            places.push((CMD_SECTION + S_RESPONSE, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             let area = place(y, 0, 2);
             let lines: Vec<_> = m.disks.disks.iter().filter_map(|disk| Some((disk, &m.disks.find(&disk.path)?.1[5]))).collect();
             let named: Vec<_> = lines.iter().enumerate().map(|(i, (disk, history))| (disk.name.trim_end_matches(':'), *history, PALETTE[i % PALETTE.len()])).collect();
@@ -2021,9 +2315,11 @@ impl Painter<'_> {
 
         // --- Rede: o que todas as placas recebem e enviam -----------------------
         if on(S_NETWORK) {
+            places.push((CMD_SECTION + S_NETWORK, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             for (i, (title, history, color, side)) in [("Rede recebida", &m.extra_hist[3], BLUE, 0), ("Rede enviada", &m.extra_hist[4], GREEN, 1)].into_iter().enumerate() {
                 let area = place(y, i, 2);
                 self.group(title, &[(title, history, color)], Unit::Traffic, area)?;
+                self.mark_leader(Rect { top: area.top + TITLE, ..area }, Measure::Network);
                 if let Some(top) = largest(m, |p| p.net[side]).filter(|p| p.net[side] > 0.0) {
                     let label = format!("{}: {}", top.name, traffic(top.net[side] as f64));
                     self.text(&label, &gfx.left, area.left + 20.0, area.top + TITLE + 17.0, area.right - AXIS - 4.0, area.top + TITLE + 32.0, TEXT_DIM);
@@ -2033,13 +2329,16 @@ impl Painter<'_> {
         }
 
         // --- Placas de vídeo: uma faixa por placa ----------------------------
-        for adapter in m.gpus.all().take(gpu_rows) {
+        for (index, adapter) in cards {
+            // Com uma placa só, tirar o gráfico dela é tirar a seção.
+            places.push((if gpu_rows > 1 { CMD_GPU + index } else { CMD_SECTION + S_GPU }, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             self.gpu_band(m, adapter, left, right, y, band_height)?;
             y += TITLE + band_height + 14.0;
         }
 
         // --- Temperaturas e consumo: uma linha por dispositivo ----------------
         if show_sensors {
+            places.push((CMD_SECTION + S_SENSORS, Rect { left, top: y, right, bottom: y + TITLE + band_height }));
             let (temperatures, powers) = (&m.sensors.temperatures, &m.sensors.powers);
             // Lado a lado; se só há um dos dois, ele ocupa a largura toda.
             let end = if powers.is_empty() { right } else { left + half };
@@ -2054,15 +2353,16 @@ impl Painter<'_> {
         }
 
         // --- Gráficos personalizados: dois por linha ------------------------
-        for (index, graph) in layout.graphs.iter().enumerate() {
-            let alone = index % 2 == 0 && index + 1 == layout.graphs.len();
+        for (index, &which) in graphs.iter().enumerate() {
+            let graph = &layout.graphs[which];
+            let alone = index % 2 == 0 && index + 1 == graphs.len();
             let x = if index % 2 == 0 { left } else { left + half + GAP };
             let end = if index % 2 == 1 || alone { right } else { left + half };
-            self.text(&format!("Gráfico personalizado {}", index + 1), &gfx.title, x, y, end, y + TITLE, TEXT);
+            self.text(&graph_title(which), &gfx.title, x, y, end, y + TITLE, TEXT);
             let g = Rect { left: x, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + band_height };
             self.custom(m, graph, g)?;
             // O botão direito vale no gráfico e no título dele.
-            rects.push(Rect { left: x, top: y, right: end, bottom: g.bottom });
+            places.push(((which + 1) * CMD_GRAPH + CMD_GRAPH_REMOVE, Rect { left: x, top: y, right: end, bottom: g.bottom }));
             if index % 2 == 1 || alone {
                 y += TITLE + band_height + 14.0;
             }
@@ -2097,12 +2397,43 @@ impl Painter<'_> {
     /// Os gráficos da página Rede (o resto está na lista, embaixo deles): o que
     /// se recebe e o que se envia, da interface escolhida ou da soma das
     /// placas, e em "Todas", um por interface. Devolve a altura do conteúdo.
-    fn network(&mut self, m: &Metrics, view: &NetView, width: f32) -> Result<f32> {
+    fn network(&mut self, m: &Metrics, view: &NetView, width: f32, height: f32) -> Result<f32> {
+        if !view.shows_graphs() && !view.shows_list() {
+            self.notice(&["Nenhuma parte da página à mostra.", "Clique com o botão direito para escolher o que mostrar."], width, height);
+            return Ok(height.min(48.0));
+        }
         let (left, right) = (MARGIN, (width - MARGIN).max(MARGIN + 200.0));
+        let (blocks, total) = (view.blocks(&m.net.adapters), view.draws_total(&m.net.adapters));
+        // A altura da janela é a da divisória: os gráficos se ajustam a ela.
+        let (graph, block, content) = net_sizes(right - left, total, blocks.len(), Some(height));
+        if !total && blocks.is_empty() {
+            self.notice(&["Nenhuma placa de rede passa pelos filtros."], width, height);
+            return Ok(content.min(height));
+        }
         let packets = view.unit == 2;
-        let one = m.net.adapters.iter().find(|a| a.name == view.interface);
+        // As placas do filtro; as virtuais repetem o que passa pelas de verdade, e só
+        // contam se não há nenhuma destas.
+        let mut picked: Vec<&crate::netinfo::Adapter> = m.net.adapters.iter().filter(|a| view.narrows() && view.draws(a)).collect();
+        if picked.iter().any(|a| a.hardware) {
+            picked.retain(|a| a.hardware);
+        }
+        let one = m.net.adapters.iter().find(|a| a.name == view.interface).or_else(|| picked.first().copied().filter(|_| picked.len() == 1));
         let empty = History::new();
+        let summed = (picked.len() > 1 && total).then(|| {
+            let of = |series: fn(&crate::netinfo::Adapter) -> &History| History::sum(&picked.iter().map(|a| series(a)).collect::<Vec<_>>());
+            let now = |rate: fn(&crate::netinfo::Adapter) -> f64| picked.iter().map(|a| rate(a)).sum::<f64>();
+            if packets {
+                (of(|a| &a.history_packets_down), of(|a| &a.history_packets_up), (now(|a| a.packets_down), now(|a| a.packets_up)), 0.0)
+            } else {
+                (of(|a| &a.history_down), of(|a| &a.history_up), (now(|a| a.down), now(|a| a.up)), now(|a| if a.connected { a.speed as f64 } else { 0.0 }))
+            }
+        });
+        let several = crate::lang::tr(&format!("as {} placas do filtro", picked.len())).into_owned();
         let (name, down, up, now, capacity) = match (one, packets) {
+            _ if summed.is_some() => {
+                let (down, up, now, capacity) = summed.as_ref().unwrap();
+                (several.as_str(), down, up, *now, *capacity)
+            }
             (Some(a), false) => (a.name.as_str(), &a.history_down, &a.history_up, (a.down, a.up), a.speed as f64),
             (Some(a), true) => (a.name.as_str(), &a.history_packets_down, &a.history_packets_up, (a.packets_down, a.packets_up), 0.0),
             (None, _) => {
@@ -2119,18 +2450,18 @@ impl Painter<'_> {
                 ("todas as placas", down, up, now, capacity)
             }
         };
-        let mut y = self.net_pair(name, [(down, now.0, BLUE), (up, now.1, GREEN)], view, left, right, capacity)?;
-        let blocks = view.blocks(&m.net.adapters);
+        let mut y = if total { self.net_pair(name, [(down, now.0, BLUE), (up, now.1, GREEN)], view, left, right, capacity, graph)? } else { NET_TOP };
         let gfx = self.gfx;
         let side = right - left >= NET_SIDE;
         let half = if side { ((right - left - 24.0) / 2.0).floor() } else { right - left };
         for (i, a) in blocks.iter().enumerate() {
             let x = if side && i % 2 == 1 { left + half + 24.0 } else { left };
-            let end = x + half;
+            // A última, sem par, fica com a linha toda.
+            let end = if i % 2 == 0 && i + 1 == blocks.len() { right } else { x + half };
             self.text(&format!("{} — {}", a.name, a.description), &gfx.title, x, y, end - 190.0, y + TITLE, TEXT);
             let state = format!("{} · {}", a.kind, state_text(a));
             self.text(&state, &gfx.right, end - 186.0, y + 4.0, end, y + TITLE, if a.connected { TEXT } else { TEXT_DIM });
-            let g = Rect { left: x, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + NET_BLOCK };
+            let g = Rect { left: x, top: y + TITLE, right: end - AXIS, bottom: y + TITLE + block };
             let series = if packets { [(&a.history_packets_down, BLUE, "Recebido"), (&a.history_packets_up, GREEN, "Enviado")] } else { [(&a.history_down, BLUE, "Recebido"), (&a.history_up, GREEN, "Enviado")] };
             self.net_graph(g, &series, view, false, None, a.speed as f64)?;
             // Azul recebe, verde envia.
@@ -2139,15 +2470,16 @@ impl Painter<'_> {
             self.legend(g, 0, BLUE, &format!("Recebendo: {}", net_now(view.measure(), down, speed)), None);
             self.legend(g, 1, GREEN, &format!("Enviando: {}", net_now(view.measure(), up, speed)), None);
             if !side || i % 2 == 1 {
-                y += TITLE + NET_BLOCK + 14.0;
+                y += TITLE + block + 14.0;
             }
         }
-        Ok(net_height(right - left, blocks.len()))
+        Ok(content)
     }
 
     /// Recebido e enviado, na mesma escala, para dar para comparar; lado a lado
     /// se couber. Devolve onde terminou.
-    fn net_pair(&mut self, name: &str, both: [(&History, f64, u32); 2], view: &NetView, left: f32, right: f32, capacity: f64) -> Result<f32> {
+    #[allow(clippy::too_many_arguments)]
+    fn net_pair(&mut self, name: &str, both: [(&History, f64, u32); 2], view: &NetView, left: f32, right: f32, capacity: f64, height: f32) -> Result<f32> {
         let gfx = self.gfx;
         let mut y = NET_TOP;
         let peak = self.peak(both[0].0).max(self.peak(both[1].0));
@@ -2158,7 +2490,7 @@ impl Painter<'_> {
             let x = if side { left + i as f32 * (width + gap) } else { left };
             let title = if i == 0 { "Recebido" } else { "Enviado" };
             self.text(&format!("{title} — {name}"), &gfx.title, x, y, x + width, y + TITLE, TEXT);
-            let g = Rect { left: x, top: y + TITLE, right: x + width, bottom: y + TITLE + NET_GRAPH };
+            let g = Rect { left: x, top: y + TITLE, right: x + width, bottom: y + TITLE + height };
             self.net_graph(g, &[(history, color, title)], view, true, Some(peak), capacity)?;
             let label = format!("Agora: {}   ·   Pico no período: {}", net_now(view.measure(), current, capacity), net_now(view.measure(), self.peak(history) as f64, capacity));
             self.text(&label, &gfx.left, g.left + 6.0, g.top + 2.0, g.right, g.top + 18.0, TEXT);
@@ -2413,8 +2745,15 @@ impl Painter<'_> {
             };
             let color = PALETTE[slot % PALETTE.len()];
             self.curve(history, scale, g, color, slot == 0, &series_label(m, id), unit)?;
-            if id == "cpu" || core_of(id).is_some() {
-                self.mark_leader(g);
+            let consumed = match id.as_str() {
+                "cpu" => Some(Measure::Cpu),
+                "ram" | "swap" => Some(Measure::Memory),
+                "read" | "write" => Some(Measure::Disk),
+                "down" | "up" => Some(Measure::Network),
+                _ => core_of(id).map(|_| Measure::Cpu),
+            };
+            if let Some(consumed) = consumed {
+                self.mark_leader(g, consumed);
             }
             first_scale.get_or_insert((unit, scale));
 
@@ -2602,7 +2941,7 @@ fn percent_scale(peak: f32) -> f32 {
 
 // --- Formatação (pt-BR) -----------------------------------------------------
 
-fn decimal(v: f64, places: usize) -> String {
+pub fn decimal(v: f64, places: usize) -> String {
     format!("{v:.places$}").replace('.', ",")
 }
 
@@ -2771,6 +3110,22 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                 at = POINT { x: area.left + 60, y: area.top + 60 };
             }
             on_menu(hwnd, at);
+            LRESULT(0)
+        }
+        // O "×" no canto do gráfico sob o mouse o tira da página.
+        WM_LBUTTONDOWN => {
+            let dpi = unsafe { GetDpiForWindow(hwnd) }.max(96) as f32;
+            let at = |shift: usize| ((lparam.0 >> shift) & 0xFFFF) as i16 as f32 * 96.0 / dpi;
+            let (x, y) = (at(0), at(16));
+            let removal = with_app(|app| {
+                let perf = &app.window.as_ref()?.perf;
+                let y = y + perf.scroll;
+                perf.places.iter().find(|(_, area)| inside(*area, x, y) && inside(cross(*area), x, y)).map(|place| place.0)
+            });
+            if let Some(Some(removal)) = removal {
+                command(hwnd, removal);
+                crate::window::refresh_now();
+            }
             LRESULT(0)
         }
         // O valor de cada curva onde o mouse está.

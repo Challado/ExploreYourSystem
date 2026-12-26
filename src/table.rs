@@ -26,6 +26,8 @@ pub struct Node {
     pub title: String,
     /// O título veio do Windows ou de um programa: não se traduz.
     pub raw: bool,
+    /// É o nome de um dispositivo (a placa, o disco, o pente): aparece destacado.
+    pub device: bool,
     pub depth: usize,
     /// Quantas linhas há embaixo dele, contando as recolhidas.
     pub count: usize,
@@ -52,7 +54,7 @@ pub struct Table {
     /// dele) e se estão abertas.
     folds: HashMap<usize, bool>,
     /// Quantas linhas de dados passaram pelos filtros (recolhidas ou não).
-    passed: usize,
+    passed: Vec<usize>,
     /// Os nós recolhidos de cada seção, pelo caminho.
     pub collapsed: HashMap<usize, HashSet<String>>,
     /// Com um filtro de texto a árvore começa toda aberta, para o que ele achou
@@ -201,7 +203,7 @@ impl Table {
         self.nodes.clear();
         self.levels.clear();
         self.folds.clear();
-        self.passed = 0;
+        self.passed.clear();
         self.icons.clear();
         self.filter.clear();
         self.selected = None;
@@ -359,7 +361,7 @@ impl Table {
             // Ordem em que a seção entregou, só juntando os grupos.
             None => items.sort_by_key(|&i| rows[i].group),
         }
-        self.passed = items.len();
+        self.passed.clone_from(&items);
         if self.found.0 != self.filter {
             self.found = (self.filter.clone(), HashSet::new());
         }
@@ -380,7 +382,10 @@ impl Table {
         let groups: Vec<Vec<&str>> = (0..data.groups.len()).map(|group| data.path(group)).collect();
         // Cada nível fica onde está o primeiro grupo que passa por ele.
         let place = |group: usize, depth: usize| groups.iter().position(|path| path.get(..=depth) == groups[group].get(..=depth)).unwrap_or(group);
-        let above: Vec<Vec<Step>> = groups.iter().enumerate().map(|(g, path)| path.iter().enumerate().map(|(depth, name)| Step::fixed(place(g, depth), name)).collect()).collect();
+        let above: Vec<Vec<Step>> = groups.iter().enumerate().map(|(g, path)| {
+            let device = crate::sections::device_level(self.section, path);
+            path.iter().enumerate().map(|(depth, name)| Step { device: device == Some(depth), ..Step::fixed(place(g, depth), name) }).collect()
+        }).collect();
         let mut paths: Vec<(Vec<Step>, Option<Step>)> = data
             .rows
             .iter()
@@ -447,7 +452,7 @@ impl Table {
         let expanded = |key: &str| !collapsed.is_some_and(|keys| keys.contains(key));
 
         // O nó 0 é a raiz, que não aparece.
-        let mut nodes = vec![Node { key: String::new(), title: String::new(), raw: false, depth: 0, count: 0, expanded: true }];
+        let mut nodes = vec![Node { key: String::new(), title: String::new(), raw: false, device: false, depth: 0, count: 0, expanded: true }];
         let mut inside: Vec<Vec<(Place, Entry)>> = vec![Vec::new()];
         let mut known: HashMap<String, usize> = HashMap::new();
         let mut home = vec![ROOT; rows.len()];
@@ -463,7 +468,7 @@ impl Table {
                     // onde está a primeira linha dele.
                     let name = if sorted || step.keep != Keep::Many { String::new() } else { step.name.to_lowercase() };
                     inside[at].push(((step.place, false, name, rank), Entry::Node(nodes.len())));
-                    nodes.push(Node { key: key.clone(), title: step.name.clone(), raw: step.keep == Keep::Many, depth, count: 0, expanded: expanded(&key) });
+                    nodes.push(Node { key: key.clone(), title: step.name.clone(), raw: step.keep == Keep::Many, device: step.device, depth, count: 0, expanded: expanded(&key) });
                     inside.push(Vec::new());
                     known.insert(key, nodes.len() - 1);
                     nodes.len() - 1
@@ -636,9 +641,14 @@ impl Table {
         self.order.iter().position(|entry| matches!(entry, Entry::Item(i) if self.data.rows[*i].key == *key))
     }
 
+    /// As linhas de dados que passaram pelos filtros, recolhidas ou não.
+    pub fn passing(&self) -> impl Iterator<Item = &Row> {
+        self.passed.iter().filter_map(|&i| self.data.rows.get(i))
+    }
+
     /// Quantas linhas de dados passaram pelos filtros, recolhidas ou não.
     pub fn shown(&self) -> usize {
-        self.passed
+        self.passed.len()
     }
 }
 

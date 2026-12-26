@@ -77,6 +77,7 @@ use crate::with_app;
 mod chips;
 mod menu;
 mod panel;
+mod split;
 mod statusbar;
 mod tables;
 pub use menu::SPEEDS;
@@ -133,6 +134,9 @@ pub enum Col {
     Responding,
     Switches,
     SwitchesRate,
+    /// O processador e a memória dele com os dos processos que abriu.
+    FamilyCpu,
+    FamilyMemory,
     Running,
     Suspended,
     PeakVirtual,
@@ -191,7 +195,7 @@ const fn column(col: Col, key: &'static str, title: &'static str, width: i32, ri
 }
 
 /// Todas as colunas disponíveis, na ordem em que são exibidas.
-const COLUMNS: [ColumnDef; 147] = [
+const COLUMNS: [ColumnDef; 149] = [
     column(Col::Name, "name", "Nome da imagem", 300, false, true),
     column(Col::Pid, "pid", "PID", 64, true, true),
     column(Col::Cpu, "cpu", "CPU", 60, true, true),
@@ -339,6 +343,8 @@ const COLUMNS: [ColumnDef; 147] = [
     column(Col::Fact(Datum::Shortcut), "shortcut", "Aberto pelo atalho", 260, false, false),
     column(Col::Fact(Datum::Guard(12)), "guard_sehop", "Tratadores de erro conferidos (SEHOP)", 270, false, false),
     column(Col::Fact(Datum::Guard(13)), "guard_redirection", "Desvios de pasta sem administrador recusados", 310, false, false),
+    column(Col::FamilyCpu, "family_cpu", "CPU com os filhos", 120, true, false),
+    column(Col::FamilyMemory, "family_memory", "Mem usada com os filhos (K)", 170, true, false),
 ];
 
 /// O que abre a lista das escolhas permanentes, igual em todo lugar.
@@ -428,6 +434,12 @@ const CMD_TOOLS: usize = 1299;
 const CMD_KEEP_LIST: usize = 1298;
 /// Mais o índice da ferramenta do usuário.
 const CMD_TOOL: usize = 1300;
+/// Os avisos do programa: abrir, fechar, e os níveis de `keep::BUSY_LEVELS` e
+/// `keep::HEAVY_LEVELS` (o primeiro de cada um é "Não avisar").
+const CMD_ALERT_OPENS: usize = 1370;
+const CMD_ALERT_CLOSES: usize = 1371;
+const CMD_ALERT_BUSY: usize = 1372;
+const CMD_ALERT_HEAVY: usize = 1380;
 
 // Destaques (COLORREF, 0x00BBGGRR).
 /// Fundos dos destaques das listas (COLORREF): novo, encerrado,
@@ -687,6 +699,8 @@ pub struct Window {
     process_facets_stale: bool,
     /// Os seletores das páginas de gráficos (Performance e Rede), na mesma faixa.
     graph_facets: Vec<crate::filters::View>,
+    /// Onde começa, em pixels, a área que os gráficos da Rede e a lista dividem, e a altura dela.
+    split_room: (i32, i32),
     /// A altura pedida pelos gráficos da página Rede na última arrumação (DIPs).
     pane: f32,
     /// Os processos com janela principal, e quando foi visto (tique).
@@ -925,6 +939,17 @@ pub const SWITCHES: [Switch; 6] = [
     switch(STATUS_CORES_KEY, true, "&Núcleos na barra de status", "Mostrar os núcleos na barra de status"),
 ];
 
+/// Devolve as barras divisórias ao tamanho de sempre.
+pub const RESTORE_SPLITS: &str = "Restaurar o tamanho das divisórias";
+
+pub fn restore_splits() {
+    split::restore(main_window());
+}
+
+fn main_window() -> HWND {
+    with_app(|app| app.window.as_ref().map(|w| w.hwnd)).flatten().unwrap_or_default()
+}
+
 /// O que dizer quando `set_switch` não consegue ligar o atalho.
 pub const SHORTCUT_TAKEN: &str = "O atalho Ctrl+Alt+Insert já está em uso por outro programa; a opção continua desligada.";
 
@@ -1015,6 +1040,24 @@ pub fn tick() {
     if let Some(Some(hwnd)) = with_app(|app| app.window.as_ref().map(|w| w.hwnd)) {
         panel::update(hwnd);
     }
+}
+
+/// O que a barra de status diz enquanto a lista está parada.
+const HELD: &str = "  Lista parada enquanto a tecla Ctrl estiver apertada";
+
+/// Com Ctrl apertado na janela, nada se move: dá para ler e clicar numa linha que não para quieta.
+pub fn held() -> bool {
+    use windows::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState;
+    use windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
+    static WAS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    let Some(Some((hwnd, status))) = with_app(|app| app.window.as_ref().map(|w| (w.hwnd, w.status))) else { return false };
+    let now = unsafe { GetAsyncKeyState(VK_CONTROL.0 as i32) < 0 && GetForegroundWindow() == hwnd };
+    if now && !WAS.swap(now, Atomic::Relaxed) {
+        let text = panel::fit_status(status, &localized(HELD));
+        unsafe { send(status, SB_SETTEXTW, 0, text.as_ptr() as isize) };
+    }
+    WAS.store(now, Atomic::Relaxed);
+    now
 }
 
 /// Põe a janela por cima das outras, ou a devolve à ordem normal.
@@ -1319,6 +1362,7 @@ impl Window {
             send(list, LVM_SETCALLBACKMASK, LVIS_STATEIMAGEMASK.0 as usize, 0);
 
             let extra = tables::create(hwnd, instance, font, bold, icons, dpi)?;
+            split::create(hwnd, instance);
             chips::create(hwnd, instance);
 
             // A coluna do nome existe sempre; as outras entram em `rebuild_columns`.
@@ -1348,6 +1392,7 @@ impl Window {
                 hidden: HashSet::new(),
                 process_facets: Vec::new(),
                 graph_facets: Vec::new(),
+                split_room: (0, 0),
                 pane: 0.0,
                 process_facets_stale: true,
                 windowed: (0, HashSet::new()),
@@ -1534,6 +1579,10 @@ impl Window {
     /// Reconstrói as linhas visíveis a partir do coletor. Só mexe em dados.
     pub fn refresh(&mut self, m: &Metrics) -> Sync {
         self.perf.network = self.view.page == sections::NETWORK;
+        if self.perf.filter != self.filter {
+            self.perf.filter.clone_from(&self.filter);
+            self.perf.scroll = 0.0;
+        }
         let protocols = self.perf.network && self.perf.net.lists_computer();
         crate::netinfo::WANT_PROTOCOLS.store(protocols, std::sync::atomic::Ordering::Relaxed);
         // "Descoberto em": anota o executável de cada processo ainda não
@@ -1746,6 +1795,8 @@ impl Window {
             // Zero fica em branco: assim quem está trabalhando salta aos olhos.
             Col::Cpu if p.cpu < 0.005 => String::new(),
             Col::Cpu => format!("{:.2}", p.cpu).replace('.', ","),
+            Col::FamilyCpu => format!("{:.2}", p.family.0).replace('.', ","),
+            Col::FamilyMemory => thousands(p.family.1 / 1024),
             Col::CpuAverage => format!("{:.2}", average_cpu(p, m)).replace('.', ","),
             Col::Memory => thousands(p.working_set / 1024),
             Col::Private => thousands(p.private_bytes / 1024),
@@ -2208,7 +2259,7 @@ fn show_page() {
     show(nav, tree);
     show(title, tree);
     show(list, page == PAGE_PROCESSES);
-    show(edit, !is_graphs(page));
+    show(edit, true);
     for check in checks.into_iter().chain(radios) {
         show(check, page == PAGE_PROCESSES);
     }
@@ -2243,16 +2294,32 @@ fn layout(hwnd: HWND) {
         let _ = ShowWindow(status, if status_on { SHOW_WINDOW_CMD(8) } else { SW_HIDE });
         use windows::Win32::UI::WindowsAndMessaging::{GetDlgItem, SHOW_WINDOW_CMD};
         let info = GetDlgItem(Some(hwnd), panel::ID_INFO as i32).unwrap_or_default();
-        let info_height = if panel::info_wanted() && !is_graphs(page) { px(panel::INFO_HEIGHT) } else { 0 };
+        use split::Split;
+        let thick = split::THICK * dpi.max(96) as i32 / 96;
+        let info_height = if panel::info_wanted() && !is_graphs(page) {
+            split::fit(px(Split::Info.size().unwrap_or(panel::INFO_HEIGHT)), client.bottom, px(panel::INFO_HEIGHT / 2), px(260))
+        } else {
+            0
+        };
         let _ = ShowWindow(info, if info_height > 0 { SHOW_WINDOW_CMD(8) } else { SW_HIDE });
         let below = client.bottom - if status_on { bar.bottom - bar.top } else { 0 };
         let bottom = below - info_height;
-        let body = bottom - strip;
-        let left = if tree { tables::nav_width(GetDpiForWindow(hwnd)) } else { 0 };
+        // A barra de cima do painel fica na página, não no painel.
+        let rim = if info_height > 0 { thick } else { 0 };
+        let body = bottom - rim - strip;
+        let side = if tree {
+            let own = GetDpiForWindow(hwnd);
+            split::fit(Split::Navigation.size().map_or_else(|| tables::nav_width(own), |size| size * own as i32 / 96), client.right, px(90), px(360))
+        } else {
+            0
+        };
+        let left = if tree { side + thick } else { 0 };
         let width = client.right - left;
+        Split::Navigation.place(hwnd, tree.then_some(RECT { left: side, top: 0, right: left, bottom: below }));
+        Split::Info.place(hwnd, (rim > 0).then_some(RECT { left, top: bottom - rim, right: client.right, bottom }));
         let filter = px(FILTER_WIDTH);
 
-        let _ = MoveWindow(nav, 0, 0, left, below, true);
+        let _ = MoveWindow(nav, 0, 0, side, below, true);
         let _ = MoveWindow(info, left, bottom, width, info_height, true);
         // A mira fica à esquerda da caixa de filtro.
         let picker = px(panel::PICKER_SIZE);
@@ -2293,22 +2360,36 @@ fn layout(hwnd: HWND) {
         let _ = MoveWindow(list, left, strip + above, width, body - above, true);
         // Na Rede, os gráficos ficam no alto e a lista, embaixo deles.
         let room = body - bar;
-        let pane = if page == sections::NETWORK {
+        let network = page == sections::NETWORK;
+        let (mut pane, mut listed) = (0, true);
+        if network {
             let wanted = with_app(|app| {
                 let w = app.window.as_mut()?;
                 w.pane = w.perf.net.height(width as f32 * 96.0 / dpi.max(96) as f32, &app.metrics.net.adapters);
-                Some(w.pane)
+                w.split_room = (strip + bar, room);
+                Some((w.pane, w.perf.net.shows_graphs(), w.perf.net.shows_list()))
             });
-            let wanted = (wanted.flatten().unwrap_or(0.0) * dpi.max(96) as f32 / 96.0).ceil() as i32;
-            // A lista fica com a maior parte; o que não couber dos gráficos, rola.
-            let least = (172 * dpi as i32 / 96).min(room - 150 * dpi as i32 / 96);
-            let pane = wanted.min((room * 45 / 100).max(least)).clamp(0, room.max(0));
+            let (wanted, graphs, list) = wanted.flatten().unwrap_or((0.0, false, true));
+            let real = |dip: i32| dip * dpi.max(96) as i32 / 96;
+            listed = list;
+            pane = if !list {
+                room.max(0)
+            } else if !graphs {
+                0
+            } else if let Some(size) = Split::Network.size() {
+                split::fit(room * size / 1000, room, real(60), real(90))
+            } else {
+                // A lista fica com a maior parte; os gráficos encolhem e, se nem assim couberem, rolam.
+                let least = real(172).min(room - real(150));
+                ((wanted * dpi.max(96) as f32 / 96.0).ceil() as i32).min((room * 45 / 100).max(least)).clamp(0, room.max(0))
+            };
             let _ = ShowWindow(perf, if pane > 0 { SHOW_WINDOW_CMD(8) } else { SW_HIDE });
-            pane
-        } else {
-            0
-        };
-        let _ = MoveWindow(table, left, strip + bar + pane, width, room - pane, true);
+            let _ = ShowWindow(table, if list { SHOW_WINDOW_CMD(8) } else { SW_HIDE });
+        }
+        let rim = if pane > 0 && listed { thick } else { 0 };
+        let top = strip + bar + pane;
+        Split::Network.place(hwnd, (rim > 0).then_some(RECT { left, top, right: client.right, bottom: top + rim }));
+        let _ = MoveWindow(table, left, top + rim, width, (room - pane - rim).max(0), true);
         let _ = MoveWindow(perf, left, strip + if graphs || pane > 0 { bar } else { 0 }, width, if pane > 0 { pane } else { room }, true);
     }
 }
@@ -2599,6 +2680,22 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
             });
         }
     });
+    sub("Avisar quando…", &|menu| {
+        // Cada item com a frase inteira: "Abrir" sozinho não continua o título em todo idioma.
+        item(menu, CMD_ALERT_OPENS, "Avisar quando abrir", mode_kept(Mode::Opens), true);
+        item(menu, CMD_ALERT_CLOSES, "Avisar quando fechar", mode_kept(Mode::Closes), true);
+        for (title, mode, command, levels) in [("Avisar quando usar muito processador", Mode::Busy, CMD_ALERT_BUSY, &crate::keep::BUSY_LEVELS), ("Avisar quando usar muita memória", Mode::Heavy, CMD_ALERT_HEAVY, &crate::keep::HEAVY_LEVELS)] {
+            crate::branch::submenu(menu, title, false, &|s| {
+                let now = crate::keep::mode_rule(mode, &target.name);
+                item(s, command, "Não avisar", now.is_none(), true);
+                for (index, (name, value)) in levels.iter().enumerate() {
+                    item(s, command + 1 + index, name, now == Some(*value), true);
+                }
+            });
+        }
+        separator(menu);
+        plain(menu, CMD_KEEP_LIST, KEEP_LIST);
+    });
     plain(menu, CMD_TRIM, "Limpar a memória do processo");
     sub("Criar despejo de memória", &|s| {
         plain(s, CMD_DUMP, "Compacto (pilhas, módulos e identificadores)…");
@@ -2797,6 +2894,19 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
         c if (CMD_BOOST..CMD_BOOST + 2).contains(&c) => {
             let on = c == CMD_BOOST;
             kept(Mode::Boost, on as u32, crate::actions::set_boost(t.pid, t.create, on))
+        }
+        CMD_ALERT_OPENS | CMD_ALERT_CLOSES => {
+            let mode = if command == CMD_ALERT_OPENS { Mode::Opens } else { Mode::Closes };
+            crate::keep::set_mode(mode, &t.name, crate::keep::mode_rule(mode, &t.name).is_none().then_some(1));
+            Ok(())
+        }
+        c if (CMD_ALERT_BUSY..=CMD_ALERT_BUSY + crate::keep::BUSY_LEVELS.len()).contains(&c) => {
+            crate::keep::set_mode(Mode::Busy, &t.name, (c - CMD_ALERT_BUSY).checked_sub(1).map(|index| crate::keep::BUSY_LEVELS[index].1));
+            Ok(())
+        }
+        c if (CMD_ALERT_HEAVY..=CMD_ALERT_HEAVY + crate::keep::HEAVY_LEVELS.len()).contains(&c) => {
+            crate::keep::set_mode(Mode::Heavy, &t.name, (c - CMD_ALERT_HEAVY).checked_sub(1).map(|index| crate::keep::HEAVY_LEVELS[index].1));
+            Ok(())
         }
         // Liga a regra do modo com o que vale agora, ou a desliga.
         c if (CMD_MODE_KEEP..CMD_MODE_KEEP + 4).contains(&c) => {
@@ -3113,6 +3223,8 @@ fn number(col: Col, p: Option<&Proc>, m: &Metrics) -> Option<f64> {
     Some(match col {
         Col::Pid => p.pid as f64,
         Col::Cpu => (p.cpu * 100.0).round() as f64,
+        Col::FamilyCpu => (p.family.0 * 100.0).round() as f64,
+        Col::FamilyMemory => (p.family.1 / 1024) as f64,
         Col::CpuAverage => (average_cpu(p, m) * 100.0).round(),
         Col::Memory => (p.working_set / 1024) as f64,
         Col::Private => (p.private_bytes / 1024) as f64,

@@ -21,15 +21,36 @@ pub enum Mode {
     Memory,
     Eco,
     Boost,
+    /// Os avisos (`alerts`): não mudam nada no programa.
+    Opens,
+    Closes,
+    /// O valor é a porcentagem vezes 100, mais os minutos.
+    Busy,
+    /// O valor é em megabytes.
+    Heavy,
 }
 
 /// Cada modo e a chave em que é gravado (`nome:valor|nome:valor`).
-const MODES: [(Mode, &str); 4] = [(Mode::Io, "io.keep"), (Mode::Memory, "memory.keep"), (Mode::Eco, "eco.keep"), (Mode::Boost, "boost.keep")];
+const MODES: [(Mode, &str); 8] = [
+    (Mode::Io, "io.keep"),
+    (Mode::Memory, "memory.keep"),
+    (Mode::Eco, "eco.keep"),
+    (Mode::Boost, "boost.keep"),
+    (Mode::Opens, "alert.opens.keep"),
+    (Mode::Closes, "alert.closes.keep"),
+    (Mode::Busy, "alert.busy.keep"),
+    (Mode::Heavy, "alert.heavy.keep"),
+];
+/// Os que avisam, na ordem do menu.
+pub const ALERTS: [Mode; 4] = [Mode::Opens, Mode::Closes, Mode::Busy, Mode::Heavy];
 
 /// Os níveis da prioridade de E/S e o da memória, como aparecem nos menus e na
 /// lista das escolhas permanentes.
 pub const IO_LEVELS: [(&str, u32); 3] = [("Normal", 2), ("Baixa", 1), ("Muito baixa (segundo plano)", 0)];
 pub const MEMORY_LEVELS: [(&str, u32); 5] = [("Normal", 5), ("Média", 4), ("Abaixo do normal", 3), ("Baixa", 2), ("Muito baixa (sai da RAM primeiro)", 1)];
+pub const BUSY_LEVELS: [(&str, u32); 6] =
+    [("Mais de 10 % por 5 minutos", 1005), ("Mais de 25 % por 1 minuto", 2501), ("Mais de 25 % por 5 minutos", 2505), ("Mais de 50 % por 1 minuto", 5001), ("Mais de 50 % por 5 minutos", 5005), ("Mais de 80 % por 1 minuto", 8001)];
+pub const HEAVY_LEVELS: [(&str, u32); 6] = [("Mais de 500 MB", 500), ("Mais de 1 GB", 1024), ("Mais de 2 GB", 2048), ("Mais de 4 GB", 4096), ("Mais de 8 GB", 8192), ("Mais de 16 GB", 16_384)];
 
 /// O que uma escolha permanente ajusta.
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -49,6 +70,10 @@ impl Setting {
             Setting::Mode(Mode::Memory) => "Prioridade de memória",
             Setting::Mode(Mode::Eco) => "Modo de eficiência",
             Setting::Mode(Mode::Boost) => "Impulso de prioridade",
+            Setting::Mode(Mode::Opens) => "Avisar quando abrir",
+            Setting::Mode(Mode::Closes) => "Avisar quando fechar",
+            Setting::Mode(Mode::Busy) => "Avisar quando usar muito processador",
+            Setting::Mode(Mode::Heavy) => "Avisar quando usar muita memória",
         }
     }
 }
@@ -126,6 +151,10 @@ pub fn values(setting: Setting) -> Vec<(&'static str, usize)> {
         Setting::Affinity => Vec::new(),
         Setting::Mode(Mode::Io) => levels(&IO_LEVELS),
         Setting::Mode(Mode::Memory) => levels(&MEMORY_LEVELS),
+        Setting::Mode(Mode::Busy) => levels(&BUSY_LEVELS),
+        Setting::Mode(Mode::Heavy) => levels(&HEAVY_LEVELS),
+        // Não querer o aviso é tirar a escolha.
+        Setting::Mode(Mode::Opens | Mode::Closes) => vec![("Ligado", 1)],
         Setting::Mode(Mode::Eco | Mode::Boost) => vec![("Ligado", 1), ("Desligado", 0)],
     }
 }
@@ -185,6 +214,11 @@ pub fn any() -> bool {
         || MODE_RULES.with_borrow(|modes| modes.iter().any(|rules| !rules.is_empty()))
 }
 
+/// Os programas de que se quer algum aviso (minúsculas).
+pub fn alerted() -> Vec<String> {
+    MODE_RULES.with_borrow(|modes| ALERTS.iter().flat_map(|mode| modes[*mode as usize].keys().cloned()).collect())
+}
+
 /// O valor guardado de um modo para o programa, se houver.
 pub fn mode_rule(mode: Mode, name: &str) -> Option<u32> {
     MODE_RULES.with_borrow(|modes| modes[mode as usize].get(&name.to_lowercase()).copied())
@@ -224,6 +258,7 @@ fn apply_mode(mode: Mode, pid: u32, create: i64, value: u32) {
         Mode::Memory => actions::set_memory_priority(pid, create, value.clamp(1, 5)),
         Mode::Eco => actions::set_eco(pid, create, value != 0),
         Mode::Boost => actions::set_boost(pid, create, value != 0),
+        Mode::Opens | Mode::Closes | Mode::Busy | Mode::Heavy => Ok(()),
     };
 }
 

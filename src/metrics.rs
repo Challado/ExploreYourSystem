@@ -310,6 +310,27 @@ impl History {
         Trace { values: all.iter().map(|point| point.0).collect(), peaks: Some(all.iter().map(|point| point.1).collect()), every: LONG_EVERY[which] as usize }
     }
 
+    /// A soma de vários, leitura por leitura, contando da mais nova. O que um deles não
+    /// tem ali não entra na conta; em branco só fica onde nenhum tem.
+    pub fn sum(list: &[&Self]) -> Self {
+        let add = |values: &mut dyn Iterator<Item = f32>| values.filter(|v| !v.is_nan()).fold(f32::NAN, |all: f32, v| if all.is_nan() { v } else { all + v });
+        let mut out = Self { seen: list.iter().map(|one| one.seen).max().unwrap_or(0), ..Self::new() };
+        for (i, value) in out.buf.iter_mut().enumerate() {
+            *value = add(&mut list.iter().filter(|one| i >= HISTORY - one.seen).map(|one| one.buf[(one.head + i) % HISTORY]));
+        }
+        for (which, long) in out.long.iter_mut().enumerate() {
+            let own: Vec<Vec<(f32, f32)>> = list.iter().map(|one| &one.long[which]).map(|long| long.points.iter().copied().chain((long.passed > 0).then(|| long.forming())).collect()).collect();
+            let length = own.iter().map(Vec::len).max().unwrap_or(0);
+            long.points = (0..length)
+                .map(|i| {
+                    let at = |one: &Vec<(f32, f32)>| (i + one.len()).checked_sub(length).map(|i| one[i]);
+                    (add(&mut own.iter().filter_map(at).map(|point| point.0)), add(&mut own.iter().filter_map(at).map(|point| point.1)))
+                })
+                .collect();
+        }
+        out
+    }
+
     /// Da amostra mais antiga para a mais nova.
     pub fn iter(&self) -> impl Iterator<Item = f32> + '_ {
         (0..HISTORY).map(move |i| self.buf[(self.head + i) % HISTORY])
@@ -367,6 +388,13 @@ pub struct Battery {
     pub seconds_left: Option<u32>,
     /// Taxa de carga (positiva) ou descarga (negativa), em mW.
     pub rate_mw: Option<i32>,
+}
+
+impl Proc {
+    /// A memória que é só dele; onde o Windows não a separa, toda a que usa.
+    pub fn own_memory(&self) -> u64 {
+        if self.private_ws == 0 { self.working_set } else { self.private_ws }
+    }
 }
 
 #[derive(Clone)]
@@ -432,6 +460,8 @@ pub struct Proc {
     /// Trocas de contexto somadas das threads, e por segundo.
     pub switches: u64,
     pub switches_rate: f32,
+    /// O processador e a memória dele somados aos de todos os processos que ele abriu.
+    pub family: (f32, u64),
     /// Threads rodando num processador no instante da leitura.
     pub running: u32,
     /// Todas as threads suspensas (processo pausado ou app congelado).
@@ -1247,6 +1277,7 @@ impl Metrics {
                     user_time: 0,
                     switches: u64::MAX, // primeira vez: delta zero
                     switches_rate: 0.0,
+                    family: (0.0, 0),
                     running: 0,
                     suspended: false,
                     peak_virtual: 0,
@@ -1392,6 +1423,21 @@ impl Metrics {
         for pid in orphans {
             if let Some(p) = self.procs.get_mut(&pid) {
                 p.parent = 0;
+            }
+        }
+
+        // Cada um soma nos seus ascendentes. Os pais já foram conferidos: não há volta.
+        self.procs.values_mut().for_each(|p| p.family = (0.0, 0));
+        let own: Vec<(u32, f32, u64)> = self.procs.values().filter(|p| p.ended.is_none() && p.pid != 0).map(|p| (p.pid, p.cpu, p.working_set)).collect();
+        for (pid, cpu, memory) in own {
+            let mut at = pid;
+            for _ in 0..64 {
+                let Some(p) = self.procs.get_mut(&at) else { break };
+                p.family = (p.family.0 + cpu, p.family.1 + memory);
+                if p.parent == 0 {
+                    break;
+                }
+                at = p.parent;
             }
         }
 

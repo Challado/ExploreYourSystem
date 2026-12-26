@@ -5,6 +5,30 @@ O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma v
 
 ## 0.9.1
 
+**Novo**
+- Performance: qualquer gráfico pode ser removido (no × do gráfico ou no botão direito), até a página ficar vazia, e
+  volta por "O que esta página mostra…" ou "Restaurar a página padrão"
+- Rede: você escolhe quais partes a página mostra (gráficos do total, um gráfico por placa, lista de dados)
+- As divisórias se arrastam: a dos gráficos da Rede, a da árvore lateral e a do painel de informações do arquivo.
+  Dois cliques numa delas, ou Exibir ▸ Restaurar o tamanho das divisórias, as devolvem ao lugar. O painel de
+  informações, quando aumentado, mostra também datas, nome original e direitos autorais
+- O filtro vale na página inteira: na Rede, também nos gráficos; na Performance, acha o gráfico pelo nome
+- Sensores: o nome de cada dispositivo aparece em destaque, na página e nas caixas; o mesmo em Discos, GPU,
+  Processador e placa-mãe e Rede
+- Restaurar tudo ao padrão (menu Principal e Opções): você marca o que volta a ser como no primeiro uso, e as
+  escolhas de antes ficam guardadas num arquivo ao lado
+- Ícones da bandeja: a dica que aparece ao parar o mouse pode ser desligada, e o popup também
+- Uso por programa, página nova: quanto cada programa usou de processador, memória, disco e rede, hora a hora e
+  dia a dia, no último mês, mesmo com a janela fechada
+- Performance e Rede: parando o mouse num pico do gráfico, aparece qual programa mais consumia naquela hora
+- Avisos por programa: quando abre, quando fecha, quando usa muito processador ou muita memória (botão direito do
+  processo ▸ Avisar quando…). E um aviso quando algo novo passa a iniciar com o Windows
+- Informações adicionais: quem impede o computador de dormir, os despertadores marcados e os aparelhos que podem
+  acordá-lo, com a opção de permitir ou proibir cada um
+- Processos: colunas "CPU com os filhos" e "Mem usada com os filhos"
+- Segurar a tecla Ctrl para a lista, para ler ou clicar com calma
+- Windows clássicos: tudo isso também, menos o que diz respeito à suspensão, que eles não informam
+
 **Corrigido**
 - Discos: a leitura direta (BypassIO) aparecia como "Não" em qualquer disco
 - Execuções automáticas: as extensões que já vêm dentro do navegador apareciam como "Arquivo não encontrado"

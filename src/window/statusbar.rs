@@ -112,7 +112,9 @@ fn choose(shown: [bool; FIELDS.len()]) {
 /// O resumo do sistema que fica na barra de status.
 pub(super) fn line(m: &Metrics) -> String {
     SHOWN.with_borrow(|(shown, devices)| {
-        let texts: Vec<String> = FIELDS.iter().zip(shown).filter(|(_, shown)| **shown).filter_map(|(field, _)| (field.text)(m, devices)).collect();
+        // Números parados se passam por números de agora: a barra avisa.
+        let paused = crate::PAUSED.load(std::sync::atomic::Ordering::Relaxed).then(|| "Atualização pausada (F5 lê de novo)".to_string());
+        let texts: Vec<String> = paused.into_iter().chain(FIELDS.iter().zip(shown).filter(|(_, shown)| **shown).filter_map(|(field, _)| (field.text)(m, devices))).collect();
         // Quatro espaços: é por eles que a tradução separa um campo do outro.
         format!("  {}", texts.join("    "))
     })

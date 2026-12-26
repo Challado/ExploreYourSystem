@@ -29,7 +29,8 @@ completa para investigar processos e o sistema.
   suspender e retomar, reiniciar, finalizar a árvore e uma mira que acha o
   dono de qualquer janela.
   O que for marcado como permanente vale toda vez que o programa abre, e fica
-  numa lista para ver, trocar e remover.
+  numa lista para ver, trocar e remover. Um programa também pode avisar quando abre, quando
+  fecha ou quando usa muito processador ou muita memória. Segurar Ctrl para a lista.
 - **Performance e Rede**: gráficos desenhados com Direct2D (pela placa de
   vídeo, se você quiser) em área, linha ou barras, página montável com
   gráficos próprios (também de um disco, placa ou sensor só), de 1 minuto a 24
@@ -41,6 +42,10 @@ completa para investigar processos e o sistema.
   guardados, `hosts`, protocolos, ajustes do TCP, compartilhamentos, VPN, falhas).
   Se você ligar, também mede as respostas do roteador e do DNS e pergunta ao
   roteador o que ele sabe da Internet.
+  Todo gráfico pode sair da página, e as divisórias se arrastam.
+- **Uso por programa**: processador, memória, disco e rede de cada programa, hora a hora e
+  dia a dia, no último mês. Parando o mouse num pico da Performance, aparece quem mais
+  consumia naquela hora. Fica só no seu computador, e se desliga em Opções → Histórico.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
   adaptadores USB, de caixinhas de SSD e do RAID da Intel, e SAS), uso, consumo e frequência do
   processador, memória, o próprio Windows (processos, identificadores, conexões), uso e
@@ -90,6 +95,7 @@ completa para investigar processos e o sistema.
   firewall; janelas, arquivos abertos e outros objetos; execuções automáticas, da chave
   Run às extensões do Explorer e dos navegadores e ao WMI; desinstaladores, inclusive da loja, com o último
   uso de cada programa; contas, grupos, sessões, histórico de entradas e mudanças nas contas; segurança (antivírus, firewall, acesso remoto, atualizações, certificados);
+  quem impede o computador de dormir e o que pode acordá-lo; aviso quando algo novo passa a iniciar com o Windows;
   navegador WMI, informações do sistema, falhas e telas azuis, histórico de eventos, assinatura digital de
   cada arquivo e imagens do sistema (fotografa arquivos e registro e compara duas imagens, ou uma com o estado de agora).
 
@@ -123,7 +129,7 @@ foi feito para rodar a partir de um 486. Tem:
 - ícones de CPU, memória, disco e rede na bandeja, com estilos e cores à escolha,
   e popup com as linhas que você quiser;
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
-  lateral: tarefas, processos, módulos, performance, rede, processador e placa-mãe, GPU e DirectX, discos, sensores,
+  lateral: tarefas, processos, módulos, performance, uso por programa, rede, processador e placa-mãe, GPU e DirectX, discos, sensores,
   serviços, drivers, conexões, janelas, execuções automáticas, desinstaladores, usuários,
   arquivos abertos, informações e histórico;
 - avisos de limite: cada sensor (CPU, memória, bateria, uso, espaço, temperatura e

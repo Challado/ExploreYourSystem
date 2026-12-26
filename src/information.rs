@@ -19,7 +19,7 @@ use windows::core::PCWSTR;
 use crate::facts::{Entry, HOUR, Line, ONCE, Page, Part, Place, joined, line, local, under};
 use crate::metrics::Metrics;
 use crate::person;
-use crate::sections::{Data, Keep, Key, Row, Step, expand, reg_text};
+use crate::sections::{Data, Key, Row, Step, expand, reg_text};
 use crate::ui::wide;
 
 pub const WINDOWS: Place = ("Sistema", "Windows");
@@ -28,7 +28,10 @@ pub const COMPUTER: Place = ("Sistema", "Computador");
 pub const BIOS: Place = ("Sistema", "BIOS");
 pub const BOOT: Place = ("Sistema", "Partida");
 pub const MENU: Place = ("Sistema", "Menu de partida");
-pub const SLEEP: Place = ("Sistema", "Suspensão");
+pub const SLEEP: Place = ("Suspensão", "A última");
+pub const HOLDERS: Place = ("Suspensão", "Quem impede");
+pub const TIMERS: Place = ("Suspensão", "Despertadores marcados");
+pub const WAKERS: Place = ("Suspensão", "Aparelhos que podem acordar o computador");
 pub const CLOCK: Place = ("Sistema", "Relógio");
 pub const PAGING: Place = ("Sistema", "Arquivos de paginação");
 pub const RESTORE: Place = ("Sistema", "Pontos de restauração");
@@ -73,8 +76,8 @@ const KNOWN_DLLS: Place = ("DLLs conhecidas", "");
 const ODBC: Place = ("Drivers ODBC", "");
 
 /// Na ordem em que aparecem.
-const ORDER: [Place; 49] = [
-    WINDOWS, ACTIVATION, COMPUTER, BIOS, BOOT, MENU, SLEEP, CLOCK, PAGING, RESTORE, RECOVERY, FORMER, CLOUD, DIAGNOSTICS, STABILITY, STOPS, CRASHED, SERVICES, DUMPS, REPORTS, WRITES, FORMATS, PAGES, LANGUAGES, KEYBOARDS, FOLDERS, PERSONAL, SHARES,
+const ORDER: [Place; 52] = [
+    WINDOWS, ACTIVATION, COMPUTER, BIOS, BOOT, MENU, CLOCK, PAGING, RESTORE, RECOVERY, FORMER, CLOUD, DIAGNOSTICS, SLEEP, HOLDERS, TIMERS, WAKERS, STABILITY, STOPS, CRASHED, SERVICES, DUMPS, REPORTS, WRITES, FORMATS, PAGES, LANGUAGES, KEYBOARDS, FOLDERS, PERSONAL, SHARES,
     DRIVES, BIN, USER_VARIABLES, ENVIRONMENT, SESSION_VARIABLES, FONTS, OWN_FONTS, CARDS, PLAYBACK, RECORDING, SESSIONS, SOUND, CODECS, CODECS_32, PRINTERS, COMPONENTS, FEATURES, DEFAULTS, MACHINES, KNOWN_DLLS, ODBC,
 ];
 
@@ -84,6 +87,8 @@ static PAGE: Page = Page::new(
     &[
         Part { places: &[WINDOWS, COMPUTER, BIOS], every: Duration::from_secs(60), read: system::identity },
         Part { places: &[SLEEP, PAGING], every: Duration::from_secs(5), read: system::moment },
+        Part { places: &[HOLDERS, TIMERS], every: Duration::from_secs(20), read: crate::awake::holders },
+        Part { places: &[WAKERS], every: Duration::from_secs(60), read: crate::awake::wakers },
         Part { places: &[CLOCK], every: Duration::from_secs(30), read: system::clock },
         Part { places: &[ACTIVATION], every: ONCE, read: system::activation },
         Part { places: &[BOOT, MENU], every: HOUR, read: system::boot },
@@ -123,10 +128,10 @@ pub fn steps(row: &Row) -> Vec<Step> {
     let name = row.cells.first().map_or("", String::as_str);
     let value = row.cells.get(1).map_or("", String::as_str);
     if name.ends_with(":\\") {
-        return vec![Step { name: value.to_string(), place: name.bytes().next().unwrap_or(0) as usize, keep: Keep::Several }];
+        return vec![Step::several(name.bytes().next().unwrap_or(0) as usize, value)];
     }
     match font_family(name) {
-        Some(family) if row.icon.to_lowercase().contains("\\fonts\\") => vec![Step { name: family, place: crate::sections::LOOSE, keep: Keep::Many }],
+        Some(family) if row.icon.to_lowercase().contains("\\fonts\\") => vec![Step::many(family)],
         _ => Vec::new(),
     }
 }
