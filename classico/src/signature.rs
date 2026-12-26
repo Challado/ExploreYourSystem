@@ -18,7 +18,7 @@ use crate::text::*;
 use crate::win::*;
 
 /// A coluna "Assinatura" de cada página que a tem; "Signatário" é a seguinte.
-pub const COLUMNS: [(usize, usize); 6] = [(pages::PROCESSES, 47), (pages::MODULES, 11), (pages::SERVICES, 26), (pages::DRIVERS, 22), (pages::CONNECTIONS, 15), (pages::AUTORUNS, 9)];
+pub const COLUMNS: [(usize, usize); 8] = [(pages::TASKS, 32), (pages::WINDOWS, 31), (pages::PROCESSES, 47), (pages::MODULES, 11), (pages::SERVICES, 26), (pages::DRIVERS, 22), (pages::CONNECTIONS, 15), (pages::AUTORUNS, 9)];
 
 #[derive(Clone, Default, PartialEq, Debug)]
 pub struct Signature {

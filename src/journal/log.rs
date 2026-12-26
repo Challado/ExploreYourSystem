@@ -15,7 +15,7 @@ const LOGGER: &str = "Microsoft-Windows-Eventlog";
 const VIDEO: &str = "Display";
 
 /// Os assuntos da árvore, na ordem, e os tipos de cada um.
-const SUBJECTS: [(&str, &[&str]); 12] = [
+const SUBJECTS: [(&str, &[&str]); 13] = [
     ("Energia", &["Partida", "Desligamento", "Desligamento inesperado", "Pedido de desligamento", "Suspensão", "Retomada"]),
     ("Falhas", &["Tela azul", "Programa que travou", "Programa que falhou", "Falta de memória"]),
     ("Hardware", &["Erro de disco", "Erro no sistema de arquivos", "Vídeo reiniciado", "Erro de hardware"]),
@@ -25,6 +25,7 @@ const SUBJECTS: [(&str, &[&str]); 12] = [
     ("Serviços", &["Serviço instalado", "Serviço que falhou", "Serviço iniciado", "Serviço parado", "Início de serviço alterado"]),
     ("Dispositivos", &["Dispositivo conectado", "Dispositivo removido"]),
     ("Processos", &["Processo iniciado", "Processo encerrado"]),
+    ("Janelas", &["Janela aberta", "Janela fechada", "Janela em uso"]),
     ("Conexões", &["Conexão aberta", "Conexão fechada"]),
     ("Arquivos", &["Arquivo"]),
     ("Sistema", &["Sistema", "Sensor", "Aviso"]),

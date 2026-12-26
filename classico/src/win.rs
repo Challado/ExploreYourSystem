@@ -62,6 +62,7 @@ imports! {
     fn VirtualQueryEx(process: H, at: usize, info: *mut u32, size: usize) -> usize;
     fn GetCurrentProcess() -> H;
     fn GetCurrentProcessId() -> u32;
+    fn GetCurrentThreadId() -> u32;
     fn CreateProcessA(name: usize, line: *mut u8, process: usize, thread: usize, inherit: i32, flags: u32, environment: usize, folder: usize, about: *const u32, made: *mut usize) -> i32;
     fn CreatePipe(read: *mut H, write: *mut H, security: *const usize, size: u32) -> i32;
     fn PeekNamedPipe(pipe: H, to: *mut u8, size: u32, read: usize, ready: *mut u32, left: usize) -> i32;
@@ -142,6 +143,7 @@ imports! {
     fn DrawFrameControl(dc: H, rect: *mut Rect, kind: u32, state: u32) -> i32;
     fn DrawFocusRect(dc: H, rect: *const Rect) -> i32;
     fn DrawTextA(dc: H, text: T, size: i32, rect: *mut Rect, format: u32) -> i32;
+    fn SetWindowLongA(window: H, which: i32, value: i32) -> i32;
     fn SetTimer(window: H, id: usize, ms: u32, call: usize) -> usize;
     fn KillTimer(window: H, id: usize) -> i32;
     fn LoadIconA(module: H, name: usize) -> H;
@@ -346,6 +348,26 @@ late! {
     fn GetLayeredWindowAttributes(window: H, color: *mut u32, opacity: *mut u8, used: *mut u32) -> i32 = 0;
     fn IsWindowUnicode(window: H) -> i32 = 0;
     fn MonitorFromWindow(window: H, otherwise: u32) -> H = 0;
+    fn MonitorFromRect(area: *const Rect, otherwise: u32) -> H = 0;
+    fn SetWinEventHook(first: u32, last: u32, module: H, call: unsafe extern "system" fn(H, u32, H, i32, i32, u32, u32), process: u32, thread: u32, flags: u32) -> H = 0;
+    fn UnhookWinEvent(hook: H) -> i32 = 0;
+    fn GetGUIThreadInfo(thread: u32, to: *mut u32) -> i32 = 0;
+    fn GetKeyboardLayout(thread: u32) -> usize = 0;
+    fn SendMessageTimeoutA(window: H, message: u32, w: usize, l: isize, how: u32, ms: u32, answer: *mut usize) -> isize = 0;
+    fn GetClassLongA(window: H, which: i32) -> u32 = 0;
+    fn GetKeyNameTextA(place: i32, to: *mut u8, size: i32) -> i32 = 0;
+    fn MapVirtualKeyA(key: u32, how: u32) -> u32 = 0;
+    fn SetWindowRgn(window: H, region: H, repaint: i32) -> i32 = 0;
+    fn GetWindowRgnBox(window: H, area: *mut Rect) -> i32 = 0;
+    fn SetLayeredWindowAttributes(window: H, color: u32, opacity: u8, what: u32) -> i32 = 0;
+    fn IsChild(above: H, window: H) -> i32 = 0;
+    fn GetProcessWindowStation() -> H = 0;
+    fn GetThreadDesktop(thread: u32) -> H = 0;
+    fn GetUserObjectInformationA(object: H, which: i32, to: *mut u8, size: u32, needed: *mut u32) -> i32 = 0;
+    fn EnumDesktopsA(station: H, call: unsafe extern "system" fn(*const u8, isize) -> i32, with: isize) -> i32 = 0;
+    fn OpenDesktopA(name: *const u8, flags: u32, inherit: i32, access: u32) -> H = 0;
+    fn EnumDesktopWindows(desktop: H, call: unsafe extern "system" fn(H, isize) -> i32, with: isize) -> i32 = 0;
+    fn CloseDesktop(desktop: H) -> i32 = 0;
     fn EnumDisplayMonitors(dc: H, area: usize, call: unsafe extern "system" fn(H, H, *mut Rect, isize) -> i32, with: isize) -> i32 = 0;
 }
 "advapi32" {
@@ -452,6 +474,8 @@ late! {
     fn WlanFreeMemory(block: usize) -> () = ();
 }
 "gdi32" {
+    fn CreateRectRgn(left: i32, top: i32, right: i32, bottom: i32) -> H = 0;
+    fn CombineRgn(to: H, one: H, other: H, how: i32) -> i32 = 0;
     fn CreateDCA(driver: *const u8, device: *const u8, port: usize, settings: usize) -> H = 0;
     fn GetICMProfileA(dc: H, size: *mut u32, to: *mut u8) -> i32 = 0;
     fn ChoosePixelFormat(dc: H, about: *const u8) -> i32 = 0;

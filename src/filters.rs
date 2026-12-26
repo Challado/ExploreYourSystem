@@ -202,7 +202,15 @@ pub fn facets(section: usize) -> &'static [Facet] {
     match section {
         crate::sections::PROCESSES => PROCESS_FACETS,
         // Tarefas
-        2 => const { &[facet("Estado:", Source::Column(1)), facet("Situação:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::SITUATION))] },
+        2 => const { &[
+            facet("Estado:", Source::Column(1)),
+            facet("Situação:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::SITUATION)),
+            facet("Monitor:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::MONITOR)),
+            facet("Área de trabalho virtual:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::DESKTOP)),
+            facet("Empresa:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::COMPANY)),
+            facet("Usuário:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::USER)),
+            facet("Assinatura:", Source::Column(crate::windowlist::TASK_FACTS + crate::windowlist::VERDICT)),
+        ] },
         // Módulos
         3 => const { &[facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(2)))), facet("Empresa:", Source::Column(2)), facet("Assinatura:", Source::Column(13)), facet("Código .NET:", Source::Column(15))] },
         // Serviços e drivers
@@ -232,8 +240,14 @@ pub fn facets(section: usize) -> &'static [Facet] {
             facet("", Source::Include("Com as ocultas", crate::windowlist::hidden)),
             facet("", Source::Toggle("Sempre no topo", crate::windowlist::topmost)),
             facet("", Source::Toggle("Protegidas de captura", crate::windowlist::protected)),
-            facet("Processo:", Source::Column(0)),
+            facet("", Source::Toggle("Não respondendo", crate::windowlist::hung)),
             facet("Situação:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::SITUATION)),
+            facet("Monitor:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::MONITOR)),
+            facet("Área de trabalho virtual:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::DESKTOP)),
+            facet("Empresa:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::COMPANY)),
+            facet("Usuário:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::USER)),
+            facet("Assinatura:", Source::Column(crate::windowlist::WINDOW_FACTS + crate::windowlist::VERDICT)),
+            facet("Processo:", Source::Column(0)),
         ] },
         // Execuções automáticas
         8 => const { &[
@@ -422,7 +436,7 @@ fn store_key(section: usize, facet: usize) -> String {
         (4, _) => [3, 13, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15][facet],
         (5, _) => [3, 7, 14, 0, 1, 2, 15, 16, 4, 5, 6, 8, 17, 18, 9, 10, 12, 13, 11][facet],
         (6, _) => [0, 11, 1, 2, 3, 12, 4, 5, 6, 7, 8, 13, 14, 9, 10][facet],
-        (7, _) => [0, 2, 3, 4, 1, 5][facet],
+        (7, _) => [0, 2, 3, 4, 6, 5, 7, 8, 9, 10, 11, 1][facet],
         (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
         (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],
         (14, _) => [2, 0, 1, 3][facet],

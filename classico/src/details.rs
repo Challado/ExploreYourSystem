@@ -451,11 +451,10 @@ fn process(sheet: &mut Sheet, pid: u32, sys: &Sys) {
         snapshot_threads(pid, |id, base, delta| sheet.add(format!("{id:08X}"), fill("prioridade {0} (base {1})", &[&(base + delta).to_string(), &base.to_string()])));
     }
     sheet.title(tr("Janelas"));
-    for window in windows_open().into_iter().filter(|window| pid_of(*window) == pid) {
-        let name = title(window);
-        if !name.is_empty() {
-            sheet.add(format!("{window:08X}"), format!("{name} · {}", window_state(window)));
-        }
+    for row in crate::windowlist::rows(sys).into_iter().filter(|row| row.pid == pid && pid != 0) {
+        // O nome, a situação, a classe, o tamanho, o que há de especial e quem mais está nela.
+        let known = joined([0, 2, 1, 5, 13, 14].map(|at| row.cells[at].text.clone()));
+        sheet.add(format!("{:08X}", row.window), known);
     }
     sheet.title(tr("Módulos"));
     for module in modules {

@@ -5,22 +5,27 @@
 //! identificador do aplicativo) é perguntado numa thread à parte: um Explorer travado não
 //! pode travar esta janela.
 
+mod deep;
+pub mod focus;
+pub mod locate;
+
 use std::collections::HashMap;
 use std::ffi::c_void;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use windows::Win32::Foundation::{HWND, LPARAM, RECT};
-use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
-use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONULL, MONITORINFOEXW, MonitorFromRect};
+use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
+use windows::Win32::Graphics::Gdi::{COMPLEXREGION, GetMonitorInfoW, GetWindowRgnBox, MONITOR_DEFAULTTONULL, MONITORINFOEXW, MonitorFromRect};
 use windows::Win32::Storage::EnhancedStorage::PKEY_AppUserModel_ID;
 use windows::Win32::System::Com::StructuredStorage::PropVariantToString;
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize};
 use windows::Win32::System::DataExchange::{GetClipboardOwner, GetOpenClipboardWindow};
+use windows::Win32::UI::Input::KeyboardAndMouse::GetKeyboardLayout;
 use windows::Win32::UI::Shell::PropertiesSystem::{IPropertyStore, SHGetPropertyStoreForWindow};
 use windows::Win32::UI::Shell::{IVirtualDesktopManager, VirtualDesktopManager};
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumChildWindows, EnumWindows, FindWindowExW, GA_PARENT, GW_OWNER, GetAncestor, GetDlgCtrlID, HWND_MESSAGE, WS_CAPTION, WS_VISIBLE, GWL_EXSTYLE, GWL_STYLE, GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindow, GetWindowDisplayAffinity, GetWindowLongW, GetWindowPlacement,
+    EnumChildWindows, EnumWindows, GA_ROOT, GUI_INMENUMODE, GUI_INMOVESIZE, GUI_POPUPMENUMODE, GUITHREADINFO, GetClientRect, GetGUIThreadInfo, FindWindowExW, GA_PARENT, GW_OWNER, GetAncestor, GetDlgCtrlID, HWND_MESSAGE, WS_CAPTION, WS_VISIBLE, GWL_EXSTYLE, GWL_STYLE, GetClassNameW, GetForegroundWindow, GetLayeredWindowAttributes, GetWindow, GetWindowDisplayAffinity, GetWindowLongW, GetWindowPlacement,
     GetWindowRect, GetWindowThreadProcessId, InternalGetWindowText, IsHungAppWindow, IsIconic, IsWindow, IsWindowUnicode, IsWindowVisible, IsZoomed, LWA_ALPHA, WINDOWPLACEMENT, WS_DISABLED, WS_EX_APPWINDOW,
     WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT,
 };
@@ -38,13 +43,21 @@ pub const WINDOW_FACTS: usize = 5;
 pub const SITUATION: usize = 0;
 const TOPMOST: usize = 4;
 const CAPTURE: usize = 5;
+pub const MONITOR: usize = 3;
 const NOTES: usize = 12;
-#[cfg(test)]
-const DESKTOP: usize = 13;
+pub const DESKTOP: usize = 13;
+/// Depois das que só dependem da janela (`facts`), as do programa dela (`of_program`).
+const PROGRAM: usize = 31;
+pub const COMPANY: usize = PROGRAM;
+pub const USER: usize = PROGRAM + 2;
+pub const VERDICT: usize = PROGRAM + 6;
 
 const HIDDEN: &str = "Oculta";
 /// Não é de tela: existe para receber mensagens de outras partes do programa.
 const MESSAGES: &str = "Só recebe mensagens";
+const ELSEWHERE: &str = "Em outra área de trabalho";
+const APART_TEXT: &str = "Numa área de trabalho à parte";
+const HUNG: &str = "não está respondendo";
 const OURS: &str = "ocultada por aqui";
 const CLIPBOARD_OWNER: &str = "foi dela a última cópia para a área de transferência";
 const CLIPBOARD_OPEN: &str = "está com a área de transferência aberta: ninguém mais consegue copiar ou colar";
@@ -87,6 +100,12 @@ struct Answer {
     desktop: String,
     app: String,
     children: u32,
+    /// Os programas que têm janelas dentro dela sem ser o dono.
+    guests: String,
+    /// Em quanto tempo o programa atendeu; vazio nas que não estão à vista.
+    response: String,
+    module: String,
+    hotkey: String,
 }
 
 #[derive(Default)]
@@ -157,14 +176,25 @@ fn desktop_ids(data: &[u8]) -> Vec<GUID> {
 }
 
 fn question(hwnd: HWND, desktops: Option<&IVirtualDesktopManager>, names: &[(GUID, String)]) -> Answer {
-    unsafe extern "system" fn count(_: HWND, total: LPARAM) -> BOOL {
+    /// Quantas são e de que outros programas.
+    struct Count {
+        pid: u32,
+        children: u32,
+        others: Vec<u32>,
+    }
+    unsafe extern "system" fn count(child: HWND, total: LPARAM) -> BOOL {
         // SAFETY: é o contador logo abaixo, vivo durante a enumeração.
-        unsafe { *(total.0 as *mut u32) += 1 };
+        let total = unsafe { &mut *(total.0 as *mut Count) };
+        total.children += 1;
+        let pid = pid_of(child);
+        if pid != 0 && pid != total.pid && !total.others.contains(&pid) {
+            total.others.push(pid);
+        }
         BOOL::from(true)
     }
-    let mut children = 0u32;
+    let mut total = Count { pid: pid_of(hwnd), children: 0, others: Vec::new() };
     unsafe {
-        let _ = EnumChildWindows(Some(hwnd), Some(count), LPARAM(&mut children as *mut u32 as isize));
+        let _ = EnumChildWindows(Some(hwnd), Some(count), LPARAM(&mut total as *mut Count as isize));
         // Só as escondidas pelo Windows podem estar em outra área; ele responde "zero" para as
         // que não são de área nenhuma.
         let id = desktops.filter(|_| IsWindowVisible(hwnd).as_bool()).and_then(|d| d.GetWindowDesktopId(hwnd).ok()).filter(|id| *id != GUID::zeroed());
@@ -174,7 +204,20 @@ fn question(hwnd: HWND, desktops: Option<&IVirtualDesktopManager>, names: &[(GUI
             let mut buffer = [0u16; 260];
             if PropVariantToString(&value, &mut buffer).is_ok() { text(&buffer) } else { String::new() }
         });
-        Answer { at: Some(Instant::now()), elsewhere, desktop, app, children }
+        // Só às que estão à vista: uma suspensa pelo Windows não responderia mesmo.
+        let live = IsWindowVisible(hwnd).as_bool() && cloaked(hwnd) == 0;
+        let taken = live.then(|| deep::response(hwnd));
+        Answer {
+            at: Some(Instant::now()),
+            elsewhere,
+            desktop,
+            app,
+            children: total.children,
+            guests: deep::guests(&total.others),
+            response: taken.map_or(String::new(), deep::response_text),
+            module: deep::module(hwnd, total.pid),
+            hotkey: if taken.flatten().is_some() { deep::hotkey(hwnd) } else { String::new() },
+        }
     }
 }
 
@@ -250,10 +293,15 @@ struct Scene {
     /// As que só recebem mensagens.
     messages: Vec<usize>,
     answers: HashMap<usize, Answer>,
+    uses: HashMap<usize, focus::Use>,
+    /// As que estão à vista, da que cobre todas para a que fica embaixo de todas.
+    order: Vec<usize>,
+    /// As de outra área de trabalho do Windows, e o nome dela.
+    apart: Vec<(usize, String)>,
 }
 
 impl Scene {
-    fn now(windows: &[HWND]) -> Self {
+    fn now(windows: &[HWND], apart: Vec<(usize, String)>) -> Self {
         // Esquece as ocultas que deixaram de existir.
         let ours = {
             let mut list = ours_hidden();
@@ -261,7 +309,10 @@ impl Scene {
             list.clone()
         };
         let handle = |found: windows::core::Result<HWND>| found.map_or(0, |hwnd| hwnd.0 as usize);
-        unsafe { Self { foreground: GetForegroundWindow().0 as usize, clipboard: handle(GetClipboardOwner()), clipboard_open: handle(GetOpenClipboardWindow()), ours, messages: Vec::new(), answers: ask(windows) } }
+        // O Windows as enumera de cima para baixo.
+        let shown = |hwnd: &&HWND| unsafe { IsWindowVisible(**hwnd).as_bool() && !IsIconic(**hwnd).as_bool() } && cloaked(**hwnd) == 0 && !apart.iter().any(|(handle, _)| *handle == hwnd.0 as usize);
+        let order = windows.iter().filter(shown).map(|hwnd| hwnd.0 as usize).collect();
+        unsafe { Self { uses: focus::uses(), order, apart, foreground: GetForegroundWindow().0 as usize, clipboard: handle(GetClipboardOwner()), clipboard_open: handle(GetOpenClipboardWindow()), ours, messages: Vec::new(), answers: ask(windows) } }
     }
 }
 
@@ -276,13 +327,16 @@ struct Shape {
     /// Cobre o monitor inteiro, barra de tarefas e tudo.
     full: bool,
     messages: bool,
+    /// Numa área de trabalho que não é a que se vê.
+    apart: bool,
 }
 
 fn situation(shape: Shape) -> &'static str {
     match shape {
         Shape { messages: true, .. } => MESSAGES,
         Shape { visible: false, .. } => HIDDEN,
-        Shape { elsewhere: true, .. } => "Em outra área de trabalho",
+        Shape { apart: true, .. } => APART_TEXT,
+        Shape { elsewhere: true, .. } => ELSEWHERE,
         Shape { cloaked: 2, .. } => "Suspensa pelo Windows",
         Shape { cloaked: 1.., .. } => "Escondida pelo programa",
         Shape { minimized: true, .. } => "Minimizada",
@@ -347,22 +401,68 @@ fn capture(affinity: u32) -> &'static str {
     }
 }
 
-/// As colunas em comum, a partir de `TASK_FACTS` ou de `WINDOW_FACTS`.
-fn facts(hwnd: HWND, scene: &Scene) -> Vec<String> {
-    let handle = hwnd.0 as usize;
-    let answer = scene.answers.get(&handle).cloned().unwrap_or_default();
+/// O lugar e o tamanho; da minimizada, que vai para fora da tela, os de quando ela voltar.
+fn place(hwnd: HWND) -> RECT {
+    let mut area = RECT::default();
     unsafe {
-        let (style, ex) = (GetWindowLongW(hwnd, GWL_STYLE) as u32, GetWindowLongW(hwnd, GWL_EXSTYLE) as u32);
-        let mut shape = Shape { visible: IsWindowVisible(hwnd).as_bool(), minimized: IsIconic(hwnd).as_bool(), maximized: IsZoomed(hwnd).as_bool(), cloaked: cloaked(hwnd), elsewhere: answer.elsewhere, full: false, messages: scene.messages.contains(&handle) };
-        let mut area = RECT::default();
         let _ = GetWindowRect(hwnd, &mut area);
-        if shape.minimized {
-            // Minimizada ela vai para fora da tela: vale o lugar para onde volta.
+        if IsIconic(hwnd).as_bool() {
             let mut placement = WINDOWPLACEMENT { length: size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
             if GetWindowPlacement(hwnd, &mut placement).is_ok() {
                 area = placement.rcNormalPosition;
             }
         }
+    }
+    area
+}
+
+/// Mostra onde a janela está, com uma moldura em volta. `false` = não há onde: ela não está à vista.
+pub fn point_out(hwnd: HWND) -> bool {
+    let area = seen(hwnd).unwrap_or_else(|| place(hwnd));
+    let shown = unsafe { IsWindowVisible(hwnd).as_bool() && !IsIconic(hwnd).as_bool() } && cloaked(hwnd) == 0 && !locate::lost(&area);
+    if shown {
+        locate::point_out(area);
+    }
+    shown
+}
+
+/// A parte que se vê, sem a sombra e a borda invisível que o Windows põe em volta.
+fn seen(hwnd: HWND) -> Option<RECT> {
+    let mut area = RECT::default();
+    unsafe { DwmGetWindowAttribute(hwnd, DWMWA_EXTENDED_FRAME_BOUNDS, &mut area as *mut RECT as *mut c_void, size_of::<RECT>() as u32) }.ok()?;
+    (area.right > area.left).then_some(area)
+}
+
+fn size_text(width: i32, height: i32) -> String {
+    if width > 0 || height > 0 { format!("{width} × {height}") } else { String::new() }
+}
+
+/// O idioma do teclado de uma thread, com o nome que o Windows lhe dá.
+fn keyboard(thread: u32) -> String {
+    static NAMES: Mutex<Vec<(u16, String)>> = Mutex::new(Vec::new());
+    let language = unsafe { GetKeyboardLayout(thread) }.0 as usize as u16;
+    if language == 0 {
+        return String::new();
+    }
+    let mut names = NAMES.lock().unwrap_or_else(|poison| poison.into_inner());
+    if let Some((_, name)) = names.iter().find(|(known, _)| *known == language) {
+        return name.clone();
+    }
+    let name = crate::information::language_name(language);
+    names.push((language, name.clone()));
+    name
+}
+
+/// As colunas em comum, a partir de `TASK_FACTS` ou de `WINDOW_FACTS`.
+fn facts(hwnd: HWND, scene: &Scene) -> Vec<String> {
+    let handle = hwnd.0 as usize;
+    let answer = scene.answers.get(&handle).cloned().unwrap_or_default();
+    let apart = scene.apart.iter().find(|(other, _)| *other == handle).map(|(_, name)| name.clone());
+    let used = scene.uses.get(&handle).copied().unwrap_or_default();
+    unsafe {
+        let (style, ex) = (GetWindowLongW(hwnd, GWL_STYLE) as u32, GetWindowLongW(hwnd, GWL_EXSTYLE) as u32);
+        let mut shape = Shape { visible: IsWindowVisible(hwnd).as_bool(), minimized: IsIconic(hwnd).as_bool(), maximized: IsZoomed(hwnd).as_bool(), cloaked: cloaked(hwnd), elsewhere: answer.elsewhere, full: false, messages: scene.messages.contains(&handle), apart: apart.is_some() };
+        let area = place(hwnd);
         let (width, height) = (area.right - area.left, area.bottom - area.top);
         let monitor = MonitorFromRect(&area, MONITOR_DEFAULTTONULL);
         let mut info = MONITORINFOEXW::default();
@@ -382,18 +482,30 @@ fn facts(hwnd: HWND, scene: &Scene) -> Vec<String> {
         let owner = GetWindow(hwnd, GW_OWNER).ok().filter(|owner| !owner.is_invalid());
         let thread = GetWindowThreadProcessId(hwnd, None);
 
+        // O que a thread dela está fazendo: o controle com o teclado, um menu aberto.
+        let mut gui = GUITHREADINFO { cbSize: size_of::<GUITHREADINFO>() as u32, ..Default::default() };
+        let known = GetGUIThreadInfo(thread, &mut gui).is_ok();
+        let within = |other: HWND| known && !other.is_invalid() && GetAncestor(other, GA_ROOT) == hwnd;
+        let focused = if within(gui.hwndFocus) { class_of(gui.hwndFocus) } else { String::new() };
+        let menu = gui.flags.0 & (GUI_INMENUMODE.0 | GUI_POPUPMENUMODE.0) != 0 && (within(gui.hwndMenuOwner) || within(gui.hwndActive));
+        let (mut client, mut contour) = (RECT::default(), RECT::default());
+        let _ = GetClientRect(hwnd, &mut client);
+
         let mut notes = Vec::new();
         for (is, note) in [
             (scene.ours.contains(&handle), OURS),
             (handle == scene.foreground, "é a janela em uso"),
             (handle == scene.clipboard, CLIPBOARD_OWNER),
             (handle == scene.clipboard_open, CLIPBOARD_OPEN),
-            (IsHungAppWindow(hwnd).as_bool(), "não está respondendo"),
-            (shape.visible && !shape.minimized && shape.cloaked == 0 && screen.is_empty() && width > 0 && height > 0, "fora de todos os monitores"),
+            (IsHungAppWindow(hwnd).as_bool(), HUNG),
+            (menu, "está com um menu aberto"),
+            (gui.flags.0 & GUI_INMOVESIZE.0 != 0 && within(gui.hwndMoveSize), "está sendo movida ou mudando de tamanho"),
+            (shape.visible && !shape.minimized && shape.cloaked == 0 && !shape.apart && screen.is_empty() && width > 0 && height > 0, "fora de todos os monitores"),
             (style & WS_DISABLED.0 != 0, "não aceita cliques nem teclas agora"),
             (ex & WS_EX_TRANSPARENT.0 != 0 && ex & WS_EX_LAYERED.0 != 0, "deixa os cliques passarem"),
             (ex & WS_EX_NOACTIVATE.0 != 0, "nunca recebe o teclado ao ser clicada"),
             (ex & WS_EX_TOOLWINDOW.0 != 0, "janela de ferramentas, fora da barra de tarefas"),
+            (GetWindowRgnBox(hwnd, &mut contour) == COMPLEXREGION, "tem contorno próprio, que não é um retângulo"),
             (!IsWindowUnicode(hwnd).as_bool(), "de um programa antigo, sem Unicode"),
         ] {
             if is {
@@ -402,7 +514,7 @@ fn facts(hwnd: HWND, scene: &Scene) -> Vec<String> {
         }
         vec![
             situation(shape).to_string(),
-            if width > 0 || height > 0 { format!("{width} × {height}") } else { String::new() },
+            size_text(width, height),
             if shape.minimized { String::new() } else { format!("{}, {}", area.left, area.top) },
             screen,
             if ex & WS_EX_TOPMOST.0 != 0 { "Sim".to_string() } else { String::new() },
@@ -417,14 +529,52 @@ fn facts(hwnd: HWND, scene: &Scene) -> Vec<String> {
             answer.desktop,
             crate::compat::window_dpi(hwnd).map_or(String::new(), |dpi| format!("{}%", (dpi * 100 + 48) / 96)),
             style_text(style, ex),
+            answer.guests,
+            scene.order.iter().position(|other| *other == handle).map_or(String::new(), |place| (place + 1).to_string()),
+            if shape.minimized { String::new() } else { size_text(client.right, client.bottom) },
+            seen(hwnd).filter(|_| shape.visible && !shape.minimized).map_or(String::new(), |area| size_text(area.right - area.left, area.bottom - area.top)),
+            answer.response,
+            match used {
+                focus::Use { now: true, .. } => "agora".to_string(),
+                focus::Use { last: 0, .. } => String::new(),
+                focus::Use { last, .. } => crate::process::local_time(last),
+            },
+            if used.times == 0 { String::new() } else { crate::network::span(used.spent.as_secs()) },
+            if used.times == 0 { String::new() } else { used.times.to_string() },
+            focused,
+            keyboard(thread),
+            crate::procinfo::dpi_text(crate::compat::window_dpi_awareness(hwnd)).to_string(),
+            deep::layer_text(crate::compat::window_band(hwnd)),
+            answer.module,
+            apart.unwrap_or_default(),
+            answer.hotkey,
         ]
     }
+}
+
+/// O programa dela, nas colunas do fim; a assinatura e o signatário, quem os põe é a janela.
+fn of_program(m: &Metrics, pid: u32) -> [String; 8] {
+    let program = crate::whose::of(m, pid);
+    [program.company, program.description, program.user, program.integrity.to_string(), program.command, path_of(m, pid), String::new(), String::new()]
 }
 
 fn pid_of(hwnd: HWND) -> u32 {
     let mut pid = 0u32;
     unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
     pid
+}
+
+/// Os assuntos em que as janelas se dividem, na ordem.
+pub const SUBJECTS: [&str; 4] = ["À mostra", "Em outra área de trabalho", "Ocultas", "Só recebem mensagens"];
+
+/// O assunto de uma situação.
+pub fn subject(situation: &str) -> usize {
+    match situation {
+        MESSAGES => 3,
+        HIDDEN => 2,
+        ELSEWHERE | APART_TEXT => 1,
+        _ => 0,
+    }
 }
 
 // --- As páginas ---------------------------------------------------------------------------------------
@@ -434,7 +584,7 @@ fn pid_of(hwnd: HWND) -> u32 {
 pub fn tasks(m: &Metrics) -> Data {
     let mut rows = Vec::new();
     let all = top_windows();
-    let scene = Scene::now(&all);
+    let scene = Scene::now(&all, Vec::new());
     for hwnd in all {
         let shown = unsafe {
             let ex = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;
@@ -460,10 +610,18 @@ pub fn tasks(m: &Metrics) -> Data {
             handle_text(hwnd.0 as usize),
         ];
         cells.extend(facts(hwnd, &scene));
+        cells.extend(of_program(m, pid));
         rows.push(Row { key: format!("{}", hwnd.0 as usize), cells, icon: path_of(m, pid), group: 0 });
     }
+    crate::whose::forget(m);
     rows.sort_by_cached_key(|row| row.cells[0].to_lowercase());
     Data { groups: Vec::new(), rows, ..Default::default() }
+}
+
+/// As janelas das outras áreas de trabalho do Windows, com o nome da de cada uma.
+fn apart_windows() -> Vec<(usize, String)> {
+    let known = deep::apart();
+    known.iter().flat_map(|(name, list)| list.iter().map(|handle| (*handle, name.clone()))).filter(|(handle, _)| unsafe { IsWindow(Some(HWND(*handle as *mut c_void))) }.as_bool()).collect()
 }
 
 /// Todas as janelas de primeiro nível; as ocultas ficam atrás do filtro "Com as ocultas".
@@ -477,15 +635,20 @@ pub fn windows(m: &Metrics) -> Data {
             all.push(hwnd);
         }
     }
-    let mut scene = Scene::now(&all);
+    // As de uma área de trabalho que não é a que se vê: só o Windows, ou quem quer se esconder.
+    let apart = apart_windows();
+    all.extend(apart.iter().map(|(handle, _)| HWND(*handle as *mut c_void)).filter(|hwnd| !messages.contains(hwnd)));
+    let mut scene = Scene::now(&all, apart);
     all.extend(&messages);
     scene.messages = messages.iter().map(|hwnd| hwnd.0 as usize).collect();
     for hwnd in all {
         let pid = pid_of(hwnd);
         let mut cells = vec![name_of(m, pid), pid.to_string(), window_title(hwnd), class_of(hwnd), handle_text(hwnd.0 as usize)];
         cells.extend(facts(hwnd, &scene));
+        cells.extend(of_program(m, pid));
         rows.push(Row { key: format!("{}", hwnd.0 as usize), cells, icon: path_of(m, pid), group: 0 });
     }
+    crate::whose::forget(m);
     rows.sort_by_cached_key(|row| (row.cells[0].to_lowercase(), row.cells[2].to_lowercase()));
     Data { groups: Vec::new(), rows, ..Default::default() }
 }
@@ -515,20 +678,37 @@ pub const OF_PROCESS: SheetShape = SheetShape {
         ("Identificador do aplicativo", 220, false),
         ("Estilo", 180, false),
         ("O que o estilo diz", 360, false),
+        ("Programas dentro dela", 200, false),
+        ("Ordem na tela", 80, true),
+        ("Tempo de resposta", 110, true),
+        ("Em uso pela última vez", 130, false),
+        ("Tempo em uso", 90, true),
+        ("Vezes em uso", 80, true),
+        ("Controle com o teclado", 150, false),
+        ("Idioma do teclado", 150, false),
+        ("Tamanho à vista", 100, false),
+        ("Área interna", 100, false),
+        ("Escala da tela", 130, false),
+        ("Camada", 160, false),
+        ("Módulo da janela", 260, false),
+        ("Área de trabalho à parte", 140, false),
+        ("Tecla de atalho", 120, false),
     ],
     every: 3,
     folders: false,
 };
 /// O dado de `facts` em cada coluna; `None` = o título, a classe e o número, que não vêm dali.
-const ORDER_OF_PROCESS: [Option<usize>; 19] = [None, Some(0), Some(1), Some(2), Some(12), None, None, Some(13), Some(3), Some(4), Some(5), Some(6), Some(14), Some(7), Some(8), Some(9), Some(10), Some(11), Some(15)];
+const ORDER_OF_PROCESS: [Option<usize>; 34] = [None, Some(0), Some(1), Some(2), Some(12), None, None, Some(13), Some(3), Some(4), Some(5), Some(6), Some(14), Some(7), Some(8), Some(9), Some(10), Some(11), Some(15), Some(16), Some(17), Some(20), Some(21), Some(22), Some(23), Some(24), Some(25), Some(19), Some(18), Some(26), Some(27), Some(28), Some(29), Some(30)];
 
 pub fn of_process(pid: u32) -> Page {
     let top = top_windows();
     let messages = message_windows();
-    let mut scene = Scene::now(&top);
+    let apart = apart_windows();
+    let top: Vec<HWND> = top.into_iter().chain(apart.iter().map(|(handle, _)| HWND(*handle as *mut c_void))).collect();
+    let mut scene = Scene::now(&top, apart);
     scene.messages = messages.iter().map(|hwnd| hwnd.0 as usize).collect();
     // O que é de um nome nosso ou do Windows, como na página das janelas.
-    const RAW: [usize; 6] = [3, 7, 8, 10, 11, 13];
+    const RAW: [usize; 12] = [3, 7, 8, 10, 11, 13, 16, 24, 25, 28, 29, 30];
     let mut rows: Vec<_> = top
         .into_iter()
         .chain(messages)
@@ -541,18 +721,13 @@ pub fn of_process(pid: u32) -> Page {
                 Some(at) if RAW.contains(at) => raw(facts[*at].clone()),
                 Some(at) => ours(facts[*at].clone()),
             });
-            let group = match facts[SITUATION].as_str() {
-                MESSAGES => "Só recebem mensagens",
-                HIDDEN => "Ocultas",
-                _ => "À mostra",
-            };
-            row(group, cells)
+            row(SUBJECTS[subject(&facts[SITUATION])], cells)
         })
         .collect();
     if rows.is_empty() {
         return Page::notice("Ele não tem janelas.");
     }
-    rows.sort_by_key(|row| ["À mostra", "Ocultas"].iter().position(|group| *group == row.group).unwrap_or(2));
+    rows.sort_by_key(|row| SUBJECTS.iter().position(|group| *group == row.group));
     Page { rows, pending: false }
 }
 
@@ -641,6 +816,11 @@ pub fn topmost(row: &Row) -> bool {
     !fact(row, WINDOW_FACTS, TOPMOST).is_empty()
 }
 
+/// As janelas de um programa que não responde, em qualquer das duas páginas.
+pub fn hung(row: &Row) -> bool {
+    [TASK_FACTS, WINDOW_FACTS].iter().any(|first| fact(row, *first, NOTES).contains(HUNG))
+}
+
 pub fn protected(row: &Row) -> bool {
     !fact(row, WINDOW_FACTS, CAPTURE).is_empty()
 }
@@ -696,7 +876,7 @@ mod tests {
         for (section, first, data) in [(7, WINDOW_FACTS, windows(&m)), (2, TASK_FACTS, tasks(&m))] {
             let titles: Vec<&str> = crate::sections::SECTIONS[section].columns.iter().map(|c| c.title).collect();
             assert_eq!((titles[first + SITUATION], titles[first + TOPMOST], titles[first + CAPTURE], titles[first + NOTES]), ("Situação", "Sempre no topo", "Nas capturas de tela", "Detalhes"));
-            assert_eq!(titles[first + DESKTOP], "Área de trabalho virtual");
+            assert_eq!([MONITOR, DESKTOP, COMPANY, USER, VERDICT].map(|which| titles[first + which]), ["Monitor", "Área de trabalho virtual", "Nome da empresa", "Usuário", "Assinatura"]);
             for row in &data.rows {
                 assert_eq!(row.cells.len(), titles.len());
                 println!("  de dentro: {}", inside(row.key.parse().unwrap()).rows.len());

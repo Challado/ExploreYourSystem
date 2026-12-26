@@ -3,6 +3,28 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.15.0
+
+**Novo**
+- Janelas e Tarefas ganharam 23 colunas, e Janelas se divide por assunto: à mostra, em outra área de trabalho, ocultas e as que só
+  recebem mensagens. As colunas:
+  - de quem ela é de verdade: os programas com janelas dentro dela (um aplicativo da Loja aparece dentro da moldura do Windows), o
+    módulo que a desenha, a empresa, a descrição, o usuário, o nível de integridade, a linha de comando, o caminho e a assinatura
+  - se ela responde: em quanto tempo o programa atende
+  - quando e quanto foi usada: em uso pela última vez, tempo em uso e vezes em uso, desde que o monitor abriu
+  - onde está: a ordem na tela, a camada, a área interna, o tamanho à vista, a escala da tela e a área de trabalho à parte, das que
+    alguns programas criam e não se veem
+  - o controle que recebe o que se digita, o idioma do teclado e a tecla de atalho
+- Histórico: as janelas que abrem, fecham e passam para a frente, com quem perdeu a vez e quanto tempo cada uma ficou aberta. É como se
+  descobre quem rouba o teclado no meio da digitação ou pisca na tela e some. Vem desligado; liga-se em Opções, aba "Histórico"
+- Botão direito numa janela: mostrar onde ela está, com uma moldura em volta por um instante, trazer para dentro da tela a que ficou
+  fora dos monitores e passar para o outro monitor
+- Filtros novos em Janelas e Tarefas: não respondendo, monitor, área de trabalho virtual, empresa, usuário e assinatura
+- Observações novas de cada janela: com um menu aberto, sendo movida, com contorno próprio
+- Detalhes de um processo: a aba "Janelas" tem as mesmas colunas
+- Windows clássicos: Tarefas ganhou 32 colunas e Janelas 19, com os mesmos assuntos, o mesmo Histórico e as mesmas ações, além de sempre
+  no topo e, no 2000 e no XP, a opacidade
+
 ## 0.14.0
 
 **Novo**

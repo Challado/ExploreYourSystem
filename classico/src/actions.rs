@@ -56,6 +56,14 @@ const OUTSIDE: usize = 63;
 /// De quem são os endereços das conexões, e o nome de cada um.
 const OWNERS: usize = 67;
 const REPLIES: usize = 68;
+/// De uma janela: mostrar onde está, trazer para a tela, passar para o outro monitor, deixar
+/// sempre no topo e, no 2000 e no XP, a opacidade.
+const POINT_OUT: usize = 69;
+const BRING: usize = 70;
+const NEXT_MONITOR: usize = 71;
+const TOPMOST: usize = 72;
+const OPACITY: usize = 73;
+const OPACITIES: [u32; 4] = [100, 75, 50, 25];
 /// Põe um sensor externo num dos dois lugares do ícone da fonte dele.
 const ON_ICON: usize = 64;
 /// Um ícone de sensores novo, com o da linha.
@@ -89,6 +97,19 @@ pub fn menu(main: H, at: Point) {
             TASKS | pages::WINDOWS => {
                 menu.item(SWITCH, "Alternar para").item(SHOW, "Mostrar janela").item(HIDE, "Ocultar janela").line();
                 menu.item(MINIMIZE, "Minimizar").item(MAXIMIZE, "Maximizar").item(RESTORE, "Restaurar").item(CLOSE, "Fechar janela").line();
+                menu.item(POINT_OUT, "Mostrar onde ela está").item(BRING, "Trazer para dentro da tela");
+                if crate::windowlist::locate::many_monitors() {
+                    menu.item(NEXT_MONITOR, "Passar para o outro monitor");
+                }
+                menu.check(TOPMOST, "Sempre no topo", unsafe { GetWindowLongA(row.window, -20) } & 8 != 0);
+                if windows().nt && windows().major >= 5 {
+                    let levels = Menu::popup();
+                    for (at, percent) in OPACITIES.iter().enumerate() {
+                        levels.item(OPACITY + at, &format!("{percent} %"));
+                    }
+                    menu.sub("Opacidade", levels);
+                }
+                menu.line();
             }
             CONNECTIONS if row.target != Target::Nothing => {
                 menu.item(CLOSE_CONNECTION, "Encerrar conexão").line();
@@ -333,6 +354,32 @@ pub fn act(main: H, action: usize) {
             window::select(PROCESSES);
             return window::choose(&pages::process_key(row.pid));
         }
+        POINT_OUT if row.window != 0 => {
+            if !crate::windowlist::locate::point_out(row.window) {
+                tell(main, &tr("Ela não está à vista: minimizada, oculta, em outra área de trabalho ou fora de todos os monitores."));
+            }
+            return;
+        }
+        BRING if row.window != 0 => {
+            crate::windowlist::locate::bring(row.window);
+            true
+        }
+        NEXT_MONITOR if row.window != 0 => {
+            crate::windowlist::locate::next_monitor(row.window);
+            true
+        }
+        TOPMOST if row.window != 0 => unsafe {
+            let on = GetWindowLongA(row.window, -20) & 8 != 0;
+            SetWindowPos(row.window, if on { -2 } else { -1 }, 0, 0, 0, 0, 0x13) != 0
+        },
+        _ if (OPACITY..OPACITY + OPACITIES.len()).contains(&action) && row.window != 0 => unsafe {
+            let (style, percent) = (GetWindowLongA(row.window, -20), OPACITIES[action - OPACITY]);
+            // `WS_EX_LAYERED`, sem mexer em quem já se desenha assim.
+            if style & 0x8_0000 == 0 {
+                SetWindowLongA(row.window, -20, style | 0x8_0000);
+            }
+            SetLayeredWindowAttributes(row.window, 0, (percent * 255 / 100) as u8, 2) != 0
+        },
         SWITCH | SHOW | HIDE | MINIMIZE | MAXIMIZE | RESTORE | CLOSE if row.window != 0 => unsafe {
             match action {
                 SWITCH => {

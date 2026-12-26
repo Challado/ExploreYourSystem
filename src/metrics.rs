@@ -151,6 +151,11 @@ impl Metrics {
         self.push_event(self.now, kind, text, detail, pid, path);
     }
 
+    /// O mesmo, com a hora em que aconteceu.
+    pub fn note_at(&mut self, at: i64, kind: &'static str, text: String, detail: String, pid: u32, path: String) {
+        self.push_event(at, kind, text, detail, pid, path);
+    }
+
     /// Um aparelho que chegou ou saiu: um aviso do Windows, como os do sistema.
     pub fn note_device(&mut self, kind: &'static str, text: String, detail: String) {
         if history_kinds().1 {

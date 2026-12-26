@@ -5,6 +5,7 @@
 mod faults;
 mod media;
 pub use media::device_name;
+pub use setup::language_name;
 mod printers;
 mod programs;
 mod setup;

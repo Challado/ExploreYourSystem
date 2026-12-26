@@ -1,6 +1,6 @@
 [package]
 name = "exploreyoursystem"
-version = "0.14.0"
+version = "0.15.0"
 edition = "2024"
 description = "Monitor de sistema leve para a bandeja do Windows, em Rust + Win32"
 license = "MIT"
@@ -96,6 +96,7 @@ features = [
     "Win32_System_Variant",
     "Win32_System_WindowsProgramming",
     "Win32_System_Wmi",
+    "Win32_UI_Accessibility",
     "Win32_UI_ColorSystem",
     "Win32_UI_Controls",
     "Win32_UI_Controls_Dialogs",

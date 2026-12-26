@@ -403,6 +403,30 @@ pub unsafe fn GetDpiForWindow(hwnd: HWND) -> u32 {
     }
 }
 
+/// Como a janela se ajusta à escala da tela: 0 não se ajusta, 1 à do sistema, 2 e 3 à de cada
+/// monitor. `None` no Windows que não diz (antes do 10, 1607).
+pub fn window_dpi_awareness(hwnd: HWND) -> Option<u32> {
+    let context = optional!("user32.dll", c"GetWindowDpiAwarenessContext", unsafe extern "system" fn(HWND) -> isize)?;
+    let kind = optional!("user32.dll", c"GetAwarenessFromDpiAwarenessContext", unsafe extern "system" fn(isize) -> i32)?;
+    let same = optional!("user32.dll", c"AreDpiAwarenessContextsEqual", unsafe extern "system" fn(isize, isize) -> BOOL)?;
+    /// `DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2`.
+    const SECOND: isize = -4;
+    unsafe {
+        let context = context(hwnd);
+        if context == 0 {
+            return None;
+        }
+        if same(context, SECOND).as_bool() { Some(3) } else { u32::try_from(kind(context)).ok() }
+    }
+}
+
+/// A camada em que o Windows põe a janela; `None` antes do 8, que só tinha uma.
+pub fn window_band(hwnd: HWND) -> Option<u32> {
+    let ask = optional!("user32.dll", c"GetWindowBand", unsafe extern "system" fn(HWND, *mut u32) -> BOOL)?;
+    let mut band = 0;
+    unsafe { ask(hwnd, &mut band) }.as_bool().then_some(band)
+}
+
 /// A escala em que uma janela de qualquer programa se desenha; `None` no Windows que não diz.
 pub fn window_dpi(hwnd: HWND) -> Option<u32> {
     let ask = optional!("user32.dll", c"GetDpiForWindow", unsafe extern "system" fn(HWND) -> u32)?;

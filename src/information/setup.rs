@@ -97,6 +97,19 @@ fn locale_name(language: u16) -> String {
     String::from_utf16_lossy(name.get(..(length as usize).saturating_sub(1)).unwrap_or_default())
 }
 
+/// O nome de um idioma, no idioma do Windows; o código dele (pt-BR) se o Windows não o sabe.
+pub fn language_name(language: u16) -> String {
+    let code = locale_name(language);
+    let name = shown_name(&code);
+    if name.is_empty() { code } else { name }
+}
+
+fn shown_name(code: &str) -> String {
+    let (mut shown, wide) = ([0u16; 128], wide(code));
+    let length = unsafe { GetLocaleInfoEx(PCWSTR(wide.as_ptr()), LOCALE_SLOCALIZEDDISPLAYNAME, Some(&mut shown)) };
+    String::from_utf16_lossy(shown.get(..(length as usize).saturating_sub(1)).unwrap_or_default())
+}
+
 unsafe extern "system" fn language(name: PCWSTR, out: isize) -> BOOL {
     // SAFETY: `out` é o vetor de `languages`; o nome, o Windows garante.
     unsafe { (*(out as *mut Vec<String>)).push(name.to_string().unwrap_or_default()) };
@@ -114,10 +127,7 @@ fn languages() -> Vec<Line> {
     // Com o programa elevado por outra conta, o "em uso" seria o dela.
     let own = if crate::elevate::owner().is_some() { String::new() } else { own };
     let lines = found.into_iter().map(|name| {
-        let mut shown = [0u16; 128];
-        let wide = wide(&name);
-        let length = unsafe { GetLocaleInfoEx(PCWSTR(wide.as_ptr()), LOCALE_SLOCALIZEDDISPLAYNAME, Some(&mut shown)) };
-        let label = String::from_utf16_lossy(shown.get(..(length as usize).saturating_sub(1)).unwrap_or_default());
+        let label = shown_name(&name);
         let marks = [(name.eq_ignore_ascii_case(&own), "em uso"), (name.eq_ignore_ascii_case(&first), "o que veio com o Windows")];
         let detail = joined(marks.into_iter().filter(|(on, _)| *on).map(|(_, text)| text.to_string()));
         line(if label.is_empty() { name.clone() } else { label }, name, detail)

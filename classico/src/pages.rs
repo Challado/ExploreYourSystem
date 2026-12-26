@@ -12,6 +12,7 @@ use crate::sensors::Sensors;
 use crate::sys::{self, Sys, snapshot, u16_at, u32_at, windows};
 use crate::text::*;
 use crate::win::*;
+pub use crate::windowlist::{area_of, class_of, pid_of, title, windows_open};
 
 pub struct Column {
     pub name: &'static str,
@@ -82,7 +83,51 @@ pub const SUBJECTS: [(&str, &[usize]); 6] = [
 ];
 
 pub static PAGES: [Page; 20] = [
-    Page { key: "tasks", name: "Tarefas", branch: 0, every: 1, sort: 0, columns: &[col("Tarefa", 330), col("Estado", 110), col("Nome da imagem", 120), num("PID", 80)] },
+    Page {
+        key: "tasks",
+        name: "Tarefas",
+        branch: 0,
+        every: 1,
+        sort: 0,
+        columns: &[
+            col("Tarefa", 330),
+            col("Estado", 110),
+            col("Nome da imagem", 120),
+            num("PID", 80),
+            more(col("Nome de classe", 150)),
+            more(col("Situação", 120)),
+            more(col("Tamanho e posição", 150)),
+            more(num("Vinculação", 80)),
+            more(num("Janelas filhas", 60)),
+            more(num("Thread", 80)),
+            more(col("Janela dona", 160)),
+            more(num("Monitor", 60)),
+            more(col("Texto", 70)),
+            more(col("Estilo", 220)),
+            more(col("Detalhes", 220)),
+            more(col("Programas dentro dela", 160)),
+            more(num("Ordem na tela", 60)),
+            more(col("Área interna", 90)),
+            more(num("Tempo de resposta", 90)),
+            col("Em uso pela última vez", 120),
+            col("Tempo em uso", 80),
+            more(num("Vezes em uso", 60)),
+            more(col("Controle com o teclado", 120)),
+            more(col("Idioma do teclado", 120)),
+            more(col("Módulo da janela", 220)),
+            more(col("Área de trabalho à parte", 110)),
+            more(col("Tecla de atalho", 100)),
+            more(col("Nome da empresa", 130)),
+            more(col("Descrição", 180)),
+            more(col("Usuário", 90)),
+            more(col("Caminho", 260)),
+            more(col("Linha de comando", 260)),
+            more(col("Assinatura", 100)),
+            more(col("Signatário", 160)),
+            num("CPU", 50),
+            num("Memória (K)", 80),
+        ],
+    },
     Page {
         key: "processes",
         name: "Processos",
@@ -366,7 +411,7 @@ pub static PAGES: [Page; 20] = [
         key: "windows",
         name: "Janelas",
         branch: 0,
-        every: 0,
+        every: 2,
         sort: 0,
         columns: &[
             col("Nome da janela", 260),
@@ -383,6 +428,25 @@ pub static PAGES: [Page; 20] = [
             more(col("Texto", 70)),
             more(col("Estilo", 220)),
             more(col("Detalhes", 220)),
+            more(col("Programas dentro dela", 160)),
+            more(num("Ordem na tela", 60)),
+            more(col("Área interna", 90)),
+            more(num("Tempo de resposta", 90)),
+            col("Em uso pela última vez", 120),
+            col("Tempo em uso", 80),
+            more(num("Vezes em uso", 60)),
+            more(col("Controle com o teclado", 120)),
+            more(col("Idioma do teclado", 120)),
+            more(col("Módulo da janela", 220)),
+            more(col("Área de trabalho à parte", 110)),
+            more(col("Tecla de atalho", 100)),
+            more(col("Nome da empresa", 130)),
+            more(col("Descrição", 180)),
+            more(col("Usuário", 90)),
+            more(col("Caminho", 260)),
+            more(col("Linha de comando", 260)),
+            more(col("Assinatura", 100)),
+            more(col("Signatário", 160)),
         ],
     },
     Page {
@@ -557,7 +621,10 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
             divide(rows, &[], |row| if row.key.starts_with("reserved") { String::new() } else { cell(0)(row) });
         }
         FILES => divide(rows, &[], cell(0)),
-        WINDOWS => divide(rows, &[], cell(3)),
+        WINDOWS => {
+            divide(rows, &crate::windowlist::SUBJECTS, |row| tr(crate::windowlist::subject(row)));
+            divide(rows, &[], cell(3));
+        }
         UNINSTALL => {
             divide(rows, &["Programas", "Atualizações"], |row| tr(if row.cells.get(8).is_none_or(|cell| cell.text.is_empty()) { "Programas" } else { "Atualizações" }));
             divide(rows, &[], cell(1));
@@ -608,7 +675,7 @@ pub fn gather(page: usize, part: usize, pids: &[u32]) -> Vec<Row> {
 
 pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Row> {
     let mut rows = match page {
-        TASKS => tasks(sys),
+        TASKS => crate::windowlist::tasks(sys),
         PROCESSES => processes(sys),
         USAGE => crate::usage::rows(),
         NETWORK => crate::network::rows(sys, bits),
@@ -621,231 +688,13 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
             objects: sys.objects(),
             cpu: sys.cpu, cores: &sys.cores, used: sys.ram_used_k, total: sys.ram_total_k, logical: sys.processors, board: &sensors.board_now() }),
         CONNECTIONS => crate::connections::rows(sys),
-        WINDOWS => all_windows(sys),
+        WINDOWS => crate::windowlist::rows(sys),
         HISTORY => history(sys, sys.noted),
         GPU => sys.gpu.rows(),
         _ => Vec::new(),
     };
     arrange(page, &mut rows);
     rows
-}
-
-// --- Janelas e tarefas ------------------------------------------------------------------
-
-unsafe extern "system" fn collect(window: H, list: isize) -> i32 {
-    unsafe { (*(list as *mut Vec<H>)).push(window) };
-    1
-}
-
-pub fn windows_open() -> Vec<H> {
-    let mut list: Vec<H> = Vec::new();
-    unsafe { EnumWindows(collect, &mut list as *mut _ as isize) };
-    list
-}
-
-pub fn title(window: H) -> String {
-    read(260, |to, n| {
-        aw!(GetWindowTextA / GetWindowTextW(window, to, n as i32));
-    })
-}
-
-pub fn pid_of(window: H) -> u32 {
-    let mut pid = 0;
-    unsafe { GetWindowThreadProcessId(window, &mut pid) };
-    pid
-}
-
-fn hung(window: H) -> bool {
-    unsafe {
-        if windows().nt { IsHungAppWindow(window) != 0 } else { IsHungThread(GetWindowThreadProcessId(window, core::ptr::null_mut())) != 0 }
-    }
-}
-
-/// O que a barra de tarefas mostraria: visível, com título, sem dono.
-fn tasks(sys: &Sys) -> Vec<Row> {
-    let mine = unsafe { GetCurrentProcessId() };
-    let is_task = |&window: &H| unsafe { IsWindowVisible(window) != 0 && GetWindow(window, 4) == 0 && GetWindowLongA(window, -20) & 0x80 == 0 && pid_of(window) != mine };
-    windows_open().into_iter().filter(is_task).map(|window| (window, title(window))).filter(|(_, title)| !title.is_empty() && title != "Program Manager").map(|(window, name)| {
-        let pid = pid_of(window);
-        window_row(sys, window, pid, |image| vec![t(name), t(tr(if hung(window) { "Não respondendo" } else { "Executando" })), t(image), id(pid)])
-    }).collect()
-}
-
-fn window_row(sys: &Sys, window: H, pid: u32, cells: impl FnOnce(String) -> Vec<Cell>) -> Row {
-    let process = sys.process(pid);
-    Row { key: format!("{window:X}"), cells: cells(sys.process_name(pid)), path: process.map_or(String::new(), |p| p.info.path.clone()), pid, window, ..Row::default() }
-}
-
-unsafe extern "system" fn count(_: H, total: isize) -> i32 {
-    unsafe { *(total as *mut u32) += 1 };
-    1
-}
-
-unsafe extern "system" fn monitor_of(monitor: H, _: H, _: *mut Rect, found: isize) -> i32 {
-    unsafe { (*(found as *mut Vec<H>)).push(monitor) };
-    1
-}
-
-/// A janela onde moram as que existem só para trocar mensagens, nunca na tela; do 2000 em
-/// diante.
-fn message_windows() -> Vec<H> {
-    let (mut list, mut last) = (Vec::new(), 0);
-    if windows().nt && windows().major >= 5 {
-        while list.len() < 4096 {
-            last = unsafe { FindWindowExA(-3, last, 0, 0) };
-            if last == 0 {
-                break;
-            }
-            list.push(last);
-        }
-    }
-    list
-}
-
-fn messages_only(window: H) -> bool {
-    // GetAncestor (o pai de verdade): nas outras, a área de trabalho.
-    static HOME: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
-    use core::sync::atomic::Ordering;
-    if !windows().nt || windows().major < 5 {
-        return false;
-    }
-    let mut home = HOME.load(Ordering::Relaxed);
-    if home == 0 {
-        // Todas têm o mesmo pai: basta uma para saber qual é.
-        let one = unsafe { FindWindowExA(-3, 0, 0, 0) };
-        home = if one == 0 { 1 } else { unsafe { GetAncestor(one, 1) }.max(1) };
-        HOME.store(home, Ordering::Relaxed);
-    }
-    home > 1 && home != unsafe { GetDesktopWindow() } && unsafe { GetAncestor(window, 1) } == home
-}
-
-/// Ocupa o monitor inteiro, sem moldura nem barra de título?
-fn full_screen(window: H) -> bool {
-    let (mut area, mut about) = (Rect::default(), [40u32, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-    unsafe {
-        if GetWindowLongA(window, -16) as u32 & 0xC0_0000 == 0xC0_0000 || GetWindowRect(window, &mut area) == 0 {
-            return false;
-        }
-        let screen = if GetMonitorInfoA(MonitorFromWindow(window, 0), about.as_mut_ptr()) != 0 {
-            Rect::new(about[1] as i32, about[2] as i32, about[3] as i32, about[4] as i32)
-        } else {
-            Rect::new(0, 0, GetSystemMetrics(0), GetSystemMetrics(1))
-        };
-        // A própria área de trabalho também ocupa tudo.
-        covers(&area, &screen) && !matches!(class_of(window).as_str(), "Progman" | "WorkerW" | "#32769")
-    }
-}
-
-fn covers(area: &Rect, screen: &Rect) -> bool {
-    screen.width() > 0 && area.left <= screen.left && area.top <= screen.top && area.right >= screen.right && area.bottom >= screen.bottom
-}
-
-pub fn class_of(window: H) -> String {
-    read(260, |to, n| {
-        aw!(GetClassNameA / GetClassNameW(window, to, n as i32));
-    })
-}
-
-/// O lugar e o tamanho; de uma minimizada, os de quando ela voltar: até lá ela mora fora da tela.
-pub fn area_of(window: H) -> Rect {
-    let mut area = Rect::default();
-    unsafe {
-        GetWindowRect(window, &mut area);
-        // `WINDOWPLACEMENT`: o lugar normal são os quatro últimos números.
-        let mut place = [44u32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-        if IsIconic(window) != 0 && GetWindowPlacement(window, place.as_mut_ptr()) != 0 {
-            area = Rect::new(place[7] as i32, place[8] as i32, place[9] as i32, place[10] as i32);
-        }
-    }
-    area
-}
-
-/// Os bits do estilo de uma janela, nas palavras de quem a vê.
-pub fn style_of(style: u32, extended: u32) -> String {
-    let caption = style & 0xC0_0000 == 0xC0_0000;
-    [
-        (caption, "barra de título"),
-        (style & 0x4_0000 != 0, "borda que se arrasta"),
-        (style & 0x80_0000 != 0 && !caption, "borda fina"),
-        (style & 0x8_0000 != 0, "menu de sistema"),
-        (style & 0x4000_0000 == 0 && style & 0x2_0000 != 0, "botão de minimizar"),
-        (style & 0x4000_0000 == 0 && style & 0x1_0000 != 0, "botão de maximizar"),
-        (style & 0x20_0000 != 0, "rolagem vertical"),
-        (style & 0x10_0000 != 0, "rolagem horizontal"),
-        (style & 0x8000_0000 != 0, "solta (popup)"),
-        (style & 0x4000_0000 != 0, "filha"),
-        (extended & 0x10 != 0, "aceita arquivos arrastados"),
-        (extended & 0x4_0000 != 0, "sempre na barra de tarefas"),
-        (extended & 0x40_0000 != 0, "da direita para a esquerda"),
-    ]
-    .into_iter()
-    .filter(|(on, _)| *on)
-    .map(|(_, text)| tr(text))
-    .collect::<Vec<_>>()
-    .join(", ")
-}
-
-/// O que se sabe de uma janela agora: visível ou não, o tamanho em que está e o que ela tem
-/// de diferente das outras.
-pub fn window_state(window: H) -> String {
-    let style = unsafe { GetWindowLongA(window, -20) };
-    let first = unsafe { if messages_only(window) { "só de mensagens" } else if IsWindowVisible(window) == 0 { "oculta" } else if IsIconic(window) != 0 { "minimizada" } else if full_screen(window) { "em tela cheia" } else if IsZoomed(window) != 0 { "maximizada" } else { "visível" } };
-    let marks = [(style & 8 != 0, "sempre à frente"), (style & 0x80 != 0, "de ferramentas"), (style & 0x8_0000 != 0, "transparente"), (style & 0x20 != 0, "deixa passar os cliques")];
-    let mut found: Vec<String> = hung(window).then_some("Não respondendo").into_iter().chain([first]).chain(marks.into_iter().filter(|(on, _)| *on).map(|(_, text)| text)).map(tr).collect();
-    let (mut color, mut opacity, mut used) = (0, 0u8, 0);
-    if unsafe { GetLayeredWindowAttributes(window, &mut color, &mut opacity, &mut used) } != 0 && used & 2 != 0 {
-        found.push(fill("opacidade de {0}%", &[&(opacity as u32 * 100 / 255).to_string()]));
-    }
-    found.join(", ")
-}
-
-fn all_windows(sys: &Sys) -> Vec<Row> {
-    let mut monitors: Vec<H> = Vec::new();
-    unsafe { EnumDisplayMonitors(0, 0, monitor_of, &mut monitors as *mut _ as isize) };
-    let (front, copied) = unsafe { (GetForegroundWindow(), GetClipboardOwner()) };
-    windows_open()
-        .into_iter()
-        .chain(message_windows())
-        .map(|window| {
-            let mut pid = 0;
-            let thread = unsafe { GetWindowThreadProcessId(window, &mut pid) };
-            let (class, area, mut children) = (class_of(window), area_of(window), 0u32);
-            let owner = unsafe {
-                EnumChildWindows(window, count, &mut children as *mut _ as isize);
-                GetWindow(window, 4)
-            };
-            let owner = if owner == 0 { String::new() } else { Some(title(owner)).filter(|name| !name.is_empty()).unwrap_or_else(|| format!("{owner:08X}")) };
-            // Com um monitor só (e no 95 e no NT 4, que não sabem de outros), não há o que dizer.
-            let on = unsafe { MonitorFromWindow(window, 0) };
-            let monitor = monitors.iter().position(|m| *m == on).filter(|_| monitors.len() > 1);
-            let unicode = if windows().nt { if unsafe { IsWindowUnicode(window) } != 0 { "Unicode" } else { "ANSI" } } else { "" };
-            let (style, extended) = unsafe { (GetWindowLongA(window, -16) as u32, GetWindowLongA(window, -20) as u32) };
-            let notes = [
-                (window == front, "é a janela em uso"),
-                (window == copied, "foi dela a última cópia para a área de transferência"),
-                (style & 0x800_0000 != 0, "não aceita cliques nem teclas agora"),
-            ];
-            let notes = notes.into_iter().filter(|(is, _)| *is).map(|(_, text)| tr(text)).collect::<Vec<_>>().join(" · ");
-            window_row(sys, window, pid, |image| {
-                vec![
-                    t(title(window)),
-                    t(class),
-                    t(window_state(window)),
-                    t(image),
-                    id(pid),
-                    valued(format!("{} × {} ({}, {})", area.width(), area.height(), area.left, area.top), area.width() as i64 * area.height() as i64),
-                    valued(format!("{window:08X}"), window),
-                    n(children),
-                    id(thread),
-                    t(owner),
-                    monitor.map_or_else(Cell::default, |at| n(at + 1)),
-                    t(unicode),
-                    t(style_of(style, extended)),
-                    t(notes),
-                ]
-            })
-        })
-        .collect()
 }
 
 // --- Processos e módulos -------------------------------------------------------------------
@@ -1411,6 +1260,7 @@ pub fn swapped(data: &[u8], words: core::ops::Range<usize>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::windowlist::{covers, style_of};
 
     #[test]
     fn o_arquivo_ainda_e_o_mesmo() {

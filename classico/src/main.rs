@@ -64,6 +64,7 @@ mod used;
 mod users;
 mod win;
 mod window;
+mod windowlist;
 
 use alloc::format;
 use alloc::string::{String, ToString};
@@ -335,6 +336,8 @@ fn tick() {
         }
         let follow = app.config.on(connections::FOLLOW, false);
         connections::follow(&mut app.sys, follow);
+        let note = app.config.on(windowlist::focus::KEY, false);
+        windowlist::focus::track(&mut app.sys, note);
         app.read_sensors();
     });
     limitbox::tick();

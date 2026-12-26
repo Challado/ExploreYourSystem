@@ -125,6 +125,10 @@ const T_OUTSIDE: usize = CMD_LATE + 3;
 const T_OUTSIDE_ICON: usize = CMD_LATE + 4;
 /// Um ícone de sensores só para o da linha.
 const T_SENSOR_NEW_ICON: usize = CMD_LATE + 6;
+/// De uma janela: trazê-la para dentro da tela, passá-la para o outro monitor, mostrar onde está.
+const T_BRING: usize = CMD_LATE + 7;
+const T_NEXT_MONITOR: usize = CMD_LATE + 8;
+const T_POINT_OUT: usize = CMD_LATE + 9;
 /// Mais duas vezes a posição do ícone acrescentado, mais o lugar.
 const T_SENSOR_MORE_ICON: usize = CMD_LATE + 60;
 /// Perguntar de quem são os endereços das conexões.
@@ -1573,6 +1577,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             add(T_MINIMIZE, "Minimizar", true);
             add(T_MAXIMIZE, "Maximizar", true);
             add(T_RESTORE, "Restaurar", true);
+            add(T_POINT_OUT, "Mostrar onde ela está", crate::actions::is_visible(window));
+            add(T_BRING, "Trazer para dentro da tela", true);
+            add(T_NEXT_MONITOR, "Passar para o outro monitor", crate::windowlist::locate::many_monitors());
             check(menu, T_TOPMOST, "Sempre no topo", crate::actions::is_topmost(window), true);
             add(T_HIDE, if crate::actions::is_visible(window) { "Ocultar janela" } else { "Mostrar janela" }, true);
             sub("Opacidade", &|s| {
@@ -2074,6 +2081,13 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             };
             crate::actions::show_window(window_of(&row), show);
         }
+        T_POINT_OUT if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
+            if !crate::windowlist::point_out(window_of(&row)) {
+                warn("Ela não está à vista: minimizada, oculta, em outra área de trabalho ou fora de todos os monitores.");
+            }
+        }
+        T_BRING if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => crate::windowlist::locate::bring(window_of(&row)),
+        T_NEXT_MONITOR if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => crate::windowlist::locate::next_monitor(window_of(&row)),
         T_TOPMOST if matches!(row.section, SECTION_TASKS | SECTION_WINDOWS) => {
             let window = window_of(&row);
             if let Err(error) = crate::actions::set_topmost(window, !crate::actions::is_topmost(window)) {

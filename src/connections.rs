@@ -384,7 +384,6 @@ fn offloaded() -> HashMap<(IpAddr, u16, IpAddr, u16), &'static str> {
 #[derive(Default)]
 struct Known {
     /// O que se diz do programa, pelo PID e a hora em que nasceu.
-    programs: HashMap<(u32, i64), Program>,
     /// Pela chave da linha e a hora em que se abriu.
     owners: HashMap<String, String>,
     /// Quem começou cada conexão TCP e o maior pacote que o outro lado aceita.
@@ -413,36 +412,9 @@ fn known() -> MutexGuard<'static, Known> {
     KNOWN.lock().unwrap_or_else(|poison| poison.into_inner())
 }
 
-/// De quem é a conexão: a empresa do executável, a conta e a linha de comando.
-#[derive(Clone, Default)]
-struct Program {
-    company: String,
-    description: String,
-    user: String,
-    command: String,
-}
-
-/// Abre o processo e lê o arquivo dele: por isso, fora da tela.
-fn programs(wanted: Vec<(u32, i64, String)>) -> Vec<((u32, i64), Program)> {
-    let mut owners = None;
-    wanted
-        .into_iter()
-        .map(|(pid, create, path)| {
-            let mut user = crate::process::identity(pid).user;
-            if user.is_empty() {
-                // O processo não deixou ler: o serviço de sessões sabe de quem ele é.
-                user = owners.get_or_insert_with(crate::process::session_users).get(&pid).cloned().unwrap_or_default();
-            }
-            let file = crate::process::file_info(&path);
-            ((pid, create), Program { company: file.company, description: file.description, user, command: crate::process::image(pid).1.unwrap_or_default() })
-        })
-        .collect()
-}
-
 /// O que falta descobrir.
 #[derive(Default)]
 struct Wanted {
-    programs: Vec<(u32, i64, String)>,
     owners: Vec<(String, Socket)>,
     /// Os endereços da Internet de que não se sabe o dono.
     strangers: Vec<IpAddr>,
@@ -453,7 +425,7 @@ struct Wanted {
 
 impl Wanted {
     fn is_empty(&self) -> bool {
-        self.programs.is_empty() && self.owners.is_empty() && self.firewall.is_empty() && self.reverse.is_empty() && self.strangers.is_empty() && !self.places
+        self.owners.is_empty() && self.firewall.is_empty() && self.reverse.is_empty() && self.strangers.is_empty() && !self.places
     }
 }
 
@@ -557,10 +529,6 @@ fn look(wanted: Wanted) {
             known.openings.insert(key.clone(), opening);
             known.owners.insert(key, owner);
         }
-    }
-    if !wanted.programs.is_empty() {
-        let found = programs(wanted.programs);
-        known().programs.extend(found);
     }
     if wanted.places {
         let names = gather(crate::network::cached_addresses().into_iter().chain(crate::etwnet::answers()));
@@ -762,12 +730,7 @@ pub fn section(m: &Metrics) -> Data {
         alive.insert(id);
         let owner = owner.filter(|owner| !owner.eq_ignore_ascii_case(&name)).unwrap_or_default();
         // De quem é o programa.
-        let born = m.procs.get(&socket.pid).map(|p| (socket.pid, p.create));
-        let program = born.and_then(|id| known.programs.get(&id)).cloned();
-        if let Some((pid, create)) = born.filter(|(pid, _)| program.is_none() && !wanted.programs.iter().any(|(asked, ..)| asked == pid)) {
-            wanted.programs.push((pid, create, path.clone()));
-        }
-        let program = program.unwrap_or_default();
+        let program = crate::whose::of(m, socket.pid);
         // Quanto passa por ela.
         let (mut tally, peer, peers) = traffic(socket, &by_port);
         let live = socket.tcp && socket.state == 5;
@@ -938,7 +901,7 @@ pub fn section(m: &Metrics) -> Data {
     let near_now = |ip: IpAddr| distance(ip, |ip| known.cards.contains_key(&ip), |ip| known.near.contains_key(&ip));
     out.extend(barred_rows(&near_now));
     out.extend(reserved_rows());
-    known.programs.retain(|(pid, create), _| m.procs.get(pid).is_some_and(|p| p.create == *create));
+    crate::whose::forget(m);
     if known.reverse.len() > 4000 {
         known.reverse.clear();
     }

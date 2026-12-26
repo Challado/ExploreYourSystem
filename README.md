@@ -99,7 +99,8 @@ completa para investigar processos e o sistema.
 - **Sistema**: serviços (conta, DLL, dependências, gatilhos, falhas), drivers e
   todos os dispositivos, com os que estão com problema, quem cada driver atende, o tempo dele em
   interrupções e a memória do núcleo por etiqueta; conexões com o dono, o tráfego, o
-  firewall, de quem é cada endereço da Internet e o que foi barrado; janelas, arquivos abertos e outros objetos; execuções automáticas, da chave
+  firewall, de quem é cada endereço da Internet e o que foi barrado; janelas, com os programas que há dentro de cada uma, quanto foram
+  usadas e quem toma a frente; arquivos abertos e outros objetos; execuções automáticas, da chave
   Run às extensões do Explorer e dos navegadores e ao WMI; desinstaladores, inclusive da loja, com o último
   uso de cada programa; contas, grupos, sessões, histórico de entradas e mudanças nas contas; segurança (antivírus, firewall, acesso remoto, atualizações, certificados);
   quem impede o computador de dormir e o que pode acordá-lo; aviso quando algo novo passa a iniciar com o Windows;

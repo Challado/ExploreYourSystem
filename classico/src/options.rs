@@ -442,6 +442,7 @@ fn fields(b: &mut Builder) {
 
     (b.tab, b.y) = (HISTORY_TAB, b.area.top);
     b.check(crate::connections::FOLLOW, "Anotar no Histórico as conexões que abrem e fecham", config.on(crate::connections::FOLLOW, false));
+    b.check(crate::windowlist::focus::KEY, crate::windowlist::focus::LABEL, config.on(crate::windowlist::focus::KEY, false));
     if crate::sys::windows().nt {
         b.check(crate::noted::KEY, crate::noted::NAME, config.on(crate::noted::KEY, true));
     }

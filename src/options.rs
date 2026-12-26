@@ -69,6 +69,7 @@ const ID_HISTORY_LIMIT: usize = 118;
 const ID_HISTORY_LOG: usize = 119;
 const ID_HISTORY_WINDOWS: usize = 106;
 const ID_HISTORY_SERVICES: usize = 115;
+const ID_HISTORY_FOCUS: usize = 347;
 /// Mais 0, 1 ou 2: escolher a cor do destaque (novo, encerrado, serviço).
 const ID_COLOR: usize = 120;
 const ID_COLOR_RESET: usize = 123;
@@ -628,30 +629,31 @@ pub fn open() {
     let files_box =
         on(PAGE_HISTORY, d.add(w!("BUTTON"), "Arquivos criados, excluídos e renomeados nos discos fixos", check, none, ID_HISTORY_FILES, 24, 132, body, 20));
     let services_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Serviços iniciados e parados", check, none, ID_HISTORY_SERVICES, 24, 154, body, 20));
+    let focus_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::windowlist::focus::LABEL, check, none, ID_HISTORY_FOCUS, 24, 176, body, 20));
     let windows_box = on(
         PAGE_HISTORY,
-        d.add(w!("BUTTON"), "O que o Windows anotou (partidas, suspensões, telas azuis e falhas, de 30 dias)", check, none, ID_HISTORY_WINDOWS, 24, 176, body, 20),
+        d.add(w!("BUTTON"), "O que o Windows anotou (partidas, suspensões, telas azuis e falhas, de 30 dias)", check, none, ID_HISTORY_WINDOWS, 24, 198, body, 20),
     );
-    heading(PAGE_HISTORY, "Quando registrar", 206);
+    heading(PAGE_HISTORY, "Quando registrar", 228);
     let history_box = on(
         PAGE_HISTORY,
-        d.add(w!("BUTTON"), "Registrar mesmo com a janela fechada (lê os processos o tempo todo)", check | WS_GROUP.0, none, ID_HISTORY, 24, 228, body, 20),
+        d.add(w!("BUTTON"), "Registrar mesmo com a janela fechada (lê os processos o tempo todo)", check | WS_GROUP.0, none, ID_HISTORY, 24, 250, body, 20),
     );
-    heading(PAGE_HISTORY, "Quanto guardar", 258);
-    label(PAGE_HISTORY, "Manter na lista os últimos:", 280, 18);
-    combo(PAGE_HISTORY, ID_HISTORY_LIMIT, LEFT, 302, &LIMITS, crate::metrics::history_limit() as u32);
-    let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 336, body, 20));
+    heading(PAGE_HISTORY, "Quanto guardar", 280);
+    label(PAGE_HISTORY, "Manter na lista os últimos:", 302, 18);
+    combo(PAGE_HISTORY, ID_HISTORY_LIMIT, LEFT, 324, &LIMITS, crate::metrics::history_limit() as u32);
+    let log_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), "Gravar cada evento também em arquivo", check | WS_GROUP.0, none, ID_HISTORY_LOG, 24, 358, body, 20));
     let log_note = match crate::history_log_path() {
         Some(path) => format!("Arquivo: {} — só cresce; apague-o quando quiser.", path.display()),
         None => "Sem pasta de configurações não há onde gravar o arquivo.".to_string(),
     };
-    label(PAGE_HISTORY, &log_note, 358, 52);
-    heading(PAGE_HISTORY, "Uso por programa", 418);
-    let usage_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::usage::LABEL, check | WS_GROUP.0, none, ID_USAGE, 24, 440, body, 20));
-    label(PAGE_HISTORY, "É o que a página \"Uso por programa\" e o \"Maior consumo\" dos gráficos mostram: 24 horas, uma a uma, e 30 dias.", 462, 36);
-    heading(PAGE_HISTORY, "Avisos", 506);
-    let startup_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::alerts::STARTUP_LABEL, check | WS_GROUP.0, none, ID_STARTUP_ALERT, 24, 528, body, 20));
-    label(PAGE_HISTORY, "Os de cada programa (abrir, fechar, usar muito processador ou muita memória) ficam no botão direito do processo, em \"Avisar quando…\".", 550, 36);
+    label(PAGE_HISTORY, &log_note, 380, 52);
+    heading(PAGE_HISTORY, "Uso por programa", 440);
+    let usage_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::usage::LABEL, check | WS_GROUP.0, none, ID_USAGE, 24, 462, body, 20));
+    label(PAGE_HISTORY, "É o que a página \"Uso por programa\" e o \"Maior consumo\" dos gráficos mostram: 24 horas, uma a uma, e 30 dias.", 484, 36);
+    heading(PAGE_HISTORY, "Avisos", 528);
+    let startup_box = on(PAGE_HISTORY, d.add(w!("BUTTON"), crate::alerts::STARTUP_LABEL, check | WS_GROUP.0, none, ID_STARTUP_ALERT, 24, 550, body, 20));
+    label(PAGE_HISTORY, "Os de cada programa (abrir, fechar, usar muito processador ou muita memória) ficam no botão direito do processo, em \"Avisar quando…\".", 572, 36);
 
     // --- Sensores --------------------------------------------------------------------
     let page = PAGE_SENSORS;
@@ -758,6 +760,7 @@ pub fn open() {
         send(net_box, BM_SETCHECK, net_process as usize, 0);
         send(replies_box, BM_SETCHECK, crate::network::measures() as usize, 0);
         send(services_box, BM_SETCHECK, crate::journal::services() as usize, 0);
+        send(focus_box, BM_SETCHECK, crate::windowlist::focus::noting() as usize, 0);
         send(windows_box, BM_SETCHECK, crate::journal::enabled() as usize, 0);
         send(delay_box, BM_SETCHECK, crate::connections::measures_delay() as usize, 0);
         send(owners_box, BM_SETCHECK, crate::connections::owners::on() as usize, 0);
@@ -1429,6 +1432,9 @@ fn apply_general(dialog: HWND) {
         app.set_option(crate::journal::KEY, windows);
     });
     crate::journal::set_services(services);
+    let focus = checked(dialog, ID_HISTORY_FOCUS);
+    with_app(|app| app.set_option(crate::windowlist::focus::KEY, focus));
+    crate::windowlist::focus::start(focus);
     crate::journal::set_enabled(windows);
     let connections = checked(dialog, ID_HISTORY_CONNECTIONS);
     with_app(|app| app.set_option("history.connections", connections));

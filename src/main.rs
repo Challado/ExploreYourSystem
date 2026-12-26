@@ -104,6 +104,7 @@ mod alerts;
 mod awake;
 mod usage;
 mod used;
+mod whose;
 mod window;
 mod windowlist;
 mod wmi;
@@ -467,6 +468,7 @@ fn main() -> Result<()> {
     }
     extras::set_history_background(store.flag("history.background", false));
     extras::set_history_connections(store.flag("history.connections", false));
+    windowlist::focus::start(store.flag(windowlist::focus::KEY, false));
     journal::set_enabled(store.flag(journal::KEY, true));
     journal::set_services(store.flag(journal::SERVICES_KEY, true));
     metrics::set_history_limit(store.number("history.limit", 5000) as usize);
@@ -796,6 +798,8 @@ impl App {
                 }
             }
         }
+        // As janelas: o Windows avisa de cada uma na hora, com ou sem alguém olhando.
+        windowlist::focus::track(&mut self.metrics);
         // Conexões no histórico: nas mesmas ocasiões em que os processos são anotados.
         if extras::history_connections() && (self.popup.visible() || window_live || details::any_open() || extras::history_background()) {
             extras::track_connections(&mut self.metrics);

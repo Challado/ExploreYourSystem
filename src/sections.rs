@@ -38,9 +38,9 @@ pub struct Column {
 
 /// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
 /// se traduzem, mesmo que o texto coincida com um nosso.
-const RAW: [&str; 71] = [
+const RAW: [&str; 77] = [
     // Dos serviços, dos drivers, das janelas e das contas.
-    "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
+    "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Programas dentro dela", "Controle com o teclado", "Idioma do teclado", "Módulo da janela", "Área de trabalho à parte", "Tecla de atalho", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
     "Pasta do cliente", "Quem mais pode mudar", "Quem mais pode iniciar ou parar", "Quem mais pode trocar o arquivo", "Instalado por", "SID do serviço", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
     "Nome dito pelo aparelho", "Ligado a", "Fornecedor do driver", "Dispositivos que o usam", "Drivers que instala", "Nome original do pacote", "Onde está", "Do mesmo aparelho", "Dispositivos ligados a ele",
     "Precisa dos dispositivos", "Filtros do dispositivo", "Pilha de drivers", "Identificadores de hardware", "Identificadores compatíveis", "Seção do pacote", "Nome no firmware", "Caminho físico", "Nome no núcleo",
@@ -216,6 +216,29 @@ pub const SECTIONS: [Section; 24] = [
             column("Área de trabalho virtual", 150, false),
             column("Escala da janela", 100, true),
             column("O que o estilo diz", 360, false),
+            column("Programas dentro dela", 200, false),
+            column("Ordem na tela", 80, true),
+            column("Área interna", 100, false),
+            column("Tamanho à vista", 100, false),
+            column("Tempo de resposta", 110, true),
+            column("Em uso pela última vez", 130, false),
+            column("Tempo em uso", 90, true),
+            column("Vezes em uso", 80, true),
+            column("Controle com o teclado", 150, false),
+            column("Idioma do teclado", 150, false),
+            column("Escala da tela", 130, false),
+            column("Camada", 160, false),
+            column("Módulo da janela", 260, false),
+            column("Área de trabalho à parte", 140, false),
+            column("Tecla de atalho", 120, false),
+            column("Nome da empresa", 160, false),
+            column("Descrição do arquivo", 200, false),
+            column("Usuário", 150, false),
+            column("Nível de integridade", 110, false),
+            column("Linha de comando", 300, false),
+            column("Caminho", 300, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 170, false),
         ],
         kind: Kind::Live(crate::windowlist::tasks, 1),
     },
@@ -485,6 +508,29 @@ pub const SECTIONS: [Section; 24] = [
             column("Área de trabalho virtual", 150, false),
             column("Escala da janela", 100, true),
             column("O que o estilo diz", 360, false),
+            column("Programas dentro dela", 200, false),
+            column("Ordem na tela", 80, true),
+            column("Área interna", 100, false),
+            column("Tamanho à vista", 100, false),
+            column("Tempo de resposta", 110, true),
+            column("Em uso pela última vez", 130, false),
+            column("Tempo em uso", 90, true),
+            column("Vezes em uso", 80, true),
+            column("Controle com o teclado", 150, false),
+            column("Idioma do teclado", 150, false),
+            column("Escala da tela", 130, false),
+            column("Camada", 160, false),
+            column("Módulo da janela", 260, false),
+            column("Área de trabalho à parte", 140, false),
+            column("Tecla de atalho", 120, false),
+            column("Nome da empresa", 160, false),
+            column("Descrição do arquivo", 200, false),
+            column("Usuário", 150, false),
+            column("Nível de integridade", 110, false),
+            column("Linha de comando", 300, false),
+            column("Caminho", 300, false),
+            column("Assinatura", 110, false),
+            column("Signatário", 170, false),
         ],
         kind: Kind::Live(crate::windowlist::windows, 2),
     },
@@ -704,14 +750,16 @@ pub struct Layout {
 
 pub const LAYOUTS: [Layout; 11] = [
     // Tarefas: a imagem e o PID logo depois do estado.
-    Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1), (21, 11), (22, 21), (23, 19)], hidden: &[6, 7, 10, 15, 16, 17, 18, 19, 23] },
+    Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1), (21, 11), (22, 21), (23, 19), (24, 5), (28, 3), (29, 28), (30, 28), (39, 24)],
+        hidden: &[6, 7, 10, 15, 16, 17, 18, 19, 23, 25, 26, 27, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46] },
     Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7), (35, 4), (36, 35), (37, 36), (38, 37), (49, 11), (52, 20), (53, 20), (56, 26), (57, 37), (61, 31), (62, 61)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62] },
     Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6), (30, 6), (31, 30), (32, 27), (33, 32), (34, 30), (37, 23), (38, 23), (39, 19), (40, 3), (41, 27), (51, 11), (53, 51), (43, 13), (42, 41)],
         hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29, 36, 37, 39, 43, 44, 45, 46, 47, 49, 50, 52, 54, 55, 56, 57, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79] },
     // Conexões: o serviço junto do programa, e o nome do destino junto do endereço dele.
     Layout { section: 6, beside: &[(8, 1), (17, 5), (18, 6), (9, 7), (10, 7), (22, 2), (24, 0), (29, 14), (30, 17), (31, 30), (32, 31), (35, 8), (36, 18), (37, 35), (51, 19), (52, 51), (53, 52)],
         hidden: &[9, 21, 23, 26, 27, 28, 33, 34, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50] },
-    Layout { section: 7, beside: &[(5, 2), (18, 8), (19, 18), (20, 16)], hidden: &[12, 14, 15, 16, 20] },
+    Layout { section: 7, beside: &[(5, 2), (18, 8), (19, 18), (20, 16), (21, 1), (36, 21), (34, 18), (25, 5), (26, 25), (27, 25)],
+        hidden: &[12, 14, 15, 16, 20, 22, 23, 24, 28, 29, 30, 31, 32, 33, 35, 37, 38, 39, 40, 41, 42, 43] },
     // Primeiro o que responde "roda? quando? deu certo?"; os caminhos longos ficam depois.
     Layout { section: 8, beside: &[(6, 1), (7, 6), (8, 7), (9, 8), (10, 9), (11, 10), (20, 3), (22, 6), (23, 22)], hidden: &crate::autoruns::TUCKED },
     Layout { section: 9, beside: &[(4, 2), (5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (18, 1), (20, 4), (21, 20)], hidden: &crate::programs::TUCKED },
@@ -735,7 +783,9 @@ fn own_file(row: &Row) -> &str {
     &row.icon
 }
 
-pub const SIGNED: [Signed; 6] = [
+pub const SIGNED: [Signed; 8] = [
+    Signed { section: 2, verdict: crate::windowlist::TASK_FACTS + crate::windowlist::VERDICT, signer: crate::windowlist::TASK_FACTS + crate::windowlist::VERDICT + 1, file: own_file },
+    Signed { section: 7, verdict: crate::windowlist::WINDOW_FACTS + crate::windowlist::VERDICT, signer: crate::windowlist::WINDOW_FACTS + crate::windowlist::VERDICT + 1, file: own_file },
     Signed { section: 3, verdict: 13, signer: 14, file: own_file },
     Signed { section: 4, verdict: 33, signer: 34, file: own_file },
     Signed { section: 5, verdict: 28, signer: 29, file: own_file },
@@ -817,8 +867,13 @@ pub fn divide(section: usize, row: &Row) -> Vec<Step> {
         },
         // Usuários: os logons, pelo tipo.
         10 => crate::accounts::steps(row),
-        // Conexões, janelas e arquivos abertos: o processo.
-        6 | 7 | 14 => named(cell(0)),
+        // Janelas: as à mostra, as ocultas e as que só recebem mensagens; em cada uma, o processo.
+        7 => {
+            let place = crate::windowlist::subject(cell(crate::windowlist::WINDOW_FACTS + crate::windowlist::SITUATION));
+            [vec![Step::several(place, crate::windowlist::SUBJECTS[place])], named(cell(0))].concat()
+        }
+        // Conexões e arquivos abertos: o processo.
+        6 | 14 => named(cell(0)),
         8 => autorun_steps(row),
         // Desinstaladores: a empresa.
         9 => named(cell(1)),
