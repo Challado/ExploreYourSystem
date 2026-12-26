@@ -678,8 +678,8 @@ unsafe fn answer(item: *mut usize) {
             z(&text).copy_to(field);
         }
         if mask & 2 != 0 {
-            let path = with(|app| app.rows.get(at).filter(|row| row.node == Node::No).map(|row| row.path.clone())).flatten();
-            // Um nó não é um arquivo: fica sem ícone (o -2 da lista).
+            let path = with(|app| app.rows.get(at).filter(|row| row.node == Node::No && !(app.page == pages::DRIVERS && crate::drivers::fileless(row))).map(|row| row.path.clone())).flatten();
+            // Um nó não é um arquivo, nem o que não é driver: fica sem ícone (o -2 da lista).
             item[7] = path.map_or(-2, |path| icon_of(&path)) as usize;
         }
         if mask & 0x10 != 0 && indent {

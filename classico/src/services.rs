@@ -522,6 +522,10 @@ pub fn rows(page: usize) -> Vec<Row> {
                 t(writers),
                 t(environment),
                 states.iter().find(|(name, ..)| name == long || name == short).map_or(t(""), |(_, at, state)| valued(format!("{}: {state}", moment(since_1970(*at))), *at)),
+                when(file.modified.and_then(|_| crate::image::built(&main))),
+                t(if file.modified.is_some() { crate::image::oldest_text(crate::image::about(&main).1) } else { String::new() }),
+                t(&file.original),
+                t(&file.copyright),
             ]);
         }
         rows.push(Row { key: short.clone(), cells, path: main, pid: entry.get(9).copied().unwrap_or(0), target: Target::Service(short.clone()), ..Row::default() });
@@ -533,7 +537,7 @@ pub fn rows(page: usize) -> Vec<Row> {
         let mut cells = vec![t(name_of(&path)), t(tr("Executando")), t(""), t(""), t(&path), t(&file.description), t(&file.company)];
         cells.extend(placed(Some(image)));
         cells.extend([t(&file.version), when(file.modified)]);
-        cells.resize(PAGES[DRIVERS].columns.len(), t(""));
+        cells.resize(crate::drivers::MODEL, t(""));
         Row { key: format!("\t{}", image.path), cells, path, ..Row::default() }
     }));
     rows
@@ -558,7 +562,7 @@ fn virtual_drivers() -> Vec<Row> {
             let path = if file.starts_with('*') || file.is_empty() { String::new() } else { search(&file) };
             let about = sys::file(&path);
             let mut cells = vec![t(&name), t(""), t(tr(START.get(start as usize).unwrap_or(&""))), t(&name), t(if path.is_empty() { &file } else { &path }), t(&about.description), t(&about.company), t(""), t(""), t(""), t(&about.version), when(about.modified)];
-            cells.resize(PAGES[DRIVERS].columns.len(), t(""));
+            cells.resize(crate::drivers::MODEL, t(""));
             cells[20] = t(missing(&path));
             Row { key: name.clone(), cells, path, ..Row::default() }
         })
@@ -576,7 +580,7 @@ fn io_drivers() -> Vec<Row> {
             let about = sys::file(&path);
             let short = file.split('.').next().unwrap_or("").to_string();
             let mut cells = vec![t(&file), t(""), t(""), t(short), t(&path), t(&about.description), t(&about.company), t(""), t(""), t(""), t(&about.version), when(about.modified)];
-            cells.resize(PAGES[DRIVERS].columns.len(), t(""));
+            cells.resize(crate::drivers::MODEL, t(""));
             (cells[17], cells[21]) = (t("IOSUBSYS"), t(tr("o Windows o carrega ao iniciar, se o aparelho dele existir")));
             Row { key: format!("IOSUBSYS\\{file}"), cells, path, ..Row::default() }
         })

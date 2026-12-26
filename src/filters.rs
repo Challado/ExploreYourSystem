@@ -169,13 +169,18 @@ fn says(row: &Row, cell: usize, what: &str) -> bool {
 const DRIVER_FACETS: &[Facet] = &[
     facet("Mostrar:", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::devices::CELL_COMPANY)))),
     facet("", Source::Include("Com os desconectados", crate::devices::absent)),
+    facet("", Source::Include("Com as etiquetas pequenas", crate::devices::small_tag)),
     facet("Estado:", Source::Key(crate::devices::state)),
     facet("Início:", Source::Column(1)),
     facet("Tipo:", Source::Column(crate::devices::CELL_KIND)),
+    facet("Modelo:", Source::Key(crate::devices::model)),
+    facet("Barramento:", Source::Column(crate::devices::CELL_BUS)),
     facet("Empresa:", Source::Column(crate::devices::CELL_COMPANY)),
     facet("Assunto:", Source::Key(crate::devices::subject)),
     facet("Assinatura:", Source::Column(28)),
     facet("Problemas:", Source::Toggle("Arquivo ausente", |row| says(row, crate::devices::CELL_NOTES, crate::services::MISSING))),
+    facet("", Source::Toggle("Com falhas registradas", |row| filled(row, crate::devices::CELL_FAULTS))),
+    facet("", Source::Toggle("Recusados pela integridade da memória", |row| filled(row, crate::devices::CELL_REFUSED))),
     facet("", Source::Toggle("Falta reiniciar", |row| says(row, crate::devices::CELL_NOTES, crate::devices::RESTART))),
     facet("", Source::Toggle("Marcados para exclusão", |row| says(row, crate::devices::CELL_NOTES, crate::services::LEAVING))),
     facet("", Source::Toggle("Dependência com problema", |row| troubled(row, crate::devices::CELL_NOTES))),
@@ -403,7 +408,7 @@ fn store_key(section: usize, facet: usize) -> String {
     // O número gravado de cada faceta não muda quando uma nova entra antes dela.
     let facet = match (section, facet) {
         (4, _) => [3, 13, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15][facet],
-        (5, _) => [3, 7, 0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 11][facet],
+        (5, _) => [3, 7, 14, 0, 1, 2, 15, 16, 4, 5, 6, 8, 17, 18, 9, 10, 12, 13, 11][facet],
         (7, _) => [0, 2, 3, 4, 1, 5][facet],
         (8, _) => [0, 4, 5, 9, 1, 6, 2, 7, 3, 8, 10][facet],
         (9, _) => [0, 3, 8, 9, 10, 2, 4, 5, 6, 1, 7][facet],

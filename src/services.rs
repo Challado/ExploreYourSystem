@@ -708,8 +708,28 @@ pub struct File {
     pub size: u64,
     /// Quem mais pode trocar o arquivo.
     pub writers: String,
-    /// Para que processador ele foi feito.
-    pub machine: Option<u16>,
+    /// O que ele diz de si no cabeçalho.
+    pub header: Option<crate::pe::Header>,
+}
+
+impl File {
+    /// Para que processador ele foi feito, quando foi compilado, o Windows mais antigo em que
+    /// abre e as defesas que aceita; vazios se não se leu.
+    pub fn machine(&self) -> String {
+        self.header.as_ref().map_or(String::new(), |header| crate::pe::machine_text(header.machine).to_string())
+    }
+
+    pub fn built(&self) -> String {
+        self.header.as_ref().and_then(|header| header.built).map_or(String::new(), local_time)
+    }
+
+    pub fn oldest(&self) -> String {
+        self.header.as_ref().map_or(String::new(), |header| header.oldest_text())
+    }
+
+    pub fn guards(&self) -> String {
+        self.header.as_ref().map_or(String::new(), |header| header.guards())
+    }
 }
 
 /// Abrir centenas de arquivos é o que demora aqui: o trabalho se reparte entre threads.
@@ -722,7 +742,7 @@ pub fn files(paths: &[&str]) -> Vec<File> {
             date: meta.as_ref().and_then(|m| m.modified().ok()).map_or(String::new(), |time| local_time(filetime(time))),
             size: meta.as_ref().map_or(0, |m| m.len()),
             writers: if meta.is_some() { named(file_writers(path)) } else { String::new() },
-            machine: if meta.is_some() { crate::pe::read(path).header.map(|header| header.machine) } else { None },
+            header: if meta.is_some() { crate::pe::read(path).header } else { None },
         }
     })
 }
@@ -1077,6 +1097,7 @@ fn row(e: &Entry, file: File, around: &Around, safe: &str, roommates: &str) -> R
     if !file.found && !e.file.is_empty() {
         notes.insert(0, MISSING.to_string());
     }
+    let (machine, built, oldest, guards) = (file.machine(), file.built(), file.oldest(), file.guards());
     let info = file.info;
     Row {
         key: e.name.clone(),
@@ -1124,7 +1145,7 @@ fn row(e: &Entry, file: File, around: &Around, safe: &str, roommates: &str) -> R
             String::new(),
             diary.switched(e),
             safe.to_string(),
-            file.machine.map_or(String::new(), |machine| crate::pe::machine_text(machine).to_string()),
+            machine,
             if file.found { crate::perf::thousands(file.size.div_ceil(1024)) } else { String::new() },
             // Os outros seis de `follow`.
             String::new(),
@@ -1142,6 +1163,11 @@ fn row(e: &Entry, file: File, around: &Around, safe: &str, roommates: &str) -> R
             e.environment.join("; "),
             diary.installer(e),
             diary.moved(e),
+            built,
+            oldest,
+            guards,
+            info.original,
+            info.copyright,
         ],
         icon: e.file.clone(),
         group: group_of(e.state),

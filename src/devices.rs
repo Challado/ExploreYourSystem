@@ -1,11 +1,13 @@
 //! A página dos drivers além da lista deles: o que está carregado sem ser serviço, os
 //! filtros (do sistema de arquivos e das classes de dispositivos), cada dispositivo com o
-//! driver que usa e o problema que tem, e os pacotes de driver guardados no computador.
+//! driver que usa e o problema que tem, os pacotes de driver guardados no computador e a
+//! memória do núcleo por etiqueta.
 //!
 //! Tudo o que não é serviço tem a chave começando por um assunto e uma barra
 //! ("device\\…"): nome de serviço não leva barra, e por isso nunca se confundem.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::Mutex;
 
 use windows::Win32::Devices::DeviceAndDriverInstallation::{CM_Get_Device_ID_List_SizeW, CM_Get_Device_ID_ListW, CR_SUCCESS, SP_INF_SIGNER_INFO_V2_W, SetupDiGetClassDescriptionW, SetupGetInfDriverStoreLocationW, SetupVerifyInfFileW};
 use windows::Win32::Foundation::{DEVPROPKEY, GetLastError};
@@ -20,6 +22,10 @@ use crate::sections::{Data, Key, Row, Step, own, text, windows_directory};
 use crate::services::{self, Diary, Entry, File, driver_path, registry_list, state_name};
 use crate::ui::wide;
 
+mod blame;
+mod driverfile;
+mod pool;
+
 /// As colunas que os filtros e os menus procuram pelo número.
 pub const CELL_KIND: usize = 3;
 pub const CELL_COMPANY: usize = 6;
@@ -28,7 +34,13 @@ pub const CELL_NOTES: usize = 27;
 pub const CELL_POWER: usize = 32;
 pub const CELL_CHANGERS: usize = 23;
 pub const CELL_WRITERS: usize = 38;
-const COLUMNS: usize = 40;
+pub const CELL_FAULTS: usize = 18;
+pub const CELL_MODEL: usize = 40;
+pub const CELL_REFUSED: usize = 48;
+pub const CELL_BUS: usize = 58;
+/// As que andam sozinhas: o tempo em interrupções, quantas são e a mais demorada.
+pub const FOLLOWED: [usize; 3] = [51, 52, 53];
+const COLUMNS: usize = 80;
 
 /// Uma linha da página, com os nomes no lugar dos números das colunas.
 #[derive(Default)]
@@ -76,6 +88,49 @@ struct Line {
     starters: String,
     writers: String,
     installer: String,
+    models: String,
+    users: String,
+    brings: String,
+    original_package: String,
+    built: String,
+    oldest: String,
+    machine: String,
+    guards: String,
+    refused: String,
+    original: String,
+    copyright: String,
+    nonpaged: String,
+    paged: String,
+    open: String,
+    growth: String,
+    more: Extra,
+}
+
+/// O que só um dispositivo tem.
+#[derive(Default)]
+struct Extra {
+    bus: String,
+    place: String,
+    link: String,
+    together: String,
+    children: String,
+    needs: String,
+    filters: String,
+    stack: String,
+    hardware: String,
+    compatible: String,
+    chosen: String,
+    section: String,
+    firmware_name: String,
+    firmware: String,
+    path: String,
+    kernel_name: String,
+    accepts: String,
+    removal: &'static str,
+    saving: &'static str,
+    first_seen: String,
+    since: String,
+    removed: String,
 }
 
 impl Line {
@@ -86,8 +141,22 @@ impl Line {
             // A assinatura e quem assinou: `sections::SIGNED`.
             self.signature.to_string(), self.signer,
             self.reported, self.parent, self.power.to_string(), self.wake.to_string(), self.provider, self.safe.to_string(), self.switched, self.starters, self.writers, self.installer,
+            self.models, self.users, self.brings, self.original_package, self.built, self.oldest, self.machine, self.guards, self.refused, self.original, self.copyright,
+            // Os três de `follow`.
+            String::new(), String::new(), String::new(),
+            self.nonpaged, self.paged, self.open, self.growth,
+            self.more.bus, self.more.place, self.more.link, self.more.together, self.more.children, self.more.needs, self.more.filters, self.more.stack, self.more.hardware, self.more.compatible, self.more.chosen, self.more.section,
+            self.more.firmware_name, self.more.firmware, self.more.path, self.more.kernel_name, self.more.accepts, self.more.removal.to_string(), self.more.saving.to_string(), self.more.first_seen, self.more.since, self.more.removed,
         ];
         Row { key: self.key, cells: cells.to_vec(), icon: self.icon, group }
+    }
+
+    /// O que o arquivo diz de si.
+    fn file(&mut self, file: &File, traits: &driverfile::Traits) {
+        (self.built, self.oldest, self.machine, self.guards) = (file.built(), file.oldest(), file.machine(), file.guards());
+        (self.original, self.copyright) = (file.info.original.clone(), file.info.copyright.clone());
+        self.models = traits.models.join(", ");
+        self.refused = traits.refused.join("; ");
     }
 }
 
@@ -110,23 +179,27 @@ struct Loaded {
 
 fn loaded() -> Vec<Loaded> {
     const MODULES: u32 = 11;
+    let mut found = kernel_list(MODULES).map_or(Vec::new(), |bytes| parse_loaded(&bytes, size_of::<usize>()));
+    // De 32 bits num Windows de 64, o endereço vem cortado pela metade.
+    if crate::compat::foreign() {
+        found.iter_mut().for_each(|module| module.base = 0);
+    }
+    found
+}
+
+/// Uma lista do núcleo, do tamanho que ela tiver; `None` se este Windows não a dá.
+fn kernel_list(class: u32) -> Option<Vec<u8>> {
     let mut size = 256 * 1024u32;
     for _ in 0..6 {
         let mut buffer = vec![0u64; size as usize / 8];
         let mut needed = 0;
-        let status = unsafe { NtQuerySystemInformation(MODULES, buffer.as_mut_ptr().cast(), size, &mut needed) };
+        let status = unsafe { NtQuerySystemInformation(class, buffer.as_mut_ptr().cast(), size, &mut needed) };
         if status >= 0 {
-            let bytes: Vec<u8> = buffer.iter().flat_map(|part| part.to_le_bytes()).collect();
-            let mut found = parse_loaded(&bytes, size_of::<usize>());
-            // De 32 bits num Windows de 64, o endereço vem cortado pela metade.
-            if crate::compat::foreign() {
-                found.iter_mut().for_each(|module| module.base = 0);
-            }
-            return found;
+            return Some(buffer.iter().flat_map(|part| part.to_le_bytes()).collect());
         }
         size = (size * 2).max(needed.saturating_add(16 * 1024)).min(16 << 20) & !7;
     }
-    Vec::new()
+    None
 }
 
 /// A lista como o núcleo a entrega: a contagem e, para cada um, dois ponteiros que não
@@ -276,6 +349,29 @@ const PROBLEM_STATUS: DEVPROPKEY = key(RELATIONS, 12);
 /// O nome que o próprio aparelho disse ao ser ligado, e não o que o driver dá a todos iguais.
 const REPORTED: DEVPROPKEY = key(0x540b947e_8b40_45bc_a8a2_6a0b894cbda2, 4);
 const POWER_DATA: DEVPROPKEY = key(DEVICE, 32);
+const COMPATIBLE_IDS: DEVPROPKEY = key(DEVICE, 4);
+const KERNEL_NAME: DEVPROPKEY = key(DEVICE, 16);
+const CAPABILITIES: DEVPROPKEY = key(DEVICE, 17);
+const ENUMERATOR: DEVPROPKEY = key(DEVICE, 24);
+const REMOVAL: DEVPROPKEY = key(DEVICE, 33);
+const PHYSICAL_PATHS: DEVPROPKEY = key(DEVICE, 37);
+const DRIVER_SECTION: DEVPROPKEY = key(DRIVER, 6);
+const MATCHING_ID: DEVPROPKEY = key(DRIVER, 8);
+const RANK: DEVPROPKEY = key(DRIVER, 14);
+const GENERIC: DEVPROPKEY = key(DRIVER, 18);
+const MORE: u128 = 0x540b947e_8b40_45bc_a8a2_6a0b894cbda2;
+const NUMA_NODE: DEVPROPKEY = key(MORE, 3);
+const FIRMWARE_NAME: DEVPROPKEY = key(MORE, 10);
+const STACK: DEVPROPKEY = key(MORE, 14);
+const FIRMWARE_DATE: DEVPROPKEY = key(MORE, 17);
+const FIRMWARE_VERSION: DEVPROPKEY = key(MORE, 18);
+const FIRMWARE_VENDOR: DEVPROPKEY = key(MORE, 26);
+const PROVIDERS: DEVPROPKEY = key(MORE, 20);
+const CHILDREN: DEVPROPKEY = key(RELATIONS, 9);
+/// O aparelho inteiro de que o dispositivo é uma função.
+const CONTAINER: DEVPROPKEY = key(0x8c7ed206_3f8a_4827_b3ab_ae9e1faefc6c, 2);
+/// O do próprio computador, onde está o que é fixo nele.
+const THIS_COMPUTER: u128 = 0x00000000_0000_0000_ffff_ffffffffffff;
 
 /// Escrito nos detalhes de quem espera o computador reiniciar.
 pub const RESTART: &str = "falta reiniciar o computador para a mudança valer";
@@ -404,6 +500,11 @@ struct Device {
     package: String,
     present: bool,
     trouble: bool,
+    /// O aparelho de que faz parte; zero = não se sabe, ou é o próprio computador.
+    container: u128,
+    /// Os identificadores dos que estão ligados a ele e dos de que ele precisa.
+    children: Vec<String>,
+    needs: Vec<String>,
 }
 
 /// O estado de energia em que o dispositivo está e se ele é capaz de acordar o computador,
@@ -427,8 +528,17 @@ fn power_of(data: &[u8]) -> (&'static str, bool) {
 
 /// Quem o Windows deixa (ou deixaria) acordar o computador, pelo identificador em minúsculas:
 /// a caixa "Permitir que este dispositivo acorde o computador" do Gerenciador de Dispositivos.
-fn wakers() -> HashMap<String, bool> {
-    crate::wmi::query("root\\wmi", "SELECT InstanceName, Enable FROM MSPower_DeviceWakeEnable", 0).map_or_else(|_| HashMap::new(), |found| wakers_from(&found))
+fn wakers() -> Consent {
+    let ask = |class: &str| crate::wmi::query("root\\wmi", &format!("SELECT InstanceName, Enable FROM {class}"), 0).map_or_else(|_| HashMap::new(), |found| wakers_from(&found));
+    Consent { wake: ask("MSPower_DeviceWakeEnable"), saving: ask("MSPower_DeviceEnable") }
+}
+
+/// As duas caixas da aba de energia de um dispositivo: acordar o computador, e ser desligado
+/// por ele para poupar energia.
+#[derive(Default)]
+struct Consent {
+    wake: HashMap<String, bool>,
+    saving: HashMap<String, bool>,
 }
 
 fn wakers_from(found: &[Vec<(String, String)>]) -> HashMap<String, bool> {
@@ -450,9 +560,82 @@ fn maker(manufacturer: String, provider: &str) -> String {
 }
 
 /// O que se sabe de um driver pelo nome curto dele.
-type Drivers<'a> = HashMap<String, (&'a Entry, &'a File)>;
+type Drivers<'a> = HashMap<String, (&'a Entry, &'a File, &'a driverfile::Traits)>;
 
-fn device(id: &str, drivers: &Drivers, wakers: &HashMap<String, bool>) -> Option<Device> {
+/// O barramento pelo nome que o Windows lhe dá; os dois que não são de verdade, explicados.
+fn bus_name(name: &str) -> String {
+    match name.to_ascii_uppercase().as_str() {
+        "ROOT" => "ROOT (criado pelo Windows)".to_string(),
+        "SWD" => "SWD (só por software)".to_string(),
+        _ => name.to_string(),
+    }
+}
+
+/// O que `CM_DEVCAP_*` diz do dispositivo.
+fn abilities(flags: u32) -> String {
+    let known = [
+        (0x4, "é removível"),
+        (0x2, "pode ser ejetado"),
+        (0x1, "pode ser travado no lugar"),
+        (0x80, "pode sair sem aviso"),
+        (0x8, "é uma base de encaixe"),
+        (0x10, "tem número de série próprio"),
+        (0x40, "funciona sem driver"),
+        (0x100, "está desligado pelo hardware"),
+        (0x400, "só abre com permissão"),
+    ];
+    known.iter().filter(|(bit, _)| flags & bit != 0).map(|(_, text)| *text).collect::<Vec<_>>().join(", ")
+}
+
+/// Como sai do computador sem perder nada.
+fn removal(policy: Option<u32>) -> &'static str {
+    match policy {
+        Some(1) => "Não se retira",
+        Some(2) => "Avisando o Windows antes",
+        Some(3) => "A qualquer momento",
+        _ => "",
+    }
+}
+
+/// A conexão PCI Express ou USB. O hub adormecido não é acordado só para responder.
+fn link(node: Node, id: &str) -> String {
+    let id = id.to_ascii_uppercase();
+    if id.starts_with("PCI\\") {
+        return match node.pci_link() {
+            [Some((now, _)), Some((most, _))] if now != most => format!("{now}, de até {most}"),
+            [Some((now, _)), _] => now,
+            _ => String::new(),
+        };
+    }
+    let awake = id.starts_with("USB\\VID") && !id.contains("&MI_") && node.parent().is_some_and(|hub| hub.powered() == Some(true));
+    if awake { node.usb().map_or(String::new(), |(value, _)| value) } else { String::new() }
+}
+
+/// O programa que cuida de um dispositivo fora do núcleo (UMDF): os nomes que ele tem.
+fn outside_kernel(id: &str) -> String {
+    let names = crate::facts::local(&format!("SYSTEM\\CurrentControlSet\\Enum\\{id}\\Device Parameters\\WUDF")).map_or(String::new(), |key| key.text("DriverList"));
+    if names.is_empty() { "UMDF".to_string() } else { format!("UMDF ({names})") }
+}
+
+/// Vários nomes numa célula: os repetidos uma vez só, com a conta, e no máximo uma dúzia.
+fn listed<'a>(names: impl Iterator<Item = &'a str>) -> String {
+    let mut found: Vec<(&str, usize)> = Vec::new();
+    for name in names {
+        match found.iter_mut().find(|(known, _)| *known == name) {
+            Some((_, count)) => *count += 1,
+            None => found.push((name, 1)),
+        }
+    }
+    let more = found.len() > 12;
+    found.truncate(12);
+    let mut out = found.into_iter().map(|(name, count)| if count == 1 { name.to_string() } else { format!("{name} (×{count})") }).collect::<Vec<_>>().join(", ");
+    if more {
+        out.push_str(", …");
+    }
+    out
+}
+
+fn device(id: &str, drivers: &Drivers, consent: &Consent, blame: &blame::Blame) -> Option<Device> {
     let node = Node::remembered(id).or_else(|| Node::by_id(id))?;
     let status = node.status();
     let (state, trouble) = state_of(status);
@@ -475,26 +658,47 @@ fn device(id: &str, drivers: &Drivers, wakers: &HashMap<String, bool>) -> Option
         let units: Vec<u16> = node.property(key).chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
         units.split(|unit| *unit == 0).filter(|part| !part.is_empty()).map(String::from_utf16_lossy).collect::<Vec<_>>()
     };
-    let around: Vec<String> = [list(&UPPER), list(&LOWER)].concat();
-    if !around.is_empty() {
-        notes.push(format!("filtros: {}", around.join(", ")));
+    if node.property(&GENERIC).first().is_some_and(|yes| *yes != 0) {
+        notes.push("usa um driver genérico".to_string());
     }
-    let place = node.text(&LOCATION);
-    if !place.is_empty() {
-        notes.push(place);
+    if let Some(numa) = node.number(&NUMA_NODE).filter(|numa| *numa > 0 && *numa < 256) {
+        notes.push(format!("nó NUMA {numa}"));
     }
-    for (key, now) in [(&FIRST_SEEN, true), (&LAST_ARRIVAL, present), (&LAST_REMOVAL, !present)] {
-        let time = node.time(key);
-        if now && !time.is_empty() {
-            notes.push(if *key == FIRST_SEEN { format!("visto pela primeira vez em {time}") } else if present { format!("conectado desde {time}") } else { format!("retirado em {time}") });
-        }
-    }
-    if let Some(hardware) = list(&HARDWARE_IDS).into_iter().next().filter(|hardware| !id.to_lowercase().starts_with(&hardware.to_lowercase())) {
-        notes.push(hardware);
-    }
+    let firmware = [node.text(&FIRMWARE_VERSION), day(node.property(&FIRMWARE_DATE).get(..8).map_or(0, |b| u64::from_le_bytes(b.try_into().unwrap_or_default()))), node.text(&FIRMWARE_VENDOR)];
+    let matching = node.text(&MATCHING_ID);
+    let more = Extra {
+        bus: bus_name(&node.text(&ENUMERATOR)),
+        place: node.text(&LOCATION),
+        link: if present { link(node, id) } else { String::new() },
+        filters: [list(&UPPER), list(&LOWER)].concat().join(", "),
+        stack: list(&STACK).iter().map(|name| name.trim_start_matches("\\Driver\\")).collect::<Vec<_>>().join(", "),
+        hardware: list(&HARDWARE_IDS).join(", "),
+        compatible: list(&COMPATIBLE_IDS).join(", "),
+        chosen: match node.number(&RANK) {
+            Some(rank) if !matching.is_empty() => format!("{matching} (0x{rank:08X})"),
+            _ => matching,
+        },
+        section: node.text(&DRIVER_SECTION),
+        firmware_name: node.text(&FIRMWARE_NAME),
+        firmware: firmware.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(", "),
+        path: list(&PHYSICAL_PATHS).into_iter().next().unwrap_or_default(),
+        kernel_name: node.text(&KERNEL_NAME),
+        accepts: abilities(node.number(&CAPABILITIES).unwrap_or(0)),
+        removal: removal(node.number(&REMOVAL)),
+        saving: match consent.saving.get(&id.to_lowercase()).filter(|_| present) {
+            Some(true) => "Permitido",
+            Some(false) => "Não permitido",
+            None => "",
+        },
+        first_seen: node.time(&FIRST_SEEN),
+        since: if present { node.time(&LAST_ARRIVAL) } else { String::new() },
+        removed: node.time(&LAST_REMOVAL),
+        ..Default::default()
+    };
+    let container = Some(node.property(&CONTAINER)).filter(|data| data.len() == 16).map_or(0, |data| guid(&data).to_u128());
     // De quem já não está aqui, a energia é a de quando saiu.
     let (power, wakes) = if present { power_of(&node.property(&POWER_DATA)) } else { ("", false) };
-    let wake = match wakers.get(&id.to_lowercase()).filter(|_| present) {
+    let wake = match consent.wake.get(&id.to_lowercase()).filter(|_| present) {
         Some(true) => "Autorizado",
         Some(false) => "Não autorizado",
         None if wakes => "Capaz",
@@ -509,13 +713,15 @@ fn device(id: &str, drivers: &Drivers, wakers: &HashMap<String, bool>) -> Option
         parent: Some(node.text(&PARENT)).filter(|id| !id.is_empty()).and_then(|id| Node::remembered(&id)).map_or(String::new(), Node::name),
         power,
         wake,
-        icon: owner.map_or(String::new(), |(e, _)| e.file.clone()),
+        icon: owner.map_or(String::new(), |(e, ..)| e.file.clone()),
         name,
-        start: owner.map_or(String::new(), |(e, _)| e.start.to_string()),
+        start: owner.map_or(String::new(), |(e, ..)| e.start.to_string()),
+        models: if service.eq_ignore_ascii_case("WUDFRd") { outside_kernel(id) } else { owner.map_or(String::new(), |(.., traits)| traits.models.join(", ")) },
+        faults: blame.device(id),
         short: service,
         kind: class_name(&guid(&node.property(&CLASS_ID)), &node.text(&CLASS)),
-        path: owner.map_or(String::new(), |(e, _)| e.file.clone()),
-        product: owner.map_or(String::new(), |(_, file)| file.info.product.clone()),
+        path: owner.map_or(String::new(), |(e, ..)| e.file.clone()),
+        product: owner.map_or(String::new(), |(_, file, _)| file.info.product.clone()),
         company: maker(node.text(&MANUFACTURER), &provider),
         provider,
         description: node.text(&DRIVER_NAME),
@@ -526,9 +732,45 @@ fn device(id: &str, drivers: &Drivers, wakers: &HashMap<String, bool>) -> Option
         installed: node.time(&INSTALLED),
         device: id.to_string(),
         notes,
+        more,
         ..Default::default()
     };
-    Some(Device { line, package: package.to_lowercase(), present, trouble })
+    Some(Device { line, package: package.to_lowercase(), present, trouble, container: if container == THIS_COMPUTER { 0 } else { container }, children: list(&CHILDREN), needs: list(&PROVIDERS) })
+}
+
+/// O que um dispositivo tem a ver com os outros só se sabe depois de ler todos.
+fn relate(devices: &mut [Device]) {
+    let names: HashMap<String, String> = devices.iter().map(|device| (device.line.device.to_lowercase(), device.line.name.clone())).collect();
+    let mut wholes: HashMap<u128, Vec<usize>> = HashMap::new();
+    for (index, device) in devices.iter().enumerate().filter(|(_, device)| device.container != 0) {
+        wholes.entry(device.container).or_default().push(index);
+    }
+    let own: Vec<String> = devices.iter().map(|device| device.line.name.clone()).collect();
+    for (index, device) in devices.iter_mut().enumerate() {
+        let named = |ids: &[String]| listed(ids.iter().map(|id| names.get(&id.to_lowercase()).unwrap_or(id).as_str()));
+        (device.line.more.children, device.line.more.needs) = (named(&device.children), named(&device.needs));
+        if let Some(all) = wholes.get(&device.container) {
+            device.line.more.together = listed(all.iter().filter(|other| **other != index).map(|other| own[*other].as_str()));
+        }
+    }
+}
+
+/// Os nomes dos dispositivos de cada driver ou de cada pacote, os de agora na frente.
+fn users_of(devices: &[Device], by: impl Fn(&Device) -> String) -> HashMap<String, String> {
+    let mut found: HashMap<String, Vec<&Device>> = HashMap::new();
+    for device in devices {
+        let name = by(device);
+        if !name.is_empty() {
+            found.entry(name).or_default().push(device);
+        }
+    }
+    found
+        .into_iter()
+        .map(|(name, mut all)| {
+            all.sort_by_key(|device| !device.present);
+            (name, listed(all.into_iter().map(|device| device.line.name.as_str())))
+        })
+        .collect()
 }
 
 // --- Filtros das classes ---------------------------------------------------------------------------
@@ -561,8 +803,8 @@ fn class_filters(drivers: &Drivers) -> Vec<Line> {
 
 /// O que se sabe de um driver, para as linhas que falam dele por outro motivo.
 fn driver_of(name: &str, drivers: &Drivers) -> Line {
-    let Some((e, file)) = drivers.get(&name.to_lowercase()) else { return Line { name: name.to_string(), short: name.to_string(), ..Default::default() } };
-    Line {
+    let Some((e, file, traits)) = drivers.get(&name.to_lowercase()) else { return Line { name: name.to_string(), short: name.to_string(), ..Default::default() } };
+    let mut line = Line {
         icon: e.file.clone(),
         name: e.display.clone(),
         start: e.start.to_string(),
@@ -575,7 +817,9 @@ fn driver_of(name: &str, drivers: &Drivers) -> Line {
         version: file.info.version.clone(),
         date: file.date.clone(),
         ..Default::default()
-    }
+    };
+    line.file(file, traits);
+    line
 }
 
 // --- Pacotes ---------------------------------------------------------------------------------------
@@ -651,6 +895,40 @@ pub fn folder_size(folder: &std::path::Path) -> u64 {
         .sum()
 }
 
+/// O que o pacote guardado traz além do .inf: os arquivos de driver, e para que processador é
+/// ("nome.inf_amd64_0123456789abcdef" é a pasta em que o Windows o guarda).
+fn package_contents(folder: &std::path::Path) -> (Vec<String>, &'static str) {
+    fn drivers(folder: &std::path::Path, depth: u32, out: &mut Vec<String>) {
+        for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if name.to_lowercase().ends_with(".sys") {
+                if !out.iter().any(|known| known.eq_ignore_ascii_case(&name)) {
+                    out.push(name);
+                }
+            } else if depth > 0 && entry.file_type().is_ok_and(|kind| kind.is_dir()) {
+                drivers(&entry.path(), depth - 1, out);
+            }
+        }
+    }
+    let mut found = Vec::new();
+    drivers(folder, 3, &mut found);
+    found.sort_by_key(|name| name.to_lowercase());
+    (found, folder.file_name().map_or("", |name| made_for(&name.to_string_lossy())))
+}
+
+fn made_for(folder: &str) -> &'static str {
+    match folder.to_lowercase().split(".inf_").nth(1).and_then(|rest| rest.split('_').next()) {
+        Some("amd64") => "x64",
+        Some("x86") => "x86",
+        Some("arm64") => "ARM64",
+        Some("arm") => "ARM",
+        _ => "",
+    }
+}
+
+/// A classe dos pacotes que só acrescentam algo ao driver de outro.
+const EXTENSION: u128 = 0xe2f84ce7_8efa_411c_aa69_97454ca4cb57;
+
 /// Quem assinou um pacote, conferido pelo Windows no catálogo que o acompanha.
 fn package_signature(inf: &str) -> (&'static str, String) {
     let mut info = SP_INF_SIGNER_INFO_V2_W { cbSize: size_of::<SP_INF_SIGNER_INFO_V2_W>() as u32, ..Default::default() };
@@ -691,7 +969,11 @@ fn packages() -> Vec<Line> {
         let inf = std::fs::read(&path).map(|data| parse_inf(&inf_text(&data))).unwrap_or_default();
         let mut buffer = [0u16; 520];
         let stored = if unsafe { SetupGetInfDriverStoreLocationW(PCWSTR(wide(&path).as_ptr()), None, PCWSTR::null(), &mut buffer, None) }.is_ok() { text(&buffer) } else { String::new() };
-        let size = std::path::Path::new(&*crate::compat::native(&stored)).parent().filter(|_| !stored.is_empty()).map_or(0, folder_size);
+        let native = crate::compat::native(&stored);
+        let kept = std::path::Path::new(&*native).parent().filter(|_| !stored.is_empty());
+        let size = kept.map_or(0, folder_size);
+        let (brings, machine) = kept.map_or((Vec::new(), ""), package_contents);
+        let class = parse_guid(&inf.class_id).unwrap_or_default();
         let (signature, signer) = package_signature(&path);
         out.push(Line {
             key: format!("package\\{name}"),
@@ -700,7 +982,11 @@ fn packages() -> Vec<Line> {
             provider: inf.provider.clone(),
             name: stored.rsplit('\\').next().filter(|name| !name.is_empty()).unwrap_or(&name).to_string(),
             short: name.clone(),
-            kind: class_name(&parse_guid(&inf.class_id).unwrap_or_default(), &inf.class),
+            kind: class_name(&class, &inf.class),
+            brings: brings.join(", "),
+            machine: machine.to_string(),
+            original_package: stored.rsplit('\\').next().unwrap_or("").to_string(),
+            notes: if class.to_u128() == EXTENSION { vec!["só completa o driver de outro pacote".to_string()] } else { Vec::new() },
             path: if stored.is_empty() { path } else { stored },
             company: inf.provider,
             version: inf.version,
@@ -731,6 +1017,7 @@ fn judge_packages(packages: &mut [Line], devices: &[Device]) {
         *best = rank(line).max(best.clone());
     }
     for line in packages {
+        let mut notes = std::mem::take(&mut line.notes);
         (line.state, line.notes) = match uses.get(line.short.as_str()) {
             Some((0, absent)) => ("Sem uso agora".to_string(), vec![if *absent == 1 { "de 1 dispositivo desconectado".to_string() } else { format!("de {absent} dispositivos desconectados") }]),
             Some((1, _)) => ("Em uso".to_string(), vec!["por 1 dispositivo".to_string()]),
@@ -740,6 +1027,7 @@ fn judge_packages(packages: &mut [Line], devices: &[Device]) {
         if newest.get(&line.name.to_lowercase()).is_some_and(|best| *best > rank(line)) {
             line.notes.push("há outro mais novo com este nome".to_string());
         }
+        line.notes.append(&mut notes);
     }
 }
 
@@ -748,19 +1036,41 @@ fn judge_packages(packages: &mut [Line], devices: &[Device]) {
 pub fn drivers(_: Vec<u32>) -> Data {
     // As leituras demoradas correm ao mesmo tempo.
     let (diary, stored, modules, wakers) = (std::thread::spawn(Diary::read), std::thread::spawn(packages), std::thread::spawn(loaded), std::thread::spawn(wakers));
+    let (blame, tags) = (std::thread::spawn(blame::Blame::read), std::thread::spawn(|| kernel_list(pool::TAGS).map(|data| pool::parse(&data, size_of::<usize>()))));
     let listed = services::list(SERVICE_DRIVER, true);
     let entries = listed.as_deref().unwrap_or(&[]);
     let paths: Vec<&str> = entries.iter().map(|e| e.file.as_str()).collect();
     let files = services::files(&paths);
-    let known: Drivers = entries.iter().zip(&files).map(|(e, file)| (e.name.to_lowercase(), (e, file))).collect();
+    let traits = process::spread(&paths, driverfile::read);
+    let known: Drivers = entries.iter().zip(files.iter().zip(&traits)).map(|(e, (file, traits))| (e.name.to_lowercase(), (e, file, traits))).collect();
     let ids = device_ids();
-    let wakers = wakers.join().unwrap_or_default();
-    let devices: Vec<Device> = std::thread::scope(|scope| {
-        let parts: Vec<_> = ids.chunks(ids.len().div_ceil(4).max(1)).map(|part| scope.spawn(|| part.iter().filter_map(|id| device(id, &known, &wakers)).collect::<Vec<_>>())).collect();
+    let (wakers, blame) = (wakers.join().unwrap_or_default(), blame.join().unwrap_or_default());
+    let mut devices: Vec<Device> = std::thread::scope(|scope| {
+        let parts: Vec<_> = ids.chunks(ids.len().div_ceil(4).max(1)).map(|part| scope.spawn(|| part.iter().filter_map(|id| device(id, &known, &wakers, &blame)).collect::<Vec<_>>())).collect();
         parts.into_iter().flat_map(|part| part.join().unwrap_or_default()).collect()
     });
     let (diary, mut stored, modules) = (diary.join().unwrap_or_default(), stored.join().unwrap_or_default(), modules.join().unwrap_or_default());
+    let tags = tags.join().unwrap_or_default();
     judge_packages(&mut stored, &devices);
+    relate(&mut devices);
+    let mut package_users = users_of(&devices, |device| device.package.clone());
+    let mut driver_users = users_of(&devices, |device| device.line.short.to_lowercase());
+    // O pacote de cada driver: o que o Windows anotou no serviço, ou o dos dispositivos dele.
+    let mut package_of: HashMap<String, String> = devices.iter().filter(|device| !device.line.short.is_empty() && !device.package.is_empty()).map(|device| (device.line.short.to_lowercase(), device.package.clone())).collect();
+    for e in entries {
+        let owners = Key::open(HKEY_LOCAL_MACHINE, &format!("SYSTEM\\CurrentControlSet\\Services\\{}", e.name), KEY_WOW64_64KEY).map_or(Vec::new(), |key| registry_list(&key, "Owners"));
+        if !owners.is_empty() {
+            package_of.insert(e.name.to_lowercase(), owners.join(", ").to_lowercase());
+        }
+    }
+    let originals: HashMap<String, String> = stored.iter().map(|line| (line.short.clone(), line.original_package.clone())).collect();
+    let original = |package: &str| originals.get(package).cloned().unwrap_or_default();
+    for device in &mut devices {
+        device.line.original_package = original(&device.package);
+    }
+    for line in &mut stored {
+        line.users = package_users.remove(&line.short).unwrap_or_default();
+    }
 
     let mut data = Data::default();
     let summary = data.group("Resumo", &["Resumo"]);
@@ -771,19 +1081,25 @@ pub fn drivers(_: Vec<u32>) -> Data {
     let broken = data.group("Dispositivos com problema", &["Dispositivos com problema"]);
     let working = data.group("Dispositivos", &["Dispositivos"]);
     let shelf = data.group("Pacotes de driver", &["Pacotes de driver"]);
+    let labels = data.group(TAGGED, &[TAGGED]);
 
     let mut rows = Vec::new();
     let (filters, live) = filters(entries);
-    for row in summary_lines(&modules, &devices, &stored) {
+    let tested = tested_drivers();
+    let (since, growth) = tags.as_ref().map_or_else(Default::default, |tags| pool::growth(tags, &process::local_time(crate::metrics::filetime_now())));
+    for row in summary_lines(&modules, &devices, &stored, tags.as_deref(), &since, &blame) {
         rows.push(row.row(summary));
     }
     let (above, safe) = (services::Dependents::read(), services::SafeMode::read());
     let by_file: HashMap<String, &Loaded> = modules.iter().map(|module| (file_name(&module.path), module)).collect();
     let mut seen: HashSet<String> = HashSet::new();
+    let mut places: Vec<(u64, u64, String)> = Vec::new();
     for (e, file) in entries.iter().zip(&files) {
         let mut line = driver_of(&e.name, &known);
         if let Some(module) = by_file.get(&file_name(&e.file)) {
-            seen.insert(file_name(&module.path));
+            if seen.insert(file_name(&module.path)) {
+                places.push((module.base, module.base + module.size as u64, e.name.clone()));
+            }
             memory(&mut line, module);
         }
         line.key = e.name.clone();
@@ -793,7 +1109,10 @@ pub fn drivers(_: Vec<u32>) -> Data {
         line.safe = safe.of(e, true);
         line.switched = diary.switched(e);
         line.exit = e.exit.clone();
-        line.faults = diary.faults(e);
+        line.faults = Some(diary.faults(e)).filter(|text| !text.is_empty()).into_iter().chain(blame.driver(&e.name, &file_name(&e.file))).collect::<Vec<_>>().join("; ");
+        line.users = driver_users.remove(&e.name.to_lowercase()).unwrap_or_default();
+        line.package = package_of.remove(&e.name.to_lowercase()).unwrap_or_default();
+        line.original_package = original(&line.package);
         line.installed = diary.installed(e);
         line.changed = e.changed.clone();
         line.error_control = e.error_control.to_string();
@@ -808,6 +1127,9 @@ pub fn drivers(_: Vec<u32>) -> Data {
         if !file.found && !e.file.is_empty() {
             line.notes.insert(0, services::MISSING.to_string());
         }
+        if tested.iter().any(|name| *name == "*" || name.eq_ignore_ascii_case(&file_name(&e.file))) {
+            line.notes.push("em teste pelo Verificador de drivers".to_string());
+        }
         rows.push(line.row(states[services::group_of(e.state)]));
     }
     // Os do núcleo do Windows, as cópias para gravar a tela azul, e o que não se registrou.
@@ -815,16 +1137,19 @@ pub fn drivers(_: Vec<u32>) -> Data {
     let paths: Vec<&str> = loose.iter().map(|module| module.path.as_str()).collect();
     for (module, file) in loose.iter().zip(services::files(&paths)) {
         let name = module.path.rsplit('\\').next().unwrap_or(&module.path).to_string();
+        let key = format!("module\\{}", module.path.to_lowercase());
+        places.push((module.base, module.base + module.size as u64, key.clone()));
         let mut line = Line {
-            key: format!("module\\{}", module.path.to_lowercase()),
+            faults: blame.driver("", &file_name(&module.path)).join("; "),
+            key,
             icon: module.path.clone(),
             path: module.path.clone(),
-            product: file.info.product,
-            company: file.info.company,
-            description: file.info.description,
+            product: file.info.product.clone(),
+            company: file.info.company.clone(),
+            description: file.info.description.clone(),
             state: "Carregado".to_string(),
-            version: file.info.version,
-            date: file.date,
+            version: file.info.version.clone(),
+            date: file.date.clone(),
             size: if file.found { thousands(file.size.div_ceil(1024)) } else { String::new() },
             ..Default::default()
         };
@@ -833,6 +1158,7 @@ pub fn drivers(_: Vec<u32>) -> Data {
             line.notes.push(if name.to_lowercase().starts_with("dump_") { "cópia só na memória, para gravar os dados de uma tela azul".to_string() } else { services::MISSING.to_string() });
         }
         line.name = name;
+        line.file(&file, &driverfile::read(&module.path));
         memory(&mut line, module);
         rows.push(line.row(orphans));
     }
@@ -855,13 +1181,126 @@ pub fn drivers(_: Vec<u32>) -> Data {
     rows.extend(class_filters(&known).into_iter().map(|line| line.row(classes)));
     rows.extend(devices.into_iter().map(|device| device.line.row(if device.trouble { broken } else { working })));
     rows.extend(stored.into_iter().map(|line| line.row(shelf)));
+    places.retain(|(start, ..)| *start != 0);
+    places.sort_unstable();
+    *PLACES.lock().unwrap_or_else(|poison| poison.into_inner()) = places;
+    if let Some(tags) = &tags {
+        pool::search(tags, modules.iter().map(|module| module.path.clone()).collect());
+        rows.extend(tags.iter().map(|tag| tag_line(tag, growth.get(&tag.tag).copied().unwrap_or(0)).row(labels)));
+    }
     // Na pilha de filtros a ordem é a de quem vê os arquivos primeiro.
-    let altitude = |row: &Row| if row.group == stack { -(row.cells[14].parse::<f64>().unwrap_or(0.0) * 1e4) as i64 } else { 0 };
+    let heaviest: HashMap<u32, i64> = tags.iter().flatten().enumerate().map(|(at, tag)| (tag.tag, at as i64)).collect();
+    let altitude = |row: &Row| {
+        if row.group == stack {
+            -(row.cells[14].parse::<f64>().unwrap_or(0.0) * 1e4) as i64
+        } else {
+            tag_of(row).and_then(|tag| heaviest.get(&tag)).copied().unwrap_or(0)
+        }
+    };
     let named = |row: &Row| if row.group == summary { String::new() } else { row.cells[0].to_lowercase() };
     rows.sort_by_cached_key(|row| (row.group, altitude(row), named(row)));
     data.rows = rows;
     data
 }
+
+/// O nó da memória do núcleo, cada linha uma etiqueta.
+const TAGGED: &str = "Memória do núcleo por etiqueta";
+const SEARCHING: &str = "procurando que driver a usa…";
+/// Abaixo disto uma etiqueta só faz número: fica escondida até alguém pedir.
+const SMALL: u64 = 256 * 1024;
+
+/// Onde cada driver está na memória, em ordem, com a chave da linha dele.
+static PLACES: Mutex<Vec<(u64, u64, String)>> = Mutex::new(Vec::new());
+
+fn tag_line(tag: &pool::Tag, grown: u64) -> Line {
+    let kilobytes = |bytes: u64| if bytes == 0 { String::new() } else { thousands(bytes.div_ceil(1024)) };
+    Line {
+        key: format!("tag\\{:08x}\\{}", tag.tag, if tag.total() < SMALL { "small" } else { "" }),
+        name: tag.name(),
+        memory: kilobytes(tag.total()),
+        nonpaged: kilobytes(tag.nonpaged),
+        paged: kilobytes(tag.paged),
+        open: thousands(tag.open),
+        growth: kilobytes(grown),
+        notes: vec![tag_users(tag.tag)],
+        ..Default::default()
+    }
+}
+
+/// Em que drivers a etiqueta aparece. Aparecer no código não prova que foi aquele que pediu a
+/// memória, mas quase sempre é.
+fn tag_users(tag: u32) -> String {
+    match pool::users(tag) {
+        None => SEARCHING.to_string(),
+        Some(names) if names.is_empty() => "não aparece no código de nenhum driver carregado".to_string(),
+        Some(names) => format!("aparece no código de: {}", listed(names.iter().map(String::as_str))),
+    }
+}
+
+fn tag_of(row: &Row) -> Option<u32> {
+    u32::from_str_radix(row.key.strip_prefix("tag\\")?.split('\\').next()?, 16).ok()
+}
+
+/// As etiquetas de pouca memória.
+pub fn small_tag(row: &Row) -> bool {
+    row.key.starts_with("tag\\") && row.key.ends_with("\\small")
+}
+
+/// Preenche o que chega depois da lista: o tempo de cada driver nas interrupções, se as colunas
+/// dele estão à mostra (`costs`), e quem usa cada etiqueta. Devolve se algo mudou.
+pub fn follow(rows: &mut [Row], costs: bool) -> bool {
+    let paces = if costs {
+        crate::etwdpc::show();
+        crate::etwdpc::paces(&PLACES.lock().unwrap_or_else(|poison| poison.into_inner()))
+    } else {
+        None
+    };
+    let trouble = if costs { crate::etwdpc::trouble() } else { String::new() };
+    let mut changed = false;
+    for row in rows.iter_mut().filter(|row| row.cells.len() == COLUMNS) {
+        if let Some(tag) = tag_of(row) {
+            if row.cells[CELL_NOTES] == SEARCHING {
+                let text = tag_users(tag);
+                changed |= text != SEARCHING;
+                row.cells[CELL_NOTES] = text;
+            }
+            continue;
+        }
+        if !costs {
+            continue;
+        }
+        if row.key == format!("summary\\{INTERRUPTS}") {
+            let (state, notes) = match &paces {
+                Some(paces) => (format!("{:.2}%", paces.values().map(|pace| pace.share).sum::<f64>()).replace('.', ","), "de todos os processadores, somando os drivers"),
+                None if trouble.is_empty() => ("medindo…".to_string(), ""),
+                None => ("Não informado".to_string(), if trouble == "não informado" { "" } else { trouble.as_str() }),
+            };
+            if row.cells[CELL_STATE] != state || row.cells[CELL_NOTES] != notes {
+                (row.cells[CELL_STATE], row.cells[CELL_NOTES]) = (state, notes.to_string());
+                changed = true;
+            }
+            continue;
+        }
+        let Some(paces) = &paces else { continue };
+        let cells = paces.get(&row.key).map_or_else(Default::default, |pace| [format!("{:.2}", pace.share).replace('.', ","), format!("{:.0}", pace.per_second), pace.longest.to_string()]);
+        for (column, cell) in FOLLOWED.into_iter().zip(cells) {
+            if row.cells[column] != cell {
+                row.cells[column] = cell;
+                changed = true;
+            }
+        }
+    }
+    changed
+}
+
+const INTERRUPTS: &str = "Tempo dos drivers em interrupções";
+
+/// Os que o Verificador de drivers testa; "*" = todos.
+fn tested_drivers() -> Vec<String> {
+    crate::facts::local(MEMORY_SETTINGS).map_or(String::new(), |key| key.text("VerifyDrivers")).split_whitespace().map(str::to_lowercase).collect()
+}
+
+const MEMORY_SETTINGS: &str = "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management";
 
 fn memory(line: &mut Line, module: &Loaded) {
     line.memory = thousands((module.size as u64).div_ceil(1024));
@@ -871,11 +1310,26 @@ fn memory(line: &mut Line, module: &Loaded) {
     }
 }
 
-fn summary_lines(modules: &[Loaded], devices: &[Device], packages: &[Line]) -> Vec<Line> {
+fn summary_lines(modules: &[Loaded], devices: &[Device], packages: &[Line], tags: Option<&[pool::Tag]>, since: &str, blame: &blame::Blame) -> Vec<Line> {
     let said = |name: &str, value: String, detail: String| Line { key: format!("summary\\{name}"), name: own(name), state: value, notes: Some(detail).filter(|text| !text.is_empty()).into_iter().collect(), ..Default::default() };
     let mut out = Vec::new();
     if !modules.is_empty() {
         out.push(said("Drivers carregados", thousands(modules.len() as u64), format!("ocupam {} da memória", bytes(modules.iter().map(|module| module.size as f64).sum()))));
+    }
+    if modules.iter().any(|module| module.base != 0) {
+        out.push(said(INTERRUPTS, String::new(), String::new()));
+    }
+    match tags {
+        Some(tags) => {
+            let sum = |part: fn(&pool::Tag) -> u64| bytes(tags.iter().map(|tag| part(tag) as f64).sum());
+            out.push(said("Memória pedida pelos drivers e pelo núcleo", sum(pool::Tag::total), format!("{} sempre na memória; crescimento contado desde {since}", sum(|tag| tag.nonpaged))));
+        }
+        None => out.push(said("Memória pedida pelos drivers e pelo núcleo", "Não informado".to_string(), String::new())),
+    }
+    if !blame.blocked.is_empty() {
+        let mut names: Vec<&str> = blame.blocked.keys().map(String::as_str).collect();
+        names.sort_unstable();
+        out.push(said("Drivers barrados pelo Windows", names.len().to_string(), names.join(", ")));
     }
     let trouble = devices.iter().filter(|device| device.trouble).count();
     let present = devices.iter().filter(|device| device.present).count();
@@ -887,7 +1341,7 @@ fn summary_lines(modules: &[Loaded], devices: &[Device], packages: &[Line]) -> V
         let idle = packages.iter().filter(|line| line.state != "Em uso").count();
         out.push(said("Pacotes instalados", packages.len().to_string(), if idle == 0 { String::new() } else { format!("{idle} sem uso agora") }));
     }
-    let settings = Key::open(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management", KEY_WOW64_64KEY);
+    let settings = Key::open(HKEY_LOCAL_MACHINE, MEMORY_SETTINGS, KEY_WOW64_64KEY);
     if let Some(settings) = settings {
         let (value, detail) = verifier(&settings.text("VerifyDrivers"), settings.dword("VerifyDriverLevel"));
         out.push(said("Verificador de drivers", value, detail));
@@ -913,6 +1367,7 @@ pub fn subject(row: &Row) -> String {
         Some("filter" | "class") => "Filtros",
         Some("device") => "Dispositivos",
         Some("package") => "Pacotes de driver",
+        Some("tag") => TAGGED,
         _ => "Resumo",
     }
     .to_string()
@@ -939,6 +1394,16 @@ pub fn is_service(key: &str) -> bool {
 
 pub fn absent(row: &Row) -> bool {
     row.key.starts_with("device\\") && row.cells.get(CELL_STATE).is_some_and(|state| state == ABSENT)
+}
+
+/// O modelo principal de um driver, sem a versão, para o filtro rápido.
+pub fn model(row: &Row) -> String {
+    let models = row.cells.get(CELL_MODEL).map_or("", String::as_str);
+    let first = models.split(", ").next().unwrap_or("");
+    match first.split_once(' ') {
+        Some((name @ ("KMDF" | "UMDF"), _)) => name.to_string(),
+        _ => first.to_string(),
+    }
 }
 
 /// Os níveis da linha na árvore, abaixo do grupo: a classe de dispositivos e dos pacotes.
@@ -1056,7 +1521,7 @@ mod tests {
             Line { name: "a.inf".into(), short: "oem1.inf".into(), date: "01/02/2020".into(), version: "1.9".into(), ..Default::default() },
             Line { name: "A.inf".into(), short: "oem2.inf".into(), date: "01/02/2020".into(), version: "1.10".into(), ..Default::default() },
         ];
-        let device = |package: &str, present| Device { line: Line::default(), package: package.into(), present, trouble: false };
+        let device = |package: &str, present| Device { line: Line::default(), package: package.into(), present, trouble: false, container: 0, children: Vec::new(), needs: Vec::new() };
         judge_packages(&mut packages, &[device("oem2.inf", true), device("oem2.inf", true), device("oem1.inf", false), device("", true)]);
         assert_eq!((packages[0].state.as_str(), packages[0].notes.join("; ").as_str()), ("Sem uso agora", "de 1 dispositivo desconectado; há outro mais novo com este nome"));
         assert_eq!((packages[1].state.as_str(), packages[1].notes.join("; ").as_str()), ("Em uso", "por 2 dispositivos"));

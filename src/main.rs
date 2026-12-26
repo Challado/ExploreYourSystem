@@ -30,6 +30,7 @@ mod devices;
 mod disks;
 mod elevate;
 mod etwcpu;
+mod etwdpc;
 mod etwnet;
 mod etwproc;
 mod eventlog;
@@ -770,6 +771,7 @@ impl App {
         }
         // Fecha o intervalo do rastreamento de processadores (e o desliga sem uso).
         etwcpu::tick();
+        etwdpc::keep();
         let watching = self.popup.visible() || window_live || details::any_open() || extras::history_background();
         // Quem abre e fecha entre duas leituras. A instância de teste não disputa a sessão.
         etwproc::tick(watching && metrics::history_kinds().0 && !window::OFFSCREEN.load(Ordering::Relaxed));
@@ -1687,6 +1689,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             // A sessão de rede por processo não pode sobreviver ao programa.
             etwnet::stop();
             etwcpu::stop();
+            etwdpc::stop();
             etwproc::stop();
             frames::stop();
             windowlist::show_hidden_windows();

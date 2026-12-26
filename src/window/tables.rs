@@ -294,6 +294,10 @@ impl Window {
         if self.view.page == SECTION_SERVICES && crate::services::FOLLOWED.iter().any(|column| self.table_cols.contains(column)) {
             changed |= crate::services::follow(&mut self.table.data.rows, m);
         }
+        // Nos drivers, o tempo em interrupções (só com as colunas à mostra) e quem usa cada etiqueta.
+        if self.view.page == SECTION_DRIVERS {
+            changed |= crate::devices::follow(&mut self.table.data.rows, crate::devices::FOLLOWED.iter().any(|column| self.table_cols.contains(column)));
+        }
         // O tamanho que alguém mandou medir chega depois da lista.
         if self.view.page == SECTION_UNINSTALLERS {
             changed |= crate::programs::fill_sizes(&mut self.table.data.rows);

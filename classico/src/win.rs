@@ -42,6 +42,7 @@ imports! {
     fn CloseHandle(handle: H) -> i32;
     fn LocalFree(memory: usize) -> usize;
     fn CreateFileA(name: T, access: u32, share: u32, security: usize, how: u32, flags: u32, model: H) -> H;
+    fn SetFilePointer(file: H, to: i32, high: usize, from: u32) -> u32;
     fn ReadFile(file: H, to: *mut u8, size: u32, read: *mut u32, overlapped: usize) -> i32;
     fn WriteFile(file: H, from: *const u8, size: u32, written: *mut u32, overlapped: usize) -> i32;
     fn GetFileSize(file: H, high: *mut u32) -> u32;
@@ -487,6 +488,9 @@ late! {
 "cfgmgr32" {
     fn CM_Locate_DevNodeA(node: *mut u32, id: *const u8, flags: u32) -> u32 = 13;
     fn CM_Get_DevNode_Status(status: *mut u32, problem: *mut u32, node: u32, flags: u32) -> u32 = 13;
+    fn CM_Get_Parent(parent: *mut u32, node: u32, flags: u32) -> u32 = 13;
+    fn CM_Get_Device_IDA(node: u32, to: *mut u8, size: u32, flags: u32) -> u32 = 13;
+    fn CM_Get_DevNode_Registry_PropertyA(node: u32, which: u32, kind: *mut u32, to: *mut u8, size: *mut u32, flags: u32) -> u32 = 13;
     fn CM_Get_First_Log_Conf(config: *mut usize, node: u32, flags: u32) -> u32 = 13;
     fn CM_Free_Log_Conf_Handle(config: usize) -> u32 = 0;
     fn CM_Get_Next_Res_Des(next: *mut usize, from: usize, which: u32, kind: *mut u32, flags: u32) -> u32 = 13;

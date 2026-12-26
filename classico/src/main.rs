@@ -26,6 +26,7 @@ mod digest;
 mod divider;
 mod disks;
 mod draw;
+mod drivers;
 mod fetch;
 mod gpu;
 mod handles;

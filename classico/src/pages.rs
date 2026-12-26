@@ -172,7 +172,7 @@ pub static PAGES: [Page; 20] = [
         branch: 0,
         every: 0,
         sort: 0,
-        columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280), col("Versão", 90), num("Processos", 60), more(num("Base", 90)), more(num("Tamanho (K)", 80)), more(num("Modificado em", 130)), more(num("Usos", 60)), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Nome original do arquivo", 130)), more(col("Direitos autorais", 200)), more(col("Baixado da Internet", 110))],
+        columns: &[col("Nome da imagem", 140), col("Descrição", 180), col("Nome da empresa", 130), col("PIDs", 140), col("Caminho", 280), col("Versão", 90), num("Processos", 60), more(num("Base", 90)), more(num("Tamanho (K)", 80)), more(num("Modificado em", 130)), more(num("Usos", 60)), more(col("Assinatura", 100)), more(col("Signatário", 160)), more(col("Nome original do arquivo", 130)), more(col("Direitos autorais", 200)), more(col("Baixado da Internet", 110)), more(num("Compilado em", 130)), more(col("Versão mínima do Windows", 160))],
     },
     Page { key: "charts", name: "Performance", branch: 1, every: 1, sort: -1, columns: &[] },
     Page {
@@ -252,6 +252,10 @@ pub static PAGES: [Page; 20] = [
             more(col("Quem mais pode trocar o arquivo", 190)),
             more(col("Variáveis de ambiente", 160)),
             more(num("Última mudança de estado", 230)),
+            more(num("Compilado em", 130)),
+            more(col("Versão mínima do Windows", 160)),
+            more(col("Nome original do arquivo", 130)),
+            more(col("Direitos autorais", 200)),
         ],
     },
     Page {
@@ -290,6 +294,30 @@ pub static PAGES: [Page; 20] = [
             more(col("Quem mais pode mudar", 160)),
             more(col("Quem mais pode iniciar ou parar", 190)),
             more(col("Quem mais pode trocar o arquivo", 190)),
+            col("Modelo do driver", 110),
+            col("Dispositivos que o usam", 220),
+            more(col("Arquivo do pacote", 110)),
+            more(num("Compilado em", 130)),
+            more(col("Versão mínima do Windows", 160)),
+            more(col("Nome original do arquivo", 130)),
+            more(col("Direitos autorais", 200)),
+            more(col("Fornecedor do driver", 140)),
+            more(col("Barramento", 80)),
+            more(col("Onde está", 180)),
+            more(col("Ligado a", 180)),
+            more(col("Filtros do dispositivo", 140)),
+            more(col("Identificadores de hardware", 260)),
+            more(col("Identificadores compatíveis", 260)),
+            more(col("Driver escolhido por", 200)),
+            more(col("Seção do pacote", 130)),
+            more(col("Identificador do dispositivo", 260)),
+            more(col("O que o dispositivo aceita", 220)),
+            more(col("Energia", 100)),
+            more(col("Acordar o computador", 120)),
+            more(num("Pool não paginado (K)", 100)),
+            more(num("Pool paginado (K)", 100)),
+            more(num("Pedidos em aberto", 80)),
+            more(num("Crescimento da memória (K)", 100)),
         ],
     },
     Page {
@@ -517,7 +545,13 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
             divide(rows, &[], cell(1));
         }
         SERVICES | DRIVERS => {
+            if page == DRIVERS {
+                divide(rows, &crate::drivers::SUBJECTS, |row| tr(crate::drivers::subject(row)));
+                // Os dispositivos e os pacotes, pela classe.
+                divide(rows, &[], |row| if ["device\\", "package\\", "class\\"].iter().any(|kind| row.key.starts_with(kind)) { row.cells[18].text.clone() } else { String::new() });
+            }
             divide(rows, &["Iniciados", "Parados"], |row| match row.cells.get(1).map_or("", |cell| cell.text.as_str()) {
+                _ if page == DRIVERS && crate::drivers::subject(row) != crate::drivers::SUBJECTS[1] => String::new(),
                 "" => String::new(),
                 state => tr(if state == tr("Parado") || state == tr("Parado com erro") { "Parados" } else { "Iniciados" }),
             });
@@ -541,7 +575,8 @@ pub fn apart(page: usize) -> bool {
 pub fn gather(page: usize, part: usize, pids: &[u32]) -> Vec<Row> {
     let mut rows = match page {
         MODULES => modules(pids),
-        SERVICES | DRIVERS => crate::services::rows(page),
+        SERVICES => crate::services::rows(page),
+        DRIVERS => crate::drivers::complete(crate::services::rows(page)),
         AUTORUNS => crate::autoruns::rows(),
         UNINSTALL => uninstallers(),
         USERS => crate::users::rows(),
@@ -1078,6 +1113,8 @@ fn modules(pids: &[u32]) -> Vec<Row> {
                 t(file.original),
                 t(file.copyright),
                 t(tr(crate::image::downloaded(&module.path))),
+                when(file.modified.and_then(|_| crate::image::built(&module.path))),
+                t(if file.modified.is_some() { crate::image::oldest_text(crate::image::about(&module.path).1) } else { String::new() }),
             ];
             Row { key, cells, pid: pids[0], path: module.path, ..Row::default() }
         })

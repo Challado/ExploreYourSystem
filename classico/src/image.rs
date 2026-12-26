@@ -47,6 +47,11 @@ const HEAD: usize = 4096;
 
 /// O começo de um arquivo, até `size` bytes.
 pub fn head(path: &str, size: usize) -> Vec<u8> {
+    part(path, 0, size)
+}
+
+/// Um pedaço de um arquivo, a partir de `from`.
+fn part(path: &str, from: u32, size: usize) -> Vec<u8> {
     let name = z(path);
     let file = crate::aw!(CreateFileA / CreateFileW(name.ptr(), 0x8000_0000, 3, 0, 3, 0, 0));
     if file == INVALID {
@@ -54,6 +59,9 @@ pub fn head(path: &str, size: usize) -> Vec<u8> {
     }
     let (mut bytes, mut got) = (alloc::vec![0u8; size], 0);
     unsafe {
+        if from != 0 {
+            SetFilePointer(file, from as i32, 0, 0);
+        }
         ReadFile(file, bytes.as_mut_ptr(), size as u32, &mut got, 0);
         CloseHandle(file);
     }
@@ -74,6 +82,35 @@ pub fn about(path: &str) -> ((&'static str, &'static str), (u16, u16)) {
         found => found,
     };
     (kind, oldest(&head))
+}
+
+/// Quando o arquivo foi compilado, em `FILETIME`. `None` quando não é um PE, ou quando o campo
+/// guarda outra coisa: um resumo do conteúdo, nas compilações que se repetem iguais.
+pub fn built(path: &str) -> Option<u64> {
+    stamped(&head(path, HEAD), |from, size| part(path, from, size), crate::text::present())
+}
+
+fn stamped(d: &[u8], part: impl Fn(u32, usize) -> Vec<u8>, now: u64) -> Option<u64> {
+    let at = u32_at(d, 0x3C) as usize;
+    if d.get(..2) != Some(b"MZ") || d.get(at..at.checked_add(0x100)?)?.get(..4) != Some(b"PE\0\0") {
+        return None;
+    }
+    let stamp = u32_at(d, at + 8);
+    let when = since_1970(stamp);
+    // Antes de 1993 não havia este formato; no futuro, o campo é outra coisa.
+    if stamp < 725_846_400 || when > now {
+        return None;
+    }
+    // A sétima pasta é a de depuração; uma entrada do tipo 16 avisa que ali não há data.
+    let folder = at + 24 + if u16_at(d, at + 24) == 0x20B { 112 } else { 96 } + 6 * 8;
+    let (debug, length) = (u32_at(d, folder), u32_at(d, folder + 4).min(28 * 32) as usize);
+    let table = at + 24 + u16_at(d, at + 20) as usize;
+    let place = (0..(u16_at(d, at + 6) as usize).min(96)).map(|i| table + i * 40).find_map(|s| {
+        let (start, size) = (u32_at(d, s + 12), u32_at(d, s + 16));
+        (debug != 0 && debug >= start && debug - start < size).then(|| debug - start + u32_at(d, s + 20))
+    });
+    let repeatable = place.is_some_and(|place| part(place, length).chunks_exact(28).any(|entry| u32_at(entry, 12) == 16));
+    (!repeatable).then_some(when)
 }
 
 fn oldest(head: &[u8]) -> (u16, u16) {
@@ -164,6 +201,31 @@ mod tests {
             bytes[new as usize + at..new as usize + at + 2].copy_from_slice(&value.to_le_bytes());
         }
         bytes
+    }
+
+    #[test]
+    fn quando_foi_compilado() {
+        let file = |stamp: u32, kind: u32| {
+            let mut b = alloc::vec![0u8; 0x400];
+            let mut put = |at: usize, bytes: &[u8]| b[at..at + bytes.len()].copy_from_slice(bytes);
+            put(0, b"MZ");
+            put(0x3C, &0x80u32.to_le_bytes());
+            put(0x80, b"PE\0\0\x4C\x01\x01\0");
+            put(0x88, &stamp.to_le_bytes());
+            put(0x94, &224u16.to_le_bytes());
+            put(0x98, &0x10Bu16.to_le_bytes());
+            put(0x98 + 96 + 48, &0x1010u32.to_le_bytes());
+            put(0x98 + 96 + 52, &28u32.to_le_bytes());
+            for (at, value) in [(12, 0x1000u32), (16, 0x200), (20, 0x200)] {
+                put(0x98 + 224 + at, &value.to_le_bytes());
+            }
+            put(0x21C, &kind.to_le_bytes());
+            b
+        };
+        let ask = |b: &[u8]| stamped(b, |from, size| b.get(from as usize..from as usize + size).unwrap_or(&[]).to_vec(), since_1970(1_200_000_000));
+        assert_eq!(ask(&file(996_000_000, 2)), Some(since_1970(996_000_000)));
+        // Um resumo no lugar da data, uma data do futuro, uma velha demais e o que não é um PE.
+        assert_eq!([ask(&file(996_000_000, 16)), ask(&file(1_300_000_000, 2)), ask(&file(5, 2)), ask(b"MZ"), ask(&[])], [None; 5]);
     }
 
     #[test]

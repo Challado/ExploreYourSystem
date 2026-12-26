@@ -38,11 +38,12 @@ pub struct Column {
 
 /// Colunas com o que veio do Windows ou dos programas (nomes, caminhos): não
 /// se traduzem, mesmo que o texto coincida com um nosso.
-const RAW: [&str; 56] = [
+const RAW: [&str; 71] = [
     // Dos serviços, dos drivers, das janelas e das contas.
     "Arquivo do pacote", "DLL do serviço", "Dele dependem", "Depende de", "Descrição do arquivo", "Grupo de carga", "Grupo de hospedagem", "Identificador do aplicativo", "Janela dona", "Monitor",
     "Pasta do cliente", "Quem mais pode mudar", "Quem mais pode iniciar ou parar", "Quem mais pode trocar o arquivo", "Instalado por", "SID do serviço", "Conta", "Nome completo", "Pasta do perfil", "Privilégios", "Identificador do dispositivo", "Identificador de segurança", "Versão",
-    "Nome dito pelo aparelho", "Ligado a", "Fornecedor do driver",
+    "Nome dito pelo aparelho", "Ligado a", "Fornecedor do driver", "Dispositivos que o usam", "Drivers que instala", "Nome original do pacote", "Onde está", "Do mesmo aparelho", "Dispositivos ligados a ele",
+    "Precisa dos dispositivos", "Filtros do dispositivo", "Pilha de drivers", "Identificadores de hardware", "Identificadores compatíveis", "Seção do pacote", "Nome no firmware", "Caminho físico", "Nome no núcleo",
     // Das execuções automáticas e dos desinstaladores.
     "Pasta", "Site", "Código", "Pacote guardado",
     // Das conexões.
@@ -240,6 +241,7 @@ pub const SECTIONS: [Section; 24] = [
             column("Nome original do arquivo", 170, false),
             column("Direitos autorais", 240, false),
             column("Baixado de", 240, false),
+            column("Versão mínima do Windows", 170, false),
         ],
         kind: Kind::Slow(modules),
     },
@@ -304,6 +306,11 @@ pub const SECTIONS: [Section; 24] = [
             column("Variáveis de ambiente", 240, false),
             column("Instalado por", 170, false),
             column("Última mudança de estado", 230, false),
+            column("Compilado em", 140, false),
+            column("Versão mínima do Windows", 170, false),
+            column("Proteções do arquivo", 200, false),
+            column("Nome original do arquivo", 170, false),
+            column("Direitos autorais", 240, false),
         ],
         kind: Kind::Slow(crate::services::services),
     },
@@ -350,6 +357,46 @@ pub const SECTIONS: [Section; 24] = [
             column("Quem mais pode iniciar ou parar", 210, false),
             column("Quem mais pode trocar o arquivo", 210, false),
             column("Instalado por", 170, false),
+            column("Modelo do driver", 130, false),
+            column("Dispositivos que o usam", 260, false),
+            column("Drivers que instala", 220, false),
+            column("Nome original do pacote", 150, false),
+            column("Compilado em", 140, false),
+            column("Versão mínima do Windows", 170, false),
+            column("Arquitetura", 90, false),
+            column("Proteções do arquivo", 200, false),
+            column("Recusado pela integridade da memória", 280, false),
+            column("Nome original do arquivo", 170, false),
+            column("Direitos autorais", 240, false),
+            column("CPU em interrupções (%)", 110, true),
+            column("Interrupções por segundo", 110, true),
+            column("Interrupção mais demorada (µs)", 120, true),
+            column("Pool não paginado (K)", 110, true),
+            column("Pool paginado (K)", 110, true),
+            column("Pedidos em aberto", 90, true),
+            column("Crescimento da memória (K)", 120, true),
+            column("Barramento", 100, false),
+            column("Onde está", 220, false),
+            column("Conexão", 170, false),
+            column("Do mesmo aparelho", 260, false),
+            column("Dispositivos ligados a ele", 260, false),
+            column("Precisa dos dispositivos", 220, false),
+            column("Filtros do dispositivo", 160, false),
+            column("Pilha de drivers", 260, false),
+            column("Identificadores de hardware", 320, false),
+            column("Identificadores compatíveis", 320, false),
+            column("Driver escolhido por", 260, false),
+            column("Seção do pacote", 160, false),
+            column("Nome no firmware", 170, false),
+            column("Versão do firmware", 170, false),
+            column("Caminho físico", 320, false),
+            column("Nome no núcleo", 160, false),
+            column("O que o dispositivo aceita", 260, false),
+            column("Como se retira", 200, false),
+            column("Desligar para poupar energia", 150, false),
+            column("Visto pela primeira vez", 140, false),
+            column("Conectado desde", 140, false),
+            column("Retirado pela última vez", 140, false),
         ],
         kind: Kind::Slow(crate::devices::drivers),
     },
@@ -633,8 +680,9 @@ pub struct Layout {
 pub const LAYOUTS: [Layout; 11] = [
     // Tarefas: a imagem e o PID logo depois do estado.
     Layout { section: 2, beside: &[(4, 1), (5, 4), (8, 1), (21, 11), (22, 21), (23, 19)], hidden: &[6, 7, 10, 15, 16, 17, 18, 19, 23] },
-    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7), (35, 4), (36, 35), (37, 36), (38, 37), (49, 11), (52, 20), (53, 20), (56, 26), (57, 37)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 54, 55, 56, 57] },
-    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6), (30, 6), (31, 30), (32, 27), (33, 32), (34, 30), (37, 23), (38, 23), (39, 19)], hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29, 36, 37, 39] },
+    Layout { section: 4, beside: &[(9, 0), (10, 4), (32, 8), (33, 7), (35, 4), (36, 35), (37, 36), (38, 37), (49, 11), (52, 20), (53, 20), (56, 26), (57, 37), (61, 31), (62, 61)], hidden: &[18, 21, 22, 23, 24, 25, 26, 30, 31, 34, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62] },
+    Layout { section: 5, beside: &[(8, 0), (9, 6), (10, 9), (27, 8), (28, 6), (30, 6), (31, 30), (32, 27), (33, 32), (34, 30), (37, 23), (38, 23), (39, 19), (40, 3), (41, 27), (51, 11), (53, 51), (43, 13), (42, 41)],
+        hidden: &[15, 16, 19, 20, 21, 22, 24, 25, 26, 29, 36, 37, 39, 43, 44, 45, 46, 47, 49, 50, 52, 54, 55, 56, 57, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79] },
     // Conexões: o serviço junto do programa, e o nome do destino junto do endereço dele.
     Layout { section: 6, beside: &[(8, 1), (17, 5), (18, 6), (9, 7), (10, 7), (22, 2), (24, 0), (29, 14)], hidden: &[9, 21, 23, 26, 27, 28] },
     Layout { section: 7, beside: &[(5, 2), (18, 8), (19, 18), (20, 16)], hidden: &[12, 14, 15, 16, 20] },
@@ -643,7 +691,7 @@ pub const LAYOUTS: [Layout; 11] = [
     Layout { section: 9, beside: &[(4, 2), (5, 4), (6, 5), (7, 6), (8, 7), (9, 8), (18, 1), (20, 4), (21, 20)], hidden: &crate::programs::TUCKED },
     Layout { section: 10, beside: &[(27, 2)], hidden: &[16, 17, 26] },
     // Módulos: a versão e a descrição logo depois do produto; conferir a assinatura de tudo é demorado.
-    Layout { section: 3, beside: &[(5, 1), (6, 5), (7, 3)], hidden: &[8, 10, 11, 12, 13, 14, 16, 17] },
+    Layout { section: 3, beside: &[(5, 1), (6, 5), (7, 3)], hidden: &[8, 10, 11, 12, 13, 14, 16, 17, 19] },
     Layout { section: 14, beside: &[(8, 3)], hidden: &[6, 7, 9] },
     Layout { section: 17, beside: &[(5, 3)], hidden: &[] },
 ];
@@ -934,6 +982,7 @@ fn modules(pids: Vec<u32>) -> Data {
                 info.original,
                 info.copyright,
                 crate::origin::of(&icon).text(),
+                header.oldest_text(),
             ];
             Row { key, cells, icon, group: 0 }
         })

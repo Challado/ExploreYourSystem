@@ -3,6 +3,26 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.13.0
+
+**Novo**
+- Drivers ganhou 40 colunas. As mais úteis já aparecem, e as outras se ligam com o botão direito no cabeçalho da lista:
+  - de cada driver: o modelo (KMDF, WDM, NDIS, minifiltro…), que dispositivos o usam, o pacote de onde veio, quando foi
+    compilado, a versão mínima do Windows, as proteções do arquivo e se a integridade da memória o recusaria, com o motivo
+  - quanto do processador cada driver gasta em interrupções, quantas por segundo e a mais demorada: é o que mostra quem faz
+    o som picotar e o jogo engasgar (do Windows 8 em diante)
+  - de cada dispositivo: barramento, onde está, velocidade da conexão, a que está ligado, de quem precisa, filtros, pilha de drivers,
+    identificadores, versão do firmware, o que ele aceita, como se retira, se o Windows pode desligá-lo para poupar energia
+    e quando foi visto pela primeira e pela última vez
+- Memória do núcleo por etiqueta: quanto os drivers e o Windows pedem, quanto cresceu desde que o programa abriu e que drivers
+  usam cada etiqueta. É por aí que se acha um driver que vaza memória
+- Falhas que o Windows anotou de cada driver e de cada dispositivo: o que não carregou, o que não iniciou e o que foi barrado
+- Filtros novos em Drivers: modelo, barramento, com falhas registradas, recusados pela integridade da memória
+- Serviços: quando o arquivo foi compilado, a versão mínima do Windows, as proteções, o nome original e os direitos autorais;
+  Módulos: a versão mínima do Windows
+- Windows clássicos: Drivers mostra também os dispositivos, os que têm problema, os pacotes instalados, os filtros de cada classe e
+  a memória do núcleo por etiqueta, com 24 colunas novas; Serviços e Módulos ganharam as suas
+
 ## 0.12.0
 
 **Novo**

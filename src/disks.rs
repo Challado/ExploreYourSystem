@@ -26,7 +26,7 @@ use std::time::{Duration, Instant};
 use windows::Win32::Devices::DeviceAndDriverInstallation::{
     ALLOC_LOG_CONF, CM_Free_Log_Conf_Handle, CM_Free_Res_Des_Handle, CM_Get_First_Log_Conf, CM_Get_Next_Res_Des, CM_Get_Res_Des_Data, CM_Get_Res_Des_Data_Size, CM_RESTYPE, ResType_DMA, ResType_IO, ResType_IRQ, ResType_Mem, ResType_MemLarge,
     CM_GET_DEVICE_INTERFACE_LIST_PRESENT, CM_Get_DevNode_PropertyW, CM_Get_DevNode_Status, CM_Get_Device_IDW, CM_Get_Device_Interface_List_SizeW, CM_Get_Device_Interface_ListW, CM_Get_Parent, CM_LOCATE_DEVNODE_NORMAL, CM_LOCATE_DEVNODE_PHANTOM,
-    CM_Locate_DevNodeW, CR_SUCCESS,
+    CM_Locate_DevNodeW, CR_BUFFER_SMALL, CR_SUCCESS,
 };
 use windows::Win32::Foundation::{DEVPROPKEY, GENERIC_READ, GENERIC_WRITE};
 use windows::Win32::Storage::FileSystem::{FindFirstVolumeW, FindNextVolumeW, FindVolumeClose, GetDiskFreeSpaceExW, GetDiskFreeSpaceW, GetLogicalDrives, GetVolumeInformationW, GetVolumePathNamesForVolumeNameW, QueryDosDeviceW};
@@ -320,11 +320,22 @@ impl Node {
     }
 
     pub(crate) fn property(self, key: &DEVPROPKEY) -> Vec<u8> {
-        let mut buffer = [0u64; 128];
-        let (mut kind, mut size) = (Default::default(), size_of_val(&buffer) as u32);
-        let found = unsafe { CM_Get_DevNode_PropertyW(self.0, key, &mut kind, Some(buffer.as_mut_ptr() as *mut u8), &mut size, 0) } == CR_SUCCESS;
-        let bytes: Vec<u8> = buffer.iter().flat_map(|v| v.to_le_bytes()).collect();
-        if found { bytes[..(size as usize).min(bytes.len())].to_vec() } else { Vec::new() }
+        let mut buffer = vec![0u64; 128];
+        // A segunda vez é para as listas compridas: a primeira resposta diz de quanto precisa.
+        for _ in 0..2 {
+            let (mut kind, mut size) = (Default::default(), buffer.len() as u32 * 8);
+            let found = unsafe { CM_Get_DevNode_PropertyW(self.0, key, &mut kind, Some(buffer.as_mut_ptr() as *mut u8), &mut size, 0) };
+            if found == CR_SUCCESS {
+                let mut bytes: Vec<u8> = buffer.iter().flat_map(|v| v.to_le_bytes()).collect();
+                bytes.truncate(size as usize);
+                return bytes;
+            }
+            if found != CR_BUFFER_SMALL || size > 1 << 20 {
+                break;
+            }
+            buffer = vec![0; (size as usize).div_ceil(8)];
+        }
+        Vec::new()
     }
 
     pub(crate) fn text(self, key: &DEVPROPKEY) -> String {
