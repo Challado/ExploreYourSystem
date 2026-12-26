@@ -1,29 +1,19 @@
-# Só à mão: abre o programa dezenas de vezes, à procura de uma queda que só acontece às
-# vezes, e mostra onde ela foi. Não publica nada.
+# Só à mão: abre o programa em várias máquinas recém-ligadas, à procura de uma queda que só
+# acontece às vezes, e mostra onde ela foi. Não publica nada.
 name: Insistir
 on:
   workflow_dispatch:
     inputs:
-      rodadas:
-        description: Quantas rodadas, de seis janelas cada uma
-        default: "20"
+      alvo:
+        description: O alvo do compilador
+        default: i686-win7-windows-msvc
 
 permissions:
   contents: read
 
 jobs:
-  insistir:
-    name: ${{ matrix.alvo }}
+  compilar:
     runs-on: windows-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - alvo: i686-win7-windows-msvc
-            depurador: x86
-          - alvo: x86_64-win7-windows-msvc
-            depurador: x64
     steps:
       - uses: actions/checkout@v5
       - name: Rust
@@ -35,8 +25,34 @@ jobs:
         env:
           RUSTC_BOOTSTRAP: "1"
           RUSTFLAGS: -C target-feature=+crt-static --cfg windows_slim_errors -C link-arg=/MAP:${{ github.workspace }}\mapa.txt
-        run: cargo build --release --locked "-Zbuild-std=std,panic_abort" --target ${{ matrix.alvo }}
-      - name: Abrir muitas vezes
+          CARGO_PROFILE_RELEASE_DEBUG: "1"
+          CARGO_PROFILE_RELEASE_STRIP: "false"
+        run: |
+          cargo build --release --locked "-Zbuild-std=std,panic_abort" --target ${{ inputs.alvo }}
+          mkdir pronto
+          copy target/${{ inputs.alvo }}/release/exploreyoursystem.exe pronto
+          copy target/${{ inputs.alvo }}/release/exploreyoursystem.pdb pronto
+          copy mapa.txt pronto
+      - uses: actions/upload-artifact@v5
+        with:
+          name: programa
+          path: pronto
+
+  abrir:
+    needs: compilar
+    name: máquina ${{ matrix.qual }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        qual: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: programa
+          path: pronto
+      - name: Abrir
         run: |
           $quedas = Join-Path $env:RUNNER_TEMP 'quedas'
           mkdir $quedas | Out-Null
@@ -45,15 +61,26 @@ jobs:
           Set-ItemProperty $chave DumpFolder $quedas
           Set-ItemProperty $chave DumpType 1 -Type DWord
           Set-ItemProperty $chave DumpCount 5 -Type DWord
-          $programa = Resolve-Path "target/${{ matrix.alvo }}/release/exploreyoursystem.exe"
+          $pasta = Resolve-Path pronto
+          # O programa só deixa abrir um por vez, por um nome que cada cópia aqui tem diferente.
+          $letras = [Text.Encoding]::GetEncoding(28591)
+          $inteiro = $letras.GetString([IO.File]::ReadAllBytes("$pasta\exploreyoursystem.exe"))
+          $nome = $letras.GetString([Text.Encoding]::Unicode.GetBytes('Local\ExploreYourSystem'))
+          "O nome aparece $(($inteiro.Split([string[]]@($nome), [StringSplitOptions]::None)).Count - 1) vezes"
+          foreach ($qual in 1..8) {
+            $outro = $letras.GetString([Text.Encoding]::Unicode.GetBytes("Local\ExploreYourSyst$qual" + 'm'))
+            [IO.File]::WriteAllBytes("$pasta\copia-$qual.exe", $letras.GetBytes($inteiro.Replace($nome, $outro)))
+          }
           $caiu = 0
-          foreach ($vez in 1..${{ inputs.rodadas }}) {
-            $abertos = foreach ($qual in 1..6) {
-              $ini = Join-Path $env:RUNNER_TEMP "teste-$qual.ini"
+          foreach ($vez in 1..12) {
+            # A primeira vez é como na publicação: um só, na máquina fria. Depois, uma bateria.
+            $nomes = if ($vez -eq 1) { 'exploreyoursystem' } else { 1..8 | ForEach-Object { "copia-$_" } }
+            $abertos = foreach ($qual in $nomes) {
+              $ini = Join-Path $env:RUNNER_TEMP "$qual.ini"
               Set-Content $ini 'ui.language=pt'
-              Start-Process $programa -ArgumentList '--offscreen', '--window', '--config', $ini -PassThru
+              Start-Process "$pasta\$qual.exe" -ArgumentList '--offscreen', '--window', '--config', $ini -PassThru
             }
-            Start-Sleep 12
+            Start-Sleep 14
             foreach ($um in $abertos) {
               $um.Refresh()
               if ($um.HasExited) { $caiu++; "Rodada ${vez}: fechou sozinho, código $('{0:X8}' -f $um.ExitCode)" } else { Stop-Process -Id $um.Id -Force }
@@ -62,17 +89,12 @@ jobs:
           }
           "Quedas: $caiu"
           Start-Sleep 5
-          $cdb = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\${{ matrix.depurador }}\cdb.exe"
+          $cdb = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\${{ startsWith(inputs.alvo, 'x86') && 'x64' || 'x86' }}\cdb.exe"
           "Depurador: $(Test-Path $cdb)"
-          Get-ChildItem $quedas
+          Get-ChildItem $quedas | ForEach-Object Name
           foreach ($queda in Get-ChildItem $quedas -Filter *.dmp | Select-Object -First 3) {
             "===== $($queda.Name)"
-            if (Test-Path $cdb) { & $cdb -z $queda.FullName -c '.ecxr; r; u eip-20 L20; kb 60; dps esp L100; ~*k 30; lm; q' }
+            if (Test-Path $cdb) { & $cdb -z $queda.FullName -y $pasta -c '.reload /i /f; .ecxr; r; kn 60; dps @$csp L80; ~*kn 25; lm; q' }
           }
           Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1000 } -MaxEvents 5 -ErrorAction SilentlyContinue | ForEach-Object Message
           if ($caiu) { exit 1 }
-      - uses: actions/upload-artifact@v5
-        if: failure()
-        with:
-          name: mapa-${{ matrix.depurador }}
-          path: mapa.txt
