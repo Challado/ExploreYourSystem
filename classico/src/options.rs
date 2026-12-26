@@ -10,7 +10,8 @@ use crate::pages::PAGES;
 use crate::reg::Key;
 use crate::sensors::DIRECT;
 use crate::text::*;
-use crate::tray::{HINTS, ICONS, LINES, OUTSIDE, OUTSIDE_SENSORS};
+use crate::tray::{HINTS, LINES};
+use crate::trayicons::{self, HEAT, ICONS, OUTSIDE, PLACES, Slot};
 use crate::ui::*;
 use crate::win::*;
 use crate::{alerts, aw, divider, limits, usage, window};
@@ -28,6 +29,16 @@ const RESTORE: usize = 52;
 const KEPT: usize = 53;
 /// O que abre o cadastro dos sensores externos.
 const EXTERNAL: usize = 54;
+/// Mais um ícone de sensores, e um a menos.
+const ADD: usize = 55;
+const DROP: usize = 56;
+/// Os campos do ícone escolhido entre os que podem ser vários: não são chaves gravadas, e o que
+/// está neles vai para o `Draft` dele.
+const WHICH: &str = "*which";
+const SHOWN: &str = "*shown";
+const STYLE: &str = "*style";
+const COLORS: [&str; 2] = ["*color1", "*color2"];
+const SENSORS: [&str; 2] = ["*first", "*second"];
 const FIRST: usize = 100;
 const RISK: &str = "O programa vai conversar direto com o chip de sensores da placa-mãe, só para ler temperaturas, ventoinhas e tensões. Se outra placa usar as mesmas portas, ou se outro programa estiver lendo o chip ao mesmo tempo, o computador pode travar: salve o que estiver aberto antes. Quer ligar mesmo assim?";
 const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
@@ -53,8 +64,54 @@ struct Dialog {
     labels: Vec<(usize, H)>,
     /// Os idiomas da lista, na ordem dela.
     languages: Vec<&'static str>,
-    /// As chaves dos sensores das duas listas do ícone de clima, na ordem delas.
+    /// Os ícones que podem ser vários, como estão na caixa; qual deles aparece; e as chaves das
+    /// duas listas de sensores, na ordem delas.
+    drafts: Vec<Draft>,
+    at: usize,
     sensors: [Vec<String>; 2],
+    drop: H,
+}
+
+/// Um ícone de sensores ou de uma fonte, com as escolhas ainda não gravadas.
+#[derive(Clone)]
+struct Draft {
+    slot: Slot,
+    now: Looks,
+    /// O que estava gravado ao abrir: só se grava o que mudou.
+    before: Looks,
+}
+
+#[derive(Clone, PartialEq)]
+struct Looks {
+    on: bool,
+    style: i32,
+    colors: [u32; 2],
+    sensors: [String; 2],
+}
+
+impl Draft {
+    fn new(config: &crate::config::Config, slot: Slot) -> Self {
+        let sensors = PLACES.map(|part| config.get(&slot.key(part)).unwrap_or("").to_string());
+        let now = Looks { on: slot.shown(config), style: slot.style(config), colors: [0, 1].map(|i| slot.color(config, i)), sensors };
+        Self { slot, before: now.clone(), now }
+    }
+    fn write(&self, config: &mut crate::config::Config) {
+        let (slot, now, before) = (&self.slot, &self.now, &self.before);
+        if now.on != before.on {
+            config.set(&slot.show_key(), now.on as i32);
+        }
+        if now.style != before.style {
+            config.set(&slot.key("style"), now.style);
+        }
+        for i in 0..2 {
+            if now.colors[i] != before.colors[i] {
+                config.set(&slot.key(&format!("color{}", i + 1)), now.colors[i] as i32);
+            }
+            if now.sensors[i] != before.sensors[i] {
+                config.set(&slot.key(PLACES[i]), &now.sensors[i]);
+            }
+        }
+    }
 }
 
 static DIALOG: Global<Option<Dialog>> = Global::new(None);
@@ -127,9 +184,10 @@ impl Builder {
         self.label(text, at);
         self.y += at.height() + self.px(5);
     }
-    fn button(&mut self, id: usize, text: &str, at: Rect) {
+    fn button(&mut self, id: usize, text: &str, at: Rect) -> H {
         let made = control("BUTTON", &tr(text), 0x1_0000, at, self.window, id, self.font);
         self.out.labels.push((self.tab, made));
+        made
     }
     fn check(&mut self, key: &str, text: &str, on: bool) {
         self.check_in(0, 460, key, text, on);
@@ -215,7 +273,7 @@ pub fn open_at(owner: H, tab: usize) {
     // textos por cima ficariam com um fundo diferente.
     place(tabs, Rect { bottom: page.top, ..around });
     page = Rect::new(page.left + s(8), page.top + s(8), page.right - s(6), page.bottom);
-    let out = Dialog { window: made, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new(), sensors: Default::default() };
+    let out = Dialog { window: made, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new(), drafts: Vec::new(), at: 0, sensors: Default::default(), drop: 0 };
     let mut b = Builder { tab: 0, window: made, font, unit, area: page, y: page.top, out };
     fields(&mut b);
     // Na linha dos botões, só com a aba "Geral": no corpo dela falta altura em alguns idiomas.
@@ -229,6 +287,7 @@ pub fn open_at(owner: H, tab: usize) {
         control("BUTTON", &text, if id == 1 { 0x1_0001 } else { 0x1_0000 }, Rect::new(x, y, x + s(82), y + button), made, id, font);
     }
     DIALOG.set(Some(b.out));
+    list_drafts();
     send(tabs, 0x130C, tab, 0);
     show_tab(tab);
     begin_dialog(made, owner, tabs);
@@ -258,7 +317,7 @@ fn fields(b: &mut Builder) {
     b.label("Com a página Rede ou a Sensores aberta, manda um pacote de teste ao roteador e ao servidor de nomes a cada 5 segundos e pergunta ao roteador o que ele sabe da Internet.", at);
 
     (b.tab, b.y) = (1, b.area.top);
-    for icon in &ICONS {
+    for icon in &ICONS[..HEAT] {
         if icon.show.is_empty() {
             let at = b.row(0, 400, 17);
             b.label(icon.name, at);
@@ -266,10 +325,10 @@ fn fields(b: &mut Builder) {
         } else {
             b.check(icon.key, icon.show, config.on(icon.key, false));
         }
-        // O estilo e as cores numa linha só: são cinco ícones, e a tela pode ser a de 640x480.
+        // O estilo e as cores numa linha só: a tela pode ser a de 640x480.
         let key = format!("{}.style", icon.key);
         b.beside("Estilo:", 16, 58);
-        b.combo_in(&key, &texts(&icon.style_names()), config.number(&key, icon.usual) as usize, 76, 126);
+        b.combo_in(&key, &texts(&crate::draw::STYLES), config.number(&key, icon.usual) as usize, 76, 126);
         for n in 0..2 {
             if !icon.labels[n].is_empty() {
                 let key = format!("{}.color{}", icon.key, n + 1);
@@ -278,15 +337,31 @@ fn fields(b: &mut Builder) {
         }
         b.y += b.px(25);
     }
-    for place in 0..2 {
-        let (names, keys, at) = crate::outsidebox::choices(place);
+    // Os de sensores e os das fontes podem ser muitos: a primeira lista diz de qual se fala.
+    b.out.drafts = trayicons::slots(&config).into_iter().filter(|slot| slot.icon >= HEAT).map(|slot| Draft::new(&config, slot)).collect();
+    b.y += b.px(4);
+    b.beside("Ícone:", 0, 74);
+    b.combo_in(WHICH, &[], 0, 76, 196);
+    let at = b.row(284, 176, 21);
+    b.check_at(SHOWN, "Mostrar na bandeja", false, at);
+    b.y += b.px(25);
+    b.beside("Estilo:", 16, 58);
+    b.combo_in(STYLE, &[], 0, 76, 126);
+    for (n, key) in COLORS.into_iter().enumerate() {
+        b.color(key, ICONS[HEAT].labels[n], 0, 208 + n as i32 * 134);
+    }
+    b.y += b.px(25);
+    for (place, key) in SENSORS.into_iter().enumerate() {
         let left = 16 + place as i32 * 228;
-        b.beside(&format!("{}:", fill("Sensor {0}", &[&(place + 1).to_string()])), left, 68);
-        b.combo_in(OUTSIDE_SENSORS[place], &names, at, left + 70, 150);
-        b.out.sensors[place] = keys;
+        b.beside(&format!("{}:", fill("Sensor {0}", &[&(place + 1).to_string()])), left, 58);
+        b.combo_in(key, &[], 0, left + 60, 160);
     }
     b.y += b.px(26);
-    let at = b.row(16, 300, 23);
+    let at = b.row(0, 122, 23);
+    b.button(ADD, "Acrescentar outro", at);
+    let at = b.row(126, 106, 23);
+    b.out.drop = b.button(DROP, "Remover este", at);
+    let at = b.row(236, 228, 23);
     b.button(EXTERNAL, crate::outsidebox::LABEL, at);
     b.y += b.px(27);
     for (key, text) in HINTS {
@@ -307,8 +382,10 @@ fn fields(b: &mut Builder) {
         ends[half] = b.y;
     }
     b.y = ends[0].max(ends[1]) + b.px(6);
-    let at = b.row(0, 300, 23);
+    let at = b.row(0, 226, 23);
     b.button(CHOSEN, "Sensores no popup…", at);
+    let at = b.row(232, 232, 23);
+    b.button(EXTERNAL, crate::outsidebox::LABEL, at);
 
     (b.tab, b.y) = (3, b.area.top);
     let at = b.row(0, 400, 17);
@@ -393,21 +470,114 @@ fn fill_combo(combo: H, items: &[String], chosen: usize) {
     send(combo, 0x14E, chosen, 0);
 }
 
-/// O cadastro dos sensores externos, aberto daqui, mudou as listas do ícone deles: a escolha
-/// ainda não gravada fica, se o sensor ainda existe.
+fn control_of(key: &str) -> H {
+    dialog(|d| d.fields.iter().find(|f| f.key == key).map(|f| f.window)).flatten().unwrap_or(0)
+}
+
+/// Guarda no rascunho do ícone à vista o que está nos campos.
+fn gather() {
+    let picked = |key: &str| usize::try_from(send(control_of(key), 0x147, 0, 0)).ok();
+    let (on, style, sensors) = (send(control_of(SHOWN), 0xF0, 0, 0) == 1, picked(STYLE), SENSORS.map(picked));
+    dialog(|d| {
+        let colors = COLORS.map(|key| d.fields.iter().find(|f| f.key == key).map_or(0, |f| if let Kind::Color(color) = f.kind { color } else { 0 }));
+        let sensors = [0, 1].map(|place| sensors[place].and_then(|at| d.sensors[place].get(at).cloned()));
+        let Some(draft) = d.drafts.get_mut(d.at) else { return };
+        (draft.now.on, draft.now.colors) = (on, colors);
+        draft.now.style = style.map_or(draft.now.style, |style| style as i32);
+        for (own, chosen) in draft.now.sensors.iter_mut().zip(sensors) {
+            *own = chosen.unwrap_or_else(|| own.clone());
+        }
+    });
+}
+
+/// Refaz a lista dos ícones que podem ser vários e mostra o escolhido.
+fn list_drafts() {
+    let Some((slots, at)) = dialog(|d| {
+        d.at = d.at.min(d.drafts.len().max(1) - 1);
+        (d.drafts.iter().map(|draft| draft.slot.clone()).collect::<Vec<_>>(), d.at)
+    }) else {
+        return;
+    };
+    let names: Vec<String> = slots.iter().map(Slot::label).collect();
+    fill_combo(control_of(WHICH), &names, at);
+    show_draft();
+}
+
+/// Põe nos campos as escolhas do ícone à vista.
+fn show_draft() {
+    let Some(Some((draft, drop))) = dialog(|d| Some((d.drafts.get(d.at)?.clone(), d.drop))) else { return };
+    let (slot, now) = (&draft.slot, &draft.now);
+    send(control_of(SHOWN), 0xF1, now.on as usize, 0);
+    let styles: Vec<String> = slot.styles().iter().map(|name| tr(name)).collect();
+    fill_combo(control_of(STYLE), &styles, (now.style.max(0) as usize).min(styles.len() - 1));
+    for (key, color) in COLORS.into_iter().zip(now.colors) {
+        dialog(|d| d.fields.iter_mut().filter(|f| f.key == key).for_each(|f| f.kind = Kind::Color(color)));
+        unsafe { InvalidateRect(control_of(key), core::ptr::null(), 1) };
+    }
+    for (place, key) in SENSORS.into_iter().enumerate() {
+        let Some(choice) = with(|app| trayicons::choices(slot, place, &now.sensors[place], app.sensors.all())) else { return };
+        fill_combo(control_of(key), &choice.names, choice.now);
+        dialog(|d| d.sensors[place] = choice.keys);
+    }
+    // O primeiro só se desliga; o das fontes sai com a fonte.
+    unsafe { EnableWindow(drop, (slot.icon == HEAT && !slot.id.is_empty()) as i32) };
+}
+
+/// Mais um ícone de sensores, já ligado; como tudo aqui, só vale com o OK.
+fn add_heat() {
+    gather();
+    let config = with(|app| app.config.clone());
+    dialog(|d| {
+        let heats = d.drafts.iter().filter(|draft| draft.slot.icon == HEAT).count();
+        let taken: Vec<String> = d.drafts[1..heats].iter().map(|draft| draft.slot.id.clone()).collect();
+        let (Some(slot), Some(config)) = (trayicons::next_heat(&taken), config) else { return };
+        // Um número que já foi de outro, tirado agora há pouco: começa do zero.
+        let fresh = Draft { slot, ..Draft::new(&config, Slot::heat("0")) };
+        let now = Looks { on: true, ..fresh.now };
+        d.drafts.insert(heats, Draft { now, ..fresh });
+        d.at = heats;
+    });
+    list_drafts();
+}
+
+fn drop_heat() {
+    dialog(|d| {
+        if d.drafts.get(d.at).is_some_and(|draft| draft.slot.icon == HEAT && !draft.slot.id.is_empty()) {
+            d.drafts.remove(d.at);
+            d.at -= 1;
+        }
+    });
+    list_drafts();
+}
+
+/// O cadastro dos sensores externos, aberto daqui, mudou as fontes ou quais têm ícone (o que lá se
+/// marca vale na hora): o que ainda não foi gravado dos outros campos fica.
 pub fn refresh_outside() {
-    for (place, name) in OUTSIDE_SENSORS.iter().enumerate() {
-        let Some(Some((combo, before))) = dialog(|d| Some((d.fields.iter().find(|f| f.key == *name)?.window, d.sensors[place].clone()))) else { return };
-        let picked = usize::try_from(send(combo, 0x147, 0, 0)).ok().and_then(|at| before.get(at));
-        let (names, keys, at) = crate::outsidebox::choices(place);
-        let at = picked.and_then(|key| keys.iter().position(|known| known == key)).unwrap_or(at);
-        fill_combo(combo, &names, at);
-        dialog(|d| d.sensors[place] = keys);
+    if window_open() == 0 {
+        return;
     }
-    let icon = &ICONS[OUTSIDE];
-    if let Some(check) = dialog(|d| d.fields.iter().find(|f| f.key == icon.key).map(|f| f.window)).flatten() {
-        send(check, 0xF1, with(|app| icon.shown(app)).unwrap_or(false) as usize, 0);
-    }
+    gather();
+    let Some(config) = with(|app| app.config.clone()) else { return };
+    let slots: Vec<Slot> = trayicons::slots(&config).into_iter().filter(|slot| slot.icon == OUTSIDE).collect();
+    dialog(|d| {
+        let seen = d.drafts.get(d.at).map(|draft| draft.slot.clone());
+        let mut before: Vec<Draft> = core::mem::take(&mut d.drafts);
+        d.drafts.extend(before.iter().filter(|draft| draft.slot.icon == HEAT).cloned());
+        for slot in slots {
+            let saved = Draft::new(&config, slot);
+            d.drafts.push(match before.iter().position(|draft| draft.slot == saved.slot) {
+                Some(at) => Draft { slot: saved.slot, now: Looks { on: saved.now.on, ..before.swap_remove(at).now }, before: saved.before },
+                None => saved,
+            });
+        }
+        d.at = d.drafts.iter().position(|draft| Some(&draft.slot) == seen.as_ref()).unwrap_or(0);
+    });
+    list_drafts();
+}
+
+/// Marca uma caixinha que outra caixa acabou de ligar.
+pub fn mark(key: &str) {
+    send(control_of(key), 0xF1, 1, 0);
 }
 
 fn show_tab(tab: usize) {
@@ -419,9 +589,10 @@ fn show_tab(tab: usize) {
 
 /// Grava o que está na caixa e aplica.
 fn accept() -> bool {
-    let Some((window, languages, sensors, fields)) = dialog(|d| {
+    gather();
+    let Some((window, languages, drafts, fields)) = dialog(|d| {
         let fields = d.fields.iter().map(|f| (f.key.clone(), f.window, match f.kind { Kind::Check => 0, Kind::Combo => 1, Kind::Color(_) => 2 }, match f.kind { Kind::Color(c) => c, _ => 0 })).collect::<Vec<_>>();
-        (d.window, d.languages.clone(), d.sensors.clone(), fields)
+        (d.window, d.languages.clone(), d.drafts.clone(), fields)
     }) else {
         return true;
     };
@@ -432,6 +603,9 @@ fn accept() -> bool {
             1 => send(control, 0x147, 0, 0) as i32,
             _ => color as i32,
         };
+        if key.starts_with('*') {
+            continue;
+        }
         if key.is_empty() {
             if (value != 0) != starts_with_windows() && !start_with_windows(value != 0) {
                 tell(window, &fill("Não foi possível concluir a operação em {0}.", &[&tr("Iniciar com o Windows")]));
@@ -439,8 +613,6 @@ fn accept() -> bool {
             }
         } else if key == "language" {
             values.push((key, languages.get(value as usize).copied().unwrap_or("").to_string()));
-        } else if let Some(place) = OUTSIDE_SENSORS.iter().position(|name| *name == key) {
-            values.push((key, sensors[place].get(value as usize).cloned().unwrap_or_default()));
         } else {
             values.push((key, value.to_string()));
         }
@@ -457,6 +629,9 @@ fn accept() -> bool {
         for (key, value) in &values {
             app.config.set(key, value);
         }
+        let heats: Vec<String> = drafts.iter().map(|draft| &draft.slot).filter(|slot| slot.icon == HEAT && !slot.id.is_empty()).map(|slot| slot.id.clone()).collect();
+        trayicons::keep_heats(&mut app.config, &heats);
+        drafts.iter().for_each(|draft| draft.write(&mut app.config));
         app.config.get("language").unwrap_or("").to_string()
     })
     .unwrap_or_default();
@@ -489,6 +664,14 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     RESTORE => crate::restore_all(window),
                     KEPT => crate::keeplist::open(window),
                     EXTERNAL => crate::outsidebox::open(window),
+                    ADD => add_heat(),
+                    DROP => drop_heat(),
+                    id if id >= FIRST && w >> 16 == 1 && dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == WHICH)) == Some(true) => {
+                        gather();
+                        let at = send(l as H, 0x147, 0, 0).max(0) as usize;
+                        dialog(|d| d.at = at);
+                        show_draft();
+                    }
                     id if id >= FIRST && w >> 16 == 0 => {
                         // O que pode fazer mal ao computador só se liga depois do aviso.
                         let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);

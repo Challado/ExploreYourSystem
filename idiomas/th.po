@@ -4786,9 +4786,6 @@ msgstr "ไอคอนเซ็นเซอร์"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "แสดงไอคอนเซ็นเซอร์ (อุณหภูมิ พัดลม…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "ไอคอนเซ็นเซอร์ (อุณหภูมิ พัดลม…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "สี (เซ็นเซอร์ตัวแรกและตัวที่สอง)"
 
@@ -21466,9 +21463,6 @@ msgstr "สภาพอากาศ"
 msgid "Clima e sensores externos"
 msgstr "สภาพอากาศและเซ็นเซอร์ภายนอก"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "สภาพอากาศและเซ็นเซอร์ภายนอก — ยังไม่ได้เพิ่มรายการใด: คลิกขวา"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "ขีดจำกัดของเซ็นเซอร์ เซ็นเซอร์ภายนอก ตัวเลือกถาวรของแต่ละโปรแกรม และเครื่องมือ"
 
@@ -21484,24 +21478,6 @@ msgstr "เซ็นเซอร์ภายนอก (ตัวที่อย�
 msgid "Clima: o céu"
 msgstr "สภาพอากาศ: ท้องฟ้า"
 
-msgid "Ícone de clima"
-msgstr "ไอคอนสภาพอากาศ"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "ไอคอนสภาพอากาศและเซ็นเซอร์ภายนอก"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "แสดงไอคอนสภาพอากาศและเซ็นเซอร์ภายนอก"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "แสดงไอคอนสภาพอากาศและเซ็นเซอร์ภายนอกในถาด"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "แสดงในไอคอนสภาพอากาศและเซ็นเซอร์ภายนอก (ตัวแรก)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "แสดงในไอคอนสภาพอากาศและเซ็นเซอร์ภายนอก (ตัวที่สอง)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "สภาพอากาศ: ภาพท้องฟ้าด้านบน เซ็นเซอร์ตัวแรกด้านล่าง"
 
@@ -21510,12 +21486,6 @@ msgstr "สภาพอากาศ: เฉพาะภาพท้องฟ้�
 
 msgid "As do clima (amarelo e azul)"
 msgstr "สีของสภาพอากาศ (เหลืองและน้ำเงิน)"
-
-msgid "O primeiro do cadastro"
-msgstr "ตัวแรกที่เพิ่มไว้"
-
-msgid "O segundo do cadastro"
-msgstr "ตัวที่สองที่เพิ่มไว้"
 
 msgid "Endereço ou lugar"
 msgstr "ที่อยู่หรือสถานที่"
@@ -21534,9 +21504,6 @@ msgstr "แก้ไข…"
 
 msgid "Ler agora"
 msgstr "อ่านตอนนี้"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "นำ {0} ออกหรือไม่ เซ็นเซอร์ของแหล่งนี้จะหายไปจากรายการ ไอคอน และป๊อปอัป"
 
 msgid "Onde este computador está"
 msgstr "ตำแหน่งที่คอมพิวเตอร์เครื่องนี้อยู่"
@@ -22086,3 +22053,69 @@ msgstr "เข้ารหัส (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "เซิร์ฟเวอร์ MQTT"
+
+msgid "Mostrar na bandeja"
+msgstr "แสดงในถาด"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "แสดงในถาดเป็นไอคอนแยก"
+
+msgid "Só na página Sensores"
+msgstr "เฉพาะในหน้าเซ็นเซอร์"
+
+msgid "Aparece em"
+msgstr "แสดงใน"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "นำ {0} ออกหรือไม่ เซ็นเซอร์ของแหล่งนี้จะหายไปจากรายการและป๊อปอัป และไอคอนจะหายไปจากถาด"
+
+msgid "Ícone:"
+msgstr "ไอคอน:"
+
+msgid "Fonte:"
+msgstr "แหล่งข้อมูล:"
+
+msgid "Acrescentar outro"
+msgstr "เพิ่มอีกหนึ่งรายการ"
+
+msgid "Remover este"
+msgstr "นำรายการนี้ออก"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "ไอคอนเซ็นเซอร์ (อุณหภูมิ พัดลม…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "ไอคอนสภาพอากาศและเซ็นเซอร์ภายนอก"
+
+msgid "Ícone de sensores ({0})"
+msgstr "ไอคอนเซ็นเซอร์ ({0})"
+
+msgid "Automático ({0})"
+msgstr "อัตโนมัติ ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "การตั้งค่าแหล่งข้อมูล…"
+
+msgid "Cadastro de {0}…"
+msgstr "การตั้งค่าของ {0}…"
+
+msgid "Esconder este ícone"
+msgstr "ซ่อนไอคอนนี้"
+
+msgid "Remover este ícone"
+msgstr "นำไอคอนนี้ออก"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "เพิ่มไอคอนเซ็นเซอร์อีกหนึ่งไอคอน"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "แสดงในไอคอนของแหล่งข้อมูล (เซ็นเซอร์ตัวแรก)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "แสดงในไอคอนของแหล่งข้อมูล (เซ็นเซอร์ตัวที่สอง)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "แสดงเป็นไอคอนแยก"
+
+msgid "Consultar esta fonte"
+msgstr "เรียกข้อมูลจากแหล่งนี้"

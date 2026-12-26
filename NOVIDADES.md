@@ -3,6 +3,23 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.12.0
+
+**Novo**
+- Um ícone na bandeja para cada fonte de sensores externos: o clima de uma cidade num, o tráfego do roteador em outro, a
+  casa em outro, cada um com o seu estilo, as suas cores e um ou dois sensores à sua escolha. No automático, o clima mostra
+  o céu e a temperatura; o roteador, o que recebe e o que envia; os outros, os dois primeiros sensores marcados
+- Cada um desses ícones liga e desliga sozinho, no cadastro da fonte, na lista de Sensores externos, no menu do ícone e em
+  Opções, e quem o esconde continua com a fonte na página Sensores. Deixar de consultar a fonte é outra escolha, que tira também o ícone
+- A dica e o menu do ícone são os da fonte dele, e o menu abre o cadastro dela
+- O popup separa os sensores externos pelo nome da fonte, e você escolhe quais fontes aparecem nele
+- Mais de um ícone de sensores do computador: "Acrescentar outro ícone de sensores", no menu ou em Opções, ou "Mostrar num
+  ícone só dele", com o botão direito num sensor
+- A lista de Sensores externos diz onde cada fonte aparece
+- Quem já usava o ícone de clima continua com ele, no mesmo estilo e nas mesmas cores: ele vira o da primeira fonte. As outras
+  ganham o seu
+- Windows clássicos: tudo isso, e o ícone de sensores do computador, que faltava
+
 ## 0.11.0
 
 **Novo**

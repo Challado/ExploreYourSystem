@@ -4786,9 +4786,6 @@ msgstr "រូបតំណាងសិនស័រ"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "បង្ហាញរូបតំណាងសិនស័រ (សីតុណ្ហភាព កង្ហារ…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "រូបតំណាងសិនស័រ (សីតុណ្ហភាព កង្ហារ…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "ពណ៌ (សិនស័រទីមួយ និងទីពីរ)"
 
@@ -21466,9 +21463,6 @@ msgstr "អាកាសធាតុ"
 msgid "Clima e sensores externos"
 msgstr "អាកាសធាតុ និងសិនស័រខាងក្រៅ"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "អាកាសធាតុ និងសិនស័រខាងក្រៅ — មិនទាន់មានការចុះបញ្ជី៖ សូមចុចកណ្ដុរស្ដាំ"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "ដែនកំណត់សិនស័រ សិនស័រខាងក្រៅ ជម្រើសអចិន្ត្រៃយ៍របស់កម្មវិធីនីមួយៗ និងឧបករណ៍។"
 
@@ -21484,24 +21478,6 @@ msgstr "សិនស័រខាងក្រៅ (តាមរូបតំណា�
 msgid "Clima: o céu"
 msgstr "អាកាសធាតុ៖ មេឃ"
 
-msgid "Ícone de clima"
-msgstr "រូបតំណាងអាកាសធាតុ"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "រូបតំណាងអាកាសធាតុ និងសិនស័រខាងក្រៅ"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "បង្ហាញរូបតំណាងអាកាសធាតុ និងសិនស័រខាងក្រៅ"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "បង្ហាញរូបតំណាងអាកាសធាតុ និងសិនស័រខាងក្រៅក្នុងថាស"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "បង្ហាញក្នុងរូបតំណាងអាកាសធាតុ និងសិនស័រខាងក្រៅ (ទីមួយ)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "បង្ហាញក្នុងរូបតំណាងអាកាសធាតុ និងសិនស័រខាងក្រៅ (ទីពីរ)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "អាកាសធាតុ៖ រូបមេឃនៅខាងលើ សិនស័រទីមួយនៅខាងក្រោម"
 
@@ -21510,12 +21486,6 @@ msgstr "អាកាសធាតុ៖ តែរូបមេឃប៉ុណ្�
 
 msgid "As do clima (amarelo e azul)"
 msgstr "ពណ៌អាកាសធាតុ (លឿង និងខៀវ)"
-
-msgid "O primeiro do cadastro"
-msgstr "សិនស័រទីមួយដែលបានចុះបញ្ជី"
-
-msgid "O segundo do cadastro"
-msgstr "សិនស័រទីពីរដែលបានចុះបញ្ជី"
 
 msgid "Endereço ou lugar"
 msgstr "អាសយដ្ឋាន ឬទីកន្លែង"
@@ -21534,9 +21504,6 @@ msgstr "កែសម្រួល…"
 
 msgid "Ler agora"
 msgstr "អានឥឡូវនេះ"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "ដក {0} ចេញឬ? សិនស័ររបស់វានឹងបាត់ពីបញ្ជី រូបតំណាង និងផ្ទាំងលេចឡើង។"
 
 msgid "Onde este computador está"
 msgstr "ទីតាំងរបស់កុំព្យូទ័រនេះ"
@@ -22086,3 +22053,69 @@ msgstr "អ៊ិនគ្រីប (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "ម៉ាស៊ីនមេ MQTT"
+
+msgid "Mostrar na bandeja"
+msgstr "បង្ហាញក្នុងថាស"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "បង្ហាញក្នុងថាស ដោយមានរូបតំណាងផ្ទាល់ខ្លួន"
+
+msgid "Só na página Sensores"
+msgstr "តែក្នុងទំព័រសិនស័រប៉ុណ្ណោះ"
+
+msgid "Aparece em"
+msgstr "កន្លែងបង្ហាញ"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "ដក {0} ចេញឬ? សិនស័ររបស់វានឹងបាត់ពីបញ្ជី និងផ្ទាំងលេចឡើង ហើយរូបតំណាងរបស់វានឹងបាត់ពីថាស។"
+
+msgid "Ícone:"
+msgstr "រូបតំណាង:"
+
+msgid "Fonte:"
+msgstr "ប្រភព:"
+
+msgid "Acrescentar outro"
+msgstr "បន្ថែមមួយទៀត"
+
+msgid "Remover este"
+msgstr "ដកមួយនេះចេញ"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "រូបតំណាងសិនស័រ (សីតុណ្ហភាព កង្ហារ…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "រូបតំណាងអាកាសធាតុ និងសិនស័រខាងក្រៅ"
+
+msgid "Ícone de sensores ({0})"
+msgstr "រូបតំណាងសិនស័រ ({0})"
+
+msgid "Automático ({0})"
+msgstr "ស្វ័យប្រវត្តិ ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "ការកំណត់ប្រភព…"
+
+msgid "Cadastro de {0}…"
+msgstr "ការកំណត់របស់ {0}…"
+
+msgid "Esconder este ícone"
+msgstr "លាក់រូបតំណាងនេះ"
+
+msgid "Remover este ícone"
+msgstr "ដករូបតំណាងនេះចេញ"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "បន្ថែមរូបតំណាងសិនស័រមួយទៀត"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "បង្ហាញក្នុងរូបតំណាងនៃប្រភពរបស់វា (សិនស័រទីមួយ)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "បង្ហាញក្នុងរូបតំណាងនៃប្រភពរបស់វា (សិនស័រទីពីរ)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "បង្ហាញក្នុងរូបតំណាងដាច់ដោយឡែក"
+
+msgid "Consultar esta fonte"
+msgstr "សួរទិន្នន័យពីប្រភពនេះ"

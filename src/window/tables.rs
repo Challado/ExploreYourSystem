@@ -121,7 +121,12 @@ const T_USAGE_CLEAR: usize = CMD_LATE + 1;
 const T_WAKER: usize = CMD_LATE + 2;
 /// Os externos: a caixa deles e, no botão direito de um, os dois lugares do ícone.
 const T_OUTSIDE: usize = CMD_LATE + 3;
+/// Mais 0 ou 1: o primeiro ou o segundo lugar do ícone da fonte do sensor.
 const T_OUTSIDE_ICON: usize = CMD_LATE + 4;
+/// Um ícone de sensores só para o da linha.
+const T_SENSOR_NEW_ICON: usize = CMD_LATE + 6;
+/// Mais duas vezes a posição do ícone acrescentado, mais o lugar.
+const T_SENSOR_MORE_ICON: usize = CMD_LATE + 60;
 /// Liga (…+1) ou desliga a árvore lateral; só para testes por mensagem.
 /// As ações de processo sobre a linha de outra aba: + (comando − 1000).
 pub(super) const CMD_ROW_PROCESS: usize = 2600;
@@ -1821,12 +1826,21 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
         }
         if page == sections::SENSORS {
             let icon = selected().is_some_and(|row| with_app(|app| app.metrics.sensors.find(&row.key).is_some()) == Some(true));
+            if selected().is_some_and(|row| row.key.starts_with(crate::outside::DEVICE)) {
+                add(T_OUTSIDE_ICON, "Mostrar no ícone da fonte dele (primeiro sensor)", icon);
+                add(T_OUTSIDE_ICON + 1, "Mostrar no ícone da fonte dele (segundo sensor)", icon);
+            }
             add(T_SENSOR_ICON, "Mostrar no ícone da bandeja (primeiro sensor)", icon);
             add(T_SENSOR_ICON + 1, "Mostrar no ícone da bandeja (segundo sensor)", icon);
-            if selected().is_some_and(|row| row.key.starts_with(crate::outside::DEVICE)) {
-                add(T_OUTSIDE_ICON, "Mostrar no ícone de clima e sensores externos (primeiro)", icon);
-                add(T_OUTSIDE_ICON + 1, "Mostrar no ícone de clima e sensores externos (segundo)", icon);
+            // Os ícones de sensores que se acrescentaram, sob um nó só.
+            let more = crate::trayicons::heat_slots();
+            for (at, slot) in more.iter().enumerate().skip(1) {
+                crate::branch::submenu(menu, &format!("Ícone de sensores ({})", slot.id), false, |sub| {
+                    check(sub, T_SENSOR_MORE_ICON + at * 2 - 2, "Primeiro sensor", false, icon);
+                    check(sub, T_SENSOR_MORE_ICON + at * 2 - 1, "Segundo sensor", false, icon);
+                });
             }
+            add(T_SENSOR_NEW_ICON, "Mostrar num ícone só dele", icon && more.len() < crate::trayicons::MOST_HEAT);
             let shown = selected().is_some_and(|row| row.cells.get(crate::sensors::CELL_POPUP).is_some_and(|shown| !shown.is_empty()));
             check(menu, T_SENSOR_POPUP, "Mostrar no popup", shown, icon || shown);
             separator();
@@ -1943,13 +1957,29 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     }
     if let Some(place) = command.checked_sub(T_SENSOR_ICON).filter(|place| *place < 2) {
         if let Some(row) = selected() {
-            crate::trayicons::show_sensor(crate::tray::HEAT, place, row.key);
+            crate::trayicons::show_sensor(&crate::trayicons::Slot::heat(""), place, row.key);
+        }
+        return;
+    }
+    if let Some(at) = command.checked_sub(T_SENSOR_MORE_ICON).filter(|at| *at < 2 * crate::trayicons::MOST_HEAT) {
+        if let (Some(row), Some(slot)) = (selected(), crate::trayicons::heat_slots().get(at / 2 + 1)) {
+            crate::trayicons::show_sensor(slot, at % 2, row.key);
+        }
+        return;
+    }
+    if command == T_SENSOR_NEW_ICON {
+        if let Some(row) = selected()
+            && let Some(slot) = crate::trayicons::add_heat()
+        {
+            crate::trayicons::show_sensor(&slot, 0, row.key);
         }
         return;
     }
     if let Some(place) = command.checked_sub(T_OUTSIDE_ICON).filter(|place| *place < 2) {
-        if let Some(row) = selected() {
-            crate::trayicons::show_sensor(crate::tray::OUTSIDE, place, row.key);
+        if let Some(row) = selected()
+            && let Some(id) = row.key.strip_prefix(crate::outside::DEVICE).and_then(|rest| rest.split('|').next())
+        {
+            crate::trayicons::show_sensor(&crate::trayicons::Slot::source(id), place, row.key.clone());
         }
         return;
     }

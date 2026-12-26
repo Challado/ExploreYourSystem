@@ -4786,9 +4786,6 @@ msgstr "सेंसर आइकन"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "सेंसर आइकन दिखाएँ (तापमान, पंखे…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "सेंसर आइकन (तापमान, पंखे…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "रंग (पहला और दूसरा सेंसर)"
 
@@ -21466,9 +21463,6 @@ msgstr "मौसम"
 msgid "Clima e sensores externos"
 msgstr "मौसम और बाहरी सेंसर"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "मौसम और बाहरी सेंसर — कोई जोड़ा नहीं गया: राइट-क्लिक करें"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "सेंसर की सीमाएँ, बाहरी सेंसर, हर प्रोग्राम के स्थायी विकल्प और टूल।"
 
@@ -21484,24 +21478,6 @@ msgstr "बाहरी सेंसर (जो उनके आइकन मे
 msgid "Clima: o céu"
 msgstr "मौसम: आसमान"
 
-msgid "Ícone de clima"
-msgstr "मौसम का आइकन"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "मौसम और बाहरी सेंसर का आइकन"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "मौसम और बाहरी सेंसर का आइकन दिखाएँ"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "मौसम और बाहरी सेंसर का आइकन ट्रे में दिखाएँ"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "मौसम और बाहरी सेंसर के आइकन में दिखाएँ (पहला)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "मौसम और बाहरी सेंसर के आइकन में दिखाएँ (दूसरा)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "मौसम: ऊपर आसमान का चित्र, नीचे पहला सेंसर"
 
@@ -21510,12 +21486,6 @@ msgstr "मौसम: केवल आसमान का चित्र"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "मौसम के रंग (पीला और नीला)"
-
-msgid "O primeiro do cadastro"
-msgstr "जोड़ा गया पहला"
-
-msgid "O segundo do cadastro"
-msgstr "जोड़ा गया दूसरा"
 
 msgid "Endereço ou lugar"
 msgstr "पता या जगह"
@@ -21534,9 +21504,6 @@ msgstr "संपादित करें…"
 
 msgid "Ler agora"
 msgstr "अभी पढ़ें"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "{0} को हटाएँ? इसके सेंसर सूचियों, आइकन और पॉपअप से हट जाएँगे।"
 
 msgid "Onde este computador está"
 msgstr "जहाँ यह कंप्यूटर है"
@@ -22086,3 +22053,69 @@ msgstr "एन्क्रिप्टेड (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "MQTT सर्वर"
+
+msgid "Mostrar na bandeja"
+msgstr "ट्रे में दिखाएँ"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "ट्रे में अलग आइकन के रूप में दिखाएँ"
+
+msgid "Só na página Sensores"
+msgstr "केवल सेंसर पृष्ठ पर"
+
+msgid "Aparece em"
+msgstr "कहाँ दिखता है"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "{0} को हटाएँ? इसके सेंसर सूचियों और पॉपअप से, और इसका आइकन ट्रे से हट जाएगा।"
+
+msgid "Ícone:"
+msgstr "आइकन:"
+
+msgid "Fonte:"
+msgstr "स्रोत:"
+
+msgid "Acrescentar outro"
+msgstr "एक और जोड़ें"
+
+msgid "Remover este"
+msgstr "इसे हटाएँ"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "सेंसर आइकन (तापमान, पंखे…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "मौसम और बाहरी सेंसर के आइकन"
+
+msgid "Ícone de sensores ({0})"
+msgstr "सेंसर आइकन ({0})"
+
+msgid "Automático ({0})"
+msgstr "स्वचालित ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "स्रोत की सेटिंग…"
+
+msgid "Cadastro de {0}…"
+msgstr "{0} की सेटिंग…"
+
+msgid "Esconder este ícone"
+msgstr "यह आइकन छिपाएँ"
+
+msgid "Remover este ícone"
+msgstr "यह आइकन हटाएँ"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "एक और सेंसर आइकन जोड़ें"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "इसके स्रोत के आइकन में दिखाएँ (पहला सेंसर)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "इसके स्रोत के आइकन में दिखाएँ (दूसरा सेंसर)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "अलग आइकन में दिखाएँ"
+
+msgid "Consultar esta fonte"
+msgstr "इस स्रोत से जानकारी लें"

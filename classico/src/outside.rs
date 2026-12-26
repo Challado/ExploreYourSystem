@@ -641,10 +641,10 @@ fn renames(before: &[Source], after: &[Source]) -> Vec<(String, String)> {
 /// vira "A" não se atropelem.
 fn rename(config: &mut Config, renames: &[(String, String)]) {
     let new_of = |key: &str| renames.iter().find(|(old, _)| old == key).map(|(_, new)| new.as_str());
-    for name in crate::tray::KEYED {
-        let list = config.get(name).unwrap_or("").to_string();
+    for name in crate::trayicons::keyed(config) {
+        let list = config.get(&name).unwrap_or("").to_string();
         if !list.is_empty() {
-            config.set(name, list.split('\t').map(|key| new_of(key).unwrap_or(key)).collect::<Vec<_>>().join("\t"));
+            config.set(&name, list.split('\t').map(|key| new_of(key).unwrap_or(key)).collect::<Vec<_>>().join("\t"));
         }
     }
     let settings: Vec<(String, String)> = renames.iter().flat_map(|(old, new)| [(crate::limits::setting(old), crate::limits::setting(new)), (crate::sensors::chart_setting(old), crate::sensors::chart_setting(new))]).collect();
@@ -671,6 +671,7 @@ pub fn save(config: &mut Config, sources: Vec<Source>) {
         }
     }
     rename(config, &moved);
+    crate::trayicons::forget_sources(config, &sources.iter().map(|source| source.id.as_str()).collect::<Vec<_>>());
     apply(sources);
 }
 
@@ -698,17 +699,25 @@ struct Worker {
 
 static STATES: Shared<Vec<State>> = Shared::new(Vec::new());
 static WORKERS: Shared<Vec<Worker>> = Shared::new(Vec::new());
+/// Todas as cadastradas, consultadas ou não.
+static SOURCES: Shared<Vec<Arc<Source>>> = Shared::new(Vec::new());
+
+pub fn sources() -> Vec<Arc<Source>> {
+    SOURCES.with(|sources| sources.clone())
+}
 
 /// Põe em dia as linhas de execução: as fontes que não mudaram seguem como estão.
 pub fn apply(sources: Vec<Source>) {
+    let sources: Vec<Arc<Source>> = sources.into_iter().map(Arc::new).collect();
+    SOURCES.with(|known| *known = sources.clone());
     let kept = WORKERS.with(|workers| {
         let mut before = core::mem::take(workers);
         for source in sources.into_iter().filter(|source| source.on) {
-            if let Some(at) = before.iter().position(|worker| *worker.source == source) {
+            if let Some(at) = before.iter().position(|worker| worker.source == source) {
                 workers.push(before.swap_remove(at));
                 continue;
             }
-            let worker = Worker { source: Arc::new(source), stop: Arc::new(AtomicBool::new(false)), hurry: Arc::new(AtomicBool::new(false)) };
+            let worker = Worker { source, stop: Arc::new(AtomicBool::new(false)), hurry: Arc::new(AtomicBool::new(false)) };
             let work = Box::new((worker.source.clone(), worker.stop.clone(), worker.hurry.clone()));
             if run(move || self::work(&work.0, &work.1, &work.2)) {
                 workers.push(worker);
@@ -923,7 +932,7 @@ fn device(source: &Source, state: Option<&State>, bits: bool) -> Device {
     let mut detail = Vec::from([trouble.clone()]);
     detail.extend(state.filter(|state| state.at != 0).map(|state| fill("última leitura: {0}", &[&moment(state.at)])));
     detail.extend(state.map(|state| tr(state.note)));
-    let status = if !trouble.is_empty() { "Com problema" } else if fresh.is_some() { "Respondendo" } else { "Esperando" };
+    let status = if !trouble.is_empty() { "Com problema" } else if fresh.is_some() { ANSWERING } else { "Esperando" };
     detail.retain(|part| !part.is_empty());
     lines.push(Line { key: format!("{}|", source.group()), name: tr("Situação"), value: Shown::Words(tr(status)), detail: detail.join(" · ") });
     Device { group: source.group(), name: source.name.clone(), lines }
@@ -948,24 +957,22 @@ pub fn status(source: &Source) -> (String, String) {
     device(source, state.as_ref(), false).lines.pop().map(|line| (line.value.text(), line.detail)).unwrap_or_default()
 }
 
-/// O clima de que é este sensor (ou, sem ser de um, o da primeira fonte de clima): o nome do lugar,
-/// o céu dele, e se é dia.
-pub fn sky(key: &str) -> Option<(String, &'static str, weather::Sky, bool)> {
-    let list = all();
-    let mut sources = list.iter().filter(|(source, _)| source.protocol == Protocol::Weather);
-    let (source, state) = if key.is_empty() { sources.next() } else { sources.find(|(source, _)| key.strip_prefix(source.group().as_str()).is_some_and(|rest| rest.starts_with('|'))) }?;
+const ANSWERING: &str = "Respondendo";
+
+/// O que há com uma fonte que não está respondendo ("Esperando", "Com problema").
+pub fn trouble(source: &Source) -> Option<String> {
+    Some(status(source).0).filter(|status| *status != tr(ANSWERING))
+}
+
+/// O céu de uma fonte de clima: o nome, o desenho, e se lá é dia.
+pub fn sky(id: &str) -> Option<(&'static str, weather::Sky, bool)> {
+    let (source, state) = all().into_iter().find(|(source, _)| source.id == id && source.protocol == Protocol::Weather)?;
     let now = unsafe { GetTickCount() };
-    let state = state.as_ref().filter(|state| state.good.is_some_and(|at| now.wrapping_sub(at) <= lasts(source)))?;
+    let state = state.as_ref().filter(|state| state.good.is_some_and(|at| now.wrapping_sub(at) <= lasts(&source)))?;
     let raw = |place: &str| state.list.iter().find(|found| found.place == place).map(|found| &found.raw);
     let Raw::Text(name) = raw("now:sky")? else { return None };
     let (name, sky) = weather::sky_of(name)?;
-    Some((source.name.clone(), name, sky, raw("now:day") != Some(&Raw::Switch(false))))
-}
-
-/// A chave de cada sensor com número, na ordem do cadastro (os primeiros são os automáticos do
-/// ícone).
-pub fn keys() -> Vec<String> {
-    WORKERS.with(|workers| workers.iter().flat_map(|worker| worker.source.items.iter().filter(|item| item.kind.measurable()).map(|item| worker.source.key(item)).collect::<Vec<_>>()).collect())
+    Some((name, sky, raw("now:day") != Some(&Raw::Switch(false))))
 }
 
 #[cfg(test)]
@@ -1091,7 +1098,7 @@ mod tests {
             assert!(start.elapsed().as_secs() < 20, "{}", devices(false)[0].lines[1].detail);
             std::thread::sleep(std::time::Duration::from_millis(50));
         };
-        assert_eq!((value, keys()), (21_500, Vec::from([format!("outside:{}|Estufa", source.id)])));
+        assert_eq!((value, crate::trayicons::usual(&source).map(|item| item.map(|item| source.key(item)))), (21_500, [Some(format!("outside:{}|Estufa", source.id)), None]));
         apply(Vec::new());
         assert!(devices(false).is_empty());
     }

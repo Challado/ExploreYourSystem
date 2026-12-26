@@ -4786,9 +4786,6 @@ msgstr "ဆင်ဆာ သင်္ကေတ"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "ဆင်ဆာ သင်္ကေတ ပြ (အပူချိန်၊ ပန်ကာ…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "ဆင်ဆာ သင်္ကေတ (အပူချိန်၊ ပန်ကာ…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "အရောင်များ (ပထမနှင့် ဒုတိယ ဆင်ဆာ)"
 
@@ -21466,9 +21463,6 @@ msgstr "မိုးလေဝသ"
 msgid "Clima e sensores externos"
 msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာများ"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာများ — မှတ်ပုံတင်ထားခြင်း မရှိပါ: ညာကလစ်နှိပ်ပါ"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "ဆင်ဆာကန့်သတ်ချက်များ၊ ပြင်ပဆင်ဆာများ၊ ပရိုဂရမ်တစ်ခုစီ၏ အမြဲတမ်း ရွေးချယ်မှုများနှင့် ကိရိယာများ။"
 
@@ -21484,24 +21478,6 @@ msgstr "ပြင်ပဆင်ဆာများ (၎င်းတို့၏ 
 msgid "Clima: o céu"
 msgstr "မိုးလေဝသ: ကောင်းကင်"
 
-msgid "Ícone de clima"
-msgstr "မိုးလေဝသ အိုင်ကွန်"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာ အိုင်ကွန်"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာ အိုင်ကွန် ပြ"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာ အိုင်ကွန်ကို ထရေးတွင် ပြ"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာ အိုင်ကွန်တွင် ပြ (ပထမ)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာ အိုင်ကွန်တွင် ပြ (ဒုတိယ)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "မိုးလေဝသ: အပေါ်တွင် ကောင်းကင်ပုံ၊ အောက်တွင် ပထမ ဆင်ဆာ"
 
@@ -21510,12 +21486,6 @@ msgstr "မိုးလေဝသ: ကောင်းကင်ပုံသာ"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "မိုးလေဝသ အရောင်များ (အဝါနှင့် အပြာ)"
-
-msgid "O primeiro do cadastro"
-msgstr "ပထမဆုံး မှတ်ပုံတင်ထားသည့်အရာ"
-
-msgid "O segundo do cadastro"
-msgstr "ဒုတိယ မှတ်ပုံတင်ထားသည့်အရာ"
 
 msgid "Endereço ou lugar"
 msgstr "လိပ်စာ သို့မဟုတ် နေရာ"
@@ -21534,9 +21504,6 @@ msgstr "တည်းဖြတ်ရန်…"
 
 msgid "Ler agora"
 msgstr "ယခု ဖတ်ရန်"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "{0} ကို ဖယ်ရှားမလား။ ၎င်း၏ ဆင်ဆာများသည် စာရင်းများ၊ အိုင်ကွန်နှင့် ပေါ့ပ်အပ်မှ ပျောက်သွားမည်။"
 
 msgid "Onde este computador está"
 msgstr "ဤကွန်ပျူတာ ရှိရာနေရာ"
@@ -22086,3 +22053,69 @@ msgstr "ကုဒ်ဝှက် (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "MQTT ဆာဗာ"
+
+msgid "Mostrar na bandeja"
+msgstr "ထရေးတွင် ပြ"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "ထရေးတွင် သီးသန့်သင်္ကေတဖြင့် ပြ"
+
+msgid "Só na página Sensores"
+msgstr "ဆင်ဆာများ စာမျက်နှာတွင်သာ"
+
+msgid "Aparece em"
+msgstr "ပြသသည့်နေရာ"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "{0} ကို ဖယ်ရှားမလား။ ၎င်း၏ ဆင်ဆာများသည် စာရင်းများနှင့် ပေါ့ပ်အပ်မှ ပျောက်သွားပြီး ၎င်း၏ သင်္ကေတသည် ထရေးမှ ပျောက်သွားမည်။"
+
+msgid "Ícone:"
+msgstr "သင်္ကေတ:"
+
+msgid "Fonte:"
+msgstr "အရင်းအမြစ်:"
+
+msgid "Acrescentar outro"
+msgstr "နောက်တစ်ခု ထည့်ရန်"
+
+msgid "Remover este"
+msgstr "ဤတစ်ခုကို ဖယ်ရှား"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "ဆင်ဆာ သင်္ကေတများ (အပူချိန်၊ ပန်ကာ…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "မိုးလေဝသနှင့် ပြင်ပဆင်ဆာ အိုင်ကွန်များ"
+
+msgid "Ícone de sensores ({0})"
+msgstr "ဆင်ဆာ သင်္ကေတ ({0})"
+
+msgid "Automático ({0})"
+msgstr "အလိုအလျောက် ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "အရင်းအမြစ် ဆက်တင်များ…"
+
+msgid "Cadastro de {0}…"
+msgstr "{0} ဆက်တင်များ…"
+
+msgid "Esconder este ícone"
+msgstr "ဤသင်္ကေတကို ဝှက်ထားရန်"
+
+msgid "Remover este ícone"
+msgstr "ဤသင်္ကေတကို ဖယ်ရှား"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "နောက်ထပ် ဆင်ဆာ သင်္ကေတ ထည့်ရန်"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "၎င်း၏ အရင်းအမြစ်သင်္ကေတတွင် ပြ (ပထမ ဆင်ဆာ)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "၎င်း၏ အရင်းအမြစ်သင်္ကေတတွင် ပြ (ဒုတိယ ဆင်ဆာ)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "သီးသန့်သင်္ကေတတွင် ပြ"
+
+msgid "Consultar esta fonte"
+msgstr "ဤအရင်းအမြစ်ကို မေးမြန်းရန်"

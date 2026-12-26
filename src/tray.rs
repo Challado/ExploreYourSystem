@@ -11,11 +11,12 @@ use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
 pub const WM_TRAY: u32 = WM_APP + 1;
 
 const ICON_ID: u32 = 1;
-/// Os ícones extras: disco, rede, memória, GPU, sensores e clima, nesta ordem.
+/// Os ícones extras: disco, rede, memória, GPU, sensores e externos, nesta ordem. É o número do
+/// primeiro (ou único) de cada tipo; o dos outros, `trayicons::Slot::number`.
 pub const EXTRA_ID: u32 = 2;
 pub const EXTRAS: usize = 6;
 pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU", "Temperaturas", "Clima e sensores externos"];
-/// A opção que liga cada um.
+/// A opção que liga cada um. Nos que podem ser vários, a do primeiro e o começo das outras.
 pub const EXTRA_KEYS: [&str; EXTRAS] = ["tray.disk", "tray.network", "tray.memory", "tray.gpu", "tray.heat", "tray.outside"];
 /// O índice do ícone de disco.
 pub const DISK: usize = 0;
@@ -27,7 +28,7 @@ pub const MEMORY: usize = 2;
 pub const GPU: usize = 3;
 /// O índice do ícone de sensores.
 pub const HEAT: usize = 4;
-/// O índice do ícone do clima e dos sensores externos.
+/// O índice dos ícones de clima e sensores externos: um por fonte.
 pub const OUTSIDE: usize = 5;
 const TIP: &str = "Explore your System";
 
@@ -52,8 +53,13 @@ impl Tray {
     }
 
     /// Um ícone extra: com tooltip de texto comum.
-    pub fn extra(hwnd: HWND, icon: HICON, index: usize, show_tip: bool) -> Self {
-        Self { hwnd, icon, id: EXTRA_ID + index as u32, tip: EXTRA_NAMES[index].to_string(), show_tip }
+    pub fn extra(hwnd: HWND, icon: HICON, id: u32, name: &str, show_tip: bool) -> Self {
+        Self { hwnd, icon, id, tip: name.to_string(), show_tip }
+    }
+
+    /// O número com que o ícone foi registrado.
+    pub fn id(&self) -> u32 {
+        self.id
     }
 
     /// Liga ou desliga a dica de texto.

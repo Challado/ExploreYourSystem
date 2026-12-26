@@ -469,7 +469,7 @@ impl Sensors {
         let now = unsafe { GetTickCount() };
         // Discos só se alguém vai usar a leitura.
         let failure = config.on("alert.failure", true);
-        let chosen = ["limit.", "chart."].iter().any(|start| !config.names(start).is_empty()) || config.get(crate::tray::SENSORS).is_some_and(|list| !list.is_empty());
+        let chosen = ["limit.", "chart."].iter().any(|start| !config.names(start).is_empty()) || config.get(crate::tray::SENSORS).is_some_and(|list| !list.is_empty()) || crate::trayicons::heats(config).iter().any(|slot| slot.shown(config));
         let wanted = watched || failure || chosen || limits::disk_choice(config) > 0;
         if wanted && self.read_at.is_none_or(|at| now.wrapping_sub(at) >= if watched { EVERY_MS } else { GUARD_MS }) {
             self.disks = read_disks();
@@ -492,7 +492,7 @@ impl Sensors {
         }
         self.readings = self.measure(sys, config.on("net.bits", false)).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
         let chosen = config.names("chart.");
-        let on_tray = crate::tray::outside_keys(config);
+        let on_tray: Vec<String> = crate::trayicons::wanted(config).iter().filter(|slot| slot.icon >= crate::trayicons::HEAT).flat_map(|slot| slot.sensors(config, &self.readings)).flatten().collect();
         for (reading, limits) in self.readings.iter().filter(|(reading, _)| reading.measurable()) {
             let at = match self.range.iter().position(|seen| seen.key == reading.key) {
                 Some(at) => at,

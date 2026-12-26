@@ -4786,9 +4786,6 @@ msgstr "センサー アイコン"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "センサー アイコンを表示 (温度、ファンなど)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "センサー アイコン (温度、ファンなど)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "色 (1 つ目と 2 つ目のセンサー)"
 
@@ -21466,9 +21463,6 @@ msgstr "天気"
 msgid "Clima e sensores externos"
 msgstr "天気と外部センサー"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "天気と外部センサー — 登録なし: 右クリックしてください"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "センサーのしきい値、外部センサー、プログラムごとに常に適用する設定、ツール。"
 
@@ -21484,24 +21478,6 @@ msgstr "外部センサー (アイコンに表示するもの)"
 msgid "Clima: o céu"
 msgstr "天気: 空模様"
 
-msgid "Ícone de clima"
-msgstr "天気アイコン"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "天気と外部センサーのアイコン"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "天気と外部センサーのアイコンを表示"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "天気と外部センサーのアイコンを通知領域に表示"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "天気と外部センサーのアイコンに表示 (1 つ目)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "天気と外部センサーのアイコンに表示 (2 つ目)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "天気: 上に空模様の絵、下に 1 つ目のセンサー"
 
@@ -21510,12 +21486,6 @@ msgstr "天気: 空模様の絵のみ"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "天気の色 (黄と青)"
-
-msgid "O primeiro do cadastro"
-msgstr "最初に登録したもの"
-
-msgid "O segundo do cadastro"
-msgstr "2 番目に登録したもの"
 
 msgid "Endereço ou lugar"
 msgstr "アドレスまたは場所"
@@ -21534,9 +21504,6 @@ msgstr "編集…"
 
 msgid "Ler agora"
 msgstr "今すぐ読み取る"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "{0} を削除しますか? そのセンサーは一覧、アイコン、ポップアップから消えます。"
 
 msgid "Onde este computador está"
 msgstr "このコンピューターの現在地"
@@ -22086,3 +22053,69 @@ msgstr "暗号化 (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "MQTT サーバー"
+
+msgid "Mostrar na bandeja"
+msgstr "通知領域に表示"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "通知領域に専用アイコンで表示"
+
+msgid "Só na página Sensores"
+msgstr "[センサー] ページのみ"
+
+msgid "Aparece em"
+msgstr "表示場所"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "{0} を削除しますか? そのセンサーは一覧とポップアップから、アイコンは通知領域から消えます。"
+
+msgid "Ícone:"
+msgstr "アイコン:"
+
+msgid "Fonte:"
+msgstr "情報源:"
+
+msgid "Acrescentar outro"
+msgstr "別のアイコンを追加"
+
+msgid "Remover este"
+msgstr "これを削除"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "センサー アイコン (温度、ファンなど)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "天気と外部センサーのアイコン"
+
+msgid "Ícone de sensores ({0})"
+msgstr "センサー アイコン ({0})"
+
+msgid "Automático ({0})"
+msgstr "自動 ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "情報源の設定…"
+
+msgid "Cadastro de {0}…"
+msgstr "{0} の設定…"
+
+msgid "Esconder este ícone"
+msgstr "このアイコンを非表示"
+
+msgid "Remover este ícone"
+msgstr "このアイコンを削除"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "別のセンサー アイコンを追加"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "情報源のアイコンに表示 (1 つ目のセンサー)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "情報源のアイコンに表示 (2 つ目のセンサー)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "専用アイコンで表示"
+
+msgid "Consultar esta fonte"
+msgstr "この情報源に問い合わせる"

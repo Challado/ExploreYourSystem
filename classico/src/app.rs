@@ -43,8 +43,8 @@ pub struct App {
     /// Os avisos que esperam a vez, e a janela que os mostra.
     pub alerts: Vec<Alert>,
     pub notice: H,
-    /// Quais ícones estão na bandeja.
-    pub icons: [bool; crate::tray::ICONS.len()],
+    /// Os ícones que estão na bandeja, pelo número (`trayicons::Slot::number`).
+    pub icons: Vec<u32>,
     pub hover: Option<Point>,
     pub font: H,
     pub bold: H,

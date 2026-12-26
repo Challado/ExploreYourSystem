@@ -822,9 +822,25 @@ fn status_part(app: &crate::App, which: usize) -> Option<String> {
         8 => crate::sensors::battery().and_then(|battery| named(format!("{} %", battery.percent))),
         9 => named(duration(crate::sys::uptime())),
         10 => crate::users::idle().and_then(|seconds| named(duration(seconds))),
-        11 => crate::tray::sky_text(app),
+        11 => crate::tray::sky_text(),
         _ => {
-            let shown: Vec<String> = crate::tray::outside_keys(&app.config).iter().filter_map(|key| app.sensors.find(key)).map(|(reading, _)| format!("{}: {}", reading.label, reading.now())).collect();
+            // Os das fontes que estão na bandeja; sem nenhuma lá, os de todas.
+            let mut sources = crate::outside::sources();
+            sources.retain(|source| source.on);
+            let slot = |source: &crate::outside::Source| crate::trayicons::Slot::source(&source.id);
+            if sources.iter().any(|source| slot(source).shown(&app.config)) {
+                sources.retain(|source| slot(source).shown(&app.config));
+            }
+            let several = sources.len() > 1;
+            let mut shown = Vec::new();
+            for source in &sources {
+                for key in slot(source).sensors(&app.config, app.sensors.all()).iter().flatten() {
+                    let Some((reading, _)) = app.sensors.find(key) else { continue };
+                    // Com mais de uma fonte, o nome delas desfaz a dúvida.
+                    let name = if several { format!("{}, {}", source.name, reading.label) } else { reading.label.clone() };
+                    shown.push(format!("{name}: {}", reading.now()));
+                }
+            }
             (!shown.is_empty()).then(|| shown.join(" · "))
         }
     }

@@ -17,7 +17,9 @@ completa para investigar processos e o sistema.
   (o tempo que o disco passou ocupado, em leituras e em gravações), ou pela
   velocidade. Disco, rede e GPU deixam escolher o dispositivo a monitorar, e o
   ícone de sensores mostra um ou dois à sua escolha, entre todos os que o
-  programa lê (temperaturas, ventoinhas, tensões, consumo…).
+  programa lê (temperaturas, ventoinhas, tensões, consumo…); pode haver
+  vários deles, e cada fonte de sensores externos (o clima de uma cidade, o
+  roteador…) tem um ícone só dela, que se liga e desliga à parte.
   O fundo dos ícones acompanha a cor da barra de tarefas, ou fica como você
   quiser: cor, opacidade, borda (também nos de números), cantos e contraste
   (Opções → Aparência, junto da opacidade e das cores do popup).
@@ -130,7 +132,7 @@ completa para investigar processos e o sistema.
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 
-- ícones de CPU, memória, disco, rede e clima na bandeja, com estilos e cores à escolha,
+- ícones de CPU, memória, disco, rede, sensores e clima na bandeja, com estilos e cores à escolha,
   e popup com as linhas que você quiser;
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
   lateral: tarefas, processos, módulos, performance, uso por programa, rede, processador e placa-mãe, GPU e DirectX, discos, sensores,

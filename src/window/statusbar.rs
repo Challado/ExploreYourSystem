@@ -57,9 +57,21 @@ const FIELDS: [Field; 28] = [
     field("heat.cpu", "Temperatura do processador", false, |m, _| m.sensors.cpu_now.map(|celsius| format!("Processador: {celsius:.0} °C"))),
     field("heat.disk", "Temperatura do disco mais quente", false, |m, _| m.sensors.disk_now.map(|celsius| format!("Disco: {celsius:.0} °C"))),
     field("heat.gpu", "Temperatura da placa de vídeo mais quente", false, |m, _| Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0).map(|celsius| format!("GPU: {celsius:.0} °C"))),
-    field("sky", "Clima: o céu", false, |_, devices| crate::outside::sky_name(&devices.outside[0]).or_else(|| crate::outside::sky_name(""))),
+    field("sky", "Clima: o céu", false, |_, devices| {
+        let shown: Vec<String> = devices.outside.iter().filter_map(|source| Some(format!("{}: {}", source.name, crate::outside::sky_name(&source.id)?))).collect();
+        (!shown.is_empty()).then(|| shown.join(" · "))
+    }),
     field("outside", "Sensores externos (os do ícone deles)", false, |m, devices| {
-        let shown: Vec<String> = (0..2).filter_map(|place| m.picked_outside(&devices.outside[place], place)).map(|sensor| format!("{}: {}", sensor.name, sensor.text())).collect();
+        // Os das fontes que estão na bandeja; sem nenhuma lá, os de todas.
+        let on = || devices.outside.iter().filter(|source| source.on);
+        let icons = on().any(|source| source.icon);
+        let sources: Vec<_> = on().filter(|source| source.icon || !icons).collect();
+        let line = |source: &&crate::outside::Shown, place: usize| {
+            let sensor = m.picked_sensor(&source.places[place], place)?;
+            // Com mais de uma fonte, o nome delas desfaz a dúvida.
+            Some(if sources.len() > 1 { format!("{}, {}: {}", source.name, sensor.name, sensor.text()) } else { format!("{}: {}", sensor.name, sensor.text()) })
+        };
+        let shown: Vec<String> = sources.iter().flat_map(|source| (0..2).filter_map(move |place| line(source, place)).collect::<Vec<_>>()).collect();
         (!shown.is_empty()).then(|| shown.join(" · "))
     }),
     field("battery", "Bateria", false, |m, _| m.battery.map(|battery| format!("Bateria: {} %", battery.percent))),

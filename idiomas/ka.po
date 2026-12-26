@@ -4786,9 +4786,6 @@ msgstr "სენსორების ხატულა"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "სენსორების ხატულის ჩვენება (ტემპერატურები, ვენტილატორები…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "სენსორების ხატულა (ტემპერატურები, ვენტილატორები…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "ფერები (პირველი და მეორე სენსორი)"
 
@@ -21466,9 +21463,6 @@ msgstr "ამინდი"
 msgid "Clima e sensores externos"
 msgstr "ამინდი და გარე სენსორები"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "ამინდი და გარე სენსორები — არცერთი არ არის დამატებული: დააწკაპუნეთ მაუსის მარჯვენა ღილაკით"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "სენსორების ზღვრები, გარე სენსორები, თითოეული პროგრამის მუდმივი არჩევანი და ხელსაწყოები."
 
@@ -21484,24 +21478,6 @@ msgstr "გარე სენსორები (მათი ხატულ�
 msgid "Clima: o céu"
 msgstr "ამინდი: ცა"
 
-msgid "Ícone de clima"
-msgstr "ამინდის ხატულა"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "ამინდისა და გარე სენსორების ხატულა"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "ამინდისა და გარე სენსორების ხატულის ჩვენება"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "ამინდისა და გარე სენსორების ხატულის ჩვენება უჯრაში"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "ამინდისა და გარე სენსორების ხატულაზე ჩვენება (პირველი)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "ამინდისა და გარე სენსორების ხატულაზე ჩვენება (მეორე)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "ამინდი: ზემოთ ცის სურათი, ქვემოთ პირველი სენსორი"
 
@@ -21510,12 +21486,6 @@ msgstr "ამინდი: მხოლოდ ცის სურათი"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "ამინდის ფერები (ყვითელი და ლურჯი)"
-
-msgid "O primeiro do cadastro"
-msgstr "პირველი დამატებული"
-
-msgid "O segundo do cadastro"
-msgstr "მეორე დამატებული"
 
 msgid "Endereço ou lugar"
 msgstr "მისამართი ან ადგილი"
@@ -21534,9 +21504,6 @@ msgstr "რედაქტირება…"
 
 msgid "Ler agora"
 msgstr "ახლავე წაკითხვა"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "წაიშალოს {0}? მისი სენსორები გაქრება სიებიდან, ხატულიდან და ამომხტარი ფანჯრიდან."
 
 msgid "Onde este computador está"
 msgstr "ამ კომპიუტერის ადგილმდებარეობა"
@@ -22086,3 +22053,69 @@ msgstr "დაშიფრული (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "MQTT სერვერი"
+
+msgid "Mostrar na bandeja"
+msgstr "ჩვენება უჯრაში"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "ჩვენება უჯრაში ცალკე ხატულით"
+
+msgid "Só na página Sensores"
+msgstr "მხოლოდ სენსორების გვერდზე"
+
+msgid "Aparece em"
+msgstr "სად ჩანს"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "წაიშალოს {0}? მისი სენსორები გაქრება სიებიდან და ამომხტარი ფანჯრიდან, ხატულა კი — უჯრიდან."
+
+msgid "Ícone:"
+msgstr "ხატულა:"
+
+msgid "Fonte:"
+msgstr "წყარო:"
+
+msgid "Acrescentar outro"
+msgstr "კიდევ ერთის დამატება"
+
+msgid "Remover este"
+msgstr "ამის წაშლა"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "სენსორების ხატულები (ტემპერატურები, ვენტილატორები…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "ამინდისა და გარე სენსორების ხატულები"
+
+msgid "Ícone de sensores ({0})"
+msgstr "სენსორების ხატულა ({0})"
+
+msgid "Automático ({0})"
+msgstr "ავტომატური ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "წყაროს პარამეტრები…"
+
+msgid "Cadastro de {0}…"
+msgstr "პარამეტრები: {0}…"
+
+msgid "Esconder este ícone"
+msgstr "ამ ხატულის დამალვა"
+
+msgid "Remover este ícone"
+msgstr "ამ ხატულის წაშლა"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "სენსორების კიდევ ერთი ხატულის დამატება"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "ჩვენება მისი წყაროს ხატულაზე (პირველი სენსორი)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "ჩვენება მისი წყაროს ხატულაზე (მეორე სენსორი)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "ჩვენება ცალკე ხატულაზე"
+
+msgid "Consultar esta fonte"
+msgstr "ამ წყაროს გამოკითხვა"

@@ -916,12 +916,6 @@ impl Metrics {
         }
     }
 
-    /// O mesmo no ícone do clima e dos sensores externos (`trayicons::OUTSIDE_SENSOR_KEYS`): os
-    /// automáticos são os primeiros do cadastro.
-    pub fn picked_outside(&self, saved: &str, place: usize) -> Option<Picked<'_>> {
-        if saved.is_empty() { self.picked_sensor(&crate::outside::nth(place)?, place) } else { self.picked_sensor(saved, place) }
-    }
-
     /// O que a placa de rede escolhida (pelo nome) recebe e envia agora; senão,
     /// a soma das placas de verdade.
     pub fn net_rates(&self, name: &str) -> (f64, f64) {

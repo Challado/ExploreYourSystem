@@ -4786,9 +4786,6 @@ msgstr "সেন্সর আইকন"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "সেন্সর আইকন দেখান (তাপমাত্রা, ফ্যান…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "সেন্সর আইকন (তাপমাত্রা, ফ্যান…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "রঙ (প্রথম ও দ্বিতীয় সেন্সর)"
 
@@ -21466,9 +21463,6 @@ msgstr "আবহাওয়া"
 msgid "Clima e sensores externos"
 msgstr "আবহাওয়া ও বাহ্যিক সেন্সর"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "আবহাওয়া ও বাহ্যিক সেন্সর — কোনোটিই নিবন্ধিত নেই: ডান-ক্লিক করুন"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "সেন্সরের সীমা, বাহ্যিক সেন্সর, প্রতিটি প্রোগ্রামের স্থায়ী পছন্দ এবং টুল।"
 
@@ -21484,24 +21478,6 @@ msgstr "বাহ্যিক সেন্সর (তাদের আইকন�
 msgid "Clima: o céu"
 msgstr "আবহাওয়া: আকাশ"
 
-msgid "Ícone de clima"
-msgstr "আবহাওয়ার আইকন"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকন"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকন দেখান"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "ট্রেতে আবহাওয়া ও বাহ্যিক সেন্সরের আইকন দেখান"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকনে দেখান (প্রথম)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকনে দেখান (দ্বিতীয়)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "আবহাওয়া: উপরে আকাশের ছবি, নিচে প্রথম সেন্সর"
 
@@ -21510,12 +21486,6 @@ msgstr "আবহাওয়া: শুধু আকাশের ছবি"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "আবহাওয়ার রং (হলুদ ও নীল)"
-
-msgid "O primeiro do cadastro"
-msgstr "প্রথম নিবন্ধিতটি"
-
-msgid "O segundo do cadastro"
-msgstr "দ্বিতীয় নিবন্ধিতটি"
 
 msgid "Endereço ou lugar"
 msgstr "ঠিকানা বা স্থান"
@@ -21534,9 +21504,6 @@ msgstr "সম্পাদনা…"
 
 msgid "Ler agora"
 msgstr "এখনই পড়ুন"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "{0} সরাবেন? এর সেন্সরগুলো তালিকা, আইকন ও পপআপ থেকে চলে যাবে।"
 
 msgid "Onde este computador está"
 msgstr "এই কম্পিউটার যেখানে আছে"
@@ -22086,3 +22053,69 @@ msgstr "এনক্রিপ্ট করা (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "MQTT সার্ভার"
+
+msgid "Mostrar na bandeja"
+msgstr "ট্রেতে দেখান"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "ট্রেতে দেখান, আলাদা আইকনে"
+
+msgid "Só na página Sensores"
+msgstr "শুধু সেন্সর পৃষ্ঠায়"
+
+msgid "Aparece em"
+msgstr "যেখানে দেখা যায়"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "{0} সরাবেন? এর সেন্সরগুলো তালিকা ও পপআপ থেকে এবং আইকনটি ট্রে থেকে চলে যাবে।"
+
+msgid "Ícone:"
+msgstr "আইকন:"
+
+msgid "Fonte:"
+msgstr "উৎস:"
+
+msgid "Acrescentar outro"
+msgstr "আরেকটি যোগ করুন"
+
+msgid "Remover este"
+msgstr "এটি সরান"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "সেন্সর আইকন (তাপমাত্রা, ফ্যান…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকন"
+
+msgid "Ícone de sensores ({0})"
+msgstr "সেন্সর আইকন ({0})"
+
+msgid "Automático ({0})"
+msgstr "স্বয়ংক্রিয় ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "উৎসের সেটিংস…"
+
+msgid "Cadastro de {0}…"
+msgstr "{0}-এর সেটিংস…"
+
+msgid "Esconder este ícone"
+msgstr "এই আইকনটি লুকান"
+
+msgid "Remover este ícone"
+msgstr "এই আইকনটি সরান"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "আরেকটি সেন্সর আইকন যোগ করুন"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "এর উৎসের আইকনে দেখান (প্রথম সেন্সর)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "এর উৎসের আইকনে দেখান (দ্বিতীয় সেন্সর)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "আলাদা আইকনে দেখান"
+
+msgid "Consultar esta fonte"
+msgstr "এই উৎস থেকে তথ্য নিন"

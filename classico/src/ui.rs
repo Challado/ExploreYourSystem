@@ -136,6 +136,11 @@ impl Menu {
         self.append(if on { 0x18 } else { 0x10 }, menu.0, tz(text));
         self
     }
+    /// O mesmo, com um nome que já vem pronto.
+    pub fn sub_literal(&self, text: &str, menu: Menu, on: bool) -> &Self {
+        self.append(if on { 0x18 } else { 0x10 }, menu.0, z(&text.replace('&', "&&")));
+        self
+    }
     /// Mostra no ponteiro e devolve o escolhido, ou 0.
     pub fn ask(self, owner: H) -> usize {
         let mut at = Point::default();

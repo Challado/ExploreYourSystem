@@ -27,7 +27,8 @@ use crate::lang::{localized, tr};
 use crate::outside::{self, Found, Item, KINDS, PACES, PROTOCOLS, Protocol, Raw, Source, weather};
 use crate::sensors::Kind;
 use crate::ui::{self, Dialog, send, wide};
-use crate::{tray, trayicons, with_app};
+use crate::trayicons::{self, Slot};
+use crate::with_app;
 
 /// O item dos menus e o botão das Opções que abrem a lista.
 pub const LABEL: &str = "Sensores externos (clima, SNMP, MQTT)…";
@@ -160,12 +161,19 @@ const ID_REMOVE: usize = 13;
 const ID_NOW: usize = 14;
 const ID_NOTE: usize = 15;
 
-const WIDTH: i32 = 740;
-const HEIGHT: i32 = 372;
+const ID_ICON: usize = 16;
+const ID_POPUP: usize = 17;
+
+const WIDTH: i32 = 800;
+const HEIGHT: i32 = 420;
 const KEY: &str = "outsidelist";
-const COLUMNS: [(&str, i32); 5] = [("Nome", 170), ("Tipo", 130), ("Endereço ou lugar", 190), ("Sensores", 80), ("Situação", 110)];
+const COLUMNS: [(&str, i32); 6] = [("Nome", 160), ("Tipo", 120), ("Endereço ou lugar", 180), ("Sensores", 70), ("Aparece em", 120), ("Situação", 105)];
 const NOTE: &str = "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles.";
 const UNCHECKED: &str = "Desmarcada, a fonte não é consultada.";
+
+/// O que a caixinha da lista faz, no menu do ícone.
+pub const POLL_LABEL: &str = "Consultar esta fonte";
+const ICON_LABEL: &str = "Mostrar na bandeja, num ícone só dela";
 
 /// O que é tudo isto, para quem ainda não tem fonte escolhida.
 fn note() -> String {
@@ -190,9 +198,12 @@ pub fn open(owner: HWND) {
         return;
     }
     let Ok(d) = Dialog::create(w!("ExploreYourSystemOutside"), "Sensores externos", list_proc, WIDTH, HEIGHT, Some(owner), false) else { return };
-    let list = d.add(WC_LISTVIEWW, "", LIST | LVS_SINGLESEL, WS_EX_CLIENTEDGE, ID_LIST, 12, 12, WIDTH - 24, HEIGHT - 116);
+    let list = d.add(WC_LISTVIEWW, "", LIST | LVS_SINGLESEL, WS_EX_CLIENTEDGE, ID_LIST, 12, 12, WIDTH - 24, HEIGHT - 164);
     columns(&d, list, &COLUMNS, KEY, true);
     d.add(w!("STATIC"), &note(), 0, PLAIN, ID_NOTE, 12, HEIGHT - 98, WIDTH - 24, 52);
+    // Do que está escolhido na lista.
+    d.add(w!("BUTTON"), ICON_LABEL, CHECK | WS_GROUP.0, PLAIN, ID_ICON, 12, HEIGHT - 146, WIDTH - 24, 20);
+    d.add(w!("BUTTON"), "Mostrar no popup", CHECK, PLAIN, ID_POPUP, 12, HEIGHT - 122, WIDTH - 24, 20);
     let y = HEIGHT - 38;
     for (id, text, x, width) in [(ID_ADD, "Acrescentar ▾", 12, 126), (ID_EDIT, "Editar…", 144, 96), (ID_REMOVE, "Remover", 246, 96), (ID_NOW, "Ler agora", 348, 96)] {
         d.add(w!("BUTTON"), text, BUTTON | if id == ID_ADD { WS_GROUP.0 } else { 0 }, PLAIN, id, x, y, width, 26);
@@ -209,7 +220,19 @@ pub fn open(owner: HWND) {
 
 fn row(source: &Source) -> (bool, Vec<String>) {
     let place = if source.place == weather::FOLLOW { "Onde este computador está".to_string() } else { source.address.clone() };
-    (source.on, vec![source.name.clone(), source.protocol.title().to_string(), place, source.items.len().to_string(), outside::status(source).0])
+    let (icon, popup) = places(&source.id);
+    let shown = match (icon, popup) {
+        (true, true) => "Bandeja e popup",
+        (true, false) => "Bandeja",
+        (false, true) => "Popup",
+        (false, false) => "Só na página Sensores",
+    };
+    (source.on, vec![source.name.clone(), source.protocol.title().to_string(), place, source.items.len().to_string(), shown.to_string(), outside::status(source).0])
+}
+
+/// Se uma fonte tem ícone na bandeja, e se aparece no popup.
+fn places(id: &str) -> (bool, bool) {
+    with_app(|app| (app.option(&Slot::source(id).show_key(), false), app.settings.shows(crate::settings::Line::Outside) && app.option(&trayicons::popup_key(id), true))).unwrap_or_default()
 }
 
 /// A situação de cada fonte muda sozinha: chamada a cada tique com a caixa aberta.
@@ -224,6 +247,22 @@ pub fn refresh() {
         fill(list, &rows, select);
     }
     explain(dialog);
+    boxes(dialog);
+}
+
+/// As caixinhas de baixo são da fonte escolhida.
+fn boxes(dialog: HWND) {
+    let (icon, popup) = chosen(dialog).map_or((false, false), |id| places(&id));
+    for (id, on) in [(ID_ICON, icon), (ID_POPUP, popup)] {
+        if let Ok(control) = ui::item(dialog, id) {
+            unsafe { send(control, BM_SETCHECK, on as usize, 0) };
+        }
+    }
+}
+
+/// A fonte escolhida na lista.
+fn chosen(dialog: HWND) -> Option<String> {
+    selected(dialog, ID_LIST).and_then(|at| SOURCES.with_borrow(|sources| sources.get(at).map(|source| source.id.clone())))
 }
 
 /// O porquê da situação da fonte escolhida; sem nenhuma, o que é tudo isto.
@@ -239,7 +278,7 @@ fn explain(dialog: HWND) {
 
 fn buttons(dialog: HWND) {
     let some = selected(dialog, ID_LIST).is_some();
-    for id in [ID_EDIT, ID_REMOVE] {
+    for id in [ID_EDIT, ID_REMOVE, ID_ICON, ID_POPUP] {
         // Um botão cinza com o foco deixaria o teclado sem resposta.
         if !some && let (Ok(button), Ok(list)) = (ui::item(dialog, id), ui::item(dialog, ID_LIST)) && unsafe { GetFocus() } == button {
             let _ = unsafe { SetFocus(Some(list)) };
@@ -263,8 +302,8 @@ fn save() {
             crate::sensors::load_rules(&app.store);
         }
         app.metrics.sensors.forget_outside();
-        app.load_devices();
-        app.extra_shown[tray::OUTSIDE] = (0, 0, 0);
+        app.refresh_icons();
+        app.redraw_outside();
     });
     refresh();
     crate::window::reload_table();
@@ -291,7 +330,7 @@ fn put(source: Source) {
 fn remove(dialog: HWND) {
     let Some(at) = selected(dialog, ID_LIST) else { return };
     let Some(name) = SOURCES.with_borrow(|sources| sources.get(at).map(|source| source.name.clone())) else { return };
-    let question = format!("Remover {name}? Os sensores dela saem das listas, do ícone e do popup.");
+    let question = format!("Remover {name}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja.");
     if unsafe { MessageBoxW(Some(dialog), PCWSTR(localized(&question).as_ptr()), w!("Explore your System"), MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) } != IDYES {
         return;
     }
@@ -302,6 +341,29 @@ fn remove(dialog: HWND) {
     });
     save();
     buttons(dialog);
+}
+
+/// Abre o cadastro de uma fonte, pelo ícone dela.
+pub fn open_source(owner: HWND, id: &str) {
+    open(owner);
+    let dialog = HWND(OPEN.get() as *mut c_void);
+    let Some((at, source)) = SOURCES.with_borrow(|sources| sources.iter().enumerate().find(|(_, source)| source.id == id).map(|(at, source)| (at, source.clone()))) else { return };
+    if let Ok(list) = ui::item(dialog, ID_LIST) {
+        state(list, at, LVIS_SELECTED.0 | LVIS_FOCUSED.0, LVIS_SELECTED.0 | LVIS_FOCUSED.0);
+        edit(dialog, source, false);
+    }
+}
+
+/// Passa a consultar uma fonte ou deixa de consultá-la; o cadastro e as escolhas ficam.
+pub fn set_polled(id: &str, on: bool) {
+    // Com a lista aberta, é ela que se muda: fechada, a que está gravada.
+    if !is_open() {
+        SOURCES.set(with_app(|app| outside::load(&app.store)).unwrap_or_default());
+    }
+    let changed = SOURCES.with_borrow_mut(|sources| sources.iter_mut().find(|source| source.id == id).is_some_and(|source| std::mem::replace(&mut source.on, on) != on));
+    if changed {
+        save();
+    }
 }
 
 fn edit_selected(dialog: HWND) {
@@ -322,6 +384,16 @@ extern "system" fn list_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARA
                 ID_EDIT => edit_selected(hwnd),
                 ID_REMOVE => remove(hwnd),
                 ID_NOW => outside::hurry(),
+                ID_ICON => {
+                    if let Some(id) = chosen(hwnd) {
+                        trayicons::set_shown(&Slot::source(&id), checked(hwnd, ID_ICON));
+                    }
+                }
+                ID_POPUP => {
+                    if let Some(id) = chosen(hwnd) {
+                        trayicons::set_popup(&id, checked(hwnd, ID_POPUP));
+                    }
+                }
                 ID_CANCEL => close(hwnd),
                 _ => {}
             }
@@ -341,6 +413,7 @@ extern "system" fn list_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARA
                     }
                     buttons(hwnd);
                     explain(hwnd);
+                    boxes(hwnd);
                 }
                 LVN_KEYDOWN if unsafe { &*(lparam.0 as *const NMLVKEYDOWN) }.wVKey == VK_DELETE.0 => remove(hwnd),
                 NM_DBLCLK => edit_selected(hwnd),
@@ -381,6 +454,7 @@ const ID_CHANGE: usize = 31;
 const ID_STATUS: usize = 32;
 const ID_TRAY: usize = 33;
 const ID_CREDIT: usize = 34;
+const ID_IN_POPUP: usize = 35;
 
 const SOURCE_WIDTH: i32 = 660;
 const FIELD: i32 = 150;
@@ -437,7 +511,7 @@ fn edit(owner: HWND, source: Source, fresh: bool) {
         Protocol::Mqtt => 184,
         Protocol::Web => 214,
     };
-    let height = above + 22 + 180 + 34 + 42 + 26 + 44;
+    let height = above + 22 + 180 + 34 + 42 + 48 + 44;
     let title = match protocol {
         Protocol::Weather => "Clima",
         Protocol::Snmp => "Aparelho da rede (SNMP)",
@@ -543,10 +617,13 @@ fn edit(owner: HWND, source: Source, fresh: bool) {
     y += 34;
     d.add(w!("STATIC"), "", 0, PLAIN, ID_STATUS, 16, y, SOURCE_WIDTH - 32, 36);
     y += 42;
-    let icon = d.add(w!("BUTTON"), "Mostrar o ícone de clima e sensores externos na bandeja", CHECK, PLAIN, ID_TRAY, 16, y, SOURCE_WIDTH - 32, 20);
-    // Quem cadastra o primeiro quer vê-lo; depois, vale o que já está escolhido.
-    let shown = with_app(|app| app.option(tray::EXTRA_KEYS[tray::OUTSIDE], false)).unwrap_or(false);
-    unsafe { send(icon, BM_SETCHECK, (shown || fresh && SOURCES.with_borrow(Vec::is_empty)) as usize, 0) };
+    // Quem cadastra quer ver: a fonte nova já vem marcada.
+    let (icon, popup) = if fresh { (true, true) } else { places(&source.id) };
+    for (id, text, on) in [(ID_TRAY, ICON_LABEL, icon), (ID_IN_POPUP, "Mostrar no popup", popup)] {
+        let control = d.add(w!("BUTTON"), text, CHECK, PLAIN, id, 16, y, SOURCE_WIDTH - 32, 20);
+        unsafe { send(control, BM_SETCHECK, on as usize, 0) };
+        y += 22;
+    }
     d.add(w!("BUTTON"), "OK", WS_TABSTOP.0 | WS_GROUP.0 | BS_DEFPUSHBUTTON as u32, PLAIN, ID_OK, SOURCE_WIDTH - 16 - 86 - 8 - 86, height - 38, 86, 26);
     d.add(w!("BUTTON"), "Cancelar", BUTTON, PLAIN, ID_CANCEL, SOURCE_WIDTH - 16 - 86, height - 38, 86, 26);
 
@@ -811,12 +888,17 @@ fn accept(dialog: HWND) {
             _ => outside::clean(source.address.split("://").last().unwrap_or("").split('/').next().unwrap_or("")),
         };
     }
-    let icon = checked(dialog, ID_TRAY);
+    let (icon, popup, id) = (checked(dialog, ID_TRAY), checked(dialog, ID_IN_POPUP), source.id.clone());
     close(dialog);
+    // Só o que mudou: mostrar a primeira fonte liga também a parte delas no popup.
+    let before = places(&id);
+    let known = SOURCES.with_borrow(|sources| sources.iter().any(|source| source.id == id));
     put(source);
-    let before = with_app(|app| app.option(tray::EXTRA_KEYS[tray::OUTSIDE], false));
-    if before == Some(!icon) && let Some(at) = trayicons::ICONS.iter().position(|def| def.extra == Some(tray::OUTSIDE)) {
-        trayicons::set_shown(at, icon);
+    if !known || before.0 != icon {
+        trayicons::set_shown(&Slot::source(&id), icon);
+    }
+    if !known || before.1 != popup {
+        trayicons::set_popup(&id, popup);
     }
 }
 

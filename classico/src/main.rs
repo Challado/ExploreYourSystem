@@ -56,6 +56,7 @@ mod signature;
 mod sys;
 mod text;
 mod tray;
+mod trayicons;
 mod ui;
 mod usage;
 mod used;
@@ -69,7 +70,8 @@ use alloc::vec::Vec;
 
 use app::{APP, App, Controls, WM_SHOW, WM_TRAY, save, with};
 use text::*;
-use tray::{ICONS, LINES};
+use tray::LINES;
+use trayicons::{HEAT, ICONS, OUTSIDE, PLACES, Slot};
 use win::*;
 
 const CLASS: &str = "ExploreYourSystemClassico";
@@ -169,7 +171,7 @@ fn run() {
         sensors: sensors::Sensors::new(),
         alerts: Vec::new(),
         notice: 0,
-        icons: [false; ICONS.len()],
+        icons: Vec::new(),
         hover: None,
         font,
         bold,
@@ -199,6 +201,7 @@ fn run() {
         // Do XP em diante: logon, bloqueio e troca de usuário, de todas as sessões.
         unsafe { WTSRegisterSessionNotification(owner, 1) };
         noted::watch_devices(owner);
+        trayicons::migrate(&mut app.config);
         outside::apply(outside::load(&app.config));
         app.read_sensors();
     });
@@ -385,7 +388,7 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
                 }
                 0x205 => {
                     hide_popup();
-                    tray_menu(window, w.wrapping_sub(1).min(ICONS.len() - 1));
+                    tray_menu(window, &tray::slot_of(w));
                 }
                 _ => {}
             },
@@ -400,7 +403,7 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             }
             _ if message == returned => {
                 // O Explorer reabriu com a bandeja vazia.
-                with(|app| app.icons = [false; ICONS.len()]);
+                with(|app| app.icons.clear());
                 tray::update();
             }
             _ => return aw!(DefWindowProcA / DefWindowProcW(window, message, w, l)),
@@ -468,95 +471,181 @@ fn hide_popup() {
     unsafe { ShowWindow(popup, 0) };
 }
 
+/// O que faz um item do menu de um ícone.
+#[derive(Clone)]
+enum Act {
+    Open,
+    Options,
+    Exit,
+    Chosen,
+    Sources,
+    AddHeat,
+    RemoveHeat(Slot),
+    /// Liga ou desliga um ícone.
+    Show(Slot, bool),
+    /// A cor do lugar dado, como está agora.
+    Color(Slot, usize, u32),
+    Save(String, String),
+    /// De uma fonte: o cadastro, se aparece no popup, e se é consultada.
+    Edit(String),
+    Popup(String, bool),
+    Poll(String, bool),
+}
+
+/// O comando de um item é a posição dele em `acts`, a partir de 1.
+fn number(acts: &mut Vec<Act>, act: Act) -> usize {
+    acts.push(act);
+    acts.len()
+}
+
+/// O que se escolhe num ícone: o estilo, as cores e os sensores.
+fn looks(app: &App, slot: &Slot, acts: &mut Vec<Act>) -> ui::Menu {
+    let menu = ui::Menu::popup();
+    let style = slot.style(&app.config);
+    for (i, name) in slot.styles().into_iter().enumerate() {
+        menu.check(number(acts, Act::Save(slot.key("style"), i.to_string())), name, style == i as i32);
+    }
+    menu.line();
+    for (i, label) in slot.def().labels.iter().enumerate().filter(|(_, label)| !label.is_empty()) {
+        menu.literal(number(acts, Act::Color(slot.clone(), i, slot.color(&app.config, i))), &format!("{} {}…", tr("Cores:"), tr(label)), false);
+    }
+    if slot.icon < HEAT {
+        return menu;
+    }
+    menu.line();
+    for (place, part) in PLACES.iter().enumerate() {
+        let key = slot.key(part);
+        let choice = trayicons::choices(slot, place, app.config.get(&key).unwrap_or(""), app.sensors.all());
+        let list = ui::Menu::popup();
+        let mut at = 0;
+        while at < choice.names.len() {
+            let root = choice.roots[at];
+            let end = (at..choice.names.len()).find(|i| choice.roots[*i] != root).unwrap_or(choice.names.len());
+            // Os do computador ficam por assunto; os de uma fonte são todos dela.
+            let inside = (!root.is_empty() && slot.icon == HEAT).then(ui::Menu::popup);
+            for i in at..end {
+                inside.as_ref().unwrap_or(&list).literal(number(acts, Act::Save(key.clone(), choice.keys[i].clone())), &choice.names[i], i == choice.now);
+            }
+            if let Some(inside) = inside {
+                list.sub_literal(&sensors::root_name(root), inside, (at..end).contains(&choice.now));
+            }
+            at = end;
+        }
+        menu.sub(slot.def().labels[place], list);
+    }
+    menu
+}
+
+/// Os ícones que podem ser vários, num nó só: um clique mostra ou esconde cada um.
+fn several(app: &App, slots: &[Slot], acts: &mut Vec<Act>) -> ui::Menu {
+    let menu = ui::Menu::popup();
+    for slot in slots {
+        let on = slot.shown(&app.config);
+        menu.literal(number(acts, Act::Show(slot.clone(), !on)), &slot.label(), on);
+    }
+    if !slots.is_empty() {
+        menu.line();
+    }
+    menu
+}
+
 /// O menu de um ícone: o que é dele primeiro, o que é de todos depois.
-fn tray_menu(owner: H, which: usize) {
-    const OPEN: usize = 1;
-    const OPTIONS: usize = 2;
-    const EXIT: usize = 3;
-    const STYLE: usize = 10;
-    const COLOR: usize = 20;
-    const ICON: usize = 30;
-    const LINE: usize = 40;
-    const HINT: usize = 70;
-    const DARK: usize = 61;
-    const CHOSEN: usize = 62;
-    const OUTSIDE: usize = 63;
-    /// Os sensores que podem ir ao ícone: os do primeiro lugar, e outro tanto adiante os do segundo.
-    const SENSOR: usize = 300;
-    let icon = &ICONS[which];
-    let Some((style, colors, shown, lines, hints, dark)) = with(|app| {
-        let shown: Vec<bool> = ICONS.iter().map(|i| i.shown(app)).collect();
-        let lines: Vec<bool> = (0..LINES.len()).map(|line| tray::shows(app, line)).collect();
-        (icon.style(app), [icon.color(app, 0), icon.color(app, 1)], shown, lines, [0, 1].map(|i| tray::hint(app, i)), app.config.on("popup.dark", true))
+fn tray_menu(owner: H, slot: &Slot) {
+    let mut acts = Vec::new();
+    let Some(menu) = with(|app| {
+        let (config, acts) = (&app.config, &mut acts);
+        let menu = ui::Menu::popup();
+        if slot.icon != 0 {
+            if slot.icon == OUTSIDE {
+                menu.literal(number(acts, Act::Edit(slot.id.clone())), &fill("Cadastro de {0}…", &[&slot.label()]), false);
+            }
+            menu.item(number(acts, Act::Show(slot.clone(), false)), "Esconder este ícone");
+            if slot.icon == HEAT && !slot.id.is_empty() {
+                menu.item(number(acts, Act::RemoveHeat(slot.clone())), "Remover este ícone");
+            }
+            menu.line();
+        }
+        menu.item(number(acts, Act::Open), "Abrir").item(number(acts, Act::Options), "Opções…").line();
+        menu.sub_literal(&slot.label(), looks(app, slot, acts), false);
+        let slots = trayicons::slots(config);
+        let icons = ui::Menu::popup();
+        for (i, icon) in ICONS.iter().enumerate().take(HEAT).skip(1) {
+            let on = Slot::one(i).shown(config);
+            icons.check(number(acts, Act::Show(Slot::one(i), !on)), icon.show, on);
+        }
+        for which in [HEAT, OUTSIDE] {
+            let own: Vec<Slot> = slots.iter().filter(|slot| slot.icon == which).cloned().collect();
+            let sub = several(app, &own, acts);
+            if which == OUTSIDE {
+                sub.item(number(acts, Act::Sources), outsidebox::LABEL);
+            } else if own.len() < trayicons::MOST_HEAT {
+                sub.item(number(acts, Act::AddHeat), trayicons::ADD);
+            }
+            icons.sub_marked(ICONS[which].name, sub, own.iter().any(|slot| slot.shown(config)));
+        }
+        let balloon = ui::Menu::popup();
+        let dark = config.on("popup.dark", true);
+        balloon.check(number(acts, Act::Save("popup.dark".to_string(), (!dark as i32).to_string())), "Escuro", dark).line();
+        let sources = outside::sources();
+        for (i, (key, name, _)) in LINES.iter().enumerate() {
+            let on = tray::shows(app, i);
+            let own = number(acts, Act::Save(key.to_string(), (!on as i32).to_string()));
+            if *key != trayicons::POPUP || sources.is_empty() {
+                balloon.check(own, name, on);
+                continue;
+            }
+            // Quais fontes, no mesmo nó.
+            let sub = ui::Menu::popup();
+            sub.check(own, "Mostrar no popup", on).line();
+            for source in &sources {
+                let now = on && trayicons::in_popup(config, &source.id);
+                sub.literal(number(acts, Act::Popup(source.id.clone(), !now)), &source.name, now);
+            }
+            balloon.sub_marked(name, sub, on);
+        }
+        balloon.line().item(number(acts, Act::Chosen), "Sensores no popup…");
+        menu.sub("Ícones da bandeja", icons).sub("Popup", balloon);
+        if let Some(source) = sources.iter().find(|source| slot.icon == OUTSIDE && source.id == slot.id) {
+            menu.check(number(acts, Act::Poll(source.id.clone(), !source.on)), outsidebox::POLL_LABEL, source.on);
+        }
+        menu.line();
+        for (i, (key, text)) in tray::HINTS.iter().enumerate() {
+            let on = tray::hint(app, i);
+            menu.check(number(acts, Act::Save(key.to_string(), (!on as i32).to_string())), text, on);
+        }
+        menu.line().item(number(acts, Act::Exit), "Sair");
+        menu
     }) else {
         return;
     };
-    let menu = ui::Menu::popup();
-    menu.item(OPEN, "Abrir").item(OPTIONS, "Opções…").line();
-    let styles = ui::Menu::popup();
-    for (i, name) in icon.style_names().into_iter().enumerate() {
-        styles.check(STYLE + i, name, style == i as i32);
-    }
-    styles.line();
-    for (i, label) in icon.labels.iter().enumerate().filter(|(_, label)| !label.is_empty()) {
-        styles.literal(COLOR + i, &format!("{} {}…", tr("Cores:"), tr(label)), false);
-    }
-    menu.sub(icon.name, styles);
-    let choices = if which == tray::OUTSIDE { [0, 1].map(outsidebox::choices) } else { Default::default() };
-    if which == tray::OUTSIDE {
-        for (place, (names, _, now)) in choices.iter().enumerate() {
-            let list = ui::Menu::popup();
-            for (i, name) in names.iter().take(SENSOR).enumerate() {
-                list.literal(SENSOR * (place + 1) + i, name, i == *now);
-            }
-            menu.sub(icon.labels[place], list);
-        }
-        menu.item(OUTSIDE, outsidebox::LABEL);
-    }
-    let icons = ui::Menu::popup();
-    for (i, icon) in ICONS.iter().enumerate().filter(|(_, icon)| !icon.show.is_empty()) {
-        icons.check(ICON + i, icon.show, shown[i]);
-    }
-    let balloon = ui::Menu::popup();
-    balloon.check(DARK, "Escuro", dark).line();
-    for (i, (_, name, _)) in LINES.iter().enumerate() {
-        balloon.check(LINE + i, name, lines[i]);
-    }
-    balloon.line().item(CHOSEN, "Sensores no popup…");
-    menu.sub("Ícones da bandeja", icons).sub("Popup", balloon).line();
-    for (i, (_, text)) in tray::HINTS.iter().enumerate() {
-        menu.check(HINT + i, text, hints[i]);
-    }
-    menu.line().item(EXIT, "Sair");
-
-    match menu.ask(owner) {
-        0 => {}
-        OPEN => window::open(),
-        OPTIONS => options::open(with(|app| app.main).unwrap_or(0)),
-        EXIT => quit(),
-        DARK => save("popup.dark", !dark as i32),
-        CHOSEN => limitbox::pick(with(|app| app.main).unwrap_or(0)),
-        OUTSIDE => outsidebox::open(with(|app| app.main).unwrap_or(0)),
-        id if id >= SENSOR => {
-            let place = id / SENSOR - 1;
-            save(tray::OUTSIDE_SENSORS[place], choices[place].1.get(id % SENSOR).cloned().unwrap_or_default());
-        }
-        id if id >= HINT => save(tray::HINTS[id - HINT].0, !hints[id - HINT] as i32),
-        id if id >= LINE => save(LINES[id - LINE].0, !lines[id - LINE] as i32),
-        id if id >= ICON => {
-            save(ICONS[id - ICON].key, !shown[id - ICON] as i32);
-            // Sem nada cadastrado o ícone não teria o que mostrar: abre logo o cadastro.
-            if id - ICON == tray::OUTSIDE && !shown[id - ICON] && outside::keys().is_empty() {
-                outsidebox::open(with(|app| app.main).unwrap_or(0));
+    let chosen = menu.ask(owner);
+    let Some(act) = chosen.checked_sub(1).and_then(|at| acts.get(at)) else { return };
+    let main = with(|app| app.main).unwrap_or(0);
+    match act.clone() {
+        Act::Open => window::open(),
+        Act::Options => options::open(main),
+        Act::Exit => quit(),
+        Act::Chosen => limitbox::pick(main),
+        Act::Sources => outsidebox::open(main),
+        Act::Edit(id) => outsidebox::open_source(main, &id),
+        Act::AddHeat => app::change(|config| drop(trayicons::add_heat(config, ""))),
+        Act::RemoveHeat(slot) => app::change(|config| {
+            let mut ids = trayicons::more_heat(config);
+            ids.retain(|id| *id != slot.id);
+            trayicons::keep_heats(config, &ids);
+        }),
+        Act::Show(slot, on) => save(&slot.show_key(), on as i32),
+        Act::Color(slot, i, color) => {
+            if let Some(color) = ui::pick_color(owner, color) {
+                save(&slot.key(&format!("color{}", i + 1)), color.to_string());
             }
         }
-        id if id >= COLOR => {
-            if let Some(color) = ui::pick_color(owner, colors[id - COLOR]) {
-                save(&format!("{}.color{}", icon.key, id - COLOR + 1), color.to_string());
-            }
-        }
-        id => save(&format!("{}.style", icon.key), id - STYLE),
+        Act::Save(key, value) => save(&key, value),
+        Act::Popup(id, on) => app::change(|config| trayicons::set_popup(config, &id, on)),
+        Act::Poll(id, on) => outsidebox::set_polled(&id, on),
     }
+    with(|app| app.read_sensors());
+    outsidebox::tick();
     tray::update();
 }
 

@@ -16,7 +16,7 @@ use windows::Win32::Graphics::Gdi::{CreateSolidBrush, DeleteObject, FillRect, In
 use windows::Win32::UI::Controls::{DRAWITEMSTRUCT, NMHDR, TCIF_TEXT, TCITEMW, TCM_GETCURSEL, TCM_INSERTITEMW, TCM_SETCURSEL, TCM_SETMINTABWIDTH, TCM_SETPADDING, TCN_SELCHANGE, WC_TABCONTROLW};
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, SetFocus};
 use windows::Win32::UI::WindowsAndMessaging::{
-    BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_AUTORADIOBUTTON, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CB_ADDSTRING,
+    BM_GETCHECK, BM_SETCHECK, BN_CLICKED, BS_AUTOCHECKBOX, BS_AUTORADIOBUTTON, BS_DEFPUSHBUTTON, BS_PUSHBUTTON, CB_ADDSTRING, CB_RESETCONTENT,
     CB_GETCURSEL, CB_SETCURSEL, CB_SETDROPPEDWIDTH, CBN_SELCHANGE, CBS_DROPDOWNLIST, DI_NORMAL, DefWindowProcW, DestroyIcon, DestroyWindow, DrawIconEx, GetSystemMetrics, IsIconic, MB_ICONWARNING, MB_OK,
     MessageBoxW, SM_CXSMICON, SW_HIDE, SW_RESTORE, SW_SHOWNA, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND,
     WM_DESTROY, WM_DRAWITEM, WM_HSCROLL, WM_NOTIFY, WS_CLIPSIBLINGS, WS_GROUP, WS_TABSTOP, WS_VSCROLL,
@@ -29,8 +29,8 @@ use crate::icon;
 use crate::sensors;
 use crate::sensortree;
 use crate::startup::Plan;
-use crate::trayicons::{self, ICONS};
-use crate::settings::{LINES, MAX_TOP, MIN_OPACITY, Mode, Side, Theme};
+use crate::trayicons::{self, ICONS, IconState, Slot};
+use crate::settings::{LINES, Line, MAX_TOP, MIN_OPACITY, Mode, Side, Theme};
 use crate::lang::localized;
 use crate::ui::{self, Dialog, send, wide};
 use crate::with_app;
@@ -49,6 +49,13 @@ const ID_GPU_DECIMALS: usize = 111;
 const ID_HISTORY: usize = 110;
 /// Mais o índice do ícone extra (`tray::EXTRA_KEYS`).
 const ID_EXTRA: usize = 160;
+/// Nos ícones que podem ser vários, qual deles está à vista (mais a posição em `ICONS`): o da aba
+/// "Bandeja" e o da "Aparência" andam juntos.
+const ID_WHICH: usize = 480;
+const ID_WHICH_LOOKS: usize = 580;
+const ID_HEAT_ADD: usize = 490;
+const ID_HEAT_REMOVE: usize = 491;
+const ID_OUTSIDE_POPUP: usize = 492;
 /// As escolhas da aba "Bandeja": 400 + 10 por ícone (`trayicons::ICONS`) +
 /// a escolha; o rótulo de cada uma, 50 adiante (para ficar cinza junto).
 const ID_TRAY_FIELD: usize = 400;
@@ -210,7 +217,11 @@ thread_local! {
     static CONTROLS: RefCell<Vec<(usize, isize)>> = const { RefCell::new(Vec::new()) };
     /// As escolhas dos ícones como estavam ao abrir (o valor de cada item e o
     /// escolhido), para o OK só gravar o que mudou.
-    static TRAY: RefCell<Vec<trayicons::IconState>> = const { RefCell::new(Vec::new()) };
+    static TRAY: RefCell<Vec<IconState>> = const { RefCell::new(Vec::new()) };
+    /// As mesmas, como estão marcadas agora.
+    static MARKED: RefCell<Vec<IconState>> = const { RefCell::new(Vec::new()) };
+    /// Em cada tipo de ícone (a posição em `ICONS`), qual está à vista.
+    static SHOWN: RefCell<[usize; ICON_KINDS]> = const { RefCell::new([0; ICON_KINDS]) };
     /// A barra de tarefas mostrada ao lado da prévia: a cor, e se foi lida da tela.
     static BAR: Cell<(icon::Rgb, bool)> = const { Cell::new(((0, 0, 0), false)) };
     /// As cores dos destaques como estão gravadas: valem de novo se a caixa
@@ -247,14 +258,7 @@ pub fn open() {
         }
         return;
     }
-    let Some((admin, autostart, speed, extras)) = with_app(|app| {
-        (
-            app.option("run.admin", false),
-            app.option("run.autostart", true),
-            app.store.number("update.ms", 1000),
-            crate::tray::EXTRA_KEYS.map(|key| app.option(key, false)),
-        )
-    }) else {
+    let Some((admin, autostart, speed)) = with_app(|app| (app.option("run.admin", false), app.option("run.autostart", true), app.store.number("update.ms", 1000))) else {
         return;
     };
     let tray = trayicons::states();
@@ -420,51 +424,64 @@ pub fn open() {
     // O mesmo que o menu do ícone configura, num lugar só.
     let page = PAGE_TRAY;
     // Cada ícone é uma seção: o título (a caixa que liga o ícone, em negrito,
-    // nos extras) e as escolhas dele logo abaixo, recuadas. Tudo da tabela, em
-    // duas colunas.
-    let mut extra_boxes = Vec::new();
+    // nos extras) e as escolhas dele logo abaixo, recuadas. Os que podem ser vários têm, antes
+    // delas, qual deles se vê, e a caixa que liga esse. Tudo da tabela, em duas colunas.
     let drop = WS_TABSTOP.0 | WS_VSCROLL.0 | CBS_DROPDOWNLIST as u32;
+    let button = WS_TABSTOP.0 | BS_PUSHBUTTON as u32;
+    const INDENT: i32 = 20;
+    const BESIDE: i32 = 84;
     let mut y = TRAY_TOP;
-    for (i, (def, state)) in ICONS.iter().zip(&tray).enumerate() {
+    for (i, def) in ICONS.iter().enumerate() {
         if i == TRAY_COLUMN {
             y = TRAY_TOP;
         }
         let x = if i < TRAY_COLUMN { 24 } else { TRAY_RIGHT };
         let title = match def.extra {
-            None => on(page, d.add(w!("STATIC"), def.title, 0, none, 0, x, y, TRAY_WIDTH, 18)),
-            Some(index) => {
-                let control = on(page, d.add(w!("BUTTON"), def.title, check | WS_GROUP.0, none, ID_EXTRA + index, x, y, TRAY_WIDTH, 20));
-                extra_boxes.push((index, control));
-                control
-            }
+            Some(index) if !several(def) => on(page, d.add(w!("BUTTON"), def.title, check | WS_GROUP.0, none, ID_EXTRA + index, x, y, TRAY_WIDTH, 20)),
+            _ => on(page, d.add(w!("STATIC"), def.title, 0, none, 0, x, y, TRAY_WIDTH, 18)),
         };
         ui::fit_font(title, d.dpi, true);
         y += TRAY_TITLE;
-        for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
+        if let Some(index) = def.extra.filter(|_| several(def)) {
+            on(page, d.add(w!("STATIC"), if index == crate::tray::OUTSIDE { "Fonte:" } else { "Ícone:" }, 0, none, 0, x + INDENT, y + 3, BESIDE - INDENT - 2, 18));
+            on(page, d.add(w!("COMBOBOX"), "", drop | WS_GROUP.0, none, ID_WHICH + i, x + BESIDE, y, TRAY_WIDTH - BESIDE, 240));
+            y += TRAY_ROW;
+            on(page, d.add(w!("BUTTON"), "Mostrar na bandeja", check, none, ID_EXTRA + index, x + BESIDE, y + 1, TRAY_WIDTH - BESIDE, 20));
+            y += TRAY_ROW;
+        }
+        for (f, field) in def.fields.iter().enumerate() {
             // As cores de todos ficam juntas, na aba "Aparência".
             let colors = field.is_colors();
             let (page, label, indent, left, row) =
-                if colors { (PAGE_LOOKS, def.menu, 0, 134, LOOKS_LOWER + 22 + i as i32 * 26) } else { (page, field.label, 20, 84, y) };
+                if colors { (PAGE_LOOKS, def.menu, 0, 134, LOOKS_LOWER + 22 + i as i32 * 26) } else { (page, field.label, INDENT, BESIDE, y) };
             let x = if colors { TRAY_RIGHT } else { x };
-            on(page, d.add(w!("STATIC"), label, 0, none, ID_TRAY_LABEL + i * 10 + f, x + indent, row + 3, left - indent - 2, 18));
-            let style = drop | if def.extra.is_none() && f == 0 { WS_GROUP.0 } else { 0 };
-            let control = on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, x + left, row, TRAY_WIDTH - left, 240));
-            unsafe {
-                for index in 0..choice.labels.len() {
-                    send(control, CB_ADDSTRING, 0, localized(&choice.full_label(index)).as_ptr() as isize);
-                }
-                send(control, CB_SETCURSEL, choice.selected, 0);
-                // Aberta, a lista mostra os textos inteiros; o dispositivo e o
-                // sensor na mesma linha pedem ainda mais largura.
-                send(control, CB_SETDROPPEDWIDTH, d.px(if choice.groups.is_empty() { 380 } else { 520 }) as usize, 0);
+            if colors && several(def) {
+                on(page, d.add(w!("COMBOBOX"), "", drop, none, ID_WHICH_LOOKS + i, x, row, left - 6, 240));
+            } else {
+                on(page, d.add(w!("STATIC"), label, 0, none, ID_TRAY_LABEL + i * 10 + f, x + indent, row + 3, left - indent - 2, 18));
             }
+            let style = drop | if def.extra.is_none() && f == 0 { WS_GROUP.0 } else { 0 };
+            on(page, d.add(w!("COMBOBOX"), "", style, none, ID_TRAY_FIELD + i * 10 + f, x + left, row, TRAY_WIDTH - left, 240));
             if !colors {
                 y += TRAY_ROW;
             }
         }
+        if several(def) {
+            let (x, width) = (x + BESIDE, TRAY_WIDTH - BESIDE);
+            if def.extra == Some(crate::tray::OUTSIDE) {
+                on(page, d.add(w!("BUTTON"), crate::outsidebox::LABEL, button, none, ID_OUTSIDE_TRAY, x, y + 2, width, 24));
+            } else {
+                on(page, d.add(w!("BUTTON"), "Acrescentar outro", button, none, ID_HEAT_ADD, x, y + 2, width / 2 - 3, 24));
+                on(page, d.add(w!("BUTTON"), "Remover este", button, none, ID_HEAT_REMOVE, x + width / 2 + 3, y + 2, width - width / 2 - 3, 24));
+            }
+            y += TRAY_BUTTONS;
+        }
         y += TRAY_GAP;
     }
+    MARKED.with_borrow_mut(|marked| marked.clone_from(&tray));
     TRAY.with_borrow_mut(|saved| *saved = tray);
+    SHOWN.set([0; ICON_KINDS]);
+    (0..ICONS.len()).for_each(|i| list_icons(d.hwnd, i));
     MARKS.set([0, 1, 2].map(crate::window::highlight));
 
     let mut hint_boxes = Vec::new();
@@ -474,7 +491,6 @@ pub fn open() {
         hint_boxes.push((control, with_app(|app| app.option(key, true)).unwrap_or(true)));
     }
     label(page, "Opacidade, cores e bordas: aba \"Aparência\".", back_top() + 50, 18);
-    on(page, d.add(w!("BUTTON"), crate::outsidebox::LABEL, WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_OUTSIDE_TRAY, TRAY_RIGHT, back_top() + 46, 300, 26));
 
     // --- Popup ----------------------------------------------------------------------
     // O que aparece nele: as linhas de um lado, os sensores do outro.
@@ -492,6 +508,8 @@ pub fn open() {
     let place = (TRAY_RIGHT, 66, TRAY_WIDTH, below - 66 - 12);
     on(page, sensortree::add(&d, ID_POPUP_SENSORS, place, Some(popup.sensors.clone())));
     heading(page, "Comportamento", below);
+    // Quais fontes entram na linha de clima e sensores externos se escolhe no cadastro delas.
+    on(page, d.add(w!("BUTTON"), crate::outsidebox::LABEL, WS_TABSTOP.0 | WS_GROUP.0 | BS_PUSHBUTTON as u32, none, ID_OUTSIDE_POPUP, TRAY_RIGHT + TRAY_WIDTH - 300, below - 2, 300, 26));
     // Um rótulo à esquerda e a caixa de seleção à direita.
     let choice = |page: usize, id: usize, text: &str, y: i32, items: &[String], selected: usize| {
         on(page, d.add(w!("STATIC"), text, 0, none, 0, 24, y + 3, beside - 28, 18));
@@ -737,13 +755,9 @@ pub fn open() {
         send(gpu_box, BM_SETCHECK, crate::perf::gpu_wanted() as usize, 0);
         send(vendor_box, BM_SETCHECK, crate::gpu::vendor_sensors() as usize, 0);
         send(monitors_box, BM_SETCHECK, crate::gpu::ask_monitors() as usize, 0);
-        for (index, control) in &extra_boxes {
-            send(*control, BM_SETCHECK, extras[*index] as usize, 0);
-        }
         for (control, on) in &hint_boxes {
             send(*control, BM_SETCHECK, *on as usize, 0);
         }
-        enable_tray_fields(d.hwnd);
         show_back(d.hwnd, &back);
         for (line, control) in &line_boxes {
             send(*control, BM_SETCHECK, popup.shows(*line) as usize, 0);
@@ -764,7 +778,11 @@ const TRAY_GAP: i32 = 4;
 const LOOKS_LOWER: i32 = 384;
 /// As duas colunas da aba: quantos ícones vão na primeira, onde começa a
 /// segunda e a largura de cada uma.
-const TRAY_COLUMN: usize = ICONS.len().div_ceil(2);
+const TRAY_COLUMN: usize = 5;
+/// Quantos tipos de ícone há.
+const ICON_KINDS: usize = 7;
+/// A fila de botões dos que podem ser vários.
+const TRAY_BUTTONS: i32 = 30;
 const TRAY_TOP: i32 = 44;
 const LEFT: i32 = 24;
 const TRAY_RIGHT: i32 = 412;
@@ -772,9 +790,15 @@ const TRAY_WIDTH: i32 = 372;
 /// A largura da caixa, em DIPs.
 const WIDTH: i32 = TRAY_RIGHT + TRAY_WIDTH + 24;
 
+/// Este tipo de ícone pode ter mais de um na bandeja?
+fn several(def: &trayicons::TrayIcon) -> bool {
+    matches!(def.extra, Some(crate::tray::HEAT | crate::tray::OUTSIDE))
+}
+
 /// Onde acabam os ícones: abaixo da coluna mais alta.
 fn back_top() -> i32 {
-    let height = |icons: &[trayicons::TrayIcon]| icons.iter().map(|def| TRAY_TITLE + TRAY_GAP + def.fields.iter().filter(|field| !field.is_colors()).count() as i32 * TRAY_ROW).sum::<i32>();
+    let fields = |def: &trayicons::TrayIcon| def.fields.iter().filter(|field| !field.is_colors()).count() as i32 + if several(def) { 2 } else { 0 };
+    let height = |icons: &[trayicons::TrayIcon]| icons.iter().map(|def| TRAY_TITLE + TRAY_GAP + fields(def) * TRAY_ROW + if several(def) { TRAY_BUTTONS } else { 0 }).sum::<i32>();
     let (left, right) = ICONS.split_at(TRAY_COLUMN);
     TRAY_TOP + height(left).max(height(right)) + 6
 }
@@ -785,18 +809,168 @@ fn ok_top() -> i32 {
     (back_top() + 84).max(676)
 }
 
-/// As escolhas de um ícone extra ficam cinzas com o ícone desligado.
-fn enable_tray_fields(dialog: HWND) {
-    for (i, def) in ICONS.iter().enumerate() {
-        let Some(index) = def.extra else { continue };
-        let on = checked(dialog, ID_EXTRA + index);
-        for f in 0..def.fields.len() {
-            for id in [ID_TRAY_FIELD + i * 10 + f, ID_TRAY_LABEL + i * 10 + f] {
-                if let Ok(control) = crate::ui::item(dialog, id) {
-                    let _ = unsafe { EnableWindow(control, on) };
+/// Os ícones de um tipo, pela posição em `MARKED`.
+fn of_kind(marked: &[IconState], kind: usize) -> Vec<usize> {
+    marked.iter().enumerate().filter(|(_, state)| state.slot.icon == kind).map(|(at, _)| at).collect()
+}
+
+/// Mexe no ícone que está à vista de um tipo, se há algum.
+fn shown_icon<T>(kind: usize, work: impl FnOnce(&mut IconState) -> T) -> Option<T> {
+    MARKED.with_borrow_mut(|marked| {
+        let at = of_kind(marked, kind).get(SHOWN.with_borrow(|shown| shown[kind])).copied()?;
+        Some(work(&mut marked[at]))
+    })
+}
+
+/// Refaz a lista de ícones de um tipo (os que podem ser vários) e mostra o escolhido.
+fn list_icons(dialog: HWND, kind: usize) {
+    if several(&ICONS[kind]) {
+        let names: Vec<String> = MARKED.with_borrow(|marked| of_kind(marked, kind).into_iter().map(|at| marked[at].label()).collect());
+        SHOWN.with_borrow_mut(|shown| shown[kind] = shown[kind].min(names.len().saturating_sub(1)));
+        for id in [ID_WHICH, ID_WHICH_LOOKS] {
+            let Ok(control) = crate::ui::item(dialog, id + kind) else { continue };
+            unsafe {
+                send(control, CB_RESETCONTENT, 0, 0);
+                for name in &names {
+                    send(control, CB_ADDSTRING, 0, localized(name).as_ptr() as isize);
                 }
+                let _ = EnableWindow(control, !names.is_empty());
             }
         }
+    }
+    show_icon(dialog, kind);
+}
+
+/// Põe nos controles o que está marcado no ícone à vista de um tipo. As escolhas de um
+/// ícone extra ficam cinzas com ele desligado.
+fn show_icon(dialog: HWND, kind: usize) {
+    let def = &ICONS[kind];
+    let state = shown_icon(kind, |state| state.clone());
+    let on = state.as_ref().is_some_and(|state| state.on);
+    let enable = |id: usize, on: bool| {
+        if let Ok(control) = crate::ui::item(dialog, id) {
+            let _ = unsafe { EnableWindow(control, on) };
+        }
+    };
+    if several(def) {
+        for id in [ID_WHICH, ID_WHICH_LOOKS] {
+            if let Ok(control) = crate::ui::item(dialog, id + kind) {
+                unsafe { send(control, CB_SETCURSEL, SHOWN.with_borrow(|shown| shown[kind]), 0) };
+            }
+        }
+    }
+    if let Some(index) = def.extra {
+        if let Ok(control) = crate::ui::item(dialog, ID_EXTRA + index) {
+            unsafe { send(control, BM_SETCHECK, on as usize, 0) };
+        }
+        enable(ID_EXTRA + index, state.is_some());
+    }
+    if def.extra == Some(crate::tray::HEAT) {
+        let count = MARKED.with_borrow(|marked| of_kind(marked, kind).len());
+        enable(ID_HEAT_ADD, count < trayicons::MOST_HEAT);
+        // O primeiro não se remove: só se desliga.
+        enable(ID_HEAT_REMOVE, state.as_ref().is_some_and(|state| !state.slot.id.is_empty()));
+    }
+    for f in 0..def.fields.len() {
+        enable(ID_TRAY_FIELD + kind * 10 + f, on);
+        enable(ID_TRAY_LABEL + kind * 10 + f, on);
+        let Ok(control) = crate::ui::item(dialog, ID_TRAY_FIELD + kind * 10 + f) else { continue };
+        unsafe {
+            send(control, CB_RESETCONTENT, 0, 0);
+            let Some(choice) = state.as_ref().and_then(|state| state.choices.get(f)) else { continue };
+            for index in 0..choice.labels.len() {
+                send(control, CB_ADDSTRING, 0, localized(&choice.full_label(index)).as_ptr() as isize);
+            }
+            send(control, CB_SETCURSEL, choice.selected, 0);
+            // Aberta, a lista mostra os textos inteiros; o dispositivo e o
+            // sensor na mesma linha pedem ainda mais largura.
+            let dpi = crate::compat::GetDpiForWindow(dialog).max(96);
+            send(control, CB_SETDROPPEDWIDTH, (if choice.groups.is_empty() { 380 } else { 520 } * dpi as i32 / 96) as usize, 0);
+        }
+    }
+}
+
+/// Mais um ícone de sensores, por enquanto só na caixa: o OK é que o cria.
+fn add_heat(dialog: HWND) {
+    let Some(kind) = ICONS.iter().position(|def| def.extra == Some(crate::tray::HEAT)) else { return };
+    let added = MARKED.with_borrow_mut(|marked| {
+        let here = of_kind(marked, kind);
+        let taken: Vec<&str> = here.iter().map(|at| marked[*at].slot.id.as_str()).collect();
+        let id = trayicons::next_heat(&taken)?;
+        let mut state = marked[*here.first()?].clone();
+        (state.slot, state.on) = (Slot::heat(&id), true);
+        for (field, choice) in state.slot.def().fields.iter().zip(&mut state.choices) {
+            let wanted = trayicons::HEAT_SENSOR_KEYS.iter().position(|key| *key == field.key).map_or("0", |place| trayicons::FRESH_HEAT[place]);
+            choice.selected = choice.values.iter().position(|value| value == wanted).unwrap_or(0);
+        }
+        marked.insert(here.last()? + 1, state);
+        Some(here.len())
+    });
+    if let Some(added) = added {
+        SHOWN.with_borrow_mut(|shown| shown[kind] = added);
+        list_icons(dialog, kind);
+    }
+}
+
+fn remove_heat(dialog: HWND) {
+    let Some(kind) = ICONS.iter().position(|def| def.extra == Some(crate::tray::HEAT)) else { return };
+    let Some(slot) = shown_icon(kind, |state| state.slot.clone()).filter(|slot| !slot.id.is_empty()) else { return };
+    MARKED.with_borrow_mut(|marked| marked.retain(|state| state.slot != slot));
+    list_icons(dialog, kind);
+    // O botão pode ter ficado cinza com o foco: sem isto o teclado ficaria sem resposta.
+    if let Ok(which) = crate::ui::item(dialog, ID_WHICH + kind) {
+        let _ = unsafe { SetFocus(Some(which)) };
+    }
+}
+
+/// As fontes externas mudaram na caixa delas, com esta aberta: entram as novas, saem as
+/// removidas, e o que já se marcou aqui nas outras fica.
+fn sync_sources(dialog: HWND) {
+    let Some(kind) = ICONS.iter().position(|def| def.extra == Some(crate::tray::OUTSIDE)) else { return };
+    let look = |states: &[IconState]| of_kind(states, kind).into_iter().map(|at| (states[at].slot.id.clone(), states[at].name.clone(), states[at].on)).collect::<Vec<_>>();
+    let now = with_app(|app| app.settings.devices.outside.iter().map(|source| (source.id.clone(), source.name.clone(), source.icon)).collect::<Vec<_>>());
+    let before = TRAY.with_borrow(|saved| look(saved));
+    if now.is_none_or(|now| now == before) {
+        return;
+    }
+    let fresh = trayicons::states();
+    let ours = |states: &[IconState], slot: &Slot| states.iter().find(|state| state.slot == *slot).cloned();
+    let merged: Vec<IconState> = fresh
+        .iter()
+        .filter(|state| state.slot.icon == kind)
+        .map(|state| {
+            let (saved, marked) = (TRAY.with_borrow(|saved| ours(saved, &state.slot)), MARKED.with_borrow(|marked| ours(marked, &state.slot)));
+            let mut merged = state.clone();
+            if let (Some(saved), Some(marked)) = (saved, marked) {
+                if marked.on != saved.on {
+                    merged.on = marked.on;
+                }
+                for ((choice, saved), marked) in merged.choices.iter_mut().zip(&saved.choices).zip(&marked.choices) {
+                    if marked.selected != saved.selected {
+                        choice.selected = choice.values.iter().position(|value| marked.values.get(marked.selected) == Some(value)).unwrap_or(choice.selected);
+                    }
+                }
+            }
+            merged
+        })
+        .collect();
+    // São os últimos da tabela: basta trocar o fim das duas listas.
+    TRAY.with_borrow_mut(|saved| {
+        saved.retain(|state| state.slot.icon != kind);
+        saved.extend(fresh.into_iter().filter(|state| state.slot.icon == kind));
+    });
+    MARKED.with_borrow_mut(|marked| {
+        marked.retain(|state| state.slot.icon != kind);
+        marked.extend(merged);
+    });
+    list_icons(dialog, kind);
+}
+
+/// Uma parte do popup foi ligada noutro lugar, com esta caixa aberta: o OK não a desliga.
+pub fn mark_line(line: Line) {
+    let dialog = HWND(OPEN.get() as *mut c_void);
+    if let Ok(control) = crate::ui::item(dialog, ID_POPUP_LINE + line as usize) {
+        unsafe { send(control, BM_SETCHECK, 1, 0) };
     }
 }
 
@@ -810,15 +984,29 @@ fn apply_tray(dialog: HWND) {
             }
         });
     }
-    let before = TRAY.with_borrow(|saved| saved.clone());
-    for (i, (def, state)) in ICONS.iter().zip(&before).enumerate() {
-        for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
-            let Some(index) = selected(dialog, ID_TRAY_FIELD + i * 10 + f) else { continue };
-            if index != choice.selected {
-                if let Some(value) = choice.values.get(index) {
-                    trayicons::set(i, field.key, value.clone());
-                }
+    let (before, marked) = (TRAY.with_borrow(Clone::clone), MARKED.with_borrow(Clone::clone));
+    for gone in before.iter().filter(|state| state.slot.def().extra == Some(crate::tray::HEAT) && marked.iter().all(|now| now.slot != state.slot)) {
+        trayicons::remove_heat(&gone.slot);
+    }
+    for state in &marked {
+        let saved = before.iter().find(|saved| saved.slot == state.slot);
+        let slot = match saved {
+            Some(_) => state.slot.clone(),
+            None => match trayicons::add_heat() {
+                Some(slot) => slot,
+                None => continue,
+            },
+        };
+        for (f, (field, choice)) in slot.def().fields.iter().zip(&state.choices).enumerate() {
+            if saved.is_none_or(|saved| saved.choices[f].selected != choice.selected)
+                && let Some(value) = choice.values.get(choice.selected)
+            {
+                trayicons::set(&slot, field.key, value.clone());
             }
+        }
+        // Só o que se mudou aqui: a caixa dos sensores externos também liga o ícone deles.
+        if saved.is_none_or(|saved| saved.on != state.on) {
+            trayicons::set_shown(&slot, state.on);
         }
     }
 }
@@ -882,6 +1070,7 @@ pub fn tick() {
     if let Ok(tree) = crate::ui::item(dialog, ID_POPUP_SENSORS) {
         sensortree::sync(tree);
     }
+    sync_sources(dialog);
     let Some(now) = with_app(|app| (app.backdrop.bar, app.backdrop.seen)) else { return };
     if BAR.replace(now) != now {
         crate::ui::set_text(dialog, ID_BACK_BAR, &bar_text(now.0, now.1));
@@ -1273,17 +1462,6 @@ fn apply_general(dialog: HWND) {
         crate::set_speed(speed);
     }
 
-    for (index, key) in crate::tray::EXTRA_KEYS.into_iter().enumerate() {
-        let on = checked(dialog, ID_EXTRA + index);
-        // Só o que se mudou aqui: a caixa dos sensores externos também liga o ícone deles.
-        let before = TRAY.with_borrow(|saved| ICONS.iter().zip(saved).any(|(def, state)| def.extra == Some(index) && state.on));
-        if on == before {
-            continue;
-        }
-        with_app(|app| app.set_option(key, on));
-        crate::set_extra_icon(index, on);
-    }
-
     apply_tray(dialog);
     crate::set_back(chosen_back(dialog));
     apply_popup(dialog);
@@ -1397,7 +1575,22 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         WM_COMMAND => {
             let (id, code) = (wparam.0 & 0xFFFF, (wparam.0 >> 16) as u32);
             match id {
-                c if code == BN_CLICKED && (ID_EXTRA..ID_EXTRA + crate::tray::EXTRAS).contains(&c) => enable_tray_fields(hwnd),
+                c if code == BN_CLICKED && (ID_EXTRA..ID_EXTRA + crate::tray::EXTRAS).contains(&c) => {
+                    if let Some(kind) = ICONS.iter().position(|def| def.extra == Some(c - ID_EXTRA)) {
+                        shown_icon(kind, |state| state.on = checked(hwnd, c));
+                        show_icon(hwnd, kind);
+                    }
+                }
+                c if code == CBN_SELCHANGE && (ID_WHICH..ID_WHICH + ICON_KINDS).contains(&c) || (ID_WHICH_LOOKS..ID_WHICH_LOOKS + ICON_KINDS).contains(&c) && code == CBN_SELCHANGE => {
+                    let kind = if c < ID_WHICH_LOOKS { c - ID_WHICH } else { c - ID_WHICH_LOOKS };
+                    if let Some(at) = selected(hwnd, c) {
+                        SHOWN.with_borrow_mut(|shown| shown[kind] = at);
+                        show_icon(hwnd, kind);
+                        repaint_preview(hwnd);
+                    }
+                }
+                ID_HEAT_ADD if code == BN_CLICKED => add_heat(hwnd),
+                ID_HEAT_REMOVE if code == BN_CLICKED => remove_heat(hwnd),
                 ID_ADMIN | ID_AUTOSTART if code == BN_CLICKED => show_start(hwnd),
                 ID_OK => {
                     let (admin, autostart) = (checked(hwnd, ID_ADMIN), checked(hwnd, ID_AUTOSTART));
@@ -1416,7 +1609,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
                 ID_KEEP_LIST if code == BN_CLICKED => crate::keeplist::open(hwnd),
-                ID_OUTSIDE | ID_OUTSIDE_TRAY if code == BN_CLICKED => crate::outsidebox::open(hwnd),
+                ID_OUTSIDE | ID_OUTSIDE_TRAY | ID_OUTSIDE_POPUP if code == BN_CLICKED => crate::outsidebox::open(hwnd),
                 ID_STATUS_FIELDS if code == BN_CLICKED => crate::window::choose_status_fields(hwnd),
                 ID_DEFAULTS if code == BN_CLICKED => crate::defaults::open(hwnd),
                 ID_SPLITS if code == BN_CLICKED => crate::window::restore_splits(),
@@ -1539,6 +1732,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             OPEN.set(0);
             CONTROLS.with_borrow_mut(Vec::clear);
             TRAY.with_borrow_mut(Vec::clear);
+            MARKED.with_borrow_mut(Vec::clear);
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
@@ -1560,7 +1754,7 @@ mod tests {
         }
         assert!(seen.len() > 50);
         // As que vêm de tabela: o primeiro número mais o índice.
-        let tables = [(ID_EXTRA, crate::tray::EXTRA_KEYS.len()), (ID_SWITCH, crate::window::SWITCHES.len()), (ID_HINT, crate::tray::HINTS.len()), (ID_BACK, 1), (ID_POPUP_LINE, LINES.len()), (ID_COLOR, 3), (ID_TAB, crate::sections::SECTIONS.len())];
+        let tables = [(ID_EXTRA, crate::tray::EXTRA_KEYS.len()), (ID_SWITCH, crate::window::SWITCHES.len()), (ID_HINT, crate::tray::HINTS.len()), (ID_BACK, 1), (ID_WHICH, ICON_KINDS), (ID_WHICH_LOOKS, ICON_KINDS), (ID_POPUP_LINE, LINES.len()), (ID_COLOR, 3), (ID_TAB, crate::sections::SECTIONS.len())];
         for (first, count) in tables {
             for id in first + 1..first + count {
                 assert!(!seen.contains_key(&id.to_string()), "o {id} é da tabela que começa em {first} e de {}", seen[&id.to_string()]);

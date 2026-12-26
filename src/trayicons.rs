@@ -3,13 +3,16 @@
 //! O menu do ícone e a aba "Bandeja" das Opções são montados a partir dela;
 //! um ícone novo, ou uma escolha nova num ícone, é uma entrada a mais aqui
 //! (e o desenho dela, em `main.rs`).
+//!
+//! Dois deles podem ser vários: o dos sensores do computador, quantos a pessoa quiser, e o
+//! dos externos, um para cada fonte cadastrada. Quem diz de qual se fala é o `Slot`.
 
 use windows::Win32::UI::WindowsAndMessaging::{AppendMenuW, CreatePopupMenu, HMENU, MF_CHECKED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 use windows::core::PCWSTR;
 
 use crate::sensors::DEVICE_PREFIX;
 use crate::settings::Store;
-use crate::{App, icon, perf, tray, with_app};
+use crate::{App, icon, outside, outsidebox, perf, tray, with_app};
 
 // --- As chaves e as listas de cada ícone -----------------------------------------------
 
@@ -106,6 +109,7 @@ pub const NO_SENSOR: &str = "none";
 
 pub const OUTSIDE_STYLE_KEY: &str = "tray.outside.view";
 pub const OUTSIDE_COLORS_KEY: &str = "tray.outside.colors";
+/// Os dois primeiros são só das fontes de clima (`SKY_STYLES`).
 pub const OUTSIDE_STYLES: [&str; 7] = [
     "Tempo: o desenho do céu em cima, o primeiro sensor embaixo",
     "Tempo: só o desenho do céu",
@@ -115,8 +119,16 @@ pub const OUTSIDE_STYLES: [&str; 7] = [
     "Uma barra: só o primeiro",
     "LEDs: duas colunas de luzes (os dois sensores)",
 ];
+pub const SKY_STYLES: usize = 2;
 /// Os dois sensores externos do ícone, gravados como os de `HEAT_SENSOR_KEYS`.
 pub const OUTSIDE_SENSOR_KEYS: [&str; 2] = ["tray.outside.first", "tray.outside.second"];
+/// A fonte que ficou com o ícone de quando havia um só: para o Windows, é o mesmo ícone, e ele
+/// continua onde a pessoa o deixou.
+const OUTSIDE_OLD_KEY: &str = "tray.outside.old";
+/// Os outros ícones de sensores, além do primeiro: os números deles, com espaços.
+pub const HEAT_MORE_KEY: &str = "tray.heat.more";
+/// Mais do que isto não caberia na barra.
+pub const MOST_HEAT: usize = 12;
 
 /// Antes o ícone de temperaturas só conhecia um disco e uma placa de vídeo, e o
 /// estilo dizia se o disco dava lugar ao processador: a mesma escolha, no
@@ -142,6 +154,167 @@ pub fn migrate(store: &mut Store) {
     }
 }
 
+/// Antes havia um ícone só para todas as fontes externas: ele passa a ser o da fonte que
+/// mostrava, com o estilo e as cores de sempre, e as outras ganham o delas.
+pub fn migrate_outside(store: &mut Store) {
+    let old = [tray::EXTRA_KEYS[tray::OUTSIDE], OUTSIDE_STYLE_KEY, OUTSIDE_COLORS_KEY, OUTSIDE_SENSOR_KEYS[0], OUTSIDE_SENSOR_KEYS[1]];
+    let [on, style, colors, first, second] = old.map(|key| store.get(key).map(str::to_string));
+    if [&on, &style, &colors, &first, &second].iter().all(|value| value.is_none()) {
+        return;
+    }
+    old.iter().for_each(|key| store.remove(key));
+    let on = on.as_deref() == Some("1");
+    let sources = outside::load(store);
+    let of = |source: &outside::Source, key: &Option<String>| key.clone().filter(|key| outside::belongs(source, key));
+    let home = sources.iter().find(|source| of(source, &first).is_some()).or_else(|| sources.iter().find(|source| source.on)).or(sources.first());
+    if let Some(home) = home {
+        let slot = Slot::source(&home.id);
+        let style = style.filter(|style| home.protocol == outside::Protocol::Weather || style.parse().is_ok_and(|style: usize| style >= SKY_STYLES));
+        let second = of(home, &second).or(second.filter(|key| key == NO_SENSOR));
+        for (key, value) in [(OUTSIDE_STYLE_KEY, style), (OUTSIDE_COLORS_KEY, colors), (OUTSIDE_SENSOR_KEYS[0], of(home, &first)), (OUTSIDE_SENSOR_KEYS[1], second)] {
+            if let Some(value) = value {
+                store.set(&slot.key(key), value);
+            }
+        }
+        if on {
+            store.set(OUTSIDE_OLD_KEY, &home.id);
+        }
+    }
+    for source in &sources {
+        store.set(&Slot::source(&source.id).show_key(), u8::from(on));
+    }
+}
+
+/// As escolhas de fontes que não existem mais saem do arquivo.
+pub fn forget_sources(store: &mut Store, ids: &[&str]) {
+    let old = store.get(OUTSIDE_OLD_KEY).map(str::to_string);
+    for prefix in [format!("{}.", tray::EXTRA_KEYS[tray::OUTSIDE]), format!("{OUTSIDE_POPUP}.")] {
+        let gone: Vec<String> = store.with_prefix(&prefix).filter(|(rest, _)| *rest != "old" && !ids.contains(&rest.split('.').next().unwrap_or(""))).map(|(rest, _)| format!("{prefix}{rest}")).collect();
+        gone.iter().for_each(|key| store.remove(key));
+    }
+    if old.is_some_and(|old| !ids.contains(&old.as_str())) {
+        store.remove(OUTSIDE_OLD_KEY);
+    }
+}
+
+/// A opção do popup que mostra os externos; com um ponto e a fonte, só a dela.
+pub const OUTSIDE_POPUP: &str = "popup.outside";
+
+/// A fonte aparece no popup?
+pub fn popup_key(id: &str) -> String {
+    format!("{OUTSIDE_POPUP}.{id}")
+}
+
+// --- Qual ícone -------------------------------------------------------------------------
+
+/// Um ícone da bandeja: qual da tabela e, nos que podem ser vários, qual deles.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Slot {
+    pub icon: usize,
+    /// "" no único, e no primeiro dos sensores; nos outros destes, o número; nos externos, a
+    /// fonte (`outside::Source::id`).
+    pub id: String,
+}
+
+impl Slot {
+    /// Um dos extras (`tray::EXTRA_KEYS`).
+    fn extra(extra: usize, id: &str) -> Self {
+        Self { icon: ICONS.iter().position(|def| def.extra == Some(extra)).unwrap_or(0), id: id.to_string() }
+    }
+
+    /// O de uma fonte externa.
+    pub fn source(id: &str) -> Self {
+        Self::extra(tray::OUTSIDE, id)
+    }
+
+    /// Um dos sensores do computador: "" é o primeiro.
+    pub fn heat(id: &str) -> Self {
+        Self::extra(tray::HEAT, id)
+    }
+
+    pub fn def(&self) -> &'static TrayIcon {
+        &ICONS[self.icon]
+    }
+
+    /// A chave gravada de uma escolha dele, a partir da que está na tabela: "tray.heat.view" é
+    /// a do primeiro, e "tray.heat.2.view", a do segundo.
+    pub fn key(&self, base: &str) -> String {
+        match self.def().extra.map(|extra| tray::EXTRA_KEYS[extra]) {
+            Some(start) if !self.id.is_empty() => format!("{start}.{}{}", self.id, base.strip_prefix(start).unwrap_or(base)),
+            _ => base.to_string(),
+        }
+    }
+
+    /// A que o liga ("" no principal, que não desliga).
+    pub fn show_key(&self) -> String {
+        self.def().extra.map_or(String::new(), |extra| self.key(tray::EXTRA_KEYS[extra]))
+    }
+
+    /// O número dele para o Windows, que por ele lembra se a pessoa o tirou de trás da setinha:
+    /// tem de ser sempre o mesmo.
+    pub fn number(&self, store: &Store) -> u32 {
+        let extra = self.def().extra.unwrap_or(0);
+        if self.id.is_empty() || extra == tray::OUTSIDE && store.get(OUTSIDE_OLD_KEY) == Some(&self.id) {
+            return tray::EXTRA_ID + extra as u32;
+        }
+        match extra {
+            tray::OUTSIDE => 0x1000 + u32::from_str_radix(&self.id, 16).unwrap_or(0) % 0xE000,
+            _ => 0x100 + self.id.parse::<u32>().unwrap_or(0) % 0x100,
+        }
+    }
+}
+
+/// Os números dos ícones de sensores além do primeiro.
+pub fn more_heat(store: &Store) -> Vec<String> {
+    store.get(HEAT_MORE_KEY).unwrap_or("").split(' ').filter(|id| id.parse::<u8>().is_ok_and(|id| id > 1)).take(MOST_HEAT - 1).map(str::to_string).collect()
+}
+
+/// Todos os ícones que existem agora, na ordem de `ICONS`, ligados ou não.
+pub fn slots(app: &App) -> Vec<Slot> {
+    let mut out = Vec::new();
+    for (icon, def) in ICONS.iter().enumerate() {
+        let one = |id: String| Slot { icon, id };
+        match def.extra {
+            Some(tray::OUTSIDE) => out.extend(app.settings.devices.outside.iter().map(|source| one(source.id.clone()))),
+            Some(tray::HEAT) => out.extend(std::iter::once(String::new()).chain(more_heat(&app.store)).map(one)),
+            _ => out.push(one(String::new())),
+        }
+    }
+    out
+}
+
+/// Os extras que têm de estar na bandeja. Fonte desativada não tem o que mostrar.
+pub fn wanted(app: &App) -> Vec<Slot> {
+    let mut slots = slots(app);
+    slots.retain(|slot| match slot.def().extra {
+        None => false,
+        Some(extra) => app.option(&slot.show_key(), false) && (extra != tray::OUTSIDE || app.settings.devices.outside.iter().any(|source| source.id == slot.id && source.on)),
+    });
+    slots
+}
+
+/// O item em uso de quem ainda não escolheu nada: num roteador, as barras e as cores do ícone
+/// de rede; no clima, o desenho do céu; no resto, os números.
+pub fn usual(app: &App, slot: &Slot, base: &str) -> usize {
+    let Some(source) = app.settings.devices.outside.iter().find(|source| slot.def().extra == Some(tray::OUTSIDE) && source.id == slot.id) else { return 0 };
+    match base {
+        OUTSIDE_STYLE_KEY if source.traffic => 3,
+        OUTSIDE_STYLE_KEY if source.protocol != outside::Protocol::Weather => SKY_STYLES,
+        OUTSIDE_COLORS_KEY if source.traffic => 1,
+        _ => 0,
+    }
+}
+
+/// A posição escolhida numa lista de um ícone (estilo, cores).
+pub fn position(app: &App, slot: &Slot, base: &str) -> usize {
+    app.store.get(&slot.key(base)).and_then(|saved| saved.parse().ok()).unwrap_or_else(|| usual(app, slot, base))
+}
+
+/// Os dois sensores de um ícone dos do computador.
+pub fn heat_sensors(store: &Store, slot: &Slot) -> [String; 2] {
+    HEAT_SENSOR_KEYS.map(|key| store.get(&slot.key(key)).unwrap_or("").to_string())
+}
+
 /// A placa do ícone de GPU, por `GpuLive::key` ("" = a mais ocupada).
 pub const GPU_ADAPTER_KEY: &str = "tray.gpu.adapter";
 
@@ -165,8 +338,10 @@ pub enum Items {
     /// Todos os sensores que o programa lê, juntos por dispositivo, depois dos
     /// automáticos; o segundo lugar pode ficar vazio.
     Sensors { second: bool },
-    /// O mesmo, só com os sensores externos que a pessoa cadastrou.
+    /// O mesmo, só com os sensores da fonte do ícone.
     Outside { second: bool },
+    /// Os estilos dos externos; os do céu, só nas fontes de clima. Grava a posição.
+    OutsideStyles,
 }
 
 /// Uma escolha de um ícone.
@@ -205,7 +380,7 @@ const fn style(key: &'static str, styles: &'static [&'static str]) -> Field {
 }
 
 /// Os ícones, na ordem do menu e das Opções.
-pub const ICONS: [TrayIcon; 7] = [
+pub static ICONS: [TrayIcon; 7] = [
     TrayIcon {
         extra: None,
         menu: "Ícone de CPU",
@@ -270,7 +445,7 @@ pub const ICONS: [TrayIcon; 7] = [
         extra: Some(tray::HEAT),
         menu: "Ícone de sensores",
         show: "Mostrar o ícone de sensores (temperaturas, ventoinhas…)",
-        title: "Ícone de sensores (temperaturas, ventoinhas…)",
+        title: "Ícones de sensores (temperaturas, ventoinhas…)",
         fields: &[
             style(HEAT_STYLE_KEY, &HEAT_STYLES),
             Field { key: HEAT_COLORS_KEY, label: "Cores:", menu: "Cores (primeiro e segundo sensor)", items: Items::Themes("As dos sensores (laranja e verde-água)") },
@@ -280,11 +455,11 @@ pub const ICONS: [TrayIcon; 7] = [
     },
     TrayIcon {
         extra: Some(tray::OUTSIDE),
-        menu: "Ícone de clima",
-        show: "Mostrar o ícone de clima e sensores externos",
-        title: "Ícone de clima e sensores externos",
+        menu: "Clima e sensores externos",
+        show: "Mostrar na bandeja",
+        title: "Ícones de clima e sensores externos",
         fields: &[
-            style(OUTSIDE_STYLE_KEY, &OUTSIDE_STYLES),
+            Field { key: OUTSIDE_STYLE_KEY, label: "Estilo:", menu: "", items: Items::OutsideStyles },
             Field { key: OUTSIDE_COLORS_KEY, label: "Cores:", menu: "Cores (primeiro e segundo sensor)", items: Items::Themes("As do clima (amarelo e azul)") },
             Field { key: OUTSIDE_SENSOR_KEYS[0], label: "Sensor 1:", menu: "Primeiro sensor", items: Items::Outside { second: false } },
             Field { key: OUTSIDE_SENSOR_KEYS[1], label: "Sensor 2:", menu: "Segundo sensor", items: Items::Outside { second: true } },
@@ -309,8 +484,25 @@ pub struct Choice {
 /// `fields`).
 #[derive(Clone)]
 pub struct IconState {
+    pub slot: Slot,
+    /// O nome da fonte, nos externos.
+    pub name: String,
     pub on: bool,
+    /// Nos externos: a fonte é consultada, e aparece no popup.
+    pub polled: bool,
+    pub popup: bool,
     pub choices: Vec<Choice>,
+}
+
+impl IconState {
+    /// O nome dele entre os do mesmo tipo.
+    pub fn label(&self) -> String {
+        match self.slot.def().extra {
+            Some(tray::OUTSIDE) => self.name.clone(),
+            Some(tray::HEAT) => format!("Ícone de sensores ({})", if self.slot.id.is_empty() { "1" } else { &self.slot.id }),
+            _ => self.slot.def().menu.to_string(),
+        }
+    }
 }
 
 /// Uma lista que grava a posição; vale o item gravado ou, sem ele, o primeiro.
@@ -357,7 +549,7 @@ fn sensor_choice(app: &App, automatic: &[(&str, &str)], saved: &str, serves: imp
     let (mut labels, mut values): (Vec<String>, Vec<String>) = automatic.iter().map(|(label, value)| (label.to_string(), value.to_string())).unzip();
     let mut groups = vec![String::new(); labels.len()];
     let sensors = &app.metrics.sensors;
-    for (title, probe) in sensors.probes().into_iter().filter(|(_, probe)| serves(&probe.key)).take(PER_FIELD - labels.len() - 1) {
+    for (title, probe) in sensors.probes().into_iter().filter(|(_, probe)| serves(&probe.key)).take(MOST_ITEMS - labels.len() - 1) {
         labels.push(format!("{} ({})", probe.label(), probe.now.map_or("sem leitura agora".to_string(), |now| probe.kind.text(now))));
         groups.push(title.to_string());
         values.push(probe.key.clone());
@@ -369,10 +561,10 @@ fn sensor_choice(app: &App, automatic: &[(&str, &str)], saved: &str, serves: imp
     Choice { groups, ..by_value(labels, values, &saved, absent) }
 }
 
-fn choice(app: &mut App, field: &Field) -> Choice {
-    let saved = app.store.get(field.key).unwrap_or("").to_string();
+fn choice(app: &mut App, slot: &Slot, field: &Field) -> Choice {
+    let saved = app.store.get(&slot.key(field.key)).unwrap_or("").to_string();
     // O estilo do ícone principal ainda lembra da opção antiga.
-    let position = if field.key == CPU_STYLE_KEY { Some(app.cpu_style()) } else { saved.parse::<usize>().ok() };
+    let position = Some(if field.key == CPU_STYLE_KEY { app.cpu_style() } else { position(app, slot, field.key) });
     match &field.items {
         Items::Fixed(list) => by_position(list.iter().map(|text| text.to_string()).collect(), position),
         Items::Themes(own) => by_position(std::iter::once(own.to_string()).chain(theme_names()).collect(), position),
@@ -399,9 +591,25 @@ fn choice(app: &mut App, field: &Field) -> Choice {
             }
             by_value(labels, values, &saved, "O disco escolhido (não conectado agora)".to_string())
         }
+        Items::OutsideStyles => {
+            let weather = app.settings.devices.outside.iter().any(|source| source.id == slot.id && source.protocol == outside::Protocol::Weather);
+            let shown = if weather { 0 } else { SKY_STYLES }..OUTSIDE_STYLES.len();
+            let selected = position.and_then(|position| shown.clone().position(|index| index == position)).unwrap_or(0);
+            Choice { labels: shown.clone().map(|index| OUTSIDE_STYLES[index].to_string()).collect(), groups: Vec::new(), values: shown.map(|index| index.to_string()).collect(), selected }
+        }
         Items::Outside { second } => {
-            let automatic: &[(&str, &str)] = if *second { &[("O segundo do cadastro", ""), ("Nenhum: só o primeiro sensor", NO_SENSOR)] } else { &[("O primeiro do cadastro", "")] };
-            sensor_choice(app, automatic, &saved, |key| key.starts_with(crate::outside::DEVICE))
+            // O automático diz qual é: numa fonte, "o primeiro" não se adivinha.
+            let found = app.settings.devices.outside.iter().find(|source| source.id == slot.id);
+            let own = found.map(|source| source.automatic.clone()).unwrap_or_default();
+            let usual = own[usize::from(*second)].as_ref().map_or("Automático".to_string(), |name| format!("Automático ({name})"));
+            let mut automatic = vec![(usual.as_str(), "")];
+            if *second {
+                automatic.push(("Nenhum: só o primeiro sensor", NO_SENSOR));
+            }
+            let start = format!("{}{}|", outside::DEVICE, slot.id);
+            let choice = sensor_choice(app, &automatic, &saved, |key| key.starts_with(&start));
+            // São todos da mesma fonte: um nível que juntaria todos não ajuda.
+            Choice { groups: Vec::new(), ..choice }
         }
         Items::Sensors { second } => {
             let mut automatic = vec![("O disco mais quente", AUTO_DISK), ("A placa de vídeo mais quente", AUTO_GPU), ("O processador", AUTO_CPU), ("O dispositivo mais quente de todos", AUTO_TOP)];
@@ -428,14 +636,17 @@ fn choice(app: &mut App, field: &Field) -> Choice {
     }
 }
 
-/// Todos os ícones como estão agora, na ordem de `ICONS`.
+/// Todos os ícones como estão agora, na ordem de `ICONS`; dos externos, um por fonte.
 pub fn states() -> Vec<IconState> {
     with_app(|app| {
-        ICONS
-            .iter()
-            .map(|def| IconState {
-                on: def.extra.is_none_or(|index| app.option(tray::EXTRA_KEYS[index], false)),
-                choices: def.fields.iter().map(|field| choice(app, field)).collect(),
+        slots(app)
+            .into_iter()
+            .map(|slot| {
+                let source = app.settings.devices.outside.iter().find(|source| slot.def().extra == Some(tray::OUTSIDE) && source.id == slot.id);
+                let (name, polled, popup) = source.map_or((String::new(), true, false), |source| (source.name.clone(), source.on, source.popup));
+                let on = slot.def().extra.is_none() || app.option(&slot.show_key(), false);
+                let choices = slot.def().fields.iter().map(|field| choice(app, &slot, field)).collect();
+                IconState { slot, name, on, polled, popup, choices }
             })
             .collect()
     })
@@ -443,138 +654,267 @@ pub fn states() -> Vec<IconState> {
 }
 
 /// Grava uma escolha de um ícone; ele é refeito na próxima leitura.
-pub fn set(icon: usize, key: &str, value: String) {
+pub fn set(slot: &Slot, base: &str, value: String) {
     with_app(|app| {
-        app.store.set(key, value);
+        app.store.set(&slot.key(base), value);
         app.store.save();
         // As linhas do popup mostram os mesmos dispositivos dos ícones.
-        app.load_devices();
-        match ICONS[icon].extra {
-            None => app.icon.invalidate(),
-            Some(index) => app.extra_shown[index] = (0, 0, 0),
-        }
+        app.refresh_icons();
+        app.redraw_icon(slot);
     });
 }
 
 /// Liga ou desliga um ícone extra (o principal não desliga).
-pub fn set_shown(icon: usize, on: bool) {
-    if let Some(index) = ICONS[icon].extra {
+pub fn set_shown(slot: &Slot, on: bool) {
+    if slot.def().extra.is_some() {
         with_app(|app| {
-            app.set_option(tray::EXTRA_KEYS[index], on);
-            app.load_devices();
+            app.set_option(&slot.show_key(), on);
+            app.refresh_icons();
         });
-        crate::set_extra_icon(index, on);
-        // Sem nada cadastrado o ícone não teria o que mostrar: abre logo o cadastro.
-        if on && index == tray::OUTSIDE && with_app(|app| app.store.with_prefix(crate::outside::PREFIX).next().is_none()) == Some(true) && let Some(owner) = with_app(|app| app.hwnd) {
-            crate::outsidebox::open(owner);
-        }
+        outsidebox::refresh();
     }
 }
 
-/// Põe um sensor num dos lugares do ícone de sensores (`tray::HEAT`) ou do dos externos
-/// (`tray::OUTSIDE`) e liga o ícone.
-pub fn show_sensor(extra: usize, place: usize, key: String) {
-    let Some(icon) = ICONS.iter().position(|def| def.extra == Some(extra)) else { return };
-    set(icon, if extra == tray::OUTSIDE { OUTSIDE_SENSOR_KEYS } else { HEAT_SENSOR_KEYS }[place], key);
-    if with_app(|app| app.option(tray::EXTRA_KEYS[extra], false)) == Some(false) {
-        set_shown(icon, true);
+/// Põe um sensor num dos lugares de um ícone (dos do computador ou de uma fonte) e o liga.
+pub fn show_sensor(slot: &Slot, place: usize, key: String) {
+    set(slot, if slot.def().extra == Some(tray::OUTSIDE) { OUTSIDE_SENSOR_KEYS } else { HEAT_SENSOR_KEYS }[place], key);
+    if with_app(|app| app.option(&slot.show_key(), false)) == Some(false) {
+        set_shown(slot, true);
     }
+}
+
+/// Os ícones de sensores do computador que existem: o que cada um é, para um menu.
+pub fn heat_slots() -> Vec<Slot> {
+    with_app(|app| std::iter::once(String::new()).chain(more_heat(&app.store)).map(|id| Slot::heat(&id)).collect()).unwrap_or_default()
+}
+
+/// O número do próximo ícone de sensores, se ainda cabe um. `taken`: os que já existem.
+pub fn next_heat(taken: &[&str]) -> Option<String> {
+    let number = (2..=u8::MAX).map(|number| number.to_string()).find(|number| !taken.contains(&number.as_str()));
+    number.filter(|_| taken.len() < MOST_HEAT)
+}
+
+/// Mais um ícone de sensores, já ligado: nasce com o processador, e a pessoa troca.
+pub fn add_heat() -> Option<Slot> {
+    let slot = with_app(|app| {
+        let mut ids = more_heat(&app.store);
+        let taken: Vec<&str> = std::iter::once("").chain(ids.iter().map(String::as_str)).collect();
+        let slot = Slot::heat(&next_heat(&taken)?);
+        ids.push(slot.id.clone());
+        app.store.set(HEAT_MORE_KEY, ids.join(" "));
+        for (key, value) in HEAT_SENSOR_KEYS.into_iter().zip(FRESH_HEAT) {
+            app.store.set(&slot.key(key), value);
+        }
+        Some(slot)
+    })??;
+    set_shown(&slot, true);
+    Some(slot)
+}
+
+/// O que um ícone de sensores acrescentado mostra, até a pessoa trocar.
+pub const FRESH_HEAT: [&str; 2] = [AUTO_CPU, NO_SENSOR];
+
+/// Tira um ícone de sensores acrescentado, com as escolhas dele. O primeiro só se desliga.
+pub fn remove_heat(slot: &Slot) {
+    if slot.id.is_empty() {
+        return;
+    }
+    with_app(|app| {
+        let mut ids = more_heat(&app.store);
+        ids.retain(|id| *id != slot.id);
+        app.store.set(HEAT_MORE_KEY, ids.join(" "));
+        app.store.remove(&slot.show_key());
+        slot.def().fields.iter().for_each(|field| app.store.remove(&slot.key(field.key)));
+        app.store.save();
+        app.refresh_icons();
+    });
+}
+
+/// Mostra ou não uma fonte no popup. Mostrar a primeira liga também a parte delas nele.
+pub fn set_popup(id: &str, on: bool) {
+    with_app(|app| {
+        app.set_option(&popup_key(id), on);
+        if on && !app.settings.shows(crate::settings::Line::Outside) {
+            app.settings.set_line(crate::settings::Line::Outside, true);
+            app.settings.save(&mut app.store);
+        }
+        app.store.save();
+        app.refresh_icons();
+    });
+    if on {
+        crate::options::mark_line(crate::settings::Line::Outside);
+    }
+    outsidebox::refresh();
 }
 
 // --- O menu do ícone ---------------------------------------------------------------------
 
-/// Os comandos do menu: 1000 + 9000 por ícone + 2000 por escolha + o item; o
-/// 8999 de cada ícone liga e desliga. Bem longe dos outros itens do menu, e
-/// abaixo dos 65536 que um item de menu aceita.
-const CMD_BASE: usize = 1000;
-const PER_ICON: usize = 9000;
-const PER_FIELD: usize = 2000;
-const CMD_SHOW: usize = 8999;
-
-fn command(icon: usize, field: usize, item: usize) -> usize {
-    CMD_BASE + icon * PER_ICON + field * PER_FIELD + item
+/// O que faz um item do menu.
+#[derive(Clone)]
+pub enum Action {
+    Show(Slot, bool),
+    Set(Slot, &'static str, String),
+    AddHeat,
+    RemoveHeat(Slot),
+    /// De uma fonte, pelo `id`: o cadastro dela, se aparece no popup e se é consultada.
+    Edit(String),
+    Popup(String, bool),
+    Poll(String, bool),
+    Sources,
 }
 
-/// Acrescenta ao menu um submenu por ícone. Com o ícone desligado, o submenu
-/// só tem o item que o liga: o resto não teria efeito.
+/// O comando de um item é a posição da ação dele na lista, daqui em diante. Bem longe dos
+/// outros itens do menu, que ficam todos abaixo.
+pub const CMD_BASE: usize = 1000;
+/// O bastante para qualquer lista, e pouco para o menu estourar os 65536 comandos.
+const MOST_ITEMS: usize = 1000;
+
+/// Um menu sendo montado, com a ação de cada item.
+struct Builder<'a> {
+    actions: &'a mut Vec<Action>,
+}
+
+impl Builder<'_> {
+    fn add(&mut self, menu: HMENU, text: &str, on: bool, action: Action) {
+        let id = CMD_BASE + self.actions.len();
+        if id > u16::MAX as usize {
+            return;
+        }
+        self.actions.push(action);
+        let text = crate::lang::localized(text);
+        let _ = unsafe { AppendMenuW(menu, if on { MF_STRING | MF_CHECKED } else { MF_STRING }, id, PCWSTR(text.as_ptr())) };
+    }
+
+    fn separator(&self, menu: HMENU) {
+        let _ = unsafe { AppendMenuW(menu, MF_SEPARATOR, 0, None) };
+    }
+
+    fn hang(&self, menu: HMENU, sub: HMENU, title: &str, checked: bool) {
+        let title = crate::lang::localized(title);
+        let _ = unsafe { AppendMenuW(menu, if checked { MF_POPUP | MF_CHECKED } else { MF_POPUP }, sub.0 as usize, PCWSTR(title.as_ptr())) };
+    }
+
+    /// O que há a escolher num ícone: ligar e desligar e, com ele ligado, o resto. Com ele
+    /// desligado, o resto não teria efeito.
+    fn icon(&mut self, sub: HMENU, state: &IconState) {
+        let (slot, def) = (&state.slot, state.slot.def());
+        if def.extra.is_some() {
+            self.add(sub, def.show, state.on, Action::Show(slot.clone(), !state.on));
+        }
+        if def.extra == Some(tray::OUTSIDE) {
+            self.add(sub, "Mostrar no popup", state.popup, Action::Popup(slot.id.clone(), !state.popup));
+            self.add(sub, outsidebox::POLL_LABEL, state.polled, Action::Poll(slot.id.clone(), !state.polled));
+            self.add(sub, "Cadastro da fonte…", false, Action::Edit(slot.id.clone()));
+        }
+        if !state.on || !state.polled {
+            return;
+        }
+        let mut separated = def.extra.is_none();
+        for (field, choice) in def.fields.iter().zip(&state.choices) {
+            if !separated {
+                self.separator(sub);
+            }
+            if field.menu.is_empty() {
+                for (label, value) in choice.labels.iter().zip(&choice.values) {
+                    self.add(sub, label, choice.values.get(choice.selected) == Some(value), Action::Set(slot.clone(), field.key, value.clone()));
+                }
+                separated = false;
+                continue;
+            }
+            separated = true;
+            let Ok(items) = (unsafe { CreatePopupMenu() }) else { continue };
+            let count = choice.labels.len();
+            let item = |builder: &mut Self, menu: HMENU, k: usize| builder.add(menu, &choice.labels[k], k == choice.selected, Action::Set(slot.clone(), field.key, choice.values[k].clone()));
+            let mut k = 0;
+            while k < count {
+                let group = choice.group(k);
+                if group.is_empty() {
+                    item(self, items, k);
+                    k += 1;
+                    continue;
+                }
+                // Um submenu por dispositivo, marcado se o escolhido está nele.
+                let end = (k..count).find(|at| choice.group(*at) != group).unwrap_or(count);
+                if let Ok(inside) = unsafe { CreatePopupMenu() } {
+                    (k..end).for_each(|at| item(self, inside, at));
+                    self.hang(items, inside, group, (k..end).contains(&choice.selected));
+                }
+                k = end;
+            }
+            self.hang(sub, items, field.menu, false);
+        }
+    }
+}
+
+/// No alto do menu, o que é só do ícone em que se clicou.
 ///
 /// # Safety
 /// `menu` tem de ser um menu válido.
-pub unsafe fn append_menus(menu: HMENU, states: &[IconState]) {
-    let add = |menu: HMENU, id: usize, text: &str, on: bool| {
-        let text = crate::lang::localized(text);
-        let _ = unsafe { AppendMenuW(menu, if on { MF_STRING | MF_CHECKED } else { MF_STRING }, id, PCWSTR(text.as_ptr())) };
-    };
-    for (i, (def, state)) in ICONS.iter().zip(states).enumerate() {
+pub unsafe fn append_own(menu: HMENU, clicked: &Slot, states: &[IconState], actions: &mut Vec<Action>) {
+    let mut builder = Builder { actions };
+    if let Some(state) = states.iter().find(|state| state.slot == *clicked && !state.name.is_empty()) {
+        builder.add(menu, &format!("Cadastro de {}…", state.name), false, Action::Edit(clicked.id.clone()));
+    }
+    builder.add(menu, "Esconder este ícone", false, Action::Show(clicked.clone(), false));
+    builder.separator(menu);
+}
+
+/// Acrescenta ao menu um submenu por tipo de ícone; os que podem ser vários ficam sob um nó só.
+///
+/// # Safety
+/// `menu` tem de ser um menu válido.
+pub unsafe fn append_menus(menu: HMENU, states: &[IconState], actions: &mut Vec<Action>) {
+    let mut builder = Builder { actions };
+    for (index, def) in ICONS.iter().enumerate() {
+        let here: Vec<&IconState> = states.iter().filter(|state| state.slot.icon == index).collect();
+        let many = here.len() > 1 || def.extra == Some(tray::OUTSIDE);
+        if here.is_empty() {
+            builder.add(menu, outsidebox::LABEL, false, Action::Sources);
+            continue;
+        }
         let Ok(sub) = (unsafe { CreatePopupMenu() }) else { continue };
-        if def.extra.is_some() {
-            add(sub, command(i, 0, CMD_SHOW), def.show, state.on);
-        }
-        if state.on {
-            let mut separated = def.extra.is_none();
-            for (f, (field, choice)) in def.fields.iter().zip(&state.choices).enumerate() {
-                if field.menu.is_empty() {
-                    if !separated {
-                        let _ = unsafe { AppendMenuW(sub, MF_SEPARATOR, 0, None) };
-                    }
-                    for (k, label) in choice.labels.iter().enumerate().take(PER_FIELD) {
-                        add(sub, command(i, f, k), label, k == choice.selected);
-                    }
-                    separated = false;
-                    continue;
-                }
-                if !separated {
-                    let _ = unsafe { AppendMenuW(sub, MF_SEPARATOR, 0, None) };
-                    separated = true;
-                }
-                let Ok(items) = (unsafe { CreatePopupMenu() }) else { continue };
-                let count = choice.labels.len().min(PER_FIELD);
-                let mut k = 0;
-                while k < count {
-                    let group = choice.group(k);
-                    if group.is_empty() {
-                        add(items, command(i, f, k), &choice.labels[k], k == choice.selected);
-                        k += 1;
-                        continue;
-                    }
-                    // Um submenu por dispositivo, marcado se o escolhido está nele.
-                    let end = (k..count).find(|at| choice.group(*at) != group).unwrap_or(count);
-                    if let Ok(inside) = unsafe { CreatePopupMenu() } {
-                        for at in k..end {
-                            add(inside, command(i, f, at), &choice.labels[at], at == choice.selected);
-                        }
-                        let title = crate::lang::localized(group);
-                        let checked = if (k..end).contains(&choice.selected) { MF_POPUP | MF_CHECKED } else { MF_POPUP };
-                        let _ = unsafe { AppendMenuW(items, checked, inside.0 as usize, PCWSTR(title.as_ptr())) };
-                    }
-                    k = end;
-                }
-                let title = crate::lang::localized(field.menu);
-                let _ = unsafe { AppendMenuW(sub, MF_POPUP, items.0 as usize, PCWSTR(title.as_ptr())) };
+        for state in &here {
+            if !many {
+                builder.icon(sub, state);
+                continue;
             }
+            let Ok(own) = (unsafe { CreatePopupMenu() }) else { continue };
+            builder.icon(own, state);
+            if def.extra == Some(tray::HEAT) && !state.slot.id.is_empty() {
+                builder.separator(own);
+                builder.add(own, "Remover este ícone", false, Action::RemoveHeat(state.slot.clone()));
+            }
+            builder.hang(sub, own, &state.label(), state.on && state.polled);
         }
-        let title = crate::lang::localized(def.menu);
-        let _ = unsafe { AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(title.as_ptr())) };
+        match def.extra {
+            Some(tray::OUTSIDE) => {
+                builder.separator(sub);
+                builder.add(sub, outsidebox::LABEL, false, Action::Sources);
+            }
+            Some(tray::HEAT) if here.len() < MOST_HEAT => {
+                builder.separator(sub);
+                builder.add(sub, ADD_LABEL, false, Action::AddHeat);
+            }
+            _ => {}
+        }
+        builder.hang(menu, sub, def.menu, false);
     }
 }
 
-/// Executa um comando do menu montado por `append_menus` com os mesmos
-/// `states`. Devolve `false` se o comando não é de nenhum ícone.
-pub fn run_command(command: usize, states: &[IconState]) -> bool {
-    let Some(offset) = command.checked_sub(CMD_BASE) else { return false };
-    let (icon, rest) = (offset / PER_ICON, offset % PER_ICON);
-    let (Some(def), Some(state)) = (ICONS.get(icon), states.get(icon)) else { return false };
-    if rest == CMD_SHOW {
-        set_shown(icon, !state.on);
-        return true;
-    }
-    let (field, item) = (rest / PER_FIELD, rest % PER_FIELD);
-    match (def.fields.get(field), state.choices.get(field).and_then(|choice| choice.values.get(item))) {
-        (Some(field), Some(value)) => {
-            set(icon, field.key, value.clone());
-            true
-        }
-        _ => false,
+pub const ADD_LABEL: &str = "Acrescentar outro ícone de sensores";
+
+/// Executa um comando do menu montado com estas ações.
+pub fn run(owner: windows::Win32::Foundation::HWND, command: usize, actions: &[Action]) {
+    let Some(action) = command.checked_sub(CMD_BASE).and_then(|at| actions.get(at)) else { return };
+    match action.clone() {
+        Action::Show(slot, on) => set_shown(&slot, on),
+        Action::Set(slot, base, value) => set(&slot, base, value),
+        Action::AddHeat => drop(add_heat()),
+        Action::RemoveHeat(slot) => remove_heat(&slot),
+        Action::Edit(id) => outsidebox::open_source(owner, &id),
+        Action::Popup(id, on) => set_popup(&id, on),
+        Action::Poll(id, on) => outsidebox::set_polled(&id, on),
+        Action::Sources => outsidebox::open(owner),
     }
 }
 
@@ -582,20 +922,75 @@ pub fn run_command(command: usize, states: &[IconState]) -> bool {
 mod tests {
     use super::*;
 
-    /// Os comandos de todos os itens cabem na faixa de cada ícone e não se
-    /// repetem; nenhum chega ao de ligar e desligar.
+    /// Cada ícone grava nas suas próprias chaves, e o primeiro, nas de sempre.
+    #[test]
+    fn chaves_de_cada_um() {
+        let (first, second, source) = (Slot::heat(""), Slot::heat("2"), Slot::source("00ab12cd"));
+        assert_eq!((first.show_key(), first.key(HEAT_STYLE_KEY)), ("tray.heat".into(), "tray.heat.view".into()));
+        assert_eq!((second.show_key(), second.key(HEAT_SENSOR_KEYS[1])), ("tray.heat.2".into(), "tray.heat.2.second".into()));
+        assert_eq!((source.show_key(), source.key(OUTSIDE_COLORS_KEY)), ("tray.outside.00ab12cd".into(), "tray.outside.00ab12cd.colors".into()));
+        // Nos que podem ser vários, toda escolha começa pela chave do ícone: é ali que entra o de cada um.
+        for extra in [tray::HEAT, tray::OUTSIDE] {
+            let def = ICONS.iter().find(|def| def.extra == Some(extra)).unwrap();
+            assert!(def.fields.iter().all(|field| field.key.starts_with(&format!("{}.", tray::EXTRA_KEYS[extra]))), "{}", def.menu);
+        }
+        // O Windows os distingue pelo número, que cabe em 16 bits.
+        let mut store = Store::default();
+        let numbers = [&first, &second, &source].map(|slot| slot.number(&store));
+        assert!(numbers[0] == tray::EXTRA_ID + tray::HEAT as u32 && numbers[0] != numbers[1] && numbers[1] != numbers[2] && Slot::source("ffffffff").number(&store) <= 0xFFFF);
+        store.set(OUTSIDE_OLD_KEY, "00ab12cd");
+        assert_eq!(source.number(&store), tray::EXTRA_ID + tray::OUTSIDE as u32);
+    }
+
+    #[test]
+    fn mais_um_icone_de_sensores() {
+        assert_eq!(next_heat(&[""]).as_deref(), Some("2"));
+        assert_eq!(next_heat(&["", "2", "4"]).as_deref(), Some("3"));
+        let all: Vec<String> = (1..=MOST_HEAT).map(|number| number.to_string()).collect();
+        assert_eq!(next_heat(&all.iter().map(String::as_str).collect::<Vec<_>>()), None);
+        let mut store = Store::default();
+        store.set(HEAT_MORE_KEY, "2 x 1 3");
+        assert_eq!(more_heat(&store), ["2", "3"]);
+    }
+
+    /// O ícone único de antes vira o da fonte que ele mostrava; as outras ganham o delas.
+    #[test]
+    fn um_icone_por_fonte() {
+        let item = |name: &str, kind| outside::Item { place: name.into(), inside: String::new(), name: name.into(), kind, factor: 1.0, offset: 0.0 };
+        let source = |id: &str, protocol, items| outside::Source { id: id.into(), name: id.into(), items, ..outside::Source::new(protocol) };
+        let weather = source("aa", outside::Protocol::Weather, vec![item("Temperatura", crate::sensors::Kind::Temperature)]);
+        let router = source("bb", outside::Protocol::Snmp, vec![item("Recebendo", crate::sensors::Kind::Traffic)]);
+        let (heat, rate) = (weather.sensor_key(&weather.items[0]), router.sensor_key(&router.items[0]));
+        let migrated = |old: &[(&str, &str)]| {
+            let mut store = Store::default();
+            outside::write(&mut store, &[weather.clone(), router.clone()]);
+            old.iter().for_each(|(key, value)| store.set(key, value));
+            migrate_outside(&mut store);
+            migrate_outside(&mut store);
+            store
+        };
+        let get = |store: &Store, key: &str| store.get(key).unwrap_or("?").to_string();
+        let store = migrated(&[("tray.outside", "1"), ("tray.outside.view", "1"), ("tray.outside.colors", "2"), ("tray.outside.second", &rate)]);
+        assert_eq!(["tray.outside", "tray.outside.aa", "tray.outside.bb", "tray.outside.aa.view", "tray.outside.aa.colors", "tray.outside.aa.second", "tray.outside.old"].map(|key| get(&store, key)), ["?", "1", "1", "1", "2", "?", "aa"]);
+        // O primeiro sensor diz de quem ele era; o desenho do céu não serve a um roteador.
+        let store = migrated(&[("tray.outside", "1"), ("tray.outside.view", "0"), ("tray.outside.first", &rate), ("tray.outside.second", &heat)]);
+        assert_eq!(["tray.outside.old", "tray.outside.bb.first", "tray.outside.bb.view", "tray.outside.bb.second"].map(|key| get(&store, key)), ["bb", &rate, "?", "?"]);
+        // Desligado, continua desligado; sem nada gravado, nada muda.
+        assert_eq!(get(&migrated(&[("tray.outside", "0")]), "tray.outside.aa"), "0");
+        assert_eq!(get(&migrated(&[]), "tray.outside.aa"), "?");
+        // Quem sai do cadastro leva as escolhas junto.
+        let mut store = migrated(&[("tray.outside", "1")]);
+        store.set(&popup_key("aa"), 0);
+        forget_sources(&mut store, &["bb"]);
+        assert_eq!(["tray.outside.aa", "tray.outside.old", "popup.outside.aa", "tray.outside.bb"].map(|key| get(&store, key)), ["?", "?", "?", "1"]);
+    }
+
+    /// As faixas de comandos do menu principal ficam abaixo da dos ícones.
     #[test]
     fn comandos_sem_colisao() {
-        let mut seen = std::collections::HashSet::new();
-        assert!(command(ICONS.len(), 0, 0) < 1 << 16);
-        for (i, def) in ICONS.iter().enumerate() {
-            assert!(def.fields.len() * PER_FIELD <= CMD_SHOW, "{}: escolhas demais", def.menu);
-            assert!(seen.insert(command(i, 0, CMD_SHOW)));
-            for f in 0..def.fields.len() {
-                for k in 0..PER_FIELD {
-                    assert!(seen.insert(command(i, f, k)), "{} {f} {k}", def.menu);
-                }
-            }
+        for line in include_str!("main.rs").lines().filter_map(|line| line.strip_prefix("const CMD_")).filter(|line| !line.starts_with("SENSOR")) {
+            let value = line.split(" = ").nth(1).and_then(|value| value.trim_end_matches(';').parse::<usize>().ok());
+            assert!(value.is_none_or(|value| value + 40 < CMD_BASE), "{line}");
         }
     }
 
@@ -615,7 +1010,11 @@ mod tests {
             assert_eq!(count(def, |items| matches!(items, Items::Disks(_))), disks, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::NetAdapters | Items::GpuAdapters(_))), adapters, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::Themes(_) | Items::NetThemes)), 1, "{}", def.menu);
-            let Items::Fixed(styles) = def.fields[0].items else { panic!("{}: sem estilos", def.menu) };
+            let styles: &[&str] = match def.fields[0].items {
+                Items::Fixed(styles) => styles,
+                Items::OutsideStyles => &OUTSIDE_STYLES,
+                _ => panic!("{}: sem estilos", def.menu),
+            };
             assert!(styles.iter().any(|style| style.starts_with("LEDs")), "{}", def.menu);
         }
     }

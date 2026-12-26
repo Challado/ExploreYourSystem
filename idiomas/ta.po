@@ -4786,9 +4786,6 @@ msgstr "உணரி ஐகான்"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "உணரி ஐகானைக் காட்டு (வெப்பநிலை, விசிறிகள்…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "உணரி ஐகான் (வெப்பநிலை, விசிறிகள்…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "நிறங்கள் (முதல், இரண்டாம் உணரி)"
 
@@ -21466,9 +21463,6 @@ msgstr "வானிலை"
 msgid "Clima e sensores externos"
 msgstr "வானிலையும் வெளிப்புற உணரிகளும்"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "வானிலையும் வெளிப்புற உணரிகளும் — எதுவும் சேர்க்கப்படவில்லை: வலது கிளிக் செய்யவும்"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "உணரிகளின் வரம்புகள், வெளிப்புற உணரிகள், ஒவ்வொரு நிரலின் நிரந்தரத் தேர்வுகள், கருவிகள்."
 
@@ -21484,24 +21478,6 @@ msgstr "வெளிப்புற உணரிகள் (அவற்றின
 msgid "Clima: o céu"
 msgstr "வானிலை: வானம்"
 
-msgid "Ícone de clima"
-msgstr "வானிலை ஐகான்"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "வானிலை மற்றும் வெளிப்புற உணரிகள் ஐகான்"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "வானிலை மற்றும் வெளிப்புற உணரிகள் ஐகானைக் காட்டு"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "வானிலை மற்றும் வெளிப்புற உணரிகள் ஐகானைத் தட்டில் காட்டு"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "வானிலை மற்றும் வெளிப்புற உணரிகள் ஐகானில் காட்டு (முதலாவது)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "வானிலை மற்றும் வெளிப்புற உணரிகள் ஐகானில் காட்டு (இரண்டாவது)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "வானிலை: மேலே வானத்தின் படம், கீழே முதல் உணரி"
 
@@ -21510,12 +21486,6 @@ msgstr "வானிலை: வானத்தின் படம் மட்�
 
 msgid "As do clima (amarelo e azul)"
 msgstr "வானிலையின் நிறங்கள் (மஞ்சள், நீலம்)"
-
-msgid "O primeiro do cadastro"
-msgstr "சேர்க்கப்பட்டவற்றில் முதலாவது"
-
-msgid "O segundo do cadastro"
-msgstr "சேர்க்கப்பட்டவற்றில் இரண்டாவது"
 
 msgid "Endereço ou lugar"
 msgstr "முகவரி அல்லது இடம்"
@@ -21534,9 +21504,6 @@ msgstr "திருத்து…"
 
 msgid "Ler agora"
 msgstr "இப்போது படி"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "{0} ஐ அகற்றவா? அதன் உணரிகள் பட்டியல்கள், ஐகான், பாப்அப் ஆகியவற்றிலிருந்து நீங்கும்."
 
 msgid "Onde este computador está"
 msgstr "இந்தக் கணினி இருக்கும் இடம்"
@@ -22086,3 +22053,69 @@ msgstr "குறியாக்கம் (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "MQTT சேவையகம்"
+
+msgid "Mostrar na bandeja"
+msgstr "தட்டில் காட்டு"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "தட்டில் தனி ஐகானாகக் காட்டு"
+
+msgid "Só na página Sensores"
+msgstr "உணரிகள் பக்கத்தில் மட்டும்"
+
+msgid "Aparece em"
+msgstr "காட்டப்படும் இடம்"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "{0} ஐ அகற்றவா? அதன் உணரிகள் பட்டியல்கள், பாப்அப் ஆகியவற்றிலிருந்தும், அதன் ஐகான் தட்டிலிருந்தும் நீங்கும்."
+
+msgid "Ícone:"
+msgstr "ஐகான்:"
+
+msgid "Fonte:"
+msgstr "மூலம்:"
+
+msgid "Acrescentar outro"
+msgstr "மற்றொன்றைச் சேர்"
+
+msgid "Remover este"
+msgstr "இதை அகற்று"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "உணரி ஐகான்கள் (வெப்பநிலை, விசிறிகள்…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "வானிலை மற்றும் வெளிப்புற உணரிகள் ஐகான்கள்"
+
+msgid "Ícone de sensores ({0})"
+msgstr "உணரி ஐகான் ({0})"
+
+msgid "Automático ({0})"
+msgstr "தானியங்கு ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "மூல அமைப்புகள்…"
+
+msgid "Cadastro de {0}…"
+msgstr "{0} அமைப்புகள்…"
+
+msgid "Esconder este ícone"
+msgstr "இந்த ஐகானை மறை"
+
+msgid "Remover este ícone"
+msgstr "இந்த ஐகானை அகற்று"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "மற்றொரு உணரி ஐகானைச் சேர்"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "அதன் மூலத்தின் ஐகானில் காட்டு (முதல் உணரி)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "அதன் மூலத்தின் ஐகானில் காட்டு (இரண்டாம் உணரி)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "தனி ஐகானில் காட்டு"
+
+msgid "Consultar esta fonte"
+msgstr "இந்த மூலத்தை வினவு"

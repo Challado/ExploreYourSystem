@@ -4786,9 +4786,6 @@ msgstr "Biểu tượng cảm biến"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "Hiện biểu tượng cảm biến (nhiệt độ, quạt…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "Biểu tượng cảm biến (nhiệt độ, quạt…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "Màu (cảm biến thứ nhất và thứ hai)"
 
@@ -21466,9 +21463,6 @@ msgstr "Thời tiết"
 msgid "Clima e sensores externos"
 msgstr "Thời tiết và cảm biến bên ngoài"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "Thời tiết và cảm biến bên ngoài — chưa thêm nguồn nào: bấm chuột phải"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "Giới hạn cảm biến, cảm biến bên ngoài, lựa chọn vĩnh viễn của từng chương trình và công cụ."
 
@@ -21484,24 +21478,6 @@ msgstr "Cảm biến bên ngoài (những cảm biến trên biểu tượng c�
 msgid "Clima: o céu"
 msgstr "Thời tiết: bầu trời"
 
-msgid "Ícone de clima"
-msgstr "Biểu tượng thời tiết"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "Biểu tượng thời tiết và cảm biến bên ngoài"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "Hiện biểu tượng thời tiết và cảm biến bên ngoài"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "Hiện biểu tượng thời tiết và cảm biến bên ngoài trên khay"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "Hiện trên biểu tượng thời tiết và cảm biến bên ngoài (thứ nhất)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "Hiện trên biểu tượng thời tiết và cảm biến bên ngoài (thứ hai)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "Thời tiết: hình bầu trời ở trên, cảm biến thứ nhất ở dưới"
 
@@ -21510,12 +21486,6 @@ msgstr "Thời tiết: chỉ hình bầu trời"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "Màu của thời tiết (vàng và xanh dương)"
-
-msgid "O primeiro do cadastro"
-msgstr "Cảm biến được thêm đầu tiên"
-
-msgid "O segundo do cadastro"
-msgstr "Cảm biến được thêm thứ hai"
 
 msgid "Endereço ou lugar"
 msgstr "Địa chỉ hoặc địa điểm"
@@ -21534,9 +21504,6 @@ msgstr "Chỉnh sửa…"
 
 msgid "Ler agora"
 msgstr "Đọc ngay"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "Loại bỏ {0}? Các cảm biến của nguồn này sẽ biến mất khỏi danh sách, biểu tượng và cửa sổ bật lên."
 
 msgid "Onde este computador está"
 msgstr "Nơi đặt máy tính này"
@@ -22086,3 +22053,69 @@ msgstr "Mã hóa (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "Máy chủ MQTT"
+
+msgid "Mostrar na bandeja"
+msgstr "Hiện trên khay"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "Hiện trên khay bằng biểu tượng riêng"
+
+msgid "Só na página Sensores"
+msgstr "Chỉ trên trang Cảm biến"
+
+msgid "Aparece em"
+msgstr "Hiện ở"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "Loại bỏ {0}? Các cảm biến của nguồn này sẽ biến mất khỏi danh sách và cửa sổ bật lên, còn biểu tượng sẽ biến mất khỏi khay."
+
+msgid "Ícone:"
+msgstr "Biểu tượng:"
+
+msgid "Fonte:"
+msgstr "Nguồn:"
+
+msgid "Acrescentar outro"
+msgstr "Thêm mục khác"
+
+msgid "Remover este"
+msgstr "Loại bỏ mục này"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "Các biểu tượng cảm biến (nhiệt độ, quạt…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "Các biểu tượng thời tiết và cảm biến bên ngoài"
+
+msgid "Ícone de sensores ({0})"
+msgstr "Biểu tượng cảm biến ({0})"
+
+msgid "Automático ({0})"
+msgstr "Tự động ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "Cài đặt nguồn…"
+
+msgid "Cadastro de {0}…"
+msgstr "Cài đặt của {0}…"
+
+msgid "Esconder este ícone"
+msgstr "Ẩn biểu tượng này"
+
+msgid "Remover este ícone"
+msgstr "Loại bỏ biểu tượng này"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "Thêm biểu tượng cảm biến khác"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "Hiện trên biểu tượng của nguồn chứa nó (cảm biến thứ nhất)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "Hiện trên biểu tượng của nguồn chứa nó (cảm biến thứ hai)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "Hiện bằng biểu tượng riêng"
+
+msgid "Consultar esta fonte"
+msgstr "Truy vấn nguồn này"

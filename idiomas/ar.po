@@ -4786,9 +4786,6 @@ msgstr "رمز المستشعرات"
 msgid "Mostrar o ícone de sensores (temperaturas, ventoinhas…)"
 msgstr "إظهار رمز المستشعرات (درجات الحرارة، المراوح…)"
 
-msgid "Ícone de sensores (temperaturas, ventoinhas…)"
-msgstr "رمز المستشعرات (درجات الحرارة، المراوح…)"
-
 msgid "Cores (primeiro e segundo sensor)"
 msgstr "الألوان (المستشعر الأول والثاني)"
 
@@ -21466,9 +21463,6 @@ msgstr "الطقس"
 msgid "Clima e sensores externos"
 msgstr "الطقس والمستشعرات الخارجية"
 
-msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
-msgstr "الطقس والمستشعرات الخارجية — لا شيء مسجّل: انقر بزر الماوس الأيمن"
-
 msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
 msgstr "حدود المستشعرات والمستشعرات الخارجية والاختيارات الدائمة لكل برنامج والأدوات."
 
@@ -21484,24 +21478,6 @@ msgstr "المستشعرات الخارجية (المعروضة في رمزها)
 msgid "Clima: o céu"
 msgstr "الطقس: حالة السماء"
 
-msgid "Ícone de clima"
-msgstr "رمز الطقس"
-
-msgid "Ícone de clima e sensores externos"
-msgstr "رمز الطقس والمستشعرات الخارجية"
-
-msgid "Mostrar o ícone de clima e sensores externos"
-msgstr "إظهار رمز الطقس والمستشعرات الخارجية"
-
-msgid "Mostrar o ícone de clima e sensores externos na bandeja"
-msgstr "إظهار رمز الطقس والمستشعرات الخارجية في منطقة الإعلام"
-
-msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
-msgstr "إظهار في رمز الطقس والمستشعرات الخارجية (الأول)"
-
-msgid "Mostrar no ícone de clima e sensores externos (segundo)"
-msgstr "إظهار في رمز الطقس والمستشعرات الخارجية (الثاني)"
-
 msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
 msgstr "الطقس: صورة السماء في الأعلى والمستشعر الأول في الأسفل"
 
@@ -21510,12 +21486,6 @@ msgstr "الطقس: صورة السماء فقط"
 
 msgid "As do clima (amarelo e azul)"
 msgstr "ألوان الطقس (الأصفر والأزرق)"
-
-msgid "O primeiro do cadastro"
-msgstr "أول مستشعر مسجّل"
-
-msgid "O segundo do cadastro"
-msgstr "ثاني مستشعر مسجّل"
 
 msgid "Endereço ou lugar"
 msgstr "العنوان أو المكان"
@@ -21534,9 +21504,6 @@ msgstr "تحرير…"
 
 msgid "Ler agora"
 msgstr "القراءة الآن"
-
-msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
-msgstr "هل تريد إزالة {0}؟ ستختفي مستشعراته من القوائم والرمز والنافذة المنبثقة."
 
 msgid "Onde este computador está"
 msgstr "مكان هذا الكمبيوتر"
@@ -22086,3 +22053,69 @@ msgstr "مشفّر (TLS)"
 
 msgid "Servidor MQTT"
 msgstr "خادم MQTT"
+
+msgid "Mostrar na bandeja"
+msgstr "إظهار في منطقة الإعلام"
+
+msgid "Mostrar na bandeja, num ícone só dela"
+msgstr "إظهار في منطقة الإعلام برمز خاص به"
+
+msgid "Só na página Sensores"
+msgstr "في صفحة المستشعرات فقط"
+
+msgid "Aparece em"
+msgstr "يظهر في"
+
+msgid "Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja."
+msgstr "هل تريد إزالة {0}؟ ستختفي مستشعراته من القوائم والنافذة المنبثقة، ورمزه من منطقة الإعلام."
+
+msgid "Ícone:"
+msgstr "الرمز:"
+
+msgid "Fonte:"
+msgstr "المصدر:"
+
+msgid "Acrescentar outro"
+msgstr "إضافة رمز آخر"
+
+msgid "Remover este"
+msgstr "إزالة هذا"
+
+msgid "Ícones de sensores (temperaturas, ventoinhas…)"
+msgstr "رموز المستشعرات (درجات الحرارة، المراوح…)"
+
+msgid "Ícones de clima e sensores externos"
+msgstr "رموز الطقس والمستشعرات الخارجية"
+
+msgid "Ícone de sensores ({0})"
+msgstr "رمز المستشعرات ({0})"
+
+msgid "Automático ({0})"
+msgstr "تلقائي ({0})"
+
+msgid "Cadastro da fonte…"
+msgstr "إعدادات المصدر…"
+
+msgid "Cadastro de {0}…"
+msgstr "إعدادات {0}…"
+
+msgid "Esconder este ícone"
+msgstr "إخفاء هذا الرمز"
+
+msgid "Remover este ícone"
+msgstr "إزالة هذا الرمز"
+
+msgid "Acrescentar outro ícone de sensores"
+msgstr "إضافة رمز مستشعرات آخر"
+
+msgid "Mostrar no ícone da fonte dele (primeiro sensor)"
+msgstr "إظهار في رمز مصدره (المستشعر الأول)"
+
+msgid "Mostrar no ícone da fonte dele (segundo sensor)"
+msgstr "إظهار في رمز مصدره (المستشعر الثاني)"
+
+msgid "Mostrar num ícone só dele"
+msgstr "إظهار في رمز خاص به"
+
+msgid "Consultar esta fonte"
+msgstr "الاستعلام من هذا المصدر"

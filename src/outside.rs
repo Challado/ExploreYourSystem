@@ -467,19 +467,84 @@ pub fn keys() -> Vec<String> {
 
 /// Grava as fontes e as põe para trabalhar.
 pub fn save(store: &mut Store, sources: Vec<Source>) {
+    write(store, &sources);
+    crate::trayicons::forget_sources(store, &sources.iter().map(|source| source.id.as_str()).collect::<Vec<_>>());
+    store.save();
+    apply(sources);
+}
+
+/// Põe as fontes entre as opções, no lugar das que havia.
+pub fn write(store: &mut Store, sources: &[Source]) {
     let old: Vec<String> = store.with_prefix(PREFIX).map(|(rest, _)| format!("{PREFIX}{rest}")).collect();
     old.iter().for_each(|key| store.remove(key));
     if !sources.is_empty() {
         store.set(LIST, sources.iter().map(|source| source.id.as_str()).collect::<Vec<_>>().join(" "));
     }
-    for source in &sources {
+    for source in sources {
         store.set(&format!("{PREFIX}{}", source.id), source.write());
         for (index, item) in source.items.iter().enumerate() {
             store.set(&format!("{PREFIX}{}.{index}", source.id), write_item(item));
         }
     }
-    store.save();
-    apply(sources);
+}
+
+/// O que o ícone de uma fonte, a parte dela no popup e a barra de status têm de saber.
+#[derive(Clone)]
+pub struct Shown {
+    pub id: String,
+    pub name: String,
+    pub protocol: Protocol,
+    pub on: bool,
+    pub icon: bool,
+    pub popup: bool,
+    /// Os dois automáticos são o que se recebe e o que se envia: o ícone nasce como o de rede.
+    pub traffic: bool,
+    /// O nome de cada sensor automático.
+    pub automatic: [Option<String>; 2],
+    /// Os dois sensores do ícone: a chave de cada um ou `NO_SENSOR`.
+    pub places: [String; 2],
+}
+
+/// As fontes gravadas, na ordem do cadastro, com o que se escolheu mostrar de cada uma.
+pub fn shown(store: &Store) -> Vec<Shown> {
+    use crate::trayicons::{NO_SENSOR, OUTSIDE_SENSOR_KEYS, Slot, popup_key};
+    load(store)
+        .into_iter()
+        .map(|source| {
+            let slot = Slot::source(&source.id);
+            let automatic = usual(&source);
+            let places = std::array::from_fn(|place| match store.get(&slot.key(OUTSIDE_SENSOR_KEYS[place])).unwrap_or("") {
+                "" => automatic[place].map_or(NO_SENSOR.to_string(), |item| source.sensor_key(item)),
+                key => key.to_string(),
+            });
+            Shown {
+                icon: store.flag(&slot.show_key(), false),
+                popup: store.flag(&popup_key(&source.id), true),
+                traffic: automatic.iter().all(|item| item.is_some_and(|item| item.kind == Kind::Traffic)),
+                automatic: automatic.map(|item| item.map(|item| item.name.clone())),
+                places,
+                id: source.id,
+                name: source.name,
+                protocol: source.protocol,
+                on: source.on,
+            }
+        })
+        .collect()
+}
+
+/// Os dois sensores que uma fonte mostra sem a pessoa escolher: num aparelho da rede com tráfego, o
+/// que recebe e o que envia; no clima, a temperatura primeiro; no resto, os primeiros do cadastro.
+fn usual(source: &Source) -> [Option<&Item>; 2] {
+    let mut items: Vec<&Item> = source.items.iter().filter(|item| item.kind.measurable()).collect();
+    let first = match source.protocol {
+        Protocol::Snmp if items.iter().filter(|item| item.kind == Kind::Traffic).count() > 1 => Kind::Traffic,
+        _ => Kind::Temperature,
+    };
+    if source.protocol == Protocol::Weather || first == Kind::Traffic {
+        // A ordenação mantém a do cadastro entre iguais.
+        items.sort_by_key(|item| item.kind != first);
+    }
+    [items.first().copied(), items.get(1).copied()]
 }
 
 // --- As threads ----------------------------------------------------------------------------------
@@ -508,11 +573,6 @@ static WORKERS: Mutex<Vec<Worker>> = Mutex::new(Vec::new());
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|poison| poison.into_inner())
-}
-
-/// Há alguma fonte cadastrada e ligada?
-pub fn any() -> bool {
-    !lock(&WORKERS).is_empty()
 }
 
 /// Põe em dia as threads: as fontes que não mudaram seguem como estão.
@@ -671,6 +731,7 @@ fn lasts(source: &Source) -> Duration {
 
 /// O nome da linha que diz como vai a fonte.
 const STATUS: &str = "Situação";
+const ANSWERING: &str = "Respondendo";
 
 fn device(source: &Source, state: Option<&State>) -> Device {
     let fresh = state.filter(|state| state.good.is_some_and(|at| at.elapsed() <= lasts(source)));
@@ -696,7 +757,7 @@ fn device(source: &Source, state: Option<&State>) -> Device {
     detail.extend(Some(trouble).filter(|trouble| !trouble.is_empty()).map(str::to_string));
     detail.extend(seen.map(|at| format!("última leitura: {at}")));
     detail.extend(state.map(|state| state.note.clone()).filter(|note| !note.is_empty()));
-    let status = if !trouble.is_empty() { "Com problema" } else if fresh.is_some() { "Respondendo" } else { "Esperando" };
+    let status = if !trouble.is_empty() { "Com problema" } else if fresh.is_some() { ANSWERING } else { "Esperando" };
     readings.push(words(STATUS, Kind::Device, status, detail.join(" · ")));
     Device::plain(source.device_key(), &source.name, &source.name, Class::Outside, readings)
 }
@@ -719,53 +780,51 @@ pub fn status(source: &Source) -> (String, String) {
     (status, detail)
 }
 
-/// O céu do clima de que é este sensor (ou, sem ser de um, da primeira fonte de clima), e se é dia.
-pub fn sky(key: &str) -> Option<(weather::Sky, bool)> {
-    let workers = lock(&WORKERS);
-    let mut sources = workers.iter().map(|worker| &worker.source).filter(|source| source.protocol == Protocol::Weather);
-    let source = if key.is_empty() { sources.next() } else { sources.find(|source| belongs(source, key)) }?;
-    let states = lock(&STATES);
-    let state = states.iter().find(|state| state.id == source.id && state.good.is_some_and(|at| at.elapsed() <= lasts(source)))?;
-    let raw = |place: &str| state.list.iter().find(|found| found.place == place).map(|found| &found.raw);
-    let Raw::Text(name) = raw("now:sky")? else { return None };
-    Some((weather::sky_of(name)?, raw("now:day") != Some(&Raw::Switch(false))))
+/// O céu de uma fonte de clima, e se lá é dia.
+pub fn sky(id: &str) -> Option<(weather::Sky, bool)> {
+    of_weather(id, |list| {
+        let raw = |place: &str| list.iter().find(|found| found.place == place).map(|found| &found.raw);
+        let Raw::Text(name) = raw("now:sky")? else { return None };
+        Some((weather::sky_of(name)?, raw("now:day") != Some(&Raw::Switch(false))))
+    })
 }
 
-/// O lugar e o céu dele ("Casa: Nublado"), para a dica, o popup e a barra de status.
-pub fn sky_name(key: &str) -> Option<String> {
-    let workers = lock(&WORKERS);
-    let mut sources = workers.iter().map(|worker| &worker.source).filter(|source| source.protocol == Protocol::Weather);
-    let source = if key.is_empty() { sources.next() } else { sources.find(|source| belongs(source, key)) }?;
-    let states = lock(&STATES);
-    let state = states.iter().find(|state| state.id == source.id && state.good.is_some_and(|at| at.elapsed() <= lasts(source)))?;
-    match &state.list.iter().find(|found| found.place == "now:sky")?.raw {
-        Raw::Text(name) => Some(format!("{}: {name}", source.name)),
+/// O nome do céu dela ("Nublado"), para a dica, o popup e a barra de status.
+pub fn sky_name(id: &str) -> Option<String> {
+    of_weather(id, |list| match &list.iter().find(|found| found.place == "now:sky")?.raw {
+        Raw::Text(name) => Some(name.clone()),
         _ => None,
-    }
+    })
 }
 
-/// Os sensores com leitura agora, na ordem do cadastro: "Umidade do ar: 63 %".
-pub fn lines(board: &crate::sensors::Board) -> Vec<String> {
+/// O que uma fonte de clima disse por último, se ainda vale.
+fn of_weather<T>(id: &str, look: impl FnOnce(&[Found]) -> Option<T>) -> Option<T> {
     let workers = lock(&WORKERS);
-    workers
-        .iter()
-        .flat_map(|worker| worker.source.items.iter().map(|item| (&worker.source, item)))
-        .filter_map(|(source, item)| {
-            let probe = board.find(&source.sensor_key(item))?;
-            Some(format!("{}, {}: {}", source.name, item.name, probe.kind.text(probe.now?)))
-        })
-        .collect()
+    let source = workers.iter().map(|worker| &worker.source).find(|source| source.id == id && source.protocol == Protocol::Weather)?;
+    let states = lock(&STATES);
+    look(&states.iter().find(|state| state.id == id && state.good.is_some_and(|at| at.elapsed() <= lasts(source)))?.list)
+}
+
+/// O que há com uma fonte que não está respondendo ("Esperando", "Com problema").
+pub fn trouble(id: &str) -> Option<String> {
+    let source = lock(&WORKERS).iter().map(|worker| worker.source.clone()).find(|source| source.id == id)?;
+    Some(status(&source).0).filter(|status| status != ANSWERING)
+}
+
+/// Os sensores de uma fonte com leitura agora, na ordem do cadastro: "Umidade do ar: 63 %".
+pub fn lines(board: &crate::sensors::Board, id: &str) -> Vec<String> {
+    let workers = lock(&WORKERS);
+    let Some(source) = workers.iter().map(|worker| &worker.source).find(|source| source.id == id) else { return Vec::new() };
+    let line = |item: &Item| {
+        let probe = board.find(&source.sensor_key(item))?;
+        Some(format!("{}: {}", item.name, probe.kind.text(probe.now?)))
+    };
+    source.items.iter().filter_map(line).collect()
 }
 
 /// Este sensor é desta fonte?
-fn belongs(source: &Source, key: &str) -> bool {
+pub fn belongs(source: &Source, key: &str) -> bool {
     key.strip_prefix(&source.device_key()).is_some_and(|rest| rest.starts_with('|'))
-}
-
-/// A chave do primeiro sensor com número, na ordem do cadastro (os automáticos do ícone).
-pub fn nth(place: usize) -> Option<String> {
-    let workers = lock(&WORKERS);
-    workers.iter().flat_map(|worker| worker.source.items.iter().filter(|item| item.kind.measurable()).map(|item| worker.source.sensor_key(item))).nth(place)
 }
 
 #[cfg(test)]
@@ -861,6 +920,27 @@ mod tests {
         }
     }
 
+    /// O que cada fonte mostra sem ninguém escolher.
+    #[test]
+    fn automaticos() {
+        let item = |name: &str, kind| Item { place: name.into(), inside: String::new(), name: name.into(), kind, factor: 1.0, offset: 0.0 };
+        let of = |protocol, items: &[(&str, Kind)]| Source { items: items.iter().map(|(name, kind)| item(name, *kind)).collect(), ..Source::new(protocol) };
+        let names = |source: &Source| usual(source).map(|item| item.map_or("-".to_string(), |item| item.name.clone()));
+        let router = [("Uso", Kind::Percent), ("eth0, ligada", Kind::Switch), ("eth0, recebendo", Kind::Traffic), ("eth0, enviando", Kind::Traffic)];
+        assert_eq!(names(&of(Protocol::Snmp, &router)), ["eth0, recebendo", "eth0, enviando"]);
+        assert_eq!(names(&of(Protocol::Snmp, &router[..3])), ["Uso", "eth0, ligada"]);
+        assert_eq!(names(&of(Protocol::Weather, &[("Céu", Kind::State), ("Umidade", Kind::Humidity), ("Temperatura", Kind::Temperature)])), ["Temperatura", "Umidade"]);
+        assert_eq!(names(&of(Protocol::Mqtt, &[("Porta", Kind::State), ("Umidade", Kind::Humidity)])), ["Umidade", "-"]);
+        // E o que fica gravado para os que mostram.
+        let source = Source { name: "Roteador".into(), ..of(Protocol::Snmp, &router) };
+        let mut store = Store::default();
+        write(&mut store, &[source.clone()]);
+        let [one] = &shown(&store)[..] else { panic!() };
+        assert!(one.traffic && one.popup && one.on && !one.icon && one.places == [source.sensor_key(&source.items[2]), source.sensor_key(&source.items[3])]);
+        store.set(&crate::trayicons::Slot::source(&source.id).key(crate::trayicons::OUTSIDE_SENSOR_KEYS[1]), crate::trayicons::NO_SENSOR);
+        assert_eq!(shown(&store)[0].places[1], crate::trayicons::NO_SENSOR);
+    }
+
     /// Da conexão ao sensor, com um servidor web de mentira.
     #[test]
     fn da_fonte_ao_sensor() {
@@ -889,8 +969,7 @@ mod tests {
             std::thread::sleep(Duration::from_millis(50));
         };
         assert_eq!(value, 21.5);
-        assert_eq!((nth(0), nth(1)), (Some(format!("outside|{}|Temperatura|Estufa", source.id)), None));
         apply(Vec::new());
-        assert!(devices().is_empty() && !any());
+        assert!(devices().is_empty() && lock(&WORKERS).is_empty());
     }
 }

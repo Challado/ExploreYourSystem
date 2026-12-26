@@ -9,6 +9,7 @@ use crate::pages::{self, *};
 use crate::reg::Key;
 use crate::sys::{PRIORITIES, windows};
 use crate::text::*;
+use crate::trayicons::{self, Slot};
 use crate::ui::*;
 use crate::win::*;
 use crate::{aw, details, limitbox, window};
@@ -51,8 +52,12 @@ const CLEAR_USAGE: usize = 60;
 const USAGE_OPTIONS: usize = 61;
 const KEPT: usize = 62;
 const OUTSIDE: usize = 63;
-/// Põe um sensor externo num dos dois lugares do ícone deles.
+/// Põe um sensor externo num dos dois lugares do ícone da fonte dele.
 const ON_ICON: usize = 64;
+/// Um ícone de sensores novo, com o da linha.
+const NEW_HEAT: usize = 66;
+/// Mais duas vezes a posição do ícone de sensores, mais o lugar nele.
+const ON_HEAT: usize = 150;
 /// Mais o que `alerts::menu` usa.
 const ALERT: usize = 100;
 
@@ -159,8 +164,23 @@ pub fn menu(main: H, at: Point) {
     if page == SENSORS {
         menu.item(ALL_LIMITS, "Limite de cada sensor…");
         let external = window::selected().is_some_and(|row| row.target != Target::Nothing && row.key.starts_with(crate::outside::GROUP) && !worded(&row.key));
+        let ours = window::selected().is_some_and(|row| row.target != Target::Nothing && !row.key.starts_with(crate::outside::GROUP) && !worded(&row.key));
         if external {
-            menu.item(ON_ICON, "Mostrar no ícone de clima e sensores externos (primeiro)").item(ON_ICON + 1, "Mostrar no ícone de clima e sensores externos (segundo)");
+            menu.item(ON_ICON, "Mostrar no ícone da fonte dele (primeiro sensor)").item(ON_ICON + 1, "Mostrar no ícone da fonte dele (segundo sensor)");
+        }
+        if ours {
+            // Um ícone de sensores ou vários, cada um no seu nó.
+            let slots = with(|app| trayicons::heats(&app.config)).unwrap_or_default();
+            for (at, slot) in slots.iter().enumerate() {
+                let places = Menu::popup();
+                for (place, name) in slot.def().labels.iter().enumerate() {
+                    places.item(ON_HEAT + at * 2 + place, name);
+                }
+                menu.sub_literal(&slot.label(), places, false);
+            }
+            if slots.len() < trayicons::MOST_HEAT {
+                menu.item(NEW_HEAT, "Mostrar num ícone só dele");
+            }
         }
         menu.item(OUTSIDE, crate::outsidebox::LABEL);
     }
@@ -174,6 +194,17 @@ pub fn menu(main: H, at: Point) {
     if chosen != 0 {
         act(main, chosen);
     }
+}
+
+/// Põe um sensor num dos lugares de um ícone, e o liga.
+fn on_icon(slot: &Slot, place: usize, key: &str) {
+    crate::app::change(|config| {
+        config.set(&slot.key(trayicons::PLACES[place]), key);
+        config.set(&slot.show_key(), 1);
+    });
+    with(|app| app.read_sensors());
+    crate::outsidebox::tick();
+    crate::tray::update();
 }
 
 pub fn act(main: H, action: usize) {
@@ -210,10 +241,17 @@ pub fn act(main: H, action: usize) {
         return;
     }
     if let Some(place) = action.checked_sub(ON_ICON).filter(|place| *place < 2) {
-        crate::app::change(|config| {
-            config.set(crate::tray::OUTSIDE_SENSORS[place], &row.key);
-            config.set(crate::tray::ICONS[crate::tray::OUTSIDE].key, 1);
-        });
+        let Some((source, _)) = row.key.strip_prefix(crate::outside::GROUP).and_then(|rest| rest.split_once('|')) else { return };
+        return on_icon(&Slot::source(source), place, &row.key);
+    }
+    if let Some(at) = action.checked_sub(ON_HEAT).filter(|at| *at < trayicons::MOST_HEAT * 2) {
+        if let Some(slot) = with(|app| trayicons::heats(&app.config)).and_then(|slots| slots.into_iter().nth(at / 2)) {
+            on_icon(&slot, at % 2, &row.key);
+        }
+        return;
+    }
+    if action == NEW_HEAT {
+        crate::app::change(|config| drop(trayicons::add_heat(config, &row.key)));
         with(|app| app.read_sensors());
         return crate::tray::update();
     }

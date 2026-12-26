@@ -323,22 +323,32 @@ pub struct Devices {
     pub disk: String,
     pub gpu: String,
     pub net: String,
-    /// Os dois sensores do ícone deles.
-    pub sensors: [String; 2],
-    /// Os do ícone do clima e dos sensores externos.
-    pub outside: [String; 2],
+    /// Os sensores dos ícones deles: o lugar no ícone (0 ou 1) e a chave. Os dois do primeiro vêm
+    /// sempre; os dos outros ícones, quando estão na bandeja.
+    pub sensors: Vec<(usize, String)>,
+    /// As fontes de sensores externos e o que se mostra de cada uma.
+    pub outside: Vec<crate::outside::Shown>,
 }
 
 impl Devices {
     pub fn load(store: &Store) -> Self {
-        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, HEAT_SENSOR_KEYS, NET_INTERFACE_KEY, OUTSIDE_SENSOR_KEYS};
+        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, NET_INTERFACE_KEY, NO_SENSOR, Slot, heat_sensors, more_heat};
         let read = |key: &str| store.get(key).unwrap_or("").to_string();
+        let mut sensors: Vec<(usize, String)> = heat_sensors(store, &Slot::heat("")).into_iter().enumerate().collect();
+        for slot in more_heat(store).iter().map(|id| Slot::heat(id)).filter(|slot| store.flag(&slot.show_key(), false)) {
+            // O mesmo sensor em dois ícones não aparece duas vezes.
+            for (place, key) in heat_sensors(store, &slot).into_iter().enumerate() {
+                if key != NO_SENSOR && !sensors.contains(&(place, key.clone())) && (key.is_empty() || sensors.iter().all(|(_, known)| *known != key)) {
+                    sensors.push((place, key));
+                }
+            }
+        }
         Self {
             disk: read(DISK_DEVICE_KEY),
             gpu: read(GPU_ADAPTER_KEY),
             net: read(NET_INTERFACE_KEY),
-            sensors: HEAT_SENSOR_KEYS.map(read),
-            outside: OUTSIDE_SENSOR_KEYS.map(read),
+            sensors,
+            outside: crate::outside::shown(store),
         }
     }
 }

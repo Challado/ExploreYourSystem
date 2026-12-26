@@ -15,7 +15,8 @@ use crate::cell::{Global, Shared};
 use crate::limitbox::frame;
 use crate::outside::{self, Found, Item, KINDS, Kind, LEAST_WEATHER, PACES, PROTOCOLS, Protocol, Raw, SAME, Source, Trouble, weather};
 use crate::text::*;
-use crate::tray::{self, ICONS, NONE, OUTSIDE, OUTSIDE_SENSORS};
+use crate::tray;
+use crate::trayicons::{self, Slot};
 use crate::ui::*;
 use crate::win::*;
 
@@ -166,8 +167,15 @@ const ADD: usize = 11;
 const CHANGE: usize = 12;
 const REMOVE: usize = 13;
 const NOW: usize = 14;
+/// As caixinhas da fonte escolhida.
+const POLL: usize = 15;
+const IN_TRAY: usize = 16;
+const IN_POPUP: usize = 17;
 
-const COLUMNS: [(&str, i32); 5] = [("Nome", 105), ("Tipo", 80), ("Endereço ou lugar", 131), ("Sensores", 64), ("Situação", 82)];
+const COLUMNS: [(&str, i32); 6] = [("Nome", 100), ("Tipo", 96), ("Endereço ou lugar", 118), ("Sensores", 62), ("Aparece em", 104), ("Situação", 84)];
+pub const POLL_LABEL: &str = "Consultar esta fonte";
+const TRAY_LABEL: &str = "Mostrar na bandeja, num ícone só dela";
+const POPUP_LABEL: &str = "Mostrar no popup";
 const NOTE: &str = "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles.";
 
 struct Listing {
@@ -175,6 +183,8 @@ struct Listing {
     list: H,
     note: H,
     buttons: [H; 2],
+    /// Consultar, bandeja e popup.
+    checks: [H; 3],
     sources: Vec<Source>,
     /// As linhas e a explicação como estão na tela, para só mexer nelas quando mudam.
     shown: Vec<Vec<String>>,
@@ -194,13 +204,15 @@ pub fn open(owner: H) {
         return;
     }
     let Some(sources) = with(|app| outside::load(&app.config)) else { return };
-    let Some(m) = Maker::new(CLASS, "Sensores externos", 500, 300, owner) else { return };
-    let list = m.add("SysListView32", "", LIST, SOURCES, 8, 8, 484, 192);
+    let Some(m) = Maker::new(CLASS, "Sensores externos", 600, 336, owner) else { return };
+    let list = m.add("SysListView32", "", LIST, SOURCES, 8, 8, 584, 192);
     columns(list, &COLUMNS, m.unit);
-    let note = m.label(NOTE, 8, 206, 484, 58);
-    let [_, change, remove, ..] = m.buttons([(ADD, "Acrescentar"), (CHANGE, "Editar…"), (REMOVE, "Remover"), (NOW, "Ler agora"), (CANCEL, "Fechar")], 8, 269, 484);
+    let checks = [(POLL, POLL_LABEL, 206, 8), (IN_POPUP, POPUP_LABEL, 206, 302), (IN_TRAY, TRAY_LABEL, 224, 8)].map(|(id, text, y, x)| m.check(id, text, false, x, y, if id == IN_TRAY { 584 } else { 290 }));
+    let checks = [checks[0], checks[2], checks[1]];
+    let note = m.label(NOTE, 8, 246, 584, 56);
+    let [_, change, remove, ..] = m.buttons([(ADD, "Acrescentar"), (CHANGE, "Editar…"), (REMOVE, "Remover"), (NOW, "Ler agora"), (CANCEL, "Fechar")], 8, 305, 584);
     let buttons = [change, remove];
-    LISTING.set(Some(Listing { window: m.window, list, note, buttons, sources, shown: Vec::new(), said: tr(NOTE) }));
+    LISTING.set(Some(Listing { window: m.window, list, note, buttons, checks, sources, shown: Vec::new(), said: tr(NOTE) }));
     tick();
     if listing(|l| !l.sources.is_empty()) == Some(true) {
         select(list, 0);
@@ -212,7 +224,7 @@ pub fn open(owner: H) {
 /// A situação de cada fonte muda sozinha: chamada a cada tique com a caixa aberta.
 pub fn tick() {
     let Some((list, note, sources)) = listing(|l| (l.list, l.note, l.sources.clone())) else { return };
-    let rows: Vec<Vec<String>> = sources.iter().map(|source| Vec::from([source.name.clone(), tr(source.protocol.title()), source.address.clone(), source.items.len().to_string(), outside::status(source).0])).collect();
+    let rows: Vec<Vec<String>> = sources.iter().map(|source| Vec::from([source.name.clone(), tr(source.protocol.title()), source.address.clone(), source.items.len().to_string(), appears(source), outside::status(source).0])).collect();
     let at = selected(list);
     if listing(|l| l.shown != rows) == Some(true) {
         fill_rows(list, &rows, at);
@@ -225,10 +237,84 @@ pub fn tick() {
     if listing(|l| core::mem::replace(&mut l.said, detail.clone()) != detail) == Some(true) {
         set_text(note, &detail);
     }
+    checks();
+}
+
+/// Se uma fonte tem ícone na bandeja, e se aparece no popup.
+fn places(source: &Source) -> [bool; 2] {
+    with(|app| [Slot::source(&source.id).shown(&app.config), app.config.on(trayicons::POPUP, true) && trayicons::in_popup(&app.config, &source.id)]).unwrap_or_default()
+}
+
+fn appears(source: &Source) -> String {
+    tr(match places(source) {
+        [true, true] => "Bandeja e popup",
+        [true, false] => "Bandeja",
+        [false, true] => "Popup",
+        _ => "Só na página Sensores",
+    })
+}
+
+/// As caixinhas de baixo são da fonte escolhida.
+fn checks() {
+    let Some(boxes) = listing(|l| l.checks) else { return };
+    let now = chosen().map_or([false; 3], |(_, source)| {
+        let [icon, popup] = places(&source);
+        [source.on, icon, popup]
+    });
+    for (control, on) in boxes.into_iter().zip(now) {
+        if checked(control) != on {
+            send(control, 0xF1, on as usize, 0);
+        }
+    }
+}
+
+/// Um clique numa das caixinhas: vale na hora.
+fn toggle(which: usize) {
+    let Some((at, source)) = chosen() else { return };
+    let [icon, popup] = places(&source);
+    match which {
+        POLL => {
+            listing(|l| l.sources[at].on = !source.on);
+            store();
+        }
+        IN_TRAY => save(&Slot::source(&source.id).show_key(), !icon as i32),
+        _ => {
+            change(|config| trayicons::set_popup(config, &source.id, !popup));
+            if !popup {
+                crate::options::mark(trayicons::POPUP);
+            }
+        }
+    }
+    tick();
+    tray::update();
+    crate::options::refresh_outside();
+}
+
+/// Passa a consultar uma fonte ou deixa de consultá-la; o cadastro e as escolhas ficam.
+pub fn set_polled(id: &str, on: bool) {
+    // Com a lista aberta, é ela que se muda; fechada, a que está gravada.
+    let set = |sources: &mut Vec<Source>| sources.iter_mut().filter(|source| source.id == id).for_each(|source| source.on = on);
+    if listing(|l| set(&mut l.sources)).is_some() {
+        return store();
+    }
+    let Some(mut sources) = with(|app| outside::load(&app.config)) else { return };
+    set(&mut sources);
+    commit(sources);
+}
+
+/// Abre a lista com uma fonte escolhida, e o cadastro dela por cima.
+pub fn open_source(owner: H, id: &str) {
+    open(owner);
+    let Some((window, list, Some(at))) = listing(|l| (l.window, l.list, l.sources.iter().position(|source| source.id == id))) else { return };
+    select(list, at);
+    if editing(|_| ()).is_none() && let Some((_, source)) = chosen() {
+        edit(window, source, false);
+    }
 }
 
 fn enable() {
-    let Some((list, buttons)) = listing(|l| (l.list, l.buttons)) else { return };
+    let Some((list, [change, remove], [poll, icon, popup])) = listing(|l| (l.list, l.buttons, l.checks)) else { return };
+    let buttons = [change, remove, poll, icon, popup];
     let some = selected(list).is_some();
     unsafe {
         // O teclado não fica num botão apagado.
@@ -243,7 +329,12 @@ fn enable() {
 
 /// Grava as fontes e põe tudo em dia com elas.
 fn store() {
-    let Some(sources) = listing(|l| l.sources.clone()) else { return };
+    if let Some(sources) = listing(|l| l.sources.clone()) {
+        commit(sources);
+    }
+}
+
+fn commit(sources: Vec<Source>) {
     change(|config| outside::save(config, sources));
     with(|app| {
         app.sensors.forget_outside();
@@ -280,7 +371,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
             }
             REMOVE => {
                 if let Some((at, source)) = chosen()
-                    && confirm(window, &fill("Remover {0}? Os sensores dela saem das listas, do ícone e do popup.", &[&source.name]))
+                    && confirm(window, &fill("Remover {0}? Os sensores dela saem das listas e do popup, e o ícone, da bandeja.", &[&source.name]))
                 {
                     listing(|l| l.sources.remove(at));
                     store();
@@ -288,6 +379,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                 }
             }
             NOW => outside::hurry(),
+            which @ (POLL | IN_TRAY | IN_POPUP) => toggle(which),
             // Enter, com a lista na frente.
             OK => drop(unsafe { PostMessageA(window, 0x111, CHANGE, 0) }),
             CANCEL => close(window),
@@ -315,25 +407,6 @@ fn close(window: H) {
     LISTING.set(None);
     end_dialog(window);
     crate::options::refresh_outside();
-}
-
-/// Os sensores que podem ir ao lugar `place` do ícone: os nomes, o que se grava e o de agora.
-pub fn choices(place: usize) -> (Vec<String>, Vec<String>, usize) {
-    with(|app| {
-        let saved = app.config.get(OUTSIDE_SENSORS[place]).unwrap_or("").to_string();
-        let mut list = Vec::from([(tr(if place == 0 { "O primeiro do cadastro" } else { "O segundo do cadastro" }), String::new())]);
-        if place == 1 {
-            list.push((tr("Nenhum: só o primeiro sensor"), NONE.to_string()));
-        }
-        list.extend(app.sensors.all().iter().map(|(reading, _)| reading).filter(|reading| reading.key.starts_with(outside::GROUP) && !reading.key.ends_with('|')).filter(|reading| reading.measurable() || reading.key == saved).map(|reading| (format!("{} ({})", reading.short(), reading.now()), reading.key.clone())));
-        let at = list.iter().position(|(_, value)| *value == saved).unwrap_or_else(|| {
-            list.push((fill("{0} (não encontrado agora)", &[saved.rsplit('|').next().unwrap_or("")]), saved.clone()));
-            list.len() - 1
-        });
-        let (names, values) = list.into_iter().unzip();
-        (names, values, at)
-    })
-    .unwrap_or_default()
 }
 
 // --- Uma fonte -------------------------------------------------------------------------------------
@@ -384,6 +457,7 @@ struct Fields {
     buttons: [H; 2],
     status: H,
     icon: H,
+    popup: H,
 }
 
 struct Editing {
@@ -480,9 +554,9 @@ fn edit(owner: H, source: Source, fresh: bool) {
         let paces = paces(protocol);
         let names: Vec<String> = paces.iter().map(|(name, _)| tr(name)).collect();
         fields.every = m.combo(0, &names, paces.iter().position(|(_, seconds)| *seconds >= source.every).unwrap_or(names.len() - 1), FIELD, y, 130);
-        fields.on = m.check(0, "Consultar esta fonte", source.on, FIELD + 140, y + 2, wide - 140);
+        fields.on = m.check(0, POLL_LABEL, source.on, FIELD + 140, y + 2, wide - 140);
     } else {
-        fields.on = m.check(0, "Consultar esta fonte", source.on, FIELD, y + 2, wide);
+        fields.on = m.check(0, POLL_LABEL, source.on, FIELD, y + 2, wide);
     }
     y += 26;
     let tall = crate::notice::height(m.window, m.font, 468 * m.unit / 13, &note) * 13 / m.unit + 2;
@@ -504,10 +578,11 @@ fn edit(owner: H, source: Source, fresh: bool) {
     columns(fields.list, &ITEM_COLUMNS, m.unit);
     fields.buttons = m.buttons([(MARK, "Pôr ou tirar"), (CALC, "Nome, medida e conta…")], 8, below, 468);
     fields.status = m.label(if fresh { first_step(protocol) } else { "" }, 8, below + 28, 468, 31);
-    // Quem cadastra o primeiro quer vê-lo; depois, vale o que já está escolhido.
-    let shown = with(|app| ICONS[OUTSIDE].shown(app)).unwrap_or(false);
-    let first = listing(|l| l.sources.is_empty()).unwrap_or(false);
-    fields.icon = m.check(0, "Mostrar o ícone de clima e sensores externos na bandeja", shown || fresh && first, 8, below + 61, 468);
+    // Quem cadastra quer ver: a fonte nasce com o ícone dela, e no popup.
+    let [icon, popup] = if fresh { [true; 2] } else { places(&source) };
+    let wide = m.room(TRAY_LABEL, 200).min(330);
+    fields.icon = m.check(0, TRAY_LABEL, icon, 8, below + 61, wide);
+    fields.popup = m.check(0, POPUP_LABEL, popup, 16 + wide, below + 61, 460 - wide);
     m.button(OK, "OK", 304, HEIGHT - 31, 82);
     m.button(CANCEL, "Cancelar", 394, HEIGHT - 31, 82);
 
@@ -754,7 +829,8 @@ fn accept() {
             _ => source.address.split("://").last().unwrap_or("").split('/').next().unwrap_or(""),
         });
     }
-    let icon = checked(fields.icon);
+    let (icon, popup) = (checked(fields.icon), checked(fields.popup));
+    let (slot, before) = (Slot::source(&source.id), places(&source)[1]);
     close_source(fields.window);
     let at = listing(|l| match l.sources.iter().position(|known| known.id == source.id) {
         Some(at) => {
@@ -766,9 +842,12 @@ fn accept() {
             l.sources.len() - 1
         }
     });
-    if with(|app| ICONS[OUTSIDE].shown(app)) == Some(!icon) {
-        save(ICONS[OUTSIDE].key, icon as i32);
-    }
+    change(|config| {
+        config.set(&slot.show_key(), icon as i32);
+        if popup != before {
+            trayicons::set_popup(config, &slot.id, popup);
+        }
+    });
     store();
     if let (Some(list), Some(at)) = (listing(|l| l.list), at) {
         select(list, at);

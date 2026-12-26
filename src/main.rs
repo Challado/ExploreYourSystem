@@ -178,11 +178,22 @@ const CMD_ADDRESS: usize = 540;
 /// Mais o percentual: a opacidade dos ícones e a do popup, iguais nos dois menus.
 const CMD_ICON_OPACITY: usize = 600;
 const CMD_POPUP_OPACITY: usize = 710;
+/// Mais a posição da fonte em `Devices::outside`: mostra ou não a parte dela no popup.
+const CMD_SOURCE: usize = 820;
+const MOST_SOURCES: usize = 70;
 /// Mais a posição em `PopupSettings::sensors`: tira o sensor do popup.
 const CMD_SENSOR: usize = 1000;
 
 /// Mensagem que o Explorer difunde quando a barra de tarefas é recriada.
 static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
+
+/// Um ícone extra na bandeja.
+struct Extra {
+    slot: Slot,
+    tray: Tray,
+    /// O que ele mostra agora: (tamanho, primeira barra, segunda).
+    shown: (i32, usize, usize),
+}
 
 pub struct App {
     hwnd: HWND,
@@ -200,10 +211,8 @@ pub struct App {
     save_warned: bool,
     pub store: Store,
     tray: Tray,
-    /// Os ícones extras de atividade (disco, rede, memória) ligados nas Opções.
-    extra: [Option<Tray>; tray::EXTRAS],
-    /// O que cada ícone extra mostra agora: (tamanho, primeira barra, segunda).
-    extra_shown: [(i32, usize, usize); tray::EXTRAS],
+    /// Os ícones extras que estão na bandeja.
+    extra: Vec<Extra>,
     icon: IconRenderer,
     /// A cor da barra de tarefas, e o fundo escolhido para os ícones.
     backdrop: backdrop::Watch,
@@ -436,6 +445,7 @@ fn main() -> Result<()> {
         let mut store = Store::load();
         lang::set(store.get(lang::KEY).unwrap_or(""));
         trayicons::migrate(&mut store);
+        trayicons::migrate_outside(&mut store);
         window::migrate_columns(&mut store);
         sensors::migrate(&mut store);
         let _ = perf::set_gpu(store.flag("draw.gpu", false));
@@ -585,8 +595,7 @@ fn main() -> Result<()> {
             save_warned: false,
             store,
             tray: Tray::new(hwnd, HICON::default()),
-            extra: [const { None }; tray::EXTRAS],
-            extra_shown: [(0, 0, 0); tray::EXTRAS],
+            extra: Vec::new(),
             icon: IconRenderer::new(),
             backdrop: backdrop::Watch::new(),
             back,
@@ -652,11 +661,7 @@ fn main() -> Result<()> {
         // outros processos (até 200 ms) em vez de acordar a CPU só para nós.
         let (speed, hotkey) = with_app(|app| (app.store.number("update.ms", SAMPLE_MS), app.option(window::HOTKEY_KEY, false))).unwrap_or((SAMPLE_MS, false));
         set_speed(speed);
-        for (index, key) in tray::EXTRA_KEYS.into_iter().enumerate() {
-            if with_app(|app| app.option(key, false)) == Some(true) {
-                set_extra_icon(index, true);
-            }
-        }
+        with_app(App::sync_icons);
         // A instância de teste não disputa o atalho com a de verdade.
         if hotkey && !has("--offscreen") {
             set_hotkey(true);
@@ -757,7 +762,7 @@ impl App {
             self.metrics.note("Aviso", format!("{}: {}", alert.title, alert.text), 0, alert.path);
         }
         // O ícone de rede precisa das taxas mesmo sem ninguém olhando o detalhe.
-        if self.extra[tray::NETWORK].is_some() || (self.popup.visible() && !self.settings.devices.net.is_empty()) {
+        if self.extra.iter().any(|extra| extra.slot.def().extra == Some(tray::NETWORK)) || (self.popup.visible() && !self.settings.devices.net.is_empty()) {
             self.metrics.sample_network();
         }
         if keep::any() {
@@ -798,7 +803,7 @@ impl App {
 
         let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
         let (tray, extra) = (&self.tray, &self.extra);
-        let rects = || std::iter::once(tray).chain(extra.iter().flatten()).filter_map(Tray::rect).collect();
+        let rects = || std::iter::once(tray).chain(extra.iter().map(|extra| &extra.tray)).filter_map(Tray::rect).collect();
         if self.backdrop.tick(&self.back, options::is_open(), size, rects) {
             self.restyle_icons();
         }
@@ -810,30 +815,28 @@ impl App {
             self.tray.set_tip(format!("Processador: {:.0}% · Memória: {:.0}%", self.metrics.cpu, self.metrics.ram_percent()));
         }
         self.apply_hints();
-        for index in 0..tray::EXTRAS {
-            if self.extra[index].is_none() {
-                continue;
-            }
+        for at in 0..self.extra.len() {
+            let slot = self.extra[at].slot.clone();
+            let index = slot.def().extra.unwrap_or(0);
             let (draw, tip) = match index {
                 tray::DISK => self.disk_icon(size),
-                1 => self.network_icon(size),
+                tray::NETWORK => self.network_icon(size),
                 tray::GPU => self.gpu_icon(size),
-                tray::HEAT => self.heat_icon(size),
-                tray::OUTSIDE => self.outside_icon(size),
+                tray::HEAT => self.heat_icon(size, &slot),
+                tray::OUTSIDE => self.outside_icon(size, &slot),
                 _ => self.memory_icon(size),
             };
             let shown = draw.key(size);
-            let Some(extra) = self.extra[index].as_mut() else { continue };
-            if shown != self.extra_shown[index] {
+            if shown != self.extra[at].shown {
                 // As cores próprias de cada ícone ou um dos temas da rede.
-                let theme = |own: [icon::Rgb; 2], key: &str| icon::theme_colors(own, self.store.number(key, 0) as usize);
+                let theme = |own: [icon::Rgb; 2], key: &str| icon::theme_colors(own, trayicons::position(self, &slot, key));
                 let colors = match index {
                     tray::DISK => theme(icon::DISK_COLORS, DISK_COLORS_KEY),
                     tray::MEMORY => theme(icon::MEMORY_COLORS, MEM_COLORS_KEY),
                     tray::GPU => theme(icon::GPU_COLORS, GPU_COLORS_KEY),
                     tray::HEAT => theme(icon::HEAT_COLORS, HEAT_COLORS_KEY),
                     tray::OUTSIDE => theme(icon::OUTSIDE_COLORS, OUTSIDE_COLORS_KEY),
-                    _ => icon::net_colors(self.store.number(NET_COLORS_KEY, 0) as usize),
+                    _ => icon::net_colors(trayicons::position(self, &slot, NET_COLORS_KEY)),
                 };
                 let traffic = matches!(index, tray::DISK | tray::NETWORK);
                 let icon = match &draw {
@@ -847,11 +850,11 @@ impl App {
                     ExtraDraw::Weather(sky, day, text) => icon::weather(size, *sky, *day, text, colors),
                 };
                 if let Some(icon) = icon {
-                    extra.set_icon(icon);
-                    self.extra_shown[index] = shown;
+                    self.extra[at].tray.set_icon(icon);
+                    self.extra[at].shown = shown;
                 }
             }
-            extra.set_tip(tip);
+            self.extra[at].tray.set_tip(tip);
         }
         // O conteúdo pode ter mudado de altura (a bateria apareceu ou sumiu).
         if self.popup.visible() && !self.popup.fits(&self.metrics, &self.settings) {
@@ -868,14 +871,14 @@ impl App {
     fn restyle_icons(&mut self) {
         icon::set_style(self.back.style(self.backdrop.bar));
         self.icon.invalidate();
-        self.extra_shown = [(0, 0, 0); tray::EXTRAS];
+        self.extra.iter_mut().for_each(|extra| extra.shown = (0, 0, 0));
     }
 
     /// A dica de cada ícone, conforme as opções (`tray::HINTS`).
     fn apply_hints(&mut self) {
         let (hint, hover) = (self.option(tray::HINT_KEY, true), self.option(tray::HOVER_KEY, true));
         self.tray.show_tip(hint && !hover);
-        self.extra.iter_mut().flatten().for_each(|icon| icon.show_tip(hint));
+        self.extra.iter_mut().for_each(|extra| extra.tray.show_tip(hint));
     }
 
     /// Grava uma das opções de `tray::HINTS`, e a põe em prática.
@@ -1075,11 +1078,13 @@ impl App {
 
     /// O que o ícone de sensores mostra agora (estilo de `HEAT_STYLES`) e a dica:
     /// os dois sensores escolhidos e, depois, a temperatura de cada dispositivo.
-    fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
+    /// O primeiro também diz as outras temperaturas; um acrescentado, só o que é dele.
+    fn heat_icon(&self, size: i32, slot: &Slot) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        let [first, second] = [0, 1].map(|place| m.picked_sensor(&self.settings.devices.sensors[place], place));
-        let draw = Self::sensors_draw(size, &first, &second, self.store.number(HEAT_STYLE_KEY, 0) as usize);
-        let tracks = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?)));
+        let saved = trayicons::heat_sensors(&self.store, slot);
+        let [first, second] = [0, 1].map(|place| m.picked_sensor(&saved[place], place));
+        let draw = Self::sensors_draw(size, &first, &second, trayicons::position(self, slot, HEAT_STYLE_KEY));
+        let tracks = m.sensors.temperatures.iter().filter(|_| slot.id.is_empty()).filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?)));
         let mut list: Vec<String> = Vec::new();
         for text in [&first, &second].into_iter().flatten().map(sensor_line).chain(tracks) {
             if !list.contains(&text) {
@@ -1089,53 +1094,45 @@ impl App {
         (draw, format!("Sensores — {}", list.join(" · ")))
     }
 
-    /// O ícone do clima e dos sensores externos (estilo de `OUTSIDE_STYLES`) e a dica: os dois
-    /// escolhidos, o céu e, depois, os outros do cadastro.
-    fn outside_icon(&self, size: i32) -> (ExtraDraw, String) {
+    /// O ícone de uma fonte de sensores externos (estilo de `OUTSIDE_STYLES`) e a dica, só com o
+    /// que é dela: os dois escolhidos, o céu e, depois, os outros sensores.
+    fn outside_icon(&self, size: i32, slot: &Slot) -> (ExtraDraw, String) {
         let m = &self.metrics;
-        let saved = &self.settings.devices.outside;
-        let [first, second] = [0, 1].map(|place| m.picked_outside(&saved[place], place));
-        // O céu do lugar do primeiro sensor; se ele não é do clima, o do primeiro cadastrado.
-        let sky = outside::sky(&saved[0]).or_else(|| outside::sky(""));
-        let draw = match self.store.number(OUTSIDE_STYLE_KEY, 0) as usize {
-            style @ (0 | 1) => {
+        let Some(source) = self.settings.devices.outside.iter().find(|source| source.id == slot.id) else { return (ExtraDraw::Text("-".to_string(), String::new()), String::new()) };
+        let [first, second] = [0, 1].map(|place| m.picked_sensor(&source.places[place], place));
+        let draw = match trayicons::position(self, slot, OUTSIDE_STYLE_KEY) {
+            style if style < SKY_STYLES && source.protocol == outside::Protocol::Weather => {
                 let number = first.as_ref().map_or(String::new(), |sensor| match sensor.now {
                     Some(now) if sensor.kind == sensors::Kind::Temperature => format!("{}°", sensor.kind.digits(now)),
                     Some(now) => sensor.kind.digits(now),
                     None => "-".to_string(),
                 });
+                let sky = outside::sky(&source.id);
                 let (sky, day) = sky.map_or((None, true), |(sky, day)| (Some(sky), day));
                 // Sem céu nenhum, sobra o número, que é melhor que um ícone vazio.
                 ExtraDraw::Weather(sky, day, if style == 1 && sky.is_some() { String::new() } else { number })
             }
-            style => Self::sensors_draw(size, &first, &second, style - 2),
+            style => Self::sensors_draw(size, &first, &second, style.saturating_sub(SKY_STYLES)),
         };
-        if !outside::any() {
-            return (draw, "Clima e sensores externos — nenhum cadastrado: clique com o botão direito".to_string());
-        }
-        let mut list: Vec<String> = [&first, &second].into_iter().flatten().map(sensor_line).collect();
-        list.extend(outside::sky_name(&saved[0]).or_else(|| outside::sky_name("")));
-        for text in outside::lines(&m.sensors) {
+        let mut list: Vec<String> = [&first, &second].into_iter().flatten().map(|sensor| format!("{}: {}", sensor.name, sensor.text())).collect();
+        list.extend(outside::sky_name(&source.id));
+        list.extend(outside::trouble(&source.id));
+        for text in outside::lines(&m.sensors, &source.id) {
             if !list.contains(&text) {
                 list.push(text);
             }
         }
-        // O lugar só se diz quando muda: a dica tem pouco espaço.
-        let mut place = String::new();
-        for text in &mut list {
-            match text.split_once(", ") {
-                Some((device, rest)) if device == place => *text = rest.to_string(),
-                Some((device, _)) => place = device.to_string(),
-                None => {}
-            }
-        }
-        (draw, list.join(" · "))
+        (draw, format!("{} — {}", source.name, list.join(" · ")))
     }
 
     /// Dois sensores num ícone, em um dos `HEAT_STYLES`. Sem o segundo, o primeiro ocupa o ícone todo.
     fn sensors_draw(size: i32, first: &Option<metrics::Picked>, second: &Option<metrics::Picked>, style: usize) -> ExtraDraw {
+        // Dois da mesma medida sem teto conhecido (o que se recebe e o que se envia) dividem a
+        // escala: se cada um tivesse a sua, os dois pareceriam iguais.
+        let shared = first.as_ref().zip(second.as_ref()).filter(|(first, second)| first.kind == second.kind).map(|(first, second)| first.full().max(second.full()));
+        let full = |sensor: &metrics::Picked| shared.unwrap_or_else(|| sensor.full());
         let height = |sensor: &Option<metrics::Picked>, inner: usize| match sensor {
-            Some(sensor) => sensor.fraction().map_or(0, |fraction| ((fraction * inner as f32).round() as usize).clamp(1, inner)),
+            Some(sensor) => sensor.now.map_or(0, |now| (((now / full(sensor)).clamp(0.0, 1.0) * inner as f32).round() as usize).clamp(1, inner)),
             None => usize::MAX,
         };
         let digits = |sensor: &Option<metrics::Picked>| match sensor {
@@ -1149,7 +1146,7 @@ impl App {
                 let columns = icon::net_columns(size);
                 let line = |sensor: &Option<metrics::Picked>| match sensor {
                     Some(sensor) => {
-                        let full = sensor.full();
+                        let full = full(sensor);
                         let hist = sensor.hist.map(|hist| hist.tail(columns).map(|v| if v.is_nan() { 0.0 } else { v / full }).collect::<Vec<f32>>());
                         hist.unwrap_or(vec![0.0; columns])
                     }
@@ -1171,10 +1168,59 @@ impl App {
         self.settings.devices = settings::Devices::load(&self.store);
         window::load_status_fields(&self.store);
         // Um sensor só é lido à parte se o ícone dele ou o popup o mostra.
-        let shown = self.option(tray::EXTRA_KEYS[tray::HEAT], false) || self.settings.shows(Line::Heat);
-        let keys: Vec<&str> = self.settings.devices.sensors.iter().filter(|_| shown).chain(&self.settings.sensors).map(String::as_str).collect();
+        let first = self.option(tray::EXTRA_KEYS[tray::HEAT], false) || self.settings.shows(Line::Heat);
+        // Os dois primeiros são os do ícone de sempre; os outros só vêm com os ícones deles ligados.
+        let icons = self.settings.devices.sensors.iter().enumerate().filter(|(at, _)| *at > 1 || first).map(|(_, (_, key))| key);
+        let keys: Vec<&str> = icons.chain(&self.settings.sensors).map(String::as_str).collect();
         sensors::set_picked(&keys);
         sensors::set_in_popup(&self.settings.sensors);
+    }
+
+    /// As escolhas de um ícone mudaram: relê todas e põe na bandeja só os que têm de estar lá.
+    pub fn refresh_icons(&mut self) {
+        self.load_devices();
+        self.sync_icons();
+    }
+
+    /// Deixa na bandeja os ícones extras que as opções pedem, e só eles.
+    fn sync_icons(&mut self) {
+        // A instância de teste não põe ícone na área de notificação.
+        if window::OFFSCREEN.load(Ordering::Relaxed) {
+            return;
+        }
+        let wanted = trayicons::wanted(self);
+        self.extra.retain_mut(|extra| {
+            let stays = wanted.contains(&extra.slot);
+            if !stays {
+                extra.tray.remove();
+            }
+            stays
+        });
+        for slot in wanted {
+            if self.extra.iter().any(|extra| extra.slot == slot) {
+                continue;
+            }
+            let index = slot.def().extra.unwrap_or(0);
+            let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
+            let name = self.settings.devices.outside.iter().find(|source| source.id == slot.id).map_or(tray::EXTRA_NAMES[index], |source| source.name.as_str());
+            let tray = Tray::extra(self.hwnd, icon::extra(index, size, 0, 0).unwrap_or_default(), slot.number(&self.store), name, self.option(tray::HINT_KEY, true));
+            tray.add();
+            self.extra.push(Extra { slot, tray, shown: (0, 0, 0) });
+        }
+    }
+
+    /// Os das fontes externas são refeitos na próxima leitura.
+    pub fn redraw_outside(&mut self) {
+        self.extra.iter_mut().filter(|extra| extra.slot.def().extra == Some(tray::OUTSIDE)).for_each(|extra| extra.shown = (0, 0, 0));
+    }
+
+    /// O ícone é refeito na próxima leitura.
+    pub fn redraw_icon(&mut self, slot: &Slot) {
+        match self.extra.iter_mut().find(|extra| extra.slot == *slot) {
+            Some(extra) => extra.shown = (0, 0, 0),
+            None if slot.def().extra.is_none() => self.icon.invalidate(),
+            None => {}
+        }
     }
 
     /// O que o ícone de memória mostra agora (estilo de `MEM_STYLES`) e a dica:
@@ -1481,27 +1527,6 @@ pub fn net_per_process_state() -> String {
     }
 }
 
-pub fn set_extra_icon(index: usize, on: bool) {
-    if window::OFFSCREEN.load(Ordering::Relaxed) || index >= tray::EXTRAS {
-        return;
-    }
-    with_app(|app| match (on, app.extra[index].is_some()) {
-        (true, false) => {
-            let size = unsafe { GetSystemMetrics(SM_CXSMICON) };
-            let tray = Tray::extra(app.hwnd, icon::extra(index, size, 0, 0).unwrap_or_default(), index, app.option(tray::HINT_KEY, true));
-            tray.add();
-            app.extra[index] = Some(tray);
-            app.extra_shown[index] = (size, 0, 0);
-        }
-        (false, true) => {
-            if let Some(mut extra) = app.extra[index].take() {
-                extra.remove();
-            }
-        }
-        _ => {}
-    });
-}
-
 /// Liga ou desliga o atalho global Ctrl+Alt+Insert, que abre a janela.
 /// Devolve `false` se o atalho já pertence a outro programa.
 pub fn set_hotkey(on: bool) -> bool {
@@ -1657,11 +1682,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             with_app(|app| {
                 app.popup.hide();
                 app.tray.remove();
-                for slot in &mut app.extra {
-                    if let Some(mut extra) = slot.take() {
-                        extra.remove();
-                    }
-                }
+                app.extra.drain(..).for_each(|mut extra| extra.tray.remove());
             });
             // A sessão de rede por processo não pode sobreviver ao programa.
             etwnet::stop();
@@ -1680,9 +1701,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         m if m != 0 && m == TASKBAR_CREATED.load(Ordering::Relaxed) => {
             with_app(|app| {
                 app.tray.add();
-                for extra in app.extra.iter().flatten() {
-                    extra.add();
-                }
+                app.extra.iter().for_each(|extra| extra.tray.add());
             });
             LRESULT(0)
         }
@@ -1695,10 +1714,14 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
 fn on_tray(hwnd: HWND, wparam: WPARAM, lparam: LPARAM) {
     let event = (lparam.0 as u32) & 0xFFFF;
     // Os ícones extras só abrem a janela e o menu; o popup é do ícone principal.
-    if ((lparam.0 as u32) >> 16) & 0xFFFF >= tray::EXTRA_ID {
+    let id = ((lparam.0 as u32) >> 16) & 0xFFFF;
+    if id >= tray::EXTRA_ID {
+        let slot = with_app(|app| app.extra.iter().find(|extra| extra.tray.id() == id).map(|extra| extra.slot.clone())).flatten();
         match event {
+            // O que os ícones de sensores mostram está na página deles.
+            NIN_SELECT | NIN_KEYSELECT if slot.as_ref().is_some_and(|slot| matches!(slot.def().extra, Some(tray::HEAT | tray::OUTSIDE))) => window::open_page(sections::SENSORS),
             NIN_SELECT | NIN_KEYSELECT => window::open(),
-            WM_CONTEXTMENU => show_menu(hwnd, (wparam.0 & 0xFFFF) as i16 as i32, ((wparam.0 >> 16) & 0xFFFF) as i16 as i32),
+            WM_CONTEXTMENU => show_menu(hwnd, (wparam.0 & 0xFFFF) as i16 as i32, ((wparam.0 >> 16) & 0xFFFF) as i16 as i32, slot),
             _ => {}
         }
         return;
@@ -1727,7 +1750,7 @@ fn on_tray(hwnd: HWND, wparam: WPARAM, lparam: LPARAM) {
         WM_CONTEXTMENU => {
             let x = (wparam.0 & 0xFFFF) as i16 as i32;
             let y = ((wparam.0 >> 16) & 0xFFFF) as i16 as i32;
-            show_menu(hwnd, x, y);
+            show_menu(hwnd, x, y, None);
         }
         _ => {}
     }
@@ -1867,23 +1890,27 @@ pub fn set_back(back: backdrop::Choice) {
     });
 }
 
-/// Menu do botão direito.
+/// Menu do botão direito; `clicked`: o ícone extra em que se clicou.
 ///
 /// `TrackPopupMenu` roda um laço de mensagens próprio, então o estado não pode
 /// ficar emprestado durante a chamada: os timers continuam chegando.
-fn show_menu(hwnd: HWND, x: i32, y: i32) {
+fn show_menu(hwnd: HWND, x: i32, y: i32, clicked: Option<Slot>) {
     with_app(|app| {
         app.hide_popup();
         app.menu_open = true;
     });
     // As escolhas de cada ícone, lidas antes: o menu roda sem o estado emprestado.
     let states = trayicons::states();
+    let mut actions = Vec::new();
     let command = unsafe {
         let Ok(menu) = CreatePopupMenu() else { return };
+        if let Some(clicked) = &clicked {
+            trayicons::append_own(menu, clicked, &states, &mut actions);
+        }
         let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN, PCWSTR(localized("Abrir processos").as_ptr()));
         let _ = AppendMenuW(menu, MF_STRING, CMD_OPTIONS, PCWSTR(localized("Opções…").as_ptr()));
         let _ = AppendMenuW(menu, MF_STRING, CMD_TRAY_OPTIONS, PCWSTR(localized("Opções da bandeja…").as_ptr()));
-        trayicons::append_menus(menu, &states);
+        trayicons::append_menus(menu, &states, &mut actions);
         append_back_menu(menu);
         append_opacity_menu(menu);
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
@@ -1932,7 +1959,7 @@ fn show_menu(hwnd: HWND, x: i32, y: i32) {
         }
         c => {
             if !opacity_command(c) {
-                trayicons::run_command(c, &states);
+                trayicons::run(hwnd, c, &actions);
             }
         }
     }
@@ -1999,7 +2026,18 @@ pub fn popup_menu() {
         line(menu, Line::Disk);
         line(menu, Line::Gpu);
         line(menu, Line::Heat);
-        line(menu, Line::Outside);
+        // Com fontes cadastradas, também quais delas.
+        if s.devices.outside.is_empty() {
+            line(menu, Line::Outside);
+        } else if let Ok(sub) = CreatePopupMenu() {
+            item(sub, CMD_LINE + Line::Outside as usize, "Mostrar no popup", s.shows(Line::Outside));
+            separator(sub);
+            for (i, source) in s.devices.outside.iter().enumerate().take(MOST_SOURCES) {
+                item(sub, CMD_SOURCE + i, &source.name, s.shows(Line::Outside) && source.popup);
+            }
+            let checked = if s.shows(Line::Outside) { MF_POPUP | MF_CHECKED } else { MF_POPUP };
+            let _ = AppendMenuW(menu, checked, sub.0 as usize, PCWSTR(localized(LINES[Line::Outside as usize].label).as_ptr()));
+        }
         line(menu, Line::Network);
         line(menu, Line::Address);
         line(menu, Line::Battery);
@@ -2050,6 +2088,9 @@ pub fn popup_menu() {
     });
     if let Some((_, key, _)) = command.checked_sub(CMD_ADDRESS).and_then(|index| addresses.get(index)) {
         set_popup_address(key);
+    }
+    if let Some(source) = command.checked_sub(CMD_SOURCE).filter(|at| *at < MOST_SOURCES).and_then(|at| s.devices.outside.get(at)) {
+        trayicons::set_popup(&source.id, !(source.popup && s.shows(Line::Outside)));
     }
     opacity_command(command);
     // Fora do empréstimo: a caixa de Opções lê o estado ao abrir.
