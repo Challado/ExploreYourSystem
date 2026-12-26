@@ -634,6 +634,8 @@ pub struct Metrics {
     ticks: u64,
     leaders: VecDeque<(u64, std::rc::Rc<str>, f32)>,
     prev_cores: Vec<(i64, i64)>,
+    /// `core_usage` já foi medido: são precisas duas leituras.
+    core_known: bool,
     prev_perf: Option<([u64; 3], u32)>,
     last_detail: Option<Instant>,
     detail_sys_total: u64,
@@ -730,6 +732,7 @@ impl Metrics {
             ticks: 0,
             leaders: VecDeque::new(),
             prev_cores: Vec::new(),
+            core_known: false,
             prev_perf: None,
             live: 0,
             dpc: 0.0,
@@ -926,6 +929,7 @@ impl Metrics {
                 }
             }
         }
+        self.core_known |= have_prev;
         self.prev_cores.clear();
         self.prev_cores.extend(self.core_buf.iter().map(|c| (c.idle, c.kernel + c.user)));
 
@@ -1606,7 +1610,9 @@ impl Metrics {
         let shares = counter.map_or(&[][..], |c| &c.utility);
         self.counters.utility = (!shares.is_empty()).then(|| (shares.iter().map(|(_, _, share)| share).sum::<f32>() / shares.len() as f32).clamp(0.0, 100.0));
         self.counters.core_effective.clear();
-        for (i, mhz) in self.core_mhz.iter().enumerate() {
+        // O uso só existe da segunda leitura em diante: antes disso a conta daria zero.
+        let known = |i: usize| counter.is_some_and(|c| c.utility.get(i).is_some()) || self.core_known;
+        for (i, mhz) in self.core_mhz.iter().enumerate().take_while(|(i, _)| known(*i)) {
             let own = nominals.get(i).copied().filter(|mhz| *mhz > 0).unwrap_or(nominal);
             let share = counter.and_then(|c| c.utility.get(i)).map(|&(_, _, percent)| own as f32 * percent / 100.0);
             self.counters.core_effective.push(share.unwrap_or(*mhz as f32 * self.core_usage[i] / 100.0).round() as u32);

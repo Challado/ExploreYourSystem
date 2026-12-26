@@ -2,7 +2,7 @@
 //! sombra, o diário de alterações, o uso dos arquivos de paginação e as regras gerais do
 //! sistema de arquivos. O que passa pelo WMI é lento e corre à parte, com os demais.
 
-use windows::Win32::Foundation::ERROR_INSUFFICIENT_BUFFER;
+use windows::Win32::Foundation::{ERROR_INSUFFICIENT_BUFFER, STATUS_NOT_SUPPORTED_WITH_CACHED_HANDLE};
 use windows::Win32::Storage::Vhd::{STORAGE_DEPENDENCY_INFO, STORAGE_DEPENDENCY_INFO_TYPE_2};
 use windows::Win32::System::Ioctl::{FSCTL_GET_REFS_VOLUME_DATA, FSCTL_MANAGE_BYPASS_IO, FSCTL_QUERY_PERSISTENT_VOLUME_STATE, FSCTL_QUERY_USN_JOURNAL};
 use windows::Win32::System::ProcessStatus::{ENUM_PAGE_FILE_INFORMATION, K32EnumPageFilesW};
@@ -169,7 +169,8 @@ pub fn inside(handle: &Handle) -> Vec<Line> {
 /// O caminho curto das leituras (BypassIO, do Windows 11 em diante), que o DirectStorage usa: se
 /// este volume o aceita e, quando não, que driver o impede. Só pergunta; nada é ligado.
 pub fn direct_path(volume: &str) -> Option<Line> {
-    // 3 é perguntar; o resto da estrutura de 24 bytes fica em zero.
+    // 3 é perguntar; o resto da estrutura de 24 bytes fica em zero. Só vale para o que foi
+    // aberto sem cache: com ele, o Windows recusa por causa da pergunta, e não do disco.
     let mut ask = [0u8; 24];
     ask[0] = 3;
     Handle::folder(volume)?.ask(FSCTL_MANAGE_BYPASS_IO, &ask, 352).and_then(|d| direct_text(&d))
@@ -186,6 +187,10 @@ fn direct_text(d: &[u8]) -> Option<Line> {
         String::from_utf16_lossy(&words.collect::<Vec<_>>()).trim().to_string()
     };
     let (flags, status, driver, reason) = (u32_at(d, 4), u32_at(d, 24), text(28, 32), text(94, 128));
+    // Recusou o jeito de perguntar: do disco, nada se sabe.
+    if status == STATUS_NOT_SUPPORTED_WITH_CACHED_HANDLE.0 as u32 {
+        return None;
+    }
     // O bit 0: só a parte do volume está fora do caminho, como com o BitLocker ligado.
     let value = if flags & 1 != 0 { "Em parte" } else if status == 0 { "Sim" } else { "Não" };
     let who = if driver.is_empty() || value == "Sim" { String::new() } else { format!("quem impede é o {driver}") };
@@ -441,6 +446,10 @@ mod tests {
         let no = reply(0, 0xC000_0001, "wof.sys", "The filter does not support it.");
         assert_eq!((no.value.as_str(), no.detail.as_str()), ("Não", "quem impede é o wof.sys: The filter does not support it."));
         assert_eq!(reply(9, 0xC000_0001, "fvevol.sys", "").value, "Em parte");
+        let mut cached = vec![0u8; 352];
+        cached[0] = 3;
+        cached[24..28].copy_from_slice(&STATUS_NOT_SUPPORTED_WITH_CACHED_HANDLE.0.to_le_bytes());
+        assert!(direct_text(&cached).is_none());
         assert!(direct_text(&[0; 352]).is_none() && direct_text(&[3]).is_none());
         let lines = backing_lines(&[(3, "D:\\a.vhdx".into()), (2, "C:\\b.vhd".into())]);
         assert_eq!((lines[0].value.as_str(), lines[0].icon.as_str(), lines[1].item.as_str()), ("D:\\a.vhdx", "D:\\a.vhdx", "Arquivo por trás, nível 2"));

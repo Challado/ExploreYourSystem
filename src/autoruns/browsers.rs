@@ -13,6 +13,7 @@ use crate::sections::Data;
 
 const NODE: &str = "Extensões dos navegadores";
 const WHEN: &str = "Com o navegador";
+const BUILT_IN: &str = "faz parte do navegador";
 /// Maior que isso, o arquivo não é o que se espera.
 const LARGEST: u64 = 64 << 20;
 
@@ -49,6 +50,8 @@ fn item(extension: Extension, profile: &Path, who: &str) -> Item {
         inside => format!("{}\\Extensions\\{inside}", profile.display()),
     };
     let missing = !folder.is_empty() && !folder.starts_with("\\\\") && !Path::new(&folder).exists();
+    // As que vêm dentro do próprio navegador anotam uma pasta que nunca existe fora dele.
+    let (folder, missing) = if missing && extension.origin == BUILT_IN { (String::new(), false) } else { (folder, missing) };
     let name = if extension.name.is_empty() { extension.id.clone() } else { extension.name };
     let mut item = Item::new(format!("fixo||arquivo:{}|{}", profile.display(), extension.id), name, folder, Found { file: String::new(), missing }, WHEN).note(extension.id).note(extension.origin);
     (item.version, item.account) = (extension.version, who.to_string());
@@ -141,7 +144,7 @@ fn origin(location: Option<i64>, store: Option<bool>) -> &'static str {
         Some(1) => "instalada pela pessoa",
         Some(2 | 3 | 6) => "instalada por outro programa",
         Some(4 | 8) => "carregada de uma pasta, sem passar pela loja",
-        Some(5 | 10) => "faz parte do navegador",
+        Some(5 | 10) => BUILT_IN,
         Some(7 | 9) => "imposta por política",
         _ => "",
     }
@@ -197,7 +200,7 @@ fn addons(text: &str) -> Vec<Extension> {
         .map(|one| {
             let place = json::text(one, &["location"]);
             let origin = match place.as_str() {
-                "app-builtin" | "app-builtin-addons" | "app-system-defaults" | "app-system-addons" => "faz parte do navegador",
+                "app-builtin" | "app-builtin-addons" | "app-system-defaults" | "app-system-addons" => BUILT_IN,
                 "app-temporary" => "carregada de uma pasta, sem passar pela loja",
                 "app-profile" => "instalada pela pessoa",
                 other if other.starts_with("winreg-") || other == "app-global" || other.starts_with("app-system-") => "instalada por outro programa",
@@ -294,6 +297,9 @@ mod tests {
         assert_eq!((found.len(), found[0].0.as_str(), found[0].1.as_str(), found[0].3[0].name.as_str()), (1, "Cia Navegador", "Profile 1", "Um"));
         let one = item(found[0].3[0].clone(), &found[0].2, "ana");
         assert!(!one.found.missing && !one.off && one.command.ends_with("aaaa\\1_0"));
+        let gone = |origin| item(Extension { id: "a".into(), folder: "C:\\nada\\a".into(), on: true, origin, ..Extension::default() }, Path::new("C:\\"), "ana");
+        assert!(!gone(BUILT_IN).found.missing && gone(BUILT_IN).command.is_empty());
+        assert!(gone("instalada pela pessoa").found.missing);
         let found = gecko(&roaming);
         assert_eq!((found.len(), found[0].0.as_str(), found[0].1.as_str()), (1, "Outra Programa", "default"));
         let _ = std::fs::remove_dir_all(root);

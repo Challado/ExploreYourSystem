@@ -84,7 +84,9 @@ fn processor(m: &Metrics, detail: bool, list: bool) -> Vec<Reading> {
             }
             out.push(number(CPU_CLOCK, Kind::Clock, m.mhz as f32, format!("média dos núcleos; a maior já vista é {} MHz", thousands(m.mhz_max as u64))));
             let each = m.counters.core_effective.iter().map(|mhz| *mhz as f32).collect::<Vec<_>>();
-            out.push(number(EFFECTIVE, Kind::Clock, each.iter().sum::<f32>() / each.len().max(1) as f32, "a média, contando o tempo em repouso"));
+            if !each.is_empty() {
+                out.push(number(EFFECTIVE, Kind::Clock, each.iter().sum::<f32>() / each.len().max(1) as f32, "a média, contando o tempo em repouso"));
+            }
         }
     }
     let rates = m.counters.rates;

@@ -3,6 +3,13 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.9.1
+
+**Corrigido**
+- Discos: a leitura direta (BypassIO) aparecia como "Não" em qualquer disco
+- Execuções automáticas: as extensões que já vêm dentro do navegador apareciam como "Arquivo não encontrado"
+- Sensores: o mínimo da frequência efetiva começava em 0 MHz
+
 ## 0.9.0
 
 **Novo**
