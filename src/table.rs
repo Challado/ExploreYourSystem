@@ -330,6 +330,11 @@ impl Table {
         };
     }
 
+    /// Volta à ordem da seção.
+    pub fn unsort(&mut self) {
+        self.sorts.remove(&self.section);
+    }
+
     /// Refaz `order` com o filtro, os filtros rápidos (`keep`, uma por linha)
     /// e a ordenação atuais.
     pub fn rebuild(&mut self, columns: &[Column], keep: &[bool]) {

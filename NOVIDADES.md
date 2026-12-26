@@ -3,6 +3,18 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.9.2
+
+**Novo**
+- Remover uma coluna ficou direto: botão direito no título dela ▸ Remover a coluna. A lista com todas as colunas
+  continua logo abaixo, no mesmo menu, agora com "Restaurar o padrão"
+- As colunas escolhidas em Processos são gravadas na hora, e não só ao fechar a janela
+
+**Corrigido**
+- Removida a coluna pela qual a lista estava ordenada, a lista volta à ordem de costume
+- Windows clássicos: o botão direito no título de uma coluna podia não abrir o menu
+- Informações adicionais: em "Quem impede" a suspensão, pedidos iguais aparecem numa linha só, com quantos são
+
 ## 0.9.1
 
 **Novo**

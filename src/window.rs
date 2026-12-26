@@ -3083,28 +3083,31 @@ fn content_menu(hwnd: HWND) {
         POINT { x: area.left + 8, y: area.top + 8 }
     };
     if is_table(page) {
-        tables::on_header_menu(hwnd, shown(table));
+        tables::on_header_menu(hwnd, shown(table), None);
     } else if unsafe { windows::Win32::UI::WindowsAndMessaging::IsWindowVisible(perf) }.as_bool() {
         crate::perf::on_menu(perf, shown(perf));
     } else {
-        on_header_menu(hwnd, shown(list));
+        on_header_menu(hwnd, shown(list), None);
     }
 }
 
 /// Botão direito no cabeçalho: menu para mostrar ou esconder colunas, por assunto.
-fn on_header_menu(hwnd: HWND, screen: POINT) {
+fn on_header_menu(hwnd: HWND, screen: POINT, clicked: Option<usize>) {
     let Some(Some(visible)) = with_app(|app| app.window.as_ref().map(|w| w.view.visible.clone())) else { return };
-    let chosen = unsafe {
-        let Ok(menu) = CreatePopupMenu() else { return };
-        // São muitas: um submenu por assunto. A do nome é a árvore: fica sempre.
+    // A do nome é a árvore: fica sempre.
+    let clicked = clicked.and_then(|position| visible.get(position)).copied();
+    let chosen = crate::ui::columns_menu(hwnd, screen, clicked.map(|col| (def(col).title, col != Col::Name)), |menu| {
+        // São muitas: um submenu por assunto.
         let items = COLUMNS.each_ref().map(|d| (d.key, d.title, visible.contains(&d.col), d.col != Col::Name));
         crate::branch::subjects_menu(menu, 1, &items);
-        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, hwnd, None);
-        let _ = DestroyMenu(menu);
-        command.0 as usize
+    });
+    let one = match chosen {
+        0 => return,
+        crate::ui::COLUMN_DEFAULT => None,
+        crate::ui::COLUMN_REMOVE => clicked,
+        command => COLUMNS.get(command - 1).map(|d| d.col),
     };
-    let Some(d) = chosen.checked_sub(1).and_then(|i| COLUMNS.get(i)) else { return };
-    if d.col == Col::Name {
+    if one == Some(Col::Name) {
         return;
     }
 
@@ -3112,18 +3115,23 @@ fn on_header_menu(hwnd: HWND, screen: POINT) {
     with_app(|app| {
         let Some(window) = app.window.as_mut() else { return };
         let view = &mut window.view;
-        if view.visible.contains(&d.col) {
-            view.visible.retain(|c| *c != d.col);
-            if view.sort.is_some_and(|(c, _)| c == d.col) {
-                view.sort = None;
-            }
-        } else {
+        match one {
+            Some(col) if view.visible.contains(&col) => view.visible.retain(|c| *c != col),
             // Mantém a ordem canônica de `COLUMNS`.
-            view.visible = COLUMNS.iter().map(|c| c.col).filter(|c| *c == d.col || view.visible.contains(c)).collect();
+            Some(col) => view.visible = COLUMNS.iter().map(|c| c.col).filter(|c| *c == col || view.visible.contains(c)).collect(),
+            // As larguras ficam como estão.
+            None => {
+                view.visible = COLUMNS.iter().filter(|d| d.shown).map(|d| d.col).collect();
+                app.store.remove("columns.order");
+            }
+        }
+        if view.sort.is_some_and(|(c, _)| !view.visible.contains(&c)) {
+            view.sort = None;
         }
     });
     rebuild_columns();
     refresh_now();
+    remember(hwnd);
 }
 
 // --- Dados por processo -------------------------------------------------------
@@ -3550,7 +3558,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                         PtInRect(&area, screen).as_bool()
                     };
                     if on_header {
-                        tables::on_header_menu(hwnd, screen);
+                        tables::on_header_menu(hwnd, screen, crate::ui::column_at(table, screen));
                     } else {
                         let _ = unsafe { GetWindowRect(table, &mut area) };
                         let at = if screen.x == -1 && screen.y == -1 { POINT { x: area.left + 48, y: area.top + 48 } } else { screen };
@@ -3564,7 +3572,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     PtInRect(&area, screen).as_bool()
                 };
                 if on_header {
-                    on_header_menu(hwnd, screen);
+                    on_header_menu(hwnd, screen, crate::ui::column_at(list, screen));
                 } else if wparam.0 == list.0 as usize {
                     // Pelo teclado não há posição: o menu abre no canto da lista.
                     let _ = unsafe { GetWindowRect(list, &mut area) };

@@ -7,19 +7,20 @@ use std::ffi::c_void;
 use std::iter::once;
 use std::sync::atomic::Ordering;
 
-use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, RECT, SIZE, WPARAM};
+use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM};
 use windows::Win32::Graphics::Gdi::{
     BeginPaint, BitBlt, DT_CALCRECT, DT_SINGLELINE, DT_WORDBREAK, DrawTextW, TEXTMETRICW, COLOR_3DFACE, COLOR_WINDOW, CreateCompatibleBitmap, CreateCompatibleDC, CreateFontIndirectW, DeleteDC,
-    DeleteObject, EndPaint, FillRect, GetSysColorBrush, GetObjectW, GetTextExtentPoint32W, GetTextMetricsW, GetUpdateRect, HFONT, InvalidateRect, LOGFONTW, PAINTSTRUCT, SRCCOPY,
+    DeleteObject, EndPaint, FillRect, ScreenToClient, GetSysColorBrush, GetObjectW, GetTextExtentPoint32W, GetTextMetricsW, GetUpdateRect, HFONT, InvalidateRect, LOGFONTW, PAINTSTRUCT, SRCCOPY,
     SelectObject, SetViewportOrgEx,
 };
 use windows::Win32::UI::Controls::{
-    HDF_SORTDOWN, HDF_SORTUP, HDI_FORMAT, HDITEMW, HDM_GETITEMW, HDM_SETITEMW, HEADER_CONTROL_FORMAT_FLAGS, LVM_GETCOLUMNWIDTH, LVM_GETHEADER,
+    HDF_SORTDOWN, HDF_SORTUP, HDHITTESTINFO, HDI_FORMAT, HDITEMW, HDM_GETITEMW, HDM_HITTEST, HDM_SETITEMW, HEADER_CONTROL_FORMAT_FLAGS, LVM_GETCOLUMNWIDTH, LVM_GETHEADER,
     LVM_SETCOLUMNWIDTH,
 };
 use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::WindowsAndMessaging::{
+    AppendMenuW, CreatePopupMenu, DestroyMenu, MF_GRAYED, MF_SEPARATOR, MF_STRING, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu,
     CreateWindowExW, GWL_STYLE, GetClassNameW, GetClientRect, GetWindowLongPtrW, GetWindowTextLengthW, GetWindowTextW, GetDlgItem, GetWindowRect, HMENU, IDC_ARROW, IsDialogMessageW, LoadCursorW, MSG, NONCLIENTMETRICSW,
     PRF_CLIENT, RegisterClassExW, SPI_GETNONCLIENTMETRICS, SW_SHOW, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
     SWP_NOZORDER, SendMessageW, SetForegroundWindow, SetWindowPos, SetWindowTextW,
@@ -390,6 +391,42 @@ pub fn save_sort(key: &str, sort: Sort) {
         app.store.set(&format!("{key}.sort"), sort_text(sort));
         app.store.save();
     });
+}
+
+/// Em que coluna do cabeçalho foi o clique (a posição dela na lista), se foi numa.
+pub fn column_at(list: HWND, screen: POINT) -> Option<usize> {
+    let mut hit = HDHITTESTINFO { pt: screen, ..Default::default() };
+    unsafe {
+        let header = HWND(send(list, LVM_GETHEADER, 0, 0) as *mut c_void);
+        let _ = ScreenToClient(header, &mut hit.pt);
+        send(header, HDM_HITTEST, 0, &mut hit as *mut _ as isize);
+    }
+    usize::try_from(hit.iItem).ok()
+}
+
+/// Os números, no menu das colunas, do que não é uma coluna.
+pub const COLUMN_REMOVE: usize = 9001;
+pub const COLUMN_DEFAULT: usize = 9002;
+
+/// O menu das colunas, igual em toda lista: tirar a que foi clicada (`clicked`: o título e se ela
+/// pode sair), escolher uma a uma (`fill`) e voltar ao padrão. Devolve o escolhido, ou 0.
+pub fn columns_menu(owner: HWND, screen: POINT, clicked: Option<(&str, bool)>, fill: impl FnOnce(HMENU)) -> usize {
+    unsafe {
+        let Ok(menu) = CreatePopupMenu() else { return 0 };
+        if let Some((title, free)) = clicked {
+            // No menu, um "&" sozinho sublinharia a letra seguinte.
+            let text = crate::lang::tr("Remover a coluna \"{0}\"").replace("{0}", &crate::lang::tr(title)).replace('&', "&&");
+            let _ = AppendMenuW(menu, if free { MF_STRING } else { MF_GRAYED }, COLUMN_REMOVE, PCWSTR(wide(&text).as_ptr()));
+            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+        }
+        fill(menu);
+        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+        let _ = AppendMenuW(menu, MF_STRING, COLUMN_DEFAULT, PCWSTR(crate::lang::localized("Restaurar o padrão").as_ptr()));
+        let _ = SetForegroundWindow(owner);
+        let chosen = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, screen.x, screen.y, None, owner, None);
+        let _ = DestroyMenu(menu);
+        chosen.0 as usize
+    }
 }
 
 /// Põe a setinha de ordenação no cabeçalho da coluna certa. `shown` diz que

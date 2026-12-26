@@ -976,9 +976,18 @@ fn turn_part(key: &str) {
     }
 }
 
+/// Em que coluna do cabeçalho foi o clique (a posição dela na lista), se foi numa.
+fn column_at(header: H, screen: Point) -> Option<usize> {
+    let mut at = screen;
+    unsafe { ScreenToClient(header, &mut at) };
+    let mut hit = [at.x, at.y, 0, -1];
+    send(header, 0x1206, 0, hit.as_mut_ptr() as isize);
+    usize::try_from(hit[3]).ok()
+}
+
 /// O que a página mostra: as colunas da lista, ou as seções da Performance. `at`: onde foi o
-/// clique, se foi num gráfico.
-fn content_menu(at: Option<Point>) {
+/// clique, se foi num gráfico. `clicked`: a posição da coluna clicada, se foi no cabeçalho.
+fn content_menu(at: Option<Point>, clicked: Option<usize>) {
     let Some((main, page)) = with(|app| (app.main, app.page)) else { return };
     let menu = Menu::popup();
     if page == CHARTS {
@@ -987,6 +996,12 @@ fn content_menu(at: Option<Point>) {
     }
     let shown = with(|app| app.columns.clone()).unwrap_or_default();
     let columns = PAGES[page].columns;
+    // Tirar a que foi clicada, sem a procurar na lista. A primeira fica: é ela que diz o que a linha é.
+    let clicked = clicked.and_then(|position| shown.get(position)).copied();
+    if let Some(column) = clicked {
+        let text = tr("Remover a coluna \"{0}\"").replace("{0}", &tr(columns[column].name));
+        menu.plain(502, &text, column != 0).line();
+    }
     if page == PROCESSES {
         // São muitas: um submenu por assunto, marcado se algo dele aparece.
         for (title, inside) in pages::SUBJECTS {
@@ -1023,7 +1038,7 @@ fn content_menu(at: Option<Point>) {
     if chosen == 500 {
         save(&key, "");
     } else {
-        let column = chosen - 1;
+        let column = if chosen == 502 { clicked.unwrap_or(0) } else { chosen - 1 };
         match columns.iter().position(|c| *c == column) {
             // A primeira fica: é ela que diz o que a linha é.
             Some(at) if column != 0 => {
@@ -1037,6 +1052,16 @@ fn content_menu(at: Option<Point>) {
         }
         save(&key, columns.iter().map(|c| c.to_string()).collect::<Vec<_>>().join(","));
     }
+    with(|app| {
+        // Ordenar pelo que não se vê não se entende: volta à ordem de costume da página.
+        let usual = PAGES[page].sort;
+        if app.sort.0 >= 0 && app.sort.0 != usual && !chosen_columns(app).contains(&(app.sort.0 as usize)) {
+            app.sort = (usual, false);
+            app.config.set(&format!("{}.sort", PAGES[page].key), usual);
+            app.config.set(&format!("{}.down", PAGES[page].key), 0);
+            app.config.save();
+        }
+    });
     if let Some(list) = with(|app| {
         app.loaded_at = 0;
         app.controls.list
@@ -1108,7 +1133,7 @@ pub fn command(main: H, id: usize) {
         }
         REFRESH => refresh(true),
         KEPT => crate::keeplist::open(main),
-        CONTENT => content_menu(None),
+        CONTENT => content_menu(None, None),
         NAV_TABS | NAV_TREE => {
             if with(|app| app.config.on("nav.tree", false)) != Some(id == NAV_TREE) {
                 save("nav.tree", (id == NAV_TREE) as i32);
@@ -1191,6 +1216,11 @@ fn save_list(main: H) {
 /// Teclas da janela, antes de irem para o controle que está em uso.
 pub fn key(message: &Message) -> bool {
     let Some((main, filter, list)) = with(|app| (app.main, app.controls.filter, app.controls.list)) else { return false };
+    // Botão direito no título de uma coluna. Direto do cabeçalho: nem todo Windows avisa a janela.
+    if main != 0 && message.message == 0x205 && list != 0 && message.window == unsafe { GetWindow(list, 5) } {
+        content_menu(None, column_at(message.window, message.point));
+        return true;
+    }
     // Ctrl desce ou sobe: a barra diz na hora que a lista parou, e ela volta a andar.
     if main != 0 && message.w == 0x11 && (message.message == 0x100 && message.l & 1 << 30 == 0 || message.message == 0x101) {
         if message.message == 0x101 { tick() } else { update_status() }
@@ -1290,11 +1320,11 @@ pub unsafe extern "system" fn call(main: H, message: u32, w: usize, l: isize) ->
             }
             0x4E => return notified(main, l),
             0x7B => {
-                // Menu de contexto do cabeçalho das colunas.
+                // Menu de contexto dos gráficos; o do cabeçalho das colunas é em `key`.
                 let Some((list, chart, nav, divider)) = with(|app| (app.controls.list, app.controls.chart, app.controls.nav, app.controls.divider)) else { return 0 };
                 let mut at = Point { x: l as i16 as i32, y: (l >> 16) as i16 as i32 };
-                if w != 0 && w != list && w == GetWindow(list, 5) || w == chart {
-                    content_menu((w == chart && l != -1).then_some(at));
+                if w == chart {
+                    content_menu((l != -1).then_some(at), None);
                     return 0;
                 }
                 // Na navegação, na barra ou no alto da página: as partes. O título da janela

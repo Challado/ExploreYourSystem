@@ -96,6 +96,23 @@ fn shown(asker: Asker, value: &str) -> Line {
     line(name, value, joined([kind(&asker.kind), asker.why.join(" ")])).at(file)
 }
 
+/// Os que pedem a mesma coisa pelo mesmo motivo, numa linha só, e quantos são.
+fn gathered(list: Vec<Asker>) -> Vec<(Asker, usize)> {
+    let mut out: Vec<(Asker, usize)> = Vec::new();
+    for asker in list {
+        match out.iter_mut().find(|(known, _)| *known == asker) {
+            Some((_, times)) => *times += 1,
+            None => out.push((asker, 1)),
+        }
+    }
+    out
+}
+
+fn repeated(line: Line, times: usize) -> Line {
+    let detail = if times > 1 { joined([line.detail, format!("{times}×")]) } else { line.detail };
+    Line { detail, ..line }
+}
+
 /// O que o `powercfg` responde; `None` se ele não respondeu (sem administrador, por exemplo).
 fn powercfg(question: &str) -> Option<String> {
     use std::os::windows::process::CommandExt;
@@ -119,7 +136,7 @@ pub fn holders() -> Vec<Entry> {
         None => one(UNKNOWN, "o Windows só conta a um administrador"),
         Some(text) => match requests(&text) {
             list if list.is_empty() => one("Nenhum", ""),
-            list => list.into_iter().map(|asker| { let what = REQUESTS.get(asker.block).copied().unwrap_or("Pede algo ao Windows"); shown(asker, what) }).collect(),
+            list => gathered(list).into_iter().map(|(asker, times)| { let what = REQUESTS.get(asker.block).copied().unwrap_or("Pede algo ao Windows"); repeated(shown(asker, what), times) }).collect(),
         },
     };
     let ringing = match powercfg("/waketimers") {
@@ -212,6 +229,14 @@ mod tests {
         let driver = shown(Asker { kind: "DRIVER".into(), who: "Placa de som (HDAUDIO\\FUNC_01)".into(), ..Default::default() }, "x");
         assert_eq!((driver.item.as_str(), driver.file.as_str()), ("Placa de som (HDAUDIO\\FUNC_01)", ""));
         assert!(requests("DISPLAY:\nNone.\n\nSYSTEM:\nNone.\n").is_empty() && requests("").is_empty());
+    }
+
+    #[test]
+    fn pedidos_iguais_numa_linha_so() {
+        let found = gathered(requests("SYSTEM:\n[DRIVER] Legacy Kernel Caller\n[DRIVER] Legacy Kernel Caller\n[DRIVER] Legacy Kernel Caller\n\nEXECUTION:\n[DRIVER] Legacy Kernel Caller\n"));
+        assert_eq!(found.iter().map(|(asker, times)| (asker.block, *times)).collect::<Vec<_>>(), [(0, 3), (1, 1)]);
+        let lines: Vec<String> = found.into_iter().map(|(asker, times)| repeated(shown(asker, "x"), times).detail).collect();
+        assert_eq!(lines, ["driver · 3×", "driver"]);
     }
 
     #[test]

@@ -111,6 +111,11 @@ impl Menu {
         self.append(if checked { 8 } else { 0 }, id, z(&text.replace('&', "&&")));
         self
     }
+    /// Um texto que já vem pronto, apagado se não se pode escolher.
+    pub fn plain(&self, id: usize, text: &str, free: bool) -> &Self {
+        self.append(if free { 0 } else { 1 }, id, z(&text.replace('&', "&&")));
+        self
+    }
     pub fn check(&self, id: usize, text: &str, on: bool) -> &Self {
         self.append(if on { 8 } else { 0 }, id, tz(text));
         self

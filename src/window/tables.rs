@@ -1340,28 +1340,90 @@ pub(super) fn sort_by(column: usize) {
 }
 
 /// Botão direito no cabeçalho: escolher as colunas da seção.
-pub(super) fn on_header_menu(hwnd: HWND, at: POINT) {
+pub(super) fn on_header_menu(hwnd: HWND, at: POINT, clicked: Option<usize>) {
     let Some(Some((page, shown))) = with_app(|app| app.window.as_ref().map(|w| (w.view.page, w.table_cols.clone()))) else { return };
-    unsafe {
-        let Ok(menu) = CreatePopupMenu() else { return };
-        for (column, definition) in SECTIONS[page].columns.iter().enumerate() {
+    let columns = SECTIONS[page].columns;
+    // A primeira coluna leva o ícone e não sai.
+    let clicked = clicked.and_then(|position| shown.get(position)).copied();
+    let chosen = crate::ui::columns_menu(hwnd, at, clicked.map(|column| (columns[column].title, column != 0)), |menu| {
+        for (column, definition) in columns.iter().enumerate() {
             let mut flags = MF_STRING;
             if shown.contains(&column) {
                 flags |= MF_CHECKED;
             }
-            // A primeira coluna leva o ícone e não sai.
             if column == 0 {
                 flags |= MF_GRAYED;
             }
-            let _ = AppendMenuW(menu, flags, CMD_COLUMN + column, PCWSTR(localized(definition.title).as_ptr()));
+            let _ = unsafe { AppendMenuW(menu, flags, CMD_COLUMN + column, PCWSTR(localized(definition.title).as_ptr())) };
         }
-        let _ = SetForegroundWindow(hwnd);
-        let command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, at.x, at.y, None, hwnd, None).0 as usize;
-        let _ = DestroyMenu(menu);
-        if command >= CMD_COLUMN {
-            toggle_column(command - CMD_COLUMN);
+    });
+    match chosen {
+        0 => {}
+        crate::ui::COLUMN_REMOVE => {
+            if let Some(column) = clicked {
+                toggle_column(column);
+            }
         }
+        crate::ui::COLUMN_DEFAULT => default_columns(),
+        command => toggle_column(command - CMD_COLUMN),
     }
+}
+
+/// As colunas da seção atual voltam a ser as de costume, na ordem de costume; as larguras ficam.
+fn default_columns() {
+    capture_table_widths();
+    let changed = with_app(|app| {
+        let page = app.window.as_ref()?.view.page;
+        if !is_table(page) {
+            return None;
+        }
+        restore_columns(&mut app.store, page);
+        app.store.save();
+        Some(())
+    });
+    if changed.flatten().is_some() {
+        relist();
+    }
+}
+
+fn restore_columns(store: &mut crate::settings::Store, page: usize) {
+    let key = |what: &str| format!("table.{page}.{what}");
+    let widths = store.get(&key("widths")).unwrap_or("").to_string();
+    for what in ["widths", "order", "hidden"] {
+        store.remove(&key(what));
+    }
+    if let Some(layout) = sections::LAYOUTS.iter().find(|layout| layout.section == page) {
+        adopt_columns(store, layout);
+    }
+    if !widths.is_empty() {
+        store.set(&key("widths"), widths);
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn colunas_de_volta_ao_padrao() {
+    for page in (0..SECTIONS.len()).filter(|page| is_table(*page)) {
+        let read = |store: &crate::settings::Store, what: &str| store.get(&format!("table.{page}.{what}")).map(str::to_string);
+        // Como fica para quem nunca mexeu em nada.
+        let mut fresh = crate::settings::Store::default();
+        migrate_columns(&mut fresh);
+        let mut store = crate::settings::Store::default();
+        let widths = vec!["7"; SECTIONS[page].columns.len()].join(",");
+        for (what, value) in [("widths", widths.as_str()), ("order", "1,0"), ("hidden", "1")] {
+            store.set(&format!("table.{page}.{what}"), value);
+        }
+        restore_columns(&mut store, page);
+        assert_eq!((read(&store, "order"), read(&store, "hidden")), (read(&fresh, "order"), read(&fresh, "hidden")), "{}", SECTIONS[page].title);
+        assert_eq!(read(&store, "widths"), Some(widths));
+    }
+}
+
+/// Refaz as colunas da lista depois de mudar quais são.
+fn relist() {
+    table_columns();
+    with_app(|app| app.window.as_mut().map(|w| w.table.dirty = true));
+    refresh_now();
 }
 
 /// Mostra ou esconde uma coluna da seção atual, e grava a escolha.
@@ -1378,7 +1440,15 @@ pub(super) fn toggle_column(column: usize) {
             Some(position) => {
                 hidden.remove(position);
             }
-            None => hidden.push(column as i32),
+            None => {
+                hidden.push(column as i32);
+                // Ordenar pelo que não se vê não se entende.
+                let table = &mut app.window.as_mut()?.table;
+                if table.sort().is_some_and(|(sorted, _)| sorted == column) {
+                    table.unsort();
+                    crate::table::save_sort(&mut app.store, page, None);
+                }
+            }
         }
         hidden.sort_unstable();
         let text: Vec<String> = hidden.iter().map(i32::to_string).collect();
@@ -1387,9 +1457,7 @@ pub(super) fn toggle_column(column: usize) {
         Some(())
     });
     if changed.flatten().is_some() {
-        table_columns();
-        with_app(|app| app.window.as_mut().map(|w| w.table.dirty = true));
-        refresh_now();
+        relist();
     }
 }
 

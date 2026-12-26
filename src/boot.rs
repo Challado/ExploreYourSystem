@@ -289,6 +289,7 @@ pub fn sleep() -> Vec<Line> {
     let mut out = Vec::new();
     if let Some(flags) = power::<u32>(16) {
         let (value, detail) = asked(flags);
+        let detail = if detail.is_empty() { "o estado geral do Windows; os pedidos, um a um, estão em \"Quem impede\"".to_string() } else { detail };
         out.push(line("Impede a suspensão agora", value, detail));
     }
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |since| since.as_nanos() as i64 / 100) + 116_444_736_000_000_000;
