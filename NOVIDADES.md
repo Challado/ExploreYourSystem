@@ -32,6 +32,8 @@ O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma v
 **Corrigido**
 - Ícones com números: letras como A, B, K e h saíam em branco
 - A dica dos ícones da bandeja não corta mais a última informação no meio
+- O programa podia fechar sozinho logo ao abrir a janela, mais na versão de 32 bits: o Windows descarregava uma
+  biblioteca dele enquanto ainda se lia o ícone de um arquivo
 - Windows clássicos: ao fechar uma caixa aberta por outra, o teclado volta para onde estava
 
 ## 0.10.0

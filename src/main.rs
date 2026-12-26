@@ -15,6 +15,7 @@ mod boot;
 mod branch;
 mod callstack;
 mod canvas;
+mod com;
 mod compat;
 mod counters;
 mod defaults;
@@ -430,6 +431,8 @@ fn main() -> Result<()> {
             close_old_name();
         }
 
+        // Antes de qualquer ícone, e de qualquer linha de execução que use o COM.
+        com::hold();
         let mut store = Store::load();
         lang::set(store.get(lang::KEY).unwrap_or(""));
         trayicons::migrate(&mut store);

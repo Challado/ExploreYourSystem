@@ -4,6 +4,7 @@
 
 use alloc::string::String;
 use alloc::vec::Vec;
+use core::sync::atomic::{AtomicBool, Ordering};
 
 use crate::text::{from_wide, utf16};
 use crate::win::*;
@@ -25,7 +26,6 @@ impl Drop for Object {
         unsafe { call!(self, 2) };
     }
 }
-
 
 /// Um número de classe ou de interface.
 pub type Id = [u32; 4];
@@ -50,6 +50,15 @@ impl Library {
 impl Drop for Library {
     fn drop(&mut self) {
         unsafe { CoUninitialize() };
+    }
+}
+
+/// Liga o COM na linha de execução da janela, para ficar: quando a última que o usa o encerra, o
+/// Windows descarrega as bibliotecas dele, mesmo com outra ainda dentro delas, à espera de um ícone.
+pub fn hold() {
+    static HELD: AtomicBool = AtomicBool::new(false);
+    if !HELD.swap(true, Ordering::Relaxed) {
+        unsafe { CoInitialize(0) };
     }
 }
 

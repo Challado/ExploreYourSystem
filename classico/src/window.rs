@@ -638,6 +638,7 @@ fn file_icon(path: &str) -> (H, i32) {
     let size = if wide() { 692 } else { 352 };
     // Sem arquivo, vale o ícone de um programa qualquer.
     let flags = 0x4001 | if path.is_empty() { 0x10 } else { 0 };
+    crate::com::hold();
     let list = aw!(SHGetFileInfoA / SHGetFileInfoW(name.ptr(), 0x80, info.as_mut_ptr(), size, flags));
     (list, info[1] as i32)
 }
