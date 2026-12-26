@@ -209,10 +209,15 @@ pub struct State {
     pub memory: Option<u32>,
     pub eco: Option<bool>,
     pub boost: Option<bool>,
+    /// A vez na placa de vídeo: de 0 (ociosa) a 5 (tempo real).
+    pub gpu: Option<u32>,
+    /// O Windows não atende aos pedidos dele de um relógio mais preciso.
+    pub coarse: Option<bool>,
 }
 
 const IO_PRIORITY: u32 = 33; // ProcessIoPriority
 const THROTTLE_SPEED: u32 = 1; // PROCESS_POWER_THROTTLING_EXECUTION_SPEED
+const THROTTLE_TIMER: u32 = 4; // PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION
 
 pub fn state(pid: u32) -> State {
     let mut state = State::default();
@@ -229,12 +234,17 @@ pub fn state(pid: u32) -> State {
         let mut throttle = PROCESS_POWER_THROTTLING_STATE { Version: 1, ..Default::default() };
         if GetProcessInformation(process.0, ProcessPowerThrottling, &mut throttle as *mut _ as *mut c_void, size_of_val(&throttle) as u32).is_ok() {
             state.eco = Some(throttle.StateMask & THROTTLE_SPEED != 0);
+            // Só o Windows 11 tem isso.
+            state.coarse = (crate::compat::build() >= 22_000).then_some(throttle.StateMask & THROTTLE_TIMER != 0);
         }
         let mut disabled = BOOL::default();
         if GetProcessPriorityBoost(process.0, &mut disabled).is_ok() {
             state.boost = Some(!disabled.as_bool());
         }
     }
+    drop(process);
+    // Esta pede um acesso maior, que os processos protegidos não dão.
+    state.gpu = open_same(pid, 0, PROCESS_QUERY_INFORMATION).ok().and_then(|process| crate::compat::gpu_priority(process.0));
     state
 }
 
@@ -249,6 +259,12 @@ pub fn set_memory_priority(pid: u32, create: i64, priority: u32) -> Result<()> {
     let process = open_same(pid, create, PROCESS_SET_INFORMATION)?;
     let info = MEMORY_PRIORITY_INFORMATION { MemoryPriority: MEMORY_PRIORITY(priority) };
     unsafe { SetProcessInformation(process.0, ProcessMemoryPriority, &info as *const _ as *const c_void, size_of_val(&info) as u32) }
+}
+
+/// Prioridade na placa de vídeo: de 0 (ociosa) a 4 (alta).
+pub fn set_gpu_priority(pid: u32, create: i64, priority: u32) -> Result<()> {
+    let process = open_same(pid, create, PROCESS_SET_INFORMATION | PROCESS_QUERY_INFORMATION)?;
+    crate::compat::set_gpu_priority(process.0, priority)
 }
 
 /// Modo de eficiência (EcoQoS): o Windows roda o processo nos núcleos
@@ -659,6 +675,18 @@ pub fn io_text(priority: Option<u32>) -> &'static str {
         Some(2) => "Normal",
         Some(3) => "Alta",
         Some(4) => "Crítica",
+        _ => "",
+    }
+}
+
+pub fn gpu_text(priority: Option<u32>) -> &'static str {
+    match priority {
+        Some(5) => "Tempo real",
+        Some(4) => "Alta",
+        Some(3) => "Acima do normal",
+        Some(2) => "Normal",
+        Some(1) => "Abaixo do normal",
+        Some(0) => "Ocioso",
         _ => "",
     }
 }

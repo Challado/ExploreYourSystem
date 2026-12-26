@@ -824,20 +824,20 @@ pub fn main_window(pid: u32) -> Option<HWND> {
 }
 
 /// Os processos que têm uma janela principal (a mesma regra de
-/// `main_window`), numa varredura só das janelas.
-pub fn with_windows() -> std::collections::HashSet<u32> {
+/// `main_window`) e quantas são, numa varredura só das janelas.
+pub fn with_windows() -> std::collections::HashMap<u32, u32> {
     unsafe extern "system" fn each(hwnd: HWND, lparam: LPARAM) -> BOOL {
         unsafe {
-            let found = &mut *(lparam.0 as *mut std::collections::HashSet<u32>);
+            let found = &mut *(lparam.0 as *mut std::collections::HashMap<u32, u32>);
             if IsWindowVisible(hwnd).as_bool() && GetWindow(hwnd, GW_OWNER).is_err() && GetWindowTextLengthW(hwnd) > 0 {
                 let mut pid = 0u32;
                 GetWindowThreadProcessId(hwnd, Some(&mut pid));
-                found.insert(pid);
+                *found.entry(pid).or_insert(0) += 1;
             }
             BOOL::from(true)
         }
     }
-    let mut found = std::collections::HashSet::new();
+    let mut found = std::collections::HashMap::new();
     unsafe {
         let _ = EnumWindows(Some(each), LPARAM(&mut found as *mut _ as isize));
     }

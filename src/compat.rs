@@ -70,13 +70,23 @@ struct VersionInfo {
     service_pack: [u16; 128],
 }
 
-/// A versão do Windows: 6.1 é o 7, 6.2 o 8, 6.3 o 8.1 e 10.0 o 10 e o 11.
-pub fn version() -> (u32, u32) {
-    static VERSION: OnceLock<(u32, u32)> = OnceLock::new();
+fn version_info() -> (u32, u32, u32) {
+    static VERSION: OnceLock<(u32, u32, u32)> = OnceLock::new();
     *VERSION.get_or_init(|| {
         let mut info = VersionInfo { size: size_of::<VersionInfo>() as u32, major: 0, minor: 0, build: 0, platform: 0, service_pack: [0; 128] };
-        if unsafe { RtlGetVersion(&mut info) } >= 0 { (info.major, info.minor) } else { (10, 0) }
+        if unsafe { RtlGetVersion(&mut info) } >= 0 { (info.major, info.minor, info.build) } else { (10, 0, 0) }
     })
+}
+
+/// A versão do Windows: 6.1 é o 7, 6.2 o 8, 6.3 o 8.1 e 10.0 o 10 e o 11.
+pub fn version() -> (u32, u32) {
+    let (major, minor, _) = version_info();
+    (major, minor)
+}
+
+/// A compilação do Windows: da 22000 em diante é o 11.
+pub fn build() -> u32 {
+    version_info().2
 }
 
 /// O Windows é de 64 bits, seja qual for a versão deste programa.
@@ -490,6 +500,18 @@ pub unsafe fn SetProcessInformation(process: HANDLE, class: PROCESS_INFORMATION_
         None if class == ProcessMemoryPriority => NTSTATUS(unsafe { NtSetInformationProcess(process, PAGE_PRIORITY, value, size) }).ok(),
         None => Err(missing()),
     }
+}
+
+/// A prioridade de um processo na fila da placa de vídeo: de 0 (ociosa) a 5 (tempo real).
+pub fn gpu_priority(process: HANDLE) -> Option<u32> {
+    let ask = optional!("gdi32.dll", c"D3DKMTGetProcessSchedulingPriorityClass", unsafe extern "system" fn(HANDLE, *mut i32) -> i32)?;
+    let mut class = -1i32;
+    (unsafe { ask(process, &mut class) } >= 0).then_some(class).and_then(|class| u32::try_from(class).ok()).filter(|class| *class <= 5)
+}
+
+pub fn set_gpu_priority(process: HANDLE, class: u32) -> Result<()> {
+    let set = optional!("gdi32.dll", c"D3DKMTSetProcessSchedulingPriorityClass", unsafe extern "system" fn(HANDLE, i32) -> i32).ok_or_else(missing)?;
+    NTSTATUS(unsafe { set(process, class as i32) }).ok()
 }
 
 // --- Placas de vídeo ------------------------------------------------------------------------------

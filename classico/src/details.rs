@@ -215,6 +215,9 @@ fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
             if subject == "Arquivo" {
                 file(&mut sheet, &row.path);
                 late(&mut sheet, &row.path);
+                if let Some(p) = sys.process(row.pid).filter(|_| !sys.wanted.contains(&71)) {
+                    sheet.add(tr("Arquivo no disco"), tr(pages::on_disk(p)));
+                }
             }
             if subject == "Segurança" {
                 security(&mut sheet, row.pid);

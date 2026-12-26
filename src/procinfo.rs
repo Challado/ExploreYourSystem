@@ -96,11 +96,33 @@ pub enum Datum {
     GpuEngine,
     Debugged,
     Shortcut,
+    // O que faltava: o que ele é e como está, e o que o arquivo pede ao Windows.
+    Kind,
+    Status,
+    Children,
+    Windows,
+    ModuleCount,
+    ExitCode,
+    Where,
+    OnDisk,
+    Asked,
+    MadeFor,
+    Oldest,
+    LongPaths,
+    Restricted,
+    CpuPeak,
+    Idle,
+    MemoryShare,
+    GpuPriority,
+    Coarse,
+    GpuCommitted,
+    /// Um dos trabalhos de `metrics::GPU_WORK`.
+    GpuWork(u8),
 }
 
 /// As proteções contra ataques que um processo pode ligar para si: a chave, o título, a
 /// política (`PROCESS_MITIGATION_POLICY`) e os bits que dizem que está ligada.
-pub const GUARDS: [(&str, &str, i32, u32); 14] = [
+pub const GUARDS: [(&str, &str, i32, u32); 18] = [
     ("guard_dep", "DEP", 0, 1),
     ("guard_aslr", "ASLR", 1, 0b111),
     ("guard_cfg", "Controle de fluxo (CFG)", 7, 1),
@@ -115,6 +137,11 @@ pub const GUARDS: [(&str, &str, i32, u32); 14] = [
     ("guard_image", "Módulos da rede proibidos", 10, 1),
     ("guard_sehop", "Tratadores de erro conferidos (SEHOP)", 18, 1),
     ("guard_redirection", "Desvios de pasta sem administrador recusados", 16, 1),
+    ("guard_xfg", "Controle de fluxo reforçado (XFG)", 7, 1 << 3),
+    // Só as que barram: os outros bits são das que apenas anotam.
+    ("guard_payload", "Defesas contra código injetado (EAF, IAF, ROP)", 12, 0b0101_0101_0101),
+    ("guard_side_channel", "Defesas contra vazamento entre processos no processador", 14, 0b1_1111),
+    ("guard_filter", "Chamadas ao Windows filtradas", 11, 0b1111),
 ];
 
 /// O que não muda enquanto o processo vive.
@@ -128,6 +155,8 @@ pub struct Traits {
     pub guards: [Option<u32>; GUARDS.len()],
     /// O atalho em que se clicou para abri-lo.
     pub shortcut: String,
+    /// O que o Windows anota dele (`PROCESS_EXTENDED_BASIC_INFORMATION`).
+    pub marks: Option<u32>,
 }
 
 /// Idem, da conta: quem é, em que sessão de logon, o que pode.
@@ -137,6 +166,7 @@ pub struct Account {
     pub logon: String,
     pub ui_access: Option<bool>,
     pub container: String,
+    pub restricted: Option<bool>,
 }
 
 /// O que muda, mas devagar.
@@ -149,6 +179,9 @@ pub struct Pulse {
     pub groups: Vec<u16>,
     pub directory: String,
     pub debugged: Option<bool>,
+    pub marks: Option<u32>,
+    pub gpu_priority: Option<u32>,
+    pub coarse: Option<bool>,
 }
 
 struct Known {
@@ -157,6 +190,8 @@ struct Known {
     traits: Option<Traits>,
     account: Option<Account>,
     pulse: Option<(u64, Pulse)>,
+    manifest: Option<Option<crate::pe::Manifest>>,
+    on_disk: Option<(u64, &'static str)>,
 }
 
 /// De quanto em quanto tempo (ms) o que muda é relido.
@@ -168,7 +203,7 @@ thread_local! {
 
 fn with<T>(p: &Proc, f: impl FnOnce(&mut Known) -> T) -> T {
     KNOWN.with_borrow_mut(|known| {
-        let empty = || Known { create: p.create, file: None, traits: None, account: None, pulse: None };
+        let empty = || Known { create: p.create, file: None, traits: None, account: None, pulse: None, manifest: None, on_disk: None };
         let entry = known.entry(p.pid).or_insert_with(empty);
         if entry.create != p.create {
             *entry = empty();
@@ -211,6 +246,128 @@ fn pulse(p: &Proc, tick: u64) -> Pulse {
             pulse
         }
     })
+}
+
+/// O arquivo de que o processo foi aberto ainda é o que está lá? Uma atualização o troca, e o
+/// programa continua sendo o antigo até abrir de novo.
+fn on_disk(p: &Proc, path: &str, tick: u64) -> &'static str {
+    // A pasta pode ser da rede: de tempos em tempos basta.
+    const AGAIN_MS: u64 = 30_000;
+    with(p, |known| match known.on_disk {
+        Some((at, text)) if p.ended.is_some() || tick.saturating_sub(at) < AGAIN_MS => text,
+        _ => {
+            let text = if path.is_empty() || p.create <= 0 { "" } else { compared(std::fs::metadata(&*crate::compat::native(path)), p.create) };
+            known.on_disk = Some((tick, text));
+            text
+        }
+    })
+}
+
+fn compared(found: std::io::Result<std::fs::Metadata>, opened: i64) -> &'static str {
+    use std::os::windows::fs::MetadataExt;
+    match found {
+        Ok(meta) => state_on_disk(meta.creation_time() as i64, meta.last_write_time() as i64, opened),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => "Apagado depois de aberto",
+        Err(_) => "",
+    }
+}
+
+fn state_on_disk(created: i64, modified: i64, opened: i64) -> &'static str {
+    // Quem é gravado e aberto em seguida (um instalador) fica com as horas coladas; o FAT as arredonda.
+    const SLACK: i64 = 3 * 10_000_000;
+    if created.max(modified) > opened + SLACK { "Trocado depois de aberto" } else { "O mesmo" }
+}
+
+fn manifest(p: &Proc, path: &str) -> Option<crate::pe::Manifest> {
+    with(p, |known| known.manifest.get_or_insert_with(|| crate::pe::manifest(path)).clone())
+}
+
+/// O que o processo é para o Windows (`PROCESS_EXTENDED_BASIC_INFORMATION`): `None` se ele não diz.
+fn marks(process: HANDLE) -> Option<u32> {
+    // O tamanho, a informação básica (seis campos do tamanho de um ponteiro) e as marcas.
+    let mut found = [0usize; 8];
+    found[0] = size_of_val(&found);
+    let status = unsafe { NtQueryInformationProcess(process, 0, found.as_mut_ptr().cast(), size_of_val(&found) as u32, std::ptr::null_mut()) };
+    (status >= 0 && crate::compat::real_windows()).then_some(found[7] as u32)
+}
+
+const DELETING: u32 = 1 << 2;
+const FROZEN: u32 = 1 << 4;
+const SECURE: u32 = 1 << 7;
+const SUBSYSTEM: u32 = 1 << 8;
+
+fn status(p: &Proc, marks: u32) -> &'static str {
+    match () {
+        () if p.ended.is_some() => "Encerrado",
+        () if marks & DELETING != 0 => "Terminando",
+        () if marks & FROZEN != 0 => "Congelado pelo Windows",
+        () if p.suspended => "Suspenso",
+        () => "Executando",
+    }
+}
+
+fn place(marks: Option<u32>) -> &'static str {
+    match marks {
+        None => "",
+        Some(marks) if marks & SECURE != 0 => "Isolado pela virtualização (VBS)",
+        Some(marks) if marks & SUBSYSTEM != 0 => "Linux (WSL 1)",
+        Some(_) => "Windows",
+    }
+}
+
+fn level_text(level: &str) -> &'static str {
+    match level {
+        "asinvoker" => "A de quem abre",
+        "highestavailable" => "A maior que a pessoa tiver",
+        "requireadministrator" => "Administrador",
+        _ => "Não diz",
+    }
+}
+
+/// O caminho está dentro da pasta do Windows (`folder`, com a barra do fim)?
+pub fn inside(path: &str, folder: &str) -> bool {
+    path.get(..folder.len()).is_some_and(|start| start.eq_ignore_ascii_case(folder))
+}
+
+/// Serviço, parte do Windows ou programa: o mesmo dos filtros rápidos.
+fn kind(p: &Proc, path: &str, company: &str) -> &'static str {
+    static WINDOWS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    let folder = WINDOWS.get_or_init(|| std::env::var("SystemRoot").unwrap_or_else(|_| "C:\\Windows".to_string()) + "\\");
+    let system = if path.is_empty() { p.session == 0 } else { inside(path, folder) && company.starts_with("Microsoft") };
+    if p.service { "Serviço" } else if system { "Sistema" } else { "Programa" }
+}
+
+/// Quantas janelas cada processo tem abertas, contadas de tempos em tempos.
+fn windows_of(pid: u32, tick: u64) -> u32 {
+    thread_local! {
+        static COUNTED: RefCell<(u64, HashMap<u32, u32>)> = RefCell::new((0, HashMap::new()));
+    }
+    COUNTED.with_borrow_mut(|(at, counts)| {
+        if *at == 0 || tick.saturating_sub(*at) >= PULSE_MS {
+            (*at, *counts) = (tick.max(1), process::with_windows());
+        }
+        counts.get(&pid).copied().unwrap_or(0)
+    })
+}
+
+/// A memória RAM do computador, em bytes.
+fn installed() -> u64 {
+    static TOTAL: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+    *TOTAL.get_or_init(|| {
+        use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+        let mut memory = MEMORYSTATUSEX { dwLength: size_of::<MEMORYSTATUSEX>() as u32, ..Default::default() };
+        let _ = unsafe { GlobalMemoryStatusEx(&mut memory) };
+        memory.ullTotalPhys
+    })
+}
+
+fn memory_share(p: &Proc) -> f64 {
+    p.working_set as f64 / installed().max(1) as f64 * 100.0
+}
+
+/// Há quanto tempo (ms) o processo não usa o processador.
+fn idle(p: &Proc, tick: u64) -> u64 {
+    if p.ended.is_some() { 0 } else { tick.saturating_sub(p.active) }
 }
 
 /// A arquitetura, dizendo também quando o Windows a emula.
@@ -257,6 +414,7 @@ fn read_traits(pid: u32) -> Traits {
         dpi: crate::compat::dpi_awareness(handle.0),
         guards,
         shortcut: process::Parameters::of(pid).and_then(|parameters| parameters.shortcut()).unwrap_or_default(),
+        marks: marks(handle.0),
     }
 }
 
@@ -323,18 +481,22 @@ fn read_account(pid: u32) -> Account {
             logon: ask(TokenStatistics).map_or(String::new(), |b| logon_text((*(b.as_ptr() as *const TOKEN_STATISTICS)).AuthenticationId)),
             ui_access: ask(TokenUIAccess).map(|b| b[0] as u32 != 0),
             container: ask(TokenAppContainerSid).map_or(String::new(), |b| sid_text((*(b.as_ptr() as *const TOKEN_APPCONTAINER_INFORMATION)).TokenAppContainer)),
+            // TokenHasRestrictions: a conta perdeu grupos ou privilégios ao abrir o processo.
+            restricted: ask(windows::Win32::Security::TokenHasRestrictions).map(|b| b[0] as u32 != 0),
         }
     }
 }
 
 fn read_pulse(pid: u32) -> Pulse {
-    let mut out = Pulse { directory: directory(pid).unwrap_or_default(), ..Default::default() };
+    let state = crate::actions::state(pid);
+    let mut out = Pulse { directory: directory(pid).unwrap_or_default(), gpu_priority: state.gpu, coarse: state.coarse, ..Default::default() };
     if let Ok(handle) = process::open(pid, PROCESS_QUERY_LIMITED_INFORMATION) {
         // ProcessHandleCount com oito bytes: os abertos agora e o maior número que já houve.
         let mut count = [0u32; 2];
         let status = unsafe { NtQueryInformationProcess(handle.0, 20, count.as_mut_ptr() as *mut c_void, 8, std::ptr::null_mut()) };
         out.handles = (status >= 0 && count[1] >= count[0]).then_some(count[1]);
         out.cpu_sets = crate::compat::default_cpu_sets(handle.0);
+        out.marks = marks(handle.0);
         let mut groups = [0u16; 64];
         let mut length = groups.len() as u16;
         if unsafe { GetProcessGroupAffinity(handle.0, &mut length, groups.as_mut_ptr()) }.as_bool() {
@@ -384,6 +546,8 @@ pub fn quotas() -> (u32, u32) {
 struct Libraries {
     runtime: String,
     upscalers: String,
+    /// Quantos módulos são. `None` se o processo não deixou ver.
+    count: Option<usize>,
 }
 
 #[derive(Default)]
@@ -431,7 +595,7 @@ fn look_at_modules() {
         };
         let found = process::modules(key.0).map_or(Libraries::default(), |modules| {
             let paths: Vec<&str> = modules.iter().map(|module| module.path.as_str()).collect();
-            sort_out(&paths, |path| process::file_info(path).version)
+            Libraries { count: Some(paths.len()), ..sort_out(&paths, |path| process::file_info(path).version) }
         });
         if let Ok(mut guard) = SEARCH.lock()
             && let Some(search) = guard.as_mut()
@@ -618,6 +782,36 @@ pub fn text(datum: Datum, p: &Proc, path: &str, tick: u64) -> String {
         Datum::GpuEngine => p.gpu_engine.clone(),
         Datum::Debugged => yes(pulse(p, tick).debugged),
         Datum::Shortcut => traits(p).shortcut,
+        Datum::Kind => kind(p, path, &file().company).to_string(),
+        Datum::Status => status(p, pulse(p, tick).marks.unwrap_or(0)).to_string(),
+        Datum::Children => some(p.children),
+        Datum::Windows => some(windows_of(p.pid, tick)),
+        Datum::ModuleCount => libraries(p).map_or(WAITING.to_string(), |found| found.count.map_or(String::new(), |n| thousands(n as u64))),
+        Datum::ExitCode => {
+            crate::metrics::want_exits();
+            p.exit_code.map_or(String::new(), process::exit_text)
+        }
+        Datum::Where => place(traits(p).marks).to_string(),
+        Datum::OnDisk => on_disk(p, path, tick).to_string(),
+        Datum::Asked => manifest(p, path).map_or("", |found| level_text(&found.level)).to_string(),
+        Datum::MadeFor => manifest(p, path).map_or(String::new(), |found| found.windows.join(", ")),
+        Datum::Oldest => header(&|h| h.oldest_text()),
+        Datum::LongPaths => yes(manifest(p, path).map(|found| found.long_paths)),
+        Datum::Restricted => yes(account(p).restricted),
+        Datum::CpuPeak if p.cpu_peak < 0.005 => String::new(),
+        Datum::CpuPeak => format!("{:.2}", p.cpu_peak).replace('.', ","),
+        // Menos que isto é o intervalo entre duas leituras.
+        Datum::Idle if idle(p, tick) < 5000 => String::new(),
+        Datum::Idle => match idle(p, tick) / 1000 {
+            seconds @ ..60 => format!("{seconds} s"),
+            seconds => crate::facts::lasted(seconds * 1000),
+        },
+        Datum::MemoryShare => format!("{:.2}", memory_share(p)).replace('.', ","),
+        Datum::GpuPriority => crate::actions::gpu_text(pulse(p, tick).gpu_priority).to_string(),
+        Datum::Coarse => yes(pulse(p, tick).coarse),
+        Datum::GpuCommitted if p.gpu_committed == 0 => String::new(),
+        Datum::GpuCommitted => kilobytes(p.gpu_committed),
+        Datum::GpuWork(work) => crate::gpu::usage_text(p.gpu_work[work as usize]).unwrap_or_default(),
         Datum::GdiShare => gui(0).map_or(String::new(), |now| percent(share(now, quotas().0))),
         Datum::UserShare => gui(1).map_or(String::new(), |now| percent(share(now, quotas().1))),
     }
@@ -635,6 +829,10 @@ fn rate(bytes: Option<f32>) -> String {
 
 fn percent(value: f64) -> String {
     format!("{value:.1} %").replace('.', ",")
+}
+
+fn header_of(path: &str) -> Option<crate::pe::Header> {
+    crate::pe::known(path).header
 }
 
 /// O número pelo qual um dado se ordena, quando ele é um número ou uma data.
@@ -661,6 +859,17 @@ pub fn number(datum: Datum, p: &Proc, path: &str, tick: u64) -> Option<f64> {
         Datum::Connections => crate::connections::counts(p.pid).map_or(-1.0, |(open, _)| open as f64),
         Datum::Listening => crate::connections::counts(p.pid).map_or(-1.0, |(_, ports)| ports as f64),
         Datum::UserShare => gui(1),
+        Datum::Children => p.children as f64,
+        Datum::Windows => windows_of(p.pid, tick) as f64,
+        Datum::ModuleCount => libraries(p).and_then(|found| found.count).map_or(-1.0, |n| n as f64),
+        Datum::ExitCode => p.exit_code.map_or(-1.0, |code| code as f64),
+        Datum::Oldest => header_of(path).map_or(-1.0, |h| h.oldest.0 as f64 * 100.0 + h.oldest.1 as f64),
+        Datum::CpuPeak => (p.cpu_peak * 100.0).round() as f64,
+        Datum::Idle => idle(p, tick) as f64,
+        Datum::MemoryShare => (memory_share(p) * 100.0).round(),
+        Datum::GpuPriority => pulse(p, tick).gpu_priority.map_or(-1.0, |class| class as f64),
+        Datum::GpuCommitted => p.gpu_committed as f64,
+        Datum::GpuWork(work) => (p.gpu_work[work as usize] * 100.0).round() as f64,
         _ => return None,
     })
 }
@@ -668,7 +877,12 @@ pub fn number(datum: Datum, p: &Proc, path: &str, tick: u64) -> Option<f64> {
 impl Datum {
     /// O texto veio do Windows ou de um programa: não se traduz.
     pub fn raw(self) -> bool {
-        matches!(self, Self::Version | Self::Product | Self::Package | Self::AppId | Self::Directory | Self::Sid | Self::Logon | Self::Container | Self::CpuSets | Self::CpuGroups | Self::Original | Self::Copyright | Self::GpuCard | Self::Shortcut)
+        matches!(self, Self::Version | Self::Product | Self::Package | Self::AppId | Self::Directory | Self::Sid | Self::Logon | Self::Container | Self::CpuSets | Self::CpuGroups | Self::Original | Self::Copyright | Self::GpuCard | Self::Shortcut | Self::MadeFor | Self::Oldest)
+    }
+
+    /// Muda a cada leitura.
+    pub fn quick(self) -> bool {
+        self.disk() || matches!(self, Self::CpuPeak | Self::Idle | Self::MemoryShare | Self::GpuCommitted | Self::GpuWork(_) | Self::ExitCode | Self::Status)
     }
 
     /// Precisa da contagem do que chegou aos discos (`Metrics::want_disk`).
@@ -705,7 +919,7 @@ mod tests {
             "C:\\jogo\\libxess.dll",
         ];
         let found = sort_out(&paths, |path| if path.contains("dlss") { "3,7,10,0".into() } else { String::new() });
-        assert_eq!(found, Libraries { runtime: ".NET 8.0.10".into(), upscalers: "DLSS 3.7.10.0, XeSS".into() });
+        assert_eq!(found, Libraries { runtime: ".NET 8.0.10".into(), upscalers: "DLSS 3.7.10.0, XeSS".into(), count: None });
         let framework = sort_out(&["C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll"], |_| "4.8.9261.0 built by: NET481".into());
         assert_eq!(framework.runtime, ".NET Framework 4.8.9261.0");
         assert_eq!(sort_out(&["C:\\solto\\coreclr.dll"], |_| "9.0.1".into()).runtime, ".NET 9.0.1");
@@ -728,6 +942,18 @@ mod tests {
     }
 
     #[test]
+    fn como_o_processo_esta() {
+        assert_eq!([state_on_disk(5, 9, 10), state_on_disk(50_000_000, 9, 10), state_on_disk(5, 50_000_000, 10)], ["O mesmo", "Trocado depois de aberto", "Trocado depois de aberto"]);
+        assert_eq!(compared(std::fs::metadata("C:\\nao\\existe.exe").map_err(|_| std::io::ErrorKind::NotFound.into()), 10), "Apagado depois de aberto");
+        assert_eq!([place(Some(SECURE)), place(Some(SUBSYSTEM)), place(Some(1)), place(None)], ["Isolado pela virtualização (VBS)", "Linux (WSL 1)", "Windows", ""]);
+        assert_eq!([level_text("asinvoker"), level_text("requireadministrator"), level_text("")], ["A de quem abre", "Administrador", "Não diz"]);
+        assert!(inside("c:\\WINDOWS\\system32\\a.exe", "C:\\Windows\\") && !inside("C:\\Windows.old\\a.exe", "C:\\Windows\\"));
+        assert_eq!(guard_text(14, Some(1)), "Não");
+        assert_eq!(guard_text(14, Some(0b1001)), "Sim");
+        assert!(installed() > 0);
+    }
+
+    #[test]
     fn este_processo() {
         let me = std::process::id();
         let (traits, account, pulse) = (read_traits(me), read_account(me), read_pulse(me));
@@ -736,6 +962,7 @@ mod tests {
         println!("{:?} {:?} {:?} {:?} {:?} {}", pulse.handles, pulse.gui, pulse.limits, pulse.cpu_sets, pulse.groups, pulse.directory);
         assert!(!pulse.directory.is_empty() && account.sid.starts_with("S-1-"));
         assert_ne!(traits.critical, Some(true));
+        println!("marcas {:?} {:?}, restrita {:?}, placa de vídeo {:?}, relógio {:?}", traits.marks, pulse.marks, account.restricted, pulse.gpu_priority, pulse.coarse);
         assert!(quotas().0 > 0);
     }
 }

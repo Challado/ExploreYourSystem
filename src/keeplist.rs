@@ -429,7 +429,7 @@ mod tests {
     #[test]
     fn colunas_e_ajustes_tem_traducao() {
         let catalog = include_str!("../idiomas/en.po");
-        let settings = [keep::Setting::Priority, keep::Setting::Affinity].into_iter().chain([keep::Mode::Io, keep::Mode::Memory, keep::Mode::Eco, keep::Mode::Boost].into_iter().chain(keep::ALERTS).map(keep::Setting::Mode));
+        let settings = [keep::Setting::Priority, keep::Setting::Affinity].into_iter().chain([keep::Mode::Io, keep::Mode::Memory, keep::Mode::Gpu, keep::Mode::Eco, keep::Mode::Boost].into_iter().chain(keep::ALERTS).map(keep::Setting::Mode));
         let levels = keep::IO_LEVELS.iter().chain(&keep::MEMORY_LEVELS).chain(&keep::BUSY_LEVELS).chain(&keep::HEAVY_LEVELS).map(|(name, _)| *name);
         for text in COLUMNS.iter().map(|column| column.0).chain(settings.map(keep::Setting::title)).chain(levels) {
             assert!(catalog.lines().any(|line| line == format!("msgid \"{text}\"")), "{text}");

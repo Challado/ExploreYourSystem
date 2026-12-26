@@ -73,11 +73,11 @@ pub const BRANCHES: [&str; 3] = ["Programas", "Monitoramento", "Sistema"];
 
 /// Os assuntos das colunas de Processos, no menu delas: o nome e as posições.
 pub const SUBJECTS: [(&str, &[usize]); 6] = [
-    ("Processo", &[0, 1, 8, 42, 16, 41, 20, 38, 11, 39, 40, 45, 61, 56, 57]),
-    ("Arquivo", &[6, 7, 14, 19, 15, 43, 44, 58, 59, 55]),
-    ("Segurança", &[5, 12, 47, 48, 54, 53, 60, 62]),
-    ("Processador", &[2, 63, 9, 30, 29, 13, 35, 46, 4, 37, 36, 52]),
-    ("Memória", &[3, 64, 21, 10, 22, 28, 23, 24, 25, 50, 26, 51, 27, 49]),
+    ("Processo", &[0, 1, 8, 42, 16, 41, 20, 38, 11, 39, 40, 45, 61, 56, 57, 68, 69, 70]),
+    ("Arquivo", &[6, 7, 14, 19, 15, 43, 44, 58, 59, 55, 71, 72]),
+    ("Segurança", &[5, 12, 47, 48, 54, 53, 60, 62, 73]),
+    ("Processador", &[2, 63, 9, 30, 29, 13, 35, 46, 4, 37, 36, 52, 66, 67]),
+    ("Memória", &[3, 64, 21, 10, 22, 28, 23, 24, 25, 50, 26, 51, 27, 49, 65]),
     ("E/S", &[17, 18, 34, 31, 32, 33]),
 ];
 
@@ -155,6 +155,15 @@ pub static PAGES: [Page; 20] = [
             more(col("Em objeto de trabalho", 90)),
             more(num("CPU com os filhos", 120)),
             more(num("Mem usada com os filhos (K)", 170)),
+            more(num("Mem usada (% da RAM)", 130)),
+            more(num("Pico de uso de CPU", 120)),
+            more(num("Sem usar a CPU há", 120)),
+            more(num("Processos filhos", 110)),
+            more(num("Janelas abertas", 110)),
+            more(num("Módulos carregados", 130)),
+            more(col("Arquivo no disco", 180)),
+            more(col("Versão mínima do Windows", 160)),
+            more(col("Conta com restrições", 130)),
         ],
     },
     Page {
@@ -821,6 +830,35 @@ fn families(list: &[sys::Process]) -> Vec<(u32, (u64, u64))> {
     sums
 }
 
+/// Uma contagem em que zero não se escreve.
+fn few(count: usize) -> Cell {
+    if count == 0 { valued(String::new(), 0) } else { n(count) }
+}
+
+/// De quem são as janelas da barra de tarefas, uma vez por janela.
+fn task_owners() -> Vec<u32> {
+    let shown = |&window: &H| unsafe { IsWindowVisible(window) != 0 && GetWindow(window, 4) == 0 } && !title(window).is_empty();
+    windows_open().into_iter().filter(shown).map(pid_of).collect()
+}
+
+/// O arquivo de que o processo foi aberto ainda é o que está lá?
+pub fn on_disk(p: &sys::Process) -> &'static str {
+    // Sem a hora em que ele abriu (o 95 e o 98) não há com o que comparar.
+    if p.started == 0 || !sys::at_hand(&p.info.path) {
+        return "";
+    }
+    disk_state(sys::stamp_of(&p.info.path).map(|(modified, _)| modified), p.started)
+}
+
+fn disk_state(modified: Option<u64>, opened: u64) -> &'static str {
+    match modified {
+        None => "Apagado depois de aberto",
+        // Quem é gravado e aberto em seguida fica com as horas coladas; o FAT as arredonda.
+        Some(at) if at > opened + 30_000_000 => "Trocado depois de aberto",
+        Some(_) => "O mesmo",
+    }
+}
+
 fn processes(sys: &mut Sys) -> Vec<Row> {
     let nt = windows().nt;
     let tick = unsafe { GetTickCount() }.max(1);
@@ -832,6 +870,7 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
     let wants = |column: usize| sys.wanted.contains(&column);
     let sockets = if wants(56) || wants(57) { crate::connections::counts() } else { None };
     let families = families(&sys.processes);
+    let owners = if wants(69) { task_owners() } else { Vec::new() };
     let old: Vec<Row> = sys.processes.iter().filter(|p| nt && p.name.eq_ignore_ascii_case("ntvdm.exe")).flat_map(old_programs).collect();
     let mut rows: Vec<Row> = sys.processes
         .iter()
@@ -921,6 +960,21 @@ fn processes(sys: &mut Sys) -> Vec<Row> {
                     yes_no(live.in_job),
                     maybe(p.cpu.and(whole), |(cpu, _)| Cell { text: if cpu == 0 { String::new() } else { tenths(cpu) }, number: Some(cpu as i64) }),
                     maybe(whole, |(_, memory_k)| n(memory_k)),
+                    maybe(Some(sys.ram_total_k).filter(|total| *total > 0), |total| {
+                        let share = p.memory_k as u64 * 1000 / total as u64;
+                        valued(tenths(share), share)
+                    }),
+                    maybe(p.cpu, |_| valued(if p.cpu_peak == 0 { String::new() } else { tenths(p.cpu_peak as u64) }, p.cpu_peak)),
+                    maybe(p.time, |_| {
+                        let idle = tick.wrapping_sub(p.active) / 1000;
+                        valued(if idle < 5 { String::new() } else { duration(idle as u64) }, idle)
+                    }),
+                    few(sys.processes.iter().filter(|child| child.parent == p.pid && child.pid != p.pid && child.started >= p.started).count()),
+                    few(owners.iter().filter(|owner| **owner == p.pid).count()),
+                    if wants(70) { few(modules_of(p.pid).len()) } else { t("") },
+                    t(if wants(71) { tr(on_disk(p)) } else { String::new() }),
+                    Cell { number: Some(info.oldest.0 as i64 * 100 + info.oldest.1 as i64), ..t(crate::image::oldest_text(info.oldest)) },
+                    yes_no(info.restricted),
                 ],
                 path: info.path.clone(),
                 pid: p.pid,
@@ -1281,6 +1335,12 @@ pub fn swapped(data: &[u8], words: core::ops::Range<usize>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn o_arquivo_ainda_e_o_mesmo() {
+        assert_eq!([disk_state(None, 9), disk_state(Some(5), 9), disk_state(Some(40_000_000), 9)], ["Apagado depois de aberto", "O mesmo", "Trocado depois de aberto"]);
+        assert!(few(0).text.is_empty() && few(3).text == "3");
+    }
 
     #[test]
     fn cada_um_com_os_filhos() {

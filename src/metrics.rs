@@ -451,6 +451,9 @@ pub struct Proc {
     /// A placa que mais trabalha para ele e os motores dela que usa, do mais ocupado ao menos.
     pub gpu_card: String,
     pub gpu_engine: String,
+    /// O uso da placa por tipo de trabalho, na ordem de `GPU_WORK`, e a memória que ela prometeu.
+    pub gpu_work: [f32; GPU_WORK.len()],
+    pub gpu_committed: u64,
     /// O mesmo para a NPU: uso e memória (a dela e a do sistema, somadas).
     pub npu: f32,
     pub npu_memory: u64,
@@ -462,6 +465,14 @@ pub struct Proc {
     pub switches_rate: f32,
     /// O processador e a memória dele somados aos de todos os processos que ele abriu.
     pub family: (f32, u64),
+    /// Quantos processos abertos por ele ainda existem.
+    pub children: u32,
+    /// O maior uso do processador já visto, e quando ele o usou pela última vez (ms desde a
+    /// partida do sistema; antes de o vermos usar, quando começamos a olhar).
+    pub cpu_peak: f32,
+    pub active: u64,
+    /// Só com `want_exits`, e só depois que ele termina.
+    pub exit_code: Option<u32>,
     /// Threads rodando num processador no instante da leitura.
     pub running: u32,
     /// Todas as threads suspensas (processo pausado ou app congelado).
@@ -484,6 +495,21 @@ pub struct Proc {
     pub disk: Option<([f32; 2], [u64; 2])>,
     pub growth: Growth,
     generation: u32,
+}
+
+/// Os trabalhos da placa de vídeo que têm coluna própria, pelos nomes dos contadores do Windows.
+pub const GPU_WORK: [&[&str]; 5] = [&["3D"], &["VideoDecode", "VideoCodec"], &["VideoEncode"], &["Compute"], &["Copy"]];
+
+/// Alguém quer saber com que código cada processo termina. Não volta atrás: quem já está sendo
+/// acompanhado não se acha de novo.
+static WANT_EXITS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn want_exits() {
+    WANT_EXITS.store(true, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn exits_wanted() -> bool {
+    WANT_EXITS.load(std::sync::atomic::Ordering::Relaxed)
 }
 
 /// Pelo que se escolhem os processos que mais consomem, na lista do popup.
@@ -1159,6 +1185,8 @@ impl Metrics {
                         proc.gpu_shared = shared;
                         proc.gpu_card.clear();
                         proc.gpu_engine.clear();
+                        proc.gpu_work = Default::default();
+                        proc.gpu_committed = counter.committed.get(&proc.pid).copied().unwrap_or(0);
                         (proc.npu, proc.npu_memory) = (0.0, 0);
                     }
                     for load in counter.processes.iter().filter(|load| npus.contains(&load.luid)) {
@@ -1194,6 +1222,15 @@ impl Metrics {
             let Some(proc) = self.procs.get_mut(&pid).filter(|_| load.percent > 0.0 || load.dedicated + load.shared > 0) else { continue };
             proc.gpu_card = self.gpus.adapters.iter().find(|card| card.luid == load.luid).map_or(String::new(), |card| card.name.clone());
             proc.gpu_engine = load.engines.iter().map(|(kind, _)| crate::gpu::counter_engine_type(kind)).collect::<Vec<_>>().join(", ");
+        }
+        // Aqui valem todas as placas; a NPU não é uma delas.
+        for load in self.gpu_processes.iter().filter(|load| !self.gpus.npus.iter().any(|npu| npu.luid == load.luid)) {
+            let Some(proc) = self.procs.get_mut(&load.pid) else { continue };
+            for (kind, percent) in &load.engines {
+                if let Some(work) = GPU_WORK.iter().position(|names| names.contains(&kind.as_str())) {
+                    proc.gpu_work[work] = proc.gpu_work[work].max(*percent);
+                }
+            }
         }
     }
 
@@ -1271,6 +1308,8 @@ impl Metrics {
                     gpu_shared: 0,
                     gpu_card: String::new(),
                     gpu_engine: String::new(),
+                    gpu_work: Default::default(),
+                    gpu_committed: 0,
                     npu: 0.0,
                     npu_memory: 0,
                     kernel_time: 0,
@@ -1278,6 +1317,10 @@ impl Metrics {
                     switches: u64::MAX, // primeira vez: delta zero
                     switches_rate: 0.0,
                     family: (0.0, 0),
+                    children: 0,
+                    cpu_peak: 0.0,
+                    active: tick,
+                    exit_code: None,
                     running: 0,
                     suspended: false,
                     peak_virtual: 0,
@@ -1295,6 +1338,11 @@ impl Metrics {
                 let delta = cpu_time.saturating_sub(proc.cpu_time);
                 proc.cpu = if sys_delta > 0 { (delta as f32 / sys_delta as f32 * 100.0).clamp(0.0, 100.0) } else { 0.0 };
                 proc.cpu_time = cpu_time;
+                proc.cpu_peak = proc.cpu_peak.max(proc.cpu);
+                // Os ciclos contam até o que é curto demais para o relógio do Windows.
+                if delta > 0 || (proc.cycles != 0 && entry.cycle_time != proc.cycles) {
+                    proc.active = tick;
+                }
                 for i in 0..3 {
                     proc.io[i] = io_total[i].saturating_sub(proc.io_total[i]) as f32 / dt;
                 }
@@ -1384,6 +1432,12 @@ impl Metrics {
         });
         self.live = self.procs.values().filter(|p| p.ended.is_none()).count();
 
+        if exits_wanted() {
+            for p in self.procs.values_mut().filter(|p| p.ended == Some(tick)) {
+                p.exit_code = self.exits.get(&p.pid).filter(|(create, _)| *create == p.create).and_then(|(_, handle)| crate::process::exit(handle)).map(|(code, _)| code);
+            }
+        }
+
         // Histórico: quem nasceu e quem terminou nesta leitura.
         if watching && history_kinds().0 {
             let mut events: Vec<(&'static str, String, String, u32, bool)> = Vec::new();
@@ -1427,7 +1481,13 @@ impl Metrics {
         }
 
         // Cada um soma nos seus ascendentes. Os pais já foram conferidos: não há volta.
-        self.procs.values_mut().for_each(|p| p.family = (0.0, 0));
+        self.procs.values_mut().for_each(|p| (p.family, p.children) = ((0.0, 0), 0));
+        let parents: Vec<u32> = self.procs.values().filter(|p| p.ended.is_none() && p.parent != 0).map(|p| p.parent).collect();
+        for parent in parents {
+            if let Some(p) = self.procs.get_mut(&parent) {
+                p.children += 1;
+            }
+        }
         let own: Vec<(u32, f32, u64)> = self.procs.values().filter(|p| p.ended.is_none() && p.pid != 0).map(|p| (p.pid, p.cpu, p.working_set)).collect();
         for (pid, cpu, memory) in own {
             let mut at = pid;
@@ -1495,11 +1555,11 @@ impl Metrics {
     /// Segura um identificador de cada processo: depois que ele termina é a única
     /// maneira de saber o código de saída, que o histórico anota.
     fn watch_exits(&mut self, watching: bool) {
-        if !history_kinds().0 {
+        if !history_kinds().0 && !exits_wanted() {
             self.exits.clear();
             return;
         }
-        for p in self.procs.values().filter(|p| p.ended.is_none() && (p.born.is_some() || !watching)) {
+        for p in self.procs.values().filter(|p| p.ended.is_none() && (p.born.is_some() || !watching || exits_wanted())) {
             if self.exits.get(&p.pid).is_none_or(|(create, _)| *create != p.create)
                 && let Some(handle) = crate::process::hold(p.pid, p.create)
             {
@@ -2157,6 +2217,9 @@ struct GpuCounter {
     /// Utilização por motor, memória dedicada e compartilhada por processo,
     /// memória dedicada e compartilhada por placa.
     counters: [PDH_HCOUNTER; 5],
+    /// A memória prometida a cada processo: nem todo Windows a conta.
+    promised: Option<PDH_HCOUNTER>,
+    committed: HashMap<u32, u64>,
     buf: Vec<u64>,
     /// Por PID: (uso do motor mais ocupado, memória dedicada, compartilhada).
     usage: HashMap<u32, (f32, u64, u64)>,
@@ -2186,11 +2249,15 @@ impl GpuCounter {
                     return None;
                 }
             }
+            let mut promised = PDH_HCOUNTER::default();
+            let promised = (PdhAddEnglishCounterW(query, w!("\\GPU Process Memory(*)\\Total Committed"), 0, &mut promised) == 0).then_some(promised);
             // A utilização é uma taxa: a primeira coleta só marca o ponto de partida.
             PdhCollectQueryData(query);
             Some(Self {
                 query,
                 counters,
+                promised,
+                committed: HashMap::new(),
                 buf: Vec::new(),
                 usage: HashMap::new(),
                 engines: Vec::new(),
@@ -2209,12 +2276,14 @@ impl GpuCounter {
             }
             self.usage.clear();
             self.adapters.clear();
+            self.committed.clear();
             // Motor (placa, física, número) → (tipo, soma dos processos).
             let mut engines: HashMap<(u64, u32, u32), (String, f32)> = HashMap::new();
             // (PID, placa) → (motor mais ocupado, dedicada, compartilhada).
             let mut processes: HashMap<(u32, u64), (f32, u64, u64)> = HashMap::new();
             let mut kinds: HashMap<(u32, u64), Vec<(String, f32)>> = HashMap::new();
-            for (which, counter) in self.counters.into_iter().enumerate() {
+            const PROMISED: usize = 5;
+            for (which, counter) in self.counters.into_iter().chain(self.promised).enumerate() {
                 let (mut bytes, mut count) = (0u32, 0u32);
                 if PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &mut bytes, &mut count, None) != PDH_MORE_DATA {
                     continue; // nenhuma instância agora (ninguém usando a GPU)
@@ -2261,6 +2330,12 @@ impl GpuCounter {
                                 _ => {}
                             }
                         }
+                    }
+                    if which == PROMISED
+                        && let Some(pid) = instance.pid
+                        && !instance.luid.is_some_and(|luid| npus.contains(&luid))
+                    {
+                        *self.committed.entry(pid).or_default() += value.max(0.0) as u64;
                     }
                     if which >= 3 || instance.luid.is_some_and(|luid| npus.contains(&luid)) {
                         continue; // memória da placa, que não é de processo, ou uso da NPU

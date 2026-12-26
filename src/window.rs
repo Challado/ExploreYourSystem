@@ -195,7 +195,7 @@ const fn column(col: Col, key: &'static str, title: &'static str, width: i32, ri
 }
 
 /// Todas as colunas disponíveis, na ordem em que são exibidas.
-const COLUMNS: [ColumnDef; 149] = [
+const COLUMNS: [ColumnDef; 177] = [
     column(Col::Name, "name", "Nome da imagem", 300, false, true),
     column(Col::Pid, "pid", "PID", 64, true, true),
     column(Col::Cpu, "cpu", "CPU", 60, true, true),
@@ -345,6 +345,34 @@ const COLUMNS: [ColumnDef; 149] = [
     column(Col::Fact(Datum::Guard(13)), "guard_redirection", "Desvios de pasta sem administrador recusados", 310, false, false),
     column(Col::FamilyCpu, "family_cpu", "CPU com os filhos", 120, true, false),
     column(Col::FamilyMemory, "family_memory", "Mem usada com os filhos (K)", 170, true, false),
+    column(Col::Fact(Datum::Kind), "kind", "Tipo", 100, false, false),
+    column(Col::Fact(Datum::Status), "status", "Estado", 150, false, false),
+    column(Col::Fact(Datum::MemoryShare), "memory_share", "Mem usada (% da RAM)", 150, true, false),
+    column(Col::Fact(Datum::CpuPeak), "cpu_peak", "Pico de uso de CPU", 130, true, false),
+    column(Col::Fact(Datum::Idle), "idle", "Sem usar a CPU há", 130, true, false),
+    column(Col::Fact(Datum::Children), "children", "Processos filhos", 110, true, false),
+    column(Col::Fact(Datum::Windows), "windows", "Janelas abertas", 110, true, false),
+    column(Col::Fact(Datum::ModuleCount), "modules", "Módulos carregados", 130, true, false),
+    column(Col::Fact(Datum::OnDisk), "on_disk", "Arquivo no disco", 180, false, false),
+    column(Col::Fact(Datum::Asked), "asked", "Permissão que pede", 170, false, false),
+    column(Col::Fact(Datum::MadeFor), "made_for", "Feito para o Windows", 160, false, false),
+    column(Col::Fact(Datum::Oldest), "oldest", "Versão mínima do Windows", 170, false, false),
+    column(Col::Fact(Datum::LongPaths), "long_paths", "Aceita caminhos longos", 150, false, false),
+    column(Col::Fact(Datum::Restricted), "restricted", "Conta com restrições", 140, false, false),
+    column(Col::Fact(Datum::Where), "where", "Onde roda", 220, false, false),
+    column(Col::Fact(Datum::Coarse), "coarse", "Relógio mais preciso negado", 180, false, false),
+    column(Col::Fact(Datum::ExitCode), "exit_code", "Código de saída", 110, true, false),
+    column(Col::Fact(Datum::GpuPriority), "gpu_priority", "Prioridade na placa de vídeo", 180, false, false),
+    column(Col::Fact(Datum::GpuCommitted), "gpu_committed", "Mem. GPU comprometida (K)", 150, true, false),
+    column(Col::Fact(Datum::GpuWork(0)), "gpu_3d", "GPU em 3D", 80, true, false),
+    column(Col::Fact(Datum::GpuWork(1)), "gpu_decode", "GPU na decodificação de vídeo", 190, true, false),
+    column(Col::Fact(Datum::GpuWork(2)), "gpu_encode", "GPU na codificação de vídeo", 180, true, false),
+    column(Col::Fact(Datum::GpuWork(3)), "gpu_compute", "GPU em cálculos", 110, true, false),
+    column(Col::Fact(Datum::GpuWork(4)), "gpu_copy", "GPU em cópias", 100, true, false),
+    column(Col::Fact(Datum::Guard(14)), "guard_xfg", "Controle de fluxo reforçado (XFG)", 220, false, false),
+    column(Col::Fact(Datum::Guard(15)), "guard_payload", "Defesas contra código injetado (EAF, IAF, ROP)", 300, false, false),
+    column(Col::Fact(Datum::Guard(16)), "guard_side_channel", "Defesas contra vazamento entre processos no processador", 330, false, false),
+    column(Col::Fact(Datum::Guard(17)), "guard_filter", "Chamadas ao Windows filtradas", 200, false, false),
 ];
 
 /// O que abre a lista das escolhas permanentes, igual em todo lugar.
@@ -412,6 +440,8 @@ const CMD_DUMP_FULL: usize = 1031;
 const CMD_IO: usize = 1160;
 /// Prioridade de memória: +0 a +4 = 1 (muito baixa) a 5 (normal).
 const CMD_MEMORY: usize = 1170;
+/// Prioridade na placa de vídeo: +0 (ociosa) a +4 (alta).
+const CMD_GPU: usize = 1184;
 /// Modo de eficiência e impulso de prioridade: +0 ligado, +1 desligado.
 const CMD_ECO: usize = 1180;
 const CMD_BOOST: usize = 1182;
@@ -704,7 +734,7 @@ pub struct Window {
     /// A altura pedida pelos gráficos da página Rede na última arrumação (DIPs).
     pane: f32,
     /// Os processos com janela principal, e quando foi visto (tique).
-    windowed: (u64, HashSet<u32>),
+    windowed: (u64, HashMap<u32, u32>),
     /// Donos dos processos segundo o serviço de sessões, e quando foi lido.
     owners: HashMap<u32, String>,
     owners_at: Option<Instant>,
@@ -1395,7 +1425,7 @@ impl Window {
                 split_room: (0, 0),
                 pane: 0.0,
                 process_facets_stale: true,
-                windowed: (0, HashSet::new()),
+                windowed: (0, HashMap::new()),
                 owners: HashMap::new(),
                 owners_at: None,
                 noted: HashSet::new(),
@@ -1428,7 +1458,7 @@ impl Window {
         self.view.page == sections::GPU
             // A página Performance mostra quem mais usa cada placa.
             || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_gpu())
-            || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared | Col::Npu | Col::NpuMemory | Col::Fact(Datum::GpuCard | Datum::GpuEngine))))
+            || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared | Col::Npu | Col::NpuMemory | Col::Fact(Datum::GpuCard | Datum::GpuEngine | Datum::GpuWork(_) | Datum::GpuCommitted))))
     }
 
     /// Há alguma coluna do que chega aos discos à mostra (custa outra leitura de todos os processos).
@@ -1496,7 +1526,7 @@ impl Window {
             cells[cell::CPU] = flag(p.cpu >= 0.1);
             cells[cell::GPU] = flag(crate::gpu::usage_text(p.gpu).is_some());
             cells[cell::NET] = flag(p.net[0] + p.net[1] > 0.0);
-            cells[cell::WINDOW] = flag(self.windowed.1.contains(&p.pid));
+            cells[cell::WINDOW] = flag(self.windowed.1.contains_key(&p.pid));
             cells[cell::SOUND] = flag(crate::sound::playing(p.pid));
             // O pacote só se pergunta quando há alguém usando algo.
             cells[cell::DEVICES] = flag(watched && crate::procinfo::uses_devices(p, &self.extra_mut(p).path));
@@ -1528,8 +1558,7 @@ impl Window {
         if path.is_empty() {
             return p.session == 0;
         }
-        let inside = path.get(..windir.len()).is_some_and(|start| start.eq_ignore_ascii_case(windir));
-        inside && self.file_of(p).company.starts_with("Microsoft")
+        procinfo::inside(path, windir) && self.file_of(p).company.starts_with("Microsoft")
     }
 
     /// Cores e fonte da linha: novo, encerrado, serviço, sistema, com filhos.
@@ -2651,6 +2680,12 @@ unsafe fn fill_process_menu(menu: HMENU, target: &Target, base: usize, full: boo
             }
             permanent(s, CMD_MODE_KEEP + Mode::Memory as usize, mode_kept(Mode::Memory), state.memory.is_some());
         });
+        sub("Prioridade na placa de vídeo", &|s| {
+            for (name, level) in crate::keep::GPU_LEVELS {
+                item(s, CMD_GPU + level as usize, name, state.gpu == Some(level), state.gpu.is_some());
+            }
+            permanent(s, CMD_MODE_KEEP + Mode::Gpu as usize, mode_kept(Mode::Gpu), state.gpu.is_some_and(|level| level <= 4));
+        });
         sub("Afinidade do processo", &|s| {
             item(s, CMD_AFFINITY, "Escolher os processadores…", false, affinity.is_some());
             separator(s);
@@ -2887,6 +2922,10 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             let level = (c - CMD_MEMORY + 1) as u32;
             kept(Mode::Memory, level, crate::actions::set_memory_priority(t.pid, t.create, level))
         }
+        c if (CMD_GPU..CMD_GPU + 5).contains(&c) => {
+            let level = (c - CMD_GPU) as u32;
+            kept(Mode::Gpu, level, crate::actions::set_gpu_priority(t.pid, t.create, level))
+        }
         c if (CMD_ECO..CMD_ECO + 2).contains(&c) => {
             let on = c == CMD_ECO;
             kept(Mode::Eco, on as u32, crate::actions::set_eco(t.pid, t.create, on))
@@ -2909,12 +2948,13 @@ fn run_on(hwnd: HWND, t: Target, command: usize) {
             Ok(())
         }
         // Liga a regra do modo com o que vale agora, ou a desliga.
-        c if (CMD_MODE_KEEP..CMD_MODE_KEEP + 4).contains(&c) => {
+        c if (CMD_MODE_KEEP..CMD_MODE_KEEP + 5).contains(&c) => {
             let state = crate::actions::state(t.pid);
             let (mode, now) = match c - CMD_MODE_KEEP {
                 0 => (Mode::Io, state.io),
                 1 => (Mode::Memory, state.memory),
-                2 => (Mode::Eco, state.eco.map(u32::from)),
+                2 => (Mode::Gpu, state.gpu),
+                3 => (Mode::Eco, state.eco.map(u32::from)),
                 _ => (Mode::Boost, state.boost.map(u32::from)),
             };
             let on = crate::keep::mode_rule(mode, &t.name).is_none();
@@ -3381,7 +3421,7 @@ fn signature(row: &Row, p: &Proc, m: &Metrics, visible: &[Col]) -> u64 {
             (Some(value), _) => mix(value.to_bits()),
             // Relidos de tempos em tempos: a linha é repintada quando vencem.
             (None, Col::Gdi | Col::UserObjects | Col::Affinity | Col::Services | Col::Starter) => mix(m.tick / LIVE_MS),
-            (None, Col::Fact(datum)) if datum.disk() => mix(m.tick),
+            (None, Col::Fact(datum)) if datum.quick() => mix(m.tick),
             (None, Col::Fact(_)) => mix(m.tick / LIVE_MS),
             // Muda a toda hora: a linha é repintada a cada atualização.
             (None, Col::CpuNow | Col::CpusRecent) => mix(m.tick),

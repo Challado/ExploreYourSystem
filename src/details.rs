@@ -135,7 +135,7 @@ fn percent(value: f32) -> String {
 
 /// Todos os campos que a aba Detalhes sabe mostrar; o usuário escolhe quais
 /// pelo botão direito.
-const FIELDS: [Field; 142] = [
+const FIELDS: [Field; 170] = [
     field("parent", "Processo pai", true, |c| c.parent.to_string()),
     field("user", "Usuário", true, |c| c.fixed.user.clone()),
     field("elevation", "Elevado", true, |c| c.fixed.elevation.clone()),
@@ -290,6 +290,34 @@ const FIELDS: [Field; 142] = [
     field("shortcut", "Aberto pelo atalho", false, |c| c.fact(Datum::Shortcut)),
     field("guard_sehop", "Tratadores de erro conferidos (SEHOP)", false, |c| c.fact(Datum::Guard(12))),
     field("guard_redirection", "Desvios de pasta sem administrador recusados", false, |c| c.fact(Datum::Guard(13))),
+    field("kind", "Tipo", false, |c| c.fact(Datum::Kind)),
+    field("status", "Estado", true, |c| c.fact(Datum::Status)),
+    field("memory_share", "Mem usada (% da RAM)", false, |c| c.fact(Datum::MemoryShare)),
+    field("cpu_peak", "Pico de uso de CPU", false, |c| c.fact(Datum::CpuPeak)),
+    field("idle", "Sem usar a CPU há", false, |c| c.fact(Datum::Idle)),
+    field("children", "Processos filhos", false, |c| c.fact(Datum::Children)),
+    field("windows", "Janelas abertas", false, |c| c.fact(Datum::Windows)),
+    field("modules", "Módulos carregados", false, |c| c.fact(Datum::ModuleCount)),
+    field("on_disk", "Arquivo no disco", true, |c| c.fact(Datum::OnDisk)),
+    field("asked", "Permissão que pede", false, |c| c.fact(Datum::Asked)),
+    field("made_for", "Feito para o Windows", false, |c| c.fact(Datum::MadeFor)),
+    field("oldest", "Versão mínima do Windows", false, |c| c.fact(Datum::Oldest)),
+    field("long_paths", "Aceita caminhos longos", false, |c| c.fact(Datum::LongPaths)),
+    field("restricted", "Conta com restrições", false, |c| c.fact(Datum::Restricted)),
+    field("where", "Onde roda", false, |c| c.fact(Datum::Where)),
+    field("coarse", "Relógio mais preciso negado", false, |c| c.fact(Datum::Coarse)),
+    field("exit_code", "Código de saída", false, |c| c.fact(Datum::ExitCode)),
+    field("gpu_priority", "Prioridade na placa de vídeo", false, |c| c.fact(Datum::GpuPriority)),
+    field("gpu_committed", "Mem. GPU comprometida (K)", false, |c| c.fact(Datum::GpuCommitted)),
+    field("gpu_3d", "GPU em 3D", false, |c| c.fact(Datum::GpuWork(0))),
+    field("gpu_decode", "GPU na decodificação de vídeo", false, |c| c.fact(Datum::GpuWork(1))),
+    field("gpu_encode", "GPU na codificação de vídeo", false, |c| c.fact(Datum::GpuWork(2))),
+    field("gpu_compute", "GPU em cálculos", false, |c| c.fact(Datum::GpuWork(3))),
+    field("gpu_copy", "GPU em cópias", false, |c| c.fact(Datum::GpuWork(4))),
+    field("guard_xfg", "Controle de fluxo reforçado (XFG)", false, |c| c.fact(Datum::Guard(14))),
+    field("guard_payload", "Defesas contra código injetado (EAF, IAF, ROP)", false, |c| c.fact(Datum::Guard(15))),
+    field("guard_side_channel", "Defesas contra vazamento entre processos no processador", false, |c| c.fact(Datum::Guard(16))),
+    field("guard_filter", "Chamadas ao Windows filtradas", false, |c| c.fact(Datum::Guard(17))),
 ];
 
 thread_local! {

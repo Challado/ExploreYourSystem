@@ -62,11 +62,51 @@ pub fn head(path: &str, size: usize) -> Vec<u8> {
 }
 
 pub fn kind_of(path: &str) -> (&'static str, &'static str) {
+    about(path).0
+}
+
+/// O tipo e a plataforma, e a versão do Windows mais antiga em que o arquivo diz abrir.
+pub fn about(path: &str) -> ((&'static str, &'static str), (u16, u16)) {
+    let head = head(path, HEAD);
     // Um ".com" do MS-DOS não tem cabeçalho nenhum.
-    match kind(&head(path, HEAD)) {
+    let kind = match kind(&head) {
         ("", "") if path.to_ascii_lowercase().ends_with(".com") => ("Console", "MS-DOS"),
         found => found,
+    };
+    (kind, oldest(&head))
+}
+
+fn oldest(head: &[u8]) -> (u16, u16) {
+    if head.get(..2) != Some(b"MZ") || head.len() < 0x40 {
+        return (0, 0);
     }
+    let new = u32_at(head, 0x3C) as usize;
+    match head.get(new..new.saturating_add(0x60)) {
+        Some(found) if found.starts_with(b"PE\0\0") => (u16_at(found, 0x48), u16_at(found, 0x4A)),
+        // Os do Windows 3.1 e de antes: primeiro o número menor.
+        Some(found) if found.starts_with(b"NE") && found[0x36] == 2 => (found[0x3F] as u16, found[0x3E] as u16),
+        _ => (0, 0),
+    }
+}
+
+/// Pelo nome com que o Windows foi vendido; sem um, o número.
+pub fn oldest_text(version: (u16, u16)) -> String {
+    match version {
+        (0, _) => "",
+        (4, 0) => "Windows 95 / NT 4.0",
+        (4, 10) => "Windows 98",
+        (4, 90) => "Windows Me",
+        (5, 0) => "Windows 2000",
+        (5, 1) => "Windows XP",
+        (5, 2) => "Windows XP x64 / Server 2003",
+        (6, 0) => "Windows Vista",
+        (6, 1) => "Windows 7",
+        (6, 2) => "Windows 8",
+        (6, 3) => "Windows 8.1",
+        (10, 0) => "Windows 10",
+        (major, minor) => return format!("{major}.{minor}"),
+    }
+    .into()
 }
 
 /// O que o Windows XP com o SP2 grava ao lado de um arquivo que veio de fora: a zona.
@@ -139,6 +179,10 @@ mod tests {
         far[..2].copy_from_slice(b"MZ");
         far[0x3C..0x40].copy_from_slice(&0x2000u32.to_le_bytes());
         assert_eq!([kind(&far), kind(b"nada"), kind(b"")], [("", ""); 3]);
+        assert_eq!([oldest(&far), oldest(b"nada"), oldest(b"")], [(0, 0); 3]);
+        assert_eq!(oldest(&file(0x80, b"PE\0\0", &[(0x48, 4), (0x4A, 10)])), (4, 10));
+        assert_eq!(oldest(&file(0x80, b"NE", &[(0x36, 2), (0x3E, 10), (0x3F, 3)])), (3, 10));
+        assert_eq!([oldest_text((3, 10)), oldest_text((5, 1)), oldest_text((0, 0))], ["3.10", "Windows XP", ""]);
     }
 
     #[test]

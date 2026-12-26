@@ -3,6 +3,20 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.10.0
+
+**Novo**
+- Processos ganhou 28 colunas, que também são campos dos Detalhes (botão direito no título ▸ escolher):
+  - o que o processo é e como está: tipo, estado (com o que está terminando e o que o Windows congelou), onde roda
+    (Windows, Linux ou isolado pela virtualização), processos filhos, janelas abertas, módulos carregados e código de saída
+  - o arquivo: se ainda é o mesmo que foi aberto, se foi trocado (por uma atualização, por exemplo) ou apagado; a
+    permissão que o programa pede; para quais Windows foi feito; a versão mínima; se aceita caminhos longos
+  - uso: porcentagem da RAM, pico de uso de CPU e há quanto tempo não usa a CPU
+  - placa de vídeo: memória comprometida e o uso em 3D, em vídeo (decodificação e codificação), em cálculos e em cópias
+  - segurança: conta com restrições e mais quatro proteções do Windows
+- Prioridade na placa de vídeo, no menu Prioridade de cada processo, com escolha permanente como as outras
+- Windows clássicos: nove dessas colunas, as que esses Windows sabem responder
+
 ## 0.9.2
 
 **Novo**

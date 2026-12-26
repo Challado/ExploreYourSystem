@@ -182,6 +182,9 @@ pub struct Process {
     pub more: More,
     /// A memória privada (K) quando foi visto pela primeira vez.
     pub first_k: Option<u32>,
+    /// O maior uso do processador já visto, e a hora (`GetTickCount`) em que o usou pela última vez.
+    pub cpu_peak: u32,
+    pub active: u32,
     pub info: Info,
 }
 
@@ -234,6 +237,10 @@ pub struct Info {
     pub compatibility: String,
     /// O atalho por onde a pessoa o abriu.
     pub shortcut: String,
+    /// A versão do Windows mais antiga em que o arquivo diz abrir; zero se não diz.
+    pub oldest: (u16, u16),
+    /// A conta perdeu grupos ou direitos ao abrir o processo; só do 2000 em diante.
+    pub restricted: Option<bool>,
 }
 
 #[derive(Default)]
@@ -640,9 +647,13 @@ impl Sys {
             let before = self.processes.iter().find(|p| p.pid == process.pid && p.started == process.started && p.name == process.name);
             match before {
                 Some(before) => {
-                    (process.info, process.first_k) = (before.info.clone(), before.first_k);
+                    (process.info, process.first_k, process.cpu_peak, process.active) = (before.info.clone(), before.first_k, before.cpu_peak, before.active);
+                    if process.time > before.time || process.more.switches != before.more.switches {
+                        process.active = now;
+                    }
                     if let (Some(now), Some(then)) = (process.time, before.time) {
                         process.cpu = Some(permille(now.saturating_sub(then), ms as u64 * 10_000 * self.processors as u64));
+                        process.cpu_peak = process.cpu_peak.max(process.cpu.unwrap_or(0));
                     }
                     let moved = |process: &Process| Some(process.read? + process.written?);
                     process.more.io_rate = moved(process).zip(moved(before)).map(|(now, then)| per_second(now.saturating_sub(then), ms));
@@ -656,6 +667,7 @@ impl Sys {
                 None => {
                     describe(process);
                     process.first_k = process.private_k.or(Some(process.memory_k));
+                    process.active = now;
                     // Esperar (0x100000) e perguntar o código (0x400).
                     let handle = if process.pid > 4 { unsafe { OpenProcess(0x10_0400, 0, process.pid) } } else { 0 };
                     if handle != 0 && unsafe { WaitForSingleObject(handle, 0) } == 0 {
@@ -864,6 +876,8 @@ fn parse_nt(data: &[u8], base: usize, with_io: bool) -> Vec<Process> {
                 ..tally(&entry[head..], threads)
             },
             first_k: None,
+            cpu_peak: 0,
+            active: 0,
             info: Info::default(),
         });
         if next == 0 {
@@ -1029,6 +1043,7 @@ fn describe(process: &mut Process) {
             process.info.path = full_path(if module.is_empty() { &path } else { &module });
             process.info.command = command;
             process.info.user = owner(handle);
+            process.info.restricted = restricted(handle);
             unsafe { CloseHandle(handle) };
         }
     }
@@ -1036,7 +1051,7 @@ fn describe(process: &mut Process) {
     let info = &mut process.info;
     (info.company, info.description, info.version, info.original, info.copyright) = (file.company, file.description, file.version, file.original, file.copyright);
     if at_hand(&info.path) {
-        (info.kind, info.platform) = crate::image::kind_of(&info.path);
+        ((info.kind, info.platform), info.oldest) = crate::image::about(&info.path);
         info.downloaded = crate::image::downloaded(&info.path);
     }
     info.compatibility = crate::image::compatibility(&info.path);
@@ -1180,6 +1195,25 @@ fn owner(process: H) -> String {
             return String::new();
         }
         lookup(cells[0] as usize).0
+    }
+}
+
+/// A conta do processo abre menos do que a pessoa pode? É o que faz o "Executar como" do XP com
+/// "Proteger o computador", e o que alguns programas fazem com as partes deles.
+fn restricted(process: H) -> Option<bool> {
+    if windows().major < 5 {
+        return None;
+    }
+    unsafe {
+        let mut token = 0;
+        if OpenProcessToken(process, 8, &mut token) == 0 {
+            return None;
+        }
+        // `TokenRestrictedSids`: a lista das contas a que ele ficou limitado, com a contagem na frente.
+        let (mut cells, mut got) = ([0u32; 256], 0);
+        let ok = GetTokenInformation(token, 11, cells.as_mut_ptr() as *mut u8, 1024, &mut got) != 0;
+        CloseHandle(token);
+        if ok { Some(cells[0] > 0) } else { (got > 1024).then_some(true) }
     }
 }
 
