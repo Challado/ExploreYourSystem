@@ -51,6 +51,8 @@ mod network;
 mod nic;
 mod pack;
 mod objects;
+mod outside;
+mod outsidebox;
 mod options;
 mod origin;
 mod perf;
@@ -464,6 +466,7 @@ fn main() -> Result<()> {
     usage::set_enabled(store.flag(usage::KEY, true));
     alerts::watch_startup(store.flag(alerts::STARTUP_KEY, true), store.dir());
     sensors::load_rules(&store);
+    outside::apply(outside::load(&store));
     kernel::set_folder(store.dir());
     kernel::set_modules(store.flag(kernel::MODULES_KEY, false));
     kernel::set_dell(store.flag(kernel::DELL_KEY, false));
@@ -602,6 +605,7 @@ fn main() -> Result<()> {
         }
         if let Some(dir) = app.store.dir() {
             app.metrics.sensors.recall(dir.join(sensors::KNOWN_FILE));
+            app.metrics.sensors.forget_outside();
         }
         // A instância de teste não põe ícone na área de notificação.
         if !has("--offscreen") {
@@ -716,7 +720,7 @@ impl App {
         if choosing || (window_live && self.window.as_ref().is_some_and(Window::wants_frames)) {
             frames::show();
         }
-        if self.popup.visible() || window_live || details::any_open() || choosing || keeplist::is_open() {
+        if self.popup.visible() || window_live || details::any_open() || choosing || keeplist::is_open() || outsidebox::is_open() {
             let ranked = self.popup.visible();
             self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu)) || (ranked && self.settings.ranks(Rank::Gpu));
             self.metrics.want_disk = details::wants_disk() || (window_live && self.window.as_ref().is_some_and(Window::wants_disk)) || (ranked && self.settings.ranks(Rank::Disk));
@@ -812,6 +816,7 @@ impl App {
                 1 => self.network_icon(size),
                 tray::GPU => self.gpu_icon(size),
                 tray::HEAT => self.heat_icon(size),
+                tray::OUTSIDE => self.outside_icon(size),
                 _ => self.memory_icon(size),
             };
             let shown = draw.key(size);
@@ -824,6 +829,7 @@ impl App {
                     tray::MEMORY => theme(icon::MEMORY_COLORS, MEM_COLORS_KEY),
                     tray::GPU => theme(icon::GPU_COLORS, GPU_COLORS_KEY),
                     tray::HEAT => theme(icon::HEAT_COLORS, HEAT_COLORS_KEY),
+                    tray::OUTSIDE => theme(icon::OUTSIDE_COLORS, OUTSIDE_COLORS_KEY),
                     _ => icon::net_colors(self.store.number(NET_COLORS_KEY, 0) as usize),
                 };
                 let traffic = matches!(index, tray::DISK | tray::NETWORK);
@@ -835,6 +841,7 @@ impl App {
                     ExtraDraw::Text(top, bottom) => icon::net_text(size, top, bottom, colors),
                     ExtraDraw::Lights(down, up) => icon::net_lights(size, *down, *up, colors),
                     ExtraDraw::Leds(down, up) => icon::net_leds(size, *down, *up, colors),
+                    ExtraDraw::Weather(sky, day, text) => icon::weather(size, *sky, *day, text, colors),
                 };
                 if let Some(icon) = icon {
                     extra.set_icon(icon);
@@ -1068,7 +1075,62 @@ impl App {
     fn heat_icon(&self, size: i32) -> (ExtraDraw, String) {
         let m = &self.metrics;
         let [first, second] = [0, 1].map(|place| m.picked_sensor(&self.settings.devices.sensors[place], place));
-        // Sem o segundo, o primeiro ocupa o ícone todo.
+        let draw = Self::sensors_draw(size, &first, &second, self.store.number(HEAT_STYLE_KEY, 0) as usize);
+        let tracks = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?)));
+        let mut list: Vec<String> = Vec::new();
+        for text in [&first, &second].into_iter().flatten().map(sensor_line).chain(tracks) {
+            if !list.contains(&text) {
+                list.push(text);
+            }
+        }
+        (draw, format!("Sensores — {}", list.join(" · ")))
+    }
+
+    /// O ícone do clima e dos sensores externos (estilo de `OUTSIDE_STYLES`) e a dica: os dois
+    /// escolhidos, o céu e, depois, os outros do cadastro.
+    fn outside_icon(&self, size: i32) -> (ExtraDraw, String) {
+        let m = &self.metrics;
+        let saved = &self.settings.devices.outside;
+        let [first, second] = [0, 1].map(|place| m.picked_outside(&saved[place], place));
+        // O céu do lugar do primeiro sensor; se ele não é do clima, o do primeiro cadastrado.
+        let sky = outside::sky(&saved[0]).or_else(|| outside::sky(""));
+        let draw = match self.store.number(OUTSIDE_STYLE_KEY, 0) as usize {
+            style @ (0 | 1) => {
+                let number = first.as_ref().map_or(String::new(), |sensor| match sensor.now {
+                    Some(now) if sensor.kind == sensors::Kind::Temperature => format!("{}°", sensor.kind.digits(now)),
+                    Some(now) => sensor.kind.digits(now),
+                    None => "-".to_string(),
+                });
+                let (sky, day) = sky.map_or((None, true), |(sky, day)| (Some(sky), day));
+                // Sem céu nenhum, sobra o número, que é melhor que um ícone vazio.
+                ExtraDraw::Weather(sky, day, if style == 1 && sky.is_some() { String::new() } else { number })
+            }
+            style => Self::sensors_draw(size, &first, &second, style - 2),
+        };
+        if !outside::any() {
+            return (draw, "Clima e sensores externos — nenhum cadastrado: clique com o botão direito".to_string());
+        }
+        let mut list: Vec<String> = [&first, &second].into_iter().flatten().map(sensor_line).collect();
+        list.extend(outside::sky_name(&saved[0]).or_else(|| outside::sky_name("")));
+        for text in outside::lines(&m.sensors) {
+            if !list.contains(&text) {
+                list.push(text);
+            }
+        }
+        // O lugar só se diz quando muda: a dica tem pouco espaço.
+        let mut place = String::new();
+        for text in &mut list {
+            match text.split_once(", ") {
+                Some((device, rest)) if device == place => *text = rest.to_string(),
+                Some((device, _)) => place = device.to_string(),
+                None => {}
+            }
+        }
+        (draw, list.join(" · "))
+    }
+
+    /// Dois sensores num ícone, em um dos `HEAT_STYLES`. Sem o segundo, o primeiro ocupa o ícone todo.
+    fn sensors_draw(size: i32, first: &Option<metrics::Picked>, second: &Option<metrics::Picked>, style: usize) -> ExtraDraw {
         let height = |sensor: &Option<metrics::Picked>, inner: usize| match sensor {
             Some(sensor) => sensor.fraction().map_or(0, |fraction| ((fraction * inner as f32).round() as usize).clamp(1, inner)),
             None => usize::MAX,
@@ -1078,8 +1140,8 @@ impl App {
             None => String::new(),
         };
         let inner = icon::disk_inner(size);
-        let draw = match self.store.number(HEAT_STYLE_KEY, 0) {
-            1 => ExtraDraw::Bars(height(&first, inner), height(&second, inner)),
+        match style {
+            1 => ExtraDraw::Bars(height(first, inner), height(second, inner)),
             2 => {
                 let columns = icon::net_columns(size);
                 let line = |sensor: &Option<metrics::Picked>| match sensor {
@@ -1090,29 +1152,15 @@ impl App {
                     }
                     None => Vec::new(),
                 };
-                ExtraDraw::Graph(line(&first), line(&second), true)
+                ExtraDraw::Graph(line(first), line(second), true)
             }
-            3 => ExtraDraw::Bars(height(&first, inner), usize::MAX),
+            3 => ExtraDraw::Bars(height(first, inner), usize::MAX),
             4 => {
                 let leds = icon::net_led_count(size);
-                ExtraDraw::Leds(height(&first, leds), height(&second, leds))
+                ExtraDraw::Leds(height(first, leds), height(second, leds))
             }
-            _ => ExtraDraw::Text(digits(&first), digits(&second)),
-        };
-        let shown = [&first, &second].into_iter().flatten().map(|sensor| {
-            // "Placa-mãe, Entrada 1"; o que já diz o dispositivo vai sozinho.
-            let device = sensor.title.split(" — ").next().unwrap_or("");
-            let name = if device.is_empty() || device == sensor.name { sensor.name.clone() } else { format!("{device}, {}", sensor.name) };
-            format!("{name}: {}", sensor.text())
-        });
-        let tracks = m.sensors.temperatures.iter().filter_map(|track| Some(format!("{}: {:.0} °C", track.name, track.now?)));
-        let mut list: Vec<String> = Vec::new();
-        for text in shown.chain(tracks) {
-            if !list.contains(&text) {
-                list.push(text);
-            }
+            _ => ExtraDraw::Text(digits(first), digits(second)),
         }
-        (draw, format!("Sensores — {}", list.join(" · ")))
     }
 
     /// Os dispositivos escolhidos nos ícones mudaram (ou o programa abriu).
@@ -1483,6 +1531,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     options::tick();
                     limits::tick();
                     keeplist::refresh();
+                    outsidebox::refresh();
                     firmware::offer();
                 }
                 TIMER_HOVER => {
@@ -1681,6 +1730,14 @@ fn on_tray(hwnd: HWND, wparam: WPARAM, lparam: LPARAM) {
     }
 }
 
+/// Um sensor escolhido num ícone, na dica dele: "Placa-mãe, Entrada 1: 3,3 V".
+fn sensor_line(sensor: &metrics::Picked) -> String {
+    // O que já diz o dispositivo vai sozinho.
+    let device = sensor.title.split(" — ").next().unwrap_or("");
+    let name = if device.is_empty() || device == sensor.name { sensor.name.clone() } else { format!("{device}, {}", sensor.name) };
+    format!("{name}: {}", sensor.text())
+}
+
 /// O desenho de um ícone extra: duas barras, um gráfico do histórico
 /// (recebido, enviado, área cheia?) ou duas linhas de números.
 enum ExtraDraw {
@@ -1691,6 +1748,8 @@ enum ExtraDraw {
     Lights(usize, usize),
     /// Luzes acesas em cada coluna (recebido, enviado).
     Leds(usize, usize),
+    /// O céu (e se é dia) e o número embaixo dele.
+    Weather(Option<outside::weather::Sky>, bool, String),
 }
 
 impl ExtraDraw {
@@ -1713,6 +1772,10 @@ impl ExtraDraw {
             ExtraDraw::Text(top, bottom) => {
                 (top, bottom).hash(&mut hasher);
                 (size, hasher.finish() as usize, usize::MAX)
+            }
+            ExtraDraw::Weather(sky, day, text) => {
+                (sky, day, text).hash(&mut hasher);
+                (size, hasher.finish() as usize, usize::MAX - 3)
             }
         }
     }
@@ -1933,6 +1996,7 @@ pub fn popup_menu() {
         line(menu, Line::Disk);
         line(menu, Line::Gpu);
         line(menu, Line::Heat);
+        line(menu, Line::Outside);
         line(menu, Line::Network);
         line(menu, Line::Address);
         line(menu, Line::Battery);

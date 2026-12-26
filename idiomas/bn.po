@@ -21459,3 +21459,630 @@ msgstr "আউটবাউন্ড অনুমতি দেয়"
 
 msgid "barram a saída"
 msgstr "আউটবাউন্ড ব্লক করে"
+
+msgid "Clima"
+msgstr "আবহাওয়া"
+
+msgid "Clima e sensores externos"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সর"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সর — কোনোটিই নিবন্ধিত নেই: ডান-ক্লিক করুন"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "সেন্সরের সীমা, বাহ্যিক সেন্সর, প্রতিটি প্রোগ্রামের স্থায়ী পছন্দ এবং টুল।"
+
+msgid "Sensores externos"
+msgstr "বাহ্যিক সেন্সর"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "বাহ্যিক সেন্সর (আবহাওয়া, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "বাহ্যিক সেন্সর (তাদের আইকনে যেগুলো আছে)"
+
+msgid "Clima: o céu"
+msgstr "আবহাওয়া: আকাশ"
+
+msgid "Ícone de clima"
+msgstr "আবহাওয়ার আইকন"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকন"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকন দেখান"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "ট্রেতে আবহাওয়া ও বাহ্যিক সেন্সরের আইকন দেখান"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকনে দেখান (প্রথম)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "আবহাওয়া ও বাহ্যিক সেন্সরের আইকনে দেখান (দ্বিতীয়)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "আবহাওয়া: উপরে আকাশের ছবি, নিচে প্রথম সেন্সর"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "আবহাওয়া: শুধু আকাশের ছবি"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "আবহাওয়ার রং (হলুদ ও নীল)"
+
+msgid "O primeiro do cadastro"
+msgstr "প্রথম নিবন্ধিতটি"
+
+msgid "O segundo do cadastro"
+msgstr "দ্বিতীয় নিবন্ধিতটি"
+
+msgid "Endereço ou lugar"
+msgstr "ঠিকানা বা স্থান"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "বাইরের আবহাওয়া, নেটওয়ার্ক ডিভাইস, স্মার্ট হোম বা সংখ্যায় উত্তর দেয় এমন যেকোনো ঠিকানা। প্রোগ্রামটি শুধু পড়ে: সেগুলোতে কিছুই বদলানো হয় না।"
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "টিক চিহ্ন না থাকলে উৎসটি থেকে তথ্য নেওয়া হয় না।"
+
+msgid "Acrescentar ▾"
+msgstr "যোগ করুন ▾"
+
+msgid "Editar…"
+msgstr "সম্পাদনা…"
+
+msgid "Ler agora"
+msgstr "এখনই পড়ুন"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} সরাবেন? এর সেন্সরগুলো তালিকা, আইকন ও পপআপ থেকে চলে যাবে।"
+
+msgid "Onde este computador está"
+msgstr "এই কম্পিউটার যেখানে আছে"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "এই কম্পিউটার যেখানে আছে, Windows-এর অবস্থান অনুযায়ী"
+
+msgid "Clima daqui"
+msgstr "এখানকার আবহাওয়া"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "নেটওয়ার্ক ডিভাইস (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "ওয়েব ঠিকানা (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "শহর খুঁজুন"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "পরিষেবাটিতে শুধু স্থানের অবস্থান পাঠানো হয়, প্রায় এক কিলোমিটার পর্যন্ত পূর্ণাঙ্ক করে। পরিষেবাগুলো বিনামূল্যের এবং নিবন্ধন লাগে না।"
+
+msgid "Comunidade"
+msgstr "কমিউনিটি"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (পুরোনো ডিভাইস)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "রাউটার, নেটওয়ার্ক UPS, প্রিন্টার, NAS: এগুলোতে SNMP সাধারণত বন্ধ থাকে। কমিউনিটি হলো পড়ার পাসওয়ার্ড (খালি থাকলে \"public\") এবং এটি এনক্রিপশন ছাড়া পাঠানো হয়।"
+
+msgid "Usuário e senha"
+msgstr "ব্যবহারকারী ও পাসওয়ার্ড"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "এনক্রিপশন ছাড়া (বাড়ির ভেতরে)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "এনক্রিপ্ট করা (TLS), ডিভাইসের নিজস্ব সার্টিফিকেট গ্রহণ করে"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "প্রোগ্রামটি শুধু টিক দেওয়া টপিকগুলো শোনে, কখনো কিছু প্রকাশ করে না। খোঁজার সময় ছয় সেকেন্ড ধরে সব টপিক শোনা হয়: তখন যা আসে এবং সার্ভার যা রেখে দেয়, তা দেখা যায়।"
+
+msgid "Certificado"
+msgstr "সার্টিফিকেট"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows-কে এটি বিশ্বাস করতে হবে"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "ডিভাইসের নিজস্বটি গ্রহণ করুন"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "এমন পৃষ্ঠা যা JSON-এ বা শুধু একটি সংখ্যায় উত্তর দেয়। ব্যবহারকারী না থাকলে পাসওয়ার্ডটি অ্যাক্সেস কী (Bearer) হিসেবে যায়। পাসওয়ার্ড থাকলে https:// ব্যবহার করা ভালো।"
+
+msgid "Ler a cada"
+msgstr "পড়ার ব্যবধান"
+
+msgid "30 minutos"
+msgstr "30 মিনিট"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "সেন্সর: যেগুলো দেখতে চান সেগুলোতে টিক দিন"
+
+msgid "Valor agora"
+msgstr "এখনকার মান"
+
+msgid "Onde está"
+msgstr "কোথায় আছে"
+
+msgid "Procurar o que há"
+msgstr "কী আছে খুঁজুন"
+
+msgid "Acrescentar à mão…"
+msgstr "নিজে যোগ করুন…"
+
+msgid "Nome, medida e conta…"
+msgstr "নাম, পরিমাপ ও সূত্র…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "শহরের নাম লিখে \"শহর খুঁজুন\" ব্যবহার করুন, অথবা Windows-এর অবস্থানে টিক দিন।"
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "ঠিকানা লিখে \"কী আছে খুঁজুন\" ব্যবহার করুন।"
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in ও 7timer.info, এই ক্রমে: একটি উত্তর না দিলে পরেরটি ব্যবহার করা হয়।"
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "আগে স্থান বেছে নিন: শহরের নাম লিখে \"শহর খুঁজুন\" ব্যবহার করুন।"
+
+msgid "Escreva antes o endereço."
+msgstr "আগে ঠিকানা লিখুন।"
+
+msgid "Escutando por seis segundos…"
+msgstr "ছয় সেকেন্ড ধরে শোনা হচ্ছে…"
+
+msgid "Procurando…"
+msgstr "খোঁজা হচ্ছে…"
+
+msgid "Procurando a cidade…"
+msgstr "শহর খোঁজা হচ্ছে…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "কম্পিউটার কোথায় আছে তা Windows-এর কাছে জানতে চাওয়া হচ্ছে…"
+
+msgid "Não deu certo: {0}."
+msgstr "কাজ হয়নি: {0}।"
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "এই নামে কোনো স্থান নেই। শুধু শহরের নাম লিখুন।"
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "উত্তর এসেছে, কিন্তু সেন্সর হিসেবে ব্যবহারের মতো কিছু নেই।"
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "যে সেন্সরগুলো দেখতে চান সেগুলোতে টিক দিন এবং OK দিয়ে নিশ্চিত করুন।"
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "কম্পিউটার কোথায় আছে তা Windows জানায়নি। Windows-এর সেটিংসে অবস্থান বন্ধ থাকতে পারে, অথবা শুধু ডেস্কটপ অ্যাপের জন্য বন্ধ থাকতে পারে।"
+
+msgid "Abrir as Configurações?"
+msgstr "সেটিংস খুলবেন?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "অন্তত একটি সেন্সরে টিক দিন। তালিকা খালি থাকলে \"কী আছে খুঁজুন\" ব্যবহার করুন।"
+
+msgid "Escreva o nome da cidade."
+msgstr "শহরের নাম লিখুন।"
+
+msgid "Número (OID)"
+msgstr "নম্বর (OID)"
+
+msgid "Tópico"
+msgstr "টপিক"
+
+msgid "Caminho no JSON"
+msgstr "JSON-এর ভেতরের পথ"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "উত্তরটি শুধু মান হলে খালি রাখুন। নইলে নামগুলো ডট দিয়ে লিখুন: room.temperature বা list[0].value"
+
+msgid "Multiplicar por"
+msgstr "গুণ করুন"
+
+msgid "E somar"
+msgstr "এবং যোগ করুন"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "সূত্রটি পড়া সংখ্যাকে পরিমাপের এককে নিয়ে যায়: দশমাংশ থেকে ডিগ্রিতে নিতে 0.1 দিয়ে গুণ করুন; ফারেনহাইট থেকে নিতে 0.5556 দিয়ে গুণ করে −17.78 যোগ করুন। পরিমাপ বদলালে গ্রাফগুলো নতুন করে শুরু হয়।"
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "নম্বরটি (OID) 1.3.6.1.2.1.1.3.0-এর মতো: শুধু অঙ্ক ও ডট।"
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "পুরো টপিকটি লিখুন, + ও # ওয়াইল্ডকার্ড ছাড়া।"
+
+msgid "Dê um nome ao sensor."
+msgstr "সেন্সরটির একটি নাম দিন।"
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "সূত্রটি শুধু সংখ্যায় লিখুন, যেমন 0.1 বা −5।"
+
+msgid "Porcentagem"
+msgstr "শতাংশ"
+
+msgid "Porcentagens"
+msgstr "শতাংশ"
+
+msgid "Liga e desliga"
+msgstr "চালু/বন্ধ"
+
+msgid "Vento"
+msgstr "বাতাস"
+
+msgid "Chuva"
+msgstr "বৃষ্টি"
+
+msgid "Direção"
+msgstr "দিক"
+
+msgid "Partículas"
+msgstr "কণা"
+
+msgid "Gás"
+msgstr "গ্যাস"
+
+msgid "Ruído"
+msgstr "শব্দের মাত্রা"
+
+msgid "Distância"
+msgstr "দূরত্ব"
+
+msgid "Peso"
+msgstr "ওজন"
+
+msgid "Volume"
+msgstr "আয়তন"
+
+msgid "Número"
+msgstr "সংখ্যা"
+
+msgid "não foi possível conectar"
+msgstr "সংযোগ করা যায়নি"
+
+msgid "não respondeu a tempo"
+msgstr "সময়মতো উত্তর দেয়নি"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "এই ঠিকানাটি নেটওয়ার্কে পাওয়া যায়নি"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "ব্যবহারকারী, পাসওয়ার্ড বা কী গ্রহণ করা হয়নি"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "এর সার্টিফিকেট Windows বিশ্বাস করে না: ডিভাইসটি আপনার হলে এর নিজস্ব সার্টিফিকেট গ্রহণের বিকল্পটি বেছে নিন"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "সংযোগ প্রত্যাখ্যান করা হয়েছে: ডিভাইসে সার্ভিসটি চালু আছে কি না দেখুন"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "নেটওয়ার্কে এই ঠিকানায় যাওয়ার কোনো পথ নেই"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "এই উৎসে কোনো সেন্সর বেছে নেওয়া হয়নি"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "সার্ভার এই ব্যবহারকারীকে বেছে নেওয়া টপিকগুলো পড়তে দেয় না"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "এই টপিকের প্রথম বার্তার অপেক্ষায়"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "উৎসটি উত্তর দিয়েছে, কিন্তু এই মানটি ছাড়া"
+
+msgid "esperando a primeira resposta"
+msgstr "প্রথম উত্তরের অপেক্ষায়"
+
+msgid "última leitura: {0}"
+msgstr "শেষ পঠন: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "ঠিকানাটি সঠিক নয়: এটি http:// বা https:// দিয়ে শুরু হয়"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "যা উত্তর দিয়েছে তা MQTT সমর্থন করে না"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "সার্ভার উত্তর দিয়েছে, কিন্তু এই পৃষ্ঠাটি নেই"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "সার্ভার অপেক্ষা করতে বলেছে: অনুরোধ খুব বেশি"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "সার্ভার ত্রুটি {0} দিয়ে উত্তর দিয়েছে"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "উত্তরটি সেন্সরের উত্তর হওয়ার পক্ষে অনেক বড়"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "সার্ভার সংযোগটি গ্রহণ করেনি"
+
+msgid "o servidor fechou a conexão"
+msgstr "সার্ভার সংযোগটি বন্ধ করে দিয়েছে"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "সার্ভার টপিকের তালিকা দেখতে দেয় না: আপনারটি নিজে যোগ করুন"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "ডিভাইস অনুরোধটি প্রত্যাখ্যান করেছে (ত্রুটি {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "নিরাপদ সংযোগ গ্রহণ করা হয়নি ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "নিরাপদ সংযোগটি আবার শুরু করতে হবে"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "পরিষেবাটি অপ্রত্যাশিতভাবে উত্তর দিয়েছে"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "কম্পিউটার কোথায় আছে তা Windows জানায় না: Windows-এর সেটিংসে অবস্থান চালু করুন, ডেস্কটপ অ্যাপের জন্যও"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "এই Windows-এ অবস্থান পরিষেবা নেই: শহর বেছে নিন"
+
+msgid "falta escolher o lugar"
+msgstr "স্থান এখনো বেছে নেওয়া হয়নি"
+
+msgid "Nome do aparelho"
+msgstr "ডিভাইসের নাম"
+
+msgid "Ligado há"
+msgstr "যতক্ষণ ধরে চালু"
+
+msgid "Uso de {0}"
+msgstr "{0} ব্যবহার"
+
+msgid "Autonomia"
+msgstr "ব্যাটারিতে অবশিষ্ট সময়"
+
+msgid "Tensão da bateria"
+msgstr "ব্যাটারির ভোল্টেজ"
+
+msgid "Temperatura da bateria"
+msgstr "ব্যাটারির তাপমাত্রা"
+
+msgid "Tempo na bateria"
+msgstr "ব্যাটারিতে চলার সময়"
+
+msgid "Tensão de entrada"
+msgstr "ইনপুট ভোল্টেজ"
+
+msgid "Corrente de saída"
+msgstr "আউটপুট বিদ্যুৎ প্রবাহ"
+
+msgid "Consumo na saída"
+msgstr "আউটপুট পাওয়ার"
+
+msgid "Carga na saída"
+msgstr "আউটপুট লোড"
+
+msgid "Alimentado por"
+msgstr "বিদ্যুতের উৎস"
+
+msgid "Desvio"
+msgstr "বাইপাস"
+
+msgid "Elevando a tensão"
+msgstr "ভোল্টেজ বাড়ানো হচ্ছে"
+
+msgid "Reduzindo a tensão"
+msgstr "ভোল্টেজ কমানো হচ্ছে"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, ফেজ {1}"
+
+msgid "Páginas impressas"
+msgstr "মুদ্রিত পৃষ্ঠা"
+
+msgid "desde que foi fabricada"
+msgstr "তৈরি হওয়ার পর থেকে"
+
+msgid "quanto resta, pela impressora"
+msgstr "প্রিন্টার অনুযায়ী যতটা বাকি আছে"
+
+msgid "Temperatura do sistema"
+msgstr "সিস্টেমের তাপমাত্রা"
+
+msgid "Temperatura da placa"
+msgstr "বোর্ডের তাপমাত্রা"
+
+msgid "{0}, ligada"
+msgstr "{0}, সংযুক্ত"
+
+msgid "{0}, recebendo"
+msgstr "{0}, গ্রহণ হচ্ছে"
+
+msgid "{0}, enviando"
+msgstr "{0}, প্রেরণ হচ্ছে"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "ডেটা Open-Meteo.com থেকে, CC BY 4.0 লাইসেন্স, অবাণিজ্যিক ব্যবহারের জন্য বিনামূল্যে"
+
+msgid "dados de wttr.in"
+msgstr "ডেটা wttr.in থেকে"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "ডেটা 7timer.info থেকে, আমেরিকান GFS মডেল: শুধু পূর্বাভাস, কোনো পরিমাপ নয়"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "ডেটা brightsky.dev থেকে, জার্মান আবহাওয়া পরিষেবার (DWD) স্টেশন থেকে: শুধু জার্মানি ও আশপাশে"
+
+msgid "Automático: o primeiro que responder"
+msgstr "স্বয়ংক্রিয়: যেটি প্রথমে উত্তর দেয়"
+
+msgid "hoje"
+msgstr "আজ"
+
+msgid "amanhã"
+msgstr "আগামীকাল"
+
+msgid "depois de amanhã"
+msgstr "আগামী পরশু"
+
+msgid "Sensação térmica"
+msgstr "অনুভূত তাপমাত্রা"
+
+msgid "Céu"
+msgstr "আকাশ"
+
+msgid "Ponto de orvalho"
+msgstr "শিশিরাঙ্ক"
+
+msgid "Chuva agora"
+msgstr "এখন বৃষ্টি"
+
+msgid "Nuvens"
+msgstr "মেঘ"
+
+msgid "Rajadas"
+msgstr "দমকা হাওয়া"
+
+msgid "Direção do vento"
+msgstr "বাতাসের দিক"
+
+msgid "Visibilidade"
+msgstr "দৃশ্যমানতা"
+
+msgid "Índice ultravioleta"
+msgstr "UV সূচক"
+
+msgid "Dia lá fora"
+msgstr "বাইরে দিনের আলো"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "বায়ুর মান (মার্কিন সূচক)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "সূক্ষ্ম কণা (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "কণা (PM10)"
+
+msgid "Ozônio"
+msgstr "ওজোন"
+
+msgid "Dióxido de nitrogênio"
+msgstr "নাইট্রোজেন ডাইঅক্সাইড"
+
+msgid "Dióxido de enxofre"
+msgstr "সালফার ডাইঅক্সাইড"
+
+msgid "Máxima de {0}"
+msgstr "{0} সর্বোচ্চ"
+
+msgid "Mínima de {0}"
+msgstr "{0} সর্বনিম্ন"
+
+msgid "Céu de {0}"
+msgstr "{0} আকাশ"
+
+msgid "Chance de chuva de {0}"
+msgstr "{0} বৃষ্টির সম্ভাবনা"
+
+msgid "Chuva de {0}"
+msgstr "{0} বৃষ্টি"
+
+msgid "Vento máximo de {0}"
+msgstr "{0} সর্বোচ্চ বাতাস"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "{0} সর্বোচ্চ UV সূচক"
+
+msgid "Nascer do sol de {0}"
+msgstr "{0} সূর্যোদয়"
+
+msgid "Pôr do sol de {0}"
+msgstr "{0} সূর্যাস্ত"
+
+msgid "Céu limpo"
+msgstr "পরিষ্কার আকাশ"
+
+msgid "Quase limpo"
+msgstr "প্রধানত পরিষ্কার"
+
+msgid "Parcialmente nublado"
+msgstr "আংশিক মেঘলা"
+
+msgid "Nublado"
+msgstr "মেঘলা"
+
+msgid "Nevoeiro"
+msgstr "কুয়াশা"
+
+msgid "Nevoeiro com geada"
+msgstr "হিমায়িত কুয়াশা"
+
+msgid "Garoa fraca"
+msgstr "হালকা গুঁড়ি গুঁড়ি বৃষ্টি"
+
+msgid "Garoa"
+msgstr "গুঁড়ি গুঁড়ি বৃষ্টি"
+
+msgid "Garoa forte"
+msgstr "ভারী গুঁড়ি গুঁড়ি বৃষ্টি"
+
+msgid "Garoa congelante fraca"
+msgstr "হালকা হিমায়িত গুঁড়ি গুঁড়ি বৃষ্টি"
+
+msgid "Garoa congelante"
+msgstr "হিমায়িত গুঁড়ি গুঁড়ি বৃষ্টি"
+
+msgid "Chuva fraca"
+msgstr "হালকা বৃষ্টি"
+
+msgid "Chuva forte"
+msgstr "ভারী বৃষ্টি"
+
+msgid "Chuva congelante fraca"
+msgstr "হালকা হিমায়িত বৃষ্টি"
+
+msgid "Chuva congelante"
+msgstr "হিমায়িত বৃষ্টি"
+
+msgid "Neve fraca"
+msgstr "হালকা তুষারপাত"
+
+msgid "Neve"
+msgstr "তুষারপাত"
+
+msgid "Neve forte"
+msgstr "ভারী তুষারপাত"
+
+msgid "Neve em grãos"
+msgstr "তুষারকণা"
+
+msgid "Pancadas de chuva fracas"
+msgstr "হালকা পশলা বৃষ্টি"
+
+msgid "Pancadas de chuva"
+msgstr "পশলা বৃষ্টি"
+
+msgid "Pancadas de chuva fortes"
+msgstr "ভারী পশলা বৃষ্টি"
+
+msgid "Pancadas de neve"
+msgstr "পশলা তুষারপাত"
+
+msgid "Pancadas de neve fortes"
+msgstr "ভারী পশলা তুষারপাত"
+
+msgid "Trovoada"
+msgstr "বজ্রঝড়"
+
+msgid "Trovoada com granizo"
+msgstr "শিলাবৃষ্টিসহ বজ্রঝড়"
+
+msgid "Trovoada com granizo forte"
+msgstr "ভারী শিলাবৃষ্টিসহ বজ্রঝড়"
+
+msgid "Números"
+msgstr "সংখ্যা"
+
+msgid "Cifrada (TLS)"
+msgstr "এনক্রিপ্ট করা (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT সার্ভার"

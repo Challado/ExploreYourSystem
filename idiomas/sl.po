@@ -21459,3 +21459,630 @@ msgstr "dovolijo odhodni promet"
 
 msgid "barram a saída"
 msgstr "blokirajo odhodni promet"
+
+msgid "Clima"
+msgstr "Vreme"
+
+msgid "Clima e sensores externos"
+msgstr "Vreme in zunanji senzorji"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Vreme in zunanji senzorji — noben ni dodan: kliknite z desno tipko"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Omejitve senzorjev, zunanji senzorji, trajne izbire za posamezne programe in orodja."
+
+msgid "Sensores externos"
+msgstr "Zunanji senzorji"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Zunanji senzorji (vreme, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Zunanji senzorji (tisti z njihove ikone)"
+
+msgid "Clima: o céu"
+msgstr "Vreme: nebo"
+
+msgid "Ícone de clima"
+msgstr "Ikona vremena"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Ikona vremena in zunanjih senzorjev"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Pokaži ikono vremena in zunanjih senzorjev"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Pokaži ikono vremena in zunanjih senzorjev v obvestilnem območju"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Pokaži na ikoni vremena in zunanjih senzorjev (prvi)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Pokaži na ikoni vremena in zunanjih senzorjev (drugi)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Vreme: slika neba zgoraj, prvi senzor spodaj"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Vreme: samo slika neba"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Barve vremena (rumena in modra)"
+
+msgid "O primeiro do cadastro"
+msgstr "Prvi dodani"
+
+msgid "O segundo do cadastro"
+msgstr "Drugi dodani"
+
+msgid "Endereço ou lugar"
+msgstr "Naslov ali kraj"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Vreme zunaj, omrežne naprave, pametni dom ali kateri koli naslov, ki odgovarja s številkami. Program samo bere: v njih ničesar ne spreminja."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Če ni potrjeno, se vir ne preverja."
+
+msgid "Acrescentar ▾"
+msgstr "Dodaj ▾"
+
+msgid "Editar…"
+msgstr "Uredi…"
+
+msgid "Ler agora"
+msgstr "Preberi zdaj"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Želite odstraniti {0}? Senzorji tega vira bodo izginili s seznamov, ikone in pojavnega okna."
+
+msgid "Onde este computador está"
+msgstr "Kje je ta računalnik"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Kje je ta računalnik, po lokaciji sistema Windows"
+
+msgid "Clima daqui"
+msgstr "Vreme tukaj"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Omrežna naprava (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Spletni naslov (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Poišči mesto"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Storitvi se pošlje samo položaj kraja, zaokrožen na približno en kilometer. Storitve so brezplačne in ne zahtevajo registracije."
+
+msgid "Comunidade"
+msgstr "Skupnost"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (stare naprave)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Usmerjevalniki, omrežni UPS-i, tiskalniki, NAS: SNMP je v njih običajno izklopljen. Skupnost je geslo za branje (\"public\", če je prazno) in se prenaša nešifrirano."
+
+msgid "Usuário e senha"
+msgstr "Uporabnik in geslo"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Nešifrirano (znotraj doma)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Šifrirano (TLS), s sprejemom lastnega potrdila naprave"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Program samo posluša izbrane teme in nikoli ne objavlja. Iskanje šest sekund posluša vse: prikaže se, kar pride v tem času, in kar hrani strežnik."
+
+msgid "Certificado"
+msgstr "Potrdilo"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows mu mora zaupati"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Sprejmi lastno potrdilo naprave"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Stran, ki odgovori v obliki JSON ali samo s številko. Brez uporabnika se geslo pošlje kot ključ za dostop (Bearer). Če uporabljate geslo, raje izberite https://."
+
+msgid "Ler a cada"
+msgstr "Interval branja"
+
+msgid "30 minutos"
+msgstr "30 minut"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Senzorji: potrdite tiste, ki jih želite videti"
+
+msgid "Valor agora"
+msgstr "Trenutna vrednost"
+
+msgid "Onde está"
+msgstr "Kje je"
+
+msgid "Procurar o que há"
+msgstr "Poišči razpoložljive senzorje"
+
+msgid "Acrescentar à mão…"
+msgstr "Dodaj ročno…"
+
+msgid "Nome, medida e conta…"
+msgstr "Ime, merilo in formula…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Vnesite mesto in uporabite \"Poišči mesto\" ali potrdite lokacijo sistema Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Vnesite naslov in uporabite \"Poišči razpoložljive senzorje\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in in 7timer.info, v tem vrstnem redu: če ena ne odgovori, se uporabi naslednja."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Najprej izberite kraj: vnesite mesto in uporabite \"Poišči mesto\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Najprej vnesite naslov."
+
+msgid "Escutando por seis segundos…"
+msgstr "Poslušanje šest sekund…"
+
+msgid "Procurando…"
+msgstr "Iskanje…"
+
+msgid "Procurando a cidade…"
+msgstr "Iskanje mesta…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Preverjanje lokacije računalnika v sistemu Windows…"
+
+msgid "Não deu certo: {0}."
+msgstr "Ni uspelo: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Ni kraja s tem imenom. Vnesite samo ime mesta."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Odgovor je prispel, vendar v njem ni ničesar, kar bi lahko bil senzor."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Potrdite senzorje, ki jih želite videti, in kliknite OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows ni sporočil, kje je računalnik. Lokacija je morda izklopljena v njegovih nastavitvah ali samo za namizne aplikacije."
+
+msgid "Abrir as Configurações?"
+msgstr "Želite odpreti nastavitve?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Potrdite vsaj en senzor. Če je seznam prazen, uporabite \"Poišči razpoložljive senzorje\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Vnesite ime mesta."
+
+msgid "Número (OID)"
+msgstr "Številka (OID)"
+
+msgid "Tópico"
+msgstr "Tema"
+
+msgid "Caminho no JSON"
+msgstr "Pot v JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Prazno, če je odgovor samo vrednost. Sicer imena s pikami: soba.temperatura ali seznam[0].vrednost"
+
+msgid "Multiplicar por"
+msgstr "Pomnoži s številom"
+
+msgid "E somar"
+msgstr "In prištej"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Formula pretvori prebrano število v enoto merila: iz desetink v stopinje pomnožite z 0,1; iz Fahrenheita z 0,5556 in prištejte −17,78. Sprememba merila začne grafe znova."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Številka (OID) je videti kot 1.3.6.1.2.1.1.3.0: samo števke in pike."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Vnesite celotno temo brez nadomestnih znakov + in #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Poimenujte senzor."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Formulo zapišite samo s števili, na primer 0,1 ali −5."
+
+msgid "Porcentagem"
+msgstr "Odstotek"
+
+msgid "Porcentagens"
+msgstr "Odstotki"
+
+msgid "Liga e desliga"
+msgstr "Vklop in izklop"
+
+msgid "Vento"
+msgstr "Veter"
+
+msgid "Chuva"
+msgstr "Dež"
+
+msgid "Direção"
+msgstr "Smer"
+
+msgid "Partículas"
+msgstr "Delci"
+
+msgid "Gás"
+msgstr "Plin"
+
+msgid "Ruído"
+msgstr "Hrup"
+
+msgid "Distância"
+msgstr "Razdalja"
+
+msgid "Peso"
+msgstr "Teža"
+
+msgid "Volume"
+msgstr "Prostornina"
+
+msgid "Número"
+msgstr "Število"
+
+msgid "não foi possível conectar"
+msgstr "povezave ni bilo mogoče vzpostaviti"
+
+msgid "não respondeu a tempo"
+msgstr "ni odgovora v predvidenem času"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "tega naslova ni bilo mogoče najti v omrežju"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "uporabnik, geslo ali ključ niso bili sprejeti"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "sistem Windows ne zaupa njenemu potrdilu: če je naprava vaša, izberite sprejem lastnega potrdila"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "povezava je bila zavrnjena: preverite, ali je storitev v napravi vklopljena"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "v omrežju ni poti do tega naslova"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "v tem viru ni izbran noben senzor"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "strežnik temu uporabniku ne dovoli branja izbranih tem"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "čakanje na prvo sporočilo te teme"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "vir je odgovoril, vendar brez te vrednosti"
+
+msgid "esperando a primeira resposta"
+msgstr "čakanje na prvi odgovor"
+
+msgid "última leitura: {0}"
+msgstr "zadnje branje: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "naslov ni pravilen: začeti se mora s http:// ali https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "naprava, ki je odgovorila, ne podpira MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "strežnik je odgovoril, vendar ta stran ne obstaja"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "strežnik zahteva čakanje: preveč zahtev"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "strežnik je odgovoril z napako {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "odgovor je prevelik, da bi bil od senzorja"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "strežnik ni sprejel povezave"
+
+msgid "o servidor fechou a conexão"
+msgstr "strežnik je zaprl povezavo"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "strežnik ne dovoli ogleda seznama tem: svojo dodajte ročno"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "naprava je zavrnila zahtevo (napaka {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "varna povezava ni bila sprejeta ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "varno povezavo je treba vzpostaviti znova"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "storitev je odgovorila na nepričakovan način"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "sistem Windows ne sporoča, kje je računalnik: vklopite lokacijo v njegovih nastavitvah, tudi za namizne aplikacije"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "ta sistem Windows nima lokacijske storitve: izberite mesto"
+
+msgid "falta escolher o lugar"
+msgstr "kraj še ni izbran"
+
+msgid "Nome do aparelho"
+msgstr "Ime naprave"
+
+msgid "Ligado há"
+msgstr "Čas delovanja"
+
+msgid "Uso de {0}"
+msgstr "Uporaba {0}"
+
+msgid "Autonomia"
+msgstr "Preostala avtonomija"
+
+msgid "Tensão da bateria"
+msgstr "Napetost baterije"
+
+msgid "Temperatura da bateria"
+msgstr "Temperatura baterije"
+
+msgid "Tempo na bateria"
+msgstr "Čas na bateriji"
+
+msgid "Tensão de entrada"
+msgstr "Vhodna napetost"
+
+msgid "Corrente de saída"
+msgstr "Izhodni tok"
+
+msgid "Consumo na saída"
+msgstr "Izhodna moč"
+
+msgid "Carga na saída"
+msgstr "Izhodna obremenitev"
+
+msgid "Alimentado por"
+msgstr "Vir napajanja"
+
+msgid "Desvio"
+msgstr "Obvod"
+
+msgid "Elevando a tensão"
+msgstr "Zviševanje napetosti"
+
+msgid "Reduzindo a tensão"
+msgstr "Zniževanje napetosti"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, faza {1}"
+
+msgid "Páginas impressas"
+msgstr "Natisnjene strani"
+
+msgid "desde que foi fabricada"
+msgstr "od izdelave"
+
+msgid "quanto resta, pela impressora"
+msgstr "koliko je ostalo, po podatkih tiskalnika"
+
+msgid "Temperatura do sistema"
+msgstr "Temperatura sistema"
+
+msgid "Temperatura da placa"
+msgstr "Temperatura plošče"
+
+msgid "{0}, ligada"
+msgstr "{0}, povezano"
+
+msgid "{0}, recebendo"
+msgstr "{0}, prejemanje"
+
+msgid "{0}, enviando"
+msgstr "{0}, pošiljanje"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "podatki Open-Meteo.com, licenca CC BY 4.0, brezplačno za nekomercialno uporabo"
+
+msgid "dados de wttr.in"
+msgstr "podatki wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "podatki 7timer.info, iz ameriškega modela GFS: samo napoved, brez meritev"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "podatki brightsky.dev, s postaj nemške vremenske službe (DWD): samo v Nemčiji in okolici"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Samodejno: prva, ki odgovori"
+
+msgid "hoje"
+msgstr "danes"
+
+msgid "amanhã"
+msgstr "jutri"
+
+msgid "depois de amanhã"
+msgstr "pojutrišnjem"
+
+msgid "Sensação térmica"
+msgstr "Občutena temperatura"
+
+msgid "Céu"
+msgstr "Nebo"
+
+msgid "Ponto de orvalho"
+msgstr "Rosišče"
+
+msgid "Chuva agora"
+msgstr "Dež zdaj"
+
+msgid "Nuvens"
+msgstr "Oblačnost"
+
+msgid "Rajadas"
+msgstr "Sunki vetra"
+
+msgid "Direção do vento"
+msgstr "Smer vetra"
+
+msgid "Visibilidade"
+msgstr "Vidljivost"
+
+msgid "Índice ultravioleta"
+msgstr "UV-indeks"
+
+msgid "Dia lá fora"
+msgstr "Zunaj je dan"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Kakovost zraka (ameriški indeks)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Drobni delci (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Delci (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Dušikov dioksid"
+
+msgid "Dióxido de enxofre"
+msgstr "Žveplov dioksid"
+
+msgid "Máxima de {0}"
+msgstr "Najvišja {0}"
+
+msgid "Mínima de {0}"
+msgstr "Najnižja {0}"
+
+msgid "Céu de {0}"
+msgstr "Nebo {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Verjetnost dežja {0}"
+
+msgid "Chuva de {0}"
+msgstr "Dež {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Najmočnejši veter {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Najvišji UV-indeks {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Sončni vzhod {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Sončni zahod {0}"
+
+msgid "Céu limpo"
+msgstr "Jasno"
+
+msgid "Quase limpo"
+msgstr "Pretežno jasno"
+
+msgid "Parcialmente nublado"
+msgstr "Delno oblačno"
+
+msgid "Nublado"
+msgstr "Oblačno"
+
+msgid "Nevoeiro"
+msgstr "Megla"
+
+msgid "Nevoeiro com geada"
+msgstr "Ledena megla"
+
+msgid "Garoa fraca"
+msgstr "Rahlo rosenje"
+
+msgid "Garoa"
+msgstr "Rosenje"
+
+msgid "Garoa forte"
+msgstr "Močno rosenje"
+
+msgid "Garoa congelante fraca"
+msgstr "Rahlo rosenje, ki zmrzuje"
+
+msgid "Garoa congelante"
+msgstr "Rosenje, ki zmrzuje"
+
+msgid "Chuva fraca"
+msgstr "Rahel dež"
+
+msgid "Chuva forte"
+msgstr "Močan dež"
+
+msgid "Chuva congelante fraca"
+msgstr "Rahel dež, ki zmrzuje"
+
+msgid "Chuva congelante"
+msgstr "Dež, ki zmrzuje"
+
+msgid "Neve fraca"
+msgstr "Rahlo sneženje"
+
+msgid "Neve"
+msgstr "Sneg"
+
+msgid "Neve forte"
+msgstr "Močno sneženje"
+
+msgid "Neve em grãos"
+msgstr "Zrnat sneg"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Rahle plohe"
+
+msgid "Pancadas de chuva"
+msgstr "Plohe"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Močne plohe"
+
+msgid "Pancadas de neve"
+msgstr "Snežne plohe"
+
+msgid "Pancadas de neve fortes"
+msgstr "Močne snežne plohe"
+
+msgid "Trovoada"
+msgstr "Nevihta"
+
+msgid "Trovoada com granizo"
+msgstr "Nevihta s točo"
+
+msgid "Trovoada com granizo forte"
+msgstr "Nevihta z močno točo"
+
+msgid "Números"
+msgstr "Številke"
+
+msgid "Cifrada (TLS)"
+msgstr "Šifrirano (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Strežnik MQTT"

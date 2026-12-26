@@ -137,6 +137,9 @@ const ID_MODULES: usize = 322;
 const ID_DELL: usize = 323;
 const ID_MONITORS: usize = 328;
 const ID_USB: usize = 336;
+/// Abrem a lista dos sensores externos, da aba deles e da dos ícones.
+const ID_OUTSIDE: usize = 340;
+const ID_OUTSIDE_TRAY: usize = 341;
 /// Mais o número da aba: troca de aba por comando (sem controle de origem).
 const CMD_PAGE: usize = 200;
 
@@ -471,6 +474,7 @@ pub fn open() {
         hint_boxes.push((control, with_app(|app| app.option(key, true)).unwrap_or(true)));
     }
     label(page, "Opacidade, cores e bordas: aba \"Aparência\".", back_top() + 50, 18);
+    on(page, d.add(w!("BUTTON"), crate::outsidebox::LABEL, WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_OUTSIDE_TRAY, TRAY_RIGHT, back_top() + 46, 300, 26));
 
     // --- Popup ----------------------------------------------------------------------
     // O que aparece nele: as linhas de um lado, os sensores do outro.
@@ -660,6 +664,7 @@ pub fn open() {
     column_label(page, LEFT, note, 514, 68);
     let monitors_box = on(page, d.add(w!("BUTTON"), "Perguntar aos próprios monitores (DDC/CI)", check, none, ID_MONITORS, LEFT, 584, TRAY_WIDTH, 20));
     let usb_box = on(page, d.add(w!("BUTTON"), "Perguntar aos aparelhos USB (água, fontes, mouses sem fio)", check, none, ID_USB, LEFT, 608, TRAY_WIDTH, 20));
+    on(page, d.add(w!("BUTTON"), crate::outsidebox::LABEL, WS_TABSTOP.0 | BS_PUSHBUTTON as u32, none, ID_OUTSIDE, LEFT, 632, 300, 26));
     let x = TRAY_RIGHT;
     column_heading(page, x, "Gravar as leituras", 352);
     let sensors_box = on(page, d.add(w!("BUTTON"), "Gravar as leituras dos sensores em arquivo (planilha CSV)", check | WS_GROUP.0, none, ID_SENSORS_LOG, x, 374, TRAY_WIDTH, 20));
@@ -916,13 +921,14 @@ fn marked_theme(dialog: HWND, key: &str) -> usize {
 /// A prévia: ícones de exemplo, nas cores marcadas para cada um, com o fundo
 /// marcado agora, sobre a barra de tarefas de verdade e sobre outras duas.
 fn draw_preview(dialog: HWND, item: &DRAWITEMSTRUCT) {
-    use crate::trayicons::{CPU_COLORS_KEY, DISK_COLORS_KEY, GPU_COLORS_KEY, HEAT_COLORS_KEY, NET_COLORS_KEY};
+    use crate::trayicons::{CPU_COLORS_KEY, DISK_COLORS_KEY, GPU_COLORS_KEY, HEAT_COLORS_KEY, NET_COLORS_KEY, OUTSIDE_COLORS_KEY};
     let Some(bar) = with_app(|app| app.backdrop.bar) else {
         return;
     };
     let theme = |own, key| icon::theme_colors(own, marked_theme(dialog, key));
     let (cpu, disk) = (theme(icon::CPU_COLORS, CPU_COLORS_KEY), theme(icon::DISK_COLORS, DISK_COLORS_KEY));
     let (gpu, heat) = (theme(icon::GPU_COLORS, GPU_COLORS_KEY), theme(icon::HEAT_COLORS, HEAT_COLORS_KEY));
+    let outside = theme(icon::OUTSIDE_COLORS, OUTSIDE_COLORS_KEY);
     let net = icon::net_colors(marked_theme(dialog, NET_COLORS_KEY));
     let back = chosen_back(dialog);
     let real = unsafe { GetSystemMetrics(SM_CXSMICON) };
@@ -950,6 +956,7 @@ fn draw_preview(dialog: HWND, item: &DRAWITEMSTRUCT) {
             icon::net_text(size, "1.2M", "21k", net),
             icon::usage_bars(size, inner / 3, inner / 2, gpu),
             icon::net_text(size, "54", "58", heat),
+            icon::weather(size, Some(crate::outside::weather::Sky::Partly), true, "21°", outside),
             icon::net_leds(size, 3, 1, net),
             icon::net_lights(size, icon::NET_LIGHT_ROWS, 0, net),
         ];
@@ -1268,6 +1275,11 @@ fn apply_general(dialog: HWND) {
 
     for (index, key) in crate::tray::EXTRA_KEYS.into_iter().enumerate() {
         let on = checked(dialog, ID_EXTRA + index);
+        // Só o que se mudou aqui: a caixa dos sensores externos também liga o ícone deles.
+        let before = TRAY.with_borrow(|saved| ICONS.iter().zip(saved).any(|(def, state)| def.extra == Some(index) && state.on));
+        if on == before {
+            continue;
+        }
         with_app(|app| app.set_option(key, on));
         crate::set_extra_icon(index, on);
     }
@@ -1404,6 +1416,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
                     }
                 }
                 ID_KEEP_LIST if code == BN_CLICKED => crate::keeplist::open(hwnd),
+                ID_OUTSIDE | ID_OUTSIDE_TRAY if code == BN_CLICKED => crate::outsidebox::open(hwnd),
                 ID_STATUS_FIELDS if code == BN_CLICKED => crate::window::choose_status_fields(hwnd),
                 ID_DEFAULTS if code == BN_CLICKED => crate::defaults::open(hwnd),
                 ID_SPLITS if code == BN_CLICKED => crate::window::restore_splits(),

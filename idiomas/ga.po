@@ -21459,3 +21459,630 @@ msgstr "ceadaíonn trácht amach"
 
 msgid "barram a saída"
 msgstr "cuireann bac ar thrácht amach"
+
+msgid "Clima"
+msgstr "Aimsir"
+
+msgid "Clima e sensores externos"
+msgstr "Aimsir agus braiteoirí seachtracha"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Aimsir agus braiteoirí seachtracha — níl aon cheann cláraithe: deaschliceáil"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Teorainneacha na mbraiteoirí, na braiteoirí seachtracha, roghanna buana gach ríomhchláir agus na huirlisí."
+
+msgid "Sensores externos"
+msgstr "Braiteoirí seachtracha"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Braiteoirí seachtracha (aimsir, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Braiteoirí seachtracha (cinn a ndeilbhín)"
+
+msgid "Clima: o céu"
+msgstr "Aimsir: an spéir"
+
+msgid "Ícone de clima"
+msgstr "Deilbhín aimsire"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Deilbhín na haimsire agus na mbraiteoirí seachtracha"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Taispeáin deilbhín na haimsire agus na mbraiteoirí seachtracha"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Taispeáin deilbhín na haimsire agus na mbraiteoirí seachtracha sa tráidire"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Taispeáin i ndeilbhín na haimsire agus na mbraiteoirí seachtracha (an chéad cheann)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Taispeáin i ndeilbhín na haimsire agus na mbraiteoirí seachtracha (an dara ceann)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Aimsir: pictiúr na spéire thuas, an chéad bhraiteoir thíos"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Aimsir: pictiúr na spéire amháin"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Dathanna na haimsire (buí agus gorm)"
+
+msgid "O primeiro do cadastro"
+msgstr "An chéad cheann cláraithe"
+
+msgid "O segundo do cadastro"
+msgstr "An dara ceann cláraithe"
+
+msgid "Endereço ou lugar"
+msgstr "Seoladh nó áit"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "An aimsir lasmuigh, gléasanna líonra, an teach cliste nó seoladh ar bith a fhreagraíonn le huimhreacha. Ní dhéanann an ríomhchlár ach léamh: ní athraítear aon rud iontu."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Mura bhfuil tic leis, ní cheistítear an fhoinse."
+
+msgid "Acrescentar ▾"
+msgstr "Cuir leis ▾"
+
+msgid "Editar…"
+msgstr "Cuir in eagar…"
+
+msgid "Ler agora"
+msgstr "Léigh anois"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Bain {0}? Imeoidh a chuid braiteoirí ó na liostaí, ón deilbhín agus ón bpreabfhuinneog."
+
+msgid "Onde este computador está"
+msgstr "An áit a bhfuil an ríomhaire seo"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "An áit a bhfuil an ríomhaire seo, de réir shuíomh Windows"
+
+msgid "Clima daqui"
+msgstr "Aimsir anseo"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Gléas líonra (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Seoladh gréasáin (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Aimsigh an chathair"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Ní théann chuig an tseirbhís ach suíomh na háite, slánaithe go dtí thart ar chiliméadar amháin. Tá siad saor in aisce agus níl clárú ag teastáil."
+
+msgid "Comunidade"
+msgstr "Pobal"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (seanghléasanna)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Ródairí, UPSanna líonra, printéirí, NAS: is gnách SNMP a bheith múchta iontu. Is é an pobal an pasfhocal léitheoireachta (\"public\" má tá sé folamh) agus seoltar gan chriptiú é."
+
+msgid "Usuário e senha"
+msgstr "Úsáideoir agus pasfhocal"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Gan chriptiú (sa bhaile)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Criptithe (TLS), ag glacadh le teastas an ghléis féin"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Ní dhéanann an ríomhchlár ach éisteacht leis na topaicí a bhfuil tic leo, ní fhoilsíonn sé riamh. Le linn cuardaigh éisteann sé leo go léir ar feadh sé soicind: taispeántar pé rud a théann thart, agus an méid a choinníonn an freastalaí."
+
+msgid "Certificado"
+msgstr "Teastas"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Ní mór do Windows muinín a bheith aige as"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Glac le teastas an ghléis féin"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Leathanach a fhreagraíonn i JSON nó le huimhir amháin. Gan úsáideoir, seoltar an pasfhocal mar eochair rochtana (Bearer). Is fearr https:// nuair atá pasfhocal ann."
+
+msgid "Ler a cada"
+msgstr "Léigh gach"
+
+msgid "30 minutos"
+msgstr "30 nóiméad"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Braiteoirí: cuir tic leis na cinn is mian leat a fheiceáil"
+
+msgid "Valor agora"
+msgstr "Luach anois"
+
+msgid "Onde está"
+msgstr "Cá bhfuil sé"
+
+msgid "Procurar o que há"
+msgstr "Cuardaigh a bhfuil ann"
+
+msgid "Acrescentar à mão…"
+msgstr "Cuir leis de láimh…"
+
+msgid "Nome, medida e conta…"
+msgstr "Ainm, tomhas agus foirmle…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Scríobh an chathair agus úsáid \"Aimsigh an chathair\", nó cuir tic le suíomh Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Scríobh an seoladh agus úsáid \"Cuardaigh a bhfuil ann\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in agus 7timer.info, san ord seo: mura bhfreagraíonn ceann amháin, úsáidtear an chéad cheann eile."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Roghnaigh an áit ar dtús: scríobh an chathair agus úsáid \"Aimsigh an chathair\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Scríobh an seoladh ar dtús."
+
+msgid "Escutando por seis segundos…"
+msgstr "Ag éisteacht ar feadh sé soicind…"
+
+msgid "Procurando…"
+msgstr "Ag cuardach…"
+
+msgid "Procurando a cidade…"
+msgstr "Ag cuardach na cathrach…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Ag fiafraí de Windows cá bhfuil an ríomhaire…"
+
+msgid "Não deu certo: {0}."
+msgstr "Níor éirigh leis: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Níl aon áit ann leis an ainm seo. Ná scríobh ach ainm na cathrach."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "D'fhreagair sé, ach níl aon rud ann a d'fhéadfadh a bheith ina bhraiteoir."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Cuir tic leis na braiteoirí is mian leat a fheiceáil agus deimhnigh le OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Níor thug Windows le fios cá bhfuil an ríomhaire. B'fhéidir go bhfuil an suíomh múchta ina Shocruithe, nó d'fheidhmchláir deisce amháin."
+
+msgid "Abrir as Configurações?"
+msgstr "Oscail Socruithe?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Cuir tic le braiteoir amháin ar a laghad. Má tá an liosta folamh, úsáid \"Cuardaigh a bhfuil ann\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Scríobh ainm na cathrach."
+
+msgid "Número (OID)"
+msgstr "Uimhir (OID)"
+
+msgid "Tópico"
+msgstr "Topaic"
+
+msgid "Caminho no JSON"
+msgstr "Conair sa JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Folamh, mura bhfuil sa fhreagra ach an luach. Seachas sin, na hainmneacha le poncanna eatarthu: seomra.teocht, nó liosta[0].luach"
+
+msgid "Multiplicar por"
+msgstr "Iolraigh faoi"
+
+msgid "E somar"
+msgstr "Agus suimigh"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Tugann an fhoirmle an uimhir a léadh go haonad an tomhais: ó dheichithe go céimeanna, iolraigh faoi 0.1; ó Fahrenheit, faoi 0.5556 agus suimigh −17.78. Tosaíonn na cairteacha as an nua má athraítear an tomhas."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Tá an uimhir (OID) cosúil le 1.3.6.1.2.1.1.3.0: digití agus poncanna amháin."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Scríobh an topaic iomlán, gan na saoróga + agus #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Tabhair ainm ar an mbraiteoir."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Scríobh an fhoirmle le huimhreacha amháin, mar shampla 0.1 nó −5."
+
+msgid "Porcentagem"
+msgstr "Céatadán"
+
+msgid "Porcentagens"
+msgstr "Céatadáin"
+
+msgid "Liga e desliga"
+msgstr "Ar siúl nó as"
+
+msgid "Vento"
+msgstr "Gaoth"
+
+msgid "Chuva"
+msgstr "Báisteach"
+
+msgid "Direção"
+msgstr "Treo"
+
+msgid "Partículas"
+msgstr "Cáithníní"
+
+msgid "Gás"
+msgstr "Gás"
+
+msgid "Ruído"
+msgstr "Torann"
+
+msgid "Distância"
+msgstr "Fad"
+
+msgid "Peso"
+msgstr "Meáchan"
+
+msgid "Volume"
+msgstr "Toirt"
+
+msgid "Número"
+msgstr "Uimhir"
+
+msgid "não foi possível conectar"
+msgstr "níorbh fhéidir ceangal"
+
+msgid "não respondeu a tempo"
+msgstr "níor fhreagair sé in am"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "níor aimsíodh an seoladh seo ar an líonra"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "níor glacadh leis an úsáideoir, leis an bpasfhocal ná leis an eochair"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "níl muinín ag Windows as a theastas: más leatsa an gléas, roghnaigh glacadh lena theastas féin"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "diúltaíodh don cheangal: seiceáil go bhfuil an tseirbhís ar siúl ann"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "níl aon bhealach líonra chuig an seoladh seo"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "níl aon bhraiteoir roghnaithe san fhoinse seo"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "ní ligeann an freastalaí don úsáideoir seo na topaicí roghnaithe a léamh"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "ag fanacht leis an gcéad teachtaireacht den topaic seo"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "d'fhreagair an fhoinse, ach gan an luach seo"
+
+msgid "esperando a primeira resposta"
+msgstr "ag fanacht leis an gcéad fhreagra"
+
+msgid "última leitura: {0}"
+msgstr "léamh deireanach: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "níl an seoladh ceart: tosaíonn sé le http:// nó https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "ní labhraíonn an rud a d'fhreagair MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "d'fhreagair an freastalaí, ach níl an leathanach seo ann"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "d'iarr an freastalaí fanacht: an iomarca iarratas"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "d'fhreagair an freastalaí le hearráid {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "tá an freagra rómhór le bheith ó bhraiteoir"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "níor ghlac an freastalaí leis an gceangal"
+
+msgid "o servidor fechou a conexão"
+msgstr "dhún an freastalaí an ceangal"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "ní cheadaíonn an freastalaí liosta na dtopaicí a fheiceáil: cuir do cheann féin leis de láimh"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "dhiúltaigh an gléas don iarratas (earráid {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "níor glacadh leis an gceangal slán ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "ní mór an ceangal slán a thosú arís"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "d'fhreagair an tseirbhís ar bhealach gan choinne"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "ní thugann Windows le fios cá bhfuil an ríomhaire: cuir an suíomh ar siúl ina Shocruithe, d'fheidhmchláir deisce freisin"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "níl an tseirbhís suímh ag an Windows seo: roghnaigh an chathair"
+
+msgid "falta escolher o lugar"
+msgstr "níl an áit roghnaithe fós"
+
+msgid "Nome do aparelho"
+msgstr "Ainm an ghléis"
+
+msgid "Ligado há"
+msgstr "Ar siúl le"
+
+msgid "Uso de {0}"
+msgstr "Úsáid {0}"
+
+msgid "Autonomia"
+msgstr "Am rite fágtha"
+
+msgid "Tensão da bateria"
+msgstr "Voltas an chadhnra"
+
+msgid "Temperatura da bateria"
+msgstr "Teocht an chadhnra"
+
+msgid "Tempo na bateria"
+msgstr "Am ar chadhnra"
+
+msgid "Tensão de entrada"
+msgstr "Voltas ionchuir"
+
+msgid "Corrente de saída"
+msgstr "Sruth aschuir"
+
+msgid "Consumo na saída"
+msgstr "Cumhacht aschuir"
+
+msgid "Carga na saída"
+msgstr "Lód aschuir"
+
+msgid "Alimentado por"
+msgstr "Cumhacht ó"
+
+msgid "Desvio"
+msgstr "Seachbhealach"
+
+msgid "Elevando a tensão"
+msgstr "Ag ardú an voltais"
+
+msgid "Reduzindo a tensão"
+msgstr "Ag ísliú an voltais"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, pas {1}"
+
+msgid "Páginas impressas"
+msgstr "Leathanaigh phriontáilte"
+
+msgid "desde que foi fabricada"
+msgstr "ó rinneadh é"
+
+msgid "quanto resta, pela impressora"
+msgstr "a bhfuil fágtha, de réir an phrintéara"
+
+msgid "Temperatura do sistema"
+msgstr "Teocht an chórais"
+
+msgid "Temperatura da placa"
+msgstr "Teocht an chláir"
+
+msgid "{0}, ligada"
+msgstr "{0}, ceangailte"
+
+msgid "{0}, recebendo"
+msgstr "{0}, á fháil"
+
+msgid "{0}, enviando"
+msgstr "{0}, á sheoladh"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "sonraí ó Open-Meteo.com, ceadúnas CC BY 4.0, saor in aisce d'úsáid neamhthráchtála"
+
+msgid "dados de wttr.in"
+msgstr "sonraí ó wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "sonraí ó 7timer.info, ón tsamhail Mheiriceánach GFS: réamhaisnéis amháin, gan tomhas"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "sonraí ó brightsky.dev, ó stáisiúin sheirbhís aimsire na Gearmáine (DWD): sa Ghearmáin agus timpeall uirthi amháin"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Uathoibríoch: an chéad cheann a fhreagraíonn"
+
+msgid "hoje"
+msgstr "inniu"
+
+msgid "amanhã"
+msgstr "amárach"
+
+msgid "depois de amanhã"
+msgstr "arú amárach"
+
+msgid "Sensação térmica"
+msgstr "Teocht a mhothaítear"
+
+msgid "Céu"
+msgstr "Spéir"
+
+msgid "Ponto de orvalho"
+msgstr "Drúchtphointe"
+
+msgid "Chuva agora"
+msgstr "Báisteach anois"
+
+msgid "Nuvens"
+msgstr "Scamaill"
+
+msgid "Rajadas"
+msgstr "Séideáin"
+
+msgid "Direção do vento"
+msgstr "Treo na gaoithe"
+
+msgid "Visibilidade"
+msgstr "Léargas"
+
+msgid "Índice ultravioleta"
+msgstr "Innéacs UV"
+
+msgid "Dia lá fora"
+msgstr "Solas lae lasmuigh"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Caighdeán an aeir (innéacs SAM)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Cáithníní mína (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "Cáithníní (PM10)"
+
+msgid "Ozônio"
+msgstr "Ózón"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Dé-ocsaíd nítrigine"
+
+msgid "Dióxido de enxofre"
+msgstr "Dé-ocsaíd sulfair"
+
+msgid "Máxima de {0}"
+msgstr "Uasteocht {0}"
+
+msgid "Mínima de {0}"
+msgstr "Íosteocht {0}"
+
+msgid "Céu de {0}"
+msgstr "Spéir {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Seans báistí {0}"
+
+msgid "Chuva de {0}"
+msgstr "Báisteach {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Gaoth is láidre {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Innéacs UV is airde {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Éirí na gréine {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Luí na gréine {0}"
+
+msgid "Céu limpo"
+msgstr "Spéir ghlan"
+
+msgid "Quase limpo"
+msgstr "Glan den chuid is mó"
+
+msgid "Parcialmente nublado"
+msgstr "Breacscamallach"
+
+msgid "Nublado"
+msgstr "Scamallach"
+
+msgid "Nevoeiro"
+msgstr "Ceo"
+
+msgid "Nevoeiro com geada"
+msgstr "Ceo reoiteach"
+
+msgid "Garoa fraca"
+msgstr "Ceobhrán éadrom"
+
+msgid "Garoa"
+msgstr "Ceobhrán"
+
+msgid "Garoa forte"
+msgstr "Ceobhrán trom"
+
+msgid "Garoa congelante fraca"
+msgstr "Ceobhrán reoiteach éadrom"
+
+msgid "Garoa congelante"
+msgstr "Ceobhrán reoiteach"
+
+msgid "Chuva fraca"
+msgstr "Báisteach éadrom"
+
+msgid "Chuva forte"
+msgstr "Báisteach throm"
+
+msgid "Chuva congelante fraca"
+msgstr "Báisteach reoiteach éadrom"
+
+msgid "Chuva congelante"
+msgstr "Báisteach reoiteach"
+
+msgid "Neve fraca"
+msgstr "Sneachta éadrom"
+
+msgid "Neve"
+msgstr "Sneachta"
+
+msgid "Neve forte"
+msgstr "Sneachta trom"
+
+msgid "Neve em grãos"
+msgstr "Gráinní sneachta"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Ceathanna éadroma"
+
+msgid "Pancadas de chuva"
+msgstr "Ceathanna"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Ceathanna troma"
+
+msgid "Pancadas de neve"
+msgstr "Ceathanna sneachta"
+
+msgid "Pancadas de neve fortes"
+msgstr "Ceathanna troma sneachta"
+
+msgid "Trovoada"
+msgstr "Stoirm thoirní"
+
+msgid "Trovoada com granizo"
+msgstr "Stoirm thoirní le clocha sneachta"
+
+msgid "Trovoada com granizo forte"
+msgstr "Stoirm thoirní le clocha sneachta troma"
+
+msgid "Números"
+msgstr "Uimhreacha"
+
+msgid "Cifrada (TLS)"
+msgstr "Criptithe (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Freastalaí MQTT"

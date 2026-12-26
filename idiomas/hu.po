@@ -21459,3 +21459,630 @@ msgstr "kimenő engedélyezése"
 
 msgid "barram a saída"
 msgstr "kimenő tiltása"
+
+msgid "Clima"
+msgstr "Időjárás"
+
+msgid "Clima e sensores externos"
+msgstr "Időjárás és külső érzékelők"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Időjárás és külső érzékelők — nincs felvéve egy sem: kattintson a jobb gombbal"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Az érzékelők határértékei, a külső érzékelők, az egyes programok állandó beállításai és az eszközök."
+
+msgid "Sensores externos"
+msgstr "Külső érzékelők"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Külső érzékelők (időjárás, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Külső érzékelők (az ikonjukon láthatók)"
+
+msgid "Clima: o céu"
+msgstr "Időjárás: az égbolt"
+
+msgid "Ícone de clima"
+msgstr "Időjárás ikonja"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Időjárás és külső érzékelők ikonja"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Az időjárás és a külső érzékelők ikonjának megjelenítése"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Az időjárás és a külső érzékelők ikonjának megjelenítése a tálcán"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Megjelenítés az időjárás és a külső érzékelők ikonján (első)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Megjelenítés az időjárás és a külső érzékelők ikonján (második)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Időjárás: felül az égbolt képe, alul az első érzékelő"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Időjárás: csak az égbolt képe"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Az időjárás színei (sárga és kék)"
+
+msgid "O primeiro do cadastro"
+msgstr "Az elsőként felvett"
+
+msgid "O segundo do cadastro"
+msgstr "A másodikként felvett"
+
+msgid "Endereço ou lugar"
+msgstr "Cím vagy hely"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "A kinti időjárás, hálózati eszközök, az okosotthon vagy bármilyen cím, amely számokkal válaszol. A program csak olvas: semmit sem módosít rajtuk."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Ha nincs bejelölve, a program nem kérdezi le a forrást."
+
+msgid "Acrescentar ▾"
+msgstr "Hozzáadás ▾"
+
+msgid "Editar…"
+msgstr "Szerkesztés…"
+
+msgid "Ler agora"
+msgstr "Olvasás most"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Eltávolítja ezt: {0}? Az érzékelői eltűnnek a listákból, az ikonról és az előugró panelről."
+
+msgid "Onde este computador está"
+msgstr "A számítógép tartózkodási helye"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "A számítógép tartózkodási helye a Windows helymeghatározása alapján"
+
+msgid "Clima daqui"
+msgstr "Helyi időjárás"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Hálózati eszköz (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Webcím (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Város keresése"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "A szolgáltatás csak a hely koordinátáit kapja meg, körülbelül egy kilométerre kerekítve. A szolgáltatások ingyenesek, és nem kell hozzájuk regisztráció."
+
+msgid "Comunidade"
+msgstr "Közösség"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (régi eszközök)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Útválasztók, hálózati szünetmentes tápegységek, nyomtatók, NAS-ok: az SNMP ezeken általában ki van kapcsolva. A közösség az olvasási jelszó (üresen „public”), és titkosítás nélkül halad a hálózaton."
+
+msgid "Usuário e senha"
+msgstr "Felhasználó és jelszó"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Titkosítatlan (otthoni hálózaton)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Titkosított (TLS), az eszköz saját tanúsítványának elfogadásával"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "A program csak figyeli a bejelölt témaköröket, soha nem tesz közzé semmit. A keresés hat másodpercig mindet figyeli: az jelenik meg, ami közben érkezik, és amit a kiszolgáló megőriz."
+
+msgid "Certificado"
+msgstr "Tanúsítvány"
+
+msgid "O Windows tem de confiar nele"
+msgstr "A Windowsnak meg kell bíznia benne"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Az eszköz saját tanúsítványának elfogadása"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Olyan oldal, amely JSON formátumban vagy egyetlen számmal válaszol. Felhasználó nélkül a jelszó hozzáférési kulcsként (Bearer) lesz elküldve. Ha van jelszó, inkább https:// címet használjon."
+
+msgid "Ler a cada"
+msgstr "Olvasás gyakorisága"
+
+msgid "30 minutos"
+msgstr "30 perc"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Érzékelők: jelölje be, melyeket szeretné látni"
+
+msgid "Valor agora"
+msgstr "Jelenlegi érték"
+
+msgid "Onde está"
+msgstr "Hol található"
+
+msgid "Procurar o que há"
+msgstr "Elérhető érzékelők keresése"
+
+msgid "Acrescentar à mão…"
+msgstr "Hozzáadás kézzel…"
+
+msgid "Nome, medida e conta…"
+msgstr "Név, mértékegység és képlet…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Írja be a várost, és használja a „Város keresése” gombot, vagy jelölje be a Windows helymeghatározását."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Írja be a címet, és használja az „Elérhető érzékelők keresése” gombot."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in és 7timer.info, ebben a sorrendben: ha az egyik nem válaszol, a következő lép a helyére."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Előbb válassza ki a helyet: írja be a várost, és használja a „Város keresése” gombot."
+
+msgid "Escreva antes o endereço."
+msgstr "Előbb írja be a címet."
+
+msgid "Escutando por seis segundos…"
+msgstr "Figyelés hat másodpercig…"
+
+msgid "Procurando…"
+msgstr "Keresés…"
+
+msgid "Procurando a cidade…"
+msgstr "Város keresése…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "A számítógép helyének lekérdezése a Windowstól…"
+
+msgid "Não deu certo: {0}."
+msgstr "Nem sikerült: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Nincs ilyen nevű hely. Csak a város nevét írja be."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Válaszolt, de semmi olyat nem küldött, ami érzékelő lehetne."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Jelölje be a látni kívánt érzékelőket, és hagyja jóvá az OK gombbal."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "A Windows nem adta meg, hol van a számítógép. Lehet, hogy a helymeghatározás ki van kapcsolva a Windows beállításaiban, vagy csak az asztali alkalmazások számára van letiltva."
+
+msgid "Abrir as Configurações?"
+msgstr "Megnyitja a Beállításokat?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Jelöljön be legalább egy érzékelőt. Ha a lista üres, használja az „Elérhető érzékelők keresése” gombot."
+
+msgid "Escreva o nome da cidade."
+msgstr "Írja be a város nevét."
+
+msgid "Número (OID)"
+msgstr "Szám (OID)"
+
+msgid "Tópico"
+msgstr "Témakör"
+
+msgid "Caminho no JSON"
+msgstr "Útvonal a JSON-ban"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Üres, ha a válasz maga az érték. Egyébként a nevek pontokkal elválasztva: szoba.hőmérséklet vagy lista[0].érték"
+
+msgid "Multiplicar por"
+msgstr "Szorzás ezzel"
+
+msgid "E somar"
+msgstr "Majd hozzáadás"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "A képlet a kiolvasott számot a mértékegységre váltja át: tizedekről fokra szorozzon 0,1-del; Fahrenheitről 0,5556-del, majd adjon hozzá −17,78-at. A mértékegység módosításakor a grafikonok elölről kezdődnek."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "A szám (OID) ilyen alakú: 1.3.6.1.2.1.1.3.0, csak számjegyek és pontok."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "A teljes témakört írja be, a + és # helyettesítő karakterek nélkül."
+
+msgid "Dê um nome ao sensor."
+msgstr "Adjon nevet az érzékelőnek."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "A képletbe csak számokat írjon, például 0,1 vagy −5."
+
+msgid "Porcentagem"
+msgstr "Százalék"
+
+msgid "Porcentagens"
+msgstr "Százalékok"
+
+msgid "Liga e desliga"
+msgstr "Be és ki"
+
+msgid "Vento"
+msgstr "Szél"
+
+msgid "Chuva"
+msgstr "Eső"
+
+msgid "Direção"
+msgstr "Irány"
+
+msgid "Partículas"
+msgstr "Részecskék"
+
+msgid "Gás"
+msgstr "Gáz"
+
+msgid "Ruído"
+msgstr "Zaj"
+
+msgid "Distância"
+msgstr "Távolság"
+
+msgid "Peso"
+msgstr "Tömeg"
+
+msgid "Volume"
+msgstr "Térfogat"
+
+msgid "Número"
+msgstr "Szám"
+
+msgid "não foi possível conectar"
+msgstr "nem sikerült kapcsolódni"
+
+msgid "não respondeu a tempo"
+msgstr "nem válaszolt időben"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "ez a cím nem található a hálózaton"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "a felhasználó, a jelszó vagy a kulcs nem lett elfogadva"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "a Windows nem bízik meg a tanúsítványában: ha az eszköz az Öné, válassza a saját tanúsítvány elfogadását"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "a kapcsolat el lett utasítva: ellenőrizze, hogy a szolgáltatás be van-e kapcsolva az eszközön"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "nincs hálózati útvonal ehhez a címhez"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "nincs kiválasztott érzékelő ebben a forrásban"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "a kiszolgáló nem engedi, hogy ez a felhasználó olvassa a kiválasztott témaköröket"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "várakozás a témakör első üzenetére"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "a forrás válaszolt, de ez az adat hiányzik"
+
+msgid "esperando a primeira resposta"
+msgstr "várakozás az első válaszra"
+
+msgid "última leitura: {0}"
+msgstr "utolsó olvasás: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "a cím nem megfelelő: http:// vagy https:// az eleje"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "ami válaszolt, nem ismeri az MQTT protokollt"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "a kiszolgáló válaszolt, de ez az oldal nem létezik"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "a kiszolgáló várakozást kért: túl sok a kérés"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "a kiszolgáló hibával válaszolt: {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "a válasz túl nagy ahhoz, hogy érzékelőtől származzon"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "a kiszolgáló nem fogadta el a kapcsolatot"
+
+msgid "o servidor fechou a conexão"
+msgstr "a kiszolgáló lezárta a kapcsolatot"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "a kiszolgáló nem engedi megtekinteni a témakörök listáját: adja hozzá kézzel a sajátját"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "az eszköz elutasította a kérést (hiba: {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "a biztonságos kapcsolat nem lett elfogadva ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "a biztonságos kapcsolatot újra kell kezdeni"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "a szolgáltatás váratlan módon válaszolt"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "a Windows nem adja meg, hol van a számítógép: kapcsolja be a helymeghatározást a Windows beállításaiban, az asztali alkalmazások számára is"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "ebben a Windowsban nincs helymeghatározó szolgáltatás: válassza ki a várost"
+
+msgid "falta escolher o lugar"
+msgstr "még ki kell választani a helyet"
+
+msgid "Nome do aparelho"
+msgstr "Eszköz neve"
+
+msgid "Ligado há"
+msgstr "Bekapcsolva ennyi ideje"
+
+msgid "Uso de {0}"
+msgstr "{0} használata"
+
+msgid "Autonomia"
+msgstr "Áthidalási idő"
+
+msgid "Tensão da bateria"
+msgstr "Akkumulátor feszültsége"
+
+msgid "Temperatura da bateria"
+msgstr "Akkumulátor hőmérséklete"
+
+msgid "Tempo na bateria"
+msgstr "Akkumulátoros üzem ideje"
+
+msgid "Tensão de entrada"
+msgstr "Bemeneti feszültség"
+
+msgid "Corrente de saída"
+msgstr "Kimeneti áramerősség"
+
+msgid "Consumo na saída"
+msgstr "Kimeneti teljesítmény"
+
+msgid "Carga na saída"
+msgstr "Kimeneti terhelés"
+
+msgid "Alimentado por"
+msgstr "Tápellátás forrása"
+
+msgid "Desvio"
+msgstr "Megkerülő ág"
+
+msgid "Elevando a tensão"
+msgstr "Feszültség növelése"
+
+msgid "Reduzindo a tensão"
+msgstr "Feszültség csökkentése"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, {1}. fázis"
+
+msgid "Páginas impressas"
+msgstr "Kinyomtatott oldalak"
+
+msgid "desde que foi fabricada"
+msgstr "a gyártása óta"
+
+msgid "quanto resta, pela impressora"
+msgstr "a hátralévő mennyiség a nyomtató szerint"
+
+msgid "Temperatura do sistema"
+msgstr "Rendszer hőmérséklete"
+
+msgid "Temperatura da placa"
+msgstr "Alaplap hőmérséklete"
+
+msgid "{0}, ligada"
+msgstr "{0}, csatlakoztatva"
+
+msgid "{0}, recebendo"
+msgstr "{0}, fogadás"
+
+msgid "{0}, enviando"
+msgstr "{0}, küldés"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "adatok: Open-Meteo.com, CC BY 4.0 licenc, nem kereskedelmi célra ingyenes"
+
+msgid "dados de wttr.in"
+msgstr "adatok: wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "adatok: 7timer.info, az amerikai GFS-modellből: csak előrejelzés, mérés nélkül"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "adatok: brightsky.dev, a német meteorológiai szolgálat (DWD) állomásairól: csak Németországban és környékén"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automatikus: az elsőként válaszoló"
+
+msgid "hoje"
+msgstr "ma"
+
+msgid "amanhã"
+msgstr "holnap"
+
+msgid "depois de amanhã"
+msgstr "holnapután"
+
+msgid "Sensação térmica"
+msgstr "Hőérzet"
+
+msgid "Céu"
+msgstr "Égbolt"
+
+msgid "Ponto de orvalho"
+msgstr "Harmatpont"
+
+msgid "Chuva agora"
+msgstr "Eső most"
+
+msgid "Nuvens"
+msgstr "Felhőzet"
+
+msgid "Rajadas"
+msgstr "Széllökések"
+
+msgid "Direção do vento"
+msgstr "Szélirány"
+
+msgid "Visibilidade"
+msgstr "Látótávolság"
+
+msgid "Índice ultravioleta"
+msgstr "UV-index"
+
+msgid "Dia lá fora"
+msgstr "Nappal van odakint"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Levegőminőség (amerikai index)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Finom részecskék (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Részecskék (PM10)"
+
+msgid "Ozônio"
+msgstr "Ózon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Nitrogén-dioxid"
+
+msgid "Dióxido de enxofre"
+msgstr "Kén-dioxid"
+
+msgid "Máxima de {0}"
+msgstr "Maximum {0}"
+
+msgid "Mínima de {0}"
+msgstr "Minimum {0}"
+
+msgid "Céu de {0}"
+msgstr "Égbolt {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Eső esélye {0}"
+
+msgid "Chuva de {0}"
+msgstr "Eső {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Legerősebb szél {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Legmagasabb UV-index {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Napkelte {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Napnyugta {0}"
+
+msgid "Céu limpo"
+msgstr "Derült"
+
+msgid "Quase limpo"
+msgstr "Többnyire derült"
+
+msgid "Parcialmente nublado"
+msgstr "Részben felhős"
+
+msgid "Nublado"
+msgstr "Felhős"
+
+msgid "Nevoeiro"
+msgstr "Köd"
+
+msgid "Nevoeiro com geada"
+msgstr "Zúzmarás köd"
+
+msgid "Garoa fraca"
+msgstr "Gyenge szitálás"
+
+msgid "Garoa"
+msgstr "Szitálás"
+
+msgid "Garoa forte"
+msgstr "Erős szitálás"
+
+msgid "Garoa congelante fraca"
+msgstr "Gyenge ónos szitálás"
+
+msgid "Garoa congelante"
+msgstr "Ónos szitálás"
+
+msgid "Chuva fraca"
+msgstr "Gyenge eső"
+
+msgid "Chuva forte"
+msgstr "Erős eső"
+
+msgid "Chuva congelante fraca"
+msgstr "Gyenge ónos eső"
+
+msgid "Chuva congelante"
+msgstr "Ónos eső"
+
+msgid "Neve fraca"
+msgstr "Gyenge havazás"
+
+msgid "Neve"
+msgstr "Havazás"
+
+msgid "Neve forte"
+msgstr "Erős havazás"
+
+msgid "Neve em grãos"
+msgstr "Szemcsés hó"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Gyenge záporok"
+
+msgid "Pancadas de chuva"
+msgstr "Záporok"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Erős záporok"
+
+msgid "Pancadas de neve"
+msgstr "Hózáporok"
+
+msgid "Pancadas de neve fortes"
+msgstr "Erős hózáporok"
+
+msgid "Trovoada"
+msgstr "Zivatar"
+
+msgid "Trovoada com granizo"
+msgstr "Zivatar jégesővel"
+
+msgid "Trovoada com granizo forte"
+msgstr "Zivatar erős jégesővel"
+
+msgid "Números"
+msgstr "Számok"
+
+msgid "Cifrada (TLS)"
+msgstr "Titkosított (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT-kiszolgáló"

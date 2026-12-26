@@ -44,7 +44,7 @@ pub struct App {
     pub alerts: Vec<Alert>,
     pub notice: H,
     /// Quais ícones estão na bandeja.
-    pub icons: [bool; 4],
+    pub icons: [bool; crate::tray::ICONS.len()],
     pub hover: Option<Point>,
     pub font: H,
     pub bold: H,

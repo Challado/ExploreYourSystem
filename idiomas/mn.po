@@ -21459,3 +21459,630 @@ msgstr "гарах урсгалыг зөвшөөрдөг"
 
 msgid "barram a saída"
 msgstr "гарах урсгалыг хориглодог"
+
+msgid "Clima"
+msgstr "Цаг агаар"
+
+msgid "Clima e sensores externos"
+msgstr "Цаг агаар ба гадаад мэдрэгч"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Цаг агаар ба гадаад мэдрэгч — бүртгэсэн зүйл алга: хулганы баруун товчийг дарна уу"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Мэдрэгчийн хязгаар, гадаад мэдрэгч, програм бүрийн байнгын сонголт болон хэрэгслүүд."
+
+msgid "Sensores externos"
+msgstr "Гадаад мэдрэгч"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Гадаад мэдрэгч (цаг агаар, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Гадаад мэдрэгч (дүрсэнд нь сонгосон)"
+
+msgid "Clima: o céu"
+msgstr "Цаг агаар: тэнгэр"
+
+msgid "Ícone de clima"
+msgstr "Цаг агаарын дүрс"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Цаг агаар ба гадаад мэдрэгчийн дүрс"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Цаг агаар ба гадаад мэдрэгчийн дүрсийг харуулах"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Цаг агаар ба гадаад мэдрэгчийн дүрсийг мэдэгдлийн хэсэгт харуулах"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Цаг агаар ба гадаад мэдрэгчийн дүрсэнд харуулах (эхний)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Цаг агаар ба гадаад мэдрэгчийн дүрсэнд харуулах (хоёр дахь)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Цаг агаар: дээр нь тэнгэрийн зураг, доор нь эхний мэдрэгч"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Цаг агаар: зөвхөн тэнгэрийн зураг"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Цаг агаарын өнгө (шар ба цэнхэр)"
+
+msgid "O primeiro do cadastro"
+msgstr "Бүртгэсэн эхний мэдрэгч"
+
+msgid "O segundo do cadastro"
+msgstr "Бүртгэсэн хоёр дахь мэдрэгч"
+
+msgid "Endereço ou lugar"
+msgstr "Хаяг эсвэл газар"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Гаднах цаг агаар, сүлжээний төхөөрөмж, ухаалаг гэр эсвэл тоогоор хариулдаг дурын хаяг. Програм зөвхөн уншдаг: тэдгээрт юу ч өөрчлөхгүй."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Тэмдэглэгээг авбал эх сурвалжаас асуухгүй."
+
+msgid "Acrescentar ▾"
+msgstr "Нэмэх ▾"
+
+msgid "Editar…"
+msgstr "Засах…"
+
+msgid "Ler agora"
+msgstr "Одоо унших"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0}-г хасах уу? Түүний мэдрэгчүүд жагсаалт, дүрс, попапаас алга болно."
+
+msgid "Onde este computador está"
+msgstr "Энэ компьютер байгаа газар"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Энэ компьютер байгаа газар (Windows-ийн байршлаар)"
+
+msgid "Clima daqui"
+msgstr "Эндхийн цаг агаар"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Сүлжээний төхөөрөмж (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Веб хаяг (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Хот хайх"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Үйлчилгээ рүү зөвхөн газрын байрлалыг ойролцоогоор нэг километр хүртэл бүхэлчилж илгээнэ. Эдгээр нь үнэгүй, бүртгэл шаардахгүй."
+
+msgid "Comunidade"
+msgstr "Нийгэмлэг (community)"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (хуучин төхөөрөмж)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Чиглүүлэгч, сүлжээний UPS, хэвлэгч, NAS: эдгээрт SNMP ихэвчлэн унтраалттай ирдэг. Нийгэмлэг нь унших нууц үг бөгөөд (хоосон бол \"public\") шифрлэлгүй дамждаг."
+
+msgid "Usuário e senha"
+msgstr "Хэрэглэгч ба нууц үг"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Шифрлэлгүй (гэр дотор)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Шифрлэсэн (TLS), төхөөрөмжийн өөрийн гэрчилгээг хүлээн зөвшөөрнө"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Програм зөвхөн тэмдэглэсэн сэдвүүдийг сонсдог, хэзээ ч нийтэлдэггүй. Хайхад бүх сэдвийг зургаан секунд сонсоно: тэр хооронд дамжсан болон серверийн хадгалсан зүйл гарч ирнэ."
+
+msgid "Certificado"
+msgstr "Гэрчилгээ"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows үүнд итгэдэг байх ёстой"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Төхөөрөмжийн өөрийнхийг хүлээн зөвшөөрөх"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "JSON эсвэл зөвхөн тоогоор хариулдаг хуудас. Хэрэглэгч заагаагүй бол нууц үгийг хандалтын түлхүүр (Bearer) болгож илгээнэ. Нууц үгтэй бол https:// хэрэглэхийг зөвлөж байна."
+
+msgid "Ler a cada"
+msgstr "Унших давтамж"
+
+msgid "30 minutos"
+msgstr "30 минут"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Мэдрэгч: харахыг хүссэнээ тэмдэглэнэ үү"
+
+msgid "Valor agora"
+msgstr "Одоогийн утга"
+
+msgid "Onde está"
+msgstr "Хаана байгаа"
+
+msgid "Procurar o que há"
+msgstr "Юу байгааг хайх"
+
+msgid "Acrescentar à mão…"
+msgstr "Гараар нэмэх…"
+
+msgid "Nome, medida e conta…"
+msgstr "Нэр, хэмжүүр ба томьёо…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Хотын нэрийг бичээд \"Хот хайх\" товчийг дарна уу, эсвэл Windows-ийн байршлыг тэмдэглэнэ үү."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Хаягийг бичээд \"Юу байгааг хайх\" товчийг дарна уу."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in, 7timer.info гэсэн дарааллаар: нэг нь хариулахгүй бол дараагийнхыг хэрэглэнэ."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Эхлээд газраа сонгоно уу: хотын нэрийг бичээд \"Хот хайх\" товчийг дарна уу."
+
+msgid "Escreva antes o endereço."
+msgstr "Эхлээд хаягийг бичнэ үү."
+
+msgid "Escutando por seis segundos…"
+msgstr "Зургаан секунд сонсож байна…"
+
+msgid "Procurando…"
+msgstr "Хайж байна…"
+
+msgid "Procurando a cidade…"
+msgstr "Хотыг хайж байна…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Компьютер хаана байгааг Windows-оос асууж байна…"
+
+msgid "Não deu certo: {0}."
+msgstr "Амжилтгүй боллоо: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Ийм нэртэй газар алга. Зөвхөн хотын нэрийг бичнэ үү."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Хариулсан боловч мэдрэгч болох зүйл алга."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Харах мэдрэгчээ тэмдэглээд OK товчоор баталгаажуулна уу."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows компьютер хаана байгааг мэдээлсэнгүй. Windows-ийн Тохиргоонд байршил бүхэлдээ, эсвэл зөвхөн ширээний програмд унтраалттай байж магадгүй."
+
+msgid "Abrir as Configurações?"
+msgstr "Тохиргоог нээх үү?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Дор хаяж нэг мэдрэгч тэмдэглэнэ үү. Жагсаалт хоосон бол \"Юу байгааг хайх\" товчийг дарна уу."
+
+msgid "Escreva o nome da cidade."
+msgstr "Хотын нэрийг бичнэ үү."
+
+msgid "Número (OID)"
+msgstr "Дугаар (OID)"
+
+msgid "Tópico"
+msgstr "Сэдэв"
+
+msgid "Caminho no JSON"
+msgstr "JSON доторх зам"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Хариу нь зөвхөн утга бол хоосон үлдээнэ. Үгүй бол нэрсийг цэгээр холбоно: room.temperature эсвэл list[0].value"
+
+msgid "Multiplicar por"
+msgstr "Үржүүлэх тоо"
+
+msgid "E somar"
+msgstr "Нэмэх тоо"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Томьёо нь уншсан тоог хэмжүүрийн нэгж рүү хөрвүүлнэ: аравны нэгээс градус руу бол 0.1-ээр үржүүлнэ; Фаренгейтээс бол 0.5556-аар үржүүлээд −17.78-г нэмнэ. Хэмжүүрийг солиход график шинээр эхэлнэ."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Дугаар (OID) нь 1.3.6.1.2.1.1.3.0 хэлбэртэй: зөвхөн цифр ба цэг."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Сэдвийг орлуулах тэмдэгт + ба #-гүйгээр бүтнээр нь бичнэ үү."
+
+msgid "Dê um nome ao sensor."
+msgstr "Мэдрэгчид нэр өгнө үү."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Томьёог зөвхөн тоогоор бичнэ үү, жишээ нь 0.1 эсвэл −5."
+
+msgid "Porcentagem"
+msgstr "Хувь"
+
+msgid "Porcentagens"
+msgstr "Хувиар"
+
+msgid "Liga e desliga"
+msgstr "Асаах/унтраах"
+
+msgid "Vento"
+msgstr "Салхи"
+
+msgid "Chuva"
+msgstr "Бороо"
+
+msgid "Direção"
+msgstr "Чиглэл"
+
+msgid "Partículas"
+msgstr "Тоосонцор"
+
+msgid "Gás"
+msgstr "Хий"
+
+msgid "Ruído"
+msgstr "Дуу чимээ"
+
+msgid "Distância"
+msgstr "Зай"
+
+msgid "Peso"
+msgstr "Жин"
+
+msgid "Volume"
+msgstr "Эзлэхүүн"
+
+msgid "Número"
+msgstr "Тоо"
+
+msgid "não foi possível conectar"
+msgstr "холбогдож чадсангүй"
+
+msgid "não respondeu a tempo"
+msgstr "хугацаандаа хариулсангүй"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "энэ хаяг сүлжээнээс олдсонгүй"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "хэрэглэгч, нууц үг эсвэл түлхүүрийг хүлээж авсангүй"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "түүний гэрчилгээнд Windows итгэхгүй байна: төхөөрөмж таных бол өөрийнх нь гэрчилгээг хүлээн зөвшөөрөхөөр сонгоно уу"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "холболтоос татгалзлаа: төхөөрөмж дээр үйлчилгээ асаалттай эсэхийг шалгана уу"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "энэ хаяг руу хүрэх сүлжээний зам алга"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "энэ эх сурвалжид мэдрэгч сонгоогүй"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "сервер энэ хэрэглэгчид сонгосон сэдвүүдийг уншихыг зөвшөөрөхгүй байна"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "энэ сэдвийн эхний мессежийг хүлээж байна"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "эх сурвалж хариулсан боловч энэ утга алга"
+
+msgid "esperando a primeira resposta"
+msgstr "эхний хариуг хүлээж байна"
+
+msgid "última leitura: {0}"
+msgstr "сүүлийн уншилт: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "хаяг буруу байна: http:// эсвэл https:// гэж эхлэх ёстой"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "хариулсан зүйл нь MQTT ойлгодоггүй"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "сервер хариулсан боловч ийм хуудас байхгүй"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "сервер хүлээхийг хүслээ: хэт олон хүсэлт"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "сервер {0} алдаагаар хариуллаа"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "хариу нь мэдрэгчийнх байхад хэтэрхий том байна"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "сервер холболтыг хүлээж авсангүй"
+
+msgid "o servidor fechou a conexão"
+msgstr "сервер холболтыг хаасан"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "сервер сэдвийн жагсаалтыг харуулахгүй байна: сэдвээ гараар нэмнэ үү"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "төхөөрөмж хүсэлтээс татгалзлаа (алдаа {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "аюулгүй холболтыг хүлээж авсангүй ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "аюулгүй холболтыг дахин эхлүүлэх шаардлагатай"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "үйлчилгээ гэнэтийн хариу өглөө"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows компьютер хаана байгааг мэдээлэхгүй байна: Windows-ийн Тохиргоонд байршлыг, мөн ширээний програмд зориулж асаана уу"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "энэ Windows-д байршлын үйлчилгээ алга: хотоо сонгоно уу"
+
+msgid "falta escolher o lugar"
+msgstr "газраа сонгоогүй байна"
+
+msgid "Nome do aparelho"
+msgstr "Төхөөрөмжийн нэр"
+
+msgid "Ligado há"
+msgstr "Асаалттай хугацаа"
+
+msgid "Uso de {0}"
+msgstr "{0} ашиглалт"
+
+msgid "Autonomia"
+msgstr "Батарейн үлдсэн хугацаа"
+
+msgid "Tensão da bateria"
+msgstr "Батарейн хүчдэл"
+
+msgid "Temperatura da bateria"
+msgstr "Батарейн температур"
+
+msgid "Tempo na bateria"
+msgstr "Батарейгаар ажилласан хугацаа"
+
+msgid "Tensão de entrada"
+msgstr "Оролтын хүчдэл"
+
+msgid "Corrente de saída"
+msgstr "Гаралтын гүйдэл"
+
+msgid "Consumo na saída"
+msgstr "Гаралтын чадал"
+
+msgid "Carga na saída"
+msgstr "Гаралтын ачаалал"
+
+msgid "Alimentado por"
+msgstr "Тэжээлийн эх үүсвэр"
+
+msgid "Desvio"
+msgstr "Тойруу (bypass)"
+
+msgid "Elevando a tensão"
+msgstr "Хүчдэлийг өсгөж байна"
+
+msgid "Reduzindo a tensão"
+msgstr "Хүчдэлийг бууруулж байна"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, фаз {1}"
+
+msgid "Páginas impressas"
+msgstr "Хэвлэсэн хуудас"
+
+msgid "desde que foi fabricada"
+msgstr "үйлдвэрлэгдсэнээсээ хойш"
+
+msgid "quanto resta, pela impressora"
+msgstr "үлдэгдэл, хэвлэгчийн мэдээгээр"
+
+msgid "Temperatura do sistema"
+msgstr "Системийн температур"
+
+msgid "Temperatura da placa"
+msgstr "Хавтангийн температур"
+
+msgid "{0}, ligada"
+msgstr "{0}, холбогдсон"
+
+msgid "{0}, recebendo"
+msgstr "{0}, хүлээн авч байна"
+
+msgid "{0}, enviando"
+msgstr "{0}, илгээж байна"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "Open-Meteo.com-ын өгөгдөл, CC BY 4.0 лиценз, арилжааны бус хэрэглээнд үнэгүй"
+
+msgid "dados de wttr.in"
+msgstr "wttr.in-ий өгөгдөл"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "7timer.info-гийн өгөгдөл, Америкийн GFS загвараас: зөвхөн урьдчилсан мэдээ, хэмжилт биш"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "brightsky.dev-ийн өгөгдөл, Германы цаг уурын албаны (DWD) станцуудаас: зөвхөн Герман ба түүний орчимд"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Автомат: хамгийн түрүүнд хариулсан нь"
+
+msgid "hoje"
+msgstr "өнөөдөр"
+
+msgid "amanhã"
+msgstr "маргааш"
+
+msgid "depois de amanhã"
+msgstr "нөгөөдөр"
+
+msgid "Sensação térmica"
+msgstr "Мэдрэгдэх температур"
+
+msgid "Céu"
+msgstr "Тэнгэр"
+
+msgid "Ponto de orvalho"
+msgstr "Шүүдэр цэг"
+
+msgid "Chuva agora"
+msgstr "Одоогийн бороо"
+
+msgid "Nuvens"
+msgstr "Үүл"
+
+msgid "Rajadas"
+msgstr "Салхины ширүүсэлт"
+
+msgid "Direção do vento"
+msgstr "Салхины чиглэл"
+
+msgid "Visibilidade"
+msgstr "Үзэгдэх орчин"
+
+msgid "Índice ultravioleta"
+msgstr "Хэт ягаан туяаны индекс"
+
+msgid "Dia lá fora"
+msgstr "Гадаа өдрийн гэрэлтэй"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Агаарын чанар (АНУ-ын индекс)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Нарийн ширхэглэгт тоосонцор (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "Тоосонцор (PM10)"
+
+msgid "Ozônio"
+msgstr "Озон"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Азотын давхар исэл"
+
+msgid "Dióxido de enxofre"
+msgstr "Хүхрийн давхар исэл"
+
+msgid "Máxima de {0}"
+msgstr "Дээд температур ({0})"
+
+msgid "Mínima de {0}"
+msgstr "Доод температур ({0})"
+
+msgid "Céu de {0}"
+msgstr "Тэнгэр ({0})"
+
+msgid "Chance de chuva de {0}"
+msgstr "Бороо орох магадлал ({0})"
+
+msgid "Chuva de {0}"
+msgstr "Бороо ({0})"
+
+msgid "Vento máximo de {0}"
+msgstr "Салхины дээд хурд ({0})"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Хэт ягаан туяаны дээд индекс ({0})"
+
+msgid "Nascer do sol de {0}"
+msgstr "Нар мандах ({0})"
+
+msgid "Pôr do sol de {0}"
+msgstr "Нар жаргах ({0})"
+
+msgid "Céu limpo"
+msgstr "Цэлмэг"
+
+msgid "Quase limpo"
+msgstr "Ихэвчлэн цэлмэг"
+
+msgid "Parcialmente nublado"
+msgstr "Багавтар үүлтэй"
+
+msgid "Nublado"
+msgstr "Үүлэрхэг"
+
+msgid "Nevoeiro"
+msgstr "Манан"
+
+msgid "Nevoeiro com geada"
+msgstr "Хярүүтэй манан"
+
+msgid "Garoa fraca"
+msgstr "Бага зэрэг шиврээ бороо"
+
+msgid "Garoa"
+msgstr "Шиврээ бороо"
+
+msgid "Garoa forte"
+msgstr "Ширүүн шиврээ бороо"
+
+msgid "Garoa congelante fraca"
+msgstr "Бага зэрэг хөлдүү шиврээ бороо"
+
+msgid "Garoa congelante"
+msgstr "Хөлдүү шиврээ бороо"
+
+msgid "Chuva fraca"
+msgstr "Бага зэргийн бороо"
+
+msgid "Chuva forte"
+msgstr "Ширүүн бороо"
+
+msgid "Chuva congelante fraca"
+msgstr "Бага зэргийн хөлдүү бороо"
+
+msgid "Chuva congelante"
+msgstr "Хөлдүү бороо"
+
+msgid "Neve fraca"
+msgstr "Бага зэргийн цас"
+
+msgid "Neve"
+msgstr "Цас"
+
+msgid "Neve forte"
+msgstr "Их цас"
+
+msgid "Neve em grãos"
+msgstr "Ширхэглэг цас"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Бага зэргийн аадар бороо"
+
+msgid "Pancadas de chuva"
+msgstr "Аадар бороо"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Хүчтэй аадар бороо"
+
+msgid "Pancadas de neve"
+msgstr "Түр зуурын цас"
+
+msgid "Pancadas de neve fortes"
+msgstr "Түр зуурын их цас"
+
+msgid "Trovoada"
+msgstr "Аянга цахилгаантай бороо"
+
+msgid "Trovoada com granizo"
+msgstr "Мөндөртэй аянга цахилгаан"
+
+msgid "Trovoada com granizo forte"
+msgstr "Их мөндөртэй аянга цахилгаан"
+
+msgid "Números"
+msgstr "Тоо"
+
+msgid "Cifrada (TLS)"
+msgstr "Шифрлэсэн (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT сервер"

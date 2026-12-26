@@ -21459,3 +21459,630 @@ msgstr "povolují odchozí"
 
 msgid "barram a saída"
 msgstr "blokují odchozí"
+
+msgid "Clima"
+msgstr "Počasí"
+
+msgid "Clima e sensores externos"
+msgstr "Počasí a externí senzory"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Počasí a externí senzory — žádný není přidán: klikněte pravým tlačítkem"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Limity senzorů, externí senzory, trvalé volby jednotlivých programů a nástroje."
+
+msgid "Sensores externos"
+msgstr "Externí senzory"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Externí senzory (počasí, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Externí senzory (ty z jejich ikony)"
+
+msgid "Clima: o céu"
+msgstr "Počasí: obloha"
+
+msgid "Ícone de clima"
+msgstr "Ikona počasí"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Ikona počasí a externích senzorů"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Zobrazovat ikonu počasí a externích senzorů"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Zobrazovat ikonu počasí a externích senzorů v oznamovací oblasti"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Zobrazit v ikoně počasí a externích senzorů (první)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Zobrazit v ikoně počasí a externích senzorů (druhý)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Počasí: nahoře obrázek oblohy, dole první senzor"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Počasí: jen obrázek oblohy"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Barvy počasí (žlutá a modrá)"
+
+msgid "O primeiro do cadastro"
+msgstr "První přidaný"
+
+msgid "O segundo do cadastro"
+msgstr "Druhý přidaný"
+
+msgid "Endereço ou lugar"
+msgstr "Adresa nebo místo"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Počasí venku, zařízení v síti, chytrá domácnost nebo jakákoli adresa, která odpovídá čísly. Program pouze čte: nic se v nich nemění."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Není-li zdroj zaškrtnutý, program se ho nedotazuje."
+
+msgid "Acrescentar ▾"
+msgstr "Přidat ▾"
+
+msgid "Editar…"
+msgstr "Upravit…"
+
+msgid "Ler agora"
+msgstr "Načíst nyní"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Odebrat {0}? Senzory tohoto zdroje zmizí ze seznamů, z ikony i z vyskakovacího okna."
+
+msgid "Onde este computador está"
+msgstr "Kde je tento počítač"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Kde je tento počítač, podle polohy ve Windows"
+
+msgid "Clima daqui"
+msgstr "Zdejší počasí"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Síťové zařízení (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Webová adresa (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Najít město"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Službě se posílá jen poloha místa zaokrouhlená přibližně na kilometr. Služby jsou zdarma a bez registrace."
+
+msgid "Comunidade"
+msgstr "Komunita"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (starší zařízení)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Směrovače, síťové záložní zdroje UPS, tiskárny, NAS: SNMP v nich bývá vypnuté. Komunita je heslo pro čtení („public“, je-li pole prázdné) a přenáší se nešifrovaně."
+
+msgid "Usuário e senha"
+msgstr "Uživatel a heslo"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Nešifrované (v domácí síti)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Šifrované (TLS), přijmout vlastní certifikát zařízení"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Program jen poslouchá zaškrtnutá témata, nikdy nic nepublikuje. Hledání poslouchá šest sekund všechna: objeví se to, co zrovna projde, a to, co server uchovává."
+
+msgid "Certificado"
+msgstr "Certifikát"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows mu musí důvěřovat"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Přijmout vlastní certifikát zařízení"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Stránka, která odpovídá ve formátu JSON nebo jen číslem. Bez uživatele se heslo posílá jako přístupový klíč (Bearer). Pokud je použito heslo, dejte přednost https://."
+
+msgid "Ler a cada"
+msgstr "Načítat každých"
+
+msgid "30 minutos"
+msgstr "30 minut"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Senzory: zaškrtněte ty, které chcete vidět"
+
+msgid "Valor agora"
+msgstr "Aktuální hodnota"
+
+msgid "Onde está"
+msgstr "Umístění"
+
+msgid "Procurar o que há"
+msgstr "Zjistit, co nabízí"
+
+msgid "Acrescentar à mão…"
+msgstr "Přidat ručně…"
+
+msgid "Nome, medida e conta…"
+msgstr "Název, veličina a výpočet…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Zadejte město a použijte „Najít město“, nebo zaškrtněte polohu z Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Zadejte adresu a použijte „Zjistit, co nabízí“."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in a 7timer.info, v tomto pořadí: pokud jedna služba neodpoví, použije se další."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Nejprve zvolte místo: zadejte město a použijte „Najít město“."
+
+msgid "Escreva antes o endereço."
+msgstr "Nejprve zadejte adresu."
+
+msgid "Escutando por seis segundos…"
+msgstr "Šest sekund se poslouchá…"
+
+msgid "Procurando…"
+msgstr "Vyhledávání…"
+
+msgid "Procurando a cidade…"
+msgstr "Vyhledávání města…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Zjišťování polohy počítače z Windows…"
+
+msgid "Não deu certo: {0}."
+msgstr "Nepodařilo se: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Žádné místo s tímto názvem. Zadejte jen název města."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Odpověď přišla, ale není v ní nic, co by mohlo být senzorem."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Zaškrtněte senzory, které chcete vidět, a potvrďte tlačítkem OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows nesdělily, kde se počítač nachází. Poloha může být vypnutá v Nastavení Windows, nebo jen pro aplikace klasické pracovní plochy."
+
+msgid "Abrir as Configurações?"
+msgstr "Otevřít Nastavení?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Zaškrtněte alespoň jeden senzor. Je-li seznam prázdný, použijte „Zjistit, co nabízí“."
+
+msgid "Escreva o nome da cidade."
+msgstr "Zadejte název města."
+
+msgid "Número (OID)"
+msgstr "Číslo (OID)"
+
+msgid "Tópico"
+msgstr "Téma"
+
+msgid "Caminho no JSON"
+msgstr "Cesta v JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Prázdné, je-li odpovědí jen samotná hodnota. Jinak názvy oddělené tečkami: pokoj.teplota nebo seznam[0].hodnota"
+
+msgid "Multiplicar por"
+msgstr "Vynásobit"
+
+msgid "E somar"
+msgstr "A přičíst"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Výpočet převádí načtené číslo na jednotku veličiny: z desetin na stupně násobte 0,1; ze stupňů Fahrenheita násobte 0,5556 a přičtěte −17,78. Po změně veličiny začnou grafy znovu."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Číslo (OID) vypadá jako 1.3.6.1.2.1.1.3.0: jen číslice a tečky."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Zadejte celé téma, bez zástupných znaků + a #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Pojmenujte senzor."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Výpočet zapište jen čísly, například 0,1 nebo −5."
+
+msgid "Porcentagem"
+msgstr "Procento"
+
+msgid "Porcentagens"
+msgstr "Procenta"
+
+msgid "Liga e desliga"
+msgstr "Zapnuto a vypnuto"
+
+msgid "Vento"
+msgstr "Vítr"
+
+msgid "Chuva"
+msgstr "Déšť"
+
+msgid "Direção"
+msgstr "Směr"
+
+msgid "Partículas"
+msgstr "Částice"
+
+msgid "Gás"
+msgstr "Plyn"
+
+msgid "Ruído"
+msgstr "Hluk"
+
+msgid "Distância"
+msgstr "Vzdálenost"
+
+msgid "Peso"
+msgstr "Hmotnost"
+
+msgid "Volume"
+msgstr "Objem"
+
+msgid "Número"
+msgstr "Číslo"
+
+msgid "não foi possível conectar"
+msgstr "nepodařilo se připojit"
+
+msgid "não respondeu a tempo"
+msgstr "vypršel čas pro odpověď"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "tato adresa nebyla v síti nalezena"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "uživatel, heslo nebo klíč nebyly přijaty"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "jeho certifikátu Windows nedůvěřují: pokud je zařízení vaše, zvolte přijetí jeho vlastního certifikátu"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "připojení bylo odmítnuto: ověřte, zda je v zařízení služba zapnutá"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "k této adrese nevede v síti žádná cesta"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "v tomto zdroji není vybrán žádný senzor"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "server tomuto uživateli nedovoluje číst vybraná témata"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "čeká se na první zprávu tohoto tématu"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "zdroj odpověděl, ale bez tohoto údaje"
+
+msgid "esperando a primeira resposta"
+msgstr "čeká se na první odpověď"
+
+msgid "última leitura: {0}"
+msgstr "poslední čtení: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "adresa není správná: musí začínat http:// nebo https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "protějšek, který odpověděl, nepoužívá MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "server odpověděl, ale tato stránka neexistuje"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "server žádá o vyčkání: příliš mnoho dotazů"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "server odpověděl chybou {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "odpověď je příliš velká na to, aby byla od senzoru"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "server připojení nepřijal"
+
+msgid "o servidor fechou a conexão"
+msgstr "server ukončil připojení"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "server nedovoluje zobrazit seznam témat: přidejte své téma ručně"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "zařízení požadavek odmítlo (chyba {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "zabezpečené připojení nebylo přijato ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "zabezpečené připojení je třeba navázat znovu"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "služba odpověděla neočekávaným způsobem"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "systém Windows neuvádí, kde se počítač nachází: zapněte polohu v jeho Nastavení, a to i pro aplikace klasické pracovní plochy"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "tato verze Windows nemá službu určování polohy: vyberte město"
+
+msgid "falta escolher o lugar"
+msgstr "ještě je třeba vybrat místo"
+
+msgid "Nome do aparelho"
+msgstr "Název zařízení"
+
+msgid "Ligado há"
+msgstr "Doba provozu"
+
+msgid "Uso de {0}"
+msgstr "Využití: {0}"
+
+msgid "Autonomia"
+msgstr "Výdrž baterie"
+
+msgid "Tensão da bateria"
+msgstr "Napětí baterie"
+
+msgid "Temperatura da bateria"
+msgstr "Teplota baterie"
+
+msgid "Tempo na bateria"
+msgstr "Doba na baterii"
+
+msgid "Tensão de entrada"
+msgstr "Vstupní napětí"
+
+msgid "Corrente de saída"
+msgstr "Výstupní proud"
+
+msgid "Consumo na saída"
+msgstr "Výstupní výkon"
+
+msgid "Carga na saída"
+msgstr "Výstupní zatížení"
+
+msgid "Alimentado por"
+msgstr "Napájení"
+
+msgid "Desvio"
+msgstr "Bypass"
+
+msgid "Elevando a tensão"
+msgstr "Zvyšování napětí"
+
+msgid "Reduzindo a tensão"
+msgstr "Snižování napětí"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, fáze {1}"
+
+msgid "Páginas impressas"
+msgstr "Vytištěné stránky"
+
+msgid "desde que foi fabricada"
+msgstr "od výroby"
+
+msgid "quanto resta, pela impressora"
+msgstr "kolik zbývá, podle tiskárny"
+
+msgid "Temperatura do sistema"
+msgstr "Teplota systému"
+
+msgid "Temperatura da placa"
+msgstr "Teplota desky"
+
+msgid "{0}, ligada"
+msgstr "{0}, připojeno"
+
+msgid "{0}, recebendo"
+msgstr "{0}, příjem"
+
+msgid "{0}, enviando"
+msgstr "{0}, odesílání"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "data z Open-Meteo.com, licence CC BY 4.0, zdarma pro nekomerční použití"
+
+msgid "dados de wttr.in"
+msgstr "data z wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "data z 7timer.info, z amerického modelu GFS: jen předpověď, bez měření"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "data z brightsky.dev, ze stanic německé meteorologické služby (DWD): jen v Německu a okolí"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automaticky: první, která odpoví"
+
+msgid "hoje"
+msgstr "dnes"
+
+msgid "amanhã"
+msgstr "zítra"
+
+msgid "depois de amanhã"
+msgstr "pozítří"
+
+msgid "Sensação térmica"
+msgstr "Pocitová teplota"
+
+msgid "Céu"
+msgstr "Obloha"
+
+msgid "Ponto de orvalho"
+msgstr "Rosný bod"
+
+msgid "Chuva agora"
+msgstr "Déšť nyní"
+
+msgid "Nuvens"
+msgstr "Oblačnost"
+
+msgid "Rajadas"
+msgstr "Nárazy větru"
+
+msgid "Direção do vento"
+msgstr "Směr větru"
+
+msgid "Visibilidade"
+msgstr "Viditelnost"
+
+msgid "Índice ultravioleta"
+msgstr "UV index"
+
+msgid "Dia lá fora"
+msgstr "Venku je den"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Kvalita ovzduší (americký index)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Jemné částice (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Částice (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Oxid dusičitý"
+
+msgid "Dióxido de enxofre"
+msgstr "Oxid siřičitý"
+
+msgid "Máxima de {0}"
+msgstr "Maximum {0}"
+
+msgid "Mínima de {0}"
+msgstr "Minimum {0}"
+
+msgid "Céu de {0}"
+msgstr "Obloha {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Pravděpodobnost deště {0}"
+
+msgid "Chuva de {0}"
+msgstr "Déšť {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Nejsilnější vítr {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Nejvyšší UV index {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Východ slunce {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Západ slunce {0}"
+
+msgid "Céu limpo"
+msgstr "Jasno"
+
+msgid "Quase limpo"
+msgstr "Skoro jasno"
+
+msgid "Parcialmente nublado"
+msgstr "Polojasno"
+
+msgid "Nublado"
+msgstr "Zataženo"
+
+msgid "Nevoeiro"
+msgstr "Mlha"
+
+msgid "Nevoeiro com geada"
+msgstr "Mrznoucí mlha"
+
+msgid "Garoa fraca"
+msgstr "Slabé mrholení"
+
+msgid "Garoa"
+msgstr "Mrholení"
+
+msgid "Garoa forte"
+msgstr "Silné mrholení"
+
+msgid "Garoa congelante fraca"
+msgstr "Slabé mrznoucí mrholení"
+
+msgid "Garoa congelante"
+msgstr "Mrznoucí mrholení"
+
+msgid "Chuva fraca"
+msgstr "Slabý déšť"
+
+msgid "Chuva forte"
+msgstr "Silný déšť"
+
+msgid "Chuva congelante fraca"
+msgstr "Slabý mrznoucí déšť"
+
+msgid "Chuva congelante"
+msgstr "Mrznoucí déšť"
+
+msgid "Neve fraca"
+msgstr "Slabé sněžení"
+
+msgid "Neve"
+msgstr "Sněžení"
+
+msgid "Neve forte"
+msgstr "Silné sněžení"
+
+msgid "Neve em grãos"
+msgstr "Sněhová zrna"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Slabé přeháňky"
+
+msgid "Pancadas de chuva"
+msgstr "Přeháňky"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Silné přeháňky"
+
+msgid "Pancadas de neve"
+msgstr "Sněhové přeháňky"
+
+msgid "Pancadas de neve fortes"
+msgstr "Silné sněhové přeháňky"
+
+msgid "Trovoada"
+msgstr "Bouřka"
+
+msgid "Trovoada com granizo"
+msgstr "Bouřka s kroupami"
+
+msgid "Trovoada com granizo forte"
+msgstr "Bouřka se silným krupobitím"
+
+msgid "Números"
+msgstr "Čísla"
+
+msgid "Cifrada (TLS)"
+msgstr "Šifrované (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Server MQTT"

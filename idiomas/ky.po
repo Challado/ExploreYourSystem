@@ -21459,3 +21459,630 @@ msgstr "чыгууга уруксат берет"
 
 msgid "barram a saída"
 msgstr "чыгууну бөгөттөйт"
+
+msgid "Clima"
+msgstr "Аба ырайы"
+
+msgid "Clima e sensores externos"
+msgstr "Аба ырайы жана тышкы сенсорлор"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Аба ырайы жана тышкы сенсорлор — эч бири катталган эмес: оң баскычты чыкылдатыңыз"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Сенсорлордун чектери, тышкы сенсорлор, ар бир программанын туруктуу тандоолору жана куралдар."
+
+msgid "Sensores externos"
+msgstr "Тышкы сенсорлор"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Тышкы сенсорлор (аба ырайы, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Тышкы сенсорлор (алардын сүрөтчөсүндөгүлөр)"
+
+msgid "Clima: o céu"
+msgstr "Аба ырайы: асман"
+
+msgid "Ícone de clima"
+msgstr "Аба ырайынын сүрөтчөсү"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Аба ырайы жана тышкы сенсорлор сүрөтчөсү"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Аба ырайы жана тышкы сенсорлор сүрөтчөсүн көрсөтүү"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Трейде аба ырайы жана тышкы сенсорлор сүрөтчөсүн көрсөтүү"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Аба ырайы жана тышкы сенсорлор сүрөтчөсүндө көрсөтүү (биринчи)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Аба ырайы жана тышкы сенсорлор сүрөтчөсүндө көрсөтүү (экинчи)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Аба ырайы: өйдөдө асмандын сүрөтү, ылдыйда биринчи сенсор"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Аба ырайы: асмандын сүрөтү гана"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Аба ырайынын түстөрү (сары жана көк)"
+
+msgid "O primeiro do cadastro"
+msgstr "Биринчи катталган сенсор"
+
+msgid "O segundo do cadastro"
+msgstr "Экинчи катталган сенсор"
+
+msgid "Endereço ou lugar"
+msgstr "Дарек же жер"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Сырттагы аба ырайы, тармак түзмөктөрү, акылдуу үй же сан менен жооп берген каалаган дарек. Программа окуйт гана: аларда эч нерсе өзгөртүлбөйт."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Белгиленбеген булактан сурам жүргүзүлбөйт."
+
+msgid "Acrescentar ▾"
+msgstr "Кошуу ▾"
+
+msgid "Editar…"
+msgstr "Түзөтүү…"
+
+msgid "Ler agora"
+msgstr "Азыр окуу"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} алып салынсынбы? Анын сенсорлору тизмелерден, сүрөтчөдөн жана калкыма панелден жоголот."
+
+msgid "Onde este computador está"
+msgstr "Бул компьютер турган жер"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Бул компьютер турган жер, Windows аныктаган жайгашуу боюнча"
+
+msgid "Clima daqui"
+msgstr "Бул жердеги аба ырайы"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Тармак түзмөгү (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Веб-дарек (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Шаарды табуу"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Кызматка жердин болжол менен бир километрге чейин тегеректелген орду гана жөнөтүлөт. Кызматтар акысыз жана каттоону талап кылбайт."
+
+msgid "Comunidade"
+msgstr "Жамаат"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (эски түзмөктөр)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Роутерлер, тармактык UPS'тер, принтерлер, NAS: аларда SNMP адатта өчүк болот. Жамаат — окуу сырсөзү (бош болсо, \"public\") жана ал шифрленбей жөнөтүлөт."
+
+msgid "Usuário e senha"
+msgstr "Колдонуучу жана сырсөз"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Шифрленбеген (үйдүн ичинде)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Шифрленген (TLS), түзмөктүн өз тастыктамасы кабыл алынат"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Программа белгиленген темаларды угат гана, эч качан жарыялабайт. Издөө бардык темаларды алты секунд угат: ошол учурда өткөндөр жана серверде сакталгандар көрүнөт."
+
+msgid "Certificado"
+msgstr "Тастыктама"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows ага ишениши керек"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Түзмөктүн өзүнүкүн кабыл алуу"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "JSON же жалгыз сан менен жооп берген барак. Колдонуучу көрсөтүлбөсө, сырсөз кирүү ачкычы (Bearer) катары жөнөтүлөт. Сырсөз болсо, https:// колдонуңуз."
+
+msgid "Ler a cada"
+msgstr "Окуу аралыгы"
+
+msgid "30 minutos"
+msgstr "30 мүнөт"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Сенсорлор: көргүңүз келгендерин белгилеңиз"
+
+msgid "Valor agora"
+msgstr "Азыркы маани"
+
+msgid "Onde está"
+msgstr "Жайгашкан жери"
+
+msgid "Procurar o que há"
+msgstr "Эмне бар экенин издөө"
+
+msgid "Acrescentar à mão…"
+msgstr "Кол менен кошуу…"
+
+msgid "Nome, medida e conta…"
+msgstr "Аты, өлчөмү жана эсептөөсү…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Шаарды жазып, \"Шаарды табуу\" баскычын колдонуңуз же Windows аныктаган жайгашууну белгилеңиз."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Даректи жазып, \"Эмне бар экенин издөө\" баскычын колдонуңуз."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in жана 7timer.info, ушул тартипте: бири жооп бербесе, кийинкиси колдонулат."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Адегенде жерди тандаңыз: шаарды жазып, \"Шаарды табуу\" баскычын колдонуңуз."
+
+msgid "Escreva antes o endereço."
+msgstr "Адегенде даректи жазыңыз."
+
+msgid "Escutando por seis segundos…"
+msgstr "Алты секунд угулууда…"
+
+msgid "Procurando…"
+msgstr "Изделүүдө…"
+
+msgid "Procurando a cidade…"
+msgstr "Шаар изделүүдө…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Компьютер кайда экени Windows'тан суралууда…"
+
+msgid "Não deu certo: {0}."
+msgstr "Ишке ашкан жок: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Мындай аталыштагы жер жок. Шаардын атын гана жазыңыз."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Жооп берди, бирок сенсор боло турган эч нерсе жок."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Көргүңүз келген сенсорлорду белгилеп, OK менен ырастаңыз."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows компьютер кайда экенин билдирген жок. Жайгашуу анын Жөндөөлөрүндө толугу менен же иш столунун колдонмолору үчүн гана өчүрүлгөн болушу мүмкүн."
+
+msgid "Abrir as Configurações?"
+msgstr "Жөндөөлөр ачылсынбы?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Жок дегенде бир сенсорду белгилеңиз. Тизме бош болсо, \"Эмне бар экенин издөө\" баскычын колдонуңуз."
+
+msgid "Escreva o nome da cidade."
+msgstr "Шаардын атын жазыңыз."
+
+msgid "Número (OID)"
+msgstr "Номер (OID)"
+
+msgid "Tópico"
+msgstr "Тема"
+
+msgid "Caminho no JSON"
+msgstr "JSON ичиндеги жол"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Жооп маанинин өзү гана болсо, бош калтырыңыз. Болбосо, аттарды чекит менен жазыңыз: room.temperature же list[0].value"
+
+msgid "Multiplicar por"
+msgstr "Көбөйтүү"
+
+msgid "E somar"
+msgstr "Анан кошуу"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Эсептөө окулган санды өлчөмдүн бирдигине айландырат: ондук үлүштөн градуска өтүү үчүн 0,1ге көбөйтүңүз; Фаренгейттен — 0,5556га көбөйтүп, −17,78 кошуңуз. Өлчөмдү өзгөртсөңүз, графиктер кайрадан башталат."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Номер (OID) 1.3.6.1.2.1.1.3.0 сыяктуу болот: цифралар жана чекиттер гана."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Теманы толугу менен, + жана # белгилерисиз жазыңыз."
+
+msgid "Dê um nome ao sensor."
+msgstr "Сенсорго ат бериңиз."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Эсептөөнү сандар менен гана жазыңыз, мисалы 0,1 же −5."
+
+msgid "Porcentagem"
+msgstr "Пайыз"
+
+msgid "Porcentagens"
+msgstr "Пайыздар"
+
+msgid "Liga e desliga"
+msgstr "Күйүк же өчүк"
+
+msgid "Vento"
+msgstr "Шамал"
+
+msgid "Chuva"
+msgstr "Жамгыр"
+
+msgid "Direção"
+msgstr "Багыт"
+
+msgid "Partículas"
+msgstr "Бөлүкчөлөр"
+
+msgid "Gás"
+msgstr "Газ"
+
+msgid "Ruído"
+msgstr "Ызы-чуу"
+
+msgid "Distância"
+msgstr "Аралык"
+
+msgid "Peso"
+msgstr "Салмак"
+
+msgid "Volume"
+msgstr "Көлөм"
+
+msgid "Número"
+msgstr "Сан"
+
+msgid "não foi possível conectar"
+msgstr "туташуу мүмкүн болгон жок"
+
+msgid "não respondeu a tempo"
+msgstr "убагында жооп берген жок"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "бул дарек тармактан табылган жок"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "колдонуучу, сырсөз же ачкыч кабыл алынган жок"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "анын тастыктамасына Windows ишенбейт: түзмөк сиздики болсо, анын өз тастыктамасын кабыл алууну тандаңыз"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "туташуу четке кагылды: түзмөктө кызмат күйүк экенин текшериңиз"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "бул дарекке тармактык жол жок"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "бул булактан бир да сенсор тандалган эмес"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "сервер бул колдонуучуга тандалган темаларды окууга уруксат бербейт"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "бул теманын биринчи билдирүүсү күтүлүүдө"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "булак жооп берди, бирок бул маани жок"
+
+msgid "esperando a primeira resposta"
+msgstr "биринчи жооп күтүлүүдө"
+
+msgid "última leitura: {0}"
+msgstr "акыркы окуу: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "дарек туура эмес: ал http:// же https:// менен башталышы керек"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "жооп берген MQTT'ни колдобойт"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "сервер жооп берди, бирок мындай барак жок"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "сервер күтүүнү суранды: сурамдар өтө көп"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "сервер {0} катасы менен жооп берди"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "жооп сенсордуку болуу үчүн өтө чоң"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "сервер туташууну кабыл алган жок"
+
+msgid "o servidor fechou a conexão"
+msgstr "сервер туташууну жапты"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "сервер темалардын тизмесин көрсөтпөйт: өзүңүздүкүн кол менен кошуңуз"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "түзмөк сурамды четке какты (ката {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "коопсуз туташуу кабыл алынган жок ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "коопсуз туташуу кайра башталышы керек"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "кызмат күтүүсүз түрдө жооп берди"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows компьютер кайда экенин билдирбейт: анын Жөндөөлөрүндө жайгашууну, анын ичинде иш столунун колдонмолору үчүн да күйгүзүңүз"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "бул Windows'та жайгашуу кызматы жок: шаарды тандаңыз"
+
+msgid "falta escolher o lugar"
+msgstr "жер азырынча тандала элек"
+
+msgid "Nome do aparelho"
+msgstr "Түзмөктүн аты"
+
+msgid "Ligado há"
+msgstr "Иштеген убактысы"
+
+msgid "Uso de {0}"
+msgstr "{0} колдонулушу"
+
+msgid "Autonomia"
+msgstr "Батарея жетчү убакыт"
+
+msgid "Tensão da bateria"
+msgstr "Батареянын чыңалуусу"
+
+msgid "Temperatura da bateria"
+msgstr "Батареянын температурасы"
+
+msgid "Tempo na bateria"
+msgstr "Батареядан иштеген убакыт"
+
+msgid "Tensão de entrada"
+msgstr "Кирүү чыңалуусу"
+
+msgid "Corrente de saída"
+msgstr "Чыгуу тогу"
+
+msgid "Consumo na saída"
+msgstr "Чыгуу кубаты"
+
+msgid "Carga na saída"
+msgstr "Чыгуу жүктөмү"
+
+msgid "Alimentado por"
+msgstr "Кубат булагы"
+
+msgid "Desvio"
+msgstr "Байпас"
+
+msgid "Elevando a tensão"
+msgstr "Чыңалууну жогорулатууда"
+
+msgid "Reduzindo a tensão"
+msgstr "Чыңалууну төмөндөтүүдө"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, {1}-фаза"
+
+msgid "Páginas impressas"
+msgstr "Басылган барактар"
+
+msgid "desde que foi fabricada"
+msgstr "чыгарылгандан бери"
+
+msgid "quanto resta, pela impressora"
+msgstr "принтердин маалыматы боюнча калганы"
+
+msgid "Temperatura do sistema"
+msgstr "Тутумдун температурасы"
+
+msgid "Temperatura da placa"
+msgstr "Платанын температурасы"
+
+msgid "{0}, ligada"
+msgstr "{0}, туташкан"
+
+msgid "{0}, recebendo"
+msgstr "{0}, кабыл алынууда"
+
+msgid "{0}, enviando"
+msgstr "{0}, жөнөтүлүүдө"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "маалымат Open-Meteo.com сайтынан, CC BY 4.0 лицензиясы, коммерциялык эмес колдонуу үчүн акысыз"
+
+msgid "dados de wttr.in"
+msgstr "маалымат wttr.in сайтынан"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "маалымат 7timer.info сайтынан, америкалык GFS модели боюнча: божомол гана, өлчөөсүз"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "маалымат brightsky.dev сайтынан, Германиянын метеорологиялык кызматынын (DWD) станцияларынан: Германияда жана анын айланасында гана"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Автоматтык: биринчи жооп бергени"
+
+msgid "hoje"
+msgstr "бүгүн"
+
+msgid "amanhã"
+msgstr "эртең"
+
+msgid "depois de amanhã"
+msgstr "бүрсүгүнү"
+
+msgid "Sensação térmica"
+msgstr "Сезилген температура"
+
+msgid "Céu"
+msgstr "Асман"
+
+msgid "Ponto de orvalho"
+msgstr "Шүүдүрүм чекити"
+
+msgid "Chuva agora"
+msgstr "Азыркы жамгыр"
+
+msgid "Nuvens"
+msgstr "Булуттар"
+
+msgid "Rajadas"
+msgstr "Шамалдын катуулашы"
+
+msgid "Direção do vento"
+msgstr "Шамалдын багыты"
+
+msgid "Visibilidade"
+msgstr "Көрүнүү алыстыгы"
+
+msgid "Índice ultravioleta"
+msgstr "УК индекси"
+
+msgid "Dia lá fora"
+msgstr "Сыртта күндүз"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Абанын сапаты (АКШ индекси)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Майда бөлүкчөлөр (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Бөлүкчөлөр (PM10)"
+
+msgid "Ozônio"
+msgstr "Озон"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Азот диоксиди"
+
+msgid "Dióxido de enxofre"
+msgstr "Күкүрт диоксиди"
+
+msgid "Máxima de {0}"
+msgstr "Эң жогорку температура, {0}"
+
+msgid "Mínima de {0}"
+msgstr "Эң төмөнкү температура, {0}"
+
+msgid "Céu de {0}"
+msgstr "Асман, {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Жамгыр ыктымалдыгы, {0}"
+
+msgid "Chuva de {0}"
+msgstr "Жамгыр, {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Эң катуу шамал, {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Эң жогорку УК индекси, {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Күндүн чыгышы, {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Күндүн батышы, {0}"
+
+msgid "Céu limpo"
+msgstr "Ачык асман"
+
+msgid "Quase limpo"
+msgstr "Негизинен ачык"
+
+msgid "Parcialmente nublado"
+msgstr "Жарым-жартылай булуттуу"
+
+msgid "Nublado"
+msgstr "Булуттуу"
+
+msgid "Nevoeiro"
+msgstr "Туман"
+
+msgid "Nevoeiro com geada"
+msgstr "Кыроолуу туман"
+
+msgid "Garoa fraca"
+msgstr "Жеңил майда жамгыр"
+
+msgid "Garoa"
+msgstr "Майда жамгыр"
+
+msgid "Garoa forte"
+msgstr "Катуу майда жамгыр"
+
+msgid "Garoa congelante fraca"
+msgstr "Жеңил үшүк майда жамгыр"
+
+msgid "Garoa congelante"
+msgstr "Үшүк майда жамгыр"
+
+msgid "Chuva fraca"
+msgstr "Жеңил жамгыр"
+
+msgid "Chuva forte"
+msgstr "Катуу жамгыр"
+
+msgid "Chuva congelante fraca"
+msgstr "Жеңил үшүк жамгыр"
+
+msgid "Chuva congelante"
+msgstr "Үшүк жамгыр"
+
+msgid "Neve fraca"
+msgstr "Жеңил кар"
+
+msgid "Neve"
+msgstr "Кар"
+
+msgid "Neve forte"
+msgstr "Калың кар"
+
+msgid "Neve em grãos"
+msgstr "Кар бүртүкчөлөрү"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Жеңил нөшөр"
+
+msgid "Pancadas de chuva"
+msgstr "Нөшөр"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Катуу нөшөр"
+
+msgid "Pancadas de neve"
+msgstr "Нөшөрлөгөн кар"
+
+msgid "Pancadas de neve fortes"
+msgstr "Катуу нөшөрлөгөн кар"
+
+msgid "Trovoada"
+msgstr "Чагылгандуу жамгыр"
+
+msgid "Trovoada com granizo"
+msgstr "Мөндүрлүү чагылгандуу жамгыр"
+
+msgid "Trovoada com granizo forte"
+msgstr "Катуу мөндүрлүү чагылгандуу жамгыр"
+
+msgid "Números"
+msgstr "Сандар"
+
+msgid "Cifrada (TLS)"
+msgstr "Шифрленген (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT сервери"

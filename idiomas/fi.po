@@ -21459,3 +21459,630 @@ msgstr "sallivat lähtevän liikenteen"
 
 msgid "barram a saída"
 msgstr "estävät lähtevän liikenteen"
+
+msgid "Clima"
+msgstr "Sää"
+
+msgid "Clima e sensores externos"
+msgstr "Sää ja ulkoiset anturit"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Sää ja ulkoiset anturit — yhtään ei ole lisätty: napsauta hiiren kakkospainikkeella"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Anturien rajat, ulkoiset anturit, ohjelmakohtaiset pysyvät valinnat ja työkalut."
+
+msgid "Sensores externos"
+msgstr "Ulkoiset anturit"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Ulkoiset anturit (sää, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Ulkoiset anturit (niiden kuvakkeessa näkyvät)"
+
+msgid "Clima: o céu"
+msgstr "Sää: taivas"
+
+msgid "Ícone de clima"
+msgstr "Sääkuvake"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Sään ja ulkoisten anturien kuvake"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Näytä sään ja ulkoisten anturien kuvake"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Näytä sään ja ulkoisten anturien kuvake ilmaisinalueella"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Näytä sään ja ulkoisten anturien kuvakkeessa (ensimmäisenä)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Näytä sään ja ulkoisten anturien kuvakkeessa (toisena)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Sää: taivaan kuva ylhäällä, ensimmäinen anturi alhaalla"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Sää: vain taivaan kuva"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Sään värit (keltainen ja sininen)"
+
+msgid "O primeiro do cadastro"
+msgstr "Ensimmäinen lisätty"
+
+msgid "O segundo do cadastro"
+msgstr "Toinen lisätty"
+
+msgid "Endereço ou lugar"
+msgstr "Osoite tai paikka"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Ulkona vallitseva sää, verkon laitteet, älykoti tai mikä tahansa osoite, joka vastaa luvuilla. Ohjelma vain lukee: laitteissa ei muuteta mitään."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Jos valintaa ei ole tehty, lähteeltä ei kysytä tietoja."
+
+msgid "Acrescentar ▾"
+msgstr "Lisää ▾"
+
+msgid "Editar…"
+msgstr "Muokkaa…"
+
+msgid "Ler agora"
+msgstr "Lue nyt"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Poistetaanko {0}? Sen anturit poistuvat luetteloista, kuvakkeesta ja ponnahdusikkunasta."
+
+msgid "Onde este computador está"
+msgstr "Tämän tietokoneen sijainti"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Tämän tietokoneen sijainti Windowsin sijaintitiedoista"
+
+msgid "Clima daqui"
+msgstr "Paikallinen sää"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Verkkolaite (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Verkko-osoite (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Etsi kaupunki"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Palveluun lähetetään vain paikan sijainti noin kilometrin tarkkuuteen pyöristettynä. Palvelut ovat maksuttomia eivätkä vaadi rekisteröitymistä."
+
+msgid "Comunidade"
+msgstr "Yhteisö"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (vanhat laitteet)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Reitittimet, verkkoon liitetyt UPS-laitteet, tulostimet, NAS: SNMP on niissä yleensä oletuksena pois päältä. Yhteisö on lukusalasana (\"public\", jos kenttä on tyhjä), ja se kulkee salaamattomana."
+
+msgid "Usuário e senha"
+msgstr "Käyttäjä ja salasana"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Salaamaton (kotiverkossa)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Salattu (TLS), laitteen oma varmenne hyväksytään"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Ohjelma vain kuuntelee valittuja aiheita eikä koskaan julkaise mitään. Haku kuuntelee kaikkia aiheita kuuden sekunnin ajan: näkyviin tulee kaikki, mitä sinä aikana lähetetään, sekä palvelimen säilyttämät viestit."
+
+msgid "Certificado"
+msgstr "Varmenne"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windowsin on luotettava siihen"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Hyväksy laitteen oma varmenne"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Sivu, joka vastaa JSON-muodossa tai pelkällä luvulla. Ilman käyttäjää salasana lähetetään käyttöavaimena (Bearer). Käytä mieluiten https://-osoitetta, jos salasana on käytössä."
+
+msgid "Ler a cada"
+msgstr "Lukuväli"
+
+msgid "30 minutos"
+msgstr "30 minuuttia"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Anturit: valitse ne, jotka haluat nähdä"
+
+msgid "Valor agora"
+msgstr "Arvo nyt"
+
+msgid "Onde está"
+msgstr "Sijainti"
+
+msgid "Procurar o que há"
+msgstr "Hae saatavilla olevat"
+
+msgid "Acrescentar à mão…"
+msgstr "Lisää käsin…"
+
+msgid "Nome, medida e conta…"
+msgstr "Nimi, mitta ja kaava…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Kirjoita kaupunki ja käytä painiketta \"Etsi kaupunki\" tai valitse Windowsin sijainti."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Kirjoita osoite ja käytä painiketta \"Hae saatavilla olevat\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in ja 7timer.info, tässä järjestyksessä: jos yksi ei vastaa, käytetään seuraavaa."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Valitse ensin paikka: kirjoita kaupunki ja käytä painiketta \"Etsi kaupunki\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Kirjoita ensin osoite."
+
+msgid "Escutando por seis segundos…"
+msgstr "Kuunnellaan kuusi sekuntia…"
+
+msgid "Procurando…"
+msgstr "Haetaan…"
+
+msgid "Procurando a cidade…"
+msgstr "Etsitään kaupunkia…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Kysytään Windowsilta tietokoneen sijaintia…"
+
+msgid "Não deu certo: {0}."
+msgstr "Ei onnistunut: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Tämännimistä paikkaa ei löytynyt. Kirjoita vain kaupungin nimi."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Vastaus saatiin, mutta siinä ei ole mitään anturiksi sopivaa."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Valitse anturit, jotka haluat nähdä, ja vahvista valitsemalla OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows ei ilmoittanut tietokoneen sijaintia. Sijainti voi olla poissa käytöstä Windowsin asetuksissa joko kokonaan tai vain työpöytäsovelluksilta."
+
+msgid "Abrir as Configurações?"
+msgstr "Avataanko asetukset?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Valitse vähintään yksi anturi. Jos luettelo on tyhjä, käytä painiketta \"Hae saatavilla olevat\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Kirjoita kaupungin nimi."
+
+msgid "Número (OID)"
+msgstr "Numero (OID)"
+
+msgid "Tópico"
+msgstr "Aihe"
+
+msgid "Caminho no JSON"
+msgstr "Polku JSON-tiedoissa"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Tyhjä, jos vastaus on pelkkä arvo. Muuten nimet pisteillä erotettuina: olohuone.lampotila tai lista[0].arvo"
+
+msgid "Multiplicar por"
+msgstr "Kerroin"
+
+msgid "E somar"
+msgstr "Lisättävä luku"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Kaava muuntaa luetun luvun mitan yksikköön: kymmenesosista asteiksi kerro luvulla 0,1; Fahrenheitista kerro luvulla 0,5556 ja lisää −17,78. Mitan vaihtaminen aloittaa kaaviot alusta."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Numero (OID) on muotoa 1.3.6.1.2.1.1.3.0: vain numeroita ja pisteitä."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Kirjoita koko aihe ilman yleismerkkejä + ja #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Anna anturille nimi."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Kirjoita kaavaan vain lukuja, esimerkiksi 0,1 tai −5."
+
+msgid "Porcentagem"
+msgstr "Prosenttiosuus"
+
+msgid "Porcentagens"
+msgstr "Prosenttiosuudet"
+
+msgid "Liga e desliga"
+msgstr "Päällä vai pois"
+
+msgid "Vento"
+msgstr "Tuuli"
+
+msgid "Chuva"
+msgstr "Sade"
+
+msgid "Direção"
+msgstr "Suunta"
+
+msgid "Partículas"
+msgstr "Hiukkaset"
+
+msgid "Gás"
+msgstr "Kaasu"
+
+msgid "Ruído"
+msgstr "Melu"
+
+msgid "Distância"
+msgstr "Etäisyys"
+
+msgid "Peso"
+msgstr "Paino"
+
+msgid "Volume"
+msgstr "Tilavuus"
+
+msgid "Número"
+msgstr "Luku"
+
+msgid "não foi possível conectar"
+msgstr "yhteyttä ei voitu muodostaa"
+
+msgid "não respondeu a tempo"
+msgstr "ei vastannut ajoissa"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "tätä osoitetta ei löytynyt verkosta"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "käyttäjää, salasanaa tai avainta ei hyväksytty"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "sen varmenne ei ole Windowsin mielestä luotettava: jos laite on omasi, valitse laitteen oman varmenteen hyväksyminen"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "yhteys torjuttiin: tarkista, että palvelu on laitteessa päällä"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "verkossa ei ole reittiä tähän osoitteeseen"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "tästä lähteestä ei ole valittu yhtään anturia"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "palvelin ei anna tämän käyttäjän lukea valittuja aiheita"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "odotetaan tämän aiheen ensimmäistä viestiä"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "lähde vastasi, mutta ilman tätä arvoa"
+
+msgid "esperando a primeira resposta"
+msgstr "odotetaan ensimmäistä vastausta"
+
+msgid "última leitura: {0}"
+msgstr "viimeisin lukema: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "osoite ei ole oikein: sen alussa on oltava http:// tai https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "vastaaja ei käytä MQTT-protokollaa"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "palvelin vastasi, mutta tätä sivua ei ole"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "palvelin pyysi odottamaan: liikaa pyyntöjä"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "palvelin vastasi virheellä {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "vastaus on liian suuri ollakseen anturilta"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "palvelin ei hyväksynyt yhteyttä"
+
+msgid "o servidor fechou a conexão"
+msgstr "palvelin sulki yhteyden"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "palvelin ei anna nähdä aiheluetteloa: lisää omasi käsin"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "laite hylkäsi pyynnön (virhe {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "suojattua yhteyttä ei hyväksytty ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "suojattu yhteys on aloitettava uudelleen"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "palvelu vastasi odottamattomalla tavalla"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "tietokoneen sijaintia ei saada Windowsilta: ota sijainti käyttöön Windowsin asetuksissa, myös työpöytäsovelluksille"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "tässä Windowsissa ei ole sijaintipalvelua: valitse kaupunki"
+
+msgid "falta escolher o lugar"
+msgstr "paikka on vielä valitsematta"
+
+msgid "Nome do aparelho"
+msgstr "Laitteen nimi"
+
+msgid "Ligado há"
+msgstr "Käynnissäoloaika"
+
+msgid "Uso de {0}"
+msgstr "{0}: käyttö"
+
+msgid "Autonomia"
+msgstr "Akkukesto"
+
+msgid "Tensão da bateria"
+msgstr "Akun jännite"
+
+msgid "Temperatura da bateria"
+msgstr "Akun lämpötila"
+
+msgid "Tempo na bateria"
+msgstr "Aika akkuvirralla"
+
+msgid "Tensão de entrada"
+msgstr "Tulojännite"
+
+msgid "Corrente de saída"
+msgstr "Lähtövirta"
+
+msgid "Consumo na saída"
+msgstr "Lähtöteho"
+
+msgid "Carga na saída"
+msgstr "Lähdön kuormitus"
+
+msgid "Alimentado por"
+msgstr "Virtalähde"
+
+msgid "Desvio"
+msgstr "Ohitus"
+
+msgid "Elevando a tensão"
+msgstr "Nostaa jännitettä"
+
+msgid "Reduzindo a tensão"
+msgstr "Laskee jännitettä"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, vaihe {1}"
+
+msgid "Páginas impressas"
+msgstr "Tulostetut sivut"
+
+msgid "desde que foi fabricada"
+msgstr "valmistuksesta lähtien"
+
+msgid "quanto resta, pela impressora"
+msgstr "jäljellä tulostimen mukaan"
+
+msgid "Temperatura do sistema"
+msgstr "Järjestelmän lämpötila"
+
+msgid "Temperatura da placa"
+msgstr "Piirilevyn lämpötila"
+
+msgid "{0}, ligada"
+msgstr "{0}, kytketty"
+
+msgid "{0}, recebendo"
+msgstr "{0}, vastaanotto"
+
+msgid "{0}, enviando"
+msgstr "{0}, lähetys"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "tiedot: Open-Meteo.com, lisenssi CC BY 4.0, maksuton ei-kaupalliseen käyttöön"
+
+msgid "dados de wttr.in"
+msgstr "tiedot: wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "tiedot: 7timer.info, amerikkalainen GFS-malli: vain ennuste, ei mittauksia"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "tiedot: brightsky.dev, Saksan sääpalvelun (DWD) havaintoasemat: vain Saksassa ja sen lähialueilla"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automaattinen: ensimmäinen, joka vastaa"
+
+msgid "hoje"
+msgstr "tänään"
+
+msgid "amanhã"
+msgstr "huomenna"
+
+msgid "depois de amanhã"
+msgstr "ylihuomenna"
+
+msgid "Sensação térmica"
+msgstr "Tuntuu kuin"
+
+msgid "Céu"
+msgstr "Taivas"
+
+msgid "Ponto de orvalho"
+msgstr "Kastepiste"
+
+msgid "Chuva agora"
+msgstr "Sade nyt"
+
+msgid "Nuvens"
+msgstr "Pilvisyys"
+
+msgid "Rajadas"
+msgstr "Tuulenpuuskat"
+
+msgid "Direção do vento"
+msgstr "Tuulen suunta"
+
+msgid "Visibilidade"
+msgstr "Näkyvyys"
+
+msgid "Índice ultravioleta"
+msgstr "UV-indeksi"
+
+msgid "Dia lá fora"
+msgstr "Päivänvaloa ulkona"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Ilmanlaatu (Yhdysvaltain indeksi)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Pienhiukkaset (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Hiukkaset (PM10)"
+
+msgid "Ozônio"
+msgstr "Otsoni"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Typpidioksidi"
+
+msgid "Dióxido de enxofre"
+msgstr "Rikkidioksidi"
+
+msgid "Máxima de {0}"
+msgstr "Ylin lämpötila {0}"
+
+msgid "Mínima de {0}"
+msgstr "Alin lämpötila {0}"
+
+msgid "Céu de {0}"
+msgstr "Taivas {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Sateen todennäköisyys {0}"
+
+msgid "Chuva de {0}"
+msgstr "Sademäärä {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Kovin tuuli {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Korkein UV-indeksi {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Auringonnousu {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Auringonlasku {0}"
+
+msgid "Céu limpo"
+msgstr "Selkeää"
+
+msgid "Quase limpo"
+msgstr "Melko selkeää"
+
+msgid "Parcialmente nublado"
+msgstr "Puolipilvistä"
+
+msgid "Nublado"
+msgstr "Pilvistä"
+
+msgid "Nevoeiro"
+msgstr "Sumua"
+
+msgid "Nevoeiro com geada"
+msgstr "Jäätävää sumua"
+
+msgid "Garoa fraca"
+msgstr "Heikkoa tihkusadetta"
+
+msgid "Garoa"
+msgstr "Tihkusadetta"
+
+msgid "Garoa forte"
+msgstr "Voimakasta tihkusadetta"
+
+msgid "Garoa congelante fraca"
+msgstr "Heikkoa jäätävää tihkua"
+
+msgid "Garoa congelante"
+msgstr "Jäätävää tihkua"
+
+msgid "Chuva fraca"
+msgstr "Heikkoa vesisadetta"
+
+msgid "Chuva forte"
+msgstr "Voimakasta vesisadetta"
+
+msgid "Chuva congelante fraca"
+msgstr "Heikkoa jäätävää sadetta"
+
+msgid "Chuva congelante"
+msgstr "Jäätävää sadetta"
+
+msgid "Neve fraca"
+msgstr "Heikkoa lumisadetta"
+
+msgid "Neve"
+msgstr "Lumisadetta"
+
+msgid "Neve forte"
+msgstr "Voimakasta lumisadetta"
+
+msgid "Neve em grãos"
+msgstr "Lumijyväsiä"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Heikkoja sadekuuroja"
+
+msgid "Pancadas de chuva"
+msgstr "Sadekuuroja"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Voimakkaita sadekuuroja"
+
+msgid "Pancadas de neve"
+msgstr "Lumikuuroja"
+
+msgid "Pancadas de neve fortes"
+msgstr "Voimakkaita lumikuuroja"
+
+msgid "Trovoada"
+msgstr "Ukkosta"
+
+msgid "Trovoada com granizo"
+msgstr "Ukkosta ja rakeita"
+
+msgid "Trovoada com granizo forte"
+msgstr "Ukkosta ja voimakkaita raekuuroja"
+
+msgid "Números"
+msgstr "Numerot"
+
+msgid "Cifrada (TLS)"
+msgstr "Salattu (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT-palvelin"

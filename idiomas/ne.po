@@ -21459,3 +21459,630 @@ msgstr "बाहिर जान दिने"
 
 msgid "barram a saída"
 msgstr "बाहिर जान रोक्ने"
+
+msgid "Clima"
+msgstr "मौसम"
+
+msgid "Clima e sensores externos"
+msgstr "मौसम र बाह्य सेन्सर"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "मौसम र बाह्य सेन्सर — कुनै पनि दर्ता छैन: दायाँ क्लिक गर्नुहोस्"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "सेन्सरका सीमा, बाह्य सेन्सर, प्रत्येक प्रोग्रामका स्थायी छनोट र उपकरणहरू।"
+
+msgid "Sensores externos"
+msgstr "बाह्य सेन्सर"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "बाह्य सेन्सर (मौसम, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "बाह्य सेन्सर (आफ्नै आइकनमा देखिने)"
+
+msgid "Clima: o céu"
+msgstr "मौसम: आकाश"
+
+msgid "Ícone de clima"
+msgstr "मौसम आइकन"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "मौसम र बाह्य सेन्सरको आइकन"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "मौसम र बाह्य सेन्सरको आइकन देखाउने"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "मौसम र बाह्य सेन्सरको आइकन ट्रेमा देखाउने"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "मौसम र बाह्य सेन्सरको आइकनमा देखाउने (पहिलो)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "मौसम र बाह्य सेन्सरको आइकनमा देखाउने (दोस्रो)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "मौसम: माथि आकाशको चित्र, तल पहिलो सेन्सर"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "मौसम: आकाशको चित्र मात्र"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "मौसमका रङ (पहेँलो र नीलो)"
+
+msgid "O primeiro do cadastro"
+msgstr "दर्ता गरिएको पहिलो"
+
+msgid "O segundo do cadastro"
+msgstr "दर्ता गरिएको दोस्रो"
+
+msgid "Endereço ou lugar"
+msgstr "ठेगाना वा स्थान"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "बाहिरको मौसम, नेटवर्कका यन्त्र, स्मार्ट घर वा सङ्ख्यामा जवाफ दिने जुनसुकै ठेगाना। प्रोग्रामले पढ्ने मात्र गर्छ: तिनमा केही पनि बदलिँदैन।"
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "चिन्ह नलगाएको स्रोतलाई सोधिँदैन।"
+
+msgid "Acrescentar ▾"
+msgstr "थप्नुहोस् ▾"
+
+msgid "Editar…"
+msgstr "सम्पादन गर्नुहोस्…"
+
+msgid "Ler agora"
+msgstr "अहिले पढ्नुहोस्"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} हटाउने हो? यसका सेन्सर सूची, आइकन र पपअपबाट हट्नेछन्।"
+
+msgid "Onde este computador está"
+msgstr "यो कम्प्युटर भएको ठाउँ"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "यो कम्प्युटर भएको ठाउँ, Windows को स्थान अनुसार"
+
+msgid "Clima daqui"
+msgstr "यहाँको मौसम"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "नेटवर्क यन्त्र (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "वेब ठेगाना (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "सहर खोज्नुहोस्"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "सेवामा ठाउँको स्थिति मात्र पठाइन्छ, करिब एक किलोमिटरसम्म पूर्णाङ्कन गरेर। यी सेवा निःशुल्क छन् र दर्ता चाहिँदैन।"
+
+msgid "Comunidade"
+msgstr "कम्युनिटी"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (पुराना यन्त्र)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "राउटर, नेटवर्क UPS, प्रिन्टर, NAS: यिनमा SNMP प्रायः बन्द भएर आउँछ। कम्युनिटी भनेको पढ्ने पासवर्ड हो (खाली भए \"public\") र यो इन्क्रिप्ट नगरी जान्छ।"
+
+msgid "Usuário e senha"
+msgstr "प्रयोगकर्ता र पासवर्ड"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "इन्क्रिप्ट नगरिएको (घरभित्र)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "इन्क्रिप्ट गरिएको (TLS), यन्त्रको आफ्नै प्रमाणपत्र स्वीकार गर्दै"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "प्रोग्रामले चिन्ह लगाइएका विषय मात्र सुन्छ, कहिल्यै प्रकाशित गर्दैन। खोज्दा छ सेकेन्डसम्म सबै विषय सुनिन्छ: त्यस बेला आउने र सर्भरले राखेका कुरा देखिन्छन्।"
+
+msgid "Certificado"
+msgstr "प्रमाणपत्र"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows ले यसलाई विश्वास गर्नुपर्छ"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "यन्त्रको आफ्नै स्वीकार गर्ने"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "JSON मा वा एउटा सङ्ख्यामा मात्र जवाफ दिने पृष्ठ। प्रयोगकर्ता नभए पासवर्ड पहुँच कुञ्जी (Bearer) का रूपमा जान्छ। पासवर्ड भएमा https:// रोज्नुहोस्।"
+
+msgid "Ler a cada"
+msgstr "पढ्ने अन्तराल"
+
+msgid "30 minutos"
+msgstr "30 मिनेट"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "सेन्सर: हेर्न चाहेकामा चिन्ह लगाउनुहोस्"
+
+msgid "Valor agora"
+msgstr "अहिलेको मान"
+
+msgid "Onde está"
+msgstr "कहाँ छ"
+
+msgid "Procurar o que há"
+msgstr "के छ खोज्नुहोस्"
+
+msgid "Acrescentar à mão…"
+msgstr "आफैँ थप्नुहोस्…"
+
+msgid "Nome, medida e conta…"
+msgstr "नाम, मापन र सूत्र…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "सहरको नाम टाइप गरेर \"सहर खोज्नुहोस्\" प्रयोग गर्नुहोस्, वा Windows को स्थानमा चिन्ह लगाउनुहोस्।"
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "ठेगाना टाइप गरेर \"के छ खोज्नुहोस्\" प्रयोग गर्नुहोस्।"
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in र 7timer.info, यही क्रममा: एउटाले जवाफ नदिए अर्को प्रयोग हुन्छ।"
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "पहिले स्थान छान्नुहोस्: सहरको नाम टाइप गरेर \"सहर खोज्नुहोस्\" प्रयोग गर्नुहोस्।"
+
+msgid "Escreva antes o endereço."
+msgstr "पहिले ठेगाना टाइप गर्नुहोस्।"
+
+msgid "Escutando por seis segundos…"
+msgstr "छ सेकेन्ड सुन्दै…"
+
+msgid "Procurando…"
+msgstr "खोज्दै…"
+
+msgid "Procurando a cidade…"
+msgstr "सहर खोज्दै…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "कम्प्युटर कहाँ छ भनी Windows लाई सोध्दै…"
+
+msgid "Não deu certo: {0}."
+msgstr "सफल भएन: {0}।"
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "यो नामको कुनै ठाउँ छैन। सहरको नाम मात्र टाइप गर्नुहोस्।"
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "जवाफ आयो, तर सेन्सर बन्न सक्ने केही छैन।"
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "हेर्न चाहेका सेन्सरमा चिन्ह लगाएर OK ले पुष्टि गर्नुहोस्।"
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "कम्प्युटर कहाँ छ भनी Windows ले बताएन। Windows को सेटिङमा स्थान बन्द हुन सक्छ, वा डेस्कटप एपका लागि मात्र बन्द हुन सक्छ।"
+
+msgid "Abrir as Configurações?"
+msgstr "सेटिङ खोल्ने हो?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "कम्तीमा एउटा सेन्सरमा चिन्ह लगाउनुहोस्। सूची खाली भए \"के छ खोज्नुहोस्\" प्रयोग गर्नुहोस्।"
+
+msgid "Escreva o nome da cidade."
+msgstr "सहरको नाम टाइप गर्नुहोस्।"
+
+msgid "Número (OID)"
+msgstr "नम्बर (OID)"
+
+msgid "Tópico"
+msgstr "विषय"
+
+msgid "Caminho no JSON"
+msgstr "JSON भित्रको पथ"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "जवाफ मान मात्र भए खाली छोड्नुहोस्। नत्र नामहरू थोप्लाले जोड्नुहोस्: room.temperature, वा list[0].value"
+
+msgid "Multiplicar por"
+msgstr "यसले गुणन गर्ने"
+
+msgid "E somar"
+msgstr "र यति जोड्ने"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "सूत्रले पढिएको सङ्ख्यालाई मापनको एकाइमा बदल्छ: दशांशबाट डिग्रीमा लैजान 0.1 ले गुणन गर्नुहोस्; फरेनहाइटबाट भए 0.5556 ले गुणन गरेर −17.78 जोड्नुहोस्। मापन बदल्दा ग्राफ फेरि सुरुबाट सुरु हुन्छन्।"
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "नम्बर (OID) 1.3.6.1.2.1.1.3.0 जस्तो हुन्छ: अङ्क र थोप्ला मात्र।"
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "पूरा विषय टाइप गर्नुहोस्, वाइल्डकार्ड + र # बिना।"
+
+msgid "Dê um nome ao sensor."
+msgstr "सेन्सरलाई नाम दिनुहोस्।"
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "सूत्र सङ्ख्यामा मात्र लेख्नुहोस्, जस्तै 0.1 वा −5।"
+
+msgid "Porcentagem"
+msgstr "प्रतिशत"
+
+msgid "Porcentagens"
+msgstr "प्रतिशतमा"
+
+msgid "Liga e desliga"
+msgstr "अन र अफ"
+
+msgid "Vento"
+msgstr "हावा"
+
+msgid "Chuva"
+msgstr "वर्षा"
+
+msgid "Direção"
+msgstr "दिशा"
+
+msgid "Partículas"
+msgstr "कण"
+
+msgid "Gás"
+msgstr "ग्यास"
+
+msgid "Ruído"
+msgstr "आवाज"
+
+msgid "Distância"
+msgstr "दूरी"
+
+msgid "Peso"
+msgstr "तौल"
+
+msgid "Volume"
+msgstr "आयतन"
+
+msgid "Número"
+msgstr "सङ्ख्या"
+
+msgid "não foi possível conectar"
+msgstr "जडान गर्न सकिएन"
+
+msgid "não respondeu a tempo"
+msgstr "समयमै जवाफ दिएन"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "यो ठेगाना नेटवर्कमा भेटिएन"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "प्रयोगकर्ता, पासवर्ड वा कुञ्जी स्वीकार गरिएन"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "यसको प्रमाणपत्रलाई Windows ले विश्वास गर्दैन: यन्त्र तपाईंकै हो भने यसको आफ्नै प्रमाणपत्र स्वीकार गर्ने छान्नुहोस्"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "जडान अस्वीकार गरियो: यन्त्रमा सेवा अन छ कि छैन जाँच्नुहोस्"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "यो ठेगानासम्म पुग्ने नेटवर्क मार्ग छैन"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "यो स्रोतमा कुनै सेन्सर छानिएको छैन"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "सर्भरले यो प्रयोगकर्तालाई छानिएका विषय पढ्न दिँदैन"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "यो विषयको पहिलो सन्देश पर्खँदै"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "स्रोतले जवाफ दियो, तर यो मान छैन"
+
+msgid "esperando a primeira resposta"
+msgstr "पहिलो जवाफ पर्खँदै"
+
+msgid "última leitura: {0}"
+msgstr "पछिल्लो पढाइ: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "ठेगाना मिलेन: यो http:// वा https:// बाट सुरु हुन्छ"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "जवाफ दिनेले MQTT बुझ्दैन"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "सर्भरले जवाफ दियो, तर यो पृष्ठ छैन"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "सर्भरले पर्खन भन्यो: धेरै अनुरोध भए"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "सर्भरले त्रुटि {0} सहित जवाफ दियो"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "सेन्सरको हुनलाई जवाफ धेरै ठूलो छ"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "सर्भरले जडान स्वीकार गरेन"
+
+msgid "o servidor fechou a conexão"
+msgstr "सर्भरले जडान बन्द गर्‍यो"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "सर्भरले विषयको सूची हेर्न दिँदैन: आफ्नो विषय आफैँ थप्नुहोस्"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "यन्त्रले अनुरोध अस्वीकार गर्‍यो (त्रुटि {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "सुरक्षित जडान स्वीकार गरिएन ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "सुरक्षित जडान फेरि सुरु गर्नुपर्छ"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "सेवाले अनपेक्षित किसिमले जवाफ दियो"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "कम्प्युटर कहाँ छ भनी Windows ले बताउँदैन: Windows को सेटिङमा स्थान अन गर्नुहोस्, डेस्कटप एपका लागि समेत"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "यो Windows मा स्थान सेवा छैन: सहर छान्नुहोस्"
+
+msgid "falta escolher o lugar"
+msgstr "स्थान छान्न बाँकी छ"
+
+msgid "Nome do aparelho"
+msgstr "यन्त्रको नाम"
+
+msgid "Ligado há"
+msgstr "अन भएको अवधि"
+
+msgid "Uso de {0}"
+msgstr "{0} प्रयोग"
+
+msgid "Autonomia"
+msgstr "ब्याट्रीको बाँकी समय"
+
+msgid "Tensão da bateria"
+msgstr "ब्याट्रीको भोल्टेज"
+
+msgid "Temperatura da bateria"
+msgstr "ब्याट्रीको तापक्रम"
+
+msgid "Tempo na bateria"
+msgstr "ब्याट्रीमा चलेको समय"
+
+msgid "Tensão de entrada"
+msgstr "इनपुट भोल्टेज"
+
+msgid "Corrente de saída"
+msgstr "आउटपुट विद्युत प्रवाह"
+
+msgid "Consumo na saída"
+msgstr "आउटपुट पावर"
+
+msgid "Carga na saída"
+msgstr "आउटपुट लोड"
+
+msgid "Alimentado por"
+msgstr "पावरको स्रोत"
+
+msgid "Desvio"
+msgstr "बाइपास"
+
+msgid "Elevando a tensão"
+msgstr "भोल्टेज बढाउँदै"
+
+msgid "Reduzindo a tensão"
+msgstr "भोल्टेज घटाउँदै"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, फेज {1}"
+
+msgid "Páginas impressas"
+msgstr "छापिएका पृष्ठ"
+
+msgid "desde que foi fabricada"
+msgstr "निर्माण भएदेखि"
+
+msgid "quanto resta, pela impressora"
+msgstr "प्रिन्टर अनुसार बाँकी"
+
+msgid "Temperatura do sistema"
+msgstr "प्रणालीको तापक्रम"
+
+msgid "Temperatura da placa"
+msgstr "बोर्डको तापक्रम"
+
+msgid "{0}, ligada"
+msgstr "{0}, जोडिएको"
+
+msgid "{0}, recebendo"
+msgstr "{0}, प्राप्त हुँदै"
+
+msgid "{0}, enviando"
+msgstr "{0}, पठाउँदै"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "Open-Meteo.com को डाटा, CC BY 4.0 इजाजतपत्र, गैर-व्यावसायिक प्रयोगका लागि निःशुल्क"
+
+msgid "dados de wttr.in"
+msgstr "wttr.in को डाटा"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "7timer.info को डाटा, अमेरिकी GFS मोडेलबाट: पूर्वानुमान मात्र, मापन होइन"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "brightsky.dev को डाटा, जर्मन मौसम सेवा (DWD) का स्टेसनबाट: जर्मनी र वरपर मात्र"
+
+msgid "Automático: o primeiro que responder"
+msgstr "स्वचालित: पहिले जवाफ दिने"
+
+msgid "hoje"
+msgstr "आज"
+
+msgid "amanhã"
+msgstr "भोलि"
+
+msgid "depois de amanhã"
+msgstr "पर्सि"
+
+msgid "Sensação térmica"
+msgstr "महसुस हुने तापक्रम"
+
+msgid "Céu"
+msgstr "आकाश"
+
+msgid "Ponto de orvalho"
+msgstr "शीत बिन्दु"
+
+msgid "Chuva agora"
+msgstr "अहिलेको वर्षा"
+
+msgid "Nuvens"
+msgstr "बादल"
+
+msgid "Rajadas"
+msgstr "हावाको झोक्का"
+
+msgid "Direção do vento"
+msgstr "हावाको दिशा"
+
+msgid "Visibilidade"
+msgstr "दृश्यता"
+
+msgid "Índice ultravioleta"
+msgstr "UV सूचकाङ्क"
+
+msgid "Dia lá fora"
+msgstr "बाहिर दिनको उज्यालो"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "वायु गुणस्तर (अमेरिकी सूचकाङ्क)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "मसिना कण (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "कण (PM10)"
+
+msgid "Ozônio"
+msgstr "ओजोन"
+
+msgid "Dióxido de nitrogênio"
+msgstr "नाइट्रोजन डाइअक्साइड"
+
+msgid "Dióxido de enxofre"
+msgstr "सल्फर डाइअक्साइड"
+
+msgid "Máxima de {0}"
+msgstr "{0}को अधिकतम"
+
+msgid "Mínima de {0}"
+msgstr "{0}को न्यूनतम"
+
+msgid "Céu de {0}"
+msgstr "{0}को आकाश"
+
+msgid "Chance de chuva de {0}"
+msgstr "{0}को वर्षाको सम्भावना"
+
+msgid "Chuva de {0}"
+msgstr "{0}को वर्षा"
+
+msgid "Vento máximo de {0}"
+msgstr "{0}को अधिकतम हावा"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "{0}को अधिकतम UV सूचकाङ्क"
+
+msgid "Nascer do sol de {0}"
+msgstr "{0}को सूर्योदय"
+
+msgid "Pôr do sol de {0}"
+msgstr "{0}को सूर्यास्त"
+
+msgid "Céu limpo"
+msgstr "सफा आकाश"
+
+msgid "Quase limpo"
+msgstr "प्रायः सफा"
+
+msgid "Parcialmente nublado"
+msgstr "आंशिक बादल"
+
+msgid "Nublado"
+msgstr "बादल लागेको"
+
+msgid "Nevoeiro"
+msgstr "कुहिरो"
+
+msgid "Nevoeiro com geada"
+msgstr "जम्ने कुहिरो"
+
+msgid "Garoa fraca"
+msgstr "हल्का सिमसिम पानी"
+
+msgid "Garoa"
+msgstr "सिमसिम पानी"
+
+msgid "Garoa forte"
+msgstr "बाक्लो सिमसिम पानी"
+
+msgid "Garoa congelante fraca"
+msgstr "हल्का जम्ने सिमसिम पानी"
+
+msgid "Garoa congelante"
+msgstr "जम्ने सिमसिम पानी"
+
+msgid "Chuva fraca"
+msgstr "हल्का वर्षा"
+
+msgid "Chuva forte"
+msgstr "भारी वर्षा"
+
+msgid "Chuva congelante fraca"
+msgstr "हल्का जम्ने वर्षा"
+
+msgid "Chuva congelante"
+msgstr "जम्ने वर्षा"
+
+msgid "Neve fraca"
+msgstr "हल्का हिमपात"
+
+msgid "Neve"
+msgstr "हिमपात"
+
+msgid "Neve forte"
+msgstr "भारी हिमपात"
+
+msgid "Neve em grãos"
+msgstr "हिउँका दाना"
+
+msgid "Pancadas de chuva fracas"
+msgstr "हल्का झरी"
+
+msgid "Pancadas de chuva"
+msgstr "झरी"
+
+msgid "Pancadas de chuva fortes"
+msgstr "भारी झरी"
+
+msgid "Pancadas de neve"
+msgstr "हिउँको झरी"
+
+msgid "Pancadas de neve fortes"
+msgstr "हिउँको भारी झरी"
+
+msgid "Trovoada"
+msgstr "मेघगर्जन"
+
+msgid "Trovoada com granizo"
+msgstr "असिनासहित मेघगर्जन"
+
+msgid "Trovoada com granizo forte"
+msgstr "भारी असिनासहित मेघगर्जन"
+
+msgid "Números"
+msgstr "सङ्ख्या"
+
+msgid "Cifrada (TLS)"
+msgstr "इन्क्रिप्ट गरिएको (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT सर्भर"

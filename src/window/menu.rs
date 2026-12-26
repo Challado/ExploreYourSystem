@@ -46,6 +46,7 @@ const M_CONTENT: usize = 3032;
 const M_TRIM: usize = 3070;
 const M_TOOLS: usize = 3071;
 const M_KEEP_LIST: usize = 3072;
+const M_OUTSIDE: usize = 3076;
 const M_ABOUT: usize = 3080;
 /// Mais o índice em `SWITCHES`.
 const M_SWITCH: usize = 3100;
@@ -168,6 +169,7 @@ pub(super) fn attach(hwnd: HWND) {
             item(menu, M_TRIM, "&Limpar a memória dos processos…");
             item(menu, M_TOOLS, "Configurar &ferramentas…");
             item(menu, M_KEEP_LIST, super::KEEP_LIST);
+            item(menu, M_OUTSIDE, crate::outsidebox::LABEL);
         });
         sub(bar, "&Ajuda", &|menu| {
             item(menu, M_ABOUT, "&Sobre o Explore your System");
@@ -317,6 +319,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
         M_TOOLS => crate::tools::open(Some(hwnd)),
         M_CONTENT => super::content_menu(hwnd),
         M_KEEP_LIST => crate::keeplist::open(hwnd),
+        M_OUTSIDE => crate::outsidebox::open(hwnd),
         M_ABOUT => {
             let build = env!("EXPLOREYOURSYSTEM_BUILD");
             let machine = match std::env::consts::ARCH {

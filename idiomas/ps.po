@@ -21459,3 +21459,630 @@ msgstr "وتلو ته اجازه ورکوي"
 
 msgid "barram a saída"
 msgstr "د وتلو مخه نیسي"
+
+msgid "Clima"
+msgstr "موسم"
+
+msgid "Clima e sensores externos"
+msgstr "موسم او بهرني سینسرونه"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "موسم او بهرني سینسرونه — هېڅ یو نه دی ثبت شوی: ښي کلیک وکړئ"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "د سینسرونو حدونه، بهرني سینسرونه، د هر پروګرام دایمي ټاکنې او وسایل."
+
+msgid "Sensores externos"
+msgstr "بهرني سینسرونه"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "بهرني سینسرونه (موسم، SNMP، MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "بهرني سینسرونه (د خپل آیکون)"
+
+msgid "Clima: o céu"
+msgstr "موسم: اسمان"
+
+msgid "Ícone de clima"
+msgstr "د موسم آیکون"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "د موسم او بهرنیو سینسرونو آیکون"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "د موسم او بهرنیو سینسرونو آیکون ښودل"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "په ټرې کې د موسم او بهرنیو سینسرونو آیکون ښودل"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "د موسم او بهرنیو سینسرونو په آیکون کې ښودل (لومړی)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "د موسم او بهرنیو سینسرونو په آیکون کې ښودل (دویم)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "موسم: پورته د اسمان انځور، ښکته لومړی سینسر"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "موسم: یوازې د اسمان انځور"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "د موسم رنګونه (ژېړ او آبي)"
+
+msgid "O primeiro do cadastro"
+msgstr "لومړی ثبت شوی"
+
+msgid "O segundo do cadastro"
+msgstr "دویم ثبت شوی"
+
+msgid "Endereço ou lugar"
+msgstr "پته یا ځای"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "د باندې موسم، د شبکې وسایل، هوښیار کور یا هره پته چې په شمېرو ځواب ورکوي. پروګرام یوازې لوستل کوي: په دوی کې هېڅ نه بدلوي."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "که په نښه نه وي، له سرچینې پوښتنه نه کېږي."
+
+msgid "Acrescentar ▾"
+msgstr "زیاتول ▾"
+
+msgid "Editar…"
+msgstr "سمول…"
+
+msgid "Ler agora"
+msgstr "اوس لوستل"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} لرې شي؟ د دې سرچینې سینسرونه به له لېستونو، آیکون او پاپ اپ څخه ووځي."
+
+msgid "Onde este computador está"
+msgstr "چېرته چې دا کمپیوټر دی"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "چېرته چې دا کمپیوټر دی، د Windows د موقعیت له مخې"
+
+msgid "Clima daqui"
+msgstr "د دې ځای موسم"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "د شبکې وسیله (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "وېب پته (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "ښار موندل"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "خدمت ته یوازې د ځای موقعیت لېږل کېږي، چې شاوخوا یو کیلومتر ته ګرد شوی وي. دا خدمتونه وړیا دي او نوم لیکنه نه غواړي."
+
+msgid "Comunidade"
+msgstr "ټولنه (Community)"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (زړې وسیلې)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "روټرونه، د شبکې UPS، چاپګرونه، NAS: په دوی کې SNMP معمولاً بند وي. ټولنه د لوستلو پټنوم دی (که خالي وي \"public\") او بې کوډه لېږدول کېږي."
+
+msgid "Usuário e senha"
+msgstr "کارن او پټنوم"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "بې کوډه (د کور دننه)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "کوډ شوې (TLS)، د وسیلې د خپل سند په منلو سره"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "پروګرام یوازې په نښه شوې موضوعګانې اوري او هېڅکله څه نه خپروي. لټون ټولې موضوعګانې شپږ ثانیې اوري: هغه څه ښکاري چې په دې وخت کې راشي، او هغه چې سرور یې ساتي."
+
+msgid "Certificado"
+msgstr "سند"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows باید پرې باور ولري"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "د وسیلې خپل سند منل"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "هغه پاڼه چې په JSON یا یوازې په یوه شمېره ځواب ورکوي. که کارن نه وي، پټنوم د لاسرسي د کیلي (Bearer) په توګه لېږل کېږي. چې پټنوم وي، https:// غوره کړئ."
+
+msgid "Ler a cada"
+msgstr "د لوستلو واټن"
+
+msgid "30 minutos"
+msgstr "30 دقیقې"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "سینسرونه: هغه په نښه کړئ چې غواړئ یې ووینئ"
+
+msgid "Valor agora"
+msgstr "اوسنی ارزښت"
+
+msgid "Onde está"
+msgstr "چېرته دی"
+
+msgid "Procurar o que há"
+msgstr "شته سینسرونه لټول"
+
+msgid "Acrescentar à mão…"
+msgstr "په لاس زیاتول…"
+
+msgid "Nome, medida e conta…"
+msgstr "نوم، اندازه او فورمول…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "ښار ولیکئ او \"ښار موندل\" وکاروئ، یا د Windows موقعیت په نښه کړئ."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "پته ولیکئ او \"شته سینسرونه لټول\" وکاروئ."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0)، wttr.in او 7timer.info، په همدې ترتیب: که یو ځواب ورنه کړي، بل کارول کېږي."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "لومړی ځای وټاکئ: ښار ولیکئ او \"ښار موندل\" وکاروئ."
+
+msgid "Escreva antes o endereço."
+msgstr "لومړی پته ولیکئ."
+
+msgid "Escutando por seis segundos…"
+msgstr "شپږ ثانیې اورېدل کېږي…"
+
+msgid "Procurando…"
+msgstr "لټول کېږي…"
+
+msgid "Procurando a cidade…"
+msgstr "ښار لټول کېږي…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "له Windows پوښتل کېږي چې کمپیوټر چېرته دی…"
+
+msgid "Não deu certo: {0}."
+msgstr "ونه شو: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "په دې نوم هېڅ ځای نشته. یوازې د ښار نوم ولیکئ."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "ځواب یې ورکړ، خو داسې څه پکې نشته چې سینسر شي."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "هغه سینسرونه په نښه کړئ چې غواړئ یې ووینئ او په OK یې تایید کړئ."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows ونه ویل چې کمپیوټر چېرته دی. کېدای شي موقعیت د Windows په امستنو کې بند وي، یا یوازې د ډیسک ټاپ اپلیکېشنونو لپاره."
+
+msgid "Abrir as Configurações?"
+msgstr "امستنې پرانیستل شي؟"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "لږ تر لږه یو سینسر په نښه کړئ. که لېست خالي وي، \"شته سینسرونه لټول\" وکاروئ."
+
+msgid "Escreva o nome da cidade."
+msgstr "د ښار نوم ولیکئ."
+
+msgid "Número (OID)"
+msgstr "شمېره (OID)"
+
+msgid "Tópico"
+msgstr "موضوع"
+
+msgid "Caminho no JSON"
+msgstr "په JSON کې لاره"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "خالي، که ځواب یوازې ارزښت وي. که نه، نومونه له ټکو سره: room.temperature یا list[0].value"
+
+msgid "Multiplicar por"
+msgstr "ضربول په"
+
+msgid "E somar"
+msgstr "او جمع کول"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "فورمول لوستل شوې شمېره د اندازې واحد ته اړوي: له لسمو برخو درجو ته په 0.1 ضرب کړئ؛ له فارنهایټ څخه په 0.5556 او −17.78 ورسره جمع کړئ. د اندازې بدلول ګرافونه له سره پیلوي."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "شمېره (OID) د 1.3.6.1.2.1.1.3.0 په څېر وي: یوازې عددونه او ټکي."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "بشپړه موضوع ولیکئ، د + او # له ځایناستو نښو پرته."
+
+msgid "Dê um nome ao sensor."
+msgstr "سینسر ته نوم ورکړئ."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "فورمول یوازې په شمېرو ولیکئ، لکه 0.1 یا −5."
+
+msgid "Porcentagem"
+msgstr "سلنه"
+
+msgid "Porcentagens"
+msgstr "سلنې"
+
+msgid "Liga e desliga"
+msgstr "چالانول او بندول"
+
+msgid "Vento"
+msgstr "باد"
+
+msgid "Chuva"
+msgstr "باران"
+
+msgid "Direção"
+msgstr "لوری"
+
+msgid "Partículas"
+msgstr "ذرې"
+
+msgid "Gás"
+msgstr "ګاز"
+
+msgid "Ruído"
+msgstr "شور"
+
+msgid "Distância"
+msgstr "واټن"
+
+msgid "Peso"
+msgstr "وزن"
+
+msgid "Volume"
+msgstr "حجم"
+
+msgid "Número"
+msgstr "شمېره"
+
+msgid "não foi possível conectar"
+msgstr "اړیکه ونه نیول شوه"
+
+msgid "não respondeu a tempo"
+msgstr "پر وخت یې ځواب ورنه کړ"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "دا پته په شبکه کې ونه موندل شوه"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "کارن، پټنوم یا کیلي ونه منل شول"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "پر سند یې Windows باور نه لري: که وسیله ستاسو وي، د خپل سند منل یې وټاکئ"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "اړیکه رد شوه: وګورئ چې سروس په وسیله کې چالان دی"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "په شبکه کې دې پتې ته لاره نشته"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "په دې سرچینه کې هېڅ سینسر نه دی ټاکل شوی"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "سرور دې کارن ته د ټاکل شویو موضوعګانو د لوستلو اجازه نه ورکوي"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "د دې موضوع لومړي پیغام ته انتظار دی"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "سرچینې ځواب ورکړ، خو دا ارزښت پکې نشته"
+
+msgid "esperando a primeira resposta"
+msgstr "لومړي ځواب ته انتظار دی"
+
+msgid "última leitura: {0}"
+msgstr "وروستی لوستل: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "پته سمه نه ده: باید په http:// یا https:// پیل شي"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "چا چې ځواب ورکړ، MQTT نه پېژني"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "سرور ځواب ورکړ، خو دا پاڼه نشته"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "سرور د انتظار غوښتنه وکړه: غوښتنې ډېرې زیاتې دي"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "سرور له {0} تېروتنې سره ځواب ورکړ"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "ځواب د یوه سینسر لپاره ډېر لوی دی"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "سرور اړیکه ونه منله"
+
+msgid "o servidor fechou a conexão"
+msgstr "سرور اړیکه وتړله"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "سرور د موضوعګانو د لېست د لیدلو اجازه نه ورکوي: خپله موضوع په لاس زیاته کړئ"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "وسیلې غوښتنه رد کړه (تېروتنه {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "خوندي اړیکه ونه منل شوه ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "خوندي اړیکه باید له سره پیل شي"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "خدمت په ناڅاپي ډول ځواب ورکړ"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "د Windows سیسټم نه وايي چې کمپیوټر چېرته دی: د هغه په امستنو کې موقعیت چالان کړئ، د ډیسک ټاپ اپلیکېشنونو لپاره هم"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "دا Windows د موقعیت سروس نه لري: ښار وټاکئ"
+
+msgid "falta escolher o lugar"
+msgstr "ځای لا نه دی ټاکل شوی"
+
+msgid "Nome do aparelho"
+msgstr "د وسیلې نوم"
+
+msgid "Ligado há"
+msgstr "د چالان پاتې کېدو موده"
+
+msgid "Uso de {0}"
+msgstr "د {0} کارونه"
+
+msgid "Autonomia"
+msgstr "د بیټرۍ پاتې وخت"
+
+msgid "Tensão da bateria"
+msgstr "د بیټرۍ ولټېج"
+
+msgid "Temperatura da bateria"
+msgstr "د بیټرۍ تودوخه"
+
+msgid "Tempo na bateria"
+msgstr "پر بیټرۍ تېر شوی وخت"
+
+msgid "Tensão de entrada"
+msgstr "د ننوت ولټېج"
+
+msgid "Corrente de saída"
+msgstr "د وت برېښنايي بهير"
+
+msgid "Consumo na saída"
+msgstr "د وت برېښنا"
+
+msgid "Carga na saída"
+msgstr "د وت بار"
+
+msgid "Alimentado por"
+msgstr "د برېښنا سرچینه"
+
+msgid "Desvio"
+msgstr "بای پاس"
+
+msgid "Elevando a tensão"
+msgstr "ولټېج لوړېږي"
+
+msgid "Reduzindo a tensão"
+msgstr "ولټېج ټیټېږي"
+
+msgid "{0}, fase {1}"
+msgstr "{0}، فاز {1}"
+
+msgid "Páginas impressas"
+msgstr "چاپ شوې پاڼې"
+
+msgid "desde que foi fabricada"
+msgstr "د جوړېدو له وخته"
+
+msgid "quanto resta, pela impressora"
+msgstr "پاتې اندازه، د چاپګر له مخې"
+
+msgid "Temperatura do sistema"
+msgstr "د سیسټم تودوخه"
+
+msgid "Temperatura da placa"
+msgstr "د بورډ تودوخه"
+
+msgid "{0}, ligada"
+msgstr "{0}، نښلول شوی"
+
+msgid "{0}, recebendo"
+msgstr "{0}، ترلاسه کېږي"
+
+msgid "{0}, enviando"
+msgstr "{0}، لېږل کېږي"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "معلومات له Open-Meteo.com، د CC BY 4.0 جواز، د غیر سوداګریز استعمال لپاره وړیا"
+
+msgid "dados de wttr.in"
+msgstr "معلومات له wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "معلومات له 7timer.info، د امریکايي GFS موډل څخه: یوازې وړاندوینه، بې اندازه کولو"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "معلومات له brightsky.dev، د آلمان د هواپېژندنې ادارې (DWD) له سټېشنونو: یوازې په آلمان او شاوخوا کې"
+
+msgid "Automático: o primeiro que responder"
+msgstr "اتومات: لومړی چې ځواب ورکړي"
+
+msgid "hoje"
+msgstr "نن"
+
+msgid "amanhã"
+msgstr "سبا"
+
+msgid "depois de amanhã"
+msgstr "بل سبا"
+
+msgid "Sensação térmica"
+msgstr "احساسېدونکې تودوخه"
+
+msgid "Céu"
+msgstr "اسمان"
+
+msgid "Ponto de orvalho"
+msgstr "د پرخې ټکی"
+
+msgid "Chuva agora"
+msgstr "اوسنی باران"
+
+msgid "Nuvens"
+msgstr "ورېځې"
+
+msgid "Rajadas"
+msgstr "د باد څپې"
+
+msgid "Direção do vento"
+msgstr "د باد لوری"
+
+msgid "Visibilidade"
+msgstr "د لید واټن"
+
+msgid "Índice ultravioleta"
+msgstr "د UV شاخص"
+
+msgid "Dia lá fora"
+msgstr "د باندې ورځ ده"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "د هوا کیفیت (امریکايي شاخص)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "نرۍ ذرې (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "ذرې (PM10)"
+
+msgid "Ozônio"
+msgstr "اوزون"
+
+msgid "Dióxido de nitrogênio"
+msgstr "نایتروجن ډای اکساید"
+
+msgid "Dióxido de enxofre"
+msgstr "سلفر ډای اکساید"
+
+msgid "Máxima de {0}"
+msgstr "د {0} لوړه تودوخه"
+
+msgid "Mínima de {0}"
+msgstr "د {0} ټیټه تودوخه"
+
+msgid "Céu de {0}"
+msgstr "د {0} اسمان"
+
+msgid "Chance de chuva de {0}"
+msgstr "د {0} د باران امکان"
+
+msgid "Chuva de {0}"
+msgstr "د {0} باران"
+
+msgid "Vento máximo de {0}"
+msgstr "د {0} تر ټولو تېز باد"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "د {0} تر ټولو لوړ UV شاخص"
+
+msgid "Nascer do sol de {0}"
+msgstr "د {0} لمر ختل"
+
+msgid "Pôr do sol de {0}"
+msgstr "د {0} لمر لوېدل"
+
+msgid "Céu limpo"
+msgstr "شین اسمان"
+
+msgid "Quase limpo"
+msgstr "تر ډېره شین اسمان"
+
+msgid "Parcialmente nublado"
+msgstr "یو څه ورېځ"
+
+msgid "Nublado"
+msgstr "ورېځ"
+
+msgid "Nevoeiro"
+msgstr "لړه"
+
+msgid "Nevoeiro com geada"
+msgstr "کنګل کوونکې لړه"
+
+msgid "Garoa fraca"
+msgstr "سپک نری باران"
+
+msgid "Garoa"
+msgstr "نری باران"
+
+msgid "Garoa forte"
+msgstr "تېز نری باران"
+
+msgid "Garoa congelante fraca"
+msgstr "سپک کنګل کېدونکی نری باران"
+
+msgid "Garoa congelante"
+msgstr "کنګل کېدونکی نری باران"
+
+msgid "Chuva fraca"
+msgstr "سپک باران"
+
+msgid "Chuva forte"
+msgstr "تېز باران"
+
+msgid "Chuva congelante fraca"
+msgstr "سپک کنګل کېدونکی باران"
+
+msgid "Chuva congelante"
+msgstr "کنګل کېدونکی باران"
+
+msgid "Neve fraca"
+msgstr "سپکه واوره"
+
+msgid "Neve"
+msgstr "واوره"
+
+msgid "Neve forte"
+msgstr "درنه واوره"
+
+msgid "Neve em grãos"
+msgstr "د واورې دانې"
+
+msgid "Pancadas de chuva fracas"
+msgstr "سپکې شېبې"
+
+msgid "Pancadas de chuva"
+msgstr "د باران شېبې"
+
+msgid "Pancadas de chuva fortes"
+msgstr "تېزې شېبې"
+
+msgid "Pancadas de neve"
+msgstr "د واورې شېبې"
+
+msgid "Pancadas de neve fortes"
+msgstr "د واورې درنې شېبې"
+
+msgid "Trovoada"
+msgstr "تندر او برېښنا"
+
+msgid "Trovoada com granizo"
+msgstr "تندر او ږلۍ"
+
+msgid "Trovoada com granizo forte"
+msgstr "تندر او درنه ږلۍ"
+
+msgid "Números"
+msgstr "شمېرې"
+
+msgid "Cifrada (TLS)"
+msgstr "کوډ شوې (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "سرور MQTT"

@@ -178,6 +178,10 @@ enum Item {
     Heat,
     /// Um dos dois sensores do ícone deles, se algum foi escolhido.
     Sensor(usize),
+    /// O céu do lugar escolhido.
+    Sky,
+    /// Um dos dois sensores do ícone do clima e dos externos.
+    Outside(usize),
     /// Um dos sensores escolhidos só para o popup (posição em `PopupSettings::sensors`).
     Chosen(usize),
     Address,
@@ -251,6 +255,13 @@ fn plan(s: &PopupSettings, m: &Metrics) -> Vec<Item> {
         }
     } else if m.sensors.disk_now.is_some() || m.sensors.cpu_now.is_some() || m.gpus.temperature() > 0.0 {
         add(Line::Heat, Item::Heat);
+    }
+    if s.shows(Line::Outside) {
+        let saved = &s.devices.outside;
+        items.extend(crate::outside::sky_name(&saved[0]).or_else(|| crate::outside::sky_name("")).map(|_| Item::Sky));
+        // Os que já têm a sua própria linha não aparecem duas vezes.
+        let own = |place: usize| if saved[place].is_empty() { crate::outside::nth(place).unwrap_or_default() } else { saved[place].clone() };
+        items.extend((0..saved.len()).filter(|place| !s.sensors.contains(&own(*place)) && m.picked_outside(&saved[*place], *place).is_some()).map(Item::Outside));
     }
     items.extend((0..s.sensors.len()).map(Item::Chosen));
     let mut add = |line: Line, item: Item| {
@@ -608,13 +619,21 @@ impl Popup {
                     let line = if all.len() > 2 { all.join("   ").replace(" °C", "°") } else { all.join("     ") };
                     c.text(&line, &gfx.left, BAR_LEFT, right, y, ROW, p.text);
                 }
-                Item::Sensor(_) | Item::Chosen(_) => {
-                    let (saved, place) = match item {
-                        Item::Sensor(place) => (&s.devices.sensors[place], place),
-                        Item::Chosen(index) => (&s.sensors[index], 0),
+                Item::Sky => {
+                    let saved = &s.devices.outside[0];
+                    if let Some(sky) = crate::outside::sky_name(saved).or_else(|| crate::outside::sky_name("")) {
+                        let (place, sky) = sky.split_once(": ").unwrap_or(("", &sky));
+                        c.pair(&format!("{}:", shortened(place, 20)), sky, left, right, y);
+                    }
+                }
+                Item::Sensor(_) | Item::Outside(_) | Item::Chosen(_) => {
+                    let sensor = match item {
+                        Item::Sensor(place) => m.picked_sensor(&s.devices.sensors[place], place),
+                        Item::Outside(place) => m.picked_outside(&s.devices.outside[place], place),
+                        Item::Chosen(index) => m.picked_sensor(&s.sensors[index], 0),
                         _ => continue,
                     };
-                    if let Some(sensor) = m.picked_sensor(saved, place) {
+                    if let Some(sensor) = sensor {
                         c.text(&sensor_label(&sensor), &gfx.left, left, BAR_LEFT, y, ROW, p.text);
                         c.bar(y, sensor.fraction().unwrap_or(0.0));
                         c.text(&sensor.text(), &gfx.right, BAR_RIGHT, right, y, ROW, p.text);

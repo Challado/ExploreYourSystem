@@ -11,7 +11,7 @@ completa para investigar processos e o sistema.
 
 ## O que ele faz
 
-- **Bandeja**: ícones de CPU, memória, disco, rede e GPU, cada um com
+- **Bandeja**: ícones de CPU, memória, disco, rede, GPU, sensores e clima, cada um com
   estilos (gráfico, barras, números, luzes) e cores à escolha; ao passar o
   mouse, um popup com o resumo do sistema. O ícone de disco sobe pela carga
   (o tempo que o disco passou ocupado, em leituras e em gravações), ou pela
@@ -61,6 +61,10 @@ completa para investigar processos e o sistema.
   gráficos próprios e, quantos quiser, para o popup
   (Opções → Popup, ou a coluna "No popup"). Grava as leituras em CSV. O
   que a máquina não informa aparece como "não informado".
+- **Sensores externos**: o clima da sua cidade, aparelhos da rede por SNMP (roteador, nobreak,
+  impressora, NAS), a casa inteligente por MQTT e qualquer endereço que responda em JSON, com
+  tudo o que os outros sensores têm: limite, gráfico, bandeja, popup e CSV
+  ([veja abaixo](#sensores-externos)).
 - **Processador e placa-mãe**: nome, codinome, processo de fabricação, revisão e
   microcódigo do processador, frequência e multiplicador de agora, núcleos, caches,
   TLB, recursos e instruções, plano de energia e proteções contra ataques; fabricante,
@@ -126,7 +130,7 @@ completa para investigar processos e o sistema.
 precisa de instalação nem de biblioteca nenhuma além das do próprio Windows, e
 foi feito para rodar a partir de um 486. Tem:
 
-- ícones de CPU, memória, disco e rede na bandeja, com estilos e cores à escolha,
+- ícones de CPU, memória, disco, rede e clima na bandeja, com estilos e cores à escolha,
   e popup com as linhas que você quiser;
 - as páginas do programa principal que fazem sentido ali, em abas ou em árvore
   lateral: tarefas, processos, módulos, performance, uso por programa, rede, processador e placa-mãe, GPU e DirectX, discos, sensores,
@@ -135,6 +139,7 @@ foi feito para rodar a partir de um 486. Tem:
 - avisos de limite: cada sensor (CPU, memória, bateria, uso, espaço, temperatura e
   contagens de cada disco, tráfego de cada placa de rede, chip da placa-mãe) pode avisar ao passar de um valor ou cair abaixo dele, e o programa avisa
   sozinho de disco quente ou que prevê falhar;
+- sensores externos: clima, SNMP, MQTT e endereços web com JSON, sem cifra;
 - filtro, colunas à escolha, ordenação, lista salva em arquivo, os mesmos idiomas
   e, com o botão direito, as ações de cada item (finalizar, prioridade, serviços,
   propriedades…);
@@ -276,6 +281,32 @@ USB", que avisa antes. Não use ao mesmo tempo que o programa do fabricante.
 | Corsair Commander Pro | | temperaturas, ventoinhas e tensões |
 | Gigabyte AORUS WATERFORCE e ASUS ROG RYUJIN II | | temperatura do líquido, bomba e ventoinhas |
 | Logitech, mouses, teclados e fones sem fio | | carga da bateria |
+
+## Sensores externos
+
+O que está fora do computador entra na página Sensores e passa a ter mínimo, média,
+máximo, limite com aviso, gráfico, bandeja, popup e CSV, como qualquer outro sensor.
+O cadastro fica em Utilitários do sistema → Sensores externos (também no botão direito da página
+Sensores e em Opções). O programa só lê, e nada sai do computador enquanto você não cadastra uma fonte.
+
+| Fonte | O que traz |
+|---|---|
+| Clima | temperatura, sensação, umidade, chuva, vento, pressão, nuvens, índice ultravioleta, qualidade do ar, nascer e pôr do sol, e a previsão de três dias |
+| SNMP (1 e 2c) | roteadores e switches (portas e tráfego), nobreaks de rede, impressoras (páginas e toner), NAS (temperatura e espaço), processador e memória; e qualquer número (OID) que você escrever |
+| MQTT (3.1.1) | os tópicos que você marcar, com um valor só ou JSON; o programa nunca publica |
+| Endereço web | uma página que responda em JSON, ou só com um número; com usuário e senha, ou chave de acesso |
+
+O clima vem de serviços gratuitos e sem cadastro: [Open-Meteo.com](https://open-meteo.com/)
+(dados sob a licença CC BY 4.0, gratuitos para uso não comercial), [wttr.in](https://wttr.in/),
+[7Timer!](https://www.7timer.info/) e, na Alemanha, [Bright Sky](https://brightsky.dev/). Escreva a
+cidade, ou marque "Onde este computador está" para usar a localização do Windows (do Windows 7 em
+diante, com ela ligada nas Configurações). Para o serviço vai só a posição, arredondada para perto de
+um quilômetro, no máximo a cada 15 minutos.
+
+As senhas ficam cifradas pelo Windows e só se abrem neste computador. A comunidade do SNMP e o MQTT sem TLS viajam
+abertos: use-os dentro de casa. Nos Windows clássicos nada disso tem cifra (nem o clima, nem o endereço web), porque
+esses Windows não conhecem a que os servidores de hoje aceitam; no 95, no 98, no Me e no NT 4 a senha também fica
+legível no arquivo de configurações, e a caixa avisa.
 
 ## Idiomas
 
@@ -437,7 +468,8 @@ health (NVMe, SMART), battery and CPU power sensors, per-core temperatures,
 fans and voltages through the optional PawnIO driver, fan speeds from the
 firmware of most laptop brands (Acer, ASUS, Dell, HP, Lenovo, MSI…), water cooling and
 power supplies connected over USB (Aquacomputer, NZXT, Corsair…), manufacturer and custom
-limit alerts for every sensor, services, drivers,
+limit alerts for every sensor, external sensors (weather for any city, SNMP, MQTT and JSON web
+addresses) with a weather icon in the tray, services, drivers,
 connections, autoruns, a WMI browser, system snapshots and more.
 
 The user interface is available in 73 languages and follows the Windows

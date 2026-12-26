@@ -1401,3 +1401,36 @@ msgstr "履歴、プログラム別の使用状況、および Windows との同
 
 msgid "As escolhas de agora ficam guardadas em \"{0}\"."
 msgstr "現在の設定は \"{0}\" に保存されます。"
+
+msgid "Consultar esta fonte"
+msgstr "この情報源に問い合わせる"
+
+msgid "Acrescentar"
+msgstr "追加"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro, e sem cifra: a dele não existe neste Windows."
+msgstr "サービスに送られるのは、約 1 キロメートル単位に丸めた場所の位置だけです。ただし暗号化されません。必要な暗号化方式がこの Windows にないためです。"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer), e sem cifra: neste Windows, só http://."
+msgstr "JSON または数値だけで応答するページ。ユーザーを指定しない場合、パスワードはアクセス キー (Bearer) として、暗号化されずに送信されます。この Windows では http:// のみ使用できます。"
+
+msgid "Este Windows não sabe cifrar a senha: ela fica legível no arquivo de configurações."
+msgstr "この Windows ではパスワードを暗号化できません。設定ファイルに読み取れる形で残ります。"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\"."
+msgstr "都市を入力して \"都市を検索\" を使ってください。"
+
+msgid "a conexão foi fechada pelo outro lado"
+msgstr "相手側が接続を閉じました"
+
+msgid "o endereço não está certo: ele começa com http://"
+msgstr "アドレスが正しくありません。http:// で始まります"
+
+msgid "só responde com cifra (https), que este Windows não tem"
+msgstr "暗号化 (https) でしか応答しませんが、この Windows は対応していません"
+
+msgid "só responde com cifra (mqtts), que este Windows não tem"
+msgstr "暗号化 (mqtts) でしか応答しませんが、この Windows は対応していません"
+
+msgid "quem respondeu não é um servidor web"
+msgstr "応答したのは Web サーバーではありません"

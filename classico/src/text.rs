@@ -15,7 +15,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicPtr, Ordering};
+use core::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
 
 use crate::win::*;
 
@@ -232,6 +232,14 @@ pub fn languages() -> Vec<(usize, &'static str)> {
         .collect()
 }
 
+/// O idioma em uso, pela posição em `LANGUAGES`.
+static IN_USE: AtomicUsize = AtomicUsize::new(0);
+
+/// O código do idioma em uso.
+pub fn language() -> &'static str {
+    code(IN_USE.load(Ordering::Relaxed))
+}
+
 pub fn code(position: usize) -> &'static str {
     LANGUAGES[position].0
 }
@@ -239,7 +247,9 @@ pub fn code(position: usize) -> &'static str {
 /// Passa a usar o idioma `choice`; vazio, ou um que não cabe aqui, é o do Windows.
 pub fn set_language(choice: &str) {
     let find = |code: &str| LANGUAGES.iter().find(|(c, ..)| *c == code).filter(|(_, _, texts)| fits(texts));
-    let texts = find(choice).or_else(|| find(code_of(unsafe { GetUserDefaultLangID() }))).or_else(|| LANGUAGES.iter().find(|(c, ..)| *c == "en")).map_or("", |l| l.2);
+    let chosen = find(choice).or_else(|| find(code_of(unsafe { GetUserDefaultLangID() }))).or_else(|| LANGUAGES.iter().find(|(c, ..)| *c == "en"));
+    let texts = chosen.map_or("", |l| l.2);
+    IN_USE.store(chosen.and_then(|own| LANGUAGES.iter().position(|l| l.0 == own.0)).unwrap_or(0), Ordering::Relaxed);
     let list = if texts.is_empty() { core::ptr::null_mut() } else { Box::into_raw(Box::new(texts.split('\0').collect())) };
     LANGUAGE.store(list, Ordering::Release);
 }

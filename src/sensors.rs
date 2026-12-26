@@ -118,8 +118,28 @@ pub enum Kind {
     Count,
     /// Imagens por segundo.
     Frames,
+    // Os que só vêm de fora do computador (`outside`).
+    /// Ligado (1) ou desligado (0).
+    Switch,
+    Wind,
+    Rain,
+    /// Uma direção, em graus.
+    Angle,
+    /// Partículas e gases no ar.
+    Dust,
+    Gas,
+    Noise,
+    Distance,
+    Weight,
+    Volume,
+    /// Uma parte de cem que não é uso de nada: as nuvens, a chance de chuva.
+    Share,
+    /// Um número sem unidade conhecida.
+    Plain,
     /// O que não é uma grandeza só: a posição, o movimento.
     Motion,
+    /// Um estado em palavras: o céu, de onde vem a energia.
+    State,
     /// Horas de uso, estados: não oscila, não tem mínimo nem máximo.
     Health,
     /// Um atributo SMART como o disco o informa.
@@ -139,6 +159,7 @@ impl Kind {
             Kind::Light => "Luminosidade",
             Kind::Clock => "Frequência",
             Kind::Percent => "Uso",
+            Kind::Share => "Porcentagem",
             Kind::Rate => "Velocidade",
             Kind::Traffic => "Tráfego",
             Kind::Time => "Tempo",
@@ -154,6 +175,18 @@ impl Kind {
             Kind::Count => "Contagem",
             Kind::Frames => "Quadros",
             Kind::Motion => "Movimento",
+            Kind::Switch => "Liga e desliga",
+            Kind::Wind => "Vento",
+            Kind::Rain => "Chuva",
+            Kind::Angle => "Direção",
+            Kind::Dust => "Partículas",
+            Kind::Gas => "Gás",
+            Kind::Noise => "Ruído",
+            Kind::Distance => "Distância",
+            Kind::Weight => "Peso",
+            Kind::Volume => "Volume",
+            Kind::Plain => "Número",
+            Kind::State => "Estado",
             Kind::Health => "Saúde",
             Kind::Smart => "SMART",
             Kind::Device => "Dispositivo",
@@ -177,7 +210,16 @@ impl Kind {
             Kind::Energy => "Wh",
             Kind::Data => "GB",
             Kind::Flow => "L/h",
-            Kind::Activity | Kind::Count => "",
+            Kind::Activity | Kind::Count | Kind::Plain | Kind::Switch | Kind::State => "",
+            Kind::Wind => "km/h",
+            Kind::Rain => "mm",
+            Kind::Angle => "°",
+            Kind::Dust => "µg/m³",
+            Kind::Gas => "ppm",
+            Kind::Noise => "dB",
+            Kind::Distance => "m",
+            Kind::Weight => "kg",
+            Kind::Volume => "L",
             Kind::Frames => "fps",
             Kind::Pressure => "hPa",
             _ => "%",
@@ -196,7 +238,20 @@ impl Kind {
 
     pub fn text(self, value: f32) -> String {
         let number = |places: usize| format!("{value:.places$}").replace('.', ",");
+        // Só as casas que dizem algo: 21, 21,5 ou 0,125.
+        let short = || {
+            let places = if value.abs() >= 100.0 { 1 } else if value.abs() >= 1.0 { 2 } else { 3 };
+            let text = number(places);
+            text.trim_end_matches('0').trim_end_matches(',').to_string()
+        };
         match self {
+            Kind::Switch => if value != 0.0 { "Ligado" } else { "Desligado" }.to_string(),
+            Kind::Plain => short(),
+            Kind::Distance if value.abs() >= 1000.0 => format!("{:.1} km", value / 1000.0).replace('.', ","),
+            Kind::Distance | Kind::Weight | Kind::Volume => format!("{} {}", short(), self.unit()),
+            Kind::Rain | Kind::Noise => format!("{} {}", number(1), self.unit()),
+            Kind::Angle => format!("{}°", number(0)),
+            Kind::Wind | Kind::Dust | Kind::Gas => format!("{} {}", number(0), self.unit()),
             // Quase todo sensor informa graus inteiros: a casa só aparece quando há.
             Kind::Temperature if (value - value.round()).abs() < 0.05 => format!("{} °C", number(0)),
             Kind::Temperature => format!("{} °C", number(1)),
@@ -235,7 +290,14 @@ impl Kind {
             Kind::Voltage => format!("{value:.1}"),
             Kind::Current if value < 9.95 => format!("{value:.1}A"),
             Kind::Current => format!("{value:.0}A"),
-            Kind::Pressure | Kind::Frames | Kind::Flow => format!("{value:.0}"),
+            Kind::Pressure | Kind::Frames | Kind::Flow | Kind::Wind | Kind::Angle | Kind::Noise => format!("{value:.0}"),
+            Kind::Switch => if value != 0.0 { "ON" } else { "OFF" }.to_string(),
+            Kind::Plain | Kind::Rain | Kind::Dust | Kind::Gas | Kind::Distance | Kind::Weight | Kind::Volume if value.abs() < 9.95 => {
+                let text = format!("{value:.1}");
+                text.strip_suffix(".0").unwrap_or(&text).to_string()
+            }
+            Kind::Plain if value < 0.0 && value > -999.5 => format!("{value:.0}"),
+            Kind::Plain | Kind::Rain | Kind::Dust | Kind::Gas | Kind::Distance | Kind::Weight | Kind::Volume => compact(value, 1000.0, ["", "k", "M", "G"]),
             Kind::Fan | Kind::Clock | Kind::Light | Kind::Activity | Kind::Count => compact(value, 1000.0, ["", "k", "M", "G"]),
             Kind::Traffic if crate::perf::net_bits() => compact(value * 8.0, 1000.0, ["b", "k", "M", "G"]),
             Kind::Rate | Kind::Traffic | Kind::Data => compact(value, 1024.0, ["B", "K", "M", "G"]),
@@ -249,8 +311,8 @@ impl Kind {
     }
 
     /// É um número, e por isso vai para o ícone, o popup, os gráficos e os limites?
-    fn measurable(self) -> bool {
-        !matches!(self, Kind::Health | Kind::Smart | Kind::Device | Kind::Motion)
+    pub fn measurable(self) -> bool {
+        !matches!(self, Kind::Health | Kind::Smart | Kind::Device | Kind::Motion | Kind::State)
     }
 
     /// O que muda tão devagar que não se diz que oscila.
@@ -260,7 +322,7 @@ impl Kind {
 
     /// Vai de 0 a 100?
     pub fn percent(self) -> bool {
-        matches!(self, Kind::Percent | Kind::Signal | Kind::Humidity | Kind::Life)
+        matches!(self, Kind::Percent | Kind::Share | Kind::Signal | Kind::Humidity | Kind::Life)
     }
 }
 
@@ -337,6 +399,8 @@ pub enum Class {
     /// Bombas, ventoinhas e fontes ligadas pelo USB.
     Cooling,
     Battery,
+    /// O que não é do computador (`outside`).
+    Outside,
 }
 
 #[derive(Clone, Debug)]
@@ -360,7 +424,7 @@ pub struct Device {
 
 impl Device {
     /// Um que só tem leituras: sem temperatura, consumo nem falha que o representem.
-    fn plain(key: impl Into<String>, title: impl Into<String>, short: impl Into<String>, class: Class, readings: Vec<Reading>) -> Self {
+    pub fn plain(key: impl Into<String>, title: impl Into<String>, short: impl Into<String>, class: Class, readings: Vec<Reading>) -> Self {
         Self { key: key.into(), title: title.into(), short: short.into(), class, readings, temperature: None, power: None, limit: None, failure: None }
     }
 }
@@ -2700,7 +2764,7 @@ fn day(at: i64) -> u32 {
 }
 
 /// A posição de cada uma vai para o arquivo dos sensores conhecidos: as novas, no fim.
-const CLASSES: [Class; 11] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen, Class::System, Class::Cooling, Class::Npu];
+const CLASSES: [Class; 12] = [Class::Processor, Class::Gpu, Class::Disk, Class::Board, Class::Battery, Class::Memory, Class::Network, Class::Screen, Class::System, Class::Cooling, Class::Npu, Class::Outside];
 
 impl Probe {
     /// A linha dele no arquivo dos sensores conhecidos.
@@ -3066,6 +3130,12 @@ impl Board {
         let ruled: Vec<u64> = lock(&RULES).iter().map(|(id, _)| *id).collect();
         let wanted = |of: fn(&str) -> bool| logging || lock(&PICKED).iter().any(|key| of(key)) || (!ruled.is_empty() && self.probes.iter().any(|probe| of(&probe.key) && ruled.contains(&probe.id)));
         (wanted(is_clock), wanted(is_network), wanted(is_frames), wanted(is_listed))
+    }
+
+    /// Esquece os sensores externos que a pessoa tirou do cadastro: não estão ausentes, não existem mais.
+    pub fn forget_outside(&mut self) {
+        let known = crate::outside::keys();
+        self.probes.retain(|probe| !probe.key.starts_with(crate::outside::DEVICE) || known.contains(&probe.key));
     }
 
     /// Uma passada do coletor: `live` e as placas de vídeo a cada tique; o resto,
@@ -3462,6 +3532,11 @@ fn rule_id(device: &str, kind: Kind, name: &str) -> u64 {
 
 fn row_id<'a>(parts: impl IntoIterator<Item = &'a str>) -> u64 {
     parts.into_iter().flat_map(str::bytes).fold(0xCBF2_9CE4_8422_2325, |hash, byte| (hash ^ byte as u64).wrapping_mul(0x0000_0100_0000_01B3))
+}
+
+/// Onde fica gravado o limite de um sensor.
+pub fn rule_key(key: &str) -> String {
+    format!("{RULE_PREFIX}{:016x}", row_id([key]))
 }
 
 /// O arquivo dos sensores conhecidos, ao lado das configurações.
@@ -3909,7 +3984,7 @@ pub fn measures(cells: &[String]) -> bool {
 }
 
 /// Os tipos de medida, na ordem em que aparecem na árvore, e o nome de cada ramo.
-const BRANCHES: [(Kind, &str); 26] = [
+const BRANCHES: [(Kind, &str); 39] = [
     (Kind::Frames, "Quadros"),
     (Kind::Temperature, "Temperaturas"),
     (Kind::Fan, "Ventoinhas"),
@@ -3919,6 +3994,7 @@ const BRANCHES: [(Kind, &str); 26] = [
     (Kind::Current, "Corrente"),
     (Kind::Clock, "Frequências"),
     (Kind::Percent, "Uso"),
+    (Kind::Share, "Porcentagens"),
     (Kind::Rate, "Velocidade"),
     (Kind::Traffic, "Tráfego"),
     (Kind::Data, "Dados"),
@@ -3930,6 +4006,18 @@ const BRANCHES: [(Kind, &str); 26] = [
     (Kind::Light, "Luminosidade"),
     (Kind::Humidity, "Umidade"),
     (Kind::Pressure, "Pressão"),
+    (Kind::Rain, "Chuva"),
+    (Kind::Wind, "Vento"),
+    (Kind::Angle, "Direção"),
+    (Kind::Dust, "Partículas"),
+    (Kind::Gas, "Gás"),
+    (Kind::Noise, "Ruído"),
+    (Kind::Distance, "Distância"),
+    (Kind::Weight, "Peso"),
+    (Kind::Volume, "Volume"),
+    (Kind::Plain, "Números"),
+    (Kind::Switch, "Liga e desliga"),
+    (Kind::State, "Estado"),
     (Kind::Motion, "Movimento"),
     // O que se conta e o que se diz da saúde ficam no mesmo ramo.
     (Kind::Health, HEALTH_BRANCH),
@@ -3948,7 +4036,7 @@ pub fn kind_branch(kind: Kind) -> (usize, &'static str) {
 }
 
 /// As categorias que juntam os dispositivos de que pode haver vários.
-pub const GATHERED: [&str; 7] = ["Placas de vídeo", "Discos", "Baterias", "Placas de rede", "Refrigeração e fontes", "Telas", "NPU"];
+pub const GATHERED: [&str; 8] = ["Placas de vídeo", "Discos", "Baterias", "Placas de rede", "Refrigeração e fontes", "Telas", "NPU", "Sensores externos"];
 
 /// O caminho de um dispositivo na árvore: os que podem ser vários ficam juntos,
 /// sob o nome do que são. `title` é o nome dele.
@@ -3960,6 +4048,7 @@ pub fn device_path(class: Class, title: &str) -> Vec<&str> {
         Class::Cooling => vec![GATHERED[4], title],
         Class::Screen => vec![GATHERED[5], title],
         Class::Npu => vec![GATHERED[6], title],
+        Class::Outside => vec![GATHERED[7], title],
         // Com uma só, o título não leva número, e ela não precisa de um nó a mais.
         Class::Battery if title != "Bateria" => vec![GATHERED[2], title],
         _ => vec![title],

@@ -11,12 +11,12 @@ use windows::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
 pub const WM_TRAY: u32 = WM_APP + 1;
 
 const ICON_ID: u32 = 1;
-/// Os ícones extras: disco, rede, memória, GPU e sensores, nesta ordem.
+/// Os ícones extras: disco, rede, memória, GPU, sensores e clima, nesta ordem.
 pub const EXTRA_ID: u32 = 2;
-pub const EXTRAS: usize = 5;
-pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU", "Temperaturas"];
+pub const EXTRAS: usize = 6;
+pub const EXTRA_NAMES: [&str; EXTRAS] = ["Disco", "Rede", "Memória", "GPU", "Temperaturas", "Clima e sensores externos"];
 /// A opção que liga cada um.
-pub const EXTRA_KEYS: [&str; EXTRAS] = ["tray.disk", "tray.network", "tray.memory", "tray.gpu", "tray.heat"];
+pub const EXTRA_KEYS: [&str; EXTRAS] = ["tray.disk", "tray.network", "tray.memory", "tray.gpu", "tray.heat", "tray.outside"];
 /// O índice do ícone de disco.
 pub const DISK: usize = 0;
 /// O índice do ícone de rede.
@@ -27,6 +27,8 @@ pub const MEMORY: usize = 2;
 pub const GPU: usize = 3;
 /// O índice do ícone de sensores.
 pub const HEAT: usize = 4;
+/// O índice do ícone do clima e dos sensores externos.
+pub const OUTSIDE: usize = 5;
 const TIP: &str = "Explore your System";
 
 /// O que acontece ao parar o mouse num ícone: a chave e o nome de cada opção, no menu do
@@ -142,15 +144,30 @@ impl Tray {
             hIcon: self.icon,
             ..Default::default()
         };
-        data.szTip = fixed_text(&self.tip);
+        data.szTip = fixed(whole_parts(&crate::lang::tr(&self.tip), { data.szTip }.len() - 1));
         data
     }
 }
 
-/// O texto que couber. O último elemento fica zerado: é o fim do texto.
+/// O que cabe de uma dica feita de partes ("a · b · c"), sem cortar a última no meio.
+fn whole_parts(tip: &str, room: usize) -> &str {
+    let mut tip = tip;
+    while tip.encode_utf16().count() > room {
+        let Some(at) = tip.rfind(" · ") else { break };
+        tip = &tip[..at];
+    }
+    tip
+}
+
+/// O mesmo, traduzido.
 fn fixed_text<const N: usize>(text: &str) -> [u16; N] {
+    fixed(&crate::lang::tr(text))
+}
+
+/// O texto que couber. O último elemento fica zerado: é o fim do texto.
+fn fixed<const N: usize>(text: &str) -> [u16; N] {
     let mut out = [0; N];
-    for (dst, src) in out.iter_mut().take(N - 1).zip(crate::lang::tr(text).encode_utf16()) {
+    for (dst, src) in out.iter_mut().take(N - 1).zip(text.encode_utf16()) {
         *dst = src;
     }
     out

@@ -21459,3 +21459,630 @@ msgstr "아웃바운드 허용"
 
 msgid "barram a saída"
 msgstr "아웃바운드 차단"
+
+msgid "Clima"
+msgstr "날씨"
+
+msgid "Clima e sensores externos"
+msgstr "날씨 및 외부 센서"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "날씨 및 외부 센서 — 등록된 항목 없음: 마우스 오른쪽 단추를 클릭하세요"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "센서 한도, 외부 센서, 프로그램별 영구 적용 설정 및 도구입니다."
+
+msgid "Sensores externos"
+msgstr "외부 센서"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "외부 센서(날씨, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "외부 센서(해당 아이콘의 센서)"
+
+msgid "Clima: o céu"
+msgstr "날씨: 하늘 상태"
+
+msgid "Ícone de clima"
+msgstr "날씨 아이콘"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "날씨 및 외부 센서 아이콘"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "날씨 및 외부 센서 아이콘 표시"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "알림 영역에 날씨 및 외부 센서 아이콘 표시"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "날씨 및 외부 센서 아이콘에 표시(첫 번째)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "날씨 및 외부 센서 아이콘에 표시(두 번째)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "날씨: 위에는 하늘 그림, 아래에는 첫 번째 센서"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "날씨: 하늘 그림만"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "날씨 색(노란색과 파란색)"
+
+msgid "O primeiro do cadastro"
+msgstr "첫 번째로 등록된 센서"
+
+msgid "O segundo do cadastro"
+msgstr "두 번째로 등록된 센서"
+
+msgid "Endereço ou lugar"
+msgstr "주소 또는 장소"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "바깥 날씨, 네트워크 장치, 스마트 홈 또는 숫자로 응답하는 모든 주소입니다. 프로그램은 읽기만 하며 대상의 어떤 것도 변경하지 않습니다."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "선택을 취소하면 해당 원본을 조회하지 않습니다."
+
+msgid "Acrescentar ▾"
+msgstr "추가 ▾"
+
+msgid "Editar…"
+msgstr "편집…"
+
+msgid "Ler agora"
+msgstr "지금 읽기"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0}을(를) 제거할까요? 해당 센서가 목록, 아이콘 및 팝업에서 사라집니다."
+
+msgid "Onde este computador está"
+msgstr "이 컴퓨터의 위치"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Windows 위치 서비스로 확인한 이 컴퓨터의 위치"
+
+msgid "Clima daqui"
+msgstr "현재 위치 날씨"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "네트워크 장치(SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "웹 주소(JSON)"
+
+msgid "Procurar a cidade"
+msgstr "도시 찾기"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "서비스에는 약 1킬로미터 단위로 반올림한 장소의 위치만 전송됩니다. 무료이며 등록이 필요 없습니다."
+
+msgid "Comunidade"
+msgstr "커뮤니티"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1(이전 장치)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "라우터, 네트워크 UPS, 프린터, NAS: 이런 장치에서는 보통 SNMP가 꺼져 있습니다. 커뮤니티는 읽기 암호이며(비어 있으면 \"public\") 암호화되지 않은 상태로 전송됩니다."
+
+msgid "Usuário e senha"
+msgstr "사용자 및 암호"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "암호화 안 함(집 안에서)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "암호화(TLS), 장치 자체 인증서 허용"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "프로그램은 선택한 토픽을 수신하기만 하고 게시하지 않습니다. 검색하면 6초 동안 모든 토픽을 수신하여 그동안 전송된 내용과 서버에 보관된 내용을 표시합니다."
+
+msgid "Certificado"
+msgstr "인증서"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows가 신뢰해야 함"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "장치 자체 인증서 허용"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "JSON 또는 숫자 하나로 응답하는 페이지입니다. 사용자가 없으면 암호는 액세스 키(Bearer)로 전송됩니다. 암호가 있으면 https://를 사용하는 것이 좋습니다."
+
+msgid "Ler a cada"
+msgstr "읽기 간격"
+
+msgid "30 minutos"
+msgstr "30분"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "센서: 표시할 센서를 선택하세요"
+
+msgid "Valor agora"
+msgstr "현재 값"
+
+msgid "Onde está"
+msgstr "위치"
+
+msgid "Procurar o que há"
+msgstr "사용 가능한 항목 검색"
+
+msgid "Acrescentar à mão…"
+msgstr "직접 추가…"
+
+msgid "Nome, medida e conta…"
+msgstr "이름, 측정 항목 및 계산식…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "도시를 입력하고 \"도시 찾기\"를 사용하거나 Windows 위치를 선택하세요."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "주소를 입력하고 \"사용 가능한 항목 검색\"을 사용하세요."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com(CC BY 4.0), wttr.in, 7timer.info 순으로 사용합니다. 하나가 응답하지 않으면 다음 서비스를 사용합니다."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "먼저 장소를 선택하세요. 도시를 입력하고 \"도시 찾기\"를 사용하세요."
+
+msgid "Escreva antes o endereço."
+msgstr "먼저 주소를 입력하세요."
+
+msgid "Escutando por seis segundos…"
+msgstr "6초 동안 수신 중…"
+
+msgid "Procurando…"
+msgstr "검색 중…"
+
+msgid "Procurando a cidade…"
+msgstr "도시를 찾는 중…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Windows에서 컴퓨터 위치를 확인하는 중…"
+
+msgid "Não deu certo: {0}."
+msgstr "실패했습니다: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "이 이름의 장소가 없습니다. 도시 이름만 입력하세요."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "응답했지만 센서로 사용할 수 있는 항목이 없습니다."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "표시할 센서를 선택하고 OK를 클릭하세요."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows에서 컴퓨터의 위치를 알려 주지 않았습니다. Windows 설정에서 위치가 꺼져 있거나 데스크톱 앱에 대해서만 꺼져 있을 수 있습니다."
+
+msgid "Abrir as Configurações?"
+msgstr "설정을 열까요?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "센서를 하나 이상 선택하세요. 목록이 비어 있으면 \"사용 가능한 항목 검색\"을 사용하세요."
+
+msgid "Escreva o nome da cidade."
+msgstr "도시 이름을 입력하세요."
+
+msgid "Número (OID)"
+msgstr "번호(OID)"
+
+msgid "Tópico"
+msgstr "토픽"
+
+msgid "Caminho no JSON"
+msgstr "JSON 내 경로"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "응답이 값 하나뿐이면 비워 두세요. 그렇지 않으면 이름을 점으로 구분하세요: room.temperature 또는 list[0].value"
+
+msgid "Multiplicar por"
+msgstr "곱할 값"
+
+msgid "E somar"
+msgstr "더할 값"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "계산식은 읽은 숫자를 측정 단위로 변환합니다. 10분의 1도 단위를 도로 바꾸려면 0.1을 곱하고, 화씨는 0.5556을 곱한 후 −17.78을 더하세요. 측정 항목을 변경하면 그래프가 다시 시작됩니다."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "번호(OID)는 1.3.6.1.2.1.1.3.0과 같은 형식이며 숫자와 점만 사용할 수 있습니다."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "와일드카드 + 및 # 없이 토픽 전체를 입력하세요."
+
+msgid "Dê um nome ao sensor."
+msgstr "센서 이름을 입력하세요."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "계산식에는 0.1 또는 −5와 같은 숫자만 입력하세요."
+
+msgid "Porcentagem"
+msgstr "백분율"
+
+msgid "Porcentagens"
+msgstr "백분율"
+
+msgid "Liga e desliga"
+msgstr "켬/끔"
+
+msgid "Vento"
+msgstr "바람"
+
+msgid "Chuva"
+msgstr "비"
+
+msgid "Direção"
+msgstr "방향"
+
+msgid "Partículas"
+msgstr "입자"
+
+msgid "Gás"
+msgstr "가스"
+
+msgid "Ruído"
+msgstr "소음"
+
+msgid "Distância"
+msgstr "거리"
+
+msgid "Peso"
+msgstr "무게"
+
+msgid "Volume"
+msgstr "부피"
+
+msgid "Número"
+msgstr "숫자"
+
+msgid "não foi possível conectar"
+msgstr "연결할 수 없음"
+
+msgid "não respondeu a tempo"
+msgstr "제시간에 응답하지 않음"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "네트워크에서 이 주소를 찾을 수 없음"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "사용자, 암호 또는 키가 거부됨"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "Windows에서 신뢰하지 않는 인증서임: 본인의 장치라면 장치 자체 인증서를 허용하도록 선택하세요"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "연결이 거부됨: 장치에서 서비스가 켜져 있는지 확인하세요"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "이 주소로 가는 네트워크 경로가 없음"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "이 원본에서 선택한 센서 없음"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "서버에서 이 사용자가 선택한 토픽을 읽도록 허용하지 않음"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "이 토픽의 첫 번째 메시지를 기다리는 중"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "원본이 응답했지만 이 값이 없음"
+
+msgid "esperando a primeira resposta"
+msgstr "첫 번째 응답을 기다리는 중"
+
+msgid "última leitura: {0}"
+msgstr "마지막 읽기: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "주소가 올바르지 않음: http:// 또는 https://로 시작해야 합니다"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "응답한 대상이 MQTT를 지원하지 않음"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "서버가 응답했지만 이 페이지가 없음"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "서버에서 대기를 요청함: 요청이 너무 많음"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "서버가 오류 {0}(으)로 응답함"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "응답이 센서의 응답이라기에는 너무 큼"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "서버가 연결을 수락하지 않음"
+
+msgid "o servidor fechou a conexão"
+msgstr "서버가 연결을 닫음"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "서버에서 토픽 목록을 볼 수 없음: 토픽을 직접 추가하세요"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "장치가 요청을 거부함(오류 {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "보안 연결이 수락되지 않음({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "보안 연결을 다시 시작해야 함"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "서비스가 예기치 않은 방식으로 응답함"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows에서 컴퓨터의 위치를 알려 주지 않음: Windows 설정에서 데스크톱 앱을 포함하여 위치를 켜세요"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "이 Windows에는 위치 서비스가 없음: 도시를 선택하세요"
+
+msgid "falta escolher o lugar"
+msgstr "장소가 아직 선택되지 않음"
+
+msgid "Nome do aparelho"
+msgstr "장치 이름"
+
+msgid "Ligado há"
+msgstr "가동 시간"
+
+msgid "Uso de {0}"
+msgstr "{0} 사용률"
+
+msgid "Autonomia"
+msgstr "배터리 잔여 시간"
+
+msgid "Tensão da bateria"
+msgstr "배터리 전압"
+
+msgid "Temperatura da bateria"
+msgstr "배터리 온도"
+
+msgid "Tempo na bateria"
+msgstr "배터리 사용 시간"
+
+msgid "Tensão de entrada"
+msgstr "입력 전압"
+
+msgid "Corrente de saída"
+msgstr "출력 전류"
+
+msgid "Consumo na saída"
+msgstr "출력 전력"
+
+msgid "Carga na saída"
+msgstr "출력 부하"
+
+msgid "Alimentado por"
+msgstr "전원 공급원"
+
+msgid "Desvio"
+msgstr "바이패스"
+
+msgid "Elevando a tensão"
+msgstr "전압 높이는 중"
+
+msgid "Reduzindo a tensão"
+msgstr "전압 낮추는 중"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, {1}상"
+
+msgid "Páginas impressas"
+msgstr "인쇄된 페이지"
+
+msgid "desde que foi fabricada"
+msgstr "제조 이후"
+
+msgid "quanto resta, pela impressora"
+msgstr "프린터가 보고한 남은 양"
+
+msgid "Temperatura do sistema"
+msgstr "시스템 온도"
+
+msgid "Temperatura da placa"
+msgstr "보드 온도"
+
+msgid "{0}, ligada"
+msgstr "{0}, 연결됨"
+
+msgid "{0}, recebendo"
+msgstr "{0}, 받는 중"
+
+msgid "{0}, enviando"
+msgstr "{0}, 보내는 중"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "Open-Meteo.com 제공 데이터, CC BY 4.0 라이선스, 비상업적 용도 무료"
+
+msgid "dados de wttr.in"
+msgstr "wttr.in 제공 데이터"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "7timer.info 제공 데이터, 미국 GFS 모델 기반: 예보만 제공, 측정값 없음"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "brightsky.dev 제공 데이터, 독일 기상청(DWD) 관측소 기반: 독일과 그 주변만 해당"
+
+msgid "Automático: o primeiro que responder"
+msgstr "자동: 가장 먼저 응답하는 서비스"
+
+msgid "hoje"
+msgstr "오늘"
+
+msgid "amanhã"
+msgstr "내일"
+
+msgid "depois de amanhã"
+msgstr "모레"
+
+msgid "Sensação térmica"
+msgstr "체감 온도"
+
+msgid "Céu"
+msgstr "하늘 상태"
+
+msgid "Ponto de orvalho"
+msgstr "이슬점"
+
+msgid "Chuva agora"
+msgstr "현재 강수량"
+
+msgid "Nuvens"
+msgstr "구름"
+
+msgid "Rajadas"
+msgstr "돌풍"
+
+msgid "Direção do vento"
+msgstr "풍향"
+
+msgid "Visibilidade"
+msgstr "가시거리"
+
+msgid "Índice ultravioleta"
+msgstr "자외선 지수"
+
+msgid "Dia lá fora"
+msgstr "바깥이 낮임"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "대기질(미국 지수)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "초미세먼지(PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "미세먼지(PM10)"
+
+msgid "Ozônio"
+msgstr "오존"
+
+msgid "Dióxido de nitrogênio"
+msgstr "이산화질소"
+
+msgid "Dióxido de enxofre"
+msgstr "이산화황"
+
+msgid "Máxima de {0}"
+msgstr "{0} 최고 기온"
+
+msgid "Mínima de {0}"
+msgstr "{0} 최저 기온"
+
+msgid "Céu de {0}"
+msgstr "{0} 하늘 상태"
+
+msgid "Chance de chuva de {0}"
+msgstr "{0} 강수 확률"
+
+msgid "Chuva de {0}"
+msgstr "{0} 강수량"
+
+msgid "Vento máximo de {0}"
+msgstr "{0} 최대 풍속"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "{0} 최고 자외선 지수"
+
+msgid "Nascer do sol de {0}"
+msgstr "{0} 일출"
+
+msgid "Pôr do sol de {0}"
+msgstr "{0} 일몰"
+
+msgid "Céu limpo"
+msgstr "맑음"
+
+msgid "Quase limpo"
+msgstr "대체로 맑음"
+
+msgid "Parcialmente nublado"
+msgstr "구름 조금"
+
+msgid "Nublado"
+msgstr "흐림"
+
+msgid "Nevoeiro"
+msgstr "안개"
+
+msgid "Nevoeiro com geada"
+msgstr "어는 안개"
+
+msgid "Garoa fraca"
+msgstr "약한 이슬비"
+
+msgid "Garoa"
+msgstr "이슬비"
+
+msgid "Garoa forte"
+msgstr "강한 이슬비"
+
+msgid "Garoa congelante fraca"
+msgstr "약한 어는 이슬비"
+
+msgid "Garoa congelante"
+msgstr "어는 이슬비"
+
+msgid "Chuva fraca"
+msgstr "약한 비"
+
+msgid "Chuva forte"
+msgstr "강한 비"
+
+msgid "Chuva congelante fraca"
+msgstr "약한 어는 비"
+
+msgid "Chuva congelante"
+msgstr "어는 비"
+
+msgid "Neve fraca"
+msgstr "약한 눈"
+
+msgid "Neve"
+msgstr "눈"
+
+msgid "Neve forte"
+msgstr "강한 눈"
+
+msgid "Neve em grãos"
+msgstr "쌀알눈"
+
+msgid "Pancadas de chuva fracas"
+msgstr "약한 소나기"
+
+msgid "Pancadas de chuva"
+msgstr "소나기"
+
+msgid "Pancadas de chuva fortes"
+msgstr "강한 소나기"
+
+msgid "Pancadas de neve"
+msgstr "소낙눈"
+
+msgid "Pancadas de neve fortes"
+msgstr "강한 소낙눈"
+
+msgid "Trovoada"
+msgstr "뇌우"
+
+msgid "Trovoada com granizo"
+msgstr "우박을 동반한 뇌우"
+
+msgid "Trovoada com granizo forte"
+msgstr "강한 우박을 동반한 뇌우"
+
+msgid "Números"
+msgstr "숫자"
+
+msgid "Cifrada (TLS)"
+msgstr "암호화(TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT 서버"

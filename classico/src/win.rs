@@ -40,6 +40,7 @@ imports! {
     fn GetLastError() -> u32;
     fn SetErrorMode(mode: u32) -> u32;
     fn CloseHandle(handle: H) -> i32;
+    fn LocalFree(memory: usize) -> usize;
     fn CreateFileA(name: T, access: u32, share: u32, security: usize, how: u32, flags: u32, model: H) -> H;
     fn ReadFile(file: H, to: *mut u8, size: u32, read: *mut u32, overlapped: usize) -> i32;
     fn WriteFile(file: H, from: *const u8, size: u32, written: *mut u32, overlapped: usize) -> i32;
@@ -165,6 +166,7 @@ imports! {
     fn SetCapture(window: H) -> H;
     fn ReleaseCapture() -> i32;
     fn GetFocus() -> H;
+    fn GetParent(window: H) -> H;
     fn GetKeyState(key: i32) -> i16;
     fn GetAsyncKeyState(key: i32) -> i16;
     fn MessageBeep(kind: u32) -> i32;
@@ -590,7 +592,11 @@ late! {
     fn CryptCATAdminReleaseCatalogContext(admin: usize, catalog: usize, flags: u32) -> i32 = 0;
     fn CryptCATCatalogInfoFromContext(catalog: usize, to: *mut u32, flags: u32) -> i32 = 0;
 }
-"crypt32" { fn CertGetNameStringW(certificate: usize, kind: u32, flags: u32, extra: usize, to: *mut u16, size: u32) -> u32 = 0; }
+"crypt32" {
+    fn CertGetNameStringW(certificate: usize, kind: u32, flags: u32, extra: usize, to: *mut u16, size: u32) -> u32 = 0;
+    fn CryptProtectData(from: *const usize, name: usize, more: usize, reserved: usize, ask: usize, flags: u32, to: *mut usize) -> i32 = 0;
+    fn CryptUnprotectData(from: *const usize, name: usize, more: usize, reserved: usize, ask: usize, flags: u32, to: *mut usize) -> i32 = 0;
+}
 "wtsapi32" {
     fn WTSEnumerateSessionsW(server: H, reserved: u32, version: u32, to: *mut *mut u32, count: *mut u32) -> i32 = 0;
     fn WTSQuerySessionInformationW(server: H, session: u32, class: u32, to: *mut *mut u16, size: *mut u32) -> i32 = 0;

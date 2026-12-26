@@ -50,6 +50,9 @@ const START_TYPE: usize = 40;
 const CLEAR_USAGE: usize = 60;
 const USAGE_OPTIONS: usize = 61;
 const KEPT: usize = 62;
+const OUTSIDE: usize = 63;
+/// Põe um sensor externo num dos dois lugares do ícone deles.
+const ON_ICON: usize = 64;
 /// Mais o que `alerts::menu` usa.
 const ALERT: usize = 100;
 
@@ -62,6 +65,10 @@ fn program_of(page: usize, row: &pages::Row) -> Option<String> {
         _ => None,
     }
     .filter(|name| !name.is_empty())
+}
+
+fn worded(key: &str) -> bool {
+    with(|app| app.sensors.worded(key)).unwrap_or(false)
 }
 
 /// O menu da linha escolhida.
@@ -88,7 +95,9 @@ pub fn menu(main: H, at: Point) {
                 menu.line();
             }
             SENSORS if row.target != Target::Nothing => {
-                menu.item(SET_LIMIT, "Limites e aviso deste sensor…");
+                if !worded(&row.key) {
+                    menu.item(SET_LIMIT, "Limites e aviso deste sensor…");
+                }
                 if let Target::Sensor(key) = &row.target {
                     menu.check(IN_POPUP, "Mostrar no popup", with(|app| crate::tray::chosen(&app.config).contains(key)).unwrap_or(false));
                 }
@@ -149,6 +158,11 @@ pub fn menu(main: H, at: Point) {
     }
     if page == SENSORS {
         menu.item(ALL_LIMITS, "Limite de cada sensor…");
+        let external = window::selected().is_some_and(|row| row.target != Target::Nothing && row.key.starts_with(crate::outside::GROUP) && !worded(&row.key));
+        if external {
+            menu.item(ON_ICON, "Mostrar no ícone de clima e sensores externos (primeiro)").item(ON_ICON + 1, "Mostrar no ícone de clima e sensores externos (segundo)");
+        }
+        menu.item(OUTSIDE, crate::outsidebox::LABEL);
     }
     if page == HISTORY {
         menu.item(CLEAR_HISTORY, "Limpar o histórico");
@@ -185,6 +199,9 @@ pub fn act(main: H, action: usize) {
     if action == KEPT {
         return crate::keeplist::open(main);
     }
+    if action == OUTSIDE {
+        return crate::outsidebox::open(main);
+    }
     let (Some(page), Some(row)) = (with(|app| app.page), window::selected()) else { return };
     if (ALERT..ALERT + crate::alerts::COMMANDS).contains(&action) {
         if let Some(program) = program_of(page, &row) {
@@ -192,10 +209,18 @@ pub fn act(main: H, action: usize) {
         }
         return;
     }
+    if let Some(place) = action.checked_sub(ON_ICON).filter(|place| *place < 2) {
+        crate::app::change(|config| {
+            config.set(crate::tray::OUTSIDE_SENSORS[place], &row.key);
+            config.set(crate::tray::ICONS[crate::tray::OUTSIDE].key, 1);
+        });
+        with(|app| app.read_sensors());
+        return crate::tray::update();
+    }
     let action = match action {
         MAIN if page == TASKS || page == pages::WINDOWS => SWITCH,
         MAIN if page == UNINSTALL => UNINSTALL_IT,
-        MAIN if page == SENSORS => SET_LIMIT,
+        MAIN if page == SENSORS && !worded(&row.key) => SET_LIMIT,
         MAIN => DETAILS,
         DELETE_KEY => match page {
             AUTORUNS => REMOVE_ENTRY,

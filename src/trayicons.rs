@@ -104,6 +104,20 @@ pub const AUTO_CPU: &str = "auto:cpu";
 pub const AUTO_TOP: &str = "auto:top";
 pub const NO_SENSOR: &str = "none";
 
+pub const OUTSIDE_STYLE_KEY: &str = "tray.outside.view";
+pub const OUTSIDE_COLORS_KEY: &str = "tray.outside.colors";
+pub const OUTSIDE_STYLES: [&str; 7] = [
+    "Tempo: o desenho do céu em cima, o primeiro sensor embaixo",
+    "Tempo: só o desenho do céu",
+    "Números: o primeiro em cima, o segundo embaixo",
+    "Barras: os dois sensores",
+    "Gráfico: o primeiro (área) e o segundo (linha)",
+    "Uma barra: só o primeiro",
+    "LEDs: duas colunas de luzes (os dois sensores)",
+];
+/// Os dois sensores externos do ícone, gravados como os de `HEAT_SENSOR_KEYS`.
+pub const OUTSIDE_SENSOR_KEYS: [&str; 2] = ["tray.outside.first", "tray.outside.second"];
+
 /// Antes o ícone de temperaturas só conhecia um disco e uma placa de vídeo, e o
 /// estilo dizia se o disco dava lugar ao processador: a mesma escolha, no
 /// formato de hoje.
@@ -151,6 +165,8 @@ pub enum Items {
     /// Todos os sensores que o programa lê, juntos por dispositivo, depois dos
     /// automáticos; o segundo lugar pode ficar vazio.
     Sensors { second: bool },
+    /// O mesmo, só com os sensores externos que a pessoa cadastrou.
+    Outside { second: bool },
 }
 
 /// Uma escolha de um ícone.
@@ -189,7 +205,7 @@ const fn style(key: &'static str, styles: &'static [&'static str]) -> Field {
 }
 
 /// Os ícones, na ordem do menu e das Opções.
-pub const ICONS: [TrayIcon; 6] = [
+pub const ICONS: [TrayIcon; 7] = [
     TrayIcon {
         extra: None,
         menu: "Ícone de CPU",
@@ -262,6 +278,18 @@ pub const ICONS: [TrayIcon; 6] = [
             Field { key: HEAT_SENSOR_KEYS[1], label: "Sensor 2:", menu: "Segundo sensor", items: Items::Sensors { second: true } },
         ],
     },
+    TrayIcon {
+        extra: Some(tray::OUTSIDE),
+        menu: "Ícone de clima",
+        show: "Mostrar o ícone de clima e sensores externos",
+        title: "Ícone de clima e sensores externos",
+        fields: &[
+            style(OUTSIDE_STYLE_KEY, &OUTSIDE_STYLES),
+            Field { key: OUTSIDE_COLORS_KEY, label: "Cores:", menu: "Cores (primeiro e segundo sensor)", items: Items::Themes("As do clima (amarelo e azul)") },
+            Field { key: OUTSIDE_SENSOR_KEYS[0], label: "Sensor 1:", menu: "Primeiro sensor", items: Items::Outside { second: false } },
+            Field { key: OUTSIDE_SENSOR_KEYS[1], label: "Sensor 2:", menu: "Segundo sensor", items: Items::Outside { second: true } },
+        ],
+    },
 ];
 
 // --- O estado de cada escolha ------------------------------------------------------------
@@ -324,6 +352,23 @@ fn theme_names() -> impl Iterator<Item = String> {
     icon::NET_THEMES.iter().map(|(name, _)| name.to_string())
 }
 
+/// Os automáticos de um lugar e, depois deles, os sensores que servem, por dispositivo.
+fn sensor_choice(app: &App, automatic: &[(&str, &str)], saved: &str, serves: impl Fn(&str) -> bool) -> Choice {
+    let (mut labels, mut values): (Vec<String>, Vec<String>) = automatic.iter().map(|(label, value)| (label.to_string(), value.to_string())).unzip();
+    let mut groups = vec![String::new(); labels.len()];
+    let sensors = &app.metrics.sensors;
+    for (title, probe) in sensors.probes().into_iter().filter(|(_, probe)| serves(&probe.key)).take(PER_FIELD - labels.len() - 1) {
+        labels.push(format!("{} ({})", probe.label(), probe.now.map_or("sem leitura agora".to_string(), |now| probe.kind.text(now))));
+        groups.push(title.to_string());
+        values.push(probe.key.clone());
+    }
+    // A temperatura de um dispositivo é a do sensor que o representa.
+    let saved = sensors.find(saved).map_or(saved.to_string(), |probe| probe.key.clone());
+    let absent = format!("{} (não encontrado agora)", crate::sensors::absent_label(&saved));
+    groups.push(String::new());
+    Choice { groups, ..by_value(labels, values, &saved, absent) }
+}
+
 fn choice(app: &mut App, field: &Field) -> Choice {
     let saved = app.store.get(field.key).unwrap_or("").to_string();
     // O estilo do ícone principal ainda lembra da opção antiga.
@@ -354,6 +399,10 @@ fn choice(app: &mut App, field: &Field) -> Choice {
             }
             by_value(labels, values, &saved, "O disco escolhido (não conectado agora)".to_string())
         }
+        Items::Outside { second } => {
+            let automatic: &[(&str, &str)] = if *second { &[("O segundo do cadastro", ""), ("Nenhum: só o primeiro sensor", NO_SENSOR)] } else { &[("O primeiro do cadastro", "")] };
+            sensor_choice(app, automatic, &saved, |key| key.starts_with(crate::outside::DEVICE))
+        }
         Items::Sensors { second } => {
             let mut automatic = vec![("O disco mais quente", AUTO_DISK), ("A placa de vídeo mais quente", AUTO_GPU), ("O processador", AUTO_CPU), ("O dispositivo mais quente de todos", AUTO_TOP)];
             // O automático de cada lugar é o primeiro da lista e grava "".
@@ -362,19 +411,7 @@ fn choice(app: &mut App, field: &Field) -> Choice {
                 automatic.push(("Nenhum: só o primeiro sensor", NO_SENSOR));
             }
             automatic[0].1 = "";
-            let (mut labels, mut values): (Vec<String>, Vec<String>) = automatic.into_iter().map(|(label, value)| (label.to_string(), value.to_string())).unzip();
-            let mut groups = vec![String::new(); labels.len()];
-            let sensors = &app.metrics.sensors;
-            for (title, probe) in sensors.probes().into_iter().take(PER_FIELD - labels.len() - 1) {
-                labels.push(format!("{} ({})", probe.label(), probe.now.map_or("sem leitura agora".to_string(), |now| probe.kind.text(now))));
-                groups.push(title.to_string());
-                values.push(probe.key.clone());
-            }
-            // A temperatura de um dispositivo é a do sensor que o representa.
-            let saved = sensors.find(&saved).map_or(saved, |probe| probe.key.clone());
-            let absent = format!("{} (não encontrado agora)", crate::sensors::absent_label(&saved));
-            groups.push(String::new());
-            Choice { groups, ..by_value(labels, values, &saved, absent) }
+            sensor_choice(app, &automatic, &saved, |_| true)
         }
         Items::GpuAdapters(automatic) => {
             let mut labels = vec![automatic.to_string()];
@@ -427,27 +464,32 @@ pub fn set_shown(icon: usize, on: bool) {
             app.load_devices();
         });
         crate::set_extra_icon(index, on);
+        // Sem nada cadastrado o ícone não teria o que mostrar: abre logo o cadastro.
+        if on && index == tray::OUTSIDE && with_app(|app| app.store.with_prefix(crate::outside::PREFIX).next().is_none()) == Some(true) && let Some(owner) = with_app(|app| app.hwnd) {
+            crate::outsidebox::open(owner);
+        }
     }
 }
 
-/// Põe um sensor num dos lugares do ícone de sensores e liga o ícone.
-pub fn show_sensor(place: usize, key: String) {
-    let Some(icon) = ICONS.iter().position(|def| def.extra == Some(tray::HEAT)) else { return };
-    set(icon, HEAT_SENSOR_KEYS[place], key);
-    if with_app(|app| app.option(tray::EXTRA_KEYS[tray::HEAT], false)) == Some(false) {
+/// Põe um sensor num dos lugares do ícone de sensores (`tray::HEAT`) ou do dos externos
+/// (`tray::OUTSIDE`) e liga o ícone.
+pub fn show_sensor(extra: usize, place: usize, key: String) {
+    let Some(icon) = ICONS.iter().position(|def| def.extra == Some(extra)) else { return };
+    set(icon, if extra == tray::OUTSIDE { OUTSIDE_SENSOR_KEYS } else { HEAT_SENSOR_KEYS }[place], key);
+    if with_app(|app| app.option(tray::EXTRA_KEYS[extra], false)) == Some(false) {
         set_shown(icon, true);
     }
 }
 
 // --- O menu do ícone ---------------------------------------------------------------------
 
-/// Os comandos do menu: 1000 + 10000 por ícone + 2000 por escolha + o item; o
-/// 9999 de cada ícone liga e desliga. Bem longe dos outros itens do menu, e
+/// Os comandos do menu: 1000 + 9000 por ícone + 2000 por escolha + o item; o
+/// 8999 de cada ícone liga e desliga. Bem longe dos outros itens do menu, e
 /// abaixo dos 65536 que um item de menu aceita.
 const CMD_BASE: usize = 1000;
-const PER_ICON: usize = 10000;
+const PER_ICON: usize = 9000;
 const PER_FIELD: usize = 2000;
-const CMD_SHOW: usize = 9999;
+const CMD_SHOW: usize = 8999;
 
 fn command(icon: usize, field: usize, item: usize) -> usize {
     CMD_BASE + icon * PER_ICON + field * PER_FIELD + item
@@ -566,10 +608,10 @@ mod tests {
             let (disks, adapters, sensors) = match def.extra {
                 Some(tray::DISK) => (1, 0, 0),
                 Some(tray::NETWORK | tray::GPU) => (0, 1, 0),
-                Some(tray::HEAT) => (0, 0, 2),
+                Some(tray::HEAT | tray::OUTSIDE) => (0, 0, 2),
                 _ => (0, 0, 0),
             };
-            assert_eq!(count(def, |items| matches!(items, Items::Sensors { .. })), sensors, "{}", def.menu);
+            assert_eq!(count(def, |items| matches!(items, Items::Sensors { .. } | Items::Outside { .. })), sensors, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::Disks(_))), disks, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::NetAdapters | Items::GpuAdapters(_))), adapters, "{}", def.menu);
             assert_eq!(count(def, |items| matches!(items, Items::Themes(_) | Items::NetThemes)), 1, "{}", def.menu);

@@ -70,6 +70,11 @@ impl Trace {
         self.values.iter().chain(&self.peaks).copied().filter(|v| *v != UNKNOWN).max().unwrap_or(0)
     }
 
+    /// O menor; `UNKNOWN`, se não há nenhum.
+    pub fn min(&self) -> u32 {
+        self.values.iter().copied().min().unwrap_or(UNKNOWN)
+    }
+
     pub fn average(&self) -> Option<u32> {
         let known = || self.values.iter().filter(|v| **v != UNKNOWN);
         let count = known().count() as u64;

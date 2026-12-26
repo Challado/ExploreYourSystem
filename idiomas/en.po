@@ -21459,3 +21459,630 @@ msgstr "allow outgoing"
 
 msgid "barram a saída"
 msgstr "block outgoing"
+
+msgid "Clima"
+msgstr "Weather"
+
+msgid "Clima e sensores externos"
+msgstr "Weather and external sensors"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Weather and external sensors — none registered: right-click"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "The sensor limits, the external sensors, the permanent choices of each program and the tools."
+
+msgid "Sensores externos"
+msgstr "External sensors"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "External sensors (weather, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "External sensors (those of their icon)"
+
+msgid "Clima: o céu"
+msgstr "Weather: the sky"
+
+msgid "Ícone de clima"
+msgstr "Weather icon"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Weather and external sensors icon"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Show the weather and external sensors icon"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Show the weather and external sensors icon in the tray"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Show in the weather and external sensors icon (first)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Show in the weather and external sensors icon (second)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Weather: the sky picture on top, the first sensor below"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Weather: only the sky picture"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Those of the weather (yellow and blue)"
+
+msgid "O primeiro do cadastro"
+msgstr "The first registered"
+
+msgid "O segundo do cadastro"
+msgstr "The second registered"
+
+msgid "Endereço ou lugar"
+msgstr "Address or place"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "The weather outside, network devices, the smart home or any address that answers with numbers. The program only reads: nothing is changed in them."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Unchecked, the source is not queried."
+
+msgid "Acrescentar ▾"
+msgstr "Add ▾"
+
+msgid "Editar…"
+msgstr "Edit…"
+
+msgid "Ler agora"
+msgstr "Read now"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Remove {0}? Its sensors leave the lists, the icon and the popup."
+
+msgid "Onde este computador está"
+msgstr "Where this computer is"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Where this computer is, from the Windows location"
+
+msgid "Clima daqui"
+msgstr "Weather here"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Network device (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Web address (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Find the city"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Only the position of the place goes to the service, rounded to about one kilometer. They are free and need no registration."
+
+msgid "Comunidade"
+msgstr "Community"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (old devices)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Routers, network UPSs, printers, NAS: SNMP usually comes turned off in them. The community is the read password (\"public\" if empty) and travels unencrypted."
+
+msgid "Usuário e senha"
+msgstr "User and password"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Unencrypted (inside the home)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Encrypted (TLS), accepting the device's own certificate"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "The program only listens to the checked topics, it never publishes. Searching listens to all of them for six seconds: whatever goes by appears, and what the server keeps."
+
+msgid "Certificado"
+msgstr "Certificate"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows must trust it"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Accept the device's own"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "A page that answers in JSON or just with a number. Without a user, the password goes as an access key (Bearer). Prefer https:// when there is a password."
+
+msgid "Ler a cada"
+msgstr "Read every"
+
+msgid "30 minutos"
+msgstr "30 minutes"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Sensors: check the ones you want to see"
+
+msgid "Valor agora"
+msgstr "Value now"
+
+msgid "Onde está"
+msgstr "Where it is"
+
+msgid "Procurar o que há"
+msgstr "Search what is there"
+
+msgid "Acrescentar à mão…"
+msgstr "Add by hand…"
+
+msgid "Nome, medida e conta…"
+msgstr "Name, measure and formula…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Type the city and use \"Find the city\", or check the Windows location."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Type the address and use \"Search what is there\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in and 7timer.info, in this order: if one does not answer, the next one is used."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Choose the place first: type the city and use \"Find the city\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Type the address first."
+
+msgid "Escutando por seis segundos…"
+msgstr "Listening for six seconds…"
+
+msgid "Procurando…"
+msgstr "Searching…"
+
+msgid "Procurando a cidade…"
+msgstr "Searching for the city…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Asking Windows where the computer is…"
+
+msgid "Não deu certo: {0}."
+msgstr "It did not work: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "No place with this name. Type only the name of the city."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "It answered, but with nothing that can be a sensor."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Check the sensors you want to see and confirm with OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows did not tell where the computer is. Location may be turned off in its Settings, or only for desktop apps."
+
+msgid "Abrir as Configurações?"
+msgstr "Open Settings?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Check at least one sensor. If the list is empty, use \"Search what is there\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Type the name of the city."
+
+msgid "Número (OID)"
+msgstr "Number (OID)"
+
+msgid "Tópico"
+msgstr "Topic"
+
+msgid "Caminho no JSON"
+msgstr "Path in the JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Empty, if the answer is just the value. Otherwise, the names with dots: room.temperature, or list[0].value"
+
+msgid "Multiplicar por"
+msgstr "Multiply by"
+
+msgid "E somar"
+msgstr "And add"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "The formula takes the number read to the unit of the measure: from tenths to degrees, multiply by 0.1; from Fahrenheit, by 0.5556 and add −17.78. Changing the measure starts the charts again."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "The number (OID) is like 1.3.6.1.2.1.1.3.0: only digits and dots."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Type the whole topic, without the wildcards + and #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Give the sensor a name."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Write the formula only with numbers, such as 0.1 or −5."
+
+msgid "Porcentagem"
+msgstr "Percentage"
+
+msgid "Porcentagens"
+msgstr "Percentages"
+
+msgid "Liga e desliga"
+msgstr "On and off"
+
+msgid "Vento"
+msgstr "Wind"
+
+msgid "Chuva"
+msgstr "Rain"
+
+msgid "Direção"
+msgstr "Direction"
+
+msgid "Partículas"
+msgstr "Particles"
+
+msgid "Gás"
+msgstr "Gas"
+
+msgid "Ruído"
+msgstr "Noise"
+
+msgid "Distância"
+msgstr "Distance"
+
+msgid "Peso"
+msgstr "Weight"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Número"
+msgstr "Number"
+
+msgid "não foi possível conectar"
+msgstr "could not connect"
+
+msgid "não respondeu a tempo"
+msgstr "did not answer in time"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "this address was not found on the network"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "the user, the password or the key were not accepted"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "its certificate is not trusted by Windows: if the device is yours, choose to accept its own certificate"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "the connection was refused: check that the service is turned on in it"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "there is no network route to this address"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "no sensor chosen in this source"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "the server does not let this user read the chosen topics"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "waiting for the first message of this topic"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "the source answered, but without this value"
+
+msgid "esperando a primeira resposta"
+msgstr "waiting for the first answer"
+
+msgid "última leitura: {0}"
+msgstr "last reading: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "the address is not right: it starts with http:// or https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "what answered does not speak MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "the server answered, but this page does not exist"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "the server asked to wait: too many requests"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "the server answered with error {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "the answer is too big to be from a sensor"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "the server did not accept the connection"
+
+msgid "o servidor fechou a conexão"
+msgstr "the server closed the connection"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "the server does not let the list of topics be seen: add yours by hand"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "the device refused the request (error {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "the secure connection was not accepted ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "the secure connection needs to start again"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "the service answered in an unexpected way"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows does not tell where the computer is: turn on location in its Settings, including for desktop apps"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "this Windows does not have the location service: choose the city"
+
+msgid "falta escolher o lugar"
+msgstr "the place is still to be chosen"
+
+msgid "Nome do aparelho"
+msgstr "Device name"
+
+msgid "Ligado há"
+msgstr "On for"
+
+msgid "Uso de {0}"
+msgstr "{0} usage"
+
+msgid "Autonomia"
+msgstr "Runtime left"
+
+msgid "Tensão da bateria"
+msgstr "Battery voltage"
+
+msgid "Temperatura da bateria"
+msgstr "Battery temperature"
+
+msgid "Tempo na bateria"
+msgstr "Time on battery"
+
+msgid "Tensão de entrada"
+msgstr "Input voltage"
+
+msgid "Corrente de saída"
+msgstr "Output current"
+
+msgid "Consumo na saída"
+msgstr "Output power"
+
+msgid "Carga na saída"
+msgstr "Output load"
+
+msgid "Alimentado por"
+msgstr "Powered by"
+
+msgid "Desvio"
+msgstr "Bypass"
+
+msgid "Elevando a tensão"
+msgstr "Boosting the voltage"
+
+msgid "Reduzindo a tensão"
+msgstr "Reducing the voltage"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, phase {1}"
+
+msgid "Páginas impressas"
+msgstr "Printed pages"
+
+msgid "desde que foi fabricada"
+msgstr "since it was made"
+
+msgid "quanto resta, pela impressora"
+msgstr "what is left, according to the printer"
+
+msgid "Temperatura do sistema"
+msgstr "System temperature"
+
+msgid "Temperatura da placa"
+msgstr "Board temperature"
+
+msgid "{0}, ligada"
+msgstr "{0}, connected"
+
+msgid "{0}, recebendo"
+msgstr "{0}, receiving"
+
+msgid "{0}, enviando"
+msgstr "{0}, sending"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "data from Open-Meteo.com, CC BY 4.0 license, free for non-commercial use"
+
+msgid "dados de wttr.in"
+msgstr "data from wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "data from 7timer.info, from the American GFS model: only forecast, no measurement"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "data from brightsky.dev, from the stations of the German weather service (DWD): only in Germany and nearby"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automatic: the first that answers"
+
+msgid "hoje"
+msgstr "today"
+
+msgid "amanhã"
+msgstr "tomorrow"
+
+msgid "depois de amanhã"
+msgstr "the day after tomorrow"
+
+msgid "Sensação térmica"
+msgstr "Feels like"
+
+msgid "Céu"
+msgstr "Sky"
+
+msgid "Ponto de orvalho"
+msgstr "Dew point"
+
+msgid "Chuva agora"
+msgstr "Rain now"
+
+msgid "Nuvens"
+msgstr "Clouds"
+
+msgid "Rajadas"
+msgstr "Gusts"
+
+msgid "Direção do vento"
+msgstr "Wind direction"
+
+msgid "Visibilidade"
+msgstr "Visibility"
+
+msgid "Índice ultravioleta"
+msgstr "UV index"
+
+msgid "Dia lá fora"
+msgstr "Daylight outside"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Air quality (US index)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Fine particles (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "Particles (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozone"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Nitrogen dioxide"
+
+msgid "Dióxido de enxofre"
+msgstr "Sulfur dioxide"
+
+msgid "Máxima de {0}"
+msgstr "High {0}"
+
+msgid "Mínima de {0}"
+msgstr "Low {0}"
+
+msgid "Céu de {0}"
+msgstr "Sky {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Chance of rain {0}"
+
+msgid "Chuva de {0}"
+msgstr "Rain {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Strongest wind {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Highest UV index {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Sunrise {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Sunset {0}"
+
+msgid "Céu limpo"
+msgstr "Clear sky"
+
+msgid "Quase limpo"
+msgstr "Mostly clear"
+
+msgid "Parcialmente nublado"
+msgstr "Partly cloudy"
+
+msgid "Nublado"
+msgstr "Cloudy"
+
+msgid "Nevoeiro"
+msgstr "Fog"
+
+msgid "Nevoeiro com geada"
+msgstr "Freezing fog"
+
+msgid "Garoa fraca"
+msgstr "Light drizzle"
+
+msgid "Garoa"
+msgstr "Drizzle"
+
+msgid "Garoa forte"
+msgstr "Heavy drizzle"
+
+msgid "Garoa congelante fraca"
+msgstr "Light freezing drizzle"
+
+msgid "Garoa congelante"
+msgstr "Freezing drizzle"
+
+msgid "Chuva fraca"
+msgstr "Light rain"
+
+msgid "Chuva forte"
+msgstr "Heavy rain"
+
+msgid "Chuva congelante fraca"
+msgstr "Light freezing rain"
+
+msgid "Chuva congelante"
+msgstr "Freezing rain"
+
+msgid "Neve fraca"
+msgstr "Light snow"
+
+msgid "Neve"
+msgstr "Snow"
+
+msgid "Neve forte"
+msgstr "Heavy snow"
+
+msgid "Neve em grãos"
+msgstr "Snow grains"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Light showers"
+
+msgid "Pancadas de chuva"
+msgstr "Showers"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Heavy showers"
+
+msgid "Pancadas de neve"
+msgstr "Snow showers"
+
+msgid "Pancadas de neve fortes"
+msgstr "Heavy snow showers"
+
+msgid "Trovoada"
+msgstr "Thunderstorm"
+
+msgid "Trovoada com granizo"
+msgstr "Thunderstorm with hail"
+
+msgid "Trovoada com granizo forte"
+msgstr "Thunderstorm with heavy hail"
+
+msgid "Números"
+msgstr "Numbers"
+
+msgid "Cifrada (TLS)"
+msgstr "Encrypted (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT server"

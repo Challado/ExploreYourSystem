@@ -21459,3 +21459,630 @@ msgstr "允许出站"
 
 msgid "barram a saída"
 msgstr "阻止出站"
+
+msgid "Clima"
+msgstr "天气"
+
+msgid "Clima e sensores externos"
+msgstr "天气和外部传感器"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "天气和外部传感器 — 尚未添加：请右键单击"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "传感器限制、外部传感器、每个程序的永久设置以及工具。"
+
+msgid "Sensores externos"
+msgstr "外部传感器"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "外部传感器（天气、SNMP、MQTT）…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "外部传感器（其图标上显示的）"
+
+msgid "Clima: o céu"
+msgstr "天气：天空状况"
+
+msgid "Ícone de clima"
+msgstr "天气图标"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "天气和外部传感器图标"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "显示天气和外部传感器图标"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "在托盘中显示天气和外部传感器图标"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "在天气和外部传感器图标中显示（第一个）"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "在天气和外部传感器图标中显示（第二个）"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "天气：上方为天空图案，下方为第一个传感器"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "天气：仅天空图案"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "天气配色（黄色和蓝色）"
+
+msgid "O primeiro do cadastro"
+msgstr "最先添加的传感器"
+
+msgid "O segundo do cadastro"
+msgstr "第二个添加的传感器"
+
+msgid "Endereço ou lugar"
+msgstr "地址或地点"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "室外天气、网络设备、智能家居，或任何以数字应答的地址。程序只读取数据，不会更改它们的任何内容。"
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "取消勾选后，将不查询该来源。"
+
+msgid "Acrescentar ▾"
+msgstr "添加 ▾"
+
+msgid "Editar…"
+msgstr "编辑…"
+
+msgid "Ler agora"
+msgstr "立即读取"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "删除 {0}？其传感器将从列表、图标和弹出窗口中移除。"
+
+msgid "Onde este computador está"
+msgstr "此计算机所在位置"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "此计算机所在位置（由 Windows 定位）"
+
+msgid "Clima daqui"
+msgstr "本地天气"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "网络设备 (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "网址 (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "查找城市"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "仅向服务发送该地点的坐标，精度约为一公里。这些服务免费，无需注册。"
+
+msgid "Comunidade"
+msgstr "团体名"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1（旧设备）"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "路由器、网络 UPS、打印机、NAS：这些设备通常默认关闭 SNMP。团体名即读取密码（留空则为“public”），以未加密方式传输。"
+
+msgid "Usuário e senha"
+msgstr "用户和密码"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "不加密（家庭内部）"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "加密 (TLS)，接受设备自带的证书"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "程序仅监听勾选的主题，从不发布消息。搜索时会监听所有主题六秒钟：显示期间收到的消息以及服务器保留的消息。"
+
+msgid "Certificado"
+msgstr "证书"
+
+msgid "O Windows tem de confiar nele"
+msgstr "必须受 Windows 信任"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "接受设备自带的证书"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "以 JSON 或单个数字应答的页面。未填写用户时，密码将作为访问密钥 (Bearer) 发送。有密码时建议使用 https://。"
+
+msgid "Ler a cada"
+msgstr "读取间隔"
+
+msgid "30 minutos"
+msgstr "30 分钟"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "传感器：勾选要查看的项目"
+
+msgid "Valor agora"
+msgstr "当前值"
+
+msgid "Onde está"
+msgstr "所在位置"
+
+msgid "Procurar o que há"
+msgstr "搜索可用项"
+
+msgid "Acrescentar à mão…"
+msgstr "手动添加…"
+
+msgid "Nome, medida e conta…"
+msgstr "名称、度量和换算…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "输入城市并使用“查找城市”，或勾选 Windows 定位。"
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "输入地址并使用“搜索可用项”。"
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "依次使用 Open-Meteo.com (CC BY 4.0)、wttr.in 和 7timer.info：如果一个没有应答，则使用下一个。"
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "请先选择地点：输入城市并使用“查找城市”。"
+
+msgid "Escreva antes o endereço."
+msgstr "请先输入地址。"
+
+msgid "Escutando por seis segundos…"
+msgstr "正在监听，持续六秒…"
+
+msgid "Procurando…"
+msgstr "正在搜索…"
+
+msgid "Procurando a cidade…"
+msgstr "正在查找城市…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "正在向 Windows 查询计算机所在位置…"
+
+msgid "Não deu certo: {0}."
+msgstr "未成功：{0}。"
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "没有找到该名称的地点。请仅输入城市名称。"
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "已应答，但没有可用作传感器的内容。"
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "勾选要查看的传感器，然后按 OK。"
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows 未提供计算机所在位置。可能是 Windows“设置”中的定位已关闭，或仅对桌面应用关闭。"
+
+msgid "Abrir as Configurações?"
+msgstr "打开“设置”？"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "请至少勾选一个传感器。如果列表为空，请使用“搜索可用项”。"
+
+msgid "Escreva o nome da cidade."
+msgstr "请输入城市名称。"
+
+msgid "Número (OID)"
+msgstr "编号 (OID)"
+
+msgid "Tópico"
+msgstr "主题"
+
+msgid "Caminho no JSON"
+msgstr "JSON 中的路径"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "如果应答只有数值，请留空。否则用点连接各名称：room.temperature 或 list[0].value"
+
+msgid "Multiplicar por"
+msgstr "乘以"
+
+msgid "E somar"
+msgstr "再加上"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "换算会将读取的数字转换为该度量的单位：从十分之一度换算为度，乘以 0.1；从华氏度换算，乘以 0.5556 再加上 −17.78。更改度量后，图表将重新开始。"
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "编号 (OID) 形如 1.3.6.1.2.1.1.3.0：只包含数字和点。"
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "请输入完整主题，不要使用通配符 + 和 #。"
+
+msgid "Dê um nome ao sensor."
+msgstr "请为传感器命名。"
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "换算只能填写数字，例如 0.1 或 −5。"
+
+msgid "Porcentagem"
+msgstr "百分比"
+
+msgid "Porcentagens"
+msgstr "百分比"
+
+msgid "Liga e desliga"
+msgstr "开和关"
+
+msgid "Vento"
+msgstr "风速"
+
+msgid "Chuva"
+msgstr "降雨"
+
+msgid "Direção"
+msgstr "方向"
+
+msgid "Partículas"
+msgstr "颗粒物"
+
+msgid "Gás"
+msgstr "气体"
+
+msgid "Ruído"
+msgstr "噪声"
+
+msgid "Distância"
+msgstr "距离"
+
+msgid "Peso"
+msgstr "重量"
+
+msgid "Volume"
+msgstr "体积"
+
+msgid "Número"
+msgstr "数值"
+
+msgid "não foi possível conectar"
+msgstr "无法连接"
+
+msgid "não respondeu a tempo"
+msgstr "未及时应答"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "在网络上找不到此地址"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "用户、密码或密钥未被接受"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "其证书不受 Windows 信任：如果这是您的设备，请选择接受其自带的证书"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "连接被拒绝：请检查设备上是否已开启该服务"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "没有通往此地址的网络路由"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "此来源中未选择传感器"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "服务器不允许此用户读取所选主题"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "正在等待此主题的第一条消息"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "来源已应答，但没有此数据"
+
+msgid "esperando a primeira resposta"
+msgstr "正在等待首次应答"
+
+msgid "última leitura: {0}"
+msgstr "上次读取：{0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "地址不正确：应以 http:// 或 https:// 开头"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "应答方不支持 MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "服务器已应答，但此页面不存在"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "服务器要求等待：请求过多"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "服务器应答错误 {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "应答过大，不可能来自传感器"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "服务器未接受连接"
+
+msgid "o servidor fechou a conexão"
+msgstr "服务器已关闭连接"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "服务器不允许查看主题列表：请手动添加您的主题"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "设备拒绝了请求（错误 {0}）"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "安全连接未被接受（{0}）"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "安全连接需要重新建立"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "服务的应答方式不符合预期"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows 未提供计算机所在位置：请在 Windows“设置”中开启定位，包括对桌面应用的定位"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "此版本的 Windows 没有定位服务：请选择城市"
+
+msgid "falta escolher o lugar"
+msgstr "尚未选择地点"
+
+msgid "Nome do aparelho"
+msgstr "设备名称"
+
+msgid "Ligado há"
+msgstr "已运行时间"
+
+msgid "Uso de {0}"
+msgstr "{0} 使用率"
+
+msgid "Autonomia"
+msgstr "剩余续航时间"
+
+msgid "Tensão da bateria"
+msgstr "电池电压"
+
+msgid "Temperatura da bateria"
+msgstr "电池温度"
+
+msgid "Tempo na bateria"
+msgstr "电池供电时间"
+
+msgid "Tensão de entrada"
+msgstr "输入电压"
+
+msgid "Corrente de saída"
+msgstr "输出电流"
+
+msgid "Consumo na saída"
+msgstr "输出功率"
+
+msgid "Carga na saída"
+msgstr "输出负载"
+
+msgid "Alimentado por"
+msgstr "供电来源"
+
+msgid "Desvio"
+msgstr "旁路"
+
+msgid "Elevando a tensão"
+msgstr "正在升压"
+
+msgid "Reduzindo a tensão"
+msgstr "正在降压"
+
+msgid "{0}, fase {1}"
+msgstr "{0}，第 {1} 相"
+
+msgid "Páginas impressas"
+msgstr "已打印页数"
+
+msgid "desde que foi fabricada"
+msgstr "自出厂以来"
+
+msgid "quanto resta, pela impressora"
+msgstr "剩余量，由打印机报告"
+
+msgid "Temperatura do sistema"
+msgstr "系统温度"
+
+msgid "Temperatura da placa"
+msgstr "主板温度"
+
+msgid "{0}, ligada"
+msgstr "{0}，已连接"
+
+msgid "{0}, recebendo"
+msgstr "{0}，正在接收"
+
+msgid "{0}, enviando"
+msgstr "{0}，正在发送"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "数据来自 Open-Meteo.com，采用 CC BY 4.0 许可，非商业用途免费"
+
+msgid "dados de wttr.in"
+msgstr "数据来自 wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "数据来自 7timer.info，基于美国 GFS 模型：仅有预报，没有实测"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "数据来自 brightsky.dev，由德国气象局 (DWD) 的观测站提供：仅限德国及周边地区"
+
+msgid "Automático: o primeiro que responder"
+msgstr "自动：最先应答的服务"
+
+msgid "hoje"
+msgstr "今天"
+
+msgid "amanhã"
+msgstr "明天"
+
+msgid "depois de amanhã"
+msgstr "后天"
+
+msgid "Sensação térmica"
+msgstr "体感温度"
+
+msgid "Céu"
+msgstr "天空状况"
+
+msgid "Ponto de orvalho"
+msgstr "露点"
+
+msgid "Chuva agora"
+msgstr "当前降雨"
+
+msgid "Nuvens"
+msgstr "云量"
+
+msgid "Rajadas"
+msgstr "阵风"
+
+msgid "Direção do vento"
+msgstr "风向"
+
+msgid "Visibilidade"
+msgstr "能见度"
+
+msgid "Índice ultravioleta"
+msgstr "紫外线指数"
+
+msgid "Dia lá fora"
+msgstr "室外白天"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "空气质量（美国指数）"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "细颗粒物 (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "颗粒物 (PM10)"
+
+msgid "Ozônio"
+msgstr "臭氧"
+
+msgid "Dióxido de nitrogênio"
+msgstr "二氧化氮"
+
+msgid "Dióxido de enxofre"
+msgstr "二氧化硫"
+
+msgid "Máxima de {0}"
+msgstr "{0}最高温度"
+
+msgid "Mínima de {0}"
+msgstr "{0}最低温度"
+
+msgid "Céu de {0}"
+msgstr "{0}天空状况"
+
+msgid "Chance de chuva de {0}"
+msgstr "{0}降雨概率"
+
+msgid "Chuva de {0}"
+msgstr "{0}降雨量"
+
+msgid "Vento máximo de {0}"
+msgstr "{0}最大风速"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "{0}最高紫外线指数"
+
+msgid "Nascer do sol de {0}"
+msgstr "{0}日出"
+
+msgid "Pôr do sol de {0}"
+msgstr "{0}日落"
+
+msgid "Céu limpo"
+msgstr "晴"
+
+msgid "Quase limpo"
+msgstr "大部晴朗"
+
+msgid "Parcialmente nublado"
+msgstr "局部多云"
+
+msgid "Nublado"
+msgstr "多云"
+
+msgid "Nevoeiro"
+msgstr "雾"
+
+msgid "Nevoeiro com geada"
+msgstr "冻雾"
+
+msgid "Garoa fraca"
+msgstr "小毛毛雨"
+
+msgid "Garoa"
+msgstr "毛毛雨"
+
+msgid "Garoa forte"
+msgstr "大毛毛雨"
+
+msgid "Garoa congelante fraca"
+msgstr "小冻毛毛雨"
+
+msgid "Garoa congelante"
+msgstr "冻毛毛雨"
+
+msgid "Chuva fraca"
+msgstr "小雨"
+
+msgid "Chuva forte"
+msgstr "大雨"
+
+msgid "Chuva congelante fraca"
+msgstr "小冻雨"
+
+msgid "Chuva congelante"
+msgstr "冻雨"
+
+msgid "Neve fraca"
+msgstr "小雪"
+
+msgid "Neve"
+msgstr "雪"
+
+msgid "Neve forte"
+msgstr "大雪"
+
+msgid "Neve em grãos"
+msgstr "米雪"
+
+msgid "Pancadas de chuva fracas"
+msgstr "小阵雨"
+
+msgid "Pancadas de chuva"
+msgstr "阵雨"
+
+msgid "Pancadas de chuva fortes"
+msgstr "强阵雨"
+
+msgid "Pancadas de neve"
+msgstr "阵雪"
+
+msgid "Pancadas de neve fortes"
+msgstr "强阵雪"
+
+msgid "Trovoada"
+msgstr "雷暴"
+
+msgid "Trovoada com granizo"
+msgstr "雷暴伴冰雹"
+
+msgid "Trovoada com granizo forte"
+msgstr "雷暴伴强冰雹"
+
+msgid "Números"
+msgstr "数字"
+
+msgid "Cifrada (TLS)"
+msgstr "加密 (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT 服务器"

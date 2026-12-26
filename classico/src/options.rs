@@ -10,10 +10,10 @@ use crate::pages::PAGES;
 use crate::reg::Key;
 use crate::sensors::DIRECT;
 use crate::text::*;
-use crate::tray::{HINTS, ICONS, LINES};
+use crate::tray::{HINTS, ICONS, LINES, OUTSIDE, OUTSIDE_SENSORS};
 use crate::ui::*;
 use crate::win::*;
-use crate::{alerts, aw, divider, draw, limits, usage, window};
+use crate::{alerts, aw, divider, limits, usage, window};
 
 pub const CLASS: &str = "ExploreYourSystemClassicoOpcoes";
 const TABS: [&str; 7] = ["Geral", "Bandeja", "Popup", "Abas", "Sensores", "Histórico", "Barra de status"];
@@ -26,6 +26,8 @@ const CHOSEN: usize = 51;
 const RESTORE: usize = 52;
 /// O que abre a lista dos avisos de cada programa.
 const KEPT: usize = 53;
+/// O que abre o cadastro dos sensores externos.
+const EXTERNAL: usize = 54;
 const FIRST: usize = 100;
 const RISK: &str = "O programa vai conversar direto com o chip de sensores da placa-mãe, só para ler temperaturas, ventoinhas e tensões. Se outra placa usar as mesmas portas, ou se outro programa estiver lendo o chip ao mesmo tempo, o computador pode travar: salve o que estiver aberto antes. Quer ligar mesmo assim?";
 const RUN: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
@@ -51,6 +53,8 @@ struct Dialog {
     labels: Vec<(usize, H)>,
     /// Os idiomas da lista, na ordem dela.
     languages: Vec<&'static str>,
+    /// As chaves dos sensores das duas listas do ícone de clima, na ordem delas.
+    sensors: [Vec<String>; 2],
 }
 
 static DIALOG: Global<Option<Dialog>> = Global::new(None);
@@ -146,18 +150,25 @@ impl Builder {
         let mut at = self.row(left, 180 - left, 17);
         at.top += self.px(3);
         self.label(text, at);
-        // A altura é a da lista aberta.
-        let at = self.row(180, 220, 200);
-        let made = self.add(key, Kind::Combo, "COMBOBOX", "", 0x21_0003, at);
-        for item in items {
-            let item = z(item);
-            send_text(made, 0x143, 0x143, 0, item.ptr() as isize);
-        }
-        send(made, 0x14E, chosen, 0);
+        self.combo_in(key, items, chosen, 180, 220);
         self.y += self.px(25);
     }
+    fn combo_in(&mut self, key: &str, items: &[String], chosen: usize, left: i32, width: i32) {
+        // A altura é a da lista aberta.
+        let at = self.row(left, width, 200);
+        let made = self.add(key, Kind::Combo, "COMBOBOX", "", 0x21_0003, at);
+        fill_combo(made, items, chosen);
+        // Aberta, a lista é mais larga que o campo: os nomes são longos.
+        send(made, 0x160, self.px(300) as usize, 0);
+    }
+    /// O nome de um campo curto, na mesma linha dele.
+    fn beside(&mut self, text: &str, left: i32, width: i32) {
+        let mut at = self.row(left, width, 17);
+        at.top += self.px(3);
+        self.label(text, at);
+    }
     fn color(&mut self, key: &str, text: &str, value: u32, left: i32) {
-        let at = self.row(left, 135, 19);
+        let at = self.row(left, 130, 21);
         // Desenhado por nós, para mostrar a cor escolhida.
         self.add(key, Kind::Color(value), "BUTTON", &tr(text), 0x1_000B, at);
     }
@@ -204,7 +215,7 @@ pub fn open_at(owner: H, tab: usize) {
     // textos por cima ficariam com um fundo diferente.
     place(tabs, Rect { bottom: page.top, ..around });
     page = Rect::new(page.left + s(8), page.top + s(8), page.right - s(6), page.bottom);
-    let out = Dialog { window: made, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new() };
+    let out = Dialog { window: made, tabs, fields: Vec::new(), labels: Vec::new(), languages: Vec::new(), sensors: Default::default() };
     let mut b = Builder { tab: 0, window: made, font, unit, area: page, y: page.top, out };
     fields(&mut b);
     // Na linha dos botões, só com a aba "Geral": no corpo dela falta altura em alguns idiomas.
@@ -255,15 +266,29 @@ fn fields(b: &mut Builder) {
         } else {
             b.check(icon.key, icon.show, config.on(icon.key, false));
         }
-        b.combo(&format!("{}.style", icon.key), "Estilo:", &texts(&draw::STYLES), config.number(&format!("{}.style", icon.key), 0) as usize, 16);
+        // O estilo e as cores numa linha só: são cinco ícones, e a tela pode ser a de 640x480.
+        let key = format!("{}.style", icon.key);
+        b.beside("Estilo:", 16, 58);
+        b.combo_in(&key, &texts(&icon.style_names()), config.number(&key, icon.usual) as usize, 76, 126);
         for n in 0..2 {
             if !icon.labels[n].is_empty() {
                 let key = format!("{}.color{}", icon.key, n + 1);
-                b.color(&key, icon.labels[n], config.number(&key, icon.colors[n] as i32) as u32, if n == 0 { 16 } else { 180 });
+                b.color(&key, icon.labels[n], config.number(&key, icon.colors[n] as i32) as u32, if n == 0 { 208 } else { 342 });
             }
         }
-        b.y += b.px(24);
+        b.y += b.px(25);
     }
+    for place in 0..2 {
+        let (names, keys, at) = crate::outsidebox::choices(place);
+        let left = 16 + place as i32 * 228;
+        b.beside(&format!("{}:", fill("Sensor {0}", &[&(place + 1).to_string()])), left, 68);
+        b.combo_in(OUTSIDE_SENSORS[place], &names, at, left + 70, 150);
+        b.out.sensors[place] = keys;
+    }
+    b.y += b.px(26);
+    let at = b.row(16, 300, 23);
+    b.button(EXTERNAL, crate::outsidebox::LABEL, at);
+    b.y += b.px(27);
     for (key, text) in HINTS {
         b.check(key, text, config.on(key, true));
     }
@@ -282,7 +307,7 @@ fn fields(b: &mut Builder) {
         ends[half] = b.y;
     }
     b.y = ends[0].max(ends[1]) + b.px(6);
-    let at = b.row(0, 200, 23);
+    let at = b.row(0, 300, 23);
     b.button(CHOSEN, "Sensores no popup…", at);
 
     (b.tab, b.y) = (3, b.area.top);
@@ -321,6 +346,9 @@ fn fields(b: &mut Builder) {
     b.combo("alert.disk", &format!("{}:", tr("Disco quente")), &texts(&choices), limits::disk_choice(&config), 0);
     let at = b.row(180, 220, 23);
     b.button(LIMITS, "Limite de cada sensor…", at);
+    b.y += b.px(28);
+    let at = b.row(180, 280, 23);
+    b.button(EXTERNAL, crate::outsidebox::LABEL, at);
     b.y += b.px(32);
     let at = b.row(0, 400, 48);
     b.label(fill("{0} O aviso vem se durar dez segundos, e no máximo a cada meia hora.", &[""]).trim(), at);
@@ -355,6 +383,33 @@ fn fields(b: &mut Builder) {
     }
 }
 
+/// Enche uma lista de escolha, no lugar do que havia nela.
+fn fill_combo(combo: H, items: &[String], chosen: usize) {
+    send(combo, 0x14B, 0, 0);
+    for item in items {
+        let item = z(item);
+        send_text(combo, 0x143, 0x143, 0, item.ptr() as isize);
+    }
+    send(combo, 0x14E, chosen, 0);
+}
+
+/// O cadastro dos sensores externos, aberto daqui, mudou as listas do ícone deles: a escolha
+/// ainda não gravada fica, se o sensor ainda existe.
+pub fn refresh_outside() {
+    for (place, name) in OUTSIDE_SENSORS.iter().enumerate() {
+        let Some(Some((combo, before))) = dialog(|d| Some((d.fields.iter().find(|f| f.key == *name)?.window, d.sensors[place].clone()))) else { return };
+        let picked = usize::try_from(send(combo, 0x147, 0, 0)).ok().and_then(|at| before.get(at));
+        let (names, keys, at) = crate::outsidebox::choices(place);
+        let at = picked.and_then(|key| keys.iter().position(|known| known == key)).unwrap_or(at);
+        fill_combo(combo, &names, at);
+        dialog(|d| d.sensors[place] = keys);
+    }
+    let icon = &ICONS[OUTSIDE];
+    if let Some(check) = dialog(|d| d.fields.iter().find(|f| f.key == icon.key).map(|f| f.window)).flatten() {
+        send(check, 0xF1, with(|app| icon.shown(app)).unwrap_or(false) as usize, 0);
+    }
+}
+
 fn show_tab(tab: usize) {
     let Some(list) = dialog(|d| d.fields.iter().map(|f| (f.tab, f.window)).chain(d.labels.iter().copied()).collect::<Vec<_>>()) else { return };
     for (of, window) in list {
@@ -364,9 +419,9 @@ fn show_tab(tab: usize) {
 
 /// Grava o que está na caixa e aplica.
 fn accept() -> bool {
-    let Some((window, languages, fields)) = dialog(|d| {
+    let Some((window, languages, sensors, fields)) = dialog(|d| {
         let fields = d.fields.iter().map(|f| (f.key.clone(), f.window, match f.kind { Kind::Check => 0, Kind::Combo => 1, Kind::Color(_) => 2 }, match f.kind { Kind::Color(c) => c, _ => 0 })).collect::<Vec<_>>();
-        (d.window, d.languages.clone(), fields)
+        (d.window, d.languages.clone(), d.sensors.clone(), fields)
     }) else {
         return true;
     };
@@ -384,6 +439,8 @@ fn accept() -> bool {
             }
         } else if key == "language" {
             values.push((key, languages.get(value as usize).copied().unwrap_or("").to_string()));
+        } else if let Some(place) = OUTSIDE_SENSORS.iter().position(|name| *name == key) {
+            values.push((key, sensors[place].get(value as usize).cloned().unwrap_or_default()));
         } else {
             values.push((key, value.to_string()));
         }
@@ -431,6 +488,7 @@ pub unsafe extern "system" fn call(window: H, message: u32, w: usize, l: isize) 
                     CHOSEN => crate::limitbox::pick(window),
                     RESTORE => crate::restore_all(window),
                     KEPT => crate::keeplist::open(window),
+                    EXTERNAL => crate::outsidebox::open(window),
                     id if id >= FIRST && w >> 16 == 0 => {
                         // O que pode fazer mal ao computador só se liga depois do aviso.
                         let risky = dialog(|d| d.fields.get(id - FIRST).is_some_and(|f| f.key == DIRECT)) == Some(true);

@@ -21459,3 +21459,630 @@ msgstr "מתירים תעבורה יוצאת"
 
 msgid "barram a saída"
 msgstr "חוסמים תעבורה יוצאת"
+
+msgid "Clima"
+msgstr "מזג אוויר"
+
+msgid "Clima e sensores externos"
+msgstr "מזג אוויר וחיישנים חיצוניים"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "מזג אוויר וחיישנים חיצוניים — לא נוספו עדיין: יש ללחוץ לחיצה ימנית"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "מגבלות החיישנים, החיישנים החיצוניים, הבחירות הקבועות של כל תוכנית והכלים."
+
+msgid "Sensores externos"
+msgstr "חיישנים חיצוניים"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "חיישנים חיצוניים (מזג אוויר, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "חיישנים חיצוניים (אלה שבסמל שלהם)"
+
+msgid "Clima: o céu"
+msgstr "מזג אוויר: השמיים"
+
+msgid "Ícone de clima"
+msgstr "סמל מזג האוויר"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "סמל מזג האוויר והחיישנים החיצוניים"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "הצגת סמל מזג האוויר והחיישנים החיצוניים"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "הצגת סמל מזג האוויר והחיישנים החיצוניים באזור ההודעות"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "הצגה בסמל מזג האוויר והחיישנים החיצוניים (ראשון)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "הצגה בסמל מזג האוויר והחיישנים החיצוניים (שני)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "מזג אוויר: ציור השמיים למעלה, החיישן הראשון למטה"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "מזג אוויר: רק ציור השמיים"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "הצבעים של מזג האוויר (צהוב וכחול)"
+
+msgid "O primeiro do cadastro"
+msgstr "הראשון שנוסף"
+
+msgid "O segundo do cadastro"
+msgstr "השני שנוסף"
+
+msgid "Endereço ou lugar"
+msgstr "כתובת או מקום"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "מזג האוויר בחוץ, התקני רשת, הבית החכם או כל כתובת שמשיבה במספרים. התוכנית רק קוראת: דבר אינו משתנה בהם."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "כשהתיבה אינה מסומנת, לא נשלחות שאילתות למקור."
+
+msgid "Acrescentar ▾"
+msgstr "הוסף ▾"
+
+msgid "Editar…"
+msgstr "ערוך…"
+
+msgid "Ler agora"
+msgstr "קרא עכשיו"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "להסיר את {0}? החיישנים שלו ייעלמו מהרשימות, מהסמל ומהחלון הקופץ."
+
+msgid "Onde este computador está"
+msgstr "המקום שבו נמצא המחשב הזה"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "המקום שבו נמצא המחשב הזה, לפי המיקום של Windows"
+
+msgid "Clima daqui"
+msgstr "מזג האוויר כאן"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "התקן רשת (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "כתובת אינטרנט (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "חפש את העיר"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "רק מיקום המקום נשלח לשירות, מעוגל לכקילומטר אחד. השירותים חינמיים ואינם דורשים הרשמה."
+
+msgid "Comunidade"
+msgstr "קהילה"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (התקנים ישנים)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "נתבים, אל-פסק ברשת, מדפסות, NAS: בדרך כלל SNMP כבוי בהם כברירת מחדל. הקהילה היא סיסמת הקריאה (\"public\" אם השדה ריק) והיא נשלחת ללא הצפנה."
+
+msgid "Usuário e senha"
+msgstr "משתמש וסיסמה"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "ללא הצפנה (בתוך הבית)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "מוצפן (TLS), תוך קבלת האישור של ההתקן עצמו"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "התוכנית רק מאזינה לנושאים המסומנים ולעולם אינה מפרסמת. החיפוש מאזין לכל הנושאים במשך שש שניות: יופיע כל מה שעובר, וגם מה שהשרת שומר."
+
+msgid "Certificado"
+msgstr "אישור"
+
+msgid "O Windows tem de confiar nele"
+msgstr "על Windows לתת בו אמון"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "קבלת האישור של ההתקן עצמו"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "דף שמשיב ב-JSON או במספר בלבד. ללא משתמש, הסיסמה נשלחת כמפתח גישה (Bearer). כשיש סיסמה, עדיף https://."
+
+msgid "Ler a cada"
+msgstr "קריאה כל"
+
+msgid "30 minutos"
+msgstr "30 דקות"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "חיישנים: יש לסמן את אלה שברצונך לראות"
+
+msgid "Valor agora"
+msgstr "ערך כעת"
+
+msgid "Onde está"
+msgstr "מיקום"
+
+msgid "Procurar o que há"
+msgstr "חפש מה יש שם"
+
+msgid "Acrescentar à mão…"
+msgstr "הוסף ידנית…"
+
+msgid "Nome, medida e conta…"
+msgstr "שם, מדד וחישוב…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "יש להקליד את העיר וללחוץ על \"חפש את העיר\", או לסמן את המיקום של Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "יש להקליד את הכתובת וללחוץ על \"חפש מה יש שם\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in ו-7timer.info, בסדר הזה: אם אחד אינו משיב, עוברים לבא אחריו."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "תחילה יש לבחור את המקום: להקליד את העיר וללחוץ על \"חפש את העיר\"."
+
+msgid "Escreva antes o endereço."
+msgstr "תחילה יש להקליד את הכתובת."
+
+msgid "Escutando por seis segundos…"
+msgstr "מאזין במשך שש שניות…"
+
+msgid "Procurando…"
+msgstr "מחפש…"
+
+msgid "Procurando a cidade…"
+msgstr "מחפש את העיר…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "שואל את Windows היכן נמצא המחשב…"
+
+msgid "Não deu certo: {0}."
+msgstr "הפעולה לא הצליחה: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "אין מקום בשם הזה. יש להקליד רק את שם העיר."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "התקבלה תשובה, אך אין בה דבר שיכול לשמש חיישן."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "יש לסמן את החיישנים שברצונך לראות ולאשר בלחיצה על OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows לא מסר היכן נמצא המחשב. ייתכן שהמיקום כבוי בהגדרות שלו, או כבוי רק עבור יישומי שולחן העבודה."
+
+msgid "Abrir as Configurações?"
+msgstr "לפתוח את ההגדרות?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "יש לסמן לפחות חיישן אחד. אם הרשימה ריקה, יש ללחוץ על \"חפש מה יש שם\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "יש להקליד את שם העיר."
+
+msgid "Número (OID)"
+msgstr "מספר (OID)"
+
+msgid "Tópico"
+msgstr "נושא"
+
+msgid "Caminho no JSON"
+msgstr "נתיב ב-JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "ריק, אם התשובה היא הערך בלבד. אחרת, השמות מופרדים בנקודות: room.temperature, או list[0].value"
+
+msgid "Multiplicar por"
+msgstr "הכפל ב"
+
+msgid "E somar"
+msgstr "והוסף"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "החישוב ממיר את המספר שנקרא ליחידה של המדד: מעשיריות למעלות, יש להכפיל ב-0.1; מפרנהייט, ב-0.5556 ולהוסיף −17.78. שינוי המדד מתחיל את התרשימים מחדש."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "המספר (OID) נראה כך: 1.3.6.1.2.1.1.3.0, ספרות ונקודות בלבד."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "יש להקליד את הנושא המלא, ללא התווים הכלליים + ו-#."
+
+msgid "Dê um nome ao sensor."
+msgstr "יש לתת שם לחיישן."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "יש לכתוב את החישוב במספרים בלבד, כגון 0.1 או −5."
+
+msgid "Porcentagem"
+msgstr "אחוז"
+
+msgid "Porcentagens"
+msgstr "אחוזים"
+
+msgid "Liga e desliga"
+msgstr "פועל או כבוי"
+
+msgid "Vento"
+msgstr "רוח"
+
+msgid "Chuva"
+msgstr "גשם"
+
+msgid "Direção"
+msgstr "כיוון"
+
+msgid "Partículas"
+msgstr "חלקיקים"
+
+msgid "Gás"
+msgstr "גז"
+
+msgid "Ruído"
+msgstr "רעש"
+
+msgid "Distância"
+msgstr "מרחק"
+
+msgid "Peso"
+msgstr "משקל"
+
+msgid "Volume"
+msgstr "נפח"
+
+msgid "Número"
+msgstr "מספר"
+
+msgid "não foi possível conectar"
+msgstr "לא ניתן היה להתחבר"
+
+msgid "não respondeu a tempo"
+msgstr "לא התקבלה תשובה בזמן"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "הכתובת הזו לא נמצאה ברשת"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "המשתמש, הסיסמה או המפתח לא התקבלו"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "האישור שלו אינו מהימן עבור Windows: אם ההתקן שלך, אפשר לבחור לקבל את האישור העצמי שלו"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "החיבור נדחה: יש לבדוק שהשירות פועל בהתקן"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "אין נתיב ברשת אל הכתובת הזו"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "לא נבחר אף חיישן במקור זה"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "השרת אינו מאפשר למשתמש הזה לקרוא את הנושאים שנבחרו"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "ממתין להודעה הראשונה של נושא זה"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "המקור השיב, אך ללא הערך הזה"
+
+msgid "esperando a primeira resposta"
+msgstr "ממתין לתשובה הראשונה"
+
+msgid "última leitura: {0}"
+msgstr "קריאה אחרונה: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "הכתובת אינה נכונה: עליה להתחיל ב-http:// או https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "מי שהשיב אינו תומך ב-MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "השרת השיב, אך הדף הזה אינו קיים"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "השרת ביקש להמתין: יותר מדי בקשות"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "השרת השיב עם השגיאה {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "התשובה גדולה מכדי להגיע מחיישן"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "השרת לא קיבל את החיבור"
+
+msgid "o servidor fechou a conexão"
+msgstr "השרת סגר את החיבור"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "השרת אינו מאפשר לראות את רשימת הנושאים: יש להוסיף את הנושא שלך ידנית"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "ההתקן דחה את הבקשה (שגיאה {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "החיבור המאובטח לא התקבל ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "יש להתחיל מחדש את החיבור המאובטח"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "השירות השיב באופן בלתי צפוי"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows אינו מוסר היכן נמצא המחשב: יש להפעיל את המיקום בהגדרות שלו, גם עבור יישומי שולחן העבודה"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "ב-Windows הזה אין שירות מיקום: יש לבחור את העיר"
+
+msgid "falta escolher o lugar"
+msgstr "עדיין לא נבחר מקום"
+
+msgid "Nome do aparelho"
+msgstr "שם ההתקן"
+
+msgid "Ligado há"
+msgstr "פועל במשך"
+
+msgid "Uso de {0}"
+msgstr "שימוש ב-{0}"
+
+msgid "Autonomia"
+msgstr "זמן גיבוי שנותר"
+
+msgid "Tensão da bateria"
+msgstr "מתח הסוללה"
+
+msgid "Temperatura da bateria"
+msgstr "טמפרטורת הסוללה"
+
+msgid "Tempo na bateria"
+msgstr "זמן על סוללה"
+
+msgid "Tensão de entrada"
+msgstr "מתח כניסה"
+
+msgid "Corrente de saída"
+msgstr "זרם יציאה"
+
+msgid "Consumo na saída"
+msgstr "הספק יציאה"
+
+msgid "Carga na saída"
+msgstr "עומס יציאה"
+
+msgid "Alimentado por"
+msgstr "מקור ההזנה"
+
+msgid "Desvio"
+msgstr "מעקף"
+
+msgid "Elevando a tensão"
+msgstr "מגביר את המתח"
+
+msgid "Reduzindo a tensão"
+msgstr "מפחית את המתח"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, פאזה {1}"
+
+msgid "Páginas impressas"
+msgstr "דפים שהודפסו"
+
+msgid "desde que foi fabricada"
+msgstr "מאז שיוצרה"
+
+msgid "quanto resta, pela impressora"
+msgstr "מה שנותר, לפי המדפסת"
+
+msgid "Temperatura do sistema"
+msgstr "טמפרטורת המערכת"
+
+msgid "Temperatura da placa"
+msgstr "טמפרטורת הלוח"
+
+msgid "{0}, ligada"
+msgstr "{0}, מחובר"
+
+msgid "{0}, recebendo"
+msgstr "{0}, מקבל"
+
+msgid "{0}, enviando"
+msgstr "{0}, שולח"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "נתונים מ-Open-Meteo.com, ברישיון CC BY 4.0, ללא תשלום לשימוש לא מסחרי"
+
+msgid "dados de wttr.in"
+msgstr "נתונים מ-wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "נתונים מ-7timer.info, מהמודל האמריקאי GFS: תחזית בלבד, ללא מדידה"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "נתונים מ-brightsky.dev, מתחנות השירות המטאורולוגי הגרמני (DWD): רק בגרמניה ובסביבתה"
+
+msgid "Automático: o primeiro que responder"
+msgstr "אוטומטי: הראשון שמשיב"
+
+msgid "hoje"
+msgstr "היום"
+
+msgid "amanhã"
+msgstr "מחר"
+
+msgid "depois de amanhã"
+msgstr "מחרתיים"
+
+msgid "Sensação térmica"
+msgstr "מרגיש כמו"
+
+msgid "Céu"
+msgstr "שמיים"
+
+msgid "Ponto de orvalho"
+msgstr "נקודת הטל"
+
+msgid "Chuva agora"
+msgstr "גשם כעת"
+
+msgid "Nuvens"
+msgstr "עננות"
+
+msgid "Rajadas"
+msgstr "משבי רוח"
+
+msgid "Direção do vento"
+msgstr "כיוון הרוח"
+
+msgid "Visibilidade"
+msgstr "ראות"
+
+msgid "Índice ultravioleta"
+msgstr "מדד UV"
+
+msgid "Dia lá fora"
+msgstr "אור יום בחוץ"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "איכות האוויר (מדד אמריקאי)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "חלקיקים עדינים (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "חלקיקים (PM10)"
+
+msgid "Ozônio"
+msgstr "אוזון"
+
+msgid "Dióxido de nitrogênio"
+msgstr "חנקן דו-חמצני"
+
+msgid "Dióxido de enxofre"
+msgstr "גופרית דו-חמצנית"
+
+msgid "Máxima de {0}"
+msgstr "טמפרטורה מרבית {0}"
+
+msgid "Mínima de {0}"
+msgstr "טמפרטורה מזערית {0}"
+
+msgid "Céu de {0}"
+msgstr "שמיים {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "סיכוי לגשם {0}"
+
+msgid "Chuva de {0}"
+msgstr "גשם {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "רוח מרבית {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "מדד UV מרבי {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "זריחה {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "שקיעה {0}"
+
+msgid "Céu limpo"
+msgstr "שמיים בהירים"
+
+msgid "Quase limpo"
+msgstr "בהיר ברובו"
+
+msgid "Parcialmente nublado"
+msgstr "מעונן חלקית"
+
+msgid "Nublado"
+msgstr "מעונן"
+
+msgid "Nevoeiro"
+msgstr "ערפל"
+
+msgid "Nevoeiro com geada"
+msgstr "ערפל קופא"
+
+msgid "Garoa fraca"
+msgstr "טפטוף קל"
+
+msgid "Garoa"
+msgstr "טפטוף"
+
+msgid "Garoa forte"
+msgstr "טפטוף חזק"
+
+msgid "Garoa congelante fraca"
+msgstr "טפטוף קופא קל"
+
+msgid "Garoa congelante"
+msgstr "טפטוף קופא"
+
+msgid "Chuva fraca"
+msgstr "גשם קל"
+
+msgid "Chuva forte"
+msgstr "גשם חזק"
+
+msgid "Chuva congelante fraca"
+msgstr "גשם קופא קל"
+
+msgid "Chuva congelante"
+msgstr "גשם קופא"
+
+msgid "Neve fraca"
+msgstr "שלג קל"
+
+msgid "Neve"
+msgstr "שלג"
+
+msgid "Neve forte"
+msgstr "שלג כבד"
+
+msgid "Neve em grãos"
+msgstr "גרגירי שלג"
+
+msgid "Pancadas de chuva fracas"
+msgstr "ממטרים קלים"
+
+msgid "Pancadas de chuva"
+msgstr "ממטרים"
+
+msgid "Pancadas de chuva fortes"
+msgstr "ממטרים חזקים"
+
+msgid "Pancadas de neve"
+msgstr "ממטרי שלג"
+
+msgid "Pancadas de neve fortes"
+msgstr "ממטרי שלג כבדים"
+
+msgid "Trovoada"
+msgstr "סופת רעמים"
+
+msgid "Trovoada com granizo"
+msgstr "סופת רעמים עם ברד"
+
+msgid "Trovoada com granizo forte"
+msgstr "סופת רעמים עם ברד כבד"
+
+msgid "Números"
+msgstr "מספרים"
+
+msgid "Cifrada (TLS)"
+msgstr "מוצפן (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "שרת MQTT"

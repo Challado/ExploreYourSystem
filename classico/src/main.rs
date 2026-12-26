@@ -36,12 +36,15 @@ mod info;
 mod journal;
 mod keeplist;
 mod limitbox;
+mod json;
 mod limits;
 mod media;
 mod network;
 mod notice;
 mod noted;
 mod options;
+mod outside;
+mod outsidebox;
 mod pages;
 mod past;
 mod reg;
@@ -146,6 +149,9 @@ fn run() {
     ui::class(limitbox::CLASS, limitbox::call, icon, 16);
     ui::class(limitbox::LIST_CLASS, limitbox::list_call, icon, 16);
     ui::class(keeplist::CLASS, keeplist::call, icon, 16);
+    ui::class(outsidebox::CLASS, outsidebox::call, icon, 16);
+    ui::class(outsidebox::SOURCE_CLASS, outsidebox::source_call, icon, 16);
+    ui::class(outsidebox::ITEM_CLASS, outsidebox::item_call, icon, 16);
     ui::class(notice::CLASS, notice::call, 0, 0);
 
     let (font, unit) = system_font();
@@ -163,7 +169,7 @@ fn run() {
         sensors: sensors::Sensors::new(),
         alerts: Vec::new(),
         notice: 0,
-        icons: [false; 4],
+        icons: [false; ICONS.len()],
         hover: None,
         font,
         bold,
@@ -193,6 +199,7 @@ fn run() {
         // Do XP em diante: logon, bloqueio e troca de usuário, de todas as sessões.
         unsafe { WTSRegisterSessionNotification(owner, 1) };
         noted::watch_devices(owner);
+        outside::apply(outside::load(&app.config));
         app.read_sensors();
     });
     start_clock();
@@ -327,6 +334,7 @@ fn tick() {
         app.read_sensors();
     });
     limitbox::tick();
+    outsidebox::tick();
     notice::next();
     tray::update();
     if window::held() {
@@ -362,6 +370,7 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
                     app.read_sensors();
                 });
                 limitbox::tick();
+                outsidebox::tick();
                 notice::next();
             }
             0x113 => tick(),
@@ -391,7 +400,7 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             }
             _ if message == returned => {
                 // O Explorer reabriu com a bandeja vazia.
-                with(|app| app.icons = [false; 4]);
+                with(|app| app.icons = [false; ICONS.len()]);
                 tray::update();
             }
             _ => return aw!(DefWindowProcA / DefWindowProcW(window, message, w, l)),
@@ -471,6 +480,9 @@ fn tray_menu(owner: H, which: usize) {
     const HINT: usize = 70;
     const DARK: usize = 61;
     const CHOSEN: usize = 62;
+    const OUTSIDE: usize = 63;
+    /// Os sensores que podem ir ao ícone: os do primeiro lugar, e outro tanto adiante os do segundo.
+    const SENSOR: usize = 300;
     let icon = &ICONS[which];
     let Some((style, colors, shown, lines, hints, dark)) = with(|app| {
         let shown: Vec<bool> = ICONS.iter().map(|i| i.shown(app)).collect();
@@ -482,7 +494,7 @@ fn tray_menu(owner: H, which: usize) {
     let menu = ui::Menu::popup();
     menu.item(OPEN, "Abrir").item(OPTIONS, "Opções…").line();
     let styles = ui::Menu::popup();
-    for (i, name) in draw::STYLES.iter().enumerate() {
+    for (i, name) in icon.style_names().into_iter().enumerate() {
         styles.check(STYLE + i, name, style == i as i32);
     }
     styles.line();
@@ -490,6 +502,17 @@ fn tray_menu(owner: H, which: usize) {
         styles.literal(COLOR + i, &format!("{} {}…", tr("Cores:"), tr(label)), false);
     }
     menu.sub(icon.name, styles);
+    let choices = if which == tray::OUTSIDE { [0, 1].map(outsidebox::choices) } else { Default::default() };
+    if which == tray::OUTSIDE {
+        for (place, (names, _, now)) in choices.iter().enumerate() {
+            let list = ui::Menu::popup();
+            for (i, name) in names.iter().take(SENSOR).enumerate() {
+                list.literal(SENSOR * (place + 1) + i, name, i == *now);
+            }
+            menu.sub(icon.labels[place], list);
+        }
+        menu.item(OUTSIDE, outsidebox::LABEL);
+    }
     let icons = ui::Menu::popup();
     for (i, icon) in ICONS.iter().enumerate().filter(|(_, icon)| !icon.show.is_empty()) {
         icons.check(ICON + i, icon.show, shown[i]);
@@ -513,9 +536,20 @@ fn tray_menu(owner: H, which: usize) {
         EXIT => quit(),
         DARK => save("popup.dark", !dark as i32),
         CHOSEN => limitbox::pick(with(|app| app.main).unwrap_or(0)),
+        OUTSIDE => outsidebox::open(with(|app| app.main).unwrap_or(0)),
+        id if id >= SENSOR => {
+            let place = id / SENSOR - 1;
+            save(tray::OUTSIDE_SENSORS[place], choices[place].1.get(id % SENSOR).cloned().unwrap_or_default());
+        }
         id if id >= HINT => save(tray::HINTS[id - HINT].0, !hints[id - HINT] as i32),
         id if id >= LINE => save(LINES[id - LINE].0, !lines[id - LINE] as i32),
-        id if id >= ICON => save(ICONS[id - ICON].key, !shown[id - ICON] as i32),
+        id if id >= ICON => {
+            save(ICONS[id - ICON].key, !shown[id - ICON] as i32);
+            // Sem nada cadastrado o ícone não teria o que mostrar: abre logo o cadastro.
+            if id - ICON == tray::OUTSIDE && !shown[id - ICON] && outside::keys().is_empty() {
+                outsidebox::open(with(|app| app.main).unwrap_or(0));
+            }
+        }
         id if id >= COLOR => {
             if let Some(color) = ui::pick_color(owner, colors[id - COLOR]) {
                 save(&format!("{}.color{}", icon.key, id - COLOR + 1), color.to_string());

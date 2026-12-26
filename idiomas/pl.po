@@ -21459,3 +21459,630 @@ msgstr "zezwalające na ruch wychodzący"
 
 msgid "barram a saída"
 msgstr "blokujące ruch wychodzący"
+
+msgid "Clima"
+msgstr "Pogoda"
+
+msgid "Clima e sensores externos"
+msgstr "Pogoda i czujniki zewnętrzne"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Pogoda i czujniki zewnętrzne — brak zarejestrowanych: kliknij prawym przyciskiem myszy"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Limity czujników, czujniki zewnętrzne, stałe ustawienia poszczególnych programów i narzędzia."
+
+msgid "Sensores externos"
+msgstr "Czujniki zewnętrzne"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Czujniki zewnętrzne (pogoda, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Czujniki zewnętrzne (te z ich ikony)"
+
+msgid "Clima: o céu"
+msgstr "Pogoda: niebo"
+
+msgid "Ícone de clima"
+msgstr "Ikona pogody"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Ikona pogody i czujników zewnętrznych"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Pokazuj ikonę pogody i czujników zewnętrznych"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Pokazuj ikonę pogody i czujników zewnętrznych w zasobniku"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Pokaż w ikonie pogody i czujników zewnętrznych (pierwszy)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Pokaż w ikonie pogody i czujników zewnętrznych (drugi)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Pogoda: obrazek nieba u góry, pierwszy czujnik u dołu"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Pogoda: tylko obrazek nieba"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Kolory pogody (żółty i niebieski)"
+
+msgid "O primeiro do cadastro"
+msgstr "Pierwszy zarejestrowany"
+
+msgid "O segundo do cadastro"
+msgstr "Drugi zarejestrowany"
+
+msgid "Endereço ou lugar"
+msgstr "Adres lub miejsce"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Pogoda na zewnątrz, urządzenia sieciowe, inteligentny dom lub dowolny adres, który odpowiada liczbami. Program tylko odczytuje: niczego w nich nie zmienia."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Niezaznaczone źródło nie jest odpytywane."
+
+msgid "Acrescentar ▾"
+msgstr "Dodaj ▾"
+
+msgid "Editar…"
+msgstr "Edytuj…"
+
+msgid "Ler agora"
+msgstr "Odczytaj teraz"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Usunąć {0}? Czujniki tego źródła znikną z list, ikony i okienka."
+
+msgid "Onde este computador está"
+msgstr "Miejsce, w którym jest ten komputer"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Miejsce, w którym jest ten komputer, według lokalizacji systemu Windows"
+
+msgid "Clima daqui"
+msgstr "Pogoda tutaj"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Urządzenie sieciowe (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Adres internetowy (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Znajdź miasto"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Do usługi trafia tylko położenie miejsca, zaokrąglone do około jednego kilometra. Usługi są bezpłatne i nie wymagają rejestracji."
+
+msgid "Comunidade"
+msgstr "Społeczność"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (stare urządzenia)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Routery, sieciowe zasilacze UPS, drukarki, serwery NAS: protokół SNMP jest w nich zwykle domyślnie wyłączony. Społeczność to hasło odczytu („public”, jeśli puste) i jest przesyłana bez szyfrowania."
+
+msgid "Usuário e senha"
+msgstr "Użytkownik i hasło"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Bez szyfrowania (w domu)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Szyfrowane (TLS), z akceptacją własnego certyfikatu urządzenia"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Program tylko nasłuchuje zaznaczonych tematów, nigdy nie publikuje. Wyszukiwanie nasłuchuje wszystkich przez sześć sekund: pojawia się to, co w tym czasie nadejdzie, i to, co przechowuje serwer."
+
+msgid "Certificado"
+msgstr "Certyfikat"
+
+msgid "O Windows tem de confiar nele"
+msgstr "System Windows musi mu ufać"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Akceptuj własny certyfikat urządzenia"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Strona, która odpowiada w formacie JSON lub samą liczbą. Bez użytkownika hasło jest wysyłane jako klucz dostępu (Bearer). Jeśli jest hasło, najlepiej używać https://."
+
+msgid "Ler a cada"
+msgstr "Interwał odczytu"
+
+msgid "30 minutos"
+msgstr "30 minut"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Czujniki: zaznacz te, które chcesz widzieć"
+
+msgid "Valor agora"
+msgstr "Bieżąca wartość"
+
+msgid "Onde está"
+msgstr "Gdzie jest"
+
+msgid "Procurar o que há"
+msgstr "Wyszukaj dostępne"
+
+msgid "Acrescentar à mão…"
+msgstr "Dodaj ręcznie…"
+
+msgid "Nome, medida e conta…"
+msgstr "Nazwa, miara i wzór…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Wpisz miasto i użyj przycisku „Znajdź miasto” lub zaznacz lokalizację systemu Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Wpisz adres i użyj przycisku „Wyszukaj dostępne”."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in i 7timer.info, w tej kolejności: jeśli jedna usługa nie odpowiada, używana jest następna."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Najpierw wybierz miejsce: wpisz miasto i użyj przycisku „Znajdź miasto”."
+
+msgid "Escreva antes o endereço."
+msgstr "Najpierw wpisz adres."
+
+msgid "Escutando por seis segundos…"
+msgstr "Nasłuchiwanie przez sześć sekund…"
+
+msgid "Procurando…"
+msgstr "Wyszukiwanie…"
+
+msgid "Procurando a cidade…"
+msgstr "Wyszukiwanie miasta…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Pytanie systemu Windows o położenie komputera…"
+
+msgid "Não deu certo: {0}."
+msgstr "Nie udało się: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Nie ma miejsca o tej nazwie. Wpisz tylko nazwę miasta."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Jest odpowiedź, ale bez niczego, co mogłoby być czujnikiem."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Zaznacz czujniki, które chcesz widzieć, i potwierdź przyciskiem OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "System Windows nie podał, gdzie jest komputer. Lokalizacja może być wyłączona w jego Ustawieniach całkowicie albo tylko dla aplikacji klasycznych."
+
+msgid "Abrir as Configurações?"
+msgstr "Otworzyć Ustawienia?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Zaznacz co najmniej jeden czujnik. Jeśli lista jest pusta, użyj przycisku „Wyszukaj dostępne”."
+
+msgid "Escreva o nome da cidade."
+msgstr "Wpisz nazwę miasta."
+
+msgid "Número (OID)"
+msgstr "Numer (OID)"
+
+msgid "Tópico"
+msgstr "Temat"
+
+msgid "Caminho no JSON"
+msgstr "Ścieżka w JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Puste, jeśli odpowiedź to sama wartość. W przeciwnym razie nazwy rozdzielone kropkami: pokoj.temperatura lub lista[0].wartosc"
+
+msgid "Multiplicar por"
+msgstr "Pomnóż przez"
+
+msgid "E somar"
+msgstr "I dodaj"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Wzór przelicza odczytaną liczbę na jednostkę miary: z dziesiątych części na stopnie pomnóż przez 0,1; ze stopni Fahrenheita pomnóż przez 0,5556 i dodaj −17,78. Zmiana miary rozpoczyna wykresy od nowa."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Numer (OID) wygląda tak: 1.3.6.1.2.1.1.3.0, tylko cyfry i kropki."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Wpisz cały temat, bez symboli wieloznacznych + i #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Nadaj czujnikowi nazwę."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Wpisz we wzorze tylko liczby, na przykład 0,1 lub −5."
+
+msgid "Porcentagem"
+msgstr "Procent"
+
+msgid "Porcentagens"
+msgstr "Wartości procentowe"
+
+msgid "Liga e desliga"
+msgstr "Włączone i wyłączone"
+
+msgid "Vento"
+msgstr "Wiatr"
+
+msgid "Chuva"
+msgstr "Deszcz"
+
+msgid "Direção"
+msgstr "Kierunek"
+
+msgid "Partículas"
+msgstr "Cząstki"
+
+msgid "Gás"
+msgstr "Gaz"
+
+msgid "Ruído"
+msgstr "Hałas"
+
+msgid "Distância"
+msgstr "Odległość"
+
+msgid "Peso"
+msgstr "Masa"
+
+msgid "Volume"
+msgstr "Objętość"
+
+msgid "Número"
+msgstr "Liczba"
+
+msgid "não foi possível conectar"
+msgstr "nie można nawiązać połączenia"
+
+msgid "não respondeu a tempo"
+msgstr "brak odpowiedzi w wymaganym czasie"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "nie znaleziono tego adresu w sieci"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "użytkownik, hasło lub klucz nie zostały zaakceptowane"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "system Windows nie ufa jego certyfikatowi: jeśli to Twoje urządzenie, wybierz akceptowanie jego własnego certyfikatu"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "połączenie zostało odrzucone: sprawdź, czy usługa jest włączona w urządzeniu"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "brak trasy sieciowej do tego adresu"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "nie wybrano żadnego czujnika w tym źródle"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "serwer nie pozwala temu użytkownikowi odczytywać wybranych tematów"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "oczekiwanie na pierwszą wiadomość w tym temacie"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "źródło odpowiedziało, ale bez tej wartości"
+
+msgid "esperando a primeira resposta"
+msgstr "oczekiwanie na pierwszą odpowiedź"
+
+msgid "última leitura: {0}"
+msgstr "ostatni odczyt: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "adres jest nieprawidłowy: powinien zaczynać się od http:// lub https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "to, co odpowiedziało, nie obsługuje MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "serwer odpowiedział, ale ta strona nie istnieje"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "serwer prosi o odczekanie: zbyt wiele żądań"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "serwer odpowiedział błędem {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "odpowiedź jest zbyt duża, aby pochodziła z czujnika"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "serwer nie przyjął połączenia"
+
+msgid "o servidor fechou a conexão"
+msgstr "serwer zamknął połączenie"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "serwer nie pozwala wyświetlić listy tematów: dodaj swój ręcznie"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "urządzenie odrzuciło żądanie (błąd {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "bezpieczne połączenie nie zostało zaakceptowane ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "bezpieczne połączenie trzeba rozpocząć od nowa"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "usługa odpowiedziała w nieoczekiwany sposób"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "system Windows nie podaje, gdzie jest komputer: włącz lokalizację w jego Ustawieniach, także dla aplikacji klasycznych"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "ten system Windows nie ma usługi lokalizacji: wybierz miasto"
+
+msgid "falta escolher o lugar"
+msgstr "nie wybrano jeszcze miejsca"
+
+msgid "Nome do aparelho"
+msgstr "Nazwa urządzenia"
+
+msgid "Ligado há"
+msgstr "Czas od włączenia"
+
+msgid "Uso de {0}"
+msgstr "Użycie {0}"
+
+msgid "Autonomia"
+msgstr "Pozostały czas pracy"
+
+msgid "Tensão da bateria"
+msgstr "Napięcie baterii"
+
+msgid "Temperatura da bateria"
+msgstr "Temperatura baterii"
+
+msgid "Tempo na bateria"
+msgstr "Czas pracy na baterii"
+
+msgid "Tensão de entrada"
+msgstr "Napięcie wejściowe"
+
+msgid "Corrente de saída"
+msgstr "Prąd wyjściowy"
+
+msgid "Consumo na saída"
+msgstr "Moc wyjściowa"
+
+msgid "Carga na saída"
+msgstr "Obciążenie wyjścia"
+
+msgid "Alimentado por"
+msgstr "Źródło zasilania"
+
+msgid "Desvio"
+msgstr "Obejście (bypass)"
+
+msgid "Elevando a tensão"
+msgstr "Podwyższanie napięcia"
+
+msgid "Reduzindo a tensão"
+msgstr "Obniżanie napięcia"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, faza {1}"
+
+msgid "Páginas impressas"
+msgstr "Wydrukowane strony"
+
+msgid "desde que foi fabricada"
+msgstr "od wyprodukowania"
+
+msgid "quanto resta, pela impressora"
+msgstr "ile zostało, według drukarki"
+
+msgid "Temperatura do sistema"
+msgstr "Temperatura systemu"
+
+msgid "Temperatura da placa"
+msgstr "Temperatura płyty"
+
+msgid "{0}, ligada"
+msgstr "{0}, połączenie"
+
+msgid "{0}, recebendo"
+msgstr "{0}, odbieranie"
+
+msgid "{0}, enviando"
+msgstr "{0}, wysyłanie"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "dane z Open-Meteo.com, licencja CC BY 4.0, bezpłatne do użytku niekomercyjnego"
+
+msgid "dados de wttr.in"
+msgstr "dane z wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "dane z 7timer.info, z amerykańskiego modelu GFS: tylko prognoza, bez pomiarów"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "dane z brightsky.dev, ze stacji niemieckiej służby meteorologicznej (DWD): tylko w Niemczech i okolicy"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automatycznie: pierwsza, która odpowie"
+
+msgid "hoje"
+msgstr "dziś"
+
+msgid "amanhã"
+msgstr "jutro"
+
+msgid "depois de amanhã"
+msgstr "pojutrze"
+
+msgid "Sensação térmica"
+msgstr "Temperatura odczuwalna"
+
+msgid "Céu"
+msgstr "Niebo"
+
+msgid "Ponto de orvalho"
+msgstr "Punkt rosy"
+
+msgid "Chuva agora"
+msgstr "Deszcz teraz"
+
+msgid "Nuvens"
+msgstr "Chmury"
+
+msgid "Rajadas"
+msgstr "Porywy wiatru"
+
+msgid "Direção do vento"
+msgstr "Kierunek wiatru"
+
+msgid "Visibilidade"
+msgstr "Widoczność"
+
+msgid "Índice ultravioleta"
+msgstr "Indeks UV"
+
+msgid "Dia lá fora"
+msgstr "Dzień na zewnątrz"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Jakość powietrza (indeks amerykański)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Pył drobny (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Pył (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Dwutlenek azotu"
+
+msgid "Dióxido de enxofre"
+msgstr "Dwutlenek siarki"
+
+msgid "Máxima de {0}"
+msgstr "Maksimum {0}"
+
+msgid "Mínima de {0}"
+msgstr "Minimum {0}"
+
+msgid "Céu de {0}"
+msgstr "Niebo {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Szansa na deszcz {0}"
+
+msgid "Chuva de {0}"
+msgstr "Deszcz {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Najsilniejszy wiatr {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Najwyższy indeks UV {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Wschód słońca {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Zachód słońca {0}"
+
+msgid "Céu limpo"
+msgstr "Bezchmurnie"
+
+msgid "Quase limpo"
+msgstr "Przeważnie bezchmurnie"
+
+msgid "Parcialmente nublado"
+msgstr "Częściowe zachmurzenie"
+
+msgid "Nublado"
+msgstr "Pochmurno"
+
+msgid "Nevoeiro"
+msgstr "Mgła"
+
+msgid "Nevoeiro com geada"
+msgstr "Mgła osadzająca szadź"
+
+msgid "Garoa fraca"
+msgstr "Słaba mżawka"
+
+msgid "Garoa"
+msgstr "Mżawka"
+
+msgid "Garoa forte"
+msgstr "Silna mżawka"
+
+msgid "Garoa congelante fraca"
+msgstr "Słaba marznąca mżawka"
+
+msgid "Garoa congelante"
+msgstr "Marznąca mżawka"
+
+msgid "Chuva fraca"
+msgstr "Słaby deszcz"
+
+msgid "Chuva forte"
+msgstr "Silny deszcz"
+
+msgid "Chuva congelante fraca"
+msgstr "Słaby marznący deszcz"
+
+msgid "Chuva congelante"
+msgstr "Marznący deszcz"
+
+msgid "Neve fraca"
+msgstr "Słaby śnieg"
+
+msgid "Neve"
+msgstr "Śnieg"
+
+msgid "Neve forte"
+msgstr "Silne opady śniegu"
+
+msgid "Neve em grãos"
+msgstr "Śnieg ziarnisty"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Słabe przelotne opady deszczu"
+
+msgid "Pancadas de chuva"
+msgstr "Przelotne opady deszczu"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Silne przelotne opady deszczu"
+
+msgid "Pancadas de neve"
+msgstr "Przelotne opady śniegu"
+
+msgid "Pancadas de neve fortes"
+msgstr "Silne przelotne opady śniegu"
+
+msgid "Trovoada"
+msgstr "Burza"
+
+msgid "Trovoada com granizo"
+msgstr "Burza z gradem"
+
+msgid "Trovoada com granizo forte"
+msgstr "Burza z silnym gradem"
+
+msgid "Números"
+msgstr "Liczby"
+
+msgid "Cifrada (TLS)"
+msgstr "Szyfrowane (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Serwer MQTT"

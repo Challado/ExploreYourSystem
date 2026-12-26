@@ -241,6 +241,9 @@ pub const MEMORY_COLORS: [Rgb; 2] = [(0xB8, 0x8C, 0xF0), (0xFF, 0xB0, 0x40)];
 /// Temperaturas: discos e placa de vídeo.
 pub const HEAT_COLORS: [Rgb; 2] = [(0xFF, 0x9A, 0x4A), (0x3D, 0xD6, 0xA8)];
 
+/// O clima e os sensores externos: o sol e a água.
+pub const OUTSIDE_COLORS: [Rgb; 2] = [(0xFF, 0xC8, 0x3C), (0x5C, 0xB4, 0xFF)];
+
 /// Gráfico de uso (área) e memória (linha, se vier) nas cores dadas, como
 /// nos ícones de CPU, GPU e memória (frações de 0 a 1, a mais nova à direita).
 pub fn usage_graph(size: i32, usage: &[f32], memory: Option<&[f32]>, colors: [Rgb; 2]) -> Option<HICON> {
@@ -712,6 +715,17 @@ fn glyph(c: char) -> (usize, [u8; 5]) {
         '<' => (3, [0b001, 0b010, 0b100, 0b010, 0b001]),
         '-' => (3, [0b000, 0b000, 0b111, 0b000, 0b000]),
         '.' => (1, [0b0, 0b0, 0b0, 0b0, 0b1]),
+        '°' => (2, [0b11, 0b11, 0b00, 0b00, 0b00]),
+        'A' => (3, [0b111, 0b101, 0b111, 0b101, 0b101]),
+        'B' => (3, [0b110, 0b101, 0b110, 0b101, 0b110]),
+        'F' => (3, [0b111, 0b100, 0b110, 0b100, 0b100]),
+        'K' => (3, [0b101, 0b101, 0b110, 0b101, 0b101]),
+        'N' => (3, [0b111, 0b101, 0b101, 0b101, 0b101]),
+        'O' => (3, [0b111, 0b101, 0b101, 0b101, 0b111]),
+        'b' => (3, [0b100, 0b100, 0b111, 0b101, 0b111]),
+        'd' => (3, [0b001, 0b001, 0b111, 0b101, 0b111]),
+        'h' => (3, [0b100, 0b100, 0b111, 0b101, 0b101]),
+        'm' => (3, [0b000, 0b000, 0b111, 0b111, 0b101]),
         _ => (3, [0; 5]),
     }
 }
@@ -770,6 +784,123 @@ pub fn net_text(size: i32, top: &str, bottom: &str, colors: [Rgb; 2]) -> Option<
         }
     }
     make_icon(size, px)
+}
+
+use crate::outside::weather::Sky;
+
+/// Do que é feito cada pedaço do desenho do céu.
+#[derive(Clone, Copy, PartialEq)]
+enum Part {
+    /// O sol, a lua e o raio.
+    Light,
+    Cloud,
+    /// A chuva e a neve.
+    Water,
+}
+
+/// O que há num ponto do desenho do céu, que tem 16 de largura e 12 de altura.
+fn sky_part(sky: Sky, day: bool, x: f32, y: f32) -> Option<Part> {
+    let disc = |cx: f32, cy: f32, r: f32| (x - cx).powi(2) + (y - cy).powi(2) <= r * r;
+    let star = |cx: f32, cy: f32, r: f32| {
+        if !day {
+            return disc(cx, cy, r * 1.25) && !disc(cx + r * 0.75, cy - r * 0.45, r * 1.1);
+        }
+        let (dx, dy) = (x - cx, y - cy);
+        let away = (dx * dx + dy * dy).sqrt();
+        // Oito raios: a distância até a direção mais próxima deles.
+        let step = std::f32::consts::FRAC_PI_4;
+        let angle = dy.atan2(dx);
+        let off = (angle - (angle / step).round() * step).sin().abs() * away;
+        away <= r || (away >= r * 1.4 && away <= r * 1.95 && off <= r * 0.2)
+    };
+    let cloud = |dx: f32, dy: f32| {
+        let (x, y) = (x - dx, y - dy);
+        let disc = |cx: f32, cy: f32, r: f32| (x - cx).powi(2) + (y - cy).powi(2) <= r * r;
+        disc(4.0, 7.2, 2.8) || disc(7.8, 4.8, 3.6) || disc(11.8, 7.0, 3.0) || ((4.0..=11.8).contains(&x) && (6.0..=10.0).contains(&y))
+    };
+    let drops = |list: &[(f32, f32)]| list.iter().any(|(cx, cy)| ((x - cx) + (y - cy) * 0.4).abs() <= 0.6 && (y - cy).abs() <= 1.3);
+    match sky {
+        Sky::Clear => star(8.0, 6.0, 3.0).then_some(Part::Light),
+        Sky::Partly => if cloud(-0.6, 2.0) { Some(Part::Cloud) } else { star(11.6, 3.6, 2.2).then_some(Part::Light) },
+        Sky::Cloudy => cloud(0.0, 0.6).then_some(Part::Cloud),
+        Sky::Fog => [(1.6, 2.0, 11.0), (4.2, 5.0, 15.0), (6.8, 1.0, 12.0), (9.4, 4.0, 14.0)].iter().any(|(top, from, to)| (*top..top + 1.3).contains(&y) && (*from..=*to).contains(&x)).then_some(Part::Cloud),
+        Sky::Rain => if cloud(0.0, -1.8) { Some(Part::Cloud) } else { drops(&[(4.2, 10.3), (8.0, 10.3), (11.8, 10.3)]).then_some(Part::Water) },
+        Sky::Snow => if cloud(0.0, -1.8) { Some(Part::Cloud) } else { (disc(4.2, 9.8, 0.9) || disc(8.0, 11.0, 0.9) || disc(11.8, 9.8, 0.9)).then_some(Part::Water) },
+        Sky::Storm => {
+            // Na frente da nuvem: dois traços que se cruzam no meio.
+            let upper = (6.6..=9.6).contains(&y) && ((x - 8.4) + (y - 8.0) * 0.6).abs() <= 1.0;
+            let lower = (8.8..=12.0).contains(&y) && ((x - 8.2) + (y - 10.4) * 0.6).abs() <= 0.8;
+            if upper || lower { Some(Part::Light) } else { cloud(0.0, -1.8).then_some(Part::Cloud) }
+        }
+    }
+}
+
+/// O ícone do tempo: o desenho do céu (`None` = ainda não se sabe) e, com `text`, um número de até
+/// quatro letras embaixo.
+pub fn weather(size: i32, sky: Option<Sky>, day: bool, text: &str, colors: [Rgb; 2]) -> Option<HICON> {
+    let Some(sky) = sky else { return net_text(size, if text.is_empty() { "-" } else { text }, "", colors) };
+    let size = (size.max(16) as usize).min(MAX_SIZE);
+    let mut px = [0u32; MAX_SIZE * MAX_SIZE];
+    let px = &mut px[..size * size];
+    let style = STYLE.get();
+    let dot = (size / 16).max(1);
+    let border = if style.frame_text && style.frame != Frame::None { dot } else { 0 };
+    plate(px, size, border);
+    // Com o número, o desenho fica com as nove linhas de cima.
+    let height = if text.is_empty() { size - 2 * dot } else { size - 7 * dot - border };
+    let scale = (height as f32 / 12.0).min((size - 2 * border) as f32 / 16.0);
+    let (left, top) = ((size as f32 - 16.0 * scale) / 2.0, border as f32 + (height as f32 - 12.0 * scale) / 2.0 + if text.is_empty() { (dot - border.min(dot)) as f32 } else { 0.0 });
+    let color = |part: Part| match part {
+        Part::Light => style.readable(colors[0]),
+        Part::Water => style.readable(colors[1]),
+        Part::Cloud => style.readable(mix(style.back, style.far(), 0.72)),
+    };
+    const FINE: usize = 4;
+    for y in 0..size {
+        for x in 0..size {
+            let mut sum = [0f32; 3];
+            let mut count = 0;
+            for sample in 0..FINE * FINE {
+                let at = |pixel: usize, part: usize, from: f32| (pixel as f32 + (part as f32 + 0.5) / FINE as f32 - from) / scale;
+                if let Some(part) = sky_part(sky, day, at(x, sample % FINE, left), at(y, sample / FINE, top)) {
+                    let (r, g, b) = color(part);
+                    sum = [sum[0] + r as f32, sum[1] + g as f32, sum[2] + b as f32];
+                    count += 1;
+                }
+            }
+            if count == 0 {
+                continue;
+            }
+            let part = sum.map(|channel| (channel / count as f32) as u32);
+            let cover = count as f32 / (FINE * FINE) as f32;
+            let (r, g, b) = mix(style.paint, (part[0], part[1], part[2]), cover);
+            px[y * size + x] = pixel(r, g, b, style.alpha + ((0xFF - style.alpha) as f32 * cover) as u32);
+        }
+    }
+    if !text.is_empty() {
+        write_line(px, size, text, size - 6 * dot - border.min(dot), dot, size - 2 * border, solid(style.readable_text(colors[0])));
+    }
+    make_icon(size, px)
+}
+
+/// Uma linha de letras, centrada na largura do ícone.
+fn write_line(px: &mut [u32], size: usize, text: &str, y: usize, dot: usize, room: usize, color: u32) {
+    let width = text.chars().map(|c| glyph(c).0 + 1).sum::<usize>().saturating_sub(1) * dot;
+    let mut x = (size.saturating_sub(width.min(room.max(width)))) / 2;
+    for c in text.chars() {
+        let (columns, rows) = glyph(c);
+        for (row, bits) in rows.into_iter().enumerate() {
+            for column in (0..columns).filter(|column| bits >> (columns - 1 - column) & 1 == 1) {
+                for part in 0..dot * dot {
+                    let (at_x, at_y) = (x + column * dot + part % dot, y + row * dot + part / dot);
+                    if at_x < size && at_y < size {
+                        px[at_y * size + at_x] = color;
+                    }
+                }
+            }
+        }
+        x += (columns + 1) * dot;
+    }
 }
 
 /// Quantas leituras cabem no ícone de rede em gráfico: uma por coluna.
@@ -931,6 +1062,20 @@ mod tests {
                         }
                         for (down, up) in [(mbps(800.0), mbps(40.0)), (mbps(2500.0), mbps(1.0)), (0.0, 0.0)] {
                             icons.push(net_text(size, &net_percent(down, capacity), &net_percent(up, capacity), colors).unwrap());
+                        }
+                        // Com EXPLOREYOURSYSTEM_ICON_SET=clima, a folha é do céu: de dia com o número, de noite
+                        // sem ele, e os dois sensores em números.
+                        if std::env::var("EXPLOREYOURSYSTEM_ICON_SET").as_deref() == Ok("clima") {
+                            for icon in icons.drain(..) {
+                                let _ = DestroyIcon(icon);
+                            }
+                            for (day, text) in [(true, "27°"), (false, "")] {
+                                for sky in [Sky::Clear, Sky::Partly, Sky::Cloudy, Sky::Fog, Sky::Rain, Sky::Snow, Sky::Storm] {
+                                    icons.push(weather(size, Some(sky), day, text, DISK_COLORS).unwrap());
+                                }
+                            }
+                            icons.push(weather(size, None, true, "-5°", DISK_COLORS).unwrap());
+                            icons.push(net_text(size, "27°", "64%", DISK_COLORS).unwrap());
                         }
                         // Com EXPLOREYOURSYSTEM_ICON_SET=luzes, a folha é das luzes: parado,
                         // enviando, recebendo e os dois, em cada tema; depois níveis e LEDs.

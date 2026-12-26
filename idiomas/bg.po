@@ -21459,3 +21459,630 @@ msgstr "разрешават изходящи"
 
 msgid "barram a saída"
 msgstr "блокират изходящи"
+
+msgid "Clima"
+msgstr "Време"
+
+msgid "Clima e sensores externos"
+msgstr "Време и външни сензори"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Време и външни сензори — няма регистрирани: щракнете с десния бутон"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Лимитите на сензорите, външните сензори, постоянните избори за всяка програма и инструментите."
+
+msgid "Sensores externos"
+msgstr "Външни сензори"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Външни сензори (време, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Външни сензори (тези от иконата им)"
+
+msgid "Clima: o céu"
+msgstr "Време: небето"
+
+msgid "Ícone de clima"
+msgstr "Икона за времето"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Икона за времето и външните сензори"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Показване на иконата за времето и външните сензори"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Показване на иконата за времето и външните сензори в областта за уведомяване"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Показване в иконата за времето и външните сензори (първи)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Показване в иконата за времето и външните сензори (втори)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Време: картината на небето горе, първият сензор долу"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Време: само картината на небето"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Цветовете на времето (жълто и синьо)"
+
+msgid "O primeiro do cadastro"
+msgstr "Първият регистриран"
+
+msgid "O segundo do cadastro"
+msgstr "Вторият регистриран"
+
+msgid "Endereço ou lugar"
+msgstr "Адрес или място"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Времето навън, мрежови устройства, интелигентният дом или всеки адрес, който отговаря с числа. Програмата само чете: нищо в тях не се променя."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Без отметка източникът не се запитва."
+
+msgid "Acrescentar ▾"
+msgstr "Добавяне ▾"
+
+msgid "Editar…"
+msgstr "Редактиране…"
+
+msgid "Ler agora"
+msgstr "Прочитане сега"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Да се премахне ли {0}? Сензорите на този източник ще изчезнат от списъците, иконата и изскачащия прозорец."
+
+msgid "Onde este computador está"
+msgstr "Където е този компютър"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Където е този компютър, според местоположението от Windows"
+
+msgid "Clima daqui"
+msgstr "Времето тук"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Мрежово устройство (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Уеб адрес (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Търсене на града"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "До услугата се изпраща само местоположението на мястото, закръглено до около един километър. Услугите са безплатни и не изискват регистрация."
+
+msgid "Comunidade"
+msgstr "Общност"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (стари устройства)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Маршрутизатори, мрежови UPS, принтери, NAS: SNMP обикновено е изключен в тях. Общността е паролата за четене („public“, ако е празна) и се предава без шифроване."
+
+msgid "Usuário e senha"
+msgstr "Потребител и парола"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Без шифроване (в домашната мрежа)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "С шифроване (TLS), като се приема собственият сертификат на устройството"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Програмата само слуша отметнатите теми и никога не публикува. Търсенето слуша всички теми за шест секунди: показва се това, което премине, и това, което сървърът пази."
+
+msgid "Certificado"
+msgstr "Сертификат"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows трябва да му се доверява"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Приемане на собствения сертификат на устройството"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Страница, която отговаря с JSON или само с число. Без потребител паролата се изпраща като ключ за достъп (Bearer). Предпочитайте https://, когато има парола."
+
+msgid "Ler a cada"
+msgstr "Четене на всеки"
+
+msgid "30 minutos"
+msgstr "30 минути"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Сензори: отметнете тези, които искате да виждате"
+
+msgid "Valor agora"
+msgstr "Стойност сега"
+
+msgid "Onde está"
+msgstr "Къде се намира"
+
+msgid "Procurar o que há"
+msgstr "Търсене на наличното"
+
+msgid "Acrescentar à mão…"
+msgstr "Ръчно добавяне…"
+
+msgid "Nome, medida e conta…"
+msgstr "Име, мярка и формула…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Въведете града и използвайте „Търсене на града“ или отметнете местоположението от Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Въведете адреса и използвайте „Търсене на наличното“."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in и 7timer.info, в този ред: ако едната услуга не отговори, се използва следващата."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Първо изберете мястото: въведете града и използвайте „Търсене на града“."
+
+msgid "Escreva antes o endereço."
+msgstr "Първо въведете адреса."
+
+msgid "Escutando por seis segundos…"
+msgstr "Слушане за шест секунди…"
+
+msgid "Procurando…"
+msgstr "Търсене…"
+
+msgid "Procurando a cidade…"
+msgstr "Търсене на града…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Запитване към Windows къде се намира компютърът…"
+
+msgid "Não deu certo: {0}."
+msgstr "Не се получи: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Няма място с това име. Въведете само името на града."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Получен е отговор, но в него няма нищо, което може да служи за сензор."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Отметнете сензорите, които искате да виждате, и потвърдете с OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows не съобщи къде се намира компютърът. Възможно е местоположението да е изключено в настройките на Windows или само за настолните приложения."
+
+msgid "Abrir as Configurações?"
+msgstr "Да се отворят ли настройките?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Отметнете поне един сензор. Ако списъкът е празен, използвайте „Търсене на наличното“."
+
+msgid "Escreva o nome da cidade."
+msgstr "Въведете името на града."
+
+msgid "Número (OID)"
+msgstr "Номер (OID)"
+
+msgid "Tópico"
+msgstr "Тема"
+
+msgid "Caminho no JSON"
+msgstr "Път в JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Празно, ако отговорът е само стойността. В противен случай имената, разделени с точки: стая.температура или списък[0].стойност"
+
+msgid "Multiplicar por"
+msgstr "Умножаване по"
+
+msgid "E somar"
+msgstr "И прибавяне на"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Формулата превръща прочетеното число в единицата на мярката: от десети в градуси умножете по 0,1; от Фаренхайт умножете по 0,5556 и прибавете −17,78. При смяна на мярката графиките започват отначало."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Номерът (OID) изглежда така: 1.3.6.1.2.1.1.3.0, само цифри и точки."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Въведете цялата тема, без заместващите знаци + и #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Дайте име на сензора."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Въведете формулата само с числа, например 0,1 или −5."
+
+msgid "Porcentagem"
+msgstr "Процент"
+
+msgid "Porcentagens"
+msgstr "Проценти"
+
+msgid "Liga e desliga"
+msgstr "Вкл./изкл."
+
+msgid "Vento"
+msgstr "Вятър"
+
+msgid "Chuva"
+msgstr "Дъжд"
+
+msgid "Direção"
+msgstr "Посока"
+
+msgid "Partículas"
+msgstr "Частици"
+
+msgid "Gás"
+msgstr "Газ"
+
+msgid "Ruído"
+msgstr "Шум"
+
+msgid "Distância"
+msgstr "Разстояние"
+
+msgid "Peso"
+msgstr "Тегло"
+
+msgid "Volume"
+msgstr "Обем"
+
+msgid "Número"
+msgstr "Число"
+
+msgid "não foi possível conectar"
+msgstr "неуспешно свързване"
+
+msgid "não respondeu a tempo"
+msgstr "няма отговор навреме"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "този адрес не е намерен в мрежата"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "потребителят, паролата или ключът не са приети"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "сертификатът му не е надежден за Windows: ако устройството е ваше, изберете приемане на собствения му сертификат"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "връзката е отказана: проверете дали услугата е включена в устройството"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "няма мрежов път до този адрес"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "няма избран сензор в този източник"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "сървърът не позволява на този потребител да чете избраните теми"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "изчакване на първото съобщение от тази тема"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "източникът отговори, но без тази стойност"
+
+msgid "esperando a primeira resposta"
+msgstr "изчакване на първия отговор"
+
+msgid "última leitura: {0}"
+msgstr "последно четене: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "адресът не е правилен: започва с http:// или https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "отговорилият не поддържа MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "сървърът отговори, но тази страница не съществува"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "сървърът поиска изчакване: твърде много заявки"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "сървърът отговори с грешка {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "отговорът е твърде голям, за да е от сензор"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "сървърът не прие връзката"
+
+msgid "o servidor fechou a conexão"
+msgstr "сървърът затвори връзката"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "сървърът не позволява да се види списъкът с теми: добавете своята ръчно"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "устройството отказа заявката (грешка {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "защитената връзка не е приета ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "защитената връзка трябва да започне отначало"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "услугата отговори по неочакван начин"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "местоположението на компютъра не се съобщава от Windows: включете го в настройките на Windows, включително за настолните приложения"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "този Windows няма услуга за местоположение: изберете града"
+
+msgid "falta escolher o lugar"
+msgstr "мястото още не е избрано"
+
+msgid "Nome do aparelho"
+msgstr "Име на устройството"
+
+msgid "Ligado há"
+msgstr "Време на работа"
+
+msgid "Uso de {0}"
+msgstr "Използване на {0}"
+
+msgid "Autonomia"
+msgstr "Оставащо време на батерия"
+
+msgid "Tensão da bateria"
+msgstr "Напрежение на батерията"
+
+msgid "Temperatura da bateria"
+msgstr "Температура на батерията"
+
+msgid "Tempo na bateria"
+msgstr "Време на батерия"
+
+msgid "Tensão de entrada"
+msgstr "Входно напрежение"
+
+msgid "Corrente de saída"
+msgstr "Изходен ток"
+
+msgid "Consumo na saída"
+msgstr "Изходна мощност"
+
+msgid "Carga na saída"
+msgstr "Изходно натоварване"
+
+msgid "Alimentado por"
+msgstr "Захранване от"
+
+msgid "Desvio"
+msgstr "Байпас"
+
+msgid "Elevando a tensão"
+msgstr "Повишаване на напрежението"
+
+msgid "Reduzindo a tensão"
+msgstr "Понижаване на напрежението"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, фаза {1}"
+
+msgid "Páginas impressas"
+msgstr "Отпечатани страници"
+
+msgid "desde que foi fabricada"
+msgstr "от производството на принтера"
+
+msgid "quanto resta, pela impressora"
+msgstr "колко остава според принтера"
+
+msgid "Temperatura do sistema"
+msgstr "Температура на системата"
+
+msgid "Temperatura da placa"
+msgstr "Температура на платката"
+
+msgid "{0}, ligada"
+msgstr "{0}, свързан"
+
+msgid "{0}, recebendo"
+msgstr "{0}, получаване"
+
+msgid "{0}, enviando"
+msgstr "{0}, изпращане"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "данни от Open-Meteo.com, лиценз CC BY 4.0, безплатни за некомерсиална употреба"
+
+msgid "dados de wttr.in"
+msgstr "данни от wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "данни от 7timer.info, от американския модел GFS: само прогноза, без измерване"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "данни от brightsky.dev, от станциите на германската метеорологична служба (DWD): само в Германия и околностите"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Автоматично: първата, която отговори"
+
+msgid "hoje"
+msgstr "днес"
+
+msgid "amanhã"
+msgstr "утре"
+
+msgid "depois de amanhã"
+msgstr "вдругиден"
+
+msgid "Sensação térmica"
+msgstr "Усеща се като"
+
+msgid "Céu"
+msgstr "Небе"
+
+msgid "Ponto de orvalho"
+msgstr "Точка на оросяване"
+
+msgid "Chuva agora"
+msgstr "Дъжд сега"
+
+msgid "Nuvens"
+msgstr "Облачност"
+
+msgid "Rajadas"
+msgstr "Пориви на вятъра"
+
+msgid "Direção do vento"
+msgstr "Посока на вятъра"
+
+msgid "Visibilidade"
+msgstr "Видимост"
+
+msgid "Índice ultravioleta"
+msgstr "UV индекс"
+
+msgid "Dia lá fora"
+msgstr "Дневна светлина навън"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Качество на въздуха (индекс на САЩ)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Фини частици (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Частици (PM10)"
+
+msgid "Ozônio"
+msgstr "Озон"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Азотен диоксид"
+
+msgid "Dióxido de enxofre"
+msgstr "Серен диоксид"
+
+msgid "Máxima de {0}"
+msgstr "Максимална {0}"
+
+msgid "Mínima de {0}"
+msgstr "Минимална {0}"
+
+msgid "Céu de {0}"
+msgstr "Небе {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Вероятност за дъжд {0}"
+
+msgid "Chuva de {0}"
+msgstr "Дъжд {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Най-силен вятър {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Най-висок UV индекс {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Изгрев {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Залез {0}"
+
+msgid "Céu limpo"
+msgstr "Ясно небе"
+
+msgid "Quase limpo"
+msgstr "Предимно ясно"
+
+msgid "Parcialmente nublado"
+msgstr "Частична облачност"
+
+msgid "Nublado"
+msgstr "Облачно"
+
+msgid "Nevoeiro"
+msgstr "Мъгла"
+
+msgid "Nevoeiro com geada"
+msgstr "Ледена мъгла"
+
+msgid "Garoa fraca"
+msgstr "Слаб ръмеж"
+
+msgid "Garoa"
+msgstr "Ръмеж"
+
+msgid "Garoa forte"
+msgstr "Силен ръмеж"
+
+msgid "Garoa congelante fraca"
+msgstr "Слаб леден ръмеж"
+
+msgid "Garoa congelante"
+msgstr "Леден ръмеж"
+
+msgid "Chuva fraca"
+msgstr "Слаб дъжд"
+
+msgid "Chuva forte"
+msgstr "Силен дъжд"
+
+msgid "Chuva congelante fraca"
+msgstr "Слаб леден дъжд"
+
+msgid "Chuva congelante"
+msgstr "Леден дъжд"
+
+msgid "Neve fraca"
+msgstr "Слаб сняг"
+
+msgid "Neve"
+msgstr "Сняг"
+
+msgid "Neve forte"
+msgstr "Силен сняг"
+
+msgid "Neve em grãos"
+msgstr "Снежни зърна"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Слаби превалявания от дъжд"
+
+msgid "Pancadas de chuva"
+msgstr "Превалявания от дъжд"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Силни превалявания от дъжд"
+
+msgid "Pancadas de neve"
+msgstr "Превалявания от сняг"
+
+msgid "Pancadas de neve fortes"
+msgstr "Силни превалявания от сняг"
+
+msgid "Trovoada"
+msgstr "Гръмотевична буря"
+
+msgid "Trovoada com granizo"
+msgstr "Гръмотевична буря с градушка"
+
+msgid "Trovoada com granizo forte"
+msgstr "Гръмотевична буря със силна градушка"
+
+msgid "Números"
+msgstr "Числа"
+
+msgid "Cifrada (TLS)"
+msgstr "С шифроване (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Сървър MQTT"

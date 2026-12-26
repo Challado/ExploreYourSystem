@@ -3,6 +3,37 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.11.0
+
+**Novo**
+- Sensores externos (menu Utilitários do sistema, botão direito em Sensores e Opções): o que está fora do computador
+  entra na página Sensores e ganha tudo o que os outros têm: mínimo, média e máximo, limite com aviso, gráfico, bandeja,
+  popup, barra de status e gravação em CSV. Só leitura, e nada é consultado enquanto você não cadastra:
+  - clima: temperatura, sensação térmica, umidade, chuva, vento, índice ultravioleta, qualidade do ar e a previsão de
+    hoje e dos próximos dias, na cidade que você escrever ou, do Windows 7 em diante, onde o Windows disser que o computador está.
+    São quatro serviços gratuitos e sem cadastro (Open-Meteo, wttr.in, 7Timer! e, na Alemanha, Bright Sky); no automático,
+    se um não responde, vai o seguinte
+  - SNMP: roteador, nobreak de rede, impressora, NAS. "Procurar o que há" lista o que o aparelho informa, e um
+    número (OID) também pode ser posto à mão
+  - MQTT: a casa inteligente. O programa escuta os tópicos que você marcar e nunca publica
+  - endereço web que responda em JSON ou só com um número
+  - cada sensor aceita outro nome, outra medida e uma conta (multiplicar e somar)
+- Ícone de clima na bandeja, com o desenho do céu e a temperatura, ou com os dois sensores externos que você escolher,
+  nos mesmos estilos, cores e fundos dos outros
+- Serviços ganhou 17 colunas, que também estão nos Detalhes: uso ao vivo (processador, memória, disco, threads), portas em
+  escuta e conexões, regras do firewall, quem mais pode iniciar, parar ou trocar o arquivo, variáveis de ambiente,
+  quem instalou, última mudança de estado e outras
+- Serviços: filtros "Dependência com problema", "Abertos a outras contas" e "Escutando na rede"; os Detalhes dizem qual
+  dependência não existe ou está desativada
+- Drivers: quem mais pode iniciar, parar ou trocar o arquivo, e quem instalou
+- Windows clássicos: os sensores externos (sem cifra, que esses Windows não têm), o ícone de clima, 16 dessas colunas em
+  Serviços e 5 em Drivers
+
+**Corrigido**
+- Ícones com números: letras como A, B, K e h saíam em branco
+- A dica dos ícones da bandeja não corta mais a última informação no meio
+- Windows clássicos: ao fechar uma caixa aberta por outra, o teclado volta para onde estava
+
 ## 0.10.0
 
 **Novo**

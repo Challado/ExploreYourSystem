@@ -21459,3 +21459,630 @@ msgstr "cho phép kết nối đi"
 
 msgid "barram a saída"
 msgstr "chặn kết nối đi"
+
+msgid "Clima"
+msgstr "Thời tiết"
+
+msgid "Clima e sensores externos"
+msgstr "Thời tiết và cảm biến bên ngoài"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Thời tiết và cảm biến bên ngoài — chưa thêm nguồn nào: bấm chuột phải"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Giới hạn cảm biến, cảm biến bên ngoài, lựa chọn vĩnh viễn của từng chương trình và công cụ."
+
+msgid "Sensores externos"
+msgstr "Cảm biến bên ngoài"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Cảm biến bên ngoài (thời tiết, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Cảm biến bên ngoài (những cảm biến trên biểu tượng của chúng)"
+
+msgid "Clima: o céu"
+msgstr "Thời tiết: bầu trời"
+
+msgid "Ícone de clima"
+msgstr "Biểu tượng thời tiết"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Biểu tượng thời tiết và cảm biến bên ngoài"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Hiện biểu tượng thời tiết và cảm biến bên ngoài"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Hiện biểu tượng thời tiết và cảm biến bên ngoài trên khay"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Hiện trên biểu tượng thời tiết và cảm biến bên ngoài (thứ nhất)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Hiện trên biểu tượng thời tiết và cảm biến bên ngoài (thứ hai)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Thời tiết: hình bầu trời ở trên, cảm biến thứ nhất ở dưới"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Thời tiết: chỉ hình bầu trời"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Màu của thời tiết (vàng và xanh dương)"
+
+msgid "O primeiro do cadastro"
+msgstr "Cảm biến được thêm đầu tiên"
+
+msgid "O segundo do cadastro"
+msgstr "Cảm biến được thêm thứ hai"
+
+msgid "Endereço ou lugar"
+msgstr "Địa chỉ hoặc địa điểm"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Thời tiết ngoài trời, thiết bị mạng, nhà thông minh hoặc bất kỳ địa chỉ nào trả lời bằng số. Chương trình chỉ đọc: không thay đổi gì trên chúng."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Khi bỏ chọn, nguồn sẽ không được truy vấn."
+
+msgid "Acrescentar ▾"
+msgstr "Thêm ▾"
+
+msgid "Editar…"
+msgstr "Chỉnh sửa…"
+
+msgid "Ler agora"
+msgstr "Đọc ngay"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Loại bỏ {0}? Các cảm biến của nguồn này sẽ biến mất khỏi danh sách, biểu tượng và cửa sổ bật lên."
+
+msgid "Onde este computador está"
+msgstr "Nơi đặt máy tính này"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Nơi đặt máy tính này, theo vị trí của Windows"
+
+msgid "Clima daqui"
+msgstr "Thời tiết ở đây"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Thiết bị mạng (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Địa chỉ web (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Tìm thành phố"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Chỉ tọa độ của địa điểm, làm tròn đến khoảng một kilômét, được gửi đến dịch vụ. Các dịch vụ này miễn phí và không cần đăng ký."
+
+msgid "Comunidade"
+msgstr "Cộng đồng"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (thiết bị cũ)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Bộ định tuyến, UPS mạng, máy in, NAS: SNMP trên các thiết bị này thường bị tắt sẵn. Cộng đồng là mật khẩu đọc (\"public\" nếu để trống) và được truyền không mã hóa."
+
+msgid "Usuário e senha"
+msgstr "Người dùng và mật khẩu"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Không mã hóa (trong nhà)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Mã hóa (TLS), chấp nhận chứng chỉ của chính thiết bị"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Chương trình chỉ lắng nghe các chủ đề được chọn, không bao giờ phát đi. Khi tìm, chương trình lắng nghe tất cả chủ đề trong sáu giây: những gì đi qua và những gì máy chủ lưu giữ sẽ hiện ra."
+
+msgid "Certificado"
+msgstr "Chứng chỉ"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows phải tin cậy chứng chỉ"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Chấp nhận chứng chỉ của chính thiết bị"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Trang trả lời bằng JSON hoặc chỉ bằng một số. Nếu không có người dùng, mật khẩu được gửi dưới dạng khóa truy cập (Bearer). Nên dùng https:// khi có mật khẩu."
+
+msgid "Ler a cada"
+msgstr "Đọc mỗi"
+
+msgid "30 minutos"
+msgstr "30 phút"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Cảm biến: chọn những cảm biến bạn muốn xem"
+
+msgid "Valor agora"
+msgstr "Giá trị hiện tại"
+
+msgid "Onde está"
+msgstr "Vị trí"
+
+msgid "Procurar o que há"
+msgstr "Tìm những gì có sẵn"
+
+msgid "Acrescentar à mão…"
+msgstr "Thêm thủ công…"
+
+msgid "Nome, medida e conta…"
+msgstr "Tên, đại lượng và phép tính…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Nhập thành phố rồi dùng \"Tìm thành phố\", hoặc chọn vị trí của Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Nhập địa chỉ rồi dùng \"Tìm những gì có sẵn\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in và 7timer.info, theo thứ tự này: nếu một dịch vụ không trả lời thì dùng dịch vụ kế tiếp."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Hãy chọn địa điểm trước: nhập thành phố rồi dùng \"Tìm thành phố\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Hãy nhập địa chỉ trước."
+
+msgid "Escutando por seis segundos…"
+msgstr "Đang lắng nghe trong sáu giây…"
+
+msgid "Procurando…"
+msgstr "Đang tìm…"
+
+msgid "Procurando a cidade…"
+msgstr "Đang tìm thành phố…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Đang hỏi Windows xem máy tính ở đâu…"
+
+msgid "Não deu certo: {0}."
+msgstr "Không thành công: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Không có địa điểm nào mang tên này. Chỉ nhập tên thành phố."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Đã có phản hồi nhưng không có gì dùng làm cảm biến được."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Chọn các cảm biến bạn muốn xem rồi xác nhận bằng OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows không cho biết máy tính ở đâu. Vị trí có thể đang tắt trong Cài đặt của Windows, hoặc chỉ tắt với ứng dụng trên máy tính."
+
+msgid "Abrir as Configurações?"
+msgstr "Mở Cài đặt?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Chọn ít nhất một cảm biến. Nếu danh sách trống, hãy dùng \"Tìm những gì có sẵn\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Nhập tên thành phố."
+
+msgid "Número (OID)"
+msgstr "Số (OID)"
+
+msgid "Tópico"
+msgstr "Chủ đề"
+
+msgid "Caminho no JSON"
+msgstr "Đường dẫn trong JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Để trống nếu phản hồi chỉ là giá trị. Nếu không, ghi các tên cách nhau bằng dấu chấm: phong.nhietdo hoặc danhsach[0].giatri"
+
+msgid "Multiplicar por"
+msgstr "Nhân với"
+
+msgid "E somar"
+msgstr "Rồi cộng"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Phép tính đổi số đọc được sang đơn vị của đại lượng: từ phần mười sang độ, nhân với 0,1; từ độ Fahrenheit, nhân với 0,5556 rồi cộng −17,78. Khi đổi đại lượng, các biểu đồ bắt đầu lại từ đầu."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Số (OID) có dạng 1.3.6.1.2.1.1.3.0: chỉ gồm chữ số và dấu chấm."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Nhập đầy đủ chủ đề, không dùng ký tự đại diện + và #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Hãy đặt tên cho cảm biến."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Chỉ viết phép tính bằng số, chẳng hạn 0,1 hoặc −5."
+
+msgid "Porcentagem"
+msgstr "Phần trăm"
+
+msgid "Porcentagens"
+msgstr "Các tỷ lệ phần trăm"
+
+msgid "Liga e desliga"
+msgstr "Bật và tắt"
+
+msgid "Vento"
+msgstr "Gió"
+
+msgid "Chuva"
+msgstr "Mưa"
+
+msgid "Direção"
+msgstr "Hướng"
+
+msgid "Partículas"
+msgstr "Bụi trong không khí"
+
+msgid "Gás"
+msgstr "Khí"
+
+msgid "Ruído"
+msgstr "Tiếng ồn"
+
+msgid "Distância"
+msgstr "Khoảng cách"
+
+msgid "Peso"
+msgstr "Trọng lượng"
+
+msgid "Volume"
+msgstr "Thể tích"
+
+msgid "Número"
+msgstr "Số"
+
+msgid "não foi possível conectar"
+msgstr "không thể kết nối"
+
+msgid "não respondeu a tempo"
+msgstr "không trả lời kịp thời"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "không tìm thấy địa chỉ này trên mạng"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "người dùng, mật khẩu hoặc khóa không được chấp nhận"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "Windows không tin cậy chứng chỉ của thiết bị: nếu là thiết bị của bạn, hãy chọn chấp nhận chứng chỉ của chính nó"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "kết nối bị từ chối: hãy kiểm tra xem dịch vụ đã được bật trên thiết bị chưa"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "không có tuyến mạng nào đến địa chỉ này"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "chưa chọn cảm biến nào trong nguồn này"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "máy chủ không cho người dùng này đọc các chủ đề đã chọn"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "đang chờ tin nhắn đầu tiên của chủ đề này"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "nguồn đã trả lời nhưng không có giá trị này"
+
+msgid "esperando a primeira resposta"
+msgstr "đang chờ phản hồi đầu tiên"
+
+msgid "última leitura: {0}"
+msgstr "lần đọc cuối: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "địa chỉ không đúng: địa chỉ phải bắt đầu bằng http:// hoặc https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "bên trả lời không dùng MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "máy chủ đã trả lời nhưng trang này không tồn tại"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "máy chủ yêu cầu chờ: quá nhiều yêu cầu"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "máy chủ trả lời với lỗi {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "phản hồi quá lớn so với một cảm biến"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "máy chủ không chấp nhận kết nối"
+
+msgid "o servidor fechou a conexão"
+msgstr "máy chủ đã đóng kết nối"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "máy chủ không cho xem danh sách chủ đề: hãy tự thêm chủ đề của bạn"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "thiết bị đã từ chối yêu cầu (lỗi {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "kết nối bảo mật không được chấp nhận ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "kết nối bảo mật cần được bắt đầu lại"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "dịch vụ trả lời theo cách không mong đợi"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows không cho biết máy tính ở đâu: hãy bật vị trí trong Cài đặt của Windows, kể cả cho ứng dụng trên máy tính"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "Windows này không có dịch vụ vị trí: hãy chọn thành phố"
+
+msgid "falta escolher o lugar"
+msgstr "chưa chọn địa điểm"
+
+msgid "Nome do aparelho"
+msgstr "Tên thiết bị"
+
+msgid "Ligado há"
+msgstr "Thời gian hoạt động"
+
+msgid "Uso de {0}"
+msgstr "Mức dùng {0}"
+
+msgid "Autonomia"
+msgstr "Thời gian pin còn lại"
+
+msgid "Tensão da bateria"
+msgstr "Điện áp pin"
+
+msgid "Temperatura da bateria"
+msgstr "Nhiệt độ pin"
+
+msgid "Tempo na bateria"
+msgstr "Thời gian chạy bằng pin"
+
+msgid "Tensão de entrada"
+msgstr "Điện áp đầu vào"
+
+msgid "Corrente de saída"
+msgstr "Dòng điện đầu ra"
+
+msgid "Consumo na saída"
+msgstr "Công suất đầu ra"
+
+msgid "Carga na saída"
+msgstr "Tải đầu ra"
+
+msgid "Alimentado por"
+msgstr "Nguồn cấp điện"
+
+msgid "Desvio"
+msgstr "Chế độ nối tắt"
+
+msgid "Elevando a tensão"
+msgstr "Đang tăng điện áp"
+
+msgid "Reduzindo a tensão"
+msgstr "Đang giảm điện áp"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, pha {1}"
+
+msgid "Páginas impressas"
+msgstr "Số trang đã in"
+
+msgid "desde que foi fabricada"
+msgstr "từ khi được sản xuất"
+
+msgid "quanto resta, pela impressora"
+msgstr "lượng còn lại, theo máy in"
+
+msgid "Temperatura do sistema"
+msgstr "Nhiệt độ hệ thống"
+
+msgid "Temperatura da placa"
+msgstr "Nhiệt độ bo mạch"
+
+msgid "{0}, ligada"
+msgstr "{0}, đã kết nối"
+
+msgid "{0}, recebendo"
+msgstr "{0}, đang nhận"
+
+msgid "{0}, enviando"
+msgstr "{0}, đang gửi"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "dữ liệu từ Open-Meteo.com, giấy phép CC BY 4.0, miễn phí cho mục đích phi thương mại"
+
+msgid "dados de wttr.in"
+msgstr "dữ liệu từ wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "dữ liệu từ 7timer.info, theo mô hình GFS của Mỹ: chỉ dự báo, không có đo đạc"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "dữ liệu từ brightsky.dev, lấy từ các trạm của cơ quan khí tượng Đức (DWD): chỉ ở Đức và vùng lân cận"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Tự động: dịch vụ trả lời đầu tiên"
+
+msgid "hoje"
+msgstr "hôm nay"
+
+msgid "amanhã"
+msgstr "ngày mai"
+
+msgid "depois de amanhã"
+msgstr "ngày kia"
+
+msgid "Sensação térmica"
+msgstr "Cảm giác như"
+
+msgid "Céu"
+msgstr "Bầu trời"
+
+msgid "Ponto de orvalho"
+msgstr "Điểm sương"
+
+msgid "Chuva agora"
+msgstr "Lượng mưa hiện tại"
+
+msgid "Nuvens"
+msgstr "Mây"
+
+msgid "Rajadas"
+msgstr "Gió giật"
+
+msgid "Direção do vento"
+msgstr "Hướng gió"
+
+msgid "Visibilidade"
+msgstr "Tầm nhìn"
+
+msgid "Índice ultravioleta"
+msgstr "Chỉ số UV"
+
+msgid "Dia lá fora"
+msgstr "Trời đang sáng"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Chất lượng không khí (chỉ số Mỹ)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Bụi mịn (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Bụi (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Nitơ điôxit"
+
+msgid "Dióxido de enxofre"
+msgstr "Lưu huỳnh điôxit"
+
+msgid "Máxima de {0}"
+msgstr "Nhiệt độ cao nhất {0}"
+
+msgid "Mínima de {0}"
+msgstr "Nhiệt độ thấp nhất {0}"
+
+msgid "Céu de {0}"
+msgstr "Bầu trời {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Khả năng mưa {0}"
+
+msgid "Chuva de {0}"
+msgstr "Lượng mưa {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Gió mạnh nhất {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Chỉ số UV cao nhất {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Mặt trời mọc {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Mặt trời lặn {0}"
+
+msgid "Céu limpo"
+msgstr "Trời quang"
+
+msgid "Quase limpo"
+msgstr "Ít mây"
+
+msgid "Parcialmente nublado"
+msgstr "Có mây rải rác"
+
+msgid "Nublado"
+msgstr "Nhiều mây"
+
+msgid "Nevoeiro"
+msgstr "Sương mù"
+
+msgid "Nevoeiro com geada"
+msgstr "Sương mù đóng băng"
+
+msgid "Garoa fraca"
+msgstr "Mưa phùn nhẹ"
+
+msgid "Garoa"
+msgstr "Mưa phùn"
+
+msgid "Garoa forte"
+msgstr "Mưa phùn nặng hạt"
+
+msgid "Garoa congelante fraca"
+msgstr "Mưa phùn đóng băng nhẹ"
+
+msgid "Garoa congelante"
+msgstr "Mưa phùn đóng băng"
+
+msgid "Chuva fraca"
+msgstr "Mưa nhỏ"
+
+msgid "Chuva forte"
+msgstr "Mưa to"
+
+msgid "Chuva congelante fraca"
+msgstr "Mưa đóng băng nhẹ"
+
+msgid "Chuva congelante"
+msgstr "Mưa đóng băng"
+
+msgid "Neve fraca"
+msgstr "Tuyết rơi nhẹ"
+
+msgid "Neve"
+msgstr "Tuyết rơi"
+
+msgid "Neve forte"
+msgstr "Tuyết rơi dày"
+
+msgid "Neve em grãos"
+msgstr "Tuyết hạt"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Mưa rào nhẹ"
+
+msgid "Pancadas de chuva"
+msgstr "Mưa rào"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Mưa rào to"
+
+msgid "Pancadas de neve"
+msgstr "Tuyết rơi từng đợt"
+
+msgid "Pancadas de neve fortes"
+msgstr "Tuyết rơi dày từng đợt"
+
+msgid "Trovoada"
+msgstr "Dông"
+
+msgid "Trovoada com granizo"
+msgstr "Dông kèm mưa đá"
+
+msgid "Trovoada com granizo forte"
+msgstr "Dông kèm mưa đá lớn"
+
+msgid "Números"
+msgstr "Số"
+
+msgid "Cifrada (TLS)"
+msgstr "Mã hóa (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Máy chủ MQTT"

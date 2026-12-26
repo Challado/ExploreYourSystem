@@ -21459,3 +21459,630 @@ msgstr "επιτρέπουν εξερχόμενα"
 
 msgid "barram a saída"
 msgstr "αποκλείουν εξερχόμενα"
+
+msgid "Clima"
+msgstr "Καιρός"
+
+msgid "Clima e sensores externos"
+msgstr "Καιρός και εξωτερικοί αισθητήρες"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Καιρός και εξωτερικοί αισθητήρες — δεν έχει προστεθεί κανένας: κάντε δεξί κλικ"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Τα όρια των αισθητήρων, οι εξωτερικοί αισθητήρες, οι μόνιμες επιλογές κάθε προγράμματος και τα εργαλεία."
+
+msgid "Sensores externos"
+msgstr "Εξωτερικοί αισθητήρες"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Εξωτερικοί αισθητήρες (καιρός, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Εξωτερικοί αισθητήρες (αυτοί του εικονιδίου τους)"
+
+msgid "Clima: o céu"
+msgstr "Καιρός: ο ουρανός"
+
+msgid "Ícone de clima"
+msgstr "Εικονίδιο καιρού"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Εικονίδιο καιρού και εξωτερικών αισθητήρων"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Εμφάνιση εικονιδίου καιρού και εξωτερικών αισθητήρων"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Εμφάνιση εικονιδίου καιρού και εξωτερικών αισθητήρων στην περιοχή ειδοποιήσεων"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Εμφάνιση στο εικονίδιο καιρού και εξωτερικών αισθητήρων (πρώτος)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Εμφάνιση στο εικονίδιο καιρού και εξωτερικών αισθητήρων (δεύτερος)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Καιρός: η εικόνα του ουρανού επάνω, ο πρώτος αισθητήρας κάτω"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Καιρός: μόνο η εικόνα του ουρανού"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Τα χρώματα του καιρού (κίτρινο και μπλε)"
+
+msgid "O primeiro do cadastro"
+msgstr "Ο πρώτος που προστέθηκε"
+
+msgid "O segundo do cadastro"
+msgstr "Ο δεύτερος που προστέθηκε"
+
+msgid "Endereço ou lugar"
+msgstr "Διεύθυνση ή τοποθεσία"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Ο καιρός έξω, οι συσκευές του δικτύου, το έξυπνο σπίτι ή οποιαδήποτε διεύθυνση απαντά με αριθμούς. Το πρόγραμμα μόνο διαβάζει: δεν αλλάζει τίποτα σε αυτά."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Αν δεν είναι επιλεγμένη, η πηγή δεν ερωτάται."
+
+msgid "Acrescentar ▾"
+msgstr "Προσθήκη ▾"
+
+msgid "Editar…"
+msgstr "Επεξεργασία…"
+
+msgid "Ler agora"
+msgstr "Ανάγνωση τώρα"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Να καταργηθεί το στοιχείο {0}; Οι αισθητήρες του θα φύγουν από τις λίστες, το εικονίδιο και το αναδυόμενο."
+
+msgid "Onde este computador está"
+msgstr "Η θέση αυτού του υπολογιστή"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Η θέση αυτού του υπολογιστή, από την τοποθεσία των Windows"
+
+msgid "Clima daqui"
+msgstr "Ο καιρός εδώ"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Συσκευή δικτύου (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Διεύθυνση web (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Εύρεση πόλης"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Στην υπηρεσία στέλνεται μόνο η θέση του τόπου, στρογγυλοποιημένη περίπου στο ένα χιλιόμετρο. Οι υπηρεσίες είναι δωρεάν και χωρίς εγγραφή."
+
+msgid "Comunidade"
+msgstr "Κοινότητα"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (παλιές συσκευές)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Δρομολογητές, UPS δικτύου, εκτυπωτές, NAS: το SNMP είναι συνήθως απενεργοποιημένο σε αυτά. Η κοινότητα είναι ο κωδικός ανάγνωσης («public», αν μείνει κενή) και μεταδίδεται χωρίς κρυπτογράφηση."
+
+msgid "Usuário e senha"
+msgstr "Χρήστης και κωδικός πρόσβασης"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Χωρίς κρυπτογράφηση (μέσα στο σπίτι)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Κρυπτογραφημένη (TLS), με αποδοχή του πιστοποιητικού της ίδιας της συσκευής"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Το πρόγραμμα μόνο ακούει τα επιλεγμένα θέματα και δεν δημοσιεύει ποτέ. Η αναζήτηση τα ακούει όλα για έξι δευτερόλεπτα: εμφανίζεται ό,τι περάσει και ό,τι φυλάει ο διακομιστής."
+
+msgid "Certificado"
+msgstr "Πιστοποιητικό"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Τα Windows πρέπει να το εμπιστεύονται"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Αποδοχή αυτού της ίδιας της συσκευής"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Μια σελίδα που απαντά σε JSON ή μόνο με έναν αριθμό. Χωρίς χρήστη, ο κωδικός στέλνεται ως κλειδί πρόσβασης (Bearer). Προτιμήστε https:// όταν υπάρχει κωδικός."
+
+msgid "Ler a cada"
+msgstr "Ανάγνωση κάθε"
+
+msgid "30 minutos"
+msgstr "30 λεπτά"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Αισθητήρες: επιλέξτε όσους θέλετε να βλέπετε"
+
+msgid "Valor agora"
+msgstr "Τρέχουσα τιμή"
+
+msgid "Onde está"
+msgstr "Θέση"
+
+msgid "Procurar o que há"
+msgstr "Αναζήτηση διαθέσιμων"
+
+msgid "Acrescentar à mão…"
+msgstr "Μη αυτόματη προσθήκη…"
+
+msgid "Nome, medida e conta…"
+msgstr "Όνομα, μέτρηση και υπολογισμός…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Πληκτρολογήστε την πόλη και χρησιμοποιήστε το «Εύρεση πόλης» ή επιλέξτε την τοποθεσία των Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Πληκτρολογήστε τη διεύθυνση και χρησιμοποιήστε το «Αναζήτηση διαθέσιμων»."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in και 7timer.info, με αυτήν τη σειρά: αν μία υπηρεσία δεν απαντήσει, χρησιμοποιείται η επόμενη."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Επιλέξτε πρώτα τον τόπο: πληκτρολογήστε την πόλη και χρησιμοποιήστε το «Εύρεση πόλης»."
+
+msgid "Escreva antes o endereço."
+msgstr "Πληκτρολογήστε πρώτα τη διεύθυνση."
+
+msgid "Escutando por seis segundos…"
+msgstr "Ακρόαση για έξι δευτερόλεπτα…"
+
+msgid "Procurando…"
+msgstr "Αναζήτηση…"
+
+msgid "Procurando a cidade…"
+msgstr "Αναζήτηση της πόλης…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Ερώτηση προς τα Windows για τη θέση του υπολογιστή…"
+
+msgid "Não deu certo: {0}."
+msgstr "Δεν πέτυχε: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Δεν υπάρχει τόπος με αυτό το όνομα. Πληκτρολογήστε μόνο το όνομα της πόλης."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Απάντησε, αλλά χωρίς κάτι που να μπορεί να γίνει αισθητήρας."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Επιλέξτε τους αισθητήρες που θέλετε να βλέπετε και επιβεβαιώστε με OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Τα Windows δεν ανέφεραν πού βρίσκεται ο υπολογιστής. Η τοποθεσία μπορεί να είναι απενεργοποιημένη στις Ρυθμίσεις τους, ή μόνο για τις εφαρμογές υπολογιστή."
+
+msgid "Abrir as Configurações?"
+msgstr "Να ανοίξουν οι Ρυθμίσεις;"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Επιλέξτε τουλάχιστον έναν αισθητήρα. Αν η λίστα είναι κενή, χρησιμοποιήστε το «Αναζήτηση διαθέσιμων»."
+
+msgid "Escreva o nome da cidade."
+msgstr "Πληκτρολογήστε το όνομα της πόλης."
+
+msgid "Número (OID)"
+msgstr "Αριθμός (OID)"
+
+msgid "Tópico"
+msgstr "Θέμα"
+
+msgid "Caminho no JSON"
+msgstr "Διαδρομή στο JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Κενό, αν η απάντηση είναι μόνο η τιμή. Διαφορετικά, τα ονόματα με τελείες: room.temperature ή list[0].value"
+
+msgid "Multiplicar por"
+msgstr "Πολλαπλασιασμός επί"
+
+msgid "E somar"
+msgstr "Και πρόσθεση"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Ο υπολογισμός φέρνει τον αριθμό που διαβάστηκε στη μονάδα της μέτρησης: από δέκατα σε βαθμούς, πολλαπλασιάστε επί 0,1· από Φαρενάιτ, επί 0,5556 και προσθέστε −17,78. Αν αλλάξετε τη μέτρηση, τα γραφήματα ξεκινούν από την αρχή."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Ο αριθμός (OID) είναι σαν το 1.3.6.1.2.1.1.3.0: μόνο ψηφία και τελείες."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Πληκτρολογήστε ολόκληρο το θέμα, χωρίς τους χαρακτήρες μπαλαντέρ + και #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Δώστε ένα όνομα στον αισθητήρα."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Γράψτε τον υπολογισμό μόνο με αριθμούς, όπως 0,1 ή −5."
+
+msgid "Porcentagem"
+msgstr "Ποσοστό"
+
+msgid "Porcentagens"
+msgstr "Ποσοστά"
+
+msgid "Liga e desliga"
+msgstr "Ενεργό και ανενεργό"
+
+msgid "Vento"
+msgstr "Άνεμος"
+
+msgid "Chuva"
+msgstr "Βροχή"
+
+msgid "Direção"
+msgstr "Κατεύθυνση"
+
+msgid "Partículas"
+msgstr "Σωματίδια"
+
+msgid "Gás"
+msgstr "Αέριο"
+
+msgid "Ruído"
+msgstr "Θόρυβος"
+
+msgid "Distância"
+msgstr "Απόσταση"
+
+msgid "Peso"
+msgstr "Βάρος"
+
+msgid "Volume"
+msgstr "Όγκος"
+
+msgid "Número"
+msgstr "Αριθμός"
+
+msgid "não foi possível conectar"
+msgstr "δεν ήταν δυνατή η σύνδεση"
+
+msgid "não respondeu a tempo"
+msgstr "δεν απάντησε εγκαίρως"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "αυτή η διεύθυνση δεν βρέθηκε στο δίκτυο"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "ο χρήστης, ο κωδικός πρόσβασης ή το κλειδί δεν έγιναν δεκτά"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "το πιστοποιητικό της δεν είναι αξιόπιστο για τα Windows: αν η συσκευή είναι δική σας, επιλέξτε να γίνει δεκτό το δικό της πιστοποιητικό"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "η σύνδεση απορρίφθηκε: ελέγξτε αν η υπηρεσία είναι ενεργοποιημένη στη συσκευή"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "δεν υπάρχει διαδρομή στο δίκτυο προς αυτήν τη διεύθυνση"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "δεν έχει επιλεγεί αισθητήρας σε αυτήν την πηγή"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "ο διακομιστής δεν επιτρέπει σε αυτόν τον χρήστη να διαβάσει τα επιλεγμένα θέματα"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "αναμονή για το πρώτο μήνυμα αυτού του θέματος"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "η πηγή απάντησε, αλλά χωρίς αυτήν την τιμή"
+
+msgid "esperando a primeira resposta"
+msgstr "αναμονή για την πρώτη απάντηση"
+
+msgid "última leitura: {0}"
+msgstr "τελευταία ανάγνωση: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "η διεύθυνση δεν είναι σωστή: πρέπει να αρχίζει με http:// ή https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "αυτό που απάντησε δεν υποστηρίζει MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "ο διακομιστής απάντησε, αλλά αυτή η σελίδα δεν υπάρχει"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "ο διακομιστής ζήτησε αναμονή: πάρα πολλά αιτήματα"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "ο διακομιστής απάντησε με το σφάλμα {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "η απάντηση είναι πολύ μεγάλη για να προέρχεται από αισθητήρα"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "ο διακομιστής δεν δέχτηκε τη σύνδεση"
+
+msgid "o servidor fechou a conexão"
+msgstr "ο διακομιστής έκλεισε τη σύνδεση"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "ο διακομιστής δεν επιτρέπει την προβολή της λίστας θεμάτων: προσθέστε το δικό σας μη αυτόματα"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "η συσκευή απέρριψε το αίτημα (σφάλμα {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "η ασφαλής σύνδεση δεν έγινε δεκτή ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "η ασφαλής σύνδεση πρέπει να ξεκινήσει από την αρχή"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "η υπηρεσία απάντησε με μη αναμενόμενο τρόπο"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "τα Windows δεν αναφέρουν πού βρίσκεται ο υπολογιστής: ενεργοποιήστε την τοποθεσία στις Ρυθμίσεις τους, και για τις εφαρμογές υπολογιστή"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "αυτά τα Windows δεν έχουν την υπηρεσία τοποθεσίας: επιλέξτε την πόλη"
+
+msgid "falta escolher o lugar"
+msgstr "δεν έχει επιλεγεί ακόμη ο τόπος"
+
+msgid "Nome do aparelho"
+msgstr "Όνομα συσκευής"
+
+msgid "Ligado há"
+msgstr "Χρόνος λειτουργίας"
+
+msgid "Uso de {0}"
+msgstr "Χρήση: {0}"
+
+msgid "Autonomia"
+msgstr "Αυτονομία"
+
+msgid "Tensão da bateria"
+msgstr "Τάση μπαταρίας"
+
+msgid "Temperatura da bateria"
+msgstr "Θερμοκρασία μπαταρίας"
+
+msgid "Tempo na bateria"
+msgstr "Χρόνος με μπαταρία"
+
+msgid "Tensão de entrada"
+msgstr "Τάση εισόδου"
+
+msgid "Corrente de saída"
+msgstr "Ρεύμα εξόδου"
+
+msgid "Consumo na saída"
+msgstr "Ισχύς εξόδου"
+
+msgid "Carga na saída"
+msgstr "Φορτίο εξόδου"
+
+msgid "Alimentado por"
+msgstr "Τροφοδοσία από"
+
+msgid "Desvio"
+msgstr "Παράκαμψη"
+
+msgid "Elevando a tensão"
+msgstr "Ανύψωση της τάσης"
+
+msgid "Reduzindo a tensão"
+msgstr "Μείωση της τάσης"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, φάση {1}"
+
+msgid "Páginas impressas"
+msgstr "Εκτυπωμένες σελίδες"
+
+msgid "desde que foi fabricada"
+msgstr "από την κατασκευή του"
+
+msgid "quanto resta, pela impressora"
+msgstr "όσο απομένει, σύμφωνα με τον εκτυπωτή"
+
+msgid "Temperatura do sistema"
+msgstr "Θερμοκρασία συστήματος"
+
+msgid "Temperatura da placa"
+msgstr "Θερμοκρασία πλακέτας"
+
+msgid "{0}, ligada"
+msgstr "{0}, συνδεδεμένη"
+
+msgid "{0}, recebendo"
+msgstr "{0}, λήψη"
+
+msgid "{0}, enviando"
+msgstr "{0}, αποστολή"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "δεδομένα από το Open-Meteo.com, με άδεια CC BY 4.0, δωρεάν για μη εμπορική χρήση"
+
+msgid "dados de wttr.in"
+msgstr "δεδομένα από το wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "δεδομένα από το 7timer.info, από το αμερικανικό μοντέλο GFS: μόνο πρόγνωση, χωρίς μέτρηση"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "δεδομένα από το brightsky.dev, από τους σταθμούς της γερμανικής μετεωρολογικής υπηρεσίας (DWD): μόνο στη Γερμανία και γύρω από αυτήν"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Αυτόματα: η πρώτη που θα απαντήσει"
+
+msgid "hoje"
+msgstr "σήμερα"
+
+msgid "amanhã"
+msgstr "αύριο"
+
+msgid "depois de amanhã"
+msgstr "μεθαύριο"
+
+msgid "Sensação térmica"
+msgstr "Αίσθηση θερμοκρασίας"
+
+msgid "Céu"
+msgstr "Ουρανός"
+
+msgid "Ponto de orvalho"
+msgstr "Σημείο δρόσου"
+
+msgid "Chuva agora"
+msgstr "Βροχή τώρα"
+
+msgid "Nuvens"
+msgstr "Σύννεφα"
+
+msgid "Rajadas"
+msgstr "Ριπές ανέμου"
+
+msgid "Direção do vento"
+msgstr "Κατεύθυνση ανέμου"
+
+msgid "Visibilidade"
+msgstr "Ορατότητα"
+
+msgid "Índice ultravioleta"
+msgstr "Δείκτης UV"
+
+msgid "Dia lá fora"
+msgstr "Φως ημέρας έξω"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Ποιότητα αέρα (δείκτης ΗΠΑ)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Λεπτά σωματίδια (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Σωματίδια (PM10)"
+
+msgid "Ozônio"
+msgstr "Όζον"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Διοξείδιο του αζώτου"
+
+msgid "Dióxido de enxofre"
+msgstr "Διοξείδιο του θείου"
+
+msgid "Máxima de {0}"
+msgstr "Μέγιστη {0}"
+
+msgid "Mínima de {0}"
+msgstr "Ελάχιστη {0}"
+
+msgid "Céu de {0}"
+msgstr "Ουρανός {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Πιθανότητα βροχής {0}"
+
+msgid "Chuva de {0}"
+msgstr "Βροχή {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Ισχυρότερος άνεμος {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Μέγιστος δείκτης UV {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Ανατολή ηλίου {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Δύση ηλίου {0}"
+
+msgid "Céu limpo"
+msgstr "Καθαρός ουρανός"
+
+msgid "Quase limpo"
+msgstr "Κυρίως αίθριος"
+
+msgid "Parcialmente nublado"
+msgstr "Μερική συννεφιά"
+
+msgid "Nublado"
+msgstr "Συννεφιά"
+
+msgid "Nevoeiro"
+msgstr "Ομίχλη"
+
+msgid "Nevoeiro com geada"
+msgstr "Παγωμένη ομίχλη"
+
+msgid "Garoa fraca"
+msgstr "Ασθενές ψιλόβροχο"
+
+msgid "Garoa"
+msgstr "Ψιλόβροχο"
+
+msgid "Garoa forte"
+msgstr "Έντονο ψιλόβροχο"
+
+msgid "Garoa congelante fraca"
+msgstr "Ασθενές παγωμένο ψιλόβροχο"
+
+msgid "Garoa congelante"
+msgstr "Παγωμένο ψιλόβροχο"
+
+msgid "Chuva fraca"
+msgstr "Ασθενής βροχή"
+
+msgid "Chuva forte"
+msgstr "Ισχυρή βροχή"
+
+msgid "Chuva congelante fraca"
+msgstr "Ασθενής παγωμένη βροχή"
+
+msgid "Chuva congelante"
+msgstr "Παγωμένη βροχή"
+
+msgid "Neve fraca"
+msgstr "Ασθενής χιονόπτωση"
+
+msgid "Neve"
+msgstr "Χιόνι"
+
+msgid "Neve forte"
+msgstr "Ισχυρή χιονόπτωση"
+
+msgid "Neve em grãos"
+msgstr "Κόκκοι χιονιού"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Ασθενείς μπόρες"
+
+msgid "Pancadas de chuva"
+msgstr "Μπόρες"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Ισχυρές μπόρες"
+
+msgid "Pancadas de neve"
+msgstr "Μπόρες χιονιού"
+
+msgid "Pancadas de neve fortes"
+msgstr "Ισχυρές μπόρες χιονιού"
+
+msgid "Trovoada"
+msgstr "Καταιγίδα"
+
+msgid "Trovoada com granizo"
+msgstr "Καταιγίδα με χαλάζι"
+
+msgid "Trovoada com granizo forte"
+msgstr "Καταιγίδα με ισχυρό χαλάζι"
+
+msgid "Números"
+msgstr "Αριθμοί"
+
+msgid "Cifrada (TLS)"
+msgstr "Κρυπτογραφημένη (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Διακομιστής MQTT"

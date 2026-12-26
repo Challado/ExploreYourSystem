@@ -21459,3 +21459,630 @@ msgstr "送信を許可"
 
 msgid "barram a saída"
 msgstr "送信をブロック"
+
+msgid "Clima"
+msgstr "天気"
+
+msgid "Clima e sensores externos"
+msgstr "天気と外部センサー"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "天気と外部センサー — 登録なし: 右クリックしてください"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "センサーのしきい値、外部センサー、プログラムごとに常に適用する設定、ツール。"
+
+msgid "Sensores externos"
+msgstr "外部センサー"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "外部センサー (天気、SNMP、MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "外部センサー (アイコンに表示するもの)"
+
+msgid "Clima: o céu"
+msgstr "天気: 空模様"
+
+msgid "Ícone de clima"
+msgstr "天気アイコン"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "天気と外部センサーのアイコン"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "天気と外部センサーのアイコンを表示"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "天気と外部センサーのアイコンを通知領域に表示"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "天気と外部センサーのアイコンに表示 (1 つ目)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "天気と外部センサーのアイコンに表示 (2 つ目)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "天気: 上に空模様の絵、下に 1 つ目のセンサー"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "天気: 空模様の絵のみ"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "天気の色 (黄と青)"
+
+msgid "O primeiro do cadastro"
+msgstr "最初に登録したもの"
+
+msgid "O segundo do cadastro"
+msgstr "2 番目に登録したもの"
+
+msgid "Endereço ou lugar"
+msgstr "アドレスまたは場所"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "外の天気、ネットワーク機器、スマート ホーム、または数値で応答する任意のアドレス。プログラムは読み取るだけで、相手側は何も変更しません。"
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "オフにすると、その情報源への問い合わせは行われません。"
+
+msgid "Acrescentar ▾"
+msgstr "追加 ▾"
+
+msgid "Editar…"
+msgstr "編集…"
+
+msgid "Ler agora"
+msgstr "今すぐ読み取る"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} を削除しますか? そのセンサーは一覧、アイコン、ポップアップから消えます。"
+
+msgid "Onde este computador está"
+msgstr "このコンピューターの現在地"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "このコンピューターの現在地 (Windows の位置情報を使用)"
+
+msgid "Clima daqui"
+msgstr "現在地の天気"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "ネットワーク機器 (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Web アドレス (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "都市を検索"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "サービスに送られるのは、約 1 キロメートル単位に丸めた場所の位置だけです。どのサービスも無料で、登録は不要です。"
+
+msgid "Comunidade"
+msgstr "コミュニティ"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (古い機器)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "ルーター、ネットワーク対応 UPS、プリンター、NAS: 通常、SNMP はオフになっています。コミュニティは読み取り用のパスワード (空欄の場合は \"public\") で、暗号化されずに送信されます。"
+
+msgid "Usuário e senha"
+msgstr "ユーザーとパスワード"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "暗号化なし (家庭内)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "暗号化 (TLS)、機器自身の証明書を受け入れる"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "プログラムはチェックしたトピックを受信するだけで、発行は一切しません。検索では 6 秒間すべてのトピックを受信し、その間に流れたものとサーバーが保持しているものを表示します。"
+
+msgid "Certificado"
+msgstr "証明書"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows が信頼していること"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "機器自身の証明書を受け入れる"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "JSON または数値だけで応答するページ。ユーザーを指定しない場合、パスワードはアクセス キー (Bearer) として送信されます。パスワードがある場合は https:// をお勧めします。"
+
+msgid "Ler a cada"
+msgstr "読み取り間隔"
+
+msgid "30 minutos"
+msgstr "30 分"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "センサー: 表示するものをチェックしてください"
+
+msgid "Valor agora"
+msgstr "現在の値"
+
+msgid "Onde está"
+msgstr "場所"
+
+msgid "Procurar o que há"
+msgstr "利用できる項目を検索"
+
+msgid "Acrescentar à mão…"
+msgstr "手動で追加…"
+
+msgid "Nome, medida e conta…"
+msgstr "名前、測定値、計算式…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "都市を入力して \"都市を検索\" を使うか、Windows の位置情報をチェックしてください。"
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "アドレスを入力して \"利用できる項目を検索\" を使ってください。"
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0)、wttr.in、7timer.info の順: 応答がなければ次のサービスを使います。"
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "先に場所を選んでください。都市を入力して \"都市を検索\" を使います。"
+
+msgid "Escreva antes o endereço."
+msgstr "先にアドレスを入力してください。"
+
+msgid "Escutando por seis segundos…"
+msgstr "6 秒間受信しています…"
+
+msgid "Procurando…"
+msgstr "検索しています…"
+
+msgid "Procurando a cidade…"
+msgstr "都市を検索しています…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "コンピューターの現在地を Windows に問い合わせています…"
+
+msgid "Não deu certo: {0}."
+msgstr "うまくいきませんでした: {0}。"
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "この名前の場所はありません。都市の名前だけを入力してください。"
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "応答はありましたが、センサーとして使えるものがありません。"
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "表示するセンサーをチェックして、OK で確定してください。"
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows からコンピューターの現在地を取得できませんでした。Windows の設定で位置情報がオフになっているか、デスクトップ アプリに対してのみオフになっている可能性があります。"
+
+msgid "Abrir as Configurações?"
+msgstr "設定を開きますか?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "センサーを 1 つ以上チェックしてください。一覧が空の場合は、\"利用できる項目を検索\" を使ってください。"
+
+msgid "Escreva o nome da cidade."
+msgstr "都市の名前を入力してください。"
+
+msgid "Número (OID)"
+msgstr "番号 (OID)"
+
+msgid "Tópico"
+msgstr "トピック"
+
+msgid "Caminho no JSON"
+msgstr "JSON 内のパス"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "応答が値だけの場合は空欄。それ以外は名前をドットでつなぎます: 部屋.温度、一覧[0].値"
+
+msgid "Multiplicar por"
+msgstr "掛ける数"
+
+msgid "E somar"
+msgstr "足す数"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "計算式は、読み取った数値を測定単位に換算します。10 分の 1 度単位から度にするには 0.1 を掛けます。華氏からは 0.5556 を掛けて −17.78 を足します。測定値の種類を変更すると、グラフは最初からやり直しになります。"
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "番号 (OID) は 1.3.6.1.2.1.1.3.0 のような形式です。数字とドットだけを使います。"
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "ワイルドカードの + と # を使わずに、トピック全体を入力してください。"
+
+msgid "Dê um nome ao sensor."
+msgstr "センサーに名前を付けてください。"
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "計算式には 0.1 や −5 のような数値だけを入力してください。"
+
+msgid "Porcentagem"
+msgstr "割合"
+
+msgid "Porcentagens"
+msgstr "割合 (%)"
+
+msgid "Liga e desliga"
+msgstr "オン/オフ"
+
+msgid "Vento"
+msgstr "風"
+
+msgid "Chuva"
+msgstr "雨"
+
+msgid "Direção"
+msgstr "方向"
+
+msgid "Partículas"
+msgstr "粒子"
+
+msgid "Gás"
+msgstr "ガス"
+
+msgid "Ruído"
+msgstr "騒音"
+
+msgid "Distância"
+msgstr "距離"
+
+msgid "Peso"
+msgstr "重量"
+
+msgid "Volume"
+msgstr "体積"
+
+msgid "Número"
+msgstr "数値"
+
+msgid "não foi possível conectar"
+msgstr "接続できませんでした"
+
+msgid "não respondeu a tempo"
+msgstr "時間内に応答がありませんでした"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "このアドレスはネットワーク上に見つかりませんでした"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "ユーザー、パスワード、またはキーが受け入れられませんでした"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "証明書が Windows に信頼されていません。自分の機器であれば、機器自身の証明書を受け入れる設定を選んでください"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "接続が拒否されました。機器でサービスがオンになっているか確認してください"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "このアドレスへのネットワーク経路がありません"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "この情報源で選択されたセンサーはありません"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "選択したトピックをこのユーザーが読み取ることを、サーバーが許可していません"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "このトピックの最初のメッセージを待っています"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "情報源は応答しましたが、この値がありません"
+
+msgid "esperando a primeira resposta"
+msgstr "最初の応答を待っています"
+
+msgid "última leitura: {0}"
+msgstr "最後の読み取り: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "アドレスが正しくありません。http:// または https:// で始まります"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "応答した相手は MQTT に対応していません"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "サーバーは応答しましたが、このページは存在しません"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "サーバーから待つように求められました。要求が多すぎます"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "サーバーがエラー {0} を返しました"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "応答が大きすぎて、センサーのものとは考えられません"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "サーバーが接続を受け入れませんでした"
+
+msgid "o servidor fechou a conexão"
+msgstr "サーバーが接続を閉じました"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "サーバーがトピックの一覧の表示を許可していません。手動で追加してください"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "機器が要求を拒否しました (エラー {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "セキュリティで保護された接続が受け入れられませんでした ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "セキュリティで保護された接続をやり直す必要があります"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "サービスが予期しない応答を返しました"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "コンピューターの現在地を Windows から取得できません。Windows の設定で、デスクトップ アプリも含めて位置情報をオンにしてください"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "この Windows には位置情報サービスがありません。都市を選んでください"
+
+msgid "falta escolher o lugar"
+msgstr "場所がまだ選ばれていません"
+
+msgid "Nome do aparelho"
+msgstr "デバイス名"
+
+msgid "Ligado há"
+msgstr "稼働時間"
+
+msgid "Uso de {0}"
+msgstr "{0} の使用率"
+
+msgid "Autonomia"
+msgstr "バッテリ駆動可能時間"
+
+msgid "Tensão da bateria"
+msgstr "バッテリの電圧"
+
+msgid "Temperatura da bateria"
+msgstr "バッテリの温度"
+
+msgid "Tempo na bateria"
+msgstr "バッテリでの動作時間"
+
+msgid "Tensão de entrada"
+msgstr "入力電圧"
+
+msgid "Corrente de saída"
+msgstr "出力電流"
+
+msgid "Consumo na saída"
+msgstr "出力電力"
+
+msgid "Carga na saída"
+msgstr "出力負荷"
+
+msgid "Alimentado por"
+msgstr "給電元"
+
+msgid "Desvio"
+msgstr "バイパス"
+
+msgid "Elevando a tensão"
+msgstr "電圧を昇圧中"
+
+msgid "Reduzindo a tensão"
+msgstr "電圧を降圧中"
+
+msgid "{0}, fase {1}"
+msgstr "{0}、相 {1}"
+
+msgid "Páginas impressas"
+msgstr "印刷ページ数"
+
+msgid "desde que foi fabricada"
+msgstr "製造時からの累計"
+
+msgid "quanto resta, pela impressora"
+msgstr "プリンターが報告する残量"
+
+msgid "Temperatura do sistema"
+msgstr "システムの温度"
+
+msgid "Temperatura da placa"
+msgstr "ボードの温度"
+
+msgid "{0}, ligada"
+msgstr "{0}、接続"
+
+msgid "{0}, recebendo"
+msgstr "{0}、受信中"
+
+msgid "{0}, enviando"
+msgstr "{0}、送信中"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "データ提供: Open-Meteo.com、CC BY 4.0 ライセンス、非商用利用は無料"
+
+msgid "dados de wttr.in"
+msgstr "データ提供: wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "データ提供: 7timer.info、米国の GFS モデルによる予報のみ (実測なし)"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "データ提供: brightsky.dev、ドイツ気象局 (DWD) の観測所による (ドイツとその周辺のみ)"
+
+msgid "Automático: o primeiro que responder"
+msgstr "自動: 最初に応答したもの"
+
+msgid "hoje"
+msgstr "今日"
+
+msgid "amanhã"
+msgstr "明日"
+
+msgid "depois de amanhã"
+msgstr "明後日"
+
+msgid "Sensação térmica"
+msgstr "体感温度"
+
+msgid "Céu"
+msgstr "空模様"
+
+msgid "Ponto de orvalho"
+msgstr "露点"
+
+msgid "Chuva agora"
+msgstr "現在の雨"
+
+msgid "Nuvens"
+msgstr "雲量"
+
+msgid "Rajadas"
+msgstr "突風"
+
+msgid "Direção do vento"
+msgstr "風向"
+
+msgid "Visibilidade"
+msgstr "視程"
+
+msgid "Índice ultravioleta"
+msgstr "UV 指数"
+
+msgid "Dia lá fora"
+msgstr "外は日中"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "大気質 (米国指数)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "微小粒子状物質 (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "粒子状物質 (PM10)"
+
+msgid "Ozônio"
+msgstr "オゾン"
+
+msgid "Dióxido de nitrogênio"
+msgstr "二酸化窒素"
+
+msgid "Dióxido de enxofre"
+msgstr "二酸化硫黄"
+
+msgid "Máxima de {0}"
+msgstr "{0}の最高気温"
+
+msgid "Mínima de {0}"
+msgstr "{0}の最低気温"
+
+msgid "Céu de {0}"
+msgstr "{0}の空模様"
+
+msgid "Chance de chuva de {0}"
+msgstr "{0}の降水確率"
+
+msgid "Chuva de {0}"
+msgstr "{0}の降水量"
+
+msgid "Vento máximo de {0}"
+msgstr "{0}の最大風速"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "{0}の最大 UV 指数"
+
+msgid "Nascer do sol de {0}"
+msgstr "{0}の日の出"
+
+msgid "Pôr do sol de {0}"
+msgstr "{0}の日の入り"
+
+msgid "Céu limpo"
+msgstr "快晴"
+
+msgid "Quase limpo"
+msgstr "おおむね晴れ"
+
+msgid "Parcialmente nublado"
+msgstr "所により曇り"
+
+msgid "Nublado"
+msgstr "曇り"
+
+msgid "Nevoeiro"
+msgstr "霧"
+
+msgid "Nevoeiro com geada"
+msgstr "着氷性の霧"
+
+msgid "Garoa fraca"
+msgstr "弱い霧雨"
+
+msgid "Garoa"
+msgstr "霧雨"
+
+msgid "Garoa forte"
+msgstr "強い霧雨"
+
+msgid "Garoa congelante fraca"
+msgstr "弱い着氷性の霧雨"
+
+msgid "Garoa congelante"
+msgstr "着氷性の霧雨"
+
+msgid "Chuva fraca"
+msgstr "弱い雨"
+
+msgid "Chuva forte"
+msgstr "強い雨"
+
+msgid "Chuva congelante fraca"
+msgstr "弱い着氷性の雨"
+
+msgid "Chuva congelante"
+msgstr "着氷性の雨"
+
+msgid "Neve fraca"
+msgstr "弱い雪"
+
+msgid "Neve"
+msgstr "雪"
+
+msgid "Neve forte"
+msgstr "強い雪"
+
+msgid "Neve em grãos"
+msgstr "霧雪"
+
+msgid "Pancadas de chuva fracas"
+msgstr "弱いにわか雨"
+
+msgid "Pancadas de chuva"
+msgstr "にわか雨"
+
+msgid "Pancadas de chuva fortes"
+msgstr "強いにわか雨"
+
+msgid "Pancadas de neve"
+msgstr "にわか雪"
+
+msgid "Pancadas de neve fortes"
+msgstr "強いにわか雪"
+
+msgid "Trovoada"
+msgstr "雷雨"
+
+msgid "Trovoada com granizo"
+msgstr "ひょうを伴う雷雨"
+
+msgid "Trovoada com granizo forte"
+msgstr "激しいひょうを伴う雷雨"
+
+msgid "Números"
+msgstr "数値"
+
+msgid "Cifrada (TLS)"
+msgstr "暗号化 (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT サーバー"

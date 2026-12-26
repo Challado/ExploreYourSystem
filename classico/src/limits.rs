@@ -8,6 +8,7 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use crate::config::Config;
+use crate::outside::Kind;
 use crate::sensors::Reading;
 use crate::text::*;
 
@@ -35,12 +36,17 @@ pub enum Unit {
     Wait,
     /// dBm: a força de um rádio, sempre negativa.
     Signal,
+    /// De um sensor externo, em milésimos; pode ser negativo.
+    Outside(Kind),
 }
 
 impl Unit {
     pub fn text(self, value: i64) -> String {
         if self == Unit::Signal {
             return format!("{value} dBm");
+        }
+        if let Unit::Outside(kind) = self {
+            return kind.text(value);
         }
         let value = value.max(0) as u64;
         match self {
@@ -77,6 +83,7 @@ impl Unit {
             Unit::Megahertz => "MHz",
             Unit::Wait => "ms",
             Unit::Signal => "dBm",
+            Unit::Outside(kind) => kind.unit(),
         }
     }
 
@@ -89,6 +96,8 @@ impl Unit {
             Unit::Traffic(true) => value * 8 / 100,
             Unit::Power | Unit::Energy => value / 100,
             Unit::Wait => value,
+            Unit::Outside(Kind::Voltage | Kind::Current) => value * 10,
+            Unit::Outside(_) => value / 100,
             _ => value * 10,
         }
     }
@@ -165,6 +174,12 @@ pub fn convert_traffic(config: &mut Config, to_bits: bool) {
             config.set(&name, write(rule));
         }
     }
+    for (source, item) in crate::outside::load(config).iter().flat_map(|source| source.items.iter().map(move |item| (source, item))).filter(|(_, item)| item.kind == Kind::Traffic) {
+        let key = source.key(item);
+        if let Some(rule) = rule(config, &key) {
+            config.set(&setting(&key), write(Rule { low: rule.low.map(turn), high: rule.high.map(turn) }));
+        }
+    }
 }
 
 pub fn write(rule: Rule) -> String {
@@ -179,6 +194,9 @@ pub fn disk_choice(config: &Config) -> usize {
 /// Os limites que valem para uma leitura: os da pessoa ou, sem eles, os das
 /// Opções.
 pub fn in_force(config: &Config, reading: &Reading) -> Vec<Limit> {
+    if !reading.measurable() {
+        return Vec::new();
+    }
     if let Some(rule) = rule(config, &reading.key) {
         let limit = |value: Option<i64>, below| value.map(|tenths| Limit { tenths, below, own: true });
         return limit(rule.high, false).into_iter().chain(limit(rule.low, true)).collect();
@@ -206,10 +224,10 @@ pub fn parse(text: &str) -> Option<i64> {
     parse_as(text, &region(0xE, ","), &region(0xF, "."))
 }
 
-/// Na unidade do sensor: só o sinal de um rádio fica abaixo de zero.
+/// Na unidade do sensor: só o sinal de um rádio e o que vem de fora ficam abaixo de zero.
 pub fn parse_in(text: &str, unit: Unit) -> Option<i64> {
     match text.trim().strip_prefix(['-', '−']) {
-        Some(rest) if unit == Unit::Signal => parse(rest).map(|value| -value),
+        Some(rest) if matches!(unit, Unit::Signal | Unit::Outside(_)) => parse(rest).map(|value| -value),
         _ => parse(text),
     }
 }
@@ -277,7 +295,8 @@ impl Guard {
         let value = unit.tenths(value);
         if !limit.passed(value) {
             heat.since = None;
-            let slack = if matches!(unit, Unit::Celsius | Unit::Percent | Unit::PerMille) { 50 } else { limit.tenths / 20 };
+            let wide = matches!(unit, Unit::Celsius | Unit::Percent | Unit::PerMille) || matches!(unit, Unit::Outside(kind) if kind.percent() || kind == Kind::Temperature);
+            let slack = if wide { 50 } else { limit.tenths.abs() / 20 };
             if (value - limit.tenths).abs() >= slack {
                 heat.told = false;
             }
@@ -324,7 +343,7 @@ impl Alert {
         };
         let what = if reading.disk_heat { reading.device.clone() } else { format!("{}, {}", reading.device, reading.label) };
         let limit = fill("limite {0}", &[&limit.value(reading.unit)]);
-        Self { title, text: format!("{what}: {} ({limit})", reading.unit.text(reading.value)), page: crate::pages::SENSORS, key: reading.key.clone() }
+        Self { title, text: format!("{what}: {} ({limit})", reading.now()), page: crate::pages::SENSORS, key: reading.key.clone() }
     }
 }
 

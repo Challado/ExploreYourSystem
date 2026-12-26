@@ -18,6 +18,7 @@ use crate::config::{Config, open};
 use crate::disks::{Load, OLDEST, Rates, about, read_load};
 use crate::hardware::Clock;
 use crate::limits::{self, Alert, Guard, Limit, Unit};
+use crate::outside::Shown;
 use crate::pages::{Cell, Node, Row, Target, drives, swapped};
 use crate::past::{History, UNKNOWN};
 use crate::sys::{Sys, percent_or_none, u16_at, windows};
@@ -35,7 +36,8 @@ const BOARD_MS: u32 = 3_000;
 pub const DIRECT: &str = "sensors.direct";
 
 /// Os ramos da página, na ordem dela: a chave e o nome.
-const ROOTS: [(&str, &str); 7] = [("cpu", "Processador"), ("memory", "Memória"), ("windows", "Windows"), ("board", BOARD), ("battery", "Bateria"), ("disk", "Discos"), ("net", "Placas de rede")];
+const ROOTS: [(&str, &str); 8] = [("cpu", "Processador"), ("memory", "Memória"), ("windows", "Windows"), ("board", BOARD), ("battery", "Bateria"), ("disk", "Discos"), ("net", "Placas de rede"), (OUTSIDE, "Sensores externos")];
+const OUTSIDE: &str = "outside";
 const BOARD: &str = "Placa-mãe";
 
 struct Disk {
@@ -68,12 +70,23 @@ pub struct Reading {
     pub label: String,
     pub value: i64,
     pub unit: Unit,
+    /// O que ela diz, quando não é um número; aí não tem limite nem gráfico.
+    pub words: String,
     detail: String,
     /// A temperatura principal de um disco, que tem um limite nas Opções.
     pub disk_heat: bool,
 }
 
 impl Reading {
+    pub fn measurable(&self) -> bool {
+        self.words.is_empty()
+    }
+
+    /// O valor de agora, por extenso.
+    pub fn now(&self) -> String {
+        if self.measurable() { self.unit.text(self.value) } else { self.words.clone() }
+    }
+
     /// Numa linha só, com o aparelho quando ele não é o próprio ramo.
     pub fn short(&self) -> String {
         if self.group == self.root { self.label.clone() } else { format!("{} · {}", self.label, self.device) }
@@ -110,17 +123,27 @@ pub fn chart_setting(key: &str) -> String {
     format!("chart.{}", key.replace(['=', '\r', '\n'], "-"))
 }
 
-/// Uma medida como os gráficos a guardam. O sinal de um rádio é negativo.
+/// Uma medida como os gráficos a guardam: o que pode ser negativo soma um tanto, e o que vem de
+/// fora vai em centésimos.
 pub fn drawn(unit: Unit, value: i64) -> u32 {
-    (value + if unit == Unit::Signal { SIGNAL_FLOOR } else { 0 }).clamp(0, UNKNOWN as i64 - 1) as u32
+    let value = if matches!(unit, Unit::Outside(_)) { value / 10 } else { value };
+    value.saturating_add(zero(unit) as i64).clamp(0, UNKNOWN as i64 - 1) as u32
 }
 
 pub fn undrawn(unit: Unit, value: u32) -> i64 {
-    value as i64 - if unit == Unit::Signal { SIGNAL_FLOOR } else { 0 }
+    let value = value as i64 - zero(unit) as i64;
+    if matches!(unit, Unit::Outside(_)) { value * 10 } else { value }
 }
 
-/// O zero dos gráficos de sinal, em -dBm.
-const SIGNAL_FLOOR: i64 = 120;
+/// Onde fica o zero desta medida, como ela é guardada.
+pub fn zero(unit: Unit) -> u32 {
+    match unit {
+        // O sinal de um rádio não desce de -120 dBm.
+        Unit::Signal => 120,
+        Unit::Outside(_) => 100_000_000,
+        _ => 0,
+    }
+}
 
 pub struct Sensors {
     disks: Vec<Disk>,
@@ -469,7 +492,8 @@ impl Sensors {
         }
         self.readings = self.measure(sys, config.on("net.bits", false)).into_iter().map(|reading| (limits::in_force(config, &reading), reading)).map(|(limits, reading)| (reading, limits)).collect();
         let chosen = config.names("chart.");
-        for (reading, limits) in &self.readings {
+        let on_tray = crate::tray::outside_keys(config);
+        for (reading, limits) in self.readings.iter().filter(|(reading, _)| reading.measurable()) {
             let at = match self.range.iter().position(|seen| seen.key == reading.key) {
                 Some(at) => at,
                 None => {
@@ -479,7 +503,7 @@ impl Sensors {
             };
             let seen = &mut self.range[at];
             (seen.low, seen.high, seen.sum, seen.count) = (seen.low.min(reading.value), seen.high.max(reading.value), seen.sum.saturating_add(reading.value), seen.count + 1);
-            let kept = matches!(reading.unit, Unit::Celsius | Unit::Power) || DRAWN.contains(&reading.key.as_str()) || !chosen.is_empty() && chosen.contains(&chart_setting(&reading.key));
+            let kept = matches!(reading.unit, Unit::Celsius | Unit::Power) || DRAWN.contains(&reading.key.as_str()) || on_tray.contains(&reading.key) || !chosen.is_empty() && chosen.contains(&chart_setting(&reading.key));
             if kept {
                 seen.past.get_or_insert_with(|| (reading.unit, History::default()));
                 seen.now = drawn(reading.unit, reading.value);
@@ -506,7 +530,7 @@ impl Sensors {
     fn measure(&self, sys: &Sys, bits: bool) -> Vec<Reading> {
         let mut out = Vec::new();
         let mut push = |root: &'static str, group: &str, device: &str, name: &str, label: String, value: i64, unit: Unit, detail: String| {
-            out.push(Reading { key: format!("{group}|{name}"), root, group: group.to_string(), device: device.to_string(), label, value, unit, detail, disk_heat: false });
+            out.push(Reading { key: format!("{group}|{name}"), root, group: group.to_string(), device: device.to_string(), label, value, unit, words: String::new(), detail, disk_heat: false });
         };
 
         let device = root_name("cpu");
@@ -696,6 +720,16 @@ impl Sensors {
             }
         }
 
+        for device in crate::outside::devices(bits) {
+            for line in device.lines {
+                let (value, unit, words) = match line.value {
+                    Shown::Number(value, unit) => (value, unit, String::new()),
+                    Shown::Words(words) => (0, Unit::Count, words),
+                };
+                out.push(Reading { key: line.key, root: OUTSIDE, group: device.group.clone(), device: device.name.clone(), label: line.name, value, unit, words, detail: line.detail, disk_heat: false });
+            }
+        }
+
         for disk in &self.disks {
             // A primeira temperatura é a do disco; a do ar só na falta dela.
             if let Some(heat) = out.iter_mut().find(|r| r.group == disk.key && r.unit == Unit::Celsius) {
@@ -731,7 +765,7 @@ impl Sensors {
 
     /// Para a ficha da placa-mãe: o nome, o valor e o detalhe de cada um.
     pub fn board_now(&self) -> Vec<(String, String, String)> {
-        self.readings.iter().map(|(reading, _)| reading).filter(|reading| reading.root == "board").map(|reading| (reading.label.clone(), reading.unit.text(reading.value), reading.detail.clone())).collect()
+        self.readings.iter().map(|(reading, _)| reading).filter(|reading| reading.root == "board").map(|reading| (reading.label.clone(), reading.now(), reading.detail.clone())).collect()
     }
 
     /// Por que não há nada da placa-mãe.
@@ -741,6 +775,11 @@ impl Sensors {
             (_, None) => "há como ler o chip da placa: Opções, aba Sensores",
             _ => "nenhum chip conhecido respondeu",
         }
+    }
+
+    /// As fontes de fora mudaram: o que se guardou delas pode já ser de outra medida.
+    pub fn forget_outside(&mut self) {
+        self.range.retain(|seen| !seen.key.starts_with(crate::outside::GROUP));
     }
 
     pub fn all(&self) -> &[(Reading, Vec<Limit>)] {
@@ -765,7 +804,9 @@ impl Sensors {
 
     pub fn rows(&self) -> Vec<Row> {
         let mut rows = Vec::new();
-        for (root, name) in ROOTS {
+        // O que vem de fora só existe se a pessoa cadastrou alguma fonte.
+        let any = |root: &str| self.readings.iter().any(|(reading, _)| reading.root == root);
+        for (root, name) in ROOTS.into_iter().filter(|(root, _)| *root != OUTSIDE || any(OUTSIDE)) {
             rows.push(node(root, None, tr(name)));
             let start = rows.len();
             self.group(root, &mut rows);
@@ -805,16 +846,22 @@ impl Sensors {
         self.group(&disk.key, rows);
     }
 
+    /// Uma linha que só tem palavras ("Nublado"): não tem limite, nem gráfico.
+    pub fn worded(&self, key: &str) -> bool {
+        self.find(key).is_some_and(|(reading, _)| !reading.measurable())
+    }
+
     fn group(&self, group: &str, rows: &mut Vec<Row>) {
         for (reading, limits) in self.readings.iter().filter(|(reading, _)| reading.group == group) {
             let seen = self.range.iter().find(|seen| seen.key == reading.key);
             let [low, middle, high] = seen.map_or([reading.value; 3], |seen| [seen.low, seen.sum / seen.count, seen.high]);
-            let cell = |value: i64| Cell { text: reading.unit.text(value), number: Some(value) };
+            let cell = |value: i64| if reading.measurable() { Cell { text: reading.unit.text(value), number: Some(value) } } else { Cell { text: String::new(), number: None } };
+            let first = Cell { text: reading.now(), ..cell(reading.value) };
             let now = reading.unit.tenths(reading.value);
             let out = if limits.iter().any(|limit| limit.passed(now)) { tr("fora do limite") } else { String::new() };
             let detail = [out.as_str(), &reading.detail].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
             let own = Cell { text: limits_text(reading.unit, limits), number: limits.first().map(|limit| limit.tenths) };
-            let cells = vec![Cell { text: reading.label.clone(), number: None }, cell(reading.value), cell(low), cell(middle), cell(high), own, Cell { text: detail, number: None }];
+            let cells = vec![Cell { text: reading.label.clone(), number: None }, first, cell(low), cell(middle), cell(high), own, Cell { text: detail, number: None }];
             rows.push(Row { key: reading.key.clone(), parent: Some(group.to_string()), cells, target: Target::Sensor(reading.key.clone()), ..Row::default() });
         }
     }
@@ -980,7 +1027,7 @@ mod tests {
         assert_eq!([shown("battery1|Tensão"), shown("battery2|Taxa de carga ou descarga")], ["12_140 V", "22_2 W"]);
         assert_eq!([shown("board|Zona THM0"), shown("board|Entrada 2"), shown("board|Ventoinha 1"), shown("board|Tensão da entrada 2"), shown("board|Ventoinha 2")], ["55 °C", "45 °C", "Parada", "3_296 V", ""]);
         assert_eq!([shown("cpu|Tempo privilegiado"), shown("memory|Páginas buscadas por segundo")], ["10_0 %", "1'234"]);
-        let mut roots: Vec<&str> = list.iter().map(|r| r.root).collect();
+        let mut roots: Vec<&str> = list.iter().map(|r| r.root).filter(|root| *root != OUTSIDE).collect();
         roots.dedup();
         assert_eq!(roots, ["cpu", "memory", "windows", "board", "battery", "disk", "net"]);
         assert_eq!([shown("HD 1|Lido"), shown("HD 1|Pedidos divididos"), shown("net:Placa (AA)|Velocidade do enlace")], ["4_0 MB", "0", "100 Mbps"]);

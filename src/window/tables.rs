@@ -119,6 +119,9 @@ const T_INSIDE: usize = CMD_LATE;
 const T_USAGE_CLEAR: usize = CMD_LATE + 1;
 /// Deixar, ou não, o aparelho da linha acordar o computador (Informações).
 const T_WAKER: usize = CMD_LATE + 2;
+/// Os externos: a caixa deles e, no botão direito de um, os dois lugares do ícone.
+const T_OUTSIDE: usize = CMD_LATE + 3;
+const T_OUTSIDE_ICON: usize = CMD_LATE + 4;
 /// Liga (…+1) ou desliga a árvore lateral; só para testes por mensagem.
 /// As ações de processo sobre a linha de outra aba: + (comando − 1000).
 pub(super) const CMD_ROW_PROCESS: usize = 2600;
@@ -1820,9 +1823,14 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             let icon = selected().is_some_and(|row| with_app(|app| app.metrics.sensors.find(&row.key).is_some()) == Some(true));
             add(T_SENSOR_ICON, "Mostrar no ícone da bandeja (primeiro sensor)", icon);
             add(T_SENSOR_ICON + 1, "Mostrar no ícone da bandeja (segundo sensor)", icon);
+            if selected().is_some_and(|row| row.key.starts_with(crate::outside::DEVICE)) {
+                add(T_OUTSIDE_ICON, "Mostrar no ícone de clima e sensores externos (primeiro)", icon);
+                add(T_OUTSIDE_ICON + 1, "Mostrar no ícone de clima e sensores externos (segundo)", icon);
+            }
             let shown = selected().is_some_and(|row| row.cells.get(crate::sensors::CELL_POPUP).is_some_and(|shown| !shown.is_empty()));
             check(menu, T_SENSOR_POPUP, "Mostrar no popup", shown, icon || shown);
             separator();
+            add(T_OUTSIDE, crate::outsidebox::LABEL, true);
             add(T_SENSORS_KERNEL, "Leitura direta (PawnIO)…", true);
             add(T_SENSORS_RESET, "Zerar mínimos, médias e máximos", true);
             add(T_SENSORS_OPTIONS, "Avisos e gravação…", true);
@@ -1906,6 +1914,7 @@ pub(super) fn run(hwnd: HWND, command: usize) {
             Some(crate::sections::INFORMATION) => crate::information::invalidate(),
             Some(crate::sections::SECURITY) => crate::security::invalidate(),
             Some(crate::sections::HARDWARE) => crate::hardware::invalidate(),
+            Some(crate::sections::SENSORS) => crate::outside::hurry(),
             _ => {}
         }
         return reload();
@@ -1934,9 +1943,18 @@ pub(super) fn run(hwnd: HWND, command: usize) {
     }
     if let Some(place) = command.checked_sub(T_SENSOR_ICON).filter(|place| *place < 2) {
         if let Some(row) = selected() {
-            crate::trayicons::show_sensor(place, row.key);
+            crate::trayicons::show_sensor(crate::tray::HEAT, place, row.key);
         }
         return;
+    }
+    if let Some(place) = command.checked_sub(T_OUTSIDE_ICON).filter(|place| *place < 2) {
+        if let Some(row) = selected() {
+            crate::trayicons::show_sensor(crate::tray::OUTSIDE, place, row.key);
+        }
+        return;
+    }
+    if command == T_OUTSIDE {
+        return crate::outsidebox::open(hwnd);
     }
     if command == T_SENSORS_KERNEL {
         return crate::kernel::setup(hwnd);

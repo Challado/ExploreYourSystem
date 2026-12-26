@@ -1401,3 +1401,36 @@ msgstr "歷史記錄、依程式統計的使用情況以及隨 Windows 啟動的
 
 msgid "As escolhas de agora ficam guardadas em \"{0}\"."
 msgstr "您目前的設定會保存在“{0}”中。"
+
+msgid "Consultar esta fonte"
+msgstr "查詢此來源"
+
+msgid "Acrescentar"
+msgstr "新增"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro, e sem cifra: a dele não existe neste Windows."
+msgstr "僅向服務傳送該地點的座標，精確度約為一公里，且不加密：此版本的 Windows 不支援該服務所用的加密方式。"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer), e sem cifra: neste Windows, só http://."
+msgstr "以 JSON 或單一數字回應的頁面。未填寫使用者時，密碼會作為存取金鑰 (Bearer) 傳送，且不加密：此版本的 Windows 僅支援 http://。"
+
+msgid "Este Windows não sabe cifrar a senha: ela fica legível no arquivo de configurações."
+msgstr "此版本的 Windows 無法加密密碼：密碼會以可讀形式保存在設定檔中。"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\"."
+msgstr "輸入城市並使用「尋找城市」。"
+
+msgid "a conexão foi fechada pelo outro lado"
+msgstr "連線已被對方關閉"
+
+msgid "o endereço não está certo: ele começa com http://"
+msgstr "位址不正確：應以 http:// 開頭"
+
+msgid "só responde com cifra (https), que este Windows não tem"
+msgstr "僅以加密方式 (https) 回應，此版本的 Windows 不支援"
+
+msgid "só responde com cifra (mqtts), que este Windows não tem"
+msgstr "僅以加密方式 (mqtts) 回應，此版本的 Windows 不支援"
+
+msgid "quem respondeu não é um servidor web"
+msgstr "回應方不是網頁伺服器"

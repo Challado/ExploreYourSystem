@@ -41,7 +41,7 @@ const MB: u64 = 1024 * 1024;
 /// Na ordem em que aparecem na barra. Os que a pessoa acrescenta vêm logo depois da CPU: numa janela
 /// estreita saem os do fim, e ela não pode deixar de ver o que acabou de escolher. Os dispositivos são os escolhidos para os ícones, como no
 /// popup; sem escolha, o disco e a placa de vídeo mais ocupados e todas as placas de rede.
-const FIELDS: [Field; 26] = [
+const FIELDS: [Field; 28] = [
     field("processes", "Processos", true, |m, _| Some(format!("Processos: {}", m.live))),
     field("threads", "Threads", true, |m, _| Some(format!("Threads: {}", thousands(m.threads as u64)))),
     field("handles", "Identificadores", true, |m, _| Some(format!("Identificadores: {}", thousands(m.handles as u64)))),
@@ -57,6 +57,11 @@ const FIELDS: [Field; 26] = [
     field("heat.cpu", "Temperatura do processador", false, |m, _| m.sensors.cpu_now.map(|celsius| format!("Processador: {celsius:.0} °C"))),
     field("heat.disk", "Temperatura do disco mais quente", false, |m, _| m.sensors.disk_now.map(|celsius| format!("Disco: {celsius:.0} °C"))),
     field("heat.gpu", "Temperatura da placa de vídeo mais quente", false, |m, _| Some(m.gpus.temperature()).filter(|celsius| *celsius > 0.0).map(|celsius| format!("GPU: {celsius:.0} °C"))),
+    field("sky", "Clima: o céu", false, |_, devices| crate::outside::sky_name(&devices.outside[0]).or_else(|| crate::outside::sky_name(""))),
+    field("outside", "Sensores externos (os do ícone deles)", false, |m, devices| {
+        let shown: Vec<String> = (0..2).filter_map(|place| m.picked_outside(&devices.outside[place], place)).map(|sensor| format!("{}: {}", sensor.name, sensor.text())).collect();
+        (!shown.is_empty()).then(|| shown.join(" · "))
+    }),
     field("battery", "Bateria", false, |m, _| m.battery.map(|battery| format!("Bateria: {} %", battery.percent))),
     field("uptime", "Sistema ligado há", false, |m, _| {
         let minutes = m.uptime.as_secs() / 60;

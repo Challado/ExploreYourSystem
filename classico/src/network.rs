@@ -10,7 +10,7 @@
 mod address;
 mod card;
 mod replies;
-mod router;
+pub(crate) mod router;
 mod system;
 
 use alloc::format;

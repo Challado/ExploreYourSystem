@@ -55,7 +55,7 @@ pub fn open(owner: H, key: &str) {
         return;
     }
     let Some((font, unit, found, own)) = with(|app| (app.font, app.unit, app.sensors.find(key).cloned(), limits::rule(&app.config, key).is_some())) else { return };
-    let Some((reading, in_force)) = found else {
+    let Some((reading, in_force)) = found.filter(|(reading, _)| reading.measurable()) else {
         return tell(owner, &tr("Este sensor não informa um número agora."));
     };
     let pick = |below: bool| in_force.iter().find(|limit| limit.below == below).map(|limit| limit.tenths);
@@ -67,7 +67,7 @@ pub fn open(owner: H, key: &str) {
     let area = |x: i32, y: i32, w: i32, h: i32| Rect::new(s(x), s(y), (s(x) + s(w)).min(inside.right), s(y) + s(h));
     let label = |text: &str, at: Rect| control("STATIC", text, 0x80, at, made, 0, font);
     label(&format!("{} — {}", reading.label, reading.device), area(12, 10, 376, 16));
-    label(&fill("Agora: {0}", &[&reading.unit.text(reading.value)]), area(12, 27, 376, 16));
+    label(&fill("Agora: {0}", &[&reading.now()]), area(12, 27, 376, 16));
     let (mut checks, mut edits) = ([0; 2], [0; 2]);
     for (i, (id, y, text, value)) in [(HIGH, 52, "Avisar quando chegar a", rule.high), (LOW, 78, "Avisar quando cair para", rule.low)].into_iter().enumerate() {
         checks[i] = control("BUTTON", &tr(text), 0x1_0003, area(12, y + 2, 236, 17), made, id, font);
@@ -202,11 +202,12 @@ fn entries() -> Vec<(Device, String, String)> {
         app.sensors
             .all()
             .iter()
+            .filter(|(r, _)| r.measurable())
             .map(|(r, limits)| {
                 // Uma caixinha escrita: a dos ramos de verdade só existe do IE 3 em diante.
                 let mark = chosen.as_ref().map_or("", |list| if list.contains(&r.key) { "[x] " } else { "[  ] " });
                 let limits = if popup { String::new() } else { describe(r.unit, limits) };
-                (Device { root: r.root, group: r.group.clone(), name: r.device.clone() }, r.key.clone(), format!("{mark}{} ({}){limits}", r.label, r.unit.text(r.value)))
+                (Device { root: r.root, group: r.group.clone(), name: r.device.clone() }, r.key.clone(), format!("{mark}{} ({}){limits}", r.label, r.now()))
             })
             .collect()
     })

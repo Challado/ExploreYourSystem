@@ -86,6 +86,19 @@ pub fn height(window: H, font: H, width: i32, text: &str) -> i32 {
     }
 }
 
+/// A largura de um texto numa linha só, com "&" de tecla de atalho ou sem.
+pub fn span(window: H, font: H, text: &str) -> i32 {
+    let (text, mut area) = (z(text), Rect::default());
+    unsafe {
+        let dc = GetDC(window);
+        let before = SelectObject(dc, font);
+        aw!(DrawTextA / DrawTextW(dc, text.ptr(), -1, &mut area, 0x400 | 0x20));
+        SelectObject(dc, before);
+        ReleaseDC(window, dc);
+    }
+    area.width()
+}
+
 fn cross(unit: i32, width: i32) -> Rect {
     let s = |v: i32| v * unit / 13;
     Rect::new(width - s(CROSS + 5), s(5), width - s(5), s(CROSS + 5))

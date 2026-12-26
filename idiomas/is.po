@@ -21459,3 +21459,630 @@ msgstr "leyfa útleið"
 
 msgid "barram a saída"
 msgstr "loka á útleið"
+
+msgid "Clima"
+msgstr "Veður"
+
+msgid "Clima e sensores externos"
+msgstr "Veður og ytri skynjarar"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Veður og ytri skynjarar — enginn skráður: hægrismelltu"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Mörk skynjaranna, ytri skynjarar, varanlegt val fyrir hvert forrit og verkfærin."
+
+msgid "Sensores externos"
+msgstr "Ytri skynjarar"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Ytri skynjarar (veður, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Ytri skynjarar (þeir sem eru á tákninu þeirra)"
+
+msgid "Clima: o céu"
+msgstr "Veður: himinninn"
+
+msgid "Ícone de clima"
+msgstr "Veðurtákn"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Tákn fyrir veður og ytri skynjara"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Sýna tákn fyrir veður og ytri skynjara"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Sýna tákn fyrir veður og ytri skynjara á tilkynningasvæðinu"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Sýna á tákni fyrir veður og ytri skynjara (fyrst)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Sýna á tákni fyrir veður og ytri skynjara (annað)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Veður: mynd af himninum fyrir ofan, fyrri skynjarinn fyrir neðan"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Veður: aðeins mynd af himninum"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Litir veðursins (gulur og blár)"
+
+msgid "O primeiro do cadastro"
+msgstr "Fyrsti skráði skynjarinn"
+
+msgid "O segundo do cadastro"
+msgstr "Annar skráði skynjarinn"
+
+msgid "Endereço ou lugar"
+msgstr "Vistfang eða staður"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Veðrið úti, nettæki, snjallheimilið eða hvaða vistfang sem er sem svarar með tölum. Forritið les aðeins: engu er breytt í þeim."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Ef hakið er tekið af er ekki spurt um gögn frá þessum uppruna."
+
+msgid "Acrescentar ▾"
+msgstr "Bæta við ▾"
+
+msgid "Editar…"
+msgstr "Breyta…"
+
+msgid "Ler agora"
+msgstr "Lesa núna"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Fjarlægja {0}? Skynjarar þess hverfa af listunum, tákninu og sprettiglugganum."
+
+msgid "Onde este computador está"
+msgstr "Þar sem þessi tölva er"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Þar sem þessi tölva er, samkvæmt staðsetningu Windows"
+
+msgid "Clima daqui"
+msgstr "Veðrið hér"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Nettæki (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Vefslóð (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Finna borgina"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Þjónustan fær aðeins hnit staðarins, námunduð að um það bil einum kílómetra. Þjónusturnar eru ókeypis og þurfa enga skráningu."
+
+msgid "Comunidade"
+msgstr "Samfélag"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (gömul tæki)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Beinar, nettengdir varaaflgjafar, prentarar, NAS: yfirleitt er slökkt á SNMP í þeim. Samfélagið er lesaðgangsorðið („public“ ef autt) og er sent ódulritað."
+
+msgid "Usuário e senha"
+msgstr "Notandi og aðgangsorð"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Ódulritað (innan heimilisins)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Dulritað (TLS), eigið vottorð tækisins samþykkt"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Forritið hlustar aðeins á efnisþættina sem hakað er við og birtir aldrei neitt. Leit hlustar á þá alla í sex sekúndur: það birtist sem fer um á meðan og það sem þjónninn geymir."
+
+msgid "Certificado"
+msgstr "Vottorð"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows verður að treysta því"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Samþykkja eigið vottorð tækisins"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Síða sem svarar með JSON eða bara tölu. Án notanda er aðgangsorðið sent sem aðgangslykill (Bearer). Notaðu frekar https:// þegar aðgangsorð er til staðar."
+
+msgid "Ler a cada"
+msgstr "Tíðni lestrar"
+
+msgid "30 minutos"
+msgstr "30 mínútur"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Skynjarar: hakaðu við þá sem þú vilt sjá"
+
+msgid "Valor agora"
+msgstr "Gildi núna"
+
+msgid "Onde está"
+msgstr "Hvar það er"
+
+msgid "Procurar o que há"
+msgstr "Leita að því sem er í boði"
+
+msgid "Acrescentar à mão…"
+msgstr "Bæta við handvirkt…"
+
+msgid "Nome, medida e conta…"
+msgstr "Heiti, mælieining og formúla…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Sláðu inn borgina og notaðu „Finna borgina“, eða hakaðu við staðsetningu Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Sláðu inn vistfangið og notaðu „Leita að því sem er í boði“."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in og 7timer.info, í þessari röð: ef ein þjónusta svarar ekki er sú næsta notuð."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Veldu fyrst staðinn: sláðu inn borgina og notaðu „Finna borgina“."
+
+msgid "Escreva antes o endereço."
+msgstr "Sláðu fyrst inn vistfangið."
+
+msgid "Escutando por seis segundos…"
+msgstr "Hlusta í sex sekúndur…"
+
+msgid "Procurando…"
+msgstr "Leita…"
+
+msgid "Procurando a cidade…"
+msgstr "Leita að borginni…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Spyr Windows hvar tölvan er…"
+
+msgid "Não deu certo: {0}."
+msgstr "Það tókst ekki: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Enginn staður með þessu nafni. Sláðu aðeins inn nafn borgarinnar."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Svar barst, en ekkert í því getur verið skynjari."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Hakaðu við skynjarana sem þú vilt sjá og staðfestu með OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows gaf ekki upp hvar tölvan er. Hugsanlega er slökkt á staðsetningu í stillingum Windows, eða aðeins fyrir skjáborðsforrit."
+
+msgid "Abrir as Configurações?"
+msgstr "Opna stillingar?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Hakaðu við að minnsta kosti einn skynjara. Ef listinn er tómur skaltu nota „Leita að því sem er í boði“."
+
+msgid "Escreva o nome da cidade."
+msgstr "Sláðu inn nafn borgarinnar."
+
+msgid "Número (OID)"
+msgstr "Númer (OID)"
+
+msgid "Tópico"
+msgstr "Efnisþáttur"
+
+msgid "Caminho no JSON"
+msgstr "Slóð í JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Autt ef svarið er bara gildið. Annars nöfnin með punktum á milli: herbergi.hitastig eða listi[0].gildi"
+
+msgid "Multiplicar por"
+msgstr "Margfalda með"
+
+msgid "E somar"
+msgstr "Og leggja við"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Formúlan breytir lesnu tölunni í mælieininguna: úr tíundu hlutum í gráður, margfaldaðu með 0,1; úr Fahrenheit, með 0,5556 og leggðu við −17,78. Ef mælieiningunni er breytt byrja línuritin upp á nýtt."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Númerið (OID) er eins og 1.3.6.1.2.1.1.3.0: aðeins tölustafir og punktar."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Sláðu inn allan efnisþáttinn, án algildisstafanna + og #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Gefðu skynjaranum heiti."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Skrifaðu formúluna aðeins með tölum, til dæmis 0,1 eða −5."
+
+msgid "Porcentagem"
+msgstr "Prósenta"
+
+msgid "Porcentagens"
+msgstr "Prósentur"
+
+msgid "Liga e desliga"
+msgstr "Kveikt og slökkt"
+
+msgid "Vento"
+msgstr "Vindur"
+
+msgid "Chuva"
+msgstr "Rigning"
+
+msgid "Direção"
+msgstr "Stefna"
+
+msgid "Partículas"
+msgstr "Agnir"
+
+msgid "Gás"
+msgstr "Gas"
+
+msgid "Ruído"
+msgstr "Hávaði"
+
+msgid "Distância"
+msgstr "Fjarlægð"
+
+msgid "Peso"
+msgstr "Þyngd"
+
+msgid "Volume"
+msgstr "Rúmmál"
+
+msgid "Número"
+msgstr "Tala"
+
+msgid "não foi possível conectar"
+msgstr "ekki tókst að tengjast"
+
+msgid "não respondeu a tempo"
+msgstr "svaraði ekki í tæka tíð"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "þetta vistfang fannst ekki á netinu"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "notandinn, aðgangsorðið eða lykillinn var ekki samþykktur"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "vottorðinu er ekki treyst af Windows: ef þú átt tækið skaltu velja að samþykkja eigið vottorð þess"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "tengingunni var hafnað: athugaðu hvort kveikt er á þjónustunni í tækinu"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "engin netleið er að þessu vistfangi"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "enginn skynjari valinn í þessum uppruna"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "þjónninn leyfir þessum notanda ekki að lesa völdu efnisþættina"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "bíður eftir fyrstu skilaboðum þessa efnisþáttar"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "svar barst frá upprunanum, en án þessa gildis"
+
+msgid "esperando a primeira resposta"
+msgstr "bíður eftir fyrsta svari"
+
+msgid "última leitura: {0}"
+msgstr "síðasti lestur: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "vistfangið er ekki rétt: það byrjar á http:// eða https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "það sem svaraði styður ekki MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "þjónninn svaraði, en þessi síða er ekki til"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "þjónninn bað um að beðið yrði: of margar beiðnir"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "þjónninn svaraði með villu {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "svarið er of stórt til að vera frá skynjara"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "þjónninn samþykkti ekki tenginguna"
+
+msgid "o servidor fechou a conexão"
+msgstr "þjónninn lokaði tengingunni"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "þjónninn leyfir ekki að listi efnisþátta sé skoðaður: bættu þínum við handvirkt"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "tækið hafnaði beiðninni (villa {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "örugga tengingin var ekki samþykkt ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "örugga tengingin þarf að hefjast aftur"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "þjónustan svaraði á óvæntan hátt"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "ekki fæst uppgefið hjá Windows hvar tölvan er: kveiktu á staðsetningu í stillingum Windows, einnig fyrir skjáborðsforrit"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "staðsetningarþjónusta er ekki til í þessu Windows: veldu borgina"
+
+msgid "falta escolher o lugar"
+msgstr "eftir er að velja staðinn"
+
+msgid "Nome do aparelho"
+msgstr "Heiti tækis"
+
+msgid "Ligado há"
+msgstr "Kveikt í"
+
+msgid "Uso de {0}"
+msgstr "Notkun: {0}"
+
+msgid "Autonomia"
+msgstr "Ending rafhlöðu"
+
+msgid "Tensão da bateria"
+msgstr "Spenna rafhlöðu"
+
+msgid "Temperatura da bateria"
+msgstr "Hitastig rafhlöðu"
+
+msgid "Tempo na bateria"
+msgstr "Tími á rafhlöðu"
+
+msgid "Tensão de entrada"
+msgstr "Inntaksspenna"
+
+msgid "Corrente de saída"
+msgstr "Úttaksstraumur"
+
+msgid "Consumo na saída"
+msgstr "Úttaksafl"
+
+msgid "Carga na saída"
+msgstr "Úttaksálag"
+
+msgid "Alimentado por"
+msgstr "Aflgjafi"
+
+msgid "Desvio"
+msgstr "Hjáleið"
+
+msgid "Elevando a tensão"
+msgstr "Hækkar spennuna"
+
+msgid "Reduzindo a tensão"
+msgstr "Lækkar spennuna"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, fasi {1}"
+
+msgid "Páginas impressas"
+msgstr "Prentaðar síður"
+
+msgid "desde que foi fabricada"
+msgstr "frá framleiðslu"
+
+msgid "quanto resta, pela impressora"
+msgstr "það sem er eftir, samkvæmt prentaranum"
+
+msgid "Temperatura do sistema"
+msgstr "Hitastig kerfis"
+
+msgid "Temperatura da placa"
+msgstr "Hitastig móðurborðs"
+
+msgid "{0}, ligada"
+msgstr "{0}, tengd"
+
+msgid "{0}, recebendo"
+msgstr "{0}, móttekur"
+
+msgid "{0}, enviando"
+msgstr "{0}, sendir"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "gögn frá Open-Meteo.com, CC BY 4.0 leyfi, ókeypis til notkunar án hagnaðarskyns"
+
+msgid "dados de wttr.in"
+msgstr "gögn frá wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "gögn frá 7timer.info, úr bandaríska GFS-líkaninu: aðeins spá, engar mælingar"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "gögn frá brightsky.dev, frá stöðvum þýsku veðurstofunnar (DWD): aðeins í Þýskalandi og nágrenni"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Sjálfvirkt: sú fyrsta sem svarar"
+
+msgid "hoje"
+msgstr "í dag"
+
+msgid "amanhã"
+msgstr "á morgun"
+
+msgid "depois de amanhã"
+msgstr "hinn daginn"
+
+msgid "Sensação térmica"
+msgstr "Hitatilfinning"
+
+msgid "Céu"
+msgstr "Himinn"
+
+msgid "Ponto de orvalho"
+msgstr "Daggarmark"
+
+msgid "Chuva agora"
+msgstr "Rigning núna"
+
+msgid "Nuvens"
+msgstr "Skýjahula"
+
+msgid "Rajadas"
+msgstr "Vindhviður"
+
+msgid "Direção do vento"
+msgstr "Vindátt"
+
+msgid "Visibilidade"
+msgstr "Skyggni"
+
+msgid "Índice ultravioleta"
+msgstr "UV-stuðull"
+
+msgid "Dia lá fora"
+msgstr "Dagsbirta úti"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Loftgæði (bandarískur stuðull)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Fínt svifryk (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Svifryk (PM10)"
+
+msgid "Ozônio"
+msgstr "Óson"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Köfnunarefnisdíoxíð"
+
+msgid "Dióxido de enxofre"
+msgstr "Brennisteinsdíoxíð"
+
+msgid "Máxima de {0}"
+msgstr "Hæsti hiti {0}"
+
+msgid "Mínima de {0}"
+msgstr "Lægsti hiti {0}"
+
+msgid "Céu de {0}"
+msgstr "Himinn {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Líkur á rigningu {0}"
+
+msgid "Chuva de {0}"
+msgstr "Rigning {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Mesti vindur {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Hæsti UV-stuðull {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Sólarupprás {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Sólsetur {0}"
+
+msgid "Céu limpo"
+msgstr "Heiðskírt"
+
+msgid "Quase limpo"
+msgstr "Léttskýjað"
+
+msgid "Parcialmente nublado"
+msgstr "Hálfskýjað"
+
+msgid "Nublado"
+msgstr "Skýjað"
+
+msgid "Nevoeiro"
+msgstr "Þoka"
+
+msgid "Nevoeiro com geada"
+msgstr "Frostþoka"
+
+msgid "Garoa fraca"
+msgstr "Lítils háttar súld"
+
+msgid "Garoa"
+msgstr "Súld"
+
+msgid "Garoa forte"
+msgstr "Mikil súld"
+
+msgid "Garoa congelante fraca"
+msgstr "Lítils háttar frostúði"
+
+msgid "Garoa congelante"
+msgstr "Frostúði"
+
+msgid "Chuva fraca"
+msgstr "Lítils háttar rigning"
+
+msgid "Chuva forte"
+msgstr "Mikil rigning"
+
+msgid "Chuva congelante fraca"
+msgstr "Lítils háttar frostrigning"
+
+msgid "Chuva congelante"
+msgstr "Frostrigning"
+
+msgid "Neve fraca"
+msgstr "Lítils háttar snjókoma"
+
+msgid "Neve"
+msgstr "Snjókoma"
+
+msgid "Neve forte"
+msgstr "Mikil snjókoma"
+
+msgid "Neve em grãos"
+msgstr "Kornsnjór"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Vægar skúrir"
+
+msgid "Pancadas de chuva"
+msgstr "Skúrir"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Miklar skúrir"
+
+msgid "Pancadas de neve"
+msgstr "Snjóél"
+
+msgid "Pancadas de neve fortes"
+msgstr "Mikil snjóél"
+
+msgid "Trovoada"
+msgstr "Þrumuveður"
+
+msgid "Trovoada com granizo"
+msgstr "Þrumuveður með hagli"
+
+msgid "Trovoada com granizo forte"
+msgstr "Þrumuveður með miklu hagli"
+
+msgid "Números"
+msgstr "Tölur"
+
+msgid "Cifrada (TLS)"
+msgstr "Dulritað (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT-þjónn"

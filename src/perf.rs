@@ -535,7 +535,7 @@ fn series_subject(key: &str) -> &'static str {
 /// As séries de um dispositivo só: família, medida, nome e unidade. A chave
 /// gravada é "família:medida:identificação" (ver `device_key`), e a
 /// identificação é a mesma dos ícones da bandeja: sobrevive a um reinício.
-const DEVICE_SERIES: [(&str, &str, &str, Unit); 32] = [
+const DEVICE_SERIES: [(&str, &str, &str, Unit); 43] = [
     ("disk", "load", "carga", Unit::Percent),
     ("disk", "read", "carga em leituras", Unit::Percent),
     ("disk", "write", "carga em gravações", Unit::Percent),
@@ -569,6 +569,17 @@ const DEVICE_SERIES: [(&str, &str, &str, Unit); 32] = [
     ("sensor", "count", "", Unit::Count),
     ("sensor", "hpa", "", Unit::Of(Kind::Pressure)),
     ("sensor", "fps", "", Unit::Of(Kind::Frames)),
+    ("sensor", "switch", "", Unit::Of(Kind::Switch)),
+    ("sensor", "kmh", "", Unit::Of(Kind::Wind)),
+    ("sensor", "mm", "", Unit::Of(Kind::Rain)),
+    ("sensor", "angle", "", Unit::Of(Kind::Angle)),
+    ("sensor", "dust", "", Unit::Of(Kind::Dust)),
+    ("sensor", "ppm", "", Unit::Of(Kind::Gas)),
+    ("sensor", "db", "", Unit::Of(Kind::Noise)),
+    ("sensor", "meters", "", Unit::Of(Kind::Distance)),
+    ("sensor", "kg", "", Unit::Of(Kind::Weight)),
+    ("sensor", "liters", "", Unit::Of(Kind::Volume)),
+    ("sensor", "plain", "", Unit::Of(Kind::Plain)),
 ];
 
 /// A família, a medida e a identificação de uma série de dispositivo.
@@ -579,7 +590,7 @@ fn device_parts(key: &str) -> Option<(&'static (&'static str, &'static str, &'st
 }
 
 /// A medida, em `DEVICE_SERIES`, de um sensor da seção Sensores.
-fn probe_measure(kind: Kind) -> &'static str {
+pub fn probe_measure(kind: Kind) -> &'static str {
     match kind {
         Kind::Temperature => "celsius",
         Kind::Fan => "rpm",
@@ -598,6 +609,17 @@ fn probe_measure(kind: Kind) -> &'static str {
         Kind::Activity | Kind::Count => "count",
         Kind::Pressure => "hpa",
         Kind::Frames => "fps",
+        Kind::Switch => "switch",
+        Kind::Wind => "kmh",
+        Kind::Rain => "mm",
+        Kind::Angle => "angle",
+        Kind::Dust => "dust",
+        Kind::Gas => "ppm",
+        Kind::Noise => "db",
+        Kind::Distance => "meters",
+        Kind::Weight => "kg",
+        Kind::Volume => "liters",
+        Kind::Plain => "plain",
         _ => "percent",
     }
 }
@@ -704,7 +726,7 @@ fn device_label(m: &Metrics, key: &str) -> String {
 
 /// As chaves são gravadas numa lista separada por "+" e ";": estes sinais, se
 /// fizerem parte de um nome, vão escritos pelo código.
-fn escape(key: &str) -> String {
+pub fn escape(key: &str) -> String {
     key.chars().map(|c| if "%+;*#,".contains(c) { format!("%{:02X}", c as u32) } else { c.to_string() }).collect()
 }
 

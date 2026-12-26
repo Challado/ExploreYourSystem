@@ -154,13 +154,14 @@ impl Menu {
     }
 }
 
-/// As caixas abertas e a janela de cada uma, a da frente por último. Enquanto
+/// As caixas abertas, a janela de cada uma e onde estava o teclado nela, a da frente por último. Enquanto
 /// uma está aberta, a janela dela não responde.
-static DIALOGS: Global<Vec<(H, H)>> = Global::new(Vec::new());
+static DIALOGS: Global<Vec<(H, H, H)>> = Global::new(Vec::new());
 
 /// Mostra uma caixa pronta, com o teclado em `focus`.
 pub fn begin_dialog(window: H, owner: H, focus: H) {
-    DIALOGS.with(|list| list.push((window, owner)));
+    let before = unsafe { GetFocus() };
+    DIALOGS.with(|list| list.push((window, owner, before)));
     unsafe {
         if owner != 0 {
             EnableWindow(owner, 0);
@@ -172,19 +173,24 @@ pub fn begin_dialog(window: H, owner: H, focus: H) {
 }
 
 pub fn end_dialog(window: H) {
-    let owner = DIALOGS.with(|list| list.iter().position(|(w, _)| *w == window).map(|at| list.remove(at).1)).unwrap_or(0);
+    let owner = DIALOGS.with(|list| list.iter().position(|(w, ..)| *w == window).map(|at| list.remove(at)));
+    let (_, owner, before) = owner.unwrap_or_default();
     unsafe {
         // Antes de fechar, para o foco voltar à janela de onde ela saiu.
         if owner != 0 {
             EnableWindow(owner, 1);
         }
         DestroyWindow(window);
+        // De uma caixa para outra: a de trás continua onde estava.
+        if owner != 0 && front_dialog() == owner && GetParent(before) == owner {
+            SetFocus(before);
+        }
     }
 }
 
 /// A caixa que está esperando a pessoa, ou 0.
 pub fn front_dialog() -> H {
-    DIALOGS.try_with(|list| list.last().map_or(0, |(window, _)| *window)).unwrap_or(0)
+    DIALOGS.try_with(|list| list.last().map_or(0, |(window, ..)| *window)).unwrap_or(0)
 }
 
 fn message_box(owner: H, text: &str, flags: u32) -> i32 {

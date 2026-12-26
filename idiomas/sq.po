@@ -21459,3 +21459,630 @@ msgstr "lejojnë daljen"
 
 msgid "barram a saída"
 msgstr "bllokojnë daljen"
+
+msgid "Clima"
+msgstr "Moti"
+
+msgid "Clima e sensores externos"
+msgstr "Moti dhe sensorët e jashtëm"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Moti dhe sensorët e jashtëm — asnjë i regjistruar: klikoni me të djathtën"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Kufijtë e sensorëve, sensorët e jashtëm, zgjedhjet e përhershme të çdo programi dhe veglat."
+
+msgid "Sensores externos"
+msgstr "Sensorët e jashtëm"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Sensorët e jashtëm (moti, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Sensorët e jashtëm (ata të ikonës së tyre)"
+
+msgid "Clima: o céu"
+msgstr "Moti: qielli"
+
+msgid "Ícone de clima"
+msgstr "Ikona e motit"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Ikona e motit dhe e sensorëve të jashtëm"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Shfaq ikonën e motit dhe të sensorëve të jashtëm"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Shfaq ikonën e motit dhe të sensorëve të jashtëm në sirtar"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Shfaq në ikonën e motit dhe të sensorëve të jashtëm (i pari)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Shfaq në ikonën e motit dhe të sensorëve të jashtëm (i dyti)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Moti: figura e qiellit lart, sensori i parë poshtë"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Moti: vetëm figura e qiellit"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Ngjyrat e motit (e verdhë dhe blu)"
+
+msgid "O primeiro do cadastro"
+msgstr "I pari i regjistruar"
+
+msgid "O segundo do cadastro"
+msgstr "I dyti i regjistruar"
+
+msgid "Endereço ou lugar"
+msgstr "Adresa ose vendi"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Moti jashtë, pajisjet e rrjetit, shtëpia inteligjente ose çdo adresë që përgjigjet me numra. Programi vetëm lexon: nuk ndryshon asgjë në to."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Nëse nuk është e zgjedhur, burimi nuk pyetet."
+
+msgid "Acrescentar ▾"
+msgstr "Shto ▾"
+
+msgid "Editar…"
+msgstr "Ndrysho…"
+
+msgid "Ler agora"
+msgstr "Lexo tani"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Të hiqet {0}? Sensorët e këtij burimi do të zhduken nga listat, ikona dhe popup-i."
+
+msgid "Onde este computador está"
+msgstr "Ku ndodhet ky kompjuter"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Ku ndodhet ky kompjuter, sipas vendndodhjes së Windows"
+
+msgid "Clima daqui"
+msgstr "Moti këtu"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Pajisje rrjeti (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Adresë uebi (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Gjej qytetin"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Shërbimit i dërgohet vetëm pozicioni i vendit, i rrumbullakosur në rreth një kilometër. Shërbimet janë falas dhe pa regjistrim."
+
+msgid "Comunidade"
+msgstr "Komuniteti"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (pajisje të vjetra)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Ruterë, UPS rrjeti, printerë, NAS: SNMP zakonisht është i fikur në to. Komuniteti është fjalëkalimi i leximit (\"public\" nëse është bosh) dhe udhëton i pakriptuar."
+
+msgid "Usuário e senha"
+msgstr "Përdoruesi dhe fjalëkalimi"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "E pakriptuar (brenda shtëpisë)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "E kriptuar (TLS), duke pranuar certifikatën e vetë pajisjes"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Programi vetëm dëgjon temat e zgjedhura dhe nuk publikon kurrë. Kërkimi i dëgjon të gjitha për gjashtë sekonda: shfaqet ajo që kalon dhe ajo që ruan serveri."
+
+msgid "Certificado"
+msgstr "Certifikata"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows duhet t'i besojë"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Prano atë të vetë pajisjes"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Një faqe që përgjigjet në JSON ose vetëm me një numër. Pa përdorues, fjalëkalimi dërgohet si çelës hyrjeje (Bearer). Preferoni https:// kur ka fjalëkalim."
+
+msgid "Ler a cada"
+msgstr "Lexo çdo"
+
+msgid "30 minutos"
+msgstr "30 minuta"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Sensorët: zgjidhni ata që doni të shihni"
+
+msgid "Valor agora"
+msgstr "Vlera tani"
+
+msgid "Onde está"
+msgstr "Ku ndodhet"
+
+msgid "Procurar o que há"
+msgstr "Kërko sensorët e disponueshëm"
+
+msgid "Acrescentar à mão…"
+msgstr "Shto me dorë…"
+
+msgid "Nome, medida e conta…"
+msgstr "Emri, masa dhe formula…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Shkruani qytetin dhe përdorni \"Gjej qytetin\", ose zgjidhni vendndodhjen e Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Shkruani adresën dhe përdorni \"Kërko sensorët e disponueshëm\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in dhe 7timer.info, në këtë radhë: nëse njëri nuk përgjigjet, përdoret tjetri."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Zgjidhni më parë vendin: shkruani qytetin dhe përdorni \"Gjej qytetin\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Shkruani më parë adresën."
+
+msgid "Escutando por seis segundos…"
+msgstr "Po dëgjohet për gjashtë sekonda…"
+
+msgid "Procurando…"
+msgstr "Po kërkohet…"
+
+msgid "Procurando a cidade…"
+msgstr "Po kërkohet qyteti…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Po pyetet Windows se ku ndodhet kompjuteri…"
+
+msgid "Não deu certo: {0}."
+msgstr "Nuk funksionoi: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Asnjë vend me këtë emër. Shkruani vetëm emrin e qytetit."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "U përgjigj, por pa asgjë që mund të shërbejë si sensor."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Zgjidhni sensorët që doni të shihni dhe konfirmoni me OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows nuk tregoi se ku ndodhet kompjuteri. Vendndodhja mund të jetë e fikur te Cilësimet e tij, ose vetëm për aplikacionet e desktopit."
+
+msgid "Abrir as Configurações?"
+msgstr "Të hapen Cilësimet?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Zgjidhni të paktën një sensor. Nëse lista është bosh, përdorni \"Kërko sensorët e disponueshëm\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Shkruani emrin e qytetit."
+
+msgid "Número (OID)"
+msgstr "Numri (OID)"
+
+msgid "Tópico"
+msgstr "Tema"
+
+msgid "Caminho no JSON"
+msgstr "Shtegu në JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Bosh, nëse përgjigjja është vetëm vlera. Përndryshe, emrat me pika: dhoma.temperatura, ose lista[0].vlera"
+
+msgid "Multiplicar por"
+msgstr "Shumëzo me"
+
+msgid "E somar"
+msgstr "Dhe shto"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Formula e kthen numrin e lexuar në njësinë e masës: nga të dhjetat në gradë, shumëzoni me 0,1; nga Fahrenheit, me 0,5556 dhe shtoni −17,78. Ndryshimi i masës i nis grafikët nga fillimi."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Numri (OID) është si 1.3.6.1.2.1.1.3.0: vetëm shifra dhe pika."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Shkruani temën të plotë, pa shenjat zëvendësuese + dhe #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Jepini një emër sensorit."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Shkruajeni formulën vetëm me numra, si 0,1 ose −5."
+
+msgid "Porcentagem"
+msgstr "Përqindja"
+
+msgid "Porcentagens"
+msgstr "Përqindjet"
+
+msgid "Liga e desliga"
+msgstr "Ndezje dhe fikje"
+
+msgid "Vento"
+msgstr "Era"
+
+msgid "Chuva"
+msgstr "Shiu"
+
+msgid "Direção"
+msgstr "Drejtimi"
+
+msgid "Partículas"
+msgstr "Grimcat"
+
+msgid "Gás"
+msgstr "Gazi"
+
+msgid "Ruído"
+msgstr "Zhurma"
+
+msgid "Distância"
+msgstr "Largësia"
+
+msgid "Peso"
+msgstr "Pesha"
+
+msgid "Volume"
+msgstr "Vëllimi"
+
+msgid "Número"
+msgstr "Numri"
+
+msgid "não foi possível conectar"
+msgstr "lidhja nuk ishte e mundur"
+
+msgid "não respondeu a tempo"
+msgstr "nuk u përgjigj në kohë"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "kjo adresë nuk u gjet në rrjet"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "përdoruesi, fjalëkalimi ose çelësi nuk u pranuan"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "certifikata e saj nuk është e besuar për Windows: nëse pajisja është e juaja, zgjidhni të pranohet certifikata e vetë pajisjes"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "lidhja u refuzua: kontrolloni nëse shërbimi është i ndezur në pajisje"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "nuk ka rrugë në rrjet deri te kjo adresë"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "asnjë sensor i zgjedhur në këtë burim"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "serveri nuk e lejon këtë përdorues të lexojë temat e zgjedhura"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "në pritje të mesazhit të parë të kësaj teme"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "burimi u përgjigj, por pa këtë vlerë"
+
+msgid "esperando a primeira resposta"
+msgstr "në pritje të përgjigjes së parë"
+
+msgid "última leitura: {0}"
+msgstr "leximi i fundit: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "adresa nuk është e saktë: ajo fillon me http:// ose https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "ajo që u përgjigj nuk e njeh MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "serveri u përgjigj, por kjo faqe nuk ekziston"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "serveri kërkoi të pritet: tepër kërkesa"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "serveri u përgjigj me gabimin {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "përgjigjja është tepër e madhe për të qenë nga një sensor"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "serveri nuk e pranoi lidhjen"
+
+msgid "o servidor fechou a conexão"
+msgstr "serveri e mbylli lidhjen"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "serveri nuk lejon të shihet lista e temave: shtojeni tuajën me dorë"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "pajisja e refuzoi kërkesën (gabimi {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "lidhja e sigurt nuk u pranua ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "lidhja e sigurt duhet të fillojë përsëri"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "shërbimi u përgjigj në mënyrë të papritur"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "sistemi Windows nuk tregon se ku ndodhet kompjuteri: ndizni vendndodhjen te Cilësimet e tij, edhe për aplikacionet e desktopit"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "ky Windows nuk e ka shërbimin e vendndodhjes: zgjidhni qytetin"
+
+msgid "falta escolher o lugar"
+msgstr "vendi nuk është zgjedhur ende"
+
+msgid "Nome do aparelho"
+msgstr "Emri i pajisjes"
+
+msgid "Ligado há"
+msgstr "Ndezur prej"
+
+msgid "Uso de {0}"
+msgstr "Përdorimi i {0}"
+
+msgid "Autonomia"
+msgstr "Autonomia"
+
+msgid "Tensão da bateria"
+msgstr "Tensioni i baterisë"
+
+msgid "Temperatura da bateria"
+msgstr "Temperatura e baterisë"
+
+msgid "Tempo na bateria"
+msgstr "Koha me bateri"
+
+msgid "Tensão de entrada"
+msgstr "Tensioni i hyrjes"
+
+msgid "Corrente de saída"
+msgstr "Rryma e daljes"
+
+msgid "Consumo na saída"
+msgstr "Fuqia e daljes"
+
+msgid "Carga na saída"
+msgstr "Ngarkesa e daljes"
+
+msgid "Alimentado por"
+msgstr "Ushqyer nga"
+
+msgid "Desvio"
+msgstr "Anashkalim (bypass)"
+
+msgid "Elevando a tensão"
+msgstr "Po rrit tensionin"
+
+msgid "Reduzindo a tensão"
+msgstr "Po ul tensionin"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, faza {1}"
+
+msgid "Páginas impressas"
+msgstr "Faqe të printuara"
+
+msgid "desde que foi fabricada"
+msgstr "që nga prodhimi"
+
+msgid "quanto resta, pela impressora"
+msgstr "sa ka mbetur, sipas printerit"
+
+msgid "Temperatura do sistema"
+msgstr "Temperatura e sistemit"
+
+msgid "Temperatura da placa"
+msgstr "Temperatura e pllakës"
+
+msgid "{0}, ligada"
+msgstr "{0}, e lidhur"
+
+msgid "{0}, recebendo"
+msgstr "{0}, po merr"
+
+msgid "{0}, enviando"
+msgstr "{0}, po dërgon"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "të dhëna nga Open-Meteo.com, me licencë CC BY 4.0, falas për përdorim jotregtar"
+
+msgid "dados de wttr.in"
+msgstr "të dhëna nga wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "të dhëna nga 7timer.info, nga modeli amerikan GFS: vetëm parashikim, pa matje"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "të dhëna nga brightsky.dev, nga stacionet e shërbimit meteorologjik gjerman (DWD): vetëm në Gjermani dhe përreth"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automatik: i pari që përgjigjet"
+
+msgid "hoje"
+msgstr "sot"
+
+msgid "amanhã"
+msgstr "nesër"
+
+msgid "depois de amanhã"
+msgstr "pasnesër"
+
+msgid "Sensação térmica"
+msgstr "Ndihet si"
+
+msgid "Céu"
+msgstr "Qielli"
+
+msgid "Ponto de orvalho"
+msgstr "Pika e vesës"
+
+msgid "Chuva agora"
+msgstr "Shi tani"
+
+msgid "Nuvens"
+msgstr "Retë"
+
+msgid "Rajadas"
+msgstr "Shkulmat e erës"
+
+msgid "Direção do vento"
+msgstr "Drejtimi i erës"
+
+msgid "Visibilidade"
+msgstr "Dukshmëria"
+
+msgid "Índice ultravioleta"
+msgstr "Indeksi UV"
+
+msgid "Dia lá fora"
+msgstr "Ditë jashtë"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Cilësia e ajrit (indeksi amerikan)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Grimca të imëta (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Grimca (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozoni"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Dioksidi i azotit"
+
+msgid "Dióxido de enxofre"
+msgstr "Dioksidi i squfurit"
+
+msgid "Máxima de {0}"
+msgstr "Maksimumi {0}"
+
+msgid "Mínima de {0}"
+msgstr "Minimumi {0}"
+
+msgid "Céu de {0}"
+msgstr "Qielli {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Mundësia e shiut {0}"
+
+msgid "Chuva de {0}"
+msgstr "Shiu {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Era më e fortë {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Indeksi UV më i lartë {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Lindja e diellit {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Perëndimi i diellit {0}"
+
+msgid "Céu limpo"
+msgstr "Qiell i kthjellët"
+
+msgid "Quase limpo"
+msgstr "Kryesisht i kthjellët"
+
+msgid "Parcialmente nublado"
+msgstr "Pjesërisht me re"
+
+msgid "Nublado"
+msgstr "Me re"
+
+msgid "Nevoeiro"
+msgstr "Mjegull"
+
+msgid "Nevoeiro com geada"
+msgstr "Mjegull e ngrirë"
+
+msgid "Garoa fraca"
+msgstr "Shi i imët i lehtë"
+
+msgid "Garoa"
+msgstr "Shi i imët"
+
+msgid "Garoa forte"
+msgstr "Shi i imët i dendur"
+
+msgid "Garoa congelante fraca"
+msgstr "Shi i imët i lehtë i ngrirë"
+
+msgid "Garoa congelante"
+msgstr "Shi i imët i ngrirë"
+
+msgid "Chuva fraca"
+msgstr "Shi i lehtë"
+
+msgid "Chuva forte"
+msgstr "Shi i fortë"
+
+msgid "Chuva congelante fraca"
+msgstr "Shi i lehtë i ngrirë"
+
+msgid "Chuva congelante"
+msgstr "Shi i ngrirë"
+
+msgid "Neve fraca"
+msgstr "Borë e lehtë"
+
+msgid "Neve"
+msgstr "Borë"
+
+msgid "Neve forte"
+msgstr "Borë e dendur"
+
+msgid "Neve em grãos"
+msgstr "Kokrriza bore"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Rrebeshe të lehta"
+
+msgid "Pancadas de chuva"
+msgstr "Rrebeshe"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Rrebeshe të forta"
+
+msgid "Pancadas de neve"
+msgstr "Rrebeshe bore"
+
+msgid "Pancadas de neve fortes"
+msgstr "Rrebeshe të forta bore"
+
+msgid "Trovoada"
+msgstr "Stuhi me bubullima"
+
+msgid "Trovoada com granizo"
+msgstr "Stuhi me bubullima dhe breshër"
+
+msgid "Trovoada com granizo forte"
+msgstr "Stuhi me bubullima dhe breshër të fortë"
+
+msgid "Números"
+msgstr "Numra"
+
+msgid "Cifrada (TLS)"
+msgstr "E kriptuar (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "Serveri MQTT"

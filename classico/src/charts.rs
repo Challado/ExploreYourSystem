@@ -13,7 +13,8 @@ use crate::config::Config;
 use crate::draw::{BLUE, Frame, GREEN, OLIVE, RED, blend, spot};
 use crate::limits::Unit;
 use crate::past::{History, PERIODS, Trace, UNKNOWN};
-use crate::sensors::{chart_setting, undrawn};
+use crate::outside::Kind;
+use crate::sensors::{chart_setting, undrawn, zero};
 use crate::sys::permille;
 use crate::text::*;
 use crate::ui::{Menu, copy};
@@ -69,7 +70,9 @@ struct Chart {
     series: Vec<Series>,
     /// Uma linha a mais depois dos valores.
     note: String,
+    /// O valor da borda de cima e o da de baixo, como as curvas os guardam.
     top: u32,
+    floor: u32,
     /// Quantas colunas da página ocupa (de 12).
     span: i32,
     who: Option<Measure>,
@@ -188,8 +191,11 @@ impl Maker<'_> {
     /// `least`: a escala nunca é menor que isto; sem limite de cima, um pouco mais que o maior valor.
     fn chart(&mut self, title: String, series: Vec<Series>, least: u32, most: Option<u32>, span: i32) {
         let peak = series.iter().map(|one| one.trace.max()).max().unwrap_or(0);
-        let top = most.unwrap_or_else(|| (peak as u64 * 11 / 10).min(UNKNOWN as u64) as u32).max(least);
-        self.push(Item::Chart(Chart { title, series, note: String::new(), top, span, who: self.who }));
+        let (floor, top) = match series.first().map(|one| one.unit) {
+            Some(unit @ Unit::Outside(_)) => scale(unit, series.iter().map(|one| one.trace.min()).min().unwrap_or(UNKNOWN), peak),
+            _ => (0, most.unwrap_or_else(|| (peak as u64 * 11 / 10).min(UNKNOWN as u64) as u32).max(least)),
+        };
+        self.push(Item::Chart(Chart { title, series, note: String::new(), top, floor, span, who: self.who }));
     }
 
     fn one(&mut self, title: String, history: &History, color: u32, unit: Unit, least: u32, most: Option<u32>, span: i32) {
@@ -358,6 +364,22 @@ fn items(app: &App, every: bool) -> Vec<Piece> {
         }
     }
     make.items
+}
+
+/// A borda de baixo e a de cima do gráfico de um sensor de fora: do zero ao maior valor, com um
+/// lugar para o que fica abaixo de zero. A pressão do ar, que mal muda, vai de perto do menor.
+pub fn scale(unit: Unit, least: u32, most: u32) -> (u32, u32) {
+    let zero = zero(unit);
+    let Unit::Outside(kind) = unit else { return (zero.min(least), most.max(zero + 1)) };
+    if kind.percent() {
+        return (zero, zero + 10_000);
+    }
+    let (least, most) = if least == UNKNOWN { (zero, zero) } else { (least, most) };
+    if kind == Kind::Pressure && least > zero {
+        return (least.saturating_sub(500), most.saturating_add(500));
+    }
+    let slack = (most.abs_diff(zero).max(zero.abs_diff(least)) / 10).max(10);
+    (if least < zero { least.saturating_sub(slack) } else { zero }, if most > zero { most.saturating_add(slack) } else { zero })
 }
 
 fn full_name(reading: &crate::sensors::Reading) -> String {
@@ -670,11 +692,16 @@ fn draw_chart(app: &App, frame: &Frame, chart: &Chart, area: Rect, first: bool, 
     }
     for one in &chart.series {
         let light = blend(0xFFFFFF, one.color, 110);
-        frame.curve(plot, &one.trace.peaks, one.trace.wide, chart.top, light, None);
-        frame.curve(plot, &one.trace.values, one.trace.wide, chart.top, one.color, one.filled.then(|| blend(0xFFFFFF, one.color, 60)));
+        let above = |values: &[u32]| values.iter().map(|v| if *v == UNKNOWN { UNKNOWN } else { v.saturating_sub(chart.floor) }).collect::<Vec<_>>();
+        frame.curve(plot, &above(&one.trace.peaks), one.trace.wide, chart.top - chart.floor, light, None);
+        frame.curve(plot, &above(&one.trace.values), one.trace.wide, chart.top - chart.floor, one.color, one.filled.then(|| blend(0xFFFFFF, one.color, 60)));
     }
     if let Some(one) = chart.series.first().filter(|_| plot.height() > 2 * line) {
         frame.text(app.font, Rect { top: plot.top + 1, bottom: plot.top + line, right: plot.right - s(4), ..plot }, &one.unit.text(undrawn(one.unit, chart.top)), DIM, 2);
+        // Embaixo, só quando não é o zero, que é o de sempre.
+        if chart.floor != 0 && chart.floor != zero(one.unit) {
+            frame.text(app.font, Rect { top: plot.bottom - line, bottom: plot.bottom - 1, right: plot.right - s(4), ..plot }, &one.unit.text(undrawn(one.unit, chart.floor)), DIM, 2);
+        }
         // Há quanto tempo foi, só no primeiro, que os outros andam juntos.
         for mark in marks.filter(|_| first) {
             let x = place(mark);
@@ -820,7 +847,7 @@ pub fn menu(owner: H, menu: Menu, at: Option<Point>) {
     let mut list: Vec<(String, String)> = Vec::new();
     let own = Menu::popup();
     with(|app| {
-        let all = app.sensors.all();
+        let all: Vec<_> = app.sensors.all().iter().filter(|(reading, _)| reading.measurable()).collect();
         let is_on = |key: &str| chosen.iter().any(|(setting, _)| *setting == chart_setting(key));
         let mut roots: Vec<&'static str> = Vec::new();
         all.iter().for_each(|(reading, _)| if !roots.contains(&reading.root) { roots.push(reading.root) });

@@ -21459,3 +21459,630 @@ msgstr "اجازه خروج می‌دهند"
 
 msgid "barram a saída"
 msgstr "خروج را مسدود می‌کنند"
+
+msgid "Clima"
+msgstr "آب‌وهوا"
+
+msgid "Clima e sensores externos"
+msgstr "آب‌وهوا و حسگرهای خارجی"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "آب‌وهوا و حسگرهای خارجی — هیچ موردی ثبت نشده است: راست‌کلیک کنید"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "حدهای حسگرها، حسگرهای خارجی، انتخاب‌های دائمی هر برنامه و ابزارها."
+
+msgid "Sensores externos"
+msgstr "حسگرهای خارجی"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "حسگرهای خارجی (آب‌وهوا، SNMP، MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "حسگرهای خارجی (موارد نماد خودشان)"
+
+msgid "Clima: o céu"
+msgstr "آب‌وهوا: آسمان"
+
+msgid "Ícone de clima"
+msgstr "نماد آب‌وهوا"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "نماد آب‌وهوا و حسگرهای خارجی"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "نمایش نماد آب‌وهوا و حسگرهای خارجی"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "نمایش نماد آب‌وهوا و حسگرهای خارجی در ناحیه اعلان"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "نمایش در نماد آب‌وهوا و حسگرهای خارجی (اول)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "نمایش در نماد آب‌وهوا و حسگرهای خارجی (دوم)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "آب‌وهوا: تصویر آسمان در بالا، حسگر اول در پایین"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "آب‌وهوا: فقط تصویر آسمان"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "رنگ‌های آب‌وهوا (زرد و آبی)"
+
+msgid "O primeiro do cadastro"
+msgstr "اولین مورد ثبت‌شده"
+
+msgid "O segundo do cadastro"
+msgstr "دومین مورد ثبت‌شده"
+
+msgid "Endereço ou lugar"
+msgstr "نشانی یا مکان"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "هوای بیرون، دستگاه‌های شبکه، خانه هوشمند یا هر نشانی‌ای که با عدد پاسخ دهد. برنامه فقط می‌خواند: چیزی در آن‌ها تغییر نمی‌کند."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "اگر علامت نداشته باشد، از منبع پرس‌وجو نمی‌شود."
+
+msgid "Acrescentar ▾"
+msgstr "افزودن ▾"
+
+msgid "Editar…"
+msgstr "ویرایش…"
+
+msgid "Ler agora"
+msgstr "خواندن اکنون"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} حذف شود؟ حسگرهای آن از فهرست‌ها، نماد و پنجره بازشو برداشته می‌شوند."
+
+msgid "Onde este computador está"
+msgstr "محل این رایانه"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "محل این رایانه، بر اساس مکان‌یابی Windows"
+
+msgid "Clima daqui"
+msgstr "هوای اینجا"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "دستگاه شبکه (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "نشانی وب (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "یافتن شهر"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "فقط موقعیت مکان به سرویس فرستاده می‌شود، با گرد کردن تا حدود یک کیلومتر. این سرویس‌ها رایگان‌اند و نیازی به ثبت‌نام ندارند."
+
+msgid "Comunidade"
+msgstr "انجمن (Community)"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (دستگاه‌های قدیمی)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "مسیریاب‌ها، UPSهای شبکه، چاپگرها، NAS: معمولاً SNMP در آن‌ها خاموش است. انجمن همان گذرواژه خواندن است («public» اگر خالی باشد) و بدون رمزگذاری فرستاده می‌شود."
+
+msgid "Usuário e senha"
+msgstr "کاربر و گذرواژه"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "بدون رمزگذاری (داخل خانه)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "رمزگذاری‌شده (TLS)، با پذیرش گواهی خود دستگاه"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "برنامه فقط به موضوع‌های علامت‌دار گوش می‌دهد و هرگز چیزی منتشر نمی‌کند. جستجو شش ثانیه به همه آن‌ها گوش می‌دهد: هر چه رد و بدل شود و هر چه سرور نگه داشته باشد نمایش داده می‌شود."
+
+msgid "Certificado"
+msgstr "گواهی"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows باید به آن اعتماد داشته باشد"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "پذیرش گواهی خود دستگاه"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "صفحه‌ای که با JSON یا فقط با یک عدد پاسخ دهد. بدون کاربر، گذرواژه به‌عنوان کلید دسترسی (Bearer) فرستاده می‌شود. وقتی گذرواژه دارید، https:// را ترجیح دهید."
+
+msgid "Ler a cada"
+msgstr "خواندن هر"
+
+msgid "30 minutos"
+msgstr "30 دقیقه"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "حسگرها: مواردی را که می‌خواهید ببینید علامت بزنید"
+
+msgid "Valor agora"
+msgstr "مقدار کنونی"
+
+msgid "Onde está"
+msgstr "محل"
+
+msgid "Procurar o que há"
+msgstr "جستجوی موارد موجود"
+
+msgid "Acrescentar à mão…"
+msgstr "افزودن دستی…"
+
+msgid "Nome, medida e conta…"
+msgstr "نام، سنجه و محاسبه…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "نام شهر را بنویسید و از «یافتن شهر» استفاده کنید، یا مکان‌یابی Windows را علامت بزنید."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "نشانی را بنویسید و از «جستجوی موارد موجود» استفاده کنید."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0)، wttr.in و 7timer.info، به همین ترتیب: اگر یکی پاسخ ندهد، از بعدی استفاده می‌شود."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "ابتدا مکان را انتخاب کنید: نام شهر را بنویسید و از «یافتن شهر» استفاده کنید."
+
+msgid "Escreva antes o endereço."
+msgstr "ابتدا نشانی را بنویسید."
+
+msgid "Escutando por seis segundos…"
+msgstr "در حال گوش دادن به مدت شش ثانیه…"
+
+msgid "Procurando…"
+msgstr "در حال جستجو…"
+
+msgid "Procurando a cidade…"
+msgstr "در حال جستجوی شهر…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "در حال پرسیدن محل رایانه از Windows…"
+
+msgid "Não deu certo: {0}."
+msgstr "انجام نشد: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "مکانی با این نام وجود ندارد. فقط نام شهر را بنویسید."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "پاسخ داد، اما چیزی که بتواند حسگر باشد در آن نبود."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "حسگرهایی را که می‌خواهید ببینید علامت بزنید و با OK تأیید کنید."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows محل رایانه را اعلام نکرد. ممکن است مکان‌یابی در تنظیمات Windows خاموش باشد، یا فقط برای برنامه‌های میز کار خاموش باشد."
+
+msgid "Abrir as Configurações?"
+msgstr "تنظیمات باز شود؟"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "دست‌کم یک حسگر را علامت بزنید. اگر فهرست خالی است، از «جستجوی موارد موجود» استفاده کنید."
+
+msgid "Escreva o nome da cidade."
+msgstr "نام شهر را بنویسید."
+
+msgid "Número (OID)"
+msgstr "شماره (OID)"
+
+msgid "Tópico"
+msgstr "موضوع"
+
+msgid "Caminho no JSON"
+msgstr "مسیر در JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "اگر پاسخ فقط خود مقدار است، خالی بگذارید. در غیر این صورت، نام‌ها با نقطه: room.temperature یا list[0].value"
+
+msgid "Multiplicar por"
+msgstr "ضرب در"
+
+msgid "E somar"
+msgstr "و جمع با"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "محاسبه، عدد خوانده‌شده را به واحد سنجه تبدیل می‌کند: برای تبدیل دهم به درجه، در 0.1 ضرب کنید؛ از فارنهایت، در 0.5556 ضرب و با −17.78 جمع کنید. با تغییر سنجه، نمودارها از نو آغاز می‌شوند."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "شماره (OID) چیزی شبیه 1.3.6.1.2.1.1.3.0 است: فقط رقم و نقطه."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "موضوع را کامل و بدون نویسه‌های عام + و # بنویسید."
+
+msgid "Dê um nome ao sensor."
+msgstr "برای حسگر نامی بگذارید."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "محاسبه را فقط با عدد بنویسید، مانند 0.1 یا −5."
+
+msgid "Porcentagem"
+msgstr "درصد"
+
+msgid "Porcentagens"
+msgstr "درصدها"
+
+msgid "Liga e desliga"
+msgstr "روشن و خاموش"
+
+msgid "Vento"
+msgstr "باد"
+
+msgid "Chuva"
+msgstr "باران"
+
+msgid "Direção"
+msgstr "جهت"
+
+msgid "Partículas"
+msgstr "ذرات"
+
+msgid "Gás"
+msgstr "گاز"
+
+msgid "Ruído"
+msgstr "صدای محیط"
+
+msgid "Distância"
+msgstr "فاصله"
+
+msgid "Peso"
+msgstr "وزن"
+
+msgid "Volume"
+msgstr "حجم"
+
+msgid "Número"
+msgstr "عدد"
+
+msgid "não foi possível conectar"
+msgstr "اتصال ممکن نشد"
+
+msgid "não respondeu a tempo"
+msgstr "به‌موقع پاسخ نداد"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "این نشانی در شبکه پیدا نشد"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "کاربر، گذرواژه یا کلید پذیرفته نشد"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "گواهی آن مورد اعتماد Windows نیست: اگر دستگاه مال شماست، پذیرش گواهی خود دستگاه را انتخاب کنید"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "اتصال رد شد: بررسی کنید که سرویس در دستگاه روشن باشد"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "در شبکه مسیری به این نشانی وجود ندارد"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "هیچ حسگری در این منبع انتخاب نشده است"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "سرور به این کاربر اجازه خواندن موضوع‌های انتخاب‌شده را نمی‌دهد"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "در انتظار اولین پیام این موضوع"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "منبع پاسخ داد، اما بدون این مقدار"
+
+msgid "esperando a primeira resposta"
+msgstr "در انتظار اولین پاسخ"
+
+msgid "última leitura: {0}"
+msgstr "آخرین خواندن: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "نشانی درست نیست: باید با http:// یا https:// آغاز شود"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "آنچه پاسخ داد از MQTT پشتیبانی نمی‌کند"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "سرور پاسخ داد، اما این صفحه وجود ندارد"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "سرور درخواست کرد صبر کنید: درخواست‌ها بیش از حد است"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "سرور با خطای {0} پاسخ داد"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "پاسخ بزرگ‌تر از آن است که از یک حسگر باشد"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "سرور اتصال را نپذیرفت"
+
+msgid "o servidor fechou a conexão"
+msgstr "سرور اتصال را بست"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "سرور اجازه دیدن فهرست موضوع‌ها را نمی‌دهد: موضوع خود را دستی اضافه کنید"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "دستگاه درخواست را رد کرد (خطای {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "اتصال امن پذیرفته نشد ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "اتصال امن باید از نو برقرار شود"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "سرویس به شکلی غیرمنتظره پاسخ داد"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "محل رایانه را Windows اعلام نمی‌کند: مکان‌یابی را در تنظیمات Windows روشن کنید، از جمله برای برنامه‌های میز کار"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "این Windows سرویس مکان‌یابی ندارد: شهر را انتخاب کنید"
+
+msgid "falta escolher o lugar"
+msgstr "مکان هنوز انتخاب نشده است"
+
+msgid "Nome do aparelho"
+msgstr "نام دستگاه"
+
+msgid "Ligado há"
+msgstr "مدت روشن بودن"
+
+msgid "Uso de {0}"
+msgstr "مصرف {0}"
+
+msgid "Autonomia"
+msgstr "زمان باقی‌مانده باتری"
+
+msgid "Tensão da bateria"
+msgstr "ولتاژ باتری"
+
+msgid "Temperatura da bateria"
+msgstr "دمای باتری"
+
+msgid "Tempo na bateria"
+msgstr "مدت کار با باتری"
+
+msgid "Tensão de entrada"
+msgstr "ولتاژ ورودی"
+
+msgid "Corrente de saída"
+msgstr "جریان خروجی"
+
+msgid "Consumo na saída"
+msgstr "توان خروجی"
+
+msgid "Carga na saída"
+msgstr "بار خروجی"
+
+msgid "Alimentado por"
+msgstr "منبع تغذیه"
+
+msgid "Desvio"
+msgstr "بای‌پس"
+
+msgid "Elevando a tensão"
+msgstr "در حال افزایش ولتاژ"
+
+msgid "Reduzindo a tensão"
+msgstr "در حال کاهش ولتاژ"
+
+msgid "{0}, fase {1}"
+msgstr "{0}، فاز {1}"
+
+msgid "Páginas impressas"
+msgstr "صفحه‌های چاپ‌شده"
+
+msgid "desde que foi fabricada"
+msgstr "از زمان ساخت"
+
+msgid "quanto resta, pela impressora"
+msgstr "مقدار باقی‌مانده، به گزارش چاپگر"
+
+msgid "Temperatura do sistema"
+msgstr "دمای سیستم"
+
+msgid "Temperatura da placa"
+msgstr "دمای برد"
+
+msgid "{0}, ligada"
+msgstr "{0}، متصل"
+
+msgid "{0}, recebendo"
+msgstr "{0}، دریافت"
+
+msgid "{0}, enviando"
+msgstr "{0}، ارسال"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "داده‌ها از Open-Meteo.com، با مجوز CC BY 4.0، رایگان برای استفاده غیرتجاری"
+
+msgid "dados de wttr.in"
+msgstr "داده‌ها از wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "داده‌ها از 7timer.info، از مدل آمریکایی GFS: فقط پیش‌بینی، بدون اندازه‌گیری"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "داده‌ها از brightsky.dev، از ایستگاه‌های سازمان هواشناسی آلمان (DWD): فقط در آلمان و اطراف آن"
+
+msgid "Automático: o primeiro que responder"
+msgstr "خودکار: اولین سرویسی که پاسخ دهد"
+
+msgid "hoje"
+msgstr "امروز"
+
+msgid "amanhã"
+msgstr "فردا"
+
+msgid "depois de amanhã"
+msgstr "پس‌فردا"
+
+msgid "Sensação térmica"
+msgstr "دمای احساسی"
+
+msgid "Céu"
+msgstr "آسمان"
+
+msgid "Ponto de orvalho"
+msgstr "نقطه شبنم"
+
+msgid "Chuva agora"
+msgstr "باران کنونی"
+
+msgid "Nuvens"
+msgstr "ابرها"
+
+msgid "Rajadas"
+msgstr "تندبادها"
+
+msgid "Direção do vento"
+msgstr "جهت باد"
+
+msgid "Visibilidade"
+msgstr "میزان دید"
+
+msgid "Índice ultravioleta"
+msgstr "شاخص فرابنفش"
+
+msgid "Dia lá fora"
+msgstr "روز بودن بیرون"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "کیفیت هوا (شاخص آمریکا)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "ذرات ریز (PM2.5)"
+
+msgid "Partículas (PM10)"
+msgstr "ذرات (PM10)"
+
+msgid "Ozônio"
+msgstr "ازن"
+
+msgid "Dióxido de nitrogênio"
+msgstr "دی‌اکسید نیتروژن"
+
+msgid "Dióxido de enxofre"
+msgstr "دی‌اکسید گوگرد"
+
+msgid "Máxima de {0}"
+msgstr "بیشینه دمای {0}"
+
+msgid "Mínima de {0}"
+msgstr "کمینه دمای {0}"
+
+msgid "Céu de {0}"
+msgstr "آسمان {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "احتمال باران {0}"
+
+msgid "Chuva de {0}"
+msgstr "باران {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "شدیدترین باد {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "بالاترین شاخص فرابنفش {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "طلوع آفتاب {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "غروب آفتاب {0}"
+
+msgid "Céu limpo"
+msgstr "آسمان صاف"
+
+msgid "Quase limpo"
+msgstr "عمدتاً صاف"
+
+msgid "Parcialmente nublado"
+msgstr "نیمه‌ابری"
+
+msgid "Nublado"
+msgstr "ابری"
+
+msgid "Nevoeiro"
+msgstr "مه"
+
+msgid "Nevoeiro com geada"
+msgstr "مه یخ‌زننده"
+
+msgid "Garoa fraca"
+msgstr "نم‌نم باران خفیف"
+
+msgid "Garoa"
+msgstr "نم‌نم باران"
+
+msgid "Garoa forte"
+msgstr "نم‌نم باران شدید"
+
+msgid "Garoa congelante fraca"
+msgstr "نم‌نم باران یخ‌زننده خفیف"
+
+msgid "Garoa congelante"
+msgstr "نم‌نم باران یخ‌زننده"
+
+msgid "Chuva fraca"
+msgstr "باران خفیف"
+
+msgid "Chuva forte"
+msgstr "باران شدید"
+
+msgid "Chuva congelante fraca"
+msgstr "باران یخ‌زننده خفیف"
+
+msgid "Chuva congelante"
+msgstr "باران یخ‌زننده"
+
+msgid "Neve fraca"
+msgstr "برف خفیف"
+
+msgid "Neve"
+msgstr "برف"
+
+msgid "Neve forte"
+msgstr "برف شدید"
+
+msgid "Neve em grãos"
+msgstr "برف دانه‌ای"
+
+msgid "Pancadas de chuva fracas"
+msgstr "رگبار خفیف"
+
+msgid "Pancadas de chuva"
+msgstr "رگبار"
+
+msgid "Pancadas de chuva fortes"
+msgstr "رگبار شدید"
+
+msgid "Pancadas de neve"
+msgstr "رگبار برف"
+
+msgid "Pancadas de neve fortes"
+msgstr "رگبار شدید برف"
+
+msgid "Trovoada"
+msgstr "رعدوبرق"
+
+msgid "Trovoada com granizo"
+msgstr "رعدوبرق با تگرگ"
+
+msgid "Trovoada com granizo forte"
+msgstr "رعدوبرق با تگرگ شدید"
+
+msgid "Números"
+msgstr "اعداد"
+
+msgid "Cifrada (TLS)"
+msgstr "رمزگذاری‌شده (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "سرور MQTT"

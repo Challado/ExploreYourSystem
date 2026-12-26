@@ -50,9 +50,9 @@ const PARTS: [Part; 5] = [
     },
     Part {
         label: "O que você cadastrou",
-        note: "Os limites dos sensores, as escolhas permanentes de cada programa e as ferramentas.",
+        note: "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas.",
         marked: true,
-        keys: &["limit.", "tools."],
+        keys: &["limit.", "tools.", "outside."],
     },
     Part {
         label: "Como o programa abre",

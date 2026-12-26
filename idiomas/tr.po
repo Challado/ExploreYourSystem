@@ -21459,3 +21459,630 @@ msgstr "gidene izin veren"
 
 msgid "barram a saída"
 msgstr "gideni engelleyen"
+
+msgid "Clima"
+msgstr "Hava durumu"
+
+msgid "Clima e sensores externos"
+msgstr "Hava durumu ve harici sensörler"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Hava durumu ve harici sensörler — kayıtlı olan yok: sağ tıklayın"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Sensörlerin sınırları, harici sensörler, her programın kalıcı seçimleri ve araçlar."
+
+msgid "Sensores externos"
+msgstr "Harici sensörler"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Harici sensörler (hava durumu, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Harici sensörler (simgelerindekiler)"
+
+msgid "Clima: o céu"
+msgstr "Hava durumu: gökyüzü"
+
+msgid "Ícone de clima"
+msgstr "Hava durumu simgesi"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Hava durumu ve harici sensörler simgesi"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Hava durumu ve harici sensörler simgesini göster"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Hava durumu ve harici sensörler simgesini bildirim alanında göster"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Hava durumu ve harici sensörler simgesinde göster (birinci)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Hava durumu ve harici sensörler simgesinde göster (ikinci)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Hava durumu: üstte gökyüzü resmi, altta birinci sensör"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Hava durumu: yalnızca gökyüzü resmi"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Hava durumu renkleri (sarı ve mavi)"
+
+msgid "O primeiro do cadastro"
+msgstr "Kayıtlı ilk sensör"
+
+msgid "O segundo do cadastro"
+msgstr "Kayıtlı ikinci sensör"
+
+msgid "Endereço ou lugar"
+msgstr "Adres veya yer"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Dışarıdaki hava, ağ aygıtları, akıllı ev veya sayıyla yanıt veren herhangi bir adres. Program yalnızca okur: onlarda hiçbir şey değiştirilmez."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "İşareti kaldırılan kaynak sorgulanmaz."
+
+msgid "Acrescentar ▾"
+msgstr "Ekle ▾"
+
+msgid "Editar…"
+msgstr "Düzenle…"
+
+msgid "Ler agora"
+msgstr "Şimdi oku"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "{0} kaldırılsın mı? Sensörleri listelerden, simgeden ve açılır panelden çıkar."
+
+msgid "Onde este computador está"
+msgstr "Bu bilgisayarın bulunduğu yer"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Windows konumuna göre bu bilgisayarın bulunduğu yer"
+
+msgid "Clima daqui"
+msgstr "Buradaki hava"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Ağ aygıtı (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Web adresi (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Şehri bul"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Hizmete yalnızca yerin yaklaşık bir kilometreye yuvarlanmış konumu gider. Hizmetler ücretsizdir ve kayıt gerektirmez."
+
+msgid "Comunidade"
+msgstr "Topluluk"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (eski aygıtlar)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Yönlendiriciler, ağa bağlı kesintisiz güç kaynakları, yazıcılar, NAS: SNMP bunlarda genellikle kapalı gelir. Topluluk, okuma parolasıdır (boşsa \"public\") ve şifrelenmeden iletilir."
+
+msgid "Usuário e senha"
+msgstr "Kullanıcı ve parola"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Şifresiz (ev içinde)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Şifreli (TLS), aygıtın kendi sertifikası kabul edilir"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Program yalnızca işaretli konuları dinler, hiçbir zaman yayımlamaz. Arama, altı saniye boyunca tüm konuları dinler: o sırada geçenler ve sunucunun sakladıkları görünür."
+
+msgid "Certificado"
+msgstr "Sertifika"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows ona güvenmeli"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Aygıtın kendi sertifikasını kabul et"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "JSON ile veya yalnızca bir sayıyla yanıt veren bir sayfa. Kullanıcı yoksa parola, erişim anahtarı (Bearer) olarak gönderilir. Parola varsa https:// tercih edin."
+
+msgid "Ler a cada"
+msgstr "Okuma aralığı"
+
+msgid "30 minutos"
+msgstr "30 dakika"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Sensörler: görmek istediklerinizi işaretleyin"
+
+msgid "Valor agora"
+msgstr "Şimdiki değer"
+
+msgid "Onde está"
+msgstr "Bulunduğu yer"
+
+msgid "Procurar o que há"
+msgstr "Neler olduğunu ara"
+
+msgid "Acrescentar à mão…"
+msgstr "Elle ekle…"
+
+msgid "Nome, medida e conta…"
+msgstr "Ad, ölçü ve hesap…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Şehri yazıp \"Şehri bul\" düğmesini kullanın veya Windows konumunu işaretleyin."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Adresi yazıp \"Neler olduğunu ara\" düğmesini kullanın."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Sırasıyla Open-Meteo.com (CC BY 4.0), wttr.in ve 7timer.info: biri yanıt vermezse sonrakine geçilir."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Önce yeri seçin: şehri yazıp \"Şehri bul\" düğmesini kullanın."
+
+msgid "Escreva antes o endereço."
+msgstr "Önce adresi yazın."
+
+msgid "Escutando por seis segundos…"
+msgstr "Altı saniye dinleniyor…"
+
+msgid "Procurando…"
+msgstr "Aranıyor…"
+
+msgid "Procurando a cidade…"
+msgstr "Şehir aranıyor…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Bilgisayarın nerede olduğu Windows'a soruluyor…"
+
+msgid "Não deu certo: {0}."
+msgstr "Olmadı: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Bu adda bir yer yok. Yalnızca şehrin adını yazın."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Yanıt verdi ama içinde sensör olabilecek bir şey yok."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Görmek istediğiniz sensörleri işaretleyip OK ile onaylayın."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows bilgisayarın nerede olduğunu bildirmedi. Konum, Windows Ayarları'nda tümüyle veya yalnızca masaüstü uygulamaları için kapalı olabilir."
+
+msgid "Abrir as Configurações?"
+msgstr "Ayarlar açılsın mı?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "En az bir sensör işaretleyin. Liste boşsa \"Neler olduğunu ara\" düğmesini kullanın."
+
+msgid "Escreva o nome da cidade."
+msgstr "Şehrin adını yazın."
+
+msgid "Número (OID)"
+msgstr "Numara (OID)"
+
+msgid "Tópico"
+msgstr "Konu"
+
+msgid "Caminho no JSON"
+msgstr "JSON içindeki yol"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Yanıt yalnızca değerden oluşuyorsa boş bırakın. Değilse adları noktalarla yazın: oda.sıcaklık veya liste[0].değer"
+
+msgid "Multiplicar por"
+msgstr "Çarpan"
+
+msgid "E somar"
+msgstr "Eklenecek sayı"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Hesap, okunan sayıyı ölçünün birimine çevirir: onda birlerden dereceye geçmek için 0,1 ile çarpın; Fahrenheit için 0,5556 ile çarpıp −17,78 ekleyin. Ölçü değişince grafikler baştan başlar."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Numara (OID) 1.3.6.1.2.1.1.3.0 gibidir: yalnızca rakamlar ve noktalar."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Konunun tamamını, + ve # joker karakterleri olmadan yazın."
+
+msgid "Dê um nome ao sensor."
+msgstr "Sensöre bir ad verin."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Hesabı yalnızca sayılarla yazın; örneğin 0,1 veya −5."
+
+msgid "Porcentagem"
+msgstr "Yüzde"
+
+msgid "Porcentagens"
+msgstr "Yüzdeler"
+
+msgid "Liga e desliga"
+msgstr "Açık/kapalı"
+
+msgid "Vento"
+msgstr "Rüzgâr"
+
+msgid "Chuva"
+msgstr "Yağmur"
+
+msgid "Direção"
+msgstr "Yön"
+
+msgid "Partículas"
+msgstr "Parçacıklar"
+
+msgid "Gás"
+msgstr "Gaz"
+
+msgid "Ruído"
+msgstr "Gürültü"
+
+msgid "Distância"
+msgstr "Uzaklık"
+
+msgid "Peso"
+msgstr "Ağırlık"
+
+msgid "Volume"
+msgstr "Hacim"
+
+msgid "Número"
+msgstr "Sayı"
+
+msgid "não foi possível conectar"
+msgstr "bağlanılamadı"
+
+msgid "não respondeu a tempo"
+msgstr "zamanında yanıt vermedi"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "bu adres ağda bulunamadı"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "kullanıcı, parola veya anahtar kabul edilmedi"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "sertifikası Windows için güvenilir değil: aygıt sizinse kendi sertifikasını kabul etmeyi seçin"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "bağlantı reddedildi: hizmetin aygıtta açık olup olmadığını denetleyin"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "ağda bu adrese giden bir yol yok"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "bu kaynakta seçili sensör yok"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "sunucu bu kullanıcının seçili konuları okumasına izin vermiyor"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "bu konunun ilk iletisi bekleniyor"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "kaynak yanıt verdi ama bu değer yok"
+
+msgid "esperando a primeira resposta"
+msgstr "ilk yanıt bekleniyor"
+
+msgid "última leitura: {0}"
+msgstr "son okuma: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "adres doğru değil: http:// veya https:// ile başlamalı"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "yanıt veren MQTT kullanmıyor"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "sunucu yanıt verdi ama bu sayfa yok"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "sunucu beklemenizi istedi: çok fazla istek"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "sunucu {0} hatasıyla yanıt verdi"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "yanıt, bir sensörden gelemeyecek kadar büyük"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "sunucu bağlantıyı kabul etmedi"
+
+msgid "o servidor fechou a conexão"
+msgstr "sunucu bağlantıyı kapattı"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "sunucu konu listesini göstermiyor: kendi konunuzu elle ekleyin"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "aygıt isteği reddetti (hata {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "güvenli bağlantı kabul edilmedi ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "güvenli bağlantının yeniden başlatılması gerekiyor"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "hizmet beklenmedik bir biçimde yanıt verdi"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "Windows bilgisayarın nerede olduğunu bildirmiyor: Windows Ayarları'nda konumu, masaüstü uygulamaları için de açın"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "bu Windows sürümünde konum hizmeti yok: şehri seçin"
+
+msgid "falta escolher o lugar"
+msgstr "yer henüz seçilmedi"
+
+msgid "Nome do aparelho"
+msgstr "Aygıt adı"
+
+msgid "Ligado há"
+msgstr "Çalışma süresi"
+
+msgid "Uso de {0}"
+msgstr "{0} kullanımı"
+
+msgid "Autonomia"
+msgstr "Kalan pil süresi"
+
+msgid "Tensão da bateria"
+msgstr "Pil gerilimi"
+
+msgid "Temperatura da bateria"
+msgstr "Pil sıcaklığı"
+
+msgid "Tempo na bateria"
+msgstr "Pilde geçen süre"
+
+msgid "Tensão de entrada"
+msgstr "Giriş gerilimi"
+
+msgid "Corrente de saída"
+msgstr "Çıkış akımı"
+
+msgid "Consumo na saída"
+msgstr "Çıkış gücü"
+
+msgid "Carga na saída"
+msgstr "Çıkış yükü"
+
+msgid "Alimentado por"
+msgstr "Besleme kaynağı"
+
+msgid "Desvio"
+msgstr "Baypas"
+
+msgid "Elevando a tensão"
+msgstr "Gerilim yükseltiliyor"
+
+msgid "Reduzindo a tensão"
+msgstr "Gerilim düşürülüyor"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, faz {1}"
+
+msgid "Páginas impressas"
+msgstr "Yazdırılan sayfalar"
+
+msgid "desde que foi fabricada"
+msgstr "üretildiğinden beri"
+
+msgid "quanto resta, pela impressora"
+msgstr "yazıcıya göre kalan miktar"
+
+msgid "Temperatura do sistema"
+msgstr "Sistem sıcaklığı"
+
+msgid "Temperatura da placa"
+msgstr "Kart sıcaklığı"
+
+msgid "{0}, ligada"
+msgstr "{0}, bağlı"
+
+msgid "{0}, recebendo"
+msgstr "{0}, alınıyor"
+
+msgid "{0}, enviando"
+msgstr "{0}, gönderiliyor"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "veriler Open-Meteo.com'dan, CC BY 4.0 lisanslı, ticari olmayan kullanım için ücretsiz"
+
+msgid "dados de wttr.in"
+msgstr "veriler wttr.in'den"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "veriler 7timer.info'dan, Amerikan GFS modeli: yalnızca tahmin, ölçüm yok"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "veriler brightsky.dev'den, Alman meteoroloji servisinin (DWD) istasyonları: yalnızca Almanya ve çevresi"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Otomatik: ilk yanıt veren"
+
+msgid "hoje"
+msgstr "bugün"
+
+msgid "amanhã"
+msgstr "yarın"
+
+msgid "depois de amanhã"
+msgstr "öbür gün"
+
+msgid "Sensação térmica"
+msgstr "Hissedilen sıcaklık"
+
+msgid "Céu"
+msgstr "Gökyüzü"
+
+msgid "Ponto de orvalho"
+msgstr "Çiy noktası"
+
+msgid "Chuva agora"
+msgstr "Şu anki yağmur"
+
+msgid "Nuvens"
+msgstr "Bulutlar"
+
+msgid "Rajadas"
+msgstr "Rüzgâr hamlesi"
+
+msgid "Direção do vento"
+msgstr "Rüzgâr yönü"
+
+msgid "Visibilidade"
+msgstr "Görüş mesafesi"
+
+msgid "Índice ultravioleta"
+msgstr "UV indeksi"
+
+msgid "Dia lá fora"
+msgstr "Dışarıda gündüz"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Hava kalitesi (ABD indeksi)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "İnce parçacıklar (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Parçacıklar (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Azot dioksit"
+
+msgid "Dióxido de enxofre"
+msgstr "Kükürt dioksit"
+
+msgid "Máxima de {0}"
+msgstr "En yüksek sıcaklık ({0})"
+
+msgid "Mínima de {0}"
+msgstr "En düşük sıcaklık ({0})"
+
+msgid "Céu de {0}"
+msgstr "Gökyüzü ({0})"
+
+msgid "Chance de chuva de {0}"
+msgstr "Yağmur olasılığı ({0})"
+
+msgid "Chuva de {0}"
+msgstr "Yağmur ({0})"
+
+msgid "Vento máximo de {0}"
+msgstr "En kuvvetli rüzgâr ({0})"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "En yüksek UV indeksi ({0})"
+
+msgid "Nascer do sol de {0}"
+msgstr "Gün doğumu ({0})"
+
+msgid "Pôr do sol de {0}"
+msgstr "Gün batımı ({0})"
+
+msgid "Céu limpo"
+msgstr "Açık"
+
+msgid "Quase limpo"
+msgstr "Az bulutlu"
+
+msgid "Parcialmente nublado"
+msgstr "Parçalı bulutlu"
+
+msgid "Nublado"
+msgstr "Bulutlu"
+
+msgid "Nevoeiro"
+msgstr "Sis"
+
+msgid "Nevoeiro com geada"
+msgstr "Dondurucu sis"
+
+msgid "Garoa fraca"
+msgstr "Hafif çisenti"
+
+msgid "Garoa"
+msgstr "Çisenti"
+
+msgid "Garoa forte"
+msgstr "Kuvvetli çisenti"
+
+msgid "Garoa congelante fraca"
+msgstr "Hafif dondurucu çisenti"
+
+msgid "Garoa congelante"
+msgstr "Dondurucu çisenti"
+
+msgid "Chuva fraca"
+msgstr "Hafif yağmur"
+
+msgid "Chuva forte"
+msgstr "Kuvvetli yağmur"
+
+msgid "Chuva congelante fraca"
+msgstr "Hafif dondurucu yağmur"
+
+msgid "Chuva congelante"
+msgstr "Dondurucu yağmur"
+
+msgid "Neve fraca"
+msgstr "Hafif kar"
+
+msgid "Neve"
+msgstr "Kar"
+
+msgid "Neve forte"
+msgstr "Yoğun kar"
+
+msgid "Neve em grãos"
+msgstr "Kar grenleri"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Hafif sağanak yağış"
+
+msgid "Pancadas de chuva"
+msgstr "Sağanak yağış"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Kuvvetli sağanak yağış"
+
+msgid "Pancadas de neve"
+msgstr "Kar sağanağı"
+
+msgid "Pancadas de neve fortes"
+msgstr "Kuvvetli kar sağanağı"
+
+msgid "Trovoada"
+msgstr "Gök gürültülü fırtına"
+
+msgid "Trovoada com granizo"
+msgstr "Dolulu gök gürültülü fırtına"
+
+msgid "Trovoada com granizo forte"
+msgstr "Kuvvetli dolulu gök gürültülü fırtına"
+
+msgid "Números"
+msgstr "Sayılar"
+
+msgid "Cifrada (TLS)"
+msgstr "Şifreli (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT sunucusu"

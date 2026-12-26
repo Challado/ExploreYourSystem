@@ -21459,3 +21459,630 @@ msgstr "tillader udgående"
 
 msgid "barram a saída"
 msgstr "blokerer udgående"
+
+msgid "Clima"
+msgstr "Vejr"
+
+msgid "Clima e sensores externos"
+msgstr "Vejr og eksterne sensorer"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Vejr og eksterne sensorer — ingen tilføjet: højreklik"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Sensorernes grænser, de eksterne sensorer, de permanente valg for hvert program og værktøjerne."
+
+msgid "Sensores externos"
+msgstr "Eksterne sensorer"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Eksterne sensorer (vejr, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Eksterne sensorer (dem fra deres ikon)"
+
+msgid "Clima: o céu"
+msgstr "Vejr: himlen"
+
+msgid "Ícone de clima"
+msgstr "Vejrikon"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Ikon for vejr og eksterne sensorer"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Vis ikonet for vejr og eksterne sensorer"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Vis ikonet for vejr og eksterne sensorer i meddelelsesområdet"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Vis i ikonet for vejr og eksterne sensorer (første)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Vis i ikonet for vejr og eksterne sensorer (anden)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Vejr: billedet af himlen øverst, den første sensor nederst"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Vejr: kun billedet af himlen"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Vejrets farver (gul og blå)"
+
+msgid "O primeiro do cadastro"
+msgstr "Den første tilføjede"
+
+msgid "O segundo do cadastro"
+msgstr "Den anden tilføjede"
+
+msgid "Endereço ou lugar"
+msgstr "Adresse eller sted"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Vejret udenfor, enheder på netværket, det smarte hjem eller enhver adresse, der svarer med tal. Programmet læser kun: der ændres intet i dem."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Hvis afkrydsningen er fjernet, bliver kilden ikke forespurgt."
+
+msgid "Acrescentar ▾"
+msgstr "Tilføj ▾"
+
+msgid "Editar…"
+msgstr "Rediger…"
+
+msgid "Ler agora"
+msgstr "Læs nu"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Vil du fjerne {0}? Dens sensorer forsvinder fra listerne, ikonet og pop op-vinduet."
+
+msgid "Onde este computador está"
+msgstr "Hvor denne computer er"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Hvor denne computer er, ifølge placeringen i Windows"
+
+msgid "Clima daqui"
+msgstr "Vejret her"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Netværksenhed (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Webadresse (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Find byen"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Kun stedets position sendes til tjenesten, afrundet til cirka en kilometer. Tjenesterne er gratis og kræver ingen registrering."
+
+msgid "Comunidade"
+msgstr "Community"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (ældre enheder)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Routere, UPS'er på netværket, printere, NAS: SNMP er som regel slået fra i dem. Community er adgangskoden til læsning (\"public\", hvis feltet er tomt) og sendes ukrypteret."
+
+msgid "Usuário e senha"
+msgstr "Bruger og adgangskode"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Ukrypteret (i hjemmet)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Krypteret (TLS), med accept af enhedens eget certifikat"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Programmet lytter kun til de markerede emner og udgiver aldrig noget. En søgning lytter til dem alle i seks sekunder: det, der kommer forbi, vises, og det, som serveren gemmer."
+
+msgid "Certificado"
+msgstr "Certifikat"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows skal have tillid til det"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Accepter enhedens eget"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "En side, der svarer i JSON eller blot med et tal. Uden bruger sendes adgangskoden som adgangsnøgle (Bearer). Foretræk https://, når der er en adgangskode."
+
+msgid "Ler a cada"
+msgstr "Læs hvert"
+
+msgid "30 minutos"
+msgstr "30 minutter"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Sensorer: marker dem, du vil se"
+
+msgid "Valor agora"
+msgstr "Værdi nu"
+
+msgid "Onde está"
+msgstr "Placering"
+
+msgid "Procurar o que há"
+msgstr "Find det, der er"
+
+msgid "Acrescentar à mão…"
+msgstr "Tilføj manuelt…"
+
+msgid "Nome, medida e conta…"
+msgstr "Navn, mål og beregning…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Skriv byen, og brug \"Find byen\", eller marker placeringen fra Windows."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Skriv adressen, og brug \"Find det, der er\"."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in og 7timer.info, i denne rækkefølge: hvis en ikke svarer, bruges den næste."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Vælg først stedet: skriv byen, og brug \"Find byen\"."
+
+msgid "Escreva antes o endereço."
+msgstr "Skriv først adressen."
+
+msgid "Escutando por seis segundos…"
+msgstr "Lytter i seks sekunder…"
+
+msgid "Procurando…"
+msgstr "Søger…"
+
+msgid "Procurando a cidade…"
+msgstr "Søger efter byen…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Spørger Windows, hvor computeren er…"
+
+msgid "Não deu certo: {0}."
+msgstr "Det lykkedes ikke: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Intet sted med dette navn. Skriv kun byens navn."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Der kom svar, men uden noget, der kan bruges som sensor."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Marker de sensorer, du vil se, og bekræft med OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows oplyste ikke, hvor computeren er. Placering kan være slået fra i Indstillinger i Windows eller kun for skrivebordsapps."
+
+msgid "Abrir as Configurações?"
+msgstr "Vil du åbne Indstillinger?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Marker mindst én sensor. Hvis listen er tom, skal du bruge \"Find det, der er\"."
+
+msgid "Escreva o nome da cidade."
+msgstr "Skriv byens navn."
+
+msgid "Número (OID)"
+msgstr "Nummer (OID)"
+
+msgid "Tópico"
+msgstr "Emne"
+
+msgid "Caminho no JSON"
+msgstr "Sti i JSON"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Tom, hvis svaret kun er værdien. Ellers navnene med punktummer: stue.temperatur eller liste[0].værdi"
+
+msgid "Multiplicar por"
+msgstr "Gang med"
+
+msgid "E somar"
+msgstr "Og læg til"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Beregningen omsætter det læste tal til målets enhed: fra tiendedele til grader ganges med 0,1; fra Fahrenheit ganges med 0,5556, og der lægges −17,78 til. Hvis du skifter mål, starter graferne forfra."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Nummeret (OID) ligner 1.3.6.1.2.1.1.3.0: kun cifre og punktummer."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Skriv hele emnet, uden jokertegnene + og #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Giv sensoren et navn."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Skriv kun tal i beregningen, f.eks. 0,1 eller −5."
+
+msgid "Porcentagem"
+msgstr "Procent"
+
+msgid "Porcentagens"
+msgstr "Procenter"
+
+msgid "Liga e desliga"
+msgstr "Til og fra"
+
+msgid "Vento"
+msgstr "Vind"
+
+msgid "Chuva"
+msgstr "Regn"
+
+msgid "Direção"
+msgstr "Retning"
+
+msgid "Partículas"
+msgstr "Partikler"
+
+msgid "Gás"
+msgstr "Gas"
+
+msgid "Ruído"
+msgstr "Støj"
+
+msgid "Distância"
+msgstr "Afstand"
+
+msgid "Peso"
+msgstr "Vægt"
+
+msgid "Volume"
+msgstr "Rumfang"
+
+msgid "Número"
+msgstr "Tal"
+
+msgid "não foi possível conectar"
+msgstr "der kunne ikke oprettes forbindelse"
+
+msgid "não respondeu a tempo"
+msgstr "svarede ikke i tide"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "denne adresse blev ikke fundet på netværket"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "brugeren, adgangskoden eller nøglen blev ikke accepteret"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "dens certifikat er ikke betroet af Windows: hvis enheden er din, kan du vælge at acceptere dens eget certifikat"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "forbindelsen blev afvist: kontrollér, at tjenesten er slået til på enheden"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "der er ingen vej på netværket til denne adresse"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "ingen sensor valgt i denne kilde"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "serveren lader ikke denne bruger læse de valgte emner"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "venter på den første meddelelse i dette emne"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "kilden svarede, men uden denne værdi"
+
+msgid "esperando a primeira resposta"
+msgstr "venter på det første svar"
+
+msgid "última leitura: {0}"
+msgstr "seneste læsning: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "adressen er ikke rigtig: den skal begynde med http:// eller https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "det, der svarede, taler ikke MQTT"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "serveren svarede, men denne side findes ikke"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "serveren bad om at vente: for mange forespørgsler"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "serveren svarede med fejl {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "svaret er for stort til at komme fra en sensor"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "serveren accepterede ikke forbindelsen"
+
+msgid "o servidor fechou a conexão"
+msgstr "serveren lukkede forbindelsen"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "serveren viser ikke listen over emner: tilføj dit eget manuelt"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "enheden afviste anmodningen (fejl {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "den sikre forbindelse blev ikke accepteret ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "den sikre forbindelse skal startes forfra"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "tjenesten svarede på en uventet måde"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "computerens placering oplyses ikke af Windows: slå placering til i Indstillinger i Windows, også for skrivebordsapps"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "denne Windows-version har ikke placeringstjenesten: vælg byen"
+
+msgid "falta escolher o lugar"
+msgstr "stedet mangler at blive valgt"
+
+msgid "Nome do aparelho"
+msgstr "Enhedens navn"
+
+msgid "Ligado há"
+msgstr "Oppetid"
+
+msgid "Uso de {0}"
+msgstr "Forbrug: {0}"
+
+msgid "Autonomia"
+msgstr "Resterende batteritid"
+
+msgid "Tensão da bateria"
+msgstr "Batterispænding"
+
+msgid "Temperatura da bateria"
+msgstr "Batteritemperatur"
+
+msgid "Tempo na bateria"
+msgstr "Tid på batteri"
+
+msgid "Tensão de entrada"
+msgstr "Indgangsspænding"
+
+msgid "Corrente de saída"
+msgstr "Udgangsstrøm"
+
+msgid "Consumo na saída"
+msgstr "Udgangseffekt"
+
+msgid "Carga na saída"
+msgstr "Udgangsbelastning"
+
+msgid "Alimentado por"
+msgstr "Strømkilde"
+
+msgid "Desvio"
+msgstr "Bypass"
+
+msgid "Elevando a tensão"
+msgstr "Hæver spændingen"
+
+msgid "Reduzindo a tensão"
+msgstr "Sænker spændingen"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, fase {1}"
+
+msgid "Páginas impressas"
+msgstr "Udskrevne sider"
+
+msgid "desde que foi fabricada"
+msgstr "siden den blev fremstillet"
+
+msgid "quanto resta, pela impressora"
+msgstr "hvad der er tilbage, ifølge printeren"
+
+msgid "Temperatura do sistema"
+msgstr "Systemtemperatur"
+
+msgid "Temperatura da placa"
+msgstr "Kortets temperatur"
+
+msgid "{0}, ligada"
+msgstr "{0}, forbundet"
+
+msgid "{0}, recebendo"
+msgstr "{0}, modtager"
+
+msgid "{0}, enviando"
+msgstr "{0}, sender"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "data fra Open-Meteo.com, licens CC BY 4.0, gratis til ikke-kommerciel brug"
+
+msgid "dados de wttr.in"
+msgstr "data fra wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "data fra 7timer.info, fra den amerikanske GFS-model: kun prognose, ingen måling"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "data fra brightsky.dev, fra den tyske vejrtjenestes (DWD) stationer: kun i Tyskland og omegn"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automatisk: den første, der svarer"
+
+msgid "hoje"
+msgstr "i dag"
+
+msgid "amanhã"
+msgstr "i morgen"
+
+msgid "depois de amanhã"
+msgstr "i overmorgen"
+
+msgid "Sensação térmica"
+msgstr "Føles som"
+
+msgid "Céu"
+msgstr "Himmel"
+
+msgid "Ponto de orvalho"
+msgstr "Dugpunkt"
+
+msgid "Chuva agora"
+msgstr "Regn nu"
+
+msgid "Nuvens"
+msgstr "Skyer"
+
+msgid "Rajadas"
+msgstr "Vindstød"
+
+msgid "Direção do vento"
+msgstr "Vindretning"
+
+msgid "Visibilidade"
+msgstr "Sigtbarhed"
+
+msgid "Índice ultravioleta"
+msgstr "UV-indeks"
+
+msgid "Dia lá fora"
+msgstr "Dagslys udenfor"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Luftkvalitet (amerikansk indeks)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Fine partikler (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Partikler (PM10)"
+
+msgid "Ozônio"
+msgstr "Ozon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Kvælstofdioxid"
+
+msgid "Dióxido de enxofre"
+msgstr "Svovldioxid"
+
+msgid "Máxima de {0}"
+msgstr "Højeste {0}"
+
+msgid "Mínima de {0}"
+msgstr "Laveste {0}"
+
+msgid "Céu de {0}"
+msgstr "Himmel {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Risiko for regn {0}"
+
+msgid "Chuva de {0}"
+msgstr "Regn {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Kraftigste vind {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Højeste UV-indeks {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Solopgang {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Solnedgang {0}"
+
+msgid "Céu limpo"
+msgstr "Klar himmel"
+
+msgid "Quase limpo"
+msgstr "Næsten klart"
+
+msgid "Parcialmente nublado"
+msgstr "Delvist skyet"
+
+msgid "Nublado"
+msgstr "Skyet"
+
+msgid "Nevoeiro"
+msgstr "Tåge"
+
+msgid "Nevoeiro com geada"
+msgstr "Rimtåge"
+
+msgid "Garoa fraca"
+msgstr "Let støvregn"
+
+msgid "Garoa"
+msgstr "Støvregn"
+
+msgid "Garoa forte"
+msgstr "Kraftig støvregn"
+
+msgid "Garoa congelante fraca"
+msgstr "Let frysende støvregn"
+
+msgid "Garoa congelante"
+msgstr "Frysende støvregn"
+
+msgid "Chuva fraca"
+msgstr "Let regn"
+
+msgid "Chuva forte"
+msgstr "Kraftig regn"
+
+msgid "Chuva congelante fraca"
+msgstr "Let frysende regn"
+
+msgid "Chuva congelante"
+msgstr "Frysende regn"
+
+msgid "Neve fraca"
+msgstr "Let sne"
+
+msgid "Neve"
+msgstr "Sne"
+
+msgid "Neve forte"
+msgstr "Kraftig sne"
+
+msgid "Neve em grãos"
+msgstr "Kornsne"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Lette byger"
+
+msgid "Pancadas de chuva"
+msgstr "Regnbyger"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Kraftige byger"
+
+msgid "Pancadas de neve"
+msgstr "Snebyger"
+
+msgid "Pancadas de neve fortes"
+msgstr "Kraftige snebyger"
+
+msgid "Trovoada"
+msgstr "Tordenvejr"
+
+msgid "Trovoada com granizo"
+msgstr "Tordenvejr med hagl"
+
+msgid "Trovoada com granizo forte"
+msgstr "Tordenvejr med kraftig hagl"
+
+msgid "Números"
+msgstr "Tal"
+
+msgid "Cifrada (TLS)"
+msgstr "Krypteret (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT-server"

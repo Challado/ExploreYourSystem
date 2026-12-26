@@ -51,7 +51,7 @@ impl Found {
     }
 }
 
-struct Socket(H);
+pub(crate) struct Socket(pub(crate) H);
 
 impl Drop for Socket {
     fn drop(&mut self) {
@@ -61,13 +61,13 @@ impl Drop for Socket {
 
 impl Socket {
     /// 1 = TCP, 2 = UDP.
-    fn new(kind: i32) -> Option<Self> {
+    pub(crate) fn new(kind: i32) -> Option<Self> {
         let socket = unsafe { socket(2, kind, 0) };
         (socket != INVALID && socket != 0).then_some(Self(socket))
     }
 
     /// Espera até haver o que ler.
-    fn ready(&self, ms: i32) -> bool {
+    pub(crate) fn ready(&self, ms: i32) -> bool {
         let mut set = [0usize; 65];
         (set[0], set[1]) = (1, self.0);
         unsafe { select(0, set.as_mut_ptr(), 0, 0, [ms / 1000, ms % 1000 * 1000].as_ptr()) > 0 }
@@ -75,7 +75,7 @@ impl Socket {
 }
 
 /// `sockaddr_in`.
-fn place(ip: u32, port: u16) -> [u8; 16] {
+pub(crate) fn place(ip: u32, port: u16) -> [u8; 16] {
     let mut out = [0u8; 16];
     out[0] = 2;
     out[2..4].copy_from_slice(&port.to_be_bytes());

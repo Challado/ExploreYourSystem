@@ -258,6 +258,7 @@ pub enum Line {
     Heat,
     Disk,
     Gpu,
+    Outside,
 }
 
 pub struct LineDef {
@@ -273,7 +274,7 @@ const fn line(line: Line, key: &'static str, label: &'static str, default: bool)
 }
 
 /// Na ordem de `Line` (o índice é `line as usize`).
-pub const LINES: [LineDef; 14] = [
+pub const LINES: [LineDef; 15] = [
     line(Line::Uptime, "popup.uptime", "Sistema ligado há", true),
     line(Line::Idle, "popup.idle", "Sistema ocioso", true),
     line(Line::Frequency, "popup.frequency", "Frequência na CPU", true),
@@ -288,6 +289,7 @@ pub const LINES: [LineDef; 14] = [
     line(Line::Heat, "popup.heat", "Temperaturas (ou os sensores do ícone)", true),
     line(Line::Disk, "popup.disk", "Carga do disco", true),
     line(Line::Gpu, "popup.gpu", "Uso de GPU", true),
+    line(Line::Outside, "popup.outside", "Clima e sensores externos", true),
 ];
 
 /// Máximo de processos listados.
@@ -323,17 +325,20 @@ pub struct Devices {
     pub net: String,
     /// Os dois sensores do ícone deles.
     pub sensors: [String; 2],
+    /// Os do ícone do clima e dos sensores externos.
+    pub outside: [String; 2],
 }
 
 impl Devices {
     pub fn load(store: &Store) -> Self {
-        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, HEAT_SENSOR_KEYS, NET_INTERFACE_KEY};
+        use crate::trayicons::{DISK_DEVICE_KEY, GPU_ADAPTER_KEY, HEAT_SENSOR_KEYS, NET_INTERFACE_KEY, OUTSIDE_SENSOR_KEYS};
         let read = |key: &str| store.get(key).unwrap_or("").to_string();
         Self {
             disk: read(DISK_DEVICE_KEY),
             gpu: read(GPU_ADAPTER_KEY),
             net: read(NET_INTERFACE_KEY),
             sensors: HEAT_SENSOR_KEYS.map(read),
+            outside: OUTSIDE_SENSOR_KEYS.map(read),
         }
     }
 }

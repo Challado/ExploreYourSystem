@@ -21459,3 +21459,630 @@ msgstr "lubavad väljamineva liikluse"
 
 msgid "barram a saída"
 msgstr "blokeerivad väljamineva liikluse"
+
+msgid "Clima"
+msgstr "Ilm"
+
+msgid "Clima e sensores externos"
+msgstr "Ilm ja välised andurid"
+
+msgid "Clima e sensores externos — nenhum cadastrado: clique com o botão direito"
+msgstr "Ilm ja välised andurid — ühtegi pole lisatud: paremklõpsake"
+
+msgid "Os limites dos sensores, os sensores externos, as escolhas permanentes de cada programa e as ferramentas."
+msgstr "Andurite piirväärtused, välised andurid, iga programmi püsivad valikud ja tööriistad."
+
+msgid "Sensores externos"
+msgstr "Välised andurid"
+
+msgid "Sensores externos (clima, SNMP, MQTT)…"
+msgstr "Välised andurid (ilm, SNMP, MQTT)…"
+
+msgid "Sensores externos (os do ícone deles)"
+msgstr "Välised andurid (nende ikooni omad)"
+
+msgid "Clima: o céu"
+msgstr "Ilm: taevas"
+
+msgid "Ícone de clima"
+msgstr "Ilma ikoon"
+
+msgid "Ícone de clima e sensores externos"
+msgstr "Ilma ja väliste andurite ikoon"
+
+msgid "Mostrar o ícone de clima e sensores externos"
+msgstr "Kuva ilma ja väliste andurite ikoon"
+
+msgid "Mostrar o ícone de clima e sensores externos na bandeja"
+msgstr "Kuva ilma ja väliste andurite ikoon teavitusalal"
+
+msgid "Mostrar no ícone de clima e sensores externos (primeiro)"
+msgstr "Kuva ilma ja väliste andurite ikoonil (esimene)"
+
+msgid "Mostrar no ícone de clima e sensores externos (segundo)"
+msgstr "Kuva ilma ja väliste andurite ikoonil (teine)"
+
+msgid "Tempo: o desenho do céu em cima, o primeiro sensor embaixo"
+msgstr "Ilm: üleval taeva pilt, all esimene andur"
+
+msgid "Tempo: só o desenho do céu"
+msgstr "Ilm: ainult taeva pilt"
+
+msgid "As do clima (amarelo e azul)"
+msgstr "Ilma värvid (kollane ja sinine)"
+
+msgid "O primeiro do cadastro"
+msgstr "Esimesena lisatud"
+
+msgid "O segundo do cadastro"
+msgstr "Teisena lisatud"
+
+msgid "Endereço ou lugar"
+msgstr "Aadress või koht"
+
+msgid "O tempo lá fora, aparelhos da rede, a casa inteligente ou qualquer endereço que responda com números. O programa só lê: nada é mudado neles."
+msgstr "Ilm õues, võrgus olevad seadmed, tark kodu või mis tahes aadress, mis vastab arvudega. Programm ainult loeb: neis ei muudeta midagi."
+
+msgid "Desmarcada, a fonte não é consultada."
+msgstr "Kui märge on eemaldatud, siis allikalt andmeid ei küsita."
+
+msgid "Acrescentar ▾"
+msgstr "Lisa ▾"
+
+msgid "Editar…"
+msgstr "Muuda…"
+
+msgid "Ler agora"
+msgstr "Loe kohe"
+
+msgid "Remover {0}? Os sensores dela saem das listas, do ícone e do popup."
+msgstr "Kas eemaldada {0}? Selle andurid kaovad loenditest, ikoonilt ja hüpikpaneelilt."
+
+msgid "Onde este computador está"
+msgstr "Selle arvuti asukoht"
+
+msgid "Onde este computador está, pela localização do Windows"
+msgstr "Selle arvuti asukoht Windowsi asukohateenuse järgi"
+
+msgid "Clima daqui"
+msgstr "Siinne ilm"
+
+msgid "Aparelho da rede (SNMP)"
+msgstr "Võrguseade (SNMP)"
+
+msgid "Endereço web (JSON)"
+msgstr "Veebiaadress (JSON)"
+
+msgid "Procurar a cidade"
+msgstr "Otsi linn"
+
+msgid "Vai para o serviço só a posição do lugar, arredondada para perto de um quilômetro. São gratuitos e sem cadastro."
+msgstr "Teenusele saadetakse ainult koha koordinaadid, ümardatuna umbes ühe kilomeetrini. Teenused on tasuta ja ei nõua registreerimist."
+
+msgid "Comunidade"
+msgstr "Kogukond (community)"
+
+msgid "1 (aparelhos antigos)"
+msgstr "1 (vanad seadmed)"
+
+msgid "Roteadores, nobreaks de rede, impressoras, NAS: o SNMP costuma vir desligado neles. A comunidade é a senha de leitura (\"public\", se vazia) e viaja sem cifra."
+msgstr "Ruuterid, võrgu-UPS-id, printerid, NAS: SNMP on neis tavaliselt välja lülitatud. Kogukond on lugemisparool („public“, kui väli on tühi) ja see liigub krüptimata."
+
+msgid "Usuário e senha"
+msgstr "Kasutaja ja parool"
+
+msgid "Sem cifra (dentro de casa)"
+msgstr "Krüptimata (koduvõrgus)"
+
+msgid "Cifrada (TLS), aceitando o certificado do próprio aparelho"
+msgstr "Krüptitud (TLS), seadme enda sert aktsepteeritakse"
+
+msgid "O programa só escuta os tópicos marcados, nunca publica. Procurar escuta todos por seis segundos: aparece o que passar, e o que o servidor guarda."
+msgstr "Programm ainult kuulab märgitud teemasid ega avalda kunagi midagi. Otsing kuulab kuus sekundit kõiki: ilmub see, mis parajasti läbi käib, ja see, mida server alles hoiab."
+
+msgid "Certificado"
+msgstr "Sert"
+
+msgid "O Windows tem de confiar nele"
+msgstr "Windows peab seda usaldama"
+
+msgid "Aceitar o do próprio aparelho"
+msgstr "Aktsepteeri seadme enda serti"
+
+msgid "Uma página que responda em JSON ou só com um número. Sem usuário, a senha vai como chave de acesso (Bearer). Prefira https:// quando houver senha."
+msgstr "Leht, mis vastab JSON-vormingus või ainult arvuga. Ilma kasutajata saadetakse parool pääsuvõtmena (Bearer). Kui kasutate parooli, eelistage aadressi https://."
+
+msgid "Ler a cada"
+msgstr "Lugemise intervall"
+
+msgid "30 minutos"
+msgstr "30 minutit"
+
+msgid "Sensores: marque os que quer ver"
+msgstr "Andurid: märkige need, mida soovite näha"
+
+msgid "Valor agora"
+msgstr "Praegune väärtus"
+
+msgid "Onde está"
+msgstr "Asukoht"
+
+msgid "Procurar o que há"
+msgstr "Otsi saadaolevaid"
+
+msgid "Acrescentar à mão…"
+msgstr "Lisa käsitsi…"
+
+msgid "Nome, medida e conta…"
+msgstr "Nimi, mõõt ja arvutus…"
+
+msgid "Escreva a cidade e use \"Procurar a cidade\", ou marque a localização do Windows."
+msgstr "Tippige linn ja kasutage nuppu „Otsi linn“ või märkige Windowsi asukoht."
+
+msgid "Escreva o endereço e use \"Procurar o que há\"."
+msgstr "Tippige aadress ja kasutage nuppu „Otsi saadaolevaid“."
+
+msgid "Open-Meteo.com (CC BY 4.0), wttr.in e 7timer.info, nesta ordem: se um não responde, vai o seguinte."
+msgstr "Open-Meteo.com (CC BY 4.0), wttr.in ja 7timer.info, selles järjekorras: kui üks ei vasta, kasutatakse järgmist."
+
+msgid "Escolha antes o lugar: escreva a cidade e use \"Procurar a cidade\"."
+msgstr "Valige enne koht: tippige linn ja kasutage nuppu „Otsi linn“."
+
+msgid "Escreva antes o endereço."
+msgstr "Tippige enne aadress."
+
+msgid "Escutando por seis segundos…"
+msgstr "Kuulamine kestab kuus sekundit…"
+
+msgid "Procurando…"
+msgstr "Otsimine…"
+
+msgid "Procurando a cidade…"
+msgstr "Linna otsimine…"
+
+msgid "Perguntando ao Windows onde o computador está…"
+msgstr "Windowsilt küsitakse arvuti asukohta…"
+
+msgid "Não deu certo: {0}."
+msgstr "Ei õnnestunud: {0}."
+
+msgid "Nenhum lugar com este nome. Escreva só o nome da cidade."
+msgstr "Sellise nimega kohta pole. Tippige ainult linna nimi."
+
+msgid "Respondeu, mas sem nada que sirva de sensor."
+msgstr "Vastus tuli, kuid selles pole midagi, mis sobiks anduriks."
+
+msgid "Marque os sensores que quer ver e confirme com OK."
+msgstr "Märkige andurid, mida soovite näha, ja kinnitage nupuga OK."
+
+msgid "O Windows não informou onde o computador está. A localização pode estar desligada nas Configurações dele, ou só para aplicativos da área de trabalho."
+msgstr "Windows ei teatanud, kus arvuti asub. Asukoht võib olla Windowsi sätetes välja lülitatud, kas üldse või ainult töölauarakenduste jaoks."
+
+msgid "Abrir as Configurações?"
+msgstr "Kas avada sätted?"
+
+msgid "Marque ao menos um sensor. Se a lista está vazia, use \"Procurar o que há\"."
+msgstr "Märkige vähemalt üks andur. Kui loend on tühi, kasutage nuppu „Otsi saadaolevaid“."
+
+msgid "Escreva o nome da cidade."
+msgstr "Tippige linna nimi."
+
+msgid "Número (OID)"
+msgstr "Number (OID)"
+
+msgid "Tópico"
+msgstr "Teema"
+
+msgid "Caminho no JSON"
+msgstr "Tee JSON-is"
+
+msgid "Vazio, se a resposta é só o valor. Senão, os nomes com pontos: sala.temperatura, ou lista[0].valor"
+msgstr "Tühi, kui vastus on ainult väärtus. Muul juhul nimed punktidega: tuba.temperatuur või loend[0].väärtus"
+
+msgid "Multiplicar por"
+msgstr "Korruta arvuga"
+
+msgid "E somar"
+msgstr "Ja liida"
+
+msgid "A conta leva o número lido para a unidade da medida: de décimos para graus, multiplique por 0,1; de Fahrenheit, por 0,5556 e some −17,78. Trocar a medida começa os gráficos de novo."
+msgstr "Arvutus teisendab loetud arvu mõõdu ühikusse: kümnendikest kraadideks korrutage arvuga 0,1; Fahrenheitist korrutage arvuga 0,5556 ja liitke −17,78. Mõõdu muutmisel algavad graafikud uuesti."
+
+msgid "O número (OID) é como 1.3.6.1.2.1.1.3.0: só algarismos e pontos."
+msgstr "Number (OID) näeb välja nagu 1.3.6.1.2.1.1.3.0: ainult numbrid ja punktid."
+
+msgid "Escreva o tópico inteiro, sem os curingas + e #."
+msgstr "Tippige kogu teema, ilma metamärkideta + ja #."
+
+msgid "Dê um nome ao sensor."
+msgstr "Andke andurile nimi."
+
+msgid "Escreva a conta só com números, como 0,1 ou −5."
+msgstr "Kirjutage arvutus ainult arvudega, näiteks 0,1 või −5."
+
+msgid "Porcentagem"
+msgstr "Protsent"
+
+msgid "Porcentagens"
+msgstr "Protsendid"
+
+msgid "Liga e desliga"
+msgstr "Sees ja väljas"
+
+msgid "Vento"
+msgstr "Tuul"
+
+msgid "Chuva"
+msgstr "Vihm"
+
+msgid "Direção"
+msgstr "Suund"
+
+msgid "Partículas"
+msgstr "Osakesed"
+
+msgid "Gás"
+msgstr "Gaas"
+
+msgid "Ruído"
+msgstr "Müra"
+
+msgid "Distância"
+msgstr "Kaugus"
+
+msgid "Peso"
+msgstr "Kaal"
+
+msgid "Volume"
+msgstr "Maht"
+
+msgid "Número"
+msgstr "Arv"
+
+msgid "não foi possível conectar"
+msgstr "ühendust ei saanud luua"
+
+msgid "não respondeu a tempo"
+msgstr "ei vastanud õigel ajal"
+
+msgid "este endereço não foi encontrado na rede"
+msgstr "seda aadressi võrgust ei leitud"
+
+msgid "o usuário, a senha ou a chave não foram aceitos"
+msgstr "kasutajat, parooli või võtit ei aktsepteeritud"
+
+msgid "o certificado dele não é de confiança para o Windows: se o aparelho é seu, escolha aceitar o certificado próprio"
+msgstr "selle serti Windows ei usalda: kui seade on teie oma, valige seadme enda serdi aktsepteerimine"
+
+msgid "a conexão foi recusada: confira se o serviço está ligado nele"
+msgstr "ühendusest keelduti: kontrollige, kas teenus on seadmes sisse lülitatud"
+
+msgid "não há caminho na rede até este endereço"
+msgstr "võrgus pole teed selle aadressini"
+
+msgid "nenhum sensor escolhido nesta fonte"
+msgstr "selles allikas pole ühtegi andurit valitud"
+
+msgid "o servidor não deixa este usuário ler os tópicos escolhidos"
+msgstr "server ei luba sellel kasutajal valitud teemasid lugeda"
+
+msgid "esperando a primeira mensagem deste tópico"
+msgstr "oodatakse selle teema esimest teadet"
+
+msgid "a fonte respondeu, mas sem este dado"
+msgstr "allikas vastas, kuid ilma selle väärtuseta"
+
+msgid "esperando a primeira resposta"
+msgstr "oodatakse esimest vastust"
+
+msgid "última leitura: {0}"
+msgstr "viimane lugemine: {0}"
+
+msgid "o endereço não está certo: ele começa com http:// ou https://"
+msgstr "aadress pole õige: see algab http:// või https://"
+
+msgid "quem respondeu não fala MQTT"
+msgstr "vastaja ei toeta MQTT-d"
+
+msgid "o servidor respondeu, mas esta página não existe"
+msgstr "server vastas, kuid seda lehte pole olemas"
+
+msgid "o servidor pediu para esperar: perguntas demais"
+msgstr "server palus oodata: liiga palju päringuid"
+
+msgid "o servidor respondeu com o erro {0}"
+msgstr "server vastas veaga {0}"
+
+msgid "a resposta é grande demais para ser de um sensor"
+msgstr "vastus on anduri jaoks liiga suur"
+
+msgid "o servidor não aceitou a conexão"
+msgstr "server ei võtnud ühendust vastu"
+
+msgid "o servidor fechou a conexão"
+msgstr "server sulges ühenduse"
+
+msgid "o servidor não deixa ver a lista de tópicos: acrescente o seu à mão"
+msgstr "server ei luba teemade loendit näha: lisage oma teema käsitsi"
+
+msgid "o aparelho recusou o pedido (erro {0})"
+msgstr "seade lükkas päringu tagasi (viga {0})"
+
+msgid "a conexão segura não foi aceita ({0})"
+msgstr "turvalist ühendust ei aktsepteeritud ({0})"
+
+msgid "a conexão segura precisa recomeçar"
+msgstr "turvaline ühendus tuleb uuesti luua"
+
+msgid "o serviço respondeu de um jeito inesperado"
+msgstr "teenus vastas ootamatul viisil"
+
+msgid "o Windows não informa onde o computador está: ligue a localização nas Configurações dele, inclusive para aplicativos da área de trabalho"
+msgstr "arvuti asukohta Windows ei teata: lülitage asukoht Windowsi sätetes sisse, ka töölauarakenduste jaoks"
+
+msgid "este Windows não tem o serviço de localização: escolha a cidade"
+msgstr "selles Windowsis pole asukohateenust: valige linn"
+
+msgid "falta escolher o lugar"
+msgstr "koht on veel valimata"
+
+msgid "Nome do aparelho"
+msgstr "Seadme nimi"
+
+msgid "Ligado há"
+msgstr "Tööaeg"
+
+msgid "Uso de {0}"
+msgstr "Kasutus: {0}"
+
+msgid "Autonomia"
+msgstr "Aku järelejäänud aeg"
+
+msgid "Tensão da bateria"
+msgstr "Aku pinge"
+
+msgid "Temperatura da bateria"
+msgstr "Aku temperatuur"
+
+msgid "Tempo na bateria"
+msgstr "Aeg akutoitel"
+
+msgid "Tensão de entrada"
+msgstr "Sisendpinge"
+
+msgid "Corrente de saída"
+msgstr "Väljundvool"
+
+msgid "Consumo na saída"
+msgstr "Väljundvõimsus"
+
+msgid "Carga na saída"
+msgstr "Väljundkoormus"
+
+msgid "Alimentado por"
+msgstr "Toiteallikas"
+
+msgid "Desvio"
+msgstr "Möödaviik"
+
+msgid "Elevando a tensão"
+msgstr "Pinge tõstmine"
+
+msgid "Reduzindo a tensão"
+msgstr "Pinge langetamine"
+
+msgid "{0}, fase {1}"
+msgstr "{0}, faas {1}"
+
+msgid "Páginas impressas"
+msgstr "Prinditud lehed"
+
+msgid "desde que foi fabricada"
+msgstr "alates valmistamisest"
+
+msgid "quanto resta, pela impressora"
+msgstr "kui palju on järel, printeri andmetel"
+
+msgid "Temperatura do sistema"
+msgstr "Süsteemi temperatuur"
+
+msgid "Temperatura da placa"
+msgstr "Plaadi temperatuur"
+
+msgid "{0}, ligada"
+msgstr "{0}, ühendatud"
+
+msgid "{0}, recebendo"
+msgstr "{0}, vastuvõtt"
+
+msgid "{0}, enviando"
+msgstr "{0}, saatmine"
+
+msgid "dados de Open-Meteo.com, de licença CC BY 4.0, gratuitos para uso não comercial"
+msgstr "andmed: Open-Meteo.com, litsents CC BY 4.0, mitteäriliseks kasutuseks tasuta"
+
+msgid "dados de wttr.in"
+msgstr "andmed: wttr.in"
+
+msgid "dados de 7timer.info, do modelo americano GFS: só previsão, sem medição"
+msgstr "andmed: 7timer.info, Ameerika mudelist GFS: ainult prognoos, ilma mõõtmiseta"
+
+msgid "dados de brightsky.dev, das estações do serviço meteorológico alemão (DWD): só na Alemanha e em volta"
+msgstr "andmed: brightsky.dev, Saksa ilmateenistuse (DWD) jaamadest: ainult Saksamaal ja selle ümbruses"
+
+msgid "Automático: o primeiro que responder"
+msgstr "Automaatne: esimene, mis vastab"
+
+msgid "hoje"
+msgstr "täna"
+
+msgid "amanhã"
+msgstr "homme"
+
+msgid "depois de amanhã"
+msgstr "ülehomme"
+
+msgid "Sensação térmica"
+msgstr "Tajutav temperatuur"
+
+msgid "Céu"
+msgstr "Taevas"
+
+msgid "Ponto de orvalho"
+msgstr "Kastepunkt"
+
+msgid "Chuva agora"
+msgstr "Vihm praegu"
+
+msgid "Nuvens"
+msgstr "Pilved"
+
+msgid "Rajadas"
+msgstr "Tuuleiilid"
+
+msgid "Direção do vento"
+msgstr "Tuule suund"
+
+msgid "Visibilidade"
+msgstr "Nähtavus"
+
+msgid "Índice ultravioleta"
+msgstr "UV-indeks"
+
+msgid "Dia lá fora"
+msgstr "Õues on valge"
+
+msgid "Qualidade do ar (índice americano)"
+msgstr "Õhukvaliteet (USA indeks)"
+
+msgid "Partículas finas (PM2,5)"
+msgstr "Peenosakesed (PM2,5)"
+
+msgid "Partículas (PM10)"
+msgstr "Osakesed (PM10)"
+
+msgid "Ozônio"
+msgstr "Osoon"
+
+msgid "Dióxido de nitrogênio"
+msgstr "Lämmastikdioksiid"
+
+msgid "Dióxido de enxofre"
+msgstr "Vääveldioksiid"
+
+msgid "Máxima de {0}"
+msgstr "Kõrgeim {0}"
+
+msgid "Mínima de {0}"
+msgstr "Madalaim {0}"
+
+msgid "Céu de {0}"
+msgstr "Taevas {0}"
+
+msgid "Chance de chuva de {0}"
+msgstr "Vihma tõenäosus {0}"
+
+msgid "Chuva de {0}"
+msgstr "Vihm {0}"
+
+msgid "Vento máximo de {0}"
+msgstr "Tugevaim tuul {0}"
+
+msgid "Índice ultravioleta máximo de {0}"
+msgstr "Kõrgeim UV-indeks {0}"
+
+msgid "Nascer do sol de {0}"
+msgstr "Päikesetõus {0}"
+
+msgid "Pôr do sol de {0}"
+msgstr "Päikeseloojang {0}"
+
+msgid "Céu limpo"
+msgstr "Selge taevas"
+
+msgid "Quase limpo"
+msgstr "Peamiselt selge"
+
+msgid "Parcialmente nublado"
+msgstr "Osaliselt pilves"
+
+msgid "Nublado"
+msgstr "Pilves"
+
+msgid "Nevoeiro"
+msgstr "Udu"
+
+msgid "Nevoeiro com geada"
+msgstr "Jäätuv udu"
+
+msgid "Garoa fraca"
+msgstr "Nõrk uduvihm"
+
+msgid "Garoa"
+msgstr "Uduvihm"
+
+msgid "Garoa forte"
+msgstr "Tugev uduvihm"
+
+msgid "Garoa congelante fraca"
+msgstr "Nõrk jäätuv uduvihm"
+
+msgid "Garoa congelante"
+msgstr "Jäätuv uduvihm"
+
+msgid "Chuva fraca"
+msgstr "Nõrk vihm"
+
+msgid "Chuva forte"
+msgstr "Tugev vihm"
+
+msgid "Chuva congelante fraca"
+msgstr "Nõrk jäätuv vihm"
+
+msgid "Chuva congelante"
+msgstr "Jäätuv vihm"
+
+msgid "Neve fraca"
+msgstr "Nõrk lumesadu"
+
+msgid "Neve"
+msgstr "Lumesadu"
+
+msgid "Neve forte"
+msgstr "Tugev lumesadu"
+
+msgid "Neve em grãos"
+msgstr "Teralumi"
+
+msgid "Pancadas de chuva fracas"
+msgstr "Nõrk hoovihm"
+
+msgid "Pancadas de chuva"
+msgstr "Hoovihm"
+
+msgid "Pancadas de chuva fortes"
+msgstr "Tugev hoovihm"
+
+msgid "Pancadas de neve"
+msgstr "Hooglumi"
+
+msgid "Pancadas de neve fortes"
+msgstr "Tugev hooglumi"
+
+msgid "Trovoada"
+msgstr "Äike"
+
+msgid "Trovoada com granizo"
+msgstr "Äike rahega"
+
+msgid "Trovoada com granizo forte"
+msgstr "Äike tugeva rahega"
+
+msgid "Números"
+msgstr "Arvud"
+
+msgid "Cifrada (TLS)"
+msgstr "Krüptitud (TLS)"
+
+msgid "Servidor MQTT"
+msgstr "MQTT server"

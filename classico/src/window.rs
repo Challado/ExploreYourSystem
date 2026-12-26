@@ -43,6 +43,7 @@ const RESTORE: usize = 18;
 const SPEED: usize = 20;
 const VISIBLE: usize = 140;
 const KEPT: usize = 19;
+const OUTSIDE: usize = 21 + SPEEDS.len();
 const TOOLS: usize = 60;
 const LANGUAGE: usize = 200;
 /// Daqui em diante, os comandos do menu "Partes da página".
@@ -663,7 +664,7 @@ unsafe fn answer(item: *mut usize) {
             let text = with(|app| {
                 let (row, column) = (app.rows.get(at), app.columns.get(sub).copied());
                 let cell = column.and_then(|column| row?.cells.get(column)).map_or("", |c| c.text.as_str());
-                if cell.is_empty() && app.page == pages::SENSORS && column == Some(pages::LIMIT) && row.is_some_and(|row| row.target != pages::Target::Nothing) {
+                if cell.is_empty() && app.page == pages::SENSORS && column == Some(pages::LIMIT) && row.is_some_and(|row| row.target != pages::Target::Nothing && !app.sensors.worded(&row.key)) {
                     // O que um clique ali faz.
                     return tr("definir…");
                 }
@@ -756,7 +757,7 @@ fn limit_clicked(main: H, list: H) {
     for (i, column) in columns.iter().enumerate() {
         let width = send(list, 0x101D, i, 0) as i32;
         if *column == pages::LIMIT && (left..left + width).contains(&at.x) {
-            let key = with(|app| app.rows.get(row).filter(|row| row.target != pages::Target::Nothing).map(|row| row.key.clone())).flatten();
+            let key = with(|app| app.rows.get(row).filter(|row| row.target != pages::Target::Nothing && !app.sensors.worded(&row.key)).map(|row| row.key.clone())).flatten();
             if let Some(key) = key {
                 choose(&key);
                 unsafe { PostMessageA(main, 0x111, SET_LIMIT, 0) };
@@ -787,7 +788,7 @@ pub fn choose(key: &str) {
 
 /// O que a barra de status pode mostrar, além da contagem da página: a chave, o nome e se já
 /// vem ligado.
-pub const STATUS_PARTS: [(&str, &str, bool); 11] = [
+pub const STATUS_PARTS: [(&str, &str, bool); 13] = [
     ("status.processes", "Processos", true),
     ("status.threads", "Threads", true),
     ("status.cpu", "Utilização de CPU", true),
@@ -799,6 +800,8 @@ pub const STATUS_PARTS: [(&str, &str, bool); 11] = [
     ("status.battery", "Bateria", false),
     ("status.uptime", "Sistema ligado há", false),
     ("status.idle", "Sistema ocioso", false),
+    ("status.sky", "Clima: o céu", false),
+    ("status.outside", "Sensores externos (os do ícone deles)", false),
 ];
 
 fn status_part(app: &crate::App, which: usize) -> Option<String> {
@@ -817,7 +820,12 @@ fn status_part(app: &crate::App, which: usize) -> Option<String> {
         7 => sys.net.and_then(|(down, up)| Some(format!("{}: {} / {}", tr("Rede"), rate(down, bits), rate(up, bits)))),
         8 => crate::sensors::battery().and_then(|battery| named(format!("{} %", battery.percent))),
         9 => named(duration(crate::sys::uptime())),
-        _ => crate::users::idle().and_then(|seconds| named(duration(seconds))),
+        10 => crate::users::idle().and_then(|seconds| named(duration(seconds))),
+        11 => crate::tray::sky_text(app),
+        _ => {
+            let shown: Vec<String> = crate::tray::outside_keys(&app.config).iter().filter_map(|key| app.sensors.find(key)).map(|(reading, _)| format!("{}: {}", reading.label, reading.now())).collect();
+            (!shown.is_empty()).then(|| shown.join(" · "))
+        }
     }
 }
 
@@ -931,7 +939,7 @@ pub fn rebuild_menu() {
     if first > 0 {
         tools.line();
     }
-    tools.item(KEPT, crate::keeplist::OPEN);
+    tools.item(KEPT, crate::keeplist::OPEN).item(OUTSIDE, crate::outsidebox::LABEL);
     let help = Menu::popup();
     help.item(ABOUT, "&Sobre o Explore your System");
 
@@ -1133,6 +1141,7 @@ pub fn command(main: H, id: usize) {
         }
         REFRESH => refresh(true),
         KEPT => crate::keeplist::open(main),
+        OUTSIDE => crate::outsidebox::open(main),
         CONTENT => content_menu(None, None),
         NAV_TABS | NAV_TREE => {
             if with(|app| app.config.on("nav.tree", false)) != Some(id == NAV_TREE) {

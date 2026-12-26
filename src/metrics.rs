@@ -367,6 +367,8 @@ impl Picked<'_> {
         match self.kind {
             Kind::Temperature => 100.0,
             kind if kind.percent() => 100.0,
+            Kind::Switch => 1.0,
+            Kind::Angle => 360.0,
             _ => self.hist.map_or(0.0, History::max).max(0.001),
         }
     }
@@ -886,7 +888,8 @@ impl Metrics {
         }
         // O ícone de rede também a lê: o que vale é a leitura ser de agora.
         let fresh = self.prev_net.is_some_and(|(_, _, at)| at.elapsed() <= STALE_AFTER);
-        let live = crate::sensors::live::devices(self, detail || clocks, detail, fresh);
+        let mut live = crate::sensors::live::devices(self, detail || clocks, detail, fresh);
+        live.extend(crate::outside::devices());
         self.sensors.sample(&self.gpus, live);
     }
 
@@ -911,6 +914,12 @@ impl Metrics {
                 None => Picked { name: crate::sensors::absent_label(key), title: String::new(), device: String::new(), kind: Kind::Temperature, now: None, hist: None },
             }),
         }
+    }
+
+    /// O mesmo no ícone do clima e dos sensores externos (`trayicons::OUTSIDE_SENSOR_KEYS`): os
+    /// automáticos são os primeiros do cadastro.
+    pub fn picked_outside(&self, saved: &str, place: usize) -> Option<Picked<'_>> {
+        if saved.is_empty() { self.picked_sensor(&crate::outside::nth(place)?, place) } else { self.picked_sensor(saved, place) }
     }
 
     /// O que a placa de rede escolhida (pelo nome) recebe e envia agora; senão,

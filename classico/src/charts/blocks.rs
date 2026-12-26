@@ -151,7 +151,7 @@ pub fn numbers(app: &App) -> Block {
     for (title, keys) in measured {
         for key in keys {
             let Some((reading, _)) = app.sensors.find(key) else { continue };
-            let value = reading.unit.text(reading.value);
+            let value = reading.now();
             let of = |used: u32, total: u32| if total > 0 { format!("{value} ({})", percent(permille(used as u64, total as u64))) } else { String::new() };
             let value = match *key {
                 "memory|RAM usada" => of(sys.ram_used_k, sys.ram_total_k),
@@ -177,12 +177,12 @@ pub fn numbers(app: &App) -> Block {
                 }
             }
             for (reading, _) in app.sensors.all().iter().filter(|(reading, _)| reading.key.starts_with("disk|livre ")) {
-                add(title, reading.label.clone(), reading.unit.text(reading.value));
+                add(title, reading.label.clone(), reading.now());
             }
         }
         if title == "Placas de rede" {
             for (reading, _) in app.sensors.all().iter().filter(|(reading, _)| reading.key.starts_with("net:") && reading.key.ends_with("|Velocidade do enlace")) {
-                add(title, reading.device.clone(), reading.unit.text(reading.value));
+                add(title, reading.device.clone(), reading.now());
             }
         }
     }

@@ -6,7 +6,8 @@ use alloc::vec::Vec;
 
 use crate::app::{APP, App, WM_TRAY, with};
 use crate::draw::{self, Frame, Picture};
-use crate::past::History;
+use crate::limits::Unit;
+use crate::past::{History, UNKNOWN};
 use crate::sys::permille;
 use crate::text::*;
 use crate::win::*;
@@ -20,13 +21,25 @@ pub struct Icon {
     pub show: &'static str,
     pub colors: [u32; 2],
     pub labels: [&'static str; 2],
+    /// Os estilos que só ele tem, depois dos de todos, e o de fábrica.
+    pub styles: &'static [&'static str],
+    pub usual: i32,
 }
 
-pub static ICONS: [Icon; 4] = [
-    Icon { key: "tray.cpu", name: "Ícone principal (CPU)", show: "", colors: [0x40D68A, 0xFFC83D], labels: ["CPU", ""] },
-    Icon { key: "tray.memory", name: "Ícone de memória", show: "Mostrar o ícone de memória", colors: [0xB48CFF, 0xFF9F40], labels: ["RAM", "SWAP"] },
-    Icon { key: "tray.disk", name: "Ícone de disco", show: "Mostrar o ícone de disco", colors: [0x40D68A, 0xFF6060], labels: ["leituras", "gravações"] },
-    Icon { key: "tray.network", name: "Ícone de rede", show: "Mostrar o ícone de rede", colors: [0x50B4FF, 0xFFB050], labels: ["Recebimento", "Envio"] },
+/// O ícone de clima e dos sensores externos.
+pub const OUTSIDE: usize = 4;
+/// Os dois sensores dele, pelas chaves: vazio é o automático, `NONE` é nenhum.
+pub const OUTSIDE_SENSORS: [&str; 2] = ["tray.outside.first", "tray.outside.second"];
+pub const NONE: &str = "none";
+/// Onde ficam gravadas chaves de sensores, uma só ou várias.
+pub const KEYED: [&str; 3] = [SENSORS, OUTSIDE_SENSORS[0], OUTSIDE_SENSORS[1]];
+
+pub static ICONS: [Icon; 5] = [
+    Icon { key: "tray.cpu", name: "Ícone principal (CPU)", show: "", colors: [0x40D68A, 0xFFC83D], labels: ["CPU", ""], styles: &[], usual: 0 },
+    Icon { key: "tray.memory", name: "Ícone de memória", show: "Mostrar o ícone de memória", colors: [0xB48CFF, 0xFF9F40], labels: ["RAM", "SWAP"], styles: &[], usual: 0 },
+    Icon { key: "tray.disk", name: "Ícone de disco", show: "Mostrar o ícone de disco", colors: [0x40D68A, 0xFF6060], labels: ["leituras", "gravações"], styles: &[], usual: 0 },
+    Icon { key: "tray.network", name: "Ícone de rede", show: "Mostrar o ícone de rede", colors: [0x50B4FF, 0xFFB050], labels: ["Recebimento", "Envio"], styles: &[], usual: 0 },
+    Icon { key: "tray.outside", name: "Ícone de clima", show: "Mostrar o ícone de clima e sensores externos", colors: [0xFFC83C, 0x5CB4FF], labels: ["Primeiro sensor", "Segundo sensor"], styles: &draw::SKY_STYLES, usual: draw::SKY },
 ];
 
 /// O que acontece ao parar o mouse num ícone, em todos eles: a chave gravada e o nome.
@@ -41,11 +54,90 @@ impl Icon {
         self.show.is_empty() || app.config.on(self.key, false)
     }
     pub fn style(&self, app: &App) -> i32 {
-        app.config.number(&format!("{}.style", self.key), 0)
+        app.config.number(&format!("{}.style", self.key), self.usual)
+    }
+    pub fn style_names(&self) -> Vec<&'static str> {
+        draw::STYLES.iter().chain(self.styles).copied().collect()
     }
     pub fn color(&self, app: &App, i: usize) -> u32 {
         app.config.number(&format!("{}.color{}", self.key, i + 1), self.colors[i] as i32) as u32
     }
+}
+
+/// Os sensores externos que o ícone mostra, na ordem: os escolhidos ou, sem escolha, os primeiros
+/// do cadastro.
+pub fn outside_keys(config: &crate::config::Config) -> Vec<String> {
+    let mut automatic = crate::outside::keys().into_iter();
+    OUTSIDE_SENSORS
+        .iter()
+        .filter_map(|name| {
+            let first = automatic.next();
+            match config.get(name).unwrap_or("") {
+                "" => first,
+                NONE => None,
+                key => Some(key.to_string()),
+            }
+        })
+        .collect()
+}
+
+/// O céu do lugar do primeiro sensor do ícone ou, se ele não é de clima, o da primeira fonte.
+fn sky(app: &App) -> Option<(String, &'static str, crate::outside::weather::Sky, bool)> {
+    crate::outside::sky(app.config.get(OUTSIDE_SENSORS[0]).unwrap_or("")).or_else(|| crate::outside::sky(""))
+}
+
+/// "Campinas: Nublado".
+pub fn sky_text(app: &App) -> Option<String> {
+    sky(app).map(|(place, name, ..)| format!("{place}: {}", tr(name)))
+}
+
+/// Uma medida em até quatro letras.
+fn digits(unit: Unit, value: i64) -> String {
+    if let Unit::Outside(kind) = unit {
+        return kind.digits(value);
+    }
+    let value = unit.tenths(value) / 10;
+    match value {
+        1000..10_000 => format!("{}.{}k", value / 1000, value % 1000 / 100),
+        10_000..1_000_000 => format!("{}k", value / 1000),
+        1_000_000.. => format!("{}M", value / 1_000_000),
+        _ => value.to_string(),
+    }
+}
+
+/// O ícone de clima e dos sensores externos: ver `measure`.
+fn measure_outside(app: &App) -> ([Option<u32>; 2], [Vec<u32>; 2], String, String) {
+    let (mut values, mut histories, mut label) = ([None; 2], [Vec::new(), Vec::new()], String::new());
+    let mut tip: Vec<String> = sky_text(app).into_iter().collect();
+    for (i, key) in outside_keys(&app.config).iter().enumerate() {
+        let Some((reading, _)) = app.sensors.find(key) else { continue };
+        tip.push(format!("{}: {}", reading.label, reading.now()));
+        if !reading.measurable() {
+            continue;
+        }
+        if i == 0 {
+            label = digits(reading.unit, reading.value);
+        }
+        let Some((_, history)) = app.sensors.past(key) else { continue };
+        let trace = history.trace(60);
+        let (floor, top) = crate::charts::scale(reading.unit, trace.min(), trace.max());
+        let part = |v: u32| permille(v.saturating_sub(floor) as u64, (top - floor).max(1) as u64).min(1000);
+        values[i] = Some(part(sensors::drawn(reading.unit, reading.value)));
+        histories[i] = trace.values.iter().rev().take(32).rev().map(|v| if *v == UNKNOWN { 0 } else { part(*v) }).collect();
+    }
+    if label.is_empty() {
+        label = "-".to_string();
+    }
+    // A dica dos Windows antigos tem 63 letras: fica o que couber inteiro.
+    let mut text = String::new();
+    for part in tip {
+        let more = if text.is_empty() { part } else { format!("   {part}") };
+        if text.chars().count() + more.chars().count() > 63 {
+            break;
+        }
+        text += &more;
+    }
+    (values, histories, text, label)
 }
 
 /// As duas medidas de um ícone, a dica e o que o estilo de números escreve.
@@ -61,6 +153,7 @@ fn measure(app: &App, which: usize) -> ([Option<u32>; 2], [Vec<u32>; 2], String,
     let scaled = |history: &History, top: u32| small(history).into_iter().map(|v| permille(v as u64, top as u64)).collect::<Vec<_>>();
     let peak = |a: &History, b: &History| a.trace(60).max().max(b.trace(60).max()).max(10_240);
     match which {
+        OUTSIDE => measure_outside(app),
         0 => {
             let value = sys.cpu.unwrap_or(0);
             ([Some(value), None], [small(&sys.cpu_history), Vec::new()], format!("CPU: {}", percent(value)), (value / 10).to_string())
@@ -109,7 +202,7 @@ pub fn update() {
             let (values, histories, tip, label) = measure(app, which);
             let colors = [entry.color(app, 0), entry.color(app, 1)];
             let font = |size: i32| unsafe { CreateFontA(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 0, 0, b"Tahoma\0".as_ptr()) };
-            let picture = Picture { style: entry.style(app), colors, values, histories, label, back: 0x101820, font: &font };
+            let picture = Picture { style: entry.style(app), colors, values, histories, label, sky: if which == OUTSIDE { sky(app).map(|(.., sky, day)| (sky, day)) } else { None }, back: 0x101820, font: &font };
             (window, draw::icon(&picture), tip, app.icons[which])
         }) else {
             return;
@@ -141,7 +234,7 @@ pub fn remove() {
 // --- O popup -------------------------------------------------------------------------------------
 
 /// Cada linha: a chave, o nome e se ela já vem ligada.
-pub const LINES: [(&str, &str, bool); 13] = [
+pub const LINES: [(&str, &str, bool); 14] = [
     ("popup.cpu", "Utilização de CPU", true),
     ("popup.top", "Processos que mais usam CPU", true),
     ("popup.ram", "Memória RAM ocupada", true),
@@ -155,6 +248,7 @@ pub const LINES: [(&str, &str, bool); 13] = [
     ("popup.idle", "Sistema ocioso", true),
     ("popup.topmem", "Processos que mais usam memória", false),
     ("popup.topdisk", "Processos que mais leem e gravam", false),
+    ("popup.outside", "Clima e sensores externos", true),
 ];
 
 /// Os sensores que a pessoa escolheu para o popup, pelas chaves deles, com um tab no meio.
@@ -240,9 +334,19 @@ fn lines(app: &App) -> Vec<Line> {
     if let Some(seconds) = crate::users::idle().filter(|seconds| on(10) && *seconds >= 60) {
         out.push(line(LINES[10].1, duration(seconds), None));
     }
-    for (reading, _) in chosen(&app.config).iter().filter_map(|key| app.sensors.find(key)) {
+    let picked = chosen(&app.config);
+    if on(13) {
+        if let Some((place, name, ..)) = sky(app) {
+            out.push(Line { label: format!("{place}:"), value: tr(name), bar: None });
+        }
+        // Os que já têm a sua própria linha não aparecem duas vezes.
+        for (reading, _) in outside_keys(&app.config).iter().filter(|key| !picked.contains(key)).filter_map(|key| app.sensors.find(key)) {
+            out.push(Line { label: format!("{}:", reading.label), value: reading.now(), bar: None });
+        }
+    }
+    for (reading, _) in picked.iter().filter_map(|key| app.sensors.find(key)) {
         let bar = matches!(reading.unit, crate::limits::Unit::PerMille).then(|| reading.value.clamp(0, 1000) as u32);
-        out.push(Line { label: format!("{}:", reading.short()), value: reading.unit.text(reading.value), bar });
+        out.push(Line { label: format!("{}:", reading.short()), value: reading.now(), bar });
     }
     out
 }
