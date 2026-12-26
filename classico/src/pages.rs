@@ -547,8 +547,8 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
         SERVICES | DRIVERS => {
             if page == DRIVERS {
                 divide(rows, &crate::drivers::SUBJECTS, |row| tr(crate::drivers::subject(row)));
-                // Os dispositivos e os pacotes, pela classe.
-                divide(rows, &[], |row| if ["device\\", "package\\", "class\\"].iter().any(|kind| row.key.starts_with(kind)) { row.cells[18].text.clone() } else { String::new() });
+                // Os dispositivos e os pacotes, pela classe; as etiquetas pequenas, à parte.
+                divide(rows, &[], crate::drivers::part);
             }
             divide(rows, &["Iniciados", "Parados"], |row| match row.cells.get(1).map_or("", |cell| cell.text.as_str()) {
                 _ if page == DRIVERS && crate::drivers::subject(row) != crate::drivers::SUBJECTS[1] => String::new(),

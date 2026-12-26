@@ -501,6 +501,18 @@ fn tag_name(tag: u32) -> String {
     tag.to_le_bytes().iter().map(|b| if (0x20..0x7F).contains(b) { *b as char } else { '.' }).collect::<String>().trim_end().to_string()
 }
 
+/// Abaixo disto uma etiqueta só faz número: fica num nó à parte.
+const SMALL: u64 = 256 << 10;
+
+/// Em que nó uma linha entra dentro do assunto dela: a classe, ou o das etiquetas pequenas.
+pub fn part(row: &Row) -> String {
+    match subject(row) {
+        kind if [SUBJECTS[2], SUBJECTS[3], SUBJECTS[4], SUBJECTS[5]].contains(&kind) => row.cells[18].text.clone(),
+        _ if row.key.starts_with("tag\\small\\") => format!("< {}", size(SMALL)),
+        _ => String::new(),
+    }
+}
+
 /// O que cada etiqueta tinha na primeira vez que se olhou, e quando foi.
 static FIRST: Shared<(u64, Vec<(u32, u64)>)> = Shared::new((0, Vec::new()));
 /// As etiquetas que cada driver traz no código, pelo caminho; lidos uma vez só.
@@ -528,10 +540,11 @@ fn tag_rows(found: &[(u32, [u64; 3])], files: &[String]) -> Vec<Row> {
             let users: Vec<String> = SEEN.with(|seen| seen.iter().filter(|(_, tags)| tags.contains(tag)).map(|(file, _)| name_of(file).to_string()).collect());
             let before = first.iter().find(|(known, _)| known == tag).map_or(0, |(_, total)| *total);
             let mut cells = vec![t(""); MODEL];
-            (cells[0], cells[8]) = (t(tag_name(*tag)), n((fixed + paged).div_ceil(1024)));
+            let total = fixed + paged;
+            (cells[0], cells[1], cells[8]) = (t(tag_name(*tag)), valued(size(total), total), n(total.div_ceil(1024)));
             cells[21] = t(if users.is_empty() { tr("não aparece no código de nenhum driver carregado") } else { fill("aparece no código de: {0}", &[&counted(&users)]) });
-            cells.extend(More { pool: Some([*fixed, *paged, *open, (fixed + paged).saturating_sub(before)]), ..More::default() }.cells());
-            Row { key: format!("tag\\{tag:08x}"), cells, ..Row::default() }
+            cells.extend(More { pool: Some([*fixed, *paged, *open, total.saturating_sub(before)]), ..More::default() }.cells());
+            Row { key: format!("tag\\{}{tag:08x}", if total < SMALL { "small\\" } else { "" }), cells, ..Row::default() }
         })
         .collect()
 }
@@ -651,6 +664,13 @@ mod tests {
         }
         assert_eq!(tags(&data), [(tag(b"Ntfx"), [200, 6000, 7])]);
         assert_eq!((tags(&data[..20]), tags(&[]), tag_name(tag(b"Ab  "))), (Vec::new(), Vec::new(), "Ab".to_string()));
+    }
+
+    #[test]
+    fn etiquetas_pequenas_a_parte() {
+        let rows = tag_rows(&[(0x6666_744E, [600 << 10, 100 << 10, 7]), (0x6B6E_754A, [1000, 0, 1])], &[]);
+        assert_eq!(rows.iter().map(|row| (row.cells[1].number, row.cells[8].number, subject(row))).collect::<Vec<_>>(), [(Some(700 << 10), Some(700), SUBJECTS[6]), (Some(1000), Some(1), SUBJECTS[6])]);
+        assert_eq!((part(&rows[0]), part(&rows[1])), (String::new(), format!("< {}", size(SMALL))));
     }
 
     #[test]
