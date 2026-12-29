@@ -134,6 +134,13 @@ pub fn playing(pid: u32) -> bool {
     SESSIONS.get().is_some_and(|found| found.as_ref().as_deref().unwrap_or_default().iter().any(|session| session.pid == pid && !session.capture && !session.muted && session.heard()))
 }
 
+/// Os processos que estão tocando algo agora; nenhum, enquanto não se sabe.
+pub fn sounding() -> Vec<u32> {
+    let found = SESSIONS.get();
+    let list = found.as_deref().and_then(Option::as_deref).unwrap_or_default();
+    list.iter().filter(|session| !session.capture && !session.muted && session.heard()).map(|session| session.pid).collect()
+}
+
 /// As linhas da página Informações adicionais.
 pub fn lines() -> Vec<Entry> {
     use crate::information::SESSIONS as PLACE;

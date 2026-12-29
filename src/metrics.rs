@@ -706,6 +706,9 @@ pub struct Metrics {
     pub want_gpu: bool,
     /// Alguém quer ver o que cada processo lê e grava nos discos (coluna ou detalhes).
     pub want_disk: bool,
+    /// Quantas vezes cada um dos dois já foi lido: é como se sabe que a leitura é nova.
+    pub gpu_reads: u32,
+    pub disk_reads: u32,
     disk_reader: crate::diskio::Reader,
     /// Os processos acompanhados até o fim: a criação e um identificador de cada um.
     exits: HashMap<u32, (i64, crate::process::Owned)>,
@@ -812,6 +815,8 @@ impl Metrics {
             detail_sys_total: 0,
             want_gpu: false,
             want_disk: false,
+            gpu_reads: 0,
+            disk_reads: 0,
             disk_reader: Default::default(),
             exits: HashMap::new(),
             gpu_engines: Vec::new(),
@@ -1207,6 +1212,7 @@ impl Metrics {
                     self.gpu_adapter_memory = std::mem::take(&mut counter.adapters);
                     self.gpu_processes = std::mem::take(&mut counter.processes);
                     self.gpu_ready = Some(true);
+                    self.gpu_reads = self.gpu_reads.wrapping_add(1);
                     self.place_gpu();
                 }
                 self.gpu = Gpu::Ready(counter);
@@ -1552,6 +1558,7 @@ impl Metrics {
         let totals = self.disk_reader.read();
         self.disk_ready = Some(totals.is_some());
         let Some(totals) = totals else { return };
+        self.disk_reads = self.disk_reads.wrapping_add(1);
         for p in self.procs.values_mut().filter(|p| p.ended.is_none()) {
             p.disk = totals.get(&p.pid).map(|now| {
                 let rate = |i: usize| p.disk.map_or(0.0, |(_, before)| now[i].saturating_sub(before[i]) as f32 / dt);

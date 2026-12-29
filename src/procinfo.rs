@@ -822,6 +822,11 @@ pub fn uses_devices(p: &Proc, path: &str) -> bool {
     crate::consent::using(path, &traits(p).package)
 }
 
+/// Qual deles: a câmera, o microfone e a localização.
+pub fn devices(p: &Proc, path: &str) -> [bool; 3] {
+    crate::consent::devices(path, &traits(p).package)
+}
+
 fn rate(bytes: Option<f32>) -> String {
     // Zero fica em branco, como nas outras colunas de E/S.
     bytes.filter(|bytes| *bytes >= 512.0).map_or(String::new(), |bytes| format!("{} K/s", thousands((bytes / 1024.0).round() as u64)))

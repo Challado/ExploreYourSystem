@@ -1459,7 +1459,7 @@ impl Window {
 
     /// Há alguma coluna de GPU à mostra (a leitura só é feita se houver).
     pub fn wants_gpu(&self) -> bool {
-        self.view.page == sections::GPU
+        matches!(self.view.page, sections::GPU | sections::USAGE)
             // A página Performance mostra quem mais usa cada placa.
             || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_gpu())
             || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Gpu | Col::GpuMemory | Col::GpuShared | Col::Npu | Col::NpuMemory | Col::Fact(Datum::GpuCard | Datum::GpuEngine | Datum::GpuWork(_) | Datum::GpuCommitted))))
@@ -1467,7 +1467,8 @@ impl Window {
 
     /// Há alguma coluna do que chega aos discos à mostra (custa outra leitura de todos os processos).
     pub fn wants_disk(&self) -> bool {
-        (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_consumers())
+        self.view.page == sections::USAGE
+            || (self.view.page == PAGE_PERFORMANCE && self.perf.layout.shows_consumers())
             || (self.view.page == PAGE_PROCESSES && self.view.visible.iter().any(|c| matches!(c, Col::Fact(datum) if datum.disk())))
     }
 

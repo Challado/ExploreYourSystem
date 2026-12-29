@@ -253,6 +253,12 @@ fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
                 sheet.add(format!("{child:08X}  {}", class_of(child)), joined(parts));
             }
         }
+        if page == pages::USAGE {
+            for (title, lines) in crate::usage::periods(&row.cells[0].text) {
+                sheet.title(tr(title));
+                lines.into_iter().for_each(|(name, value)| sheet.add(name, value));
+            }
+        }
         if page == MODULES {
             sheet.title(tr("Processos"));
             for pid in row.cells[3].text.split(", ") {

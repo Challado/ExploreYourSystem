@@ -340,9 +340,10 @@ fn tick() {
     with(|app| {
         app.ticks = app.ticks.wrapping_add(1);
         app.sys.tick();
+        usage::pulse(&app.sys, app.config.on(usage::KEY, true));
         // No 95 somar a memória de cada processo custa caro: com a lista fora da
         // tela, basta de vez em quando.
-        let listed = app.main != 0 && matches!(app.page, pages::PROCESSES | pages::TASKS | pages::HISTORY);
+        let listed = app.main != 0 && matches!(app.page, pages::PROCESSES | pages::TASKS | pages::HISTORY | pages::USAGE);
         if sys::windows().nt || listed || app.ticks % 5 == 0 {
             app.read_processes();
         }
@@ -382,6 +383,7 @@ unsafe extern "system" fn owner_call(window: H, message: u32, w: usize, l: isize
             0x113 if w == 2 => {
                 with(|app| {
                     app.sys.tick();
+                    usage::pulse(&app.sys, app.config.on(usage::KEY, true));
                     // A tela para; os avisos e o uso de cada programa, não.
                     if alerts::any(&app.config) || usage::due(app.config.on(usage::KEY, true)) {
                         app.read_processes();

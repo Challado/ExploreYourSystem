@@ -224,7 +224,7 @@ pub static PAGES: [Page; 20] = [
         key: "usage",
         name: "Uso por programa",
         branch: 1,
-        every: 5,
+        every: 2,
         sort: -1,
         columns: &[
             col("Programa", 220),
@@ -239,6 +239,40 @@ pub static PAGES: [Page; 20] = [
             more(num("Enviado", 95)),
             num("Tempo aberto", 90),
             col("Caminho", 260),
+            num("CPU agora", 80),
+            num("Memória agora (K)", 110),
+            num("Disco agora", 90),
+            num("Uso do disco agora", 110),
+            num("Parte da CPU usada", 120),
+            more(num("Parte do disco", 95)),
+            num("Uso do disco", 90),
+            more(num("Parte da memória", 105)),
+            col("Pesa mais em", 100),
+            more(num("Média do disco", 95)),
+            more(num("Maior taxa de disco", 110)),
+            more(num("Hora da maior taxa de disco", 150)),
+            more(num("Operações de E/S", 105)),
+            more(num("Memória média (K)", 110)),
+            more(num("Hora da maior memória", 130)),
+            more(num("Falhas de páginas", 100)),
+            more(num("Tempo privilegiado", 110)),
+            more(num("Trocas de contexto por segundo", 170)),
+            more(num("Vezes aberto", 90)),
+            more(num("Cópias ao mesmo tempo", 130)),
+            more(num("Parte do tempo aberto", 125)),
+            more(num("Visto por último", 100)),
+            num("Em uso", 90),
+            more(num("Com a pessoa mexendo", 135)),
+            more(num("Vezes em uso", 90)),
+            more(num("Parte do tempo em uso", 125)),
+            more(num("Máximo de threads", 110)),
+            more(num("Máximo de identificadores", 140)),
+            more(num("CPU frente ao costume", 130)),
+            col("Observações", 220),
+            more(col("Empresa", 150)),
+            more(col("Descrição", 180)),
+            more(num("PID", 60)),
+            more(num("Visto desde", 100)),
         ],
     },
     Page { key: "network", name: "Rede", branch: 1, every: 1, sort: -1, columns: &[col("Item", 260), col("Valor", 170), col("Detalhes", 300)] },
@@ -659,6 +693,13 @@ fn arrange(page: usize, rows: &mut Vec<Row>) {
     }
 }
 
+/// Onde fica uma coluna: as que chegaram depois aparecem junto das que combinam com elas, e
+/// não no fim. As outras páginas seguem a ordem da lista.
+pub fn place_of(page: usize, column: usize) -> usize {
+    const USAGE_ORDER: [usize; 46] = [0, 12, 13, 14, 15, 20, 1, 16, 2, 3, 4, 40, 28, 29, 5, 26, 25, 19, 27, 6, 7, 18, 17, 21, 22, 23, 24, 8, 9, 34, 35, 36, 37, 10, 32, 30, 31, 33, 45, 38, 39, 41, 42, 43, 44, 11];
+    if page == USAGE { USAGE_ORDER.iter().position(|own| *own == column).unwrap_or(column) } else { column }
+}
+
 /// As páginas lidas noutra linha de execução (veja `fetch.rs`).
 pub fn apart(page: usize) -> bool {
     matches!(page, MODULES | SERVICES | DRIVERS | AUTORUNS | UNINSTALL | USERS | INFO | FILES)
@@ -685,7 +726,7 @@ pub fn load(page: usize, sys: &mut Sys, sensors: &Sensors, bits: bool) -> Vec<Ro
     let mut rows = match page {
         TASKS => crate::windowlist::tasks(sys),
         PROCESSES => processes(sys),
-        USAGE => crate::usage::rows(),
+        USAGE => crate::usage::rows(sys),
         NETWORK => crate::network::rows(sys, bits),
         SENSORS => sensors.rows(),
         DISKS => sys.disks.rows(),

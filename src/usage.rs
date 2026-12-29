@@ -1,36 +1,44 @@
-//! "Uso por programa": quem usou o processador, a memória, os discos e a rede em cada hora
-//! e em cada dia, mesmo com a janela fechada. É a resposta para "quem foi?" depois que o
-//! pico passou.
+//! "Uso por programa": quem usou o processador, a memória, os discos, a rede e a placa de vídeo
+//! em cada hora, em cada dia e em cada mês, mesmo com a janela fechada. É a resposta para "quem
+//! foi?" depois que o pico passou.
 //!
 //! Uma leitura dos processos por minuto basta (a cada segundo, se a janela já os lê): soma-se
 //! o que cada um consumiu desde a anterior. O que abre e fecha entre duas leituras escapa.
-//! Guardam-se as últimas horas uma a uma e os últimos dias um a um, num arquivo ao lado das
-//! configurações.
+//! Guardam-se as últimas horas, os últimos dias e os últimos meses num arquivo ao lado das
+//! configurações. `around.rs` acompanha o que não é de um processo só (o disco ocupado, a
+//! energia, quem está em uso); `page.rs` é a página e a caixa de um programa.
+
+mod around;
+mod page;
 
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fmt::Write;
 use std::path::PathBuf;
+use std::sync::{LazyLock, Mutex, MutexGuard};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use crate::metrics::Metrics;
-use crate::sections::{Data, Row};
+use around::Around;
+pub use page::{BY_PERIOD, CELL_COMPANY, CELL_FRONT, CELL_GPU, CELL_NOTES, CELL_PID, CELL_WEIGHS, name_of, of_program, period_of, section};
 
 /// A opção que liga o registro.
 pub const KEY: &str = "history.usage";
 pub const LABEL: &str = "Uso de cada programa por hora e por dia (uma leitura por minuto, sempre)";
 const FILE: &str = "usage.txt";
 
-const HOURS: usize = 25;
+/// Dois dias de horas, mais a que está em curso.
+const HOURS: usize = 49;
 const DAYS: usize = 31;
+const MONTHS: usize = 13;
 const MINUTES: usize = 24 * 60;
-/// Quantos programas ficam de cada hora e de cada dia, por medida.
-const KEPT: usize = 40;
-/// Quantos aparecem de cada hora na lista.
-const HOURLY: usize = 12;
+/// Quantos programas ficam, por medida, de cada hora, dia e mês que se fechou.
+const KEPT: [usize; 3] = [20, 40, 60];
 /// De quantos em quantos segundos os processos são lidos, com ninguém olhando.
 const EVERY: u64 = 60;
-const SAVE_EVERY: u64 = 600;
+const SAVE_EVERY: u64 = 900;
+/// Por quantos dias se lembra quando um programa apareceu pela primeira vez.
+const REMEMBER: i64 = 400;
 
 /// O que se mede: a posição em `Minute::top`.
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -39,88 +47,224 @@ pub enum Measure {
     Memory,
     Disk,
     Network,
+    Gpu,
 }
-const MEASURES: usize = 4;
+const MEASURES: usize = 5;
+
+/// Os números guardados de cada programa. A ordem é a do arquivo: número novo entra no fim.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Field {
+    /// Tempo de processador, em 100 ns.
+    Cpu,
+    /// O maior uso, em centésimos de %, e o minuto dele (contado de 1970).
+    CpuPeak,
+    CpuPeakAt,
+    /// Bytes de todas as cópias juntas.
+    Memory,
+    MemoryAt,
+    /// KB vezes segundos: dividido pelo tempo aberto, é a média.
+    MemorySum,
+    /// O que ele pediu para ler e gravar, em arquivos ou no que for.
+    Read,
+    Written,
+    Down,
+    Up,
+    /// Segundos em que esteve aberto.
+    Open,
+    /// Tempo em modo privilegiado, em 100 ns.
+    Kernel,
+    /// O que de fato chegou aos discos.
+    DiskRead,
+    DiskWritten,
+    /// Bytes por segundo, e o minuto.
+    DiskPeak,
+    DiskPeakAt,
+    /// Milésimos de segundo de disco ocupado que cabem a ele.
+    Busy,
+    Operations,
+    NetPeak,
+    NetPeakAt,
+    /// Centésimos de % vezes segundos, e em quantos segundos a placa foi medida.
+    Gpu,
+    GpuSeen,
+    GpuPeak,
+    GpuPeakAt,
+    GpuMemory,
+    Npu,
+    HardFaults,
+    Switches,
+    Threads,
+    Handles,
+    Copies,
+    /// Quantas vezes foi aberto.
+    Starts,
+    /// Milésimos de segundo com uma janela dele em uso, os com a pessoa mexendo, e quantas vezes.
+    Front,
+    Active,
+    Turns,
+    /// Segundos.
+    Sound,
+    Camera,
+    Microphone,
+    Location,
+    /// Milésimos de joule.
+    Energy,
+    /// O último minuto em que foi visto.
+    Last,
+}
+use Field as F;
+const FIELDS: usize = F::Last as usize + 1;
+
+/// Os que não se somam: vale o maior, e às vezes o minuto dele vem junto.
+const HIGHEST: [(Field, Option<Field>); 10] = [
+    (F::CpuPeak, Some(F::CpuPeakAt)),
+    (F::Memory, Some(F::MemoryAt)),
+    (F::DiskPeak, Some(F::DiskPeakAt)),
+    (F::NetPeak, Some(F::NetPeakAt)),
+    (F::GpuPeak, Some(F::GpuPeakAt)),
+    (F::GpuMemory, None),
+    (F::Threads, None),
+    (F::Handles, None),
+    (F::Copies, None),
+    (F::Last, None),
+];
 
 /// O que um programa (todas as cópias dele) consumiu num período.
-#[derive(Clone, Copy, Default, PartialEq, Debug)]
-struct Total {
-    /// Tempo de processador, em décimos de milésimo de milésimo de segundo (100 ns).
-    cpu: u64,
-    /// O maior uso (0 a 100), e o minuto dele (contado de 1970).
-    peak: f32,
-    peak_at: i64,
-    memory: u64,
-    /// Lidos, gravados, recebidos e enviados.
-    bytes: [u64; 4],
-    /// Segundos em que esteve aberto.
-    open: u64,
+#[derive(Clone, Copy, PartialEq, Debug)]
+struct Total([u64; FIELDS]);
+
+impl Default for Total {
+    fn default() -> Self {
+        Self([0; FIELDS])
+    }
+}
+
+impl std::ops::Index<Field> for Total {
+    type Output = u64;
+    fn index(&self, field: Field) -> &u64 {
+        &self.0[field as usize]
+    }
+}
+
+impl std::ops::IndexMut<Field> for Total {
+    fn index_mut(&mut self, field: Field) -> &mut u64 {
+        &mut self.0[field as usize]
+    }
 }
 
 impl Total {
+    /// Junta o que veio depois.
     fn add(&mut self, other: &Self) {
-        self.cpu += other.cpu;
-        if other.peak > self.peak {
-            (self.peak, self.peak_at) = (other.peak, other.peak_at);
+        let before = *self;
+        self.0.iter_mut().zip(other.0).for_each(|(sum, more)| *sum = sum.saturating_add(more));
+        for (field, at) in HIGHEST {
+            let later = other[field] > before[field];
+            self[field] = before[field].max(other[field]);
+            if let Some(at) = at {
+                self[at] = if later { other[at] } else { before[at] };
+            }
         }
-        self.memory = self.memory.max(other.memory);
-        self.bytes.iter_mut().zip(other.bytes).for_each(|(sum, more)| *sum += more);
-        self.open += other.open;
     }
 
-    fn of(&self, measure: usize) -> u64 {
-        match measure {
-            0 => self.cpu,
-            1 => self.memory,
-            2 => self.bytes[0] + self.bytes[1],
-            _ => self.bytes[2] + self.bytes[3],
+    /// Junta o que aconteceu ao mesmo tempo, noutro programa: os maiores também se somam (é o
+    /// teto do conjunto), menos o tempo, que é um só.
+    fn join(&mut self, other: &Self) {
+        let before = *self;
+        self.0.iter_mut().zip(other.0).for_each(|(sum, more)| *sum = sum.saturating_add(more));
+        for field in [F::Open, F::GpuSeen, F::Last, F::CpuPeakAt, F::MemoryAt, F::DiskPeakAt, F::NetPeakAt, F::GpuPeakAt] {
+            self[field] = before[field].max(other[field]);
         }
+        for field in [F::CpuPeak, F::GpuPeak] {
+            self[field] = self[field].min(10_000);
+        }
+    }
+
+    /// Por que se escolhe quem fica guardado.
+    fn weights(&self) -> [u64; MEASURES + 1] {
+        [self[F::Cpu], self[F::Memory], self[F::Read] + self[F::Written], self[F::Down] + self[F::Up], self[F::Gpu], self[F::Front]]
+    }
+
+    /// Sem os zeros do fim.
+    fn text(&self) -> String {
+        let used = self.0.iter().rposition(|value| *value != 0).map_or(0, |last| last + 1);
+        self.0[..used].iter().map(u64::to_string).collect::<Vec<_>>().join("\t")
+    }
+
+    fn parse(parts: &[&str]) -> Self {
+        let mut total = Self::default();
+        total.0.iter_mut().zip(parts).for_each(|(value, part)| *value = part.parse().unwrap_or(0));
+        total[F::CpuPeak] = total[F::CpuPeak].min(10_000);
+        total
     }
 }
 
-/// Uma hora ou um dia: o número dela (horas ou dias desde 1970) e quanto dela foi visto.
+/// Uma hora, um dia ou um mês: o número dele (contado de 1970) e quanto dele foi visto.
 #[derive(Clone, Default, PartialEq, Debug)]
 struct Span {
     at: i64,
     seen: u64,
+    /// Todos os programas juntos, também os que não ficaram guardados.
+    whole: Total,
     programs: HashMap<usize, Total>,
 }
 
 impl Span {
     /// Só os que mais usaram alguma coisa: o resto não responde a nenhuma pergunta.
-    fn trim(&mut self) {
+    fn trim(&mut self, kept: usize) {
         let mut stays = HashSet::new();
-        for measure in 0..MEASURES {
-            let mut list: Vec<(u64, usize)> = self.programs.iter().map(|(id, total)| (total.of(measure), *id)).filter(|(value, _)| *value > 0).collect();
+        for measure in 0..=MEASURES {
+            let mut list: Vec<(u64, usize)> = self.programs.iter().map(|(id, total)| (total.weights()[measure], *id)).filter(|(value, _)| *value > 0).collect();
             list.sort_unstable_by(|a, b| b.cmp(a));
-            stays.extend(list.into_iter().take(KEPT).map(|(_, id)| id));
+            stays.extend(list.into_iter().take(kept).map(|(_, id)| id));
         }
         self.programs.retain(|id, _| stays.contains(id));
     }
+
+    /// O conjunto; do que foi guardado antes de haver um, a soma dos programas.
+    fn all(&self) -> Total {
+        if self.whole != Total::default() {
+            return self.whole;
+        }
+        let mut whole = Total::default();
+        self.programs.values().for_each(|total| whole.join(total));
+        whole
+    }
 }
 
-/// Quem mais usou cada coisa num minuto: o programa e o valor (a parte do processador,
-/// os bytes na memória, os bytes por segundo).
+/// Quem mais usou cada coisa num minuto: o programa e o valor (a parte do processador e da
+/// placa de vídeo, os bytes na memória, os bytes por segundo).
 struct Minute {
     at: i64,
     top: [Option<(usize, f64)>; MEASURES],
 }
 
+/// Os contadores de um processo, que só crescem: os campos que a diferença deles enche.
+const COUNTERS: [Field; 9] = [F::Cpu, F::Kernel, F::Read, F::Written, F::Down, F::Up, F::Operations, F::HardFaults, F::Switches];
+
 /// O último retrato de um processo.
 struct Base {
     create: i64,
     program: usize,
-    cpu: u64,
-    bytes: [u64; 4],
+    counters: [u64; COUNTERS.len()],
+    /// O que chegou aos discos; de quem nasceu sob os nossos olhos, parte do zero.
+    disk: Option<[u64; 2]>,
+}
+
+/// Um programa: o nome, o arquivo e os minutos em que foi visto pela primeira e pela última vez.
+#[derive(Clone, Default)]
+struct Program {
+    name: String,
+    path: String,
+    first: i64,
+    last: i64,
 }
 
 #[derive(Default)]
 struct Book {
-    /// O nome e o arquivo de cada programa.
-    programs: Vec<(String, String)>,
+    programs: Vec<Program>,
     ids: HashMap<String, usize>,
-    hours: VecDeque<Span>,
-    days: VecDeque<Span>,
+    /// As horas, os dias e os meses.
+    spans: [VecDeque<Span>; 3],
     minutes: VecDeque<Minute>,
     /// O minuto em curso: segundos vistos e o que cada um consumiu nele.
     forming: (i64, f64, HashMap<usize, [f64; MEASURES]>),
@@ -129,8 +273,17 @@ struct Book {
     last: Option<(Instant, i64)>,
 }
 
+/// As linhas do arquivo que abrem um período, na ordem de `Book::spans`.
+const MARKS: [&str; 3] = ["h", "d", "m"];
+
+static BOOK: LazyLock<Mutex<Book>> = LazyLock::new(Default::default);
+
+fn book() -> MutexGuard<'static, Book> {
+    BOOK.lock().unwrap_or_else(|poison| poison.into_inner())
+}
+
 thread_local! {
-    static BOOK: RefCell<Book> = RefCell::new(Book::default());
+    static AROUND: RefCell<Around> = RefCell::new(Around::default());
     static ON: Cell<bool> = const { Cell::new(false) };
     static PATH: RefCell<Option<PathBuf>> = const { RefCell::new(None) };
     static SAVED: Cell<Option<Instant>> = const { Cell::new(None) };
@@ -162,21 +315,24 @@ pub fn set_enabled(on: bool) {
         save();
     }
     ON.set(on);
-    BOOK.with_borrow_mut(|book| (book.last, book.bases) = (None, HashMap::new()));
+    AROUND.with_borrow_mut(|around| *around = Around::default());
+    let mut book = book();
+    (book.last, book.bases) = (None, HashMap::new());
 }
 
 /// Na partida: de onde ler, e onde guardar.
 pub fn load(folder: Option<PathBuf>) {
     let path = folder.map(|folder| folder.join(FILE));
     if let Some(text) = path.as_ref().and_then(|path| std::fs::read_to_string(path).ok()) {
-        BOOK.with_borrow_mut(|book| book.read(&text));
+        let (_, offset) = clock();
+        book().read(&text, offset);
     }
     PATH.with_borrow_mut(|known| *known = path);
 }
 
 pub fn save() {
     SAVED.set(Some(Instant::now()));
-    let text = BOOK.with_borrow(Book::write);
+    let text = book().write();
     PATH.with_borrow(|path| {
         let Some(path) = path else { return };
         // Primeiro ao lado: um desligamento no meio não deixa o arquivo pela metade.
@@ -189,44 +345,69 @@ pub fn save() {
 
 /// Esquece tudo o que foi guardado.
 pub fn clear() {
-    BOOK.with_borrow_mut(|book| {
+    {
+        let mut book = book();
         let last = book.last.take();
-        let (bases, programs, ids) = (std::mem::take(&mut book.bases), std::mem::take(&mut book.programs), std::mem::take(&mut book.ids));
+        let (bases, mut programs, ids) = (std::mem::take(&mut book.bases), std::mem::take(&mut book.programs), std::mem::take(&mut book.ids));
+        programs.iter_mut().for_each(|program| (program.first, program.last) = (0, 0));
         *book = Book { last, bases, programs, ids, ..Book::default() };
-    });
+    }
     save();
 }
 
 /// Já passou um minuto da última leitura dos processos?
 pub fn due() -> bool {
-    ON.get() && BOOK.with_borrow(|book| book.last.as_ref().is_none_or(|(when, _)| when.elapsed().as_secs() >= EVERY))
+    ON.get() && book().last.as_ref().is_none_or(|(when, _)| when.elapsed().as_secs() >= EVERY)
+}
+
+/// Já passou um minuto desde que se leu, de cada processo, o que custa mais (os discos e a
+/// placa de vídeo)? Vale com ou sem alguém olhando.
+pub fn heavy_due() -> bool {
+    ON.get() && AROUND.with_borrow(|around| around.heavy_due())
 }
 
 /// Os processos acabaram de ser lidos: soma o que cada um consumiu desde a última vez.
+/// É chamada a cada tique, também sem leitura nova, para acompanhar o que está em volta.
 pub fn observe(m: &Metrics) {
     if !ON.get() {
         return;
     }
     let (now, offset) = clock();
-    BOOK.with_borrow_mut(|book| {
+    let fresh = AROUND.with_borrow_mut(|around| {
+        around.tick(m);
+        let mut book = book();
         // A mesma leitura outra vez.
-        if book.last.as_ref().is_some_and(|(_, when)| *when == m.now) {
-            return;
+        if m.now == 0 || book.last.as_ref().is_some_and(|(_, when)| *when == m.now) {
+            return false;
         }
-        let list = m.procs.values().filter(|p| p.pid != 0).map(|p| Seen {
-            pid: p.pid,
-            create: p.create,
-            name: &p.name,
-            cpu: p.cpu_time,
-            memory: if p.ended.is_none() { p.own_memory() } else { 0 },
-            bytes: [p.io_total[0], p.io_total[1], p.net_total[0], p.net_total[1]],
+        let reading = around.take(m);
+        let graphics = reading.gpu.is_some();
+        let list = m.procs.values().filter(|p| p.pid != 0).map(|p| {
+            let here = |value: u64| if p.ended.is_none() { value } else { 0 };
+            Seen {
+                pid: p.pid,
+                create: p.create,
+                name: &p.name,
+                counters: [p.cpu_time, p.kernel_time, p.io_total[0], p.io_total[1], p.net_total[0], p.net_total[1], p.io_ops[0] + p.io_ops[1], p.hard_faults as u64, p.switches],
+                disk: p.disk.map(|(_, totals)| totals),
+                memory: here(p.own_memory()),
+                threads: here(p.threads as u64),
+                handles: here(p.handles as u64),
+                gpu: if graphics { here((p.gpu * 100.0) as u64) } else { 0 },
+                gpu_memory: if graphics { here(p.gpu_memory) } else { 0 },
+                npu: if graphics { here((p.npu * 100.0) as u64) } else { 0 },
+            }
         });
         let passed = book.last.as_ref().map(|(when, _)| when.elapsed().as_secs_f64());
         let before = book.last.as_ref().map_or(i64::MAX, |(_, when)| *when);
-        book.add(list, passed, before, m.core_hist.len().max(1), now, offset);
+        book.add(list, passed, before, m.core_hist.len().max(1), now, offset, &reading);
         book.last = Some((Instant::now(), m.now));
         book.bases.retain(|pid, _| m.procs.contains_key(pid));
+        true
     });
+    if !fresh {
+        return;
+    }
     match SAVED.get() {
         None => SAVED.set(Some(Instant::now())),
         Some(when) if when.elapsed().as_secs() >= SAVE_EVERY => save(),
@@ -235,13 +416,32 @@ pub fn observe(m: &Metrics) {
 }
 
 /// Um processo numa leitura.
+#[derive(Default)]
 struct Seen<'a> {
     pid: u32,
     create: i64,
     name: &'a str,
-    cpu: u64,
+    counters: [u64; COUNTERS.len()],
+    disk: Option<[u64; 2]>,
     memory: u64,
-    bytes: [u64; 4],
+    threads: u64,
+    handles: u64,
+    /// Centésimos de %.
+    gpu: u64,
+    gpu_memory: u64,
+    npu: u64,
+}
+
+/// O mês de um dia (contado de 1970), contado do ano zero.
+fn month_of(day: i64) -> i64 {
+    // O ano começa em março: o dia que sobra, de quatro em quatro anos, fica no fim.
+    let days = day + 719_468;
+    let era = days.div_euclid(146_097);
+    let of_era = days.rem_euclid(146_097);
+    let year = (of_era - of_era / 1460 + of_era / 36_524 - of_era / 146_096) / 365;
+    let of_year = of_era - (365 * year + year / 4 - year / 100);
+    let month = (5 * of_year + 2) / 153;
+    (year + era * 400) * 12 + month + 2
 }
 
 impl Book {
@@ -250,58 +450,104 @@ impl Book {
         if let Some(id) = self.ids.get(&key) {
             return (*id, false);
         }
-        self.programs.push((name.to_string(), String::new()));
+        self.programs.push(Program { name: name.to_string(), ..Program::default() });
         self.ids.insert(key, self.programs.len() - 1);
         (self.programs.len() - 1, true)
     }
 
     /// `passed`: segundos desde a leitura anterior, que foi em `before` (no relógio dos
     /// processos). `None`: não houve, e esta só serve de ponto de partida.
-    fn add<'a>(&mut self, list: impl Iterator<Item = Seen<'a>>, passed: Option<f64>, before: i64, processors: usize, now: i64, offset: i64) {
+    #[allow(clippy::too_many_arguments)]
+    fn add<'a>(&mut self, list: impl Iterator<Item = Seen<'a>>, passed: Option<f64>, before: i64, processors: usize, now: i64, offset: i64, around: &around::Reading) {
         let mut sums: HashMap<usize, Total> = HashMap::new();
         for p in list {
             let known = self.bases.get(&p.pid).filter(|base| base.create == p.create);
-            let (id, start) = match known {
-                Some(base) => (base.program, Some((base.cpu, base.bytes))),
+            // O que nasceu depois da última leitura consumiu tudo desde então.
+            let born = known.is_none() && passed.is_some() && p.create > before;
+            let (id, start, disk) = match known {
+                Some(base) => (base.program, Some(base.counters), base.disk),
                 None => {
                     let (id, fresh) = self.id(p.name);
-                    if fresh || self.programs[id].1.is_empty() {
-                        self.programs[id].1 = crate::process::image(p.pid).0.unwrap_or_default();
+                    if fresh || self.programs[id].path.is_empty() {
+                        self.programs[id].path = crate::process::image(p.pid).0.unwrap_or_default();
                     }
-                    // O que nasceu depois da última leitura consumiu tudo desde então.
-                    (id, (passed.is_some() && p.create > before).then_some((0, [0; 4])))
+                    (id, born.then(Default::default), born.then(Default::default))
                 }
             };
-            self.bases.insert(p.pid, Base { create: p.create, program: id, cpu: p.cpu, bytes: p.bytes });
+            self.bases.insert(p.pid, Base { create: p.create, program: id, counters: p.counters, disk: p.disk.or(disk) });
             let sum = sums.entry(id).or_default();
-            sum.memory += p.memory;
-            if let Some((cpu, bytes)) = start {
-                sum.cpu += p.cpu.saturating_sub(cpu);
-                for i in 0..4 {
-                    sum.bytes[i] += p.bytes[i].saturating_sub(bytes[i]);
+            sum[F::Memory] += p.memory;
+            sum[F::Threads] += p.threads;
+            sum[F::Handles] += p.handles;
+            sum[F::GpuPeak] = (sum[F::GpuPeak] + p.gpu).min(10_000);
+            sum[F::GpuMemory] += p.gpu_memory;
+            sum[F::Npu] = (sum[F::Npu] + p.npu).min(10_000);
+            sum[F::Copies] += u64::from(p.memory > 0 || p.threads > 0);
+            sum[F::Starts] += u64::from(born);
+            if let Some(start) = start {
+                for ((field, now), before) in COUNTERS.into_iter().zip(p.counters).zip(start) {
+                    sum[field] += now.saturating_sub(before);
                 }
             }
+            if let (Some(now), Some(before)) = (p.disk, disk) {
+                sum[F::DiskRead] += now[0].saturating_sub(before[0]);
+                sum[F::DiskWritten] += now[1].saturating_sub(before[1]);
+            }
+            around.credit(p.pid, sum);
         }
         let Some(passed) = passed.filter(|passed| *passed > 0.2) else { return };
         // Dormindo, o computador não conta como tempo visto.
         let seen = passed.min(2.0 * EVERY as f64);
+        let seconds = seen.round().max(1.0) as u64;
         let minute = now.div_euclid(60);
-        for sum in sums.values_mut() {
-            sum.peak = (sum.cpu as f64 / 1e7 / seen / processors as f64 * 100.0).min(100.0) as f32;
-            sum.peak_at = minute;
-            sum.open = seen.round().max(1.0) as u64;
+        let mut whole = Total::default();
+        for sum in sums.values() {
+            whole.join(sum);
         }
-        for (spans, at, limit) in [(&mut self.hours, now.div_euclid(3600), HOURS), (&mut self.days, (now + offset).div_euclid(86_400), DAYS)] {
+        // Do que é do computador inteiro, a parte de cada um é a do que ele moveu ou calculou.
+        let share = |total: u64, part: u64, whole: u64| if whole == 0 { 0 } else { (total as u128 * part as u128 / whole as u128) as u64 };
+        let moved = |total: &Total| if around.physical { total[F::DiskRead] + total[F::DiskWritten] } else { total[F::Read] + total[F::Written] };
+        let everything = (moved(&whole), whole[F::Cpu]);
+        for (sum, all) in sums.values_mut().map(|sum| (sum, false)).chain([(&mut whole, true)]) {
+            sum[F::CpuPeak] = (sum[F::Cpu] as f64 / 1e7 / seen / processors as f64 * 10_000.0).min(10_000.0) as u64;
+            sum[F::MemorySum] = sum[F::Memory] / 1024 * seconds;
+            sum[F::NetPeak] = ((sum[F::Down] + sum[F::Up]) as f64 / seen) as u64;
+            if let Some(disk) = around.disk {
+                sum[F::DiskPeak] = (moved(sum) as f64 / disk) as u64;
+                sum[F::Busy] = if all { around.busy } else { share(around.busy, moved(sum), everything.0) };
+            }
+            if let Some(gpu) = around.gpu {
+                sum[F::GpuSeen] = gpu.round() as u64;
+                sum[F::Gpu] = (sum[F::GpuPeak] as f64 * gpu) as u64;
+                sum[F::Npu] = (sum[F::Npu] as f64 * gpu) as u64;
+            }
+            sum[F::Energy] = if all { around.energy } else { share(around.energy, sum[F::Cpu], everything.1) };
+            for at in HIGHEST.iter().filter_map(|(_, at)| *at).chain([F::Last]) {
+                sum[at] = minute.max(0) as u64;
+            }
+            sum[F::Open] = seconds;
+        }
+        for id in sums.keys() {
+            let program = &mut self.programs[*id];
+            if program.first == 0 {
+                program.first = minute;
+            }
+            program.last = minute;
+        }
+        let day = (now + offset).div_euclid(86_400);
+        for (place, (at, limit)) in [(now.div_euclid(3600), HOURS), (day, DAYS), (month_of(day), MONTHS)].into_iter().enumerate() {
+            let spans = &mut self.spans[place];
             // Um relógio atrasado de volta não apaga nada: soma no que está aberto.
             if spans.back().is_none_or(|last| last.at < at) {
-                spans.iter_mut().rev().take(1).for_each(Span::trim);
+                spans.iter_mut().rev().take(1).for_each(|span| span.trim(KEPT[place]));
                 spans.push_back(Span { at, ..Span::default() });
             }
             while spans.front().is_some_and(|first| first.at <= at - limit as i64) {
                 spans.pop_front();
             }
             if let Some(open) = spans.back_mut() {
-                open.seen += seen.round().max(1.0) as u64;
+                open.seen += seconds;
+                open.whole.add(&whole);
                 sums.iter().for_each(|(id, sum)| open.programs.entry(*id).or_default().add(sum));
             }
         }
@@ -312,10 +558,11 @@ impl Book {
         self.forming.1 += seen;
         for (id, sum) in &sums {
             let slot = self.forming.2.entry(*id).or_default();
-            slot[0] += sum.cpu as f64 / 1e7;
-            slot[1] = slot[1].max(sum.memory as f64);
-            slot[2] += (sum.bytes[0] + sum.bytes[1]) as f64;
-            slot[3] += (sum.bytes[2] + sum.bytes[3]) as f64;
+            slot[0] += sum[F::Cpu] as f64 / 1e7;
+            slot[1] = slot[1].max(sum[F::Memory] as f64);
+            slot[2] += (sum[F::Read] + sum[F::Written]) as f64;
+            slot[3] += (sum[F::Down] + sum[F::Up]) as f64;
+            slot[4] = slot[4].max(sum[F::GpuPeak] as f64 / 100.0);
         }
     }
 
@@ -328,7 +575,7 @@ impl Book {
             let (id, value) = programs.iter().map(|(id, values)| (*id, values[measure])).max_by(|a, b| a.1.total_cmp(&b.1))?;
             let value = match measure {
                 0 => value / seen / processors as f64 * 100.0,
-                1 => value,
+                1 | 4 => value,
                 _ => value / seen,
             };
             (value > 0.0).then_some((id, value))
@@ -342,71 +589,117 @@ impl Book {
     /// Quem mais usou, no pior minuto entre os dois (de 1970).
     fn leader(&self, measure: Measure, first: i64, last: i64) -> Option<(&str, f64)> {
         let (id, value) = self.minutes.iter().filter(|minute| (first..=last).contains(&minute.at)).filter_map(|minute| minute.top[measure as usize]).max_by(|a, b| a.1.total_cmp(&b.1))?;
-        Some((self.programs[id].0.as_str(), value))
+        Some((self.programs[id].name.as_str(), value))
     }
 
     /// O arquivo: uma linha por programa, por período e por total, separadas por tabulação.
     fn write(&self) -> String {
-        let used: HashSet<usize> = self.hours.iter().chain(&self.days).flat_map(|span| span.programs.keys().copied()).collect();
-        let mut text = String::from("1\n");
-        for id in &used {
-            let (name, path) = &self.programs[*id];
-            let _ = writeln!(text, "p\t{id}\t{name}\t{path}");
+        let used: HashSet<usize> = self.spans.iter().flatten().flat_map(|span| span.programs.keys().copied()).collect();
+        let newest = self.programs.iter().map(|program| program.last).max().unwrap_or(0);
+        let mut text = String::from("2\n");
+        for (id, program) in self.programs.iter().enumerate() {
+            // Dos que já não estão em nenhum período fica só quando apareceram.
+            if used.contains(&id) || (program.last > 0 && program.last > newest - REMEMBER * 1440) {
+                let _ = writeln!(text, "p\t{id}\t{}\t{}\t{}\t{}", program.name, program.path, program.first, program.last);
+            }
         }
-        for (mark, spans) in [('h', &self.hours), ('d', &self.days)] {
+        for ((mark, spans), kept) in MARKS.iter().zip(&self.spans).zip(KEPT) {
             for span in spans {
                 let mut span = span.clone();
-                span.trim();
-                let _ = writeln!(text, "{mark}\t{}\t{}", span.at, span.seen);
-                for (id, t) in &span.programs {
-                    let [read, written, down, up] = t.bytes;
-                    let _ = writeln!(text, "t\t{id}\t{}\t{:.2}\t{}\t{}\t{read}\t{written}\t{down}\t{up}\t{}", t.cpu, t.peak, t.peak_at, t.memory, t.open);
+                span.trim(kept);
+                let _ = writeln!(text, "{mark}\t{}\t{}\nw\t{}", span.at, span.seen, span.whole.text());
+                for (id, total) in &span.programs {
+                    let _ = writeln!(text, "t\t{id}\t{}", total.text());
                 }
             }
         }
         text
     }
 
-    /// O que não se entende fica de fora, sem perder o resto.
-    fn read(&mut self, text: &str) {
+    /// O que não se entende fica de fora, sem perder o resto. A primeira forma do arquivo
+    /// (menos números, numa ordem só dela, e sem os meses) continua valendo.
+    fn read(&mut self, text: &str, offset: i64) {
         let mut lines = text.lines();
-        if lines.next() != Some("1") {
-            return;
-        }
+        let old = match lines.next() {
+            Some("1") => true,
+            Some("2") => false,
+            _ => return,
+        };
         let mut ids: HashMap<usize, usize> = HashMap::new();
-        let mut into: Option<bool> = None;
+        let mut into: Option<usize> = None;
         for line in lines {
             let parts: Vec<&str> = line.split('\t').collect();
             let number = |at: usize| parts.get(at).and_then(|part| part.parse::<u64>().ok()).unwrap_or(0);
             match parts[0] {
-                "p" if parts.len() == 4 && !parts[2].is_empty() => {
+                "p" if parts.len() >= 4 && !parts[2].is_empty() => {
                     let (id, _) = self.id(parts[2]);
-                    self.programs[id].1 = parts[3].to_string();
+                    let program = &mut self.programs[id];
+                    program.path = parts[3].to_string();
+                    (program.first, program.last) = (number(4) as i64, number(5) as i64);
                     ids.insert(number(1) as usize, id);
                 }
-                "h" | "d" if parts.len() == 3 => {
-                    into = Some(parts[0] == "h");
-                    let spans = if into == Some(true) { &mut self.hours } else { &mut self.days };
-                    spans.push_back(Span { at: number(1) as i64, seen: number(2), programs: HashMap::new() });
+                mark if MARKS.contains(&mark) && parts.len() == 3 => {
+                    into = MARKS.iter().position(|known| *known == mark);
+                    if let Some(place) = into {
+                        self.spans[place].push_back(Span { at: number(1) as i64, seen: number(2), ..Span::default() });
+                    }
                 }
-                "t" if parts.len() == 11 => {
-                    let spans = match into {
-                        Some(true) => &mut self.hours,
-                        Some(false) => &mut self.days,
-                        None => continue,
-                    };
-                    let (Some(span), Some(id)) = (spans.back_mut(), ids.get(&(number(1) as usize))) else { continue };
-                    let total = Total {
-                        cpu: number(2),
-                        peak: parts[3].parse::<f32>().ok().filter(|peak| (0.0..=100.0).contains(peak)).unwrap_or(0.0),
-                        peak_at: number(4) as i64,
-                        memory: number(5),
-                        bytes: [number(6), number(7), number(8), number(9)],
-                        open: number(10),
+                "w" if !old => {
+                    if let Some(span) = into.and_then(|place| self.spans[place].back_mut()) {
+                        span.whole = Total::parse(&parts[1..]);
+                    }
+                }
+                "t" if parts.len() > 2 && (!old || parts.len() == 11) => {
+                    let (Some(span), Some(id)) = (into.and_then(|place| self.spans[place].back_mut()), ids.get(&(number(1) as usize))) else { continue };
+                    let total = if old {
+                        let mut total = Total::default();
+                        let peak = parts[3].parse::<f64>().ok().filter(|peak| (0.0..=100.0).contains(peak)).unwrap_or(0.0);
+                        for (field, value) in [
+                            (F::Cpu, number(2)),
+                            (F::CpuPeak, (peak * 100.0).round() as u64),
+                            (F::CpuPeakAt, number(4)),
+                            (F::Memory, number(5)),
+                            (F::Read, number(6)),
+                            (F::Written, number(7)),
+                            (F::Down, number(8)),
+                            (F::Up, number(9)),
+                            (F::Open, number(10)),
+                        ] {
+                            total[field] = value;
+                        }
+                        total
+                    } else {
+                        Total::parse(&parts[2..])
                     };
                     span.programs.insert(*id, total);
                 }
                 _ => {}
+            }
+        }
+        if old {
+            self.complete(offset);
+        }
+    }
+
+    /// Dos dias guardados saem os meses e, dos mais antigos, quando cada programa apareceu.
+    fn complete(&mut self, offset: i64) {
+        let [hours, days, months] = &mut self.spans;
+        for day in days.iter() {
+            let at = month_of(day.at);
+            if months.back().is_none_or(|last| last.at < at) {
+                months.push_back(Span { at, ..Span::default() });
+            }
+            let Some(month) = months.back_mut() else { continue };
+            month.seen += day.seen;
+            month.whole.add(&day.all());
+            day.programs.iter().for_each(|(id, total)| month.programs.entry(*id).or_default().add(total));
+        }
+        let starts = days.iter().map(|day| ((day.at * 86_400 - offset).div_euclid(60), day)).chain(hours.iter().map(|hour| (hour.at * 60, hour)));
+        for (minute, span) in starts {
+            for id in span.programs.keys() {
+                let program = &mut self.programs[*id];
+                program.first = if program.first == 0 { minute } else { program.first.min(minute) };
+                program.last = program.last.max(minute);
             }
         }
     }
@@ -415,102 +708,14 @@ impl Book {
 /// Quem mais usou aquilo entre `from` e `to` segundos atrás: o nome e quanto.
 pub fn leader(measure: Measure, from: u64, to: u64) -> Option<(String, String)> {
     let (now, _) = clock();
-    BOOK.with_borrow(|book| {
-        let (name, value) = book.leader(measure, (now - from as i64).div_euclid(60), (now - to as i64).div_euclid(60))?;
-        let text = match measure {
-            Measure::Cpu => format!("{} %", crate::perf::decimal(value, 1)),
-            Measure::Memory => crate::perf::bytes(value),
-            Measure::Disk | Measure::Network => format!("{}/s", crate::perf::bytes(value)),
-        };
-        Some((name.to_string(), text))
-    })
-}
-
-// --- A página -------------------------------------------------------------------------------
-
-/// O primeiro nível da árvore, e o botão do filtro: o período.
-pub fn period_of(title: &str) -> String {
-    title.split(" — ").next().unwrap_or(title).to_string()
-}
-
-const HOUR_BY_HOUR: &str = "Hora a hora";
-
-fn time_text(seconds: u64) -> String {
-    match seconds {
-        0..60 => format!("{seconds} s"),
-        60..3600 => format!("{} min {} s", seconds / 60, seconds % 60),
-        _ => format!("{} h {} min", seconds / 3600, seconds / 60 % 60),
-    }
-}
-
-/// "14:05", ou com o dia na frente, se não foi hoje.
-fn moment(minute: i64, offset: i64, today: i64) -> String {
-    let local = minute * 60 + offset;
-    let full = crate::process::local_time((minute * 60 + 11_644_473_600) * 10_000_000);
-    let (Some(date), Some(time)) = (full.get(..5), full.get(11..16)) else { return String::new() };
-    if local.div_euclid(86_400) == today { time.to_string() } else { format!("{date} {time}") }
-}
-
-pub fn section(m: &Metrics) -> Data {
-    let mut data = Data::default();
-    let (now, offset) = clock();
-    let today = (now + offset).div_euclid(86_400);
-    let processors = m.core_hist.len().max(1) as f64;
-    let measured = crate::etwnet::running();
-    if !enabled() {
-        data.note = "O registro está desligado: Opções, aba Histórico.".to_string();
-    }
-    BOOK.with_borrow(|book| {
-        let mut push = |title: String, path: &[&str], spans: &[&Span], limit: usize| {
-            let mut sums: HashMap<usize, Total> = HashMap::new();
-            spans.iter().flat_map(|span| &span.programs).for_each(|(id, total)| sums.entry(*id).or_default().add(total));
-            let seen: u64 = spans.iter().map(|span| span.seen).sum();
-            let mut list: Vec<(usize, Total)> = sums.into_iter().collect();
-            if list.is_empty() {
-                return;
-            }
-            list.sort_by(|a, b| b.1.cpu.cmp(&a.1.cpu).then(b.1.memory.cmp(&a.1.memory)).then(a.0.cmp(&b.0)));
-            let group = data.group(title.clone(), path);
-            for (id, t) in list.into_iter().take(limit) {
-                let (name, file) = &book.programs[id];
-                let average = t.cpu as f64 / 1e7 / seen.max(1) as f64 / processors * 100.0;
-                let bytes = |value: u64| if value == 0 { String::new() } else { crate::perf::bytes(value as f64) };
-                let cells = vec![
-                    name.clone(),
-                    format!("{} %", crate::perf::decimal(average, 2)),
-                    time_text(t.cpu / 10_000_000),
-                    format!("{} %", crate::perf::decimal(t.peak as f64, 1)),
-                    if t.peak > 0.0 { moment(t.peak_at, offset, today) } else { String::new() },
-                    crate::perf::thousands(t.memory / 1024),
-                    bytes(t.bytes[0]),
-                    bytes(t.bytes[1]),
-                    // Sem a medição de rede por processo, zero não quer dizer que não usou.
-                    if t.bytes[2] == 0 && !measured { "não informado".to_string() } else { bytes(t.bytes[2]) },
-                    if t.bytes[3] == 0 && !measured { "não informado".to_string() } else { bytes(t.bytes[3]) },
-                    time_text(t.open),
-                    file.clone(),
-                ];
-                data.rows.push(Row { key: format!("{title}|{name}"), cells, icon: file.clone(), group });
-            }
-        };
-        let hour = now.div_euclid(3600);
-        let days = |first: i64, last: i64| book.days.iter().filter(|day| (today - first..=today - last).contains(&day.at)).collect::<Vec<_>>();
-        push("Nesta hora".to_string(), &[], &book.hours.iter().filter(|span| span.at == hour).collect::<Vec<_>>(), usize::MAX);
-        push("Hoje".to_string(), &[], &days(0, 0), usize::MAX);
-        push("Ontem".to_string(), &[], &days(1, 1), usize::MAX);
-        // Só com mais de um dia guardado: senão seria a mesma lista outra vez.
-        if book.days.len() > 1 {
-            push("Últimos 7 dias".to_string(), &[], &days(6, 0), usize::MAX);
-        }
-        if book.days.iter().any(|day| day.at <= today - 7) {
-            push("Últimos 30 dias".to_string(), &[], &days(29, 0), usize::MAX);
-        }
-        for span in book.hours.iter().rev().filter(|span| span.at != hour) {
-            let label = moment(span.at * 60, offset, today);
-            push(format!("{HOUR_BY_HOUR} — {label}"), &[HOUR_BY_HOUR, &label], &[span], HOURLY);
-        }
-    });
-    data
+    let book = book();
+    let (name, value) = book.leader(measure, (now - from as i64).div_euclid(60), (now - to as i64).div_euclid(60))?;
+    let text = match measure {
+        Measure::Cpu | Measure::Gpu => format!("{} %", crate::perf::decimal(value, 1)),
+        Measure::Memory => crate::perf::bytes(value),
+        Measure::Disk | Measure::Network => format!("{}/s", crate::perf::bytes(value)),
+    };
+    Some((name.to_string(), text))
 }
 
 #[cfg(test)]
@@ -520,7 +725,13 @@ mod tests {
     const SECOND: u64 = 10_000_000;
 
     fn seen(pid: u32, create: i64, name: &str, cpu: u64, memory: u64, read: u64) -> Seen<'_> {
-        Seen { pid, create, name, cpu: cpu * SECOND, memory, bytes: [read, 0, 0, 0] }
+        let mut counters = [0; COUNTERS.len()];
+        (counters[0], counters[2]) = (cpu * SECOND, read);
+        Seen { pid, create, name, counters, memory, ..Seen::default() }
+    }
+
+    fn quiet() -> around::Reading {
+        around::Reading::default()
     }
 
     #[test]
@@ -528,62 +739,97 @@ mod tests {
         let mut book = Book::default();
         let hour = 500_000 * 3600;
         // A primeira leitura é o ponto de partida: o que veio antes não é desta hora.
-        book.add([seen(4_000_000, 1, "a.exe", 100, 10, 5)].into_iter(), None, i64::MAX, 2, hour, 0);
-        assert!(book.hours.is_empty());
+        book.add([seen(4_000_000, 1, "a.exe", 100, 10, 5)].into_iter(), None, i64::MAX, 2, hour, 0, &quiet());
+        assert!(book.spans[0].is_empty());
         // Um segundo processo do mesmo programa nasceu depois dela: entra inteiro.
-        book.add([seen(4_000_000, 1, "a.exe", 106, 10, 9), seen(4_000_004, 50, "A.EXE", 6, 7, 1), seen(4_000_008, 2, "velho.exe", 900, 1, 0)].into_iter(), Some(60.0), 10, 2, hour + 60, 0);
-        let total = book.hours[0].programs[&0];
-        assert_eq!((total.cpu, total.memory, total.bytes[0], total.open), (12 * SECOND, 17, 5, 60));
-        assert!((total.peak - 10.0).abs() < 0.01, "12 s em 60, de dois processadores");
-        assert_eq!(book.hours[0].programs[&1].cpu, 0, "o que já estava aberto não conta o passado");
+        book.add([seen(4_000_000, 1, "a.exe", 106, 10, 9), seen(4_000_004, 50, "A.EXE", 6, 7, 1), seen(4_000_008, 2, "velho.exe", 900, 1, 0)].into_iter(), Some(60.0), 10, 2, hour + 60, 0, &quiet());
+        let total = book.spans[0][0].programs[&0];
+        assert_eq!((total[F::Cpu], total[F::Memory], total[F::Read], total[F::Open]), (12 * SECOND, 17, 5, 60));
+        assert_eq!((total[F::CpuPeak], total[F::Copies], total[F::Starts]), (1000, 2, 1), "12 s em 60, de dois processadores");
+        assert_eq!(book.spans[0][0].programs[&1][F::Cpu], 0, "o que já estava aberto não conta o passado");
+        assert_eq!((book.spans[0][0].whole[F::Cpu], book.spans[0][0].whole[F::Memory], book.spans[0][0].whole[F::Open]), (12 * SECOND, 18, 60));
         // O mesmo PID, outro processo.
-        book.add([seen(4_000_000, 99, "b.exe", 3, 1, 0)].into_iter(), Some(60.0), 60, 2, hour + 120, 0);
-        assert_eq!(book.hours[0].programs[&2].cpu, 3 * SECOND);
+        book.add([seen(4_000_000, 99, "b.exe", 3, 1, 0)].into_iter(), Some(60.0), 60, 2, hour + 120, 0, &quiet());
+        assert_eq!(book.spans[0][0].programs[&2][F::Cpu], 3 * SECOND);
         assert_eq!(book.leader(Measure::Cpu, hour / 60 + 1, hour / 60 + 1).map(|(name, value)| (name, value.round())), Some(("a.exe", 10.0)));
         assert_eq!(book.leader(Measure::Cpu, hour / 60 + 9, hour / 60 + 20), None);
+        assert_eq!((book.programs[0].first, book.programs[0].last), (hour / 60 + 1, hour / 60 + 1));
     }
 
     #[test]
-    fn horas_e_dias_saem_quando_envelhecem() {
+    fn a_parte_de_cada_um_no_que_e_de_todos() {
         let mut book = Book::default();
-        book.add([seen(4_000_000, 1, "a.exe", 0, 1, 0)].into_iter(), None, i64::MAX, 1, 0, 0);
-        for hour in 0..24 * 40 {
-            book.add([seen(4_000_000, 1, "a.exe", hour + 1, 1, 0)].into_iter(), Some(60.0), 5, 1, hour as i64 * 3600, 0);
+        let mut list = |disk: [u64; 2], reading: &around::Reading, passed| {
+            let of = |pid: u32, name: &'static str, disk| Seen { disk: Some([disk, 0]), gpu: 3000, ..seen(pid, 1, name, 0, 1, 0) };
+            book.add([of(4_000_000, "a.exe", disk[0]), of(4_000_004, "b.exe", disk[1])].into_iter(), passed, 5, 1, 7200, 0, reading);
+        };
+        list([1000, 1000], &quiet(), None);
+        // O disco ficou 30 s ocupado: três quartos do que passou por ele são do primeiro.
+        list([1000 + 3_000_000, 1000 + 1_000_000], &around::Reading { disk: Some(60.0), gpu: Some(60.0), busy: 30_000, physical: true, ..quiet() }, Some(60.0));
+        let span = &book.spans[1][0];
+        let (a, whole) = (span.programs[&0], span.whole);
+        assert_eq!((a[F::Busy], whole[F::Busy], a[F::DiskRead], a[F::DiskPeak]), (22_500, 30_000, 3_000_000, 50_000));
+        assert_eq!((a[F::Gpu], a[F::GpuSeen], a[F::GpuPeak], whole[F::GpuPeak]), (180_000, 60, 3000, 6000));
+    }
+
+    #[test]
+    fn horas_dias_e_meses_saem_quando_envelhecem() {
+        let mut book = Book::default();
+        book.add([seen(4_000_000, 1, "a.exe", 0, 1, 0)].into_iter(), None, i64::MAX, 1, 0, 0, &quiet());
+        for hour in 0..24 * 500 {
+            book.add([seen(4_000_000, 1, "a.exe", hour + 1, 1, 0)].into_iter(), Some(60.0), 5, 1, hour as i64 * 3600, 0, &quiet());
         }
-        assert_eq!((book.hours.len(), book.days.len()), (HOURS, DAYS));
-        assert_eq!(book.days.back().unwrap().programs[&0].cpu, 24 * SECOND);
+        assert_eq!([0, 1, 2].map(|place: usize| book.spans[place].len()), [HOURS, DAYS, MONTHS]);
+        assert_eq!(book.spans[1].back().unwrap().programs[&0][F::Cpu], 24 * SECOND);
+    }
+
+    #[test]
+    fn meses() {
+        // 1/1/1970, 31/12/1969, 29/2/2024 e 1/3/2024.
+        assert_eq!([0, -1, 19_782, 19_783].map(month_of), [1970 * 12, 1970 * 12 - 1, 2024 * 12 + 1, 2024 * 12 + 2]);
     }
 
     #[test]
     fn vai_e_volta_do_arquivo() {
         let mut book = Book::default();
-        book.add([seen(4_000_000, 1, "a.exe", 1, 1, 0), seen(4_000_004, 1, "ção.exe", 1, 1, 0)].into_iter(), None, i64::MAX, 1, 7200, 3600);
-        book.add([seen(4_000_000, 1, "a.exe", 9, 5, 77), seen(4_000_004, 1, "ção.exe", 2, 6, 0)].into_iter(), Some(60.0), 5, 1, 7260, 3600);
+        book.add([seen(4_000_000, 1, "a.exe", 1, 1, 0), seen(4_000_004, 1, "ção.exe", 1, 1, 0)].into_iter(), None, i64::MAX, 1, 7200, 3600, &quiet());
+        book.add([seen(4_000_000, 1, "a.exe", 9, 5, 77), seen(4_000_004, 1, "ção.exe", 2, 6, 0)].into_iter(), Some(60.0), 5, 1, 7260, 3600, &quiet());
         let mut again = Book::default();
-        again.read(&book.write());
-        assert_eq!(again.hours.len(), 1);
-        let find = |book: &Book, name: &str| book.hours[0].programs[&book.ids[name]];
-        assert_eq!((find(&again, "a.exe").cpu, find(&again, "a.exe").bytes[0], find(&again, "ção.exe").memory), (8 * SECOND, 77, 6));
-        assert_eq!((again.days.back().unwrap().at, again.hours[0].seen), (0, 60));
+        again.read(&book.write(), 3600);
+        for place in 0..3 {
+            let (before, after) = (&book.spans[place][0], &again.spans[place][0]);
+            assert_eq!((after.at, after.seen, after.whole), (before.at, 60, before.whole));
+            for name in ["a.exe", "ção.exe"] {
+                assert_eq!(after.programs[&again.ids[name]], before.programs[&book.ids[name]]);
+            }
+        }
+        assert_eq!(again.programs[again.ids["a.exe"]].first, 121);
         // Um arquivo estragado não derruba nada.
-        again.read("1\nt\t9\nh\tx\t\nt\t9\t9\t9\t9\t9\t9\t9\t9\t9\t9\np\t1\n");
-        Book::default().read("outra coisa");
+        again.read("2\nt\t9\nw\t1\nh\tx\t\nw\nt\t9\t9\t9\t9\np\t1\nt\n", 0);
+        Book::default().read("outra coisa", 0);
+    }
+
+    /// O que a primeira forma do arquivo guardou continua valendo, e enche os meses.
+    #[test]
+    fn a_primeira_forma_do_arquivo() {
+        let mut book = Book::default();
+        book.read("1\np\t7\ta.exe\tC:\\a.exe\nh\t500000\t60\nt\t7\t120\t12.50\t30000000\t4096\t1\t2\t3\t4\t60\nd\t20000\t60\nt\t7\t120\t12.50\t30000000\t4096\t1\t2\t3\t4\t60\nd\t20001\t60\nt\t7\t80\t2.50\t30000000\t4096\t1\t2\t3\t4\t60\n", 0);
+        let month = &book.spans[2][0];
+        assert_eq!((book.spans[2].len(), month.seen, month.programs[&0][F::Cpu], month.programs[&0][F::CpuPeak]), (1, 120, 200, 1250));
+        assert_eq!((month.whole[F::Up], book.spans[0][0].all()[F::Cpu]), (8, 120));
+        assert_eq!((book.programs[0].first, book.programs[0].last), (20_000 * 1440, 500_000 * 60));
     }
 
     #[test]
     fn so_os_que_importam_ficam() {
         let mut span = Span::default();
         for id in 0..500 {
-            span.programs.insert(id, Total { cpu: id as u64, memory: 500 - id as u64, ..Total::default() });
+            let mut total = Total::default();
+            (total[F::Cpu], total[F::Memory]) = (id as u64, 500 - id as u64);
+            span.programs.insert(id, total);
         }
-        span.trim();
-        assert_eq!(span.programs.len(), 2 * KEPT);
+        span.trim(40);
+        assert_eq!(span.programs.len(), 80);
         assert!(span.programs.contains_key(&499) && span.programs.contains_key(&0));
-    }
-
-    #[test]
-    fn textos() {
-        assert_eq!((time_text(59), time_text(61), time_text(7265)), ("59 s".into(), "1 min 1 s".into(), "2 h 1 min".into()));
-        assert_eq!((period_of("Hora a hora — 14:00"), period_of("Hoje")), (HOUR_BY_HOUR.to_string(), "Hoje".to_string()));
     }
 }

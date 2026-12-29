@@ -139,6 +139,8 @@ const T_SHELL: usize = CMD_LATE + 14;
 /// Execuções automáticas: acrescentar um item, e trocar o da linha por uma tarefa que espera.
 const T_AUTORUN_NEW: usize = CMD_LATE + 15;
 const T_AUTORUN_DELAY: usize = CMD_LATE + 16;
+/// O uso do programa da linha em cada hora, dia e mês.
+const T_USAGE_PERIODS: usize = CMD_LATE + 17;
 /// Mais duas vezes a posição do ícone acrescentado, mais o lugar.
 const T_SENSOR_MORE_ICON: usize = CMD_LATE + 60;
 /// Perguntar de quem são os endereços das conexões.
@@ -1505,6 +1507,7 @@ fn pid_of(row: &Selected) -> u32 {
         SECTION_HISTORY => row.cells.get(3).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_FILES => row.cells.get(1).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_AUTORUNS => crate::autoruns::pid(&row.cells),
+        sections::USAGE => row.cells.get(crate::usage::CELL_PID).and_then(|c| c.parse().ok()).unwrap_or(0),
         SECTION_GPU => crate::gpu::row_pid(&row.key),
         sections::NETWORK => crate::network::pid_of(&row.key).unwrap_or(0),
         _ => 0,
@@ -1526,6 +1529,7 @@ pub(super) fn main_action(hwnd: HWND) {
             SECTION_IMAGES if crate::extras::marked_image().is_some_and(|marked| marked != row.key) => T_IMAGE_COMPARE,
             SECTION_IMAGES => T_IMAGE_MARK,
             sections::SENSORS if crate::sensors::measures(&row.cells) => T_SENSOR_LIMITS,
+            sections::USAGE if crate::usage::name_of(&row.key).is_some() => T_USAGE_PERIODS,
             _ if !row.file.is_empty() => T_PROPERTIES,
             _ => 0,
         };
@@ -1844,6 +1848,9 @@ pub(super) fn on_menu(hwnd: HWND, at: POINT) {
             separator();
         }
         if page == sections::USAGE {
+            if row.as_ref().is_some_and(|row| crate::usage::name_of(&row.key).is_some()) {
+                add(T_USAGE_PERIODS, "Uso hora a hora, dia a dia e mês a mês…", true);
+            }
             add(T_USAGE_CLEAR, "Limpar o que foi guardado…", true);
             add(T_HISTORY_OPTIONS, "Opções do histórico…", true);
             separator();
@@ -2241,8 +2248,16 @@ pub(super) fn run(hwnd: HWND, command: usize) {
                 reload();
             }
         }
+        T_USAGE_PERIODS if row.section == sections::USAGE => {
+            if let Some(name) = crate::usage::name_of(&row.key).map(str::to_string) {
+                let processors = with_app(|app| app.metrics.core_hist.len()).unwrap_or(1);
+                let title = format!("Uso de {name}");
+                let note = "Só aparecem as horas, os dias e os meses em que ele ficou entre os que mais usaram alguma coisa. O uso do disco é a parte dele no tempo em que o disco esteve ocupado.";
+                crate::sheet::open(hwnd, &title, note, &crate::usage::BY_PERIOD, std::sync::Arc::new(move || crate::usage::of_program(&name, processors)));
+            }
+        }
         T_USAGE_CLEAR if row.section == sections::USAGE => {
-            if confirm("Limpar o que foi guardado?\n\nO uso de cada programa nas últimas horas e nos últimos dias se perde.") {
+            if confirm("Limpar o que foi guardado?\n\nO uso de cada programa nas últimas horas, nos últimos dias e nos últimos meses se perde.") {
                 crate::usage::clear();
                 reload();
             }

@@ -753,26 +753,29 @@ impl App {
         if choosing || (window_live && self.window.as_ref().is_some_and(Window::wants_frames)) {
             frames::show();
         }
+        // O que custa ler (os discos e a placa de vídeo de cada processo) entra uma vez por minuto
+        // no uso por programa, também quando mais ninguém pediu.
+        let heavy = usage::heavy_due();
         if self.popup.visible() || window_live || details::any_open() || choosing || keeplist::is_open() || outsidebox::is_open() {
             let ranked = self.popup.visible();
-            self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu)) || (ranked && self.settings.ranks(Rank::Gpu));
-            self.metrics.want_disk = details::wants_disk() || (window_live && self.window.as_ref().is_some_and(Window::wants_disk)) || (ranked && self.settings.ranks(Rank::Disk));
+            self.metrics.want_gpu = details::any_open() || (window_live && self.window.as_ref().is_some_and(Window::wants_gpu)) || (ranked && self.settings.ranks(Rank::Gpu)) || heavy;
+            self.metrics.want_disk = details::wants_disk() || (window_live && self.window.as_ref().is_some_and(Window::wants_disk)) || (ranked && self.settings.ranks(Rank::Disk)) || heavy;
             self.metrics.rank = self.settings.rank;
             self.metrics.sample_detail();
         } else if extras::history_background() {
             // O histórico pediu para acompanhar os processos o tempo todo.
-            self.metrics.want_gpu = false;
-            self.metrics.want_disk = false;
+            self.metrics.want_gpu = heavy;
+            self.metrics.want_disk = heavy;
             self.metrics.sample_detail();
         } else if usage::due() {
             // Uma vez por minuto, para saber quem consumiu o quê com ninguém olhando.
-            self.metrics.want_gpu = false;
-            self.metrics.want_disk = false;
+            self.metrics.want_gpu = heavy;
+            self.metrics.want_disk = heavy;
             self.metrics.sample_detail();
         } else if keep::any() && keep::due() {
             // Há prioridades permanentes: de vez em quando olha quem abriu.
-            self.metrics.want_gpu = false;
-            self.metrics.want_disk = false;
+            self.metrics.want_gpu = heavy;
+            self.metrics.want_disk = heavy;
             self.metrics.sample_detail();
         } else {
             // Ninguém olhando: o que custa ler não fica pedido para a próxima leitura avulsa.

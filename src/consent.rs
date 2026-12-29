@@ -150,6 +150,13 @@ pub fn using(path: &str, package: &str) -> bool {
     USES.get().is_some_and(|found| found.as_ref().as_deref().unwrap_or_default().iter().any(|found| found.now() && found.of(path, package)))
 }
 
+/// Qual deles: a câmera, o microfone e a localização.
+pub fn devices(path: &str, package: &str) -> [bool; 3] {
+    let found = USES.get();
+    let list = found.as_deref().and_then(Option::as_deref).unwrap_or_default();
+    std::array::from_fn(|device| list.iter().any(|found| found.device == device && found.now() && found.of(path, package)))
+}
+
 /// Há alguém usando agora? Só então vale a pena perguntar de que pacote é cada processo.
 pub fn anyone() -> bool {
     USES.get().is_some_and(|found| found.as_ref().as_deref().unwrap_or_default().iter().any(Use::now))

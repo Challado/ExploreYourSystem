@@ -2613,6 +2613,10 @@ impl Painter<'_> {
         let scale = percent_scale(peak);
         self.time_grid(g, false);
         self.curve(&adapter.usage_hist, scale, g, BLUE, true, usage, Unit::Percent)?;
+        // Com mais de uma placa o registro não diz em qual foi.
+        if m.gpus.adapters.len() == 1 && !adapter.npu {
+            self.mark_leader(g, Measure::Gpu);
+        }
         let mut entries = vec![(BLUE, format!("Total: {:.0} %", adapter.usage))];
         // Um traço por tipo só quando há mais de um (senão repetiria o total).
         if adapter.engines.len() > 1 {
@@ -2772,6 +2776,7 @@ impl Painter<'_> {
                 "ram" | "swap" => Some(Measure::Memory),
                 "read" | "write" => Some(Measure::Disk),
                 "down" | "up" => Some(Measure::Network),
+                "gpu" => Some(Measure::Gpu),
                 _ => core_of(id).map(|_| Measure::Cpu),
             };
             if let Some(consumed) = consumed {

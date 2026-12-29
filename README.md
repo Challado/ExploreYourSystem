@@ -45,8 +45,10 @@ completa para investigar processos e o sistema.
   Se você ligar, também mede as respostas do roteador e do DNS e pergunta ao
   roteador o que ele sabe da Internet.
   Todo gráfico pode sair da página, e as divisórias se arrastam.
-- **Uso por programa**: processador, memória, disco e rede de cada programa, hora a hora e
-  dia a dia, no último mês. Parando o mouse num pico da Performance, aparece quem mais
+- **Uso por programa**: processador, memória, disco, rede e placa de vídeo de cada programa,
+  agora e no passado: hora a hora, dia a dia e mês a mês, por um ano. Diz a parte de cada um
+  no todo, quanto tempo ele ocupou o disco, quanto foi usado por alguém e se está gastando
+  mais que de costume. Parando o mouse num pico da Performance, aparece quem mais
   consumia naquela hora. Fica só no seu computador, e se desliga em Opções → Histórico.
 - **Sensores**: temperatura e saúde dos discos (NVMe e SMART, também atrás de
   adaptadores USB, de caixinhas de SSD e do RAID da Intel, e SAS), uso, consumo e frequência do

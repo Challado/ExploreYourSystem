@@ -304,7 +304,16 @@ pub fn facets(section: usize) -> &'static [Facet] {
         COMPARISON => const { &[facet("Mudança:", Source::Column(0)), facet("Tipo:", Source::Column(1))] },
         GPU => const { &[facet("Placa:", Source::Group(before_dash)), facet("Assunto:", Source::Group(after_dash))] },
         DISKS => const { &[facet("Disco:", Source::Group(crate::disks::disk_of)), facet("Assunto:", Source::Group(crate::disks::subject_of))] },
-        USAGE => const { &[facet("Período:", Source::Group(crate::usage::period_of))] },
+        USAGE => const { &[
+            facet("Período:", Source::Group(crate::usage::period_of)),
+            facet("Mostrar:", Source::Toggle("Abertos agora", |row| filled(row, crate::usage::CELL_PID))),
+            facet("", Source::Toggle("Sem os da Microsoft", |row| not_microsoft(row.cells.get(crate::usage::CELL_COMPANY)))),
+            facet("", Source::Toggle("Usados por alguém", |row| filled(row, crate::usage::CELL_FRONT))),
+            facet("", Source::Toggle("Usaram a placa de vídeo", |row| filled(row, crate::usage::CELL_GPU))),
+            facet("", Source::Toggle("Só com observações", |row| filled(row, crate::usage::CELL_NOTES))),
+            facet("Pesa mais em:", Source::Column(crate::usage::CELL_WEIGHS)),
+            facet("Empresa:", Source::Column(crate::usage::CELL_COMPANY)),
+        ] },
         HARDWARE => const { &[facet("Parte:", Source::Group(crate::hardware::part_of)), facet("Assunto:", Source::Group(crate::hardware::subject_of))] },
         // A placa se escolhe nos seletores dos gráficos (`perf::NetView`).
         NETWORK => const { &[facet("Assunto:", Source::Group(crate::network::subject_of))] },

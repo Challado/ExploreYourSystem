@@ -99,7 +99,7 @@ fn idle_text(seconds: u64) -> String {
 }
 
 /// Há quanto tempo não há teclado nem mouse nesta sessão, em segundos.
-fn own_idle_seconds() -> Option<u64> {
+pub(crate) fn own_idle_seconds() -> Option<u64> {
     use windows::Win32::UI::Input::KeyboardAndMouse::{GetLastInputInfo, LASTINPUTINFO};
     let mut info = LASTINPUTINFO { cbSize: size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
     unsafe {

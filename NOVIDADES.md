@@ -3,6 +3,32 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.18.0
+
+**Novo**
+- Uso por programa passou de 12 para 63 colunas:
+  - agora: processador, memória, disco, rede e placa de vídeo que cada programa usa neste instante, atualizados a cada dois segundos,
+    e a parte que é dele no tempo em que o disco está ocupado
+  - a parte de cada um no todo (processador, memória, disco, rede), quanto ele ocupou o disco e em que recurso ele mais pesa
+  - disco de verdade, separado do que saiu da memória: lido, gravado, média, maior taxa e a hora dela, operações e falhas graves
+  - placa de vídeo (média, maior uso, memória), NPU, memória média, maior taxa de rede, trocas de contexto, tempo privilegiado,
+    máximo de threads e de identificadores, e a energia estimada
+  - uso pela pessoa: tempo com a janela em uso, com alguém mexendo, vezes em uso, vezes aberto, cópias ao mesmo tempo, e o tempo
+    tocando som ou com a câmera, o microfone e a localização
+  - o processador frente ao costume do próprio programa, e observações: visto pela primeira vez há pouco, usando bem mais que de
+    costume, memória muito acima da média
+  - empresa, descrição, PID, desde quando e até quando foi visto
+- Períodos novos: últimas 24 horas e mês a mês, com 13 meses guardados (eram 31 dias). As horas guardadas passaram a 48. O que já
+  estava guardado continua valendo
+- "Todos os programas", no alto de cada período: o total do computador naquele tempo
+- "Uso hora a hora, dia a dia e mês a mês", com dois cliques ou no botão direito: a história de um programa só. O botão direito também
+  alcança o processo, quando ele está aberto
+- Filtros novos: abertos agora, usados por alguém, os que usaram a placa de vídeo, só com observações, por recurso em que mais pesam e
+  por empresa
+- Performance: parando o mouse num pico do gráfico da GPU, aparece quem mais a usava, como já era nos outros
+- Windows clássicos: os mesmos períodos, 34 colunas novas e a história do programa nos detalhes dele. Rede, placa de vídeo, som, câmera
+  e energia de cada programa esses Windows não contam
+
 ## 0.17.0
 
 **Novo**

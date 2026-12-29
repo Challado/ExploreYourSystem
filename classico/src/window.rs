@@ -312,7 +312,11 @@ pub fn select(page: usize) {
 fn chosen_columns(app: &crate::app::App) -> Vec<usize> {
     let page = &PAGES[app.page];
     let saved = app.config.get(&format!("{}.columns", layout_key(app.page))).map(|text| text.split(',').filter_map(|v| v.parse().ok()).filter(|i| *i < page.columns.len()).collect::<Vec<usize>>());
-    saved.filter(|list| !list.is_empty()).unwrap_or_else(|| (0..page.columns.len()).filter(|&i| page.columns[i].shown).collect())
+    saved.filter(|list| !list.is_empty()).unwrap_or_else(|| {
+        let mut usual: Vec<usize> = (0..page.columns.len()).filter(|&i| page.columns[i].shown).collect();
+        usual.sort_by_key(|&column| pages::place_of(app.page, column));
+        usual
+    })
 }
 
 /// Onde ficam as colunas de uma página. As da Rede mudaram: as medidas da lista
@@ -1075,7 +1079,7 @@ fn content_menu(at: Option<Point>, clicked: Option<usize>) {
             Some(_) => return,
             None => {
                 columns.push(column);
-                columns.sort();
+                columns.sort_by_key(|&column| pages::place_of(page, column));
             }
         }
         save(&key, columns.iter().map(|c| c.to_string()).collect::<Vec<_>>().join(","));

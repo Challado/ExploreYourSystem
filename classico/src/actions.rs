@@ -90,7 +90,7 @@ const ALERT: usize = 100;
 fn program_of(page: usize, row: &pages::Row) -> Option<String> {
     match page {
         MODULES => None,
-        USAGE if row.node == pages::Node::No && row.parent.is_some() => row.cells.first().map(|cell| cell.text.clone()),
+        USAGE if row.node == pages::Node::No && row.parent.is_some() && !row.key.ends_with('|') => row.cells.first().map(|cell| cell.text.clone()),
         _ if row.pid != 0 => with(|app| app.sys.process_name(row.pid)),
         _ => None,
     }
@@ -300,7 +300,7 @@ pub fn act(main: H, action: usize) {
         return limitbox::choose(main);
     }
     if action == CLEAR_USAGE {
-        let question = [tr("Limpar o que foi guardado?"), tr("O uso de cada programa nas últimas horas e nos últimos dias se perde.")];
+        let question = [tr("Limpar o que foi guardado?"), tr("O uso de cada programa nas últimas horas, nos últimos dias e nos últimos meses se perde.")];
         if confirm(main, &question.join("\r\n\r\n")) {
             crate::usage::clear();
             window::refresh(true);
