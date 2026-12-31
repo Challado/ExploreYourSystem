@@ -22,6 +22,7 @@ use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::actions::{self, Thread};
 use crate::lang::localized;
+use crate::order::texts;
 use crate::ui::{self, Dialog, send};
 
 const ID_CLOSE: usize = 2;
@@ -155,20 +156,23 @@ fn compare(a: &(Thread, Pace), b: &(Thread, Pace), column: usize, known: Known, 
         4 => a.base_priority.cmp(&b.base_priority),
         5 => a.ideal.cmp(&b.ideal),
         6 => now(a.id).cmp(&now(b.id)),
-        8 => a.name.cmp(&b.name),
+        8 => texts(a.name.as_deref().unwrap_or(""), b.name.as_deref().unwrap_or("")),
         9..=14 => {
             let of = |id: u32| known.0.get(&id).copied().unwrap_or_default();
             let (a, b) = (of(a.id), of(b.id));
             match column {
-                9 => state_text(a.state).cmp(state_text(b.state)),
-                10 => wait_text(a.state, a.wait).cmp(wait_text(b.state, b.wait)),
+                9 => texts(&crate::lang::tr(state_text(a.state)), &crate::lang::tr(state_text(b.state))),
+                10 => texts(&crate::lang::tr(wait_text(a.state, a.wait)), &crate::lang::tr(wait_text(b.state, b.wait))),
                 11 => a.switches.cmp(&b.switches),
                 12 => a.created.cmp(&b.created),
                 13 => a.kernel.cmp(&b.kernel),
                 _ => a.user.cmp(&b.user),
             }
         }
-        15 => known.1.get(&a.id).cmp(&known.1.get(&b.id)),
+        15 => {
+            let of = |id: u32| known.1.get(&id).map_or("", String::as_str);
+            texts(of(a.id), of(b.id))
+        }
         16 => a.io_pending.cmp(&b.io_pending),
         17 => a.io_priority.cmp(&b.io_priority),
         18 => a.memory_priority.cmp(&b.memory_priority),
@@ -182,7 +186,7 @@ fn compare(a: &(Thread, Pace), b: &(Thread, Pace), column: usize, known: Known, 
         24 => a.suspended.cmp(&b.suspended),
         25 => a.affinity.cmp(&b.affinity),
         26 => a.eco.cmp(&b.eco),
-        _ => start(a.start).to_lowercase().cmp(&start(b.start).to_lowercase()),
+        _ => texts(&start(a.start), &start(b.start)),
     }
 }
 

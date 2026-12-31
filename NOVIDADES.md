@@ -3,6 +3,16 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.18.1
+
+**Corrigido**
+- Processos: 96 colunas não obedeciam à ordenação. A seta aparecia no título, mas a lista continuava em ordem alfabética. Eram as que
+  tratam do arquivo do programa, das proteções, do disco de verdade, dos picos, da GPU por tarefa, das conexões e janelas abertas, dos
+  serviços e de quem iniciou o processo
+- Todas as listas: horas e dias sem o ano ("20:13", "28/12 05:00") seguem o tempo; endereços em hexadecimal, o valor; "Núcleo 2" vem
+  antes de "Núcleo 10", e a versão 10.0.9 antes da 10.0.22; e palavra com acento não vai mais para depois do Z
+- Windows clássicos: a mesma ordem para os textos
+
 ## 0.18.0
 
 **Novo**

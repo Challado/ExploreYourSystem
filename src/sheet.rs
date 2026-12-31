@@ -6,7 +6,6 @@
 //! guardar as larguras e copiar são daqui.
 
 use std::cell::RefCell;
-use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
@@ -27,6 +26,7 @@ use windows::core::{PCWSTR, PWSTR, w};
 
 use crate::branch::{self, Line};
 use crate::lang::localized;
+use crate::order::Key;
 use crate::ui::{self, Dialog, send};
 
 /// O texto de uma coluna de uma linha.
@@ -281,18 +281,18 @@ fn show(list: HWND) {
 }
 
 fn sort(rows: &mut [Row], column: usize, descending: bool) {
-    rows.sort_by(|a, b| {
-        let empty = Cell::default();
-        let (a, b) = (a.cells.get(column).unwrap_or(&empty), b.cells.get(column).unwrap_or(&empty));
-        let order = match (a.order, b.order) {
-            (Some(a), Some(b)) => a.total_cmp(&b),
-            // Quem não tem valor fica antes dos que têm.
-            (Some(_), None) => Ordering::Greater,
-            (None, Some(_)) => Ordering::Less,
-            (None, None) => a.text.to_lowercase().cmp(&b.text.to_lowercase()),
-        };
-        if descending { order.reverse() } else { order }
-    });
+    let today = crate::order::today();
+    let measured = rows.iter().any(|row| row.cells.get(column).is_some_and(|cell| cell.order.is_some()));
+    let key = |row: &Row| {
+        let Some(cell) = row.cells.get(column) else { return Key::default() };
+        let shown = if cell.raw { std::borrow::Cow::from(&cell.text) } else { crate::lang::tr(&cell.text) };
+        match cell.order {
+            Some(value) => Key::number(value),
+            None if measured => Key::missing(&shown),
+            None => Key::of(&cell.text, &shown, false, today),
+        }
+    };
+    if descending { rows.sort_by_cached_key(|row| std::cmp::Reverse(key(row))) } else { rows.sort_by_cached_key(key) }
 }
 
 /// O texto de uma célula como aparece na tela.

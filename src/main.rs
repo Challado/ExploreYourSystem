@@ -56,6 +56,7 @@ mod objects;
 mod outside;
 mod outsidebox;
 mod openfiles;
+mod order;
 mod options;
 mod origin;
 mod perf;

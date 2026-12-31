@@ -66,6 +66,7 @@ use crate::keep::Mode;
 use crate::lang::localized;
 use crate::icon;
 use crate::metrics::{Metrics, Proc, linger_ms};
+use crate::order::Key;
 use crate::perf::{Perf, thousands};
 use crate::procinfo::{self, Datum};
 use crate::process;
@@ -1767,7 +1768,7 @@ impl Window {
         );
         let (col, descending) = self.view.sort.unwrap_or((Col::Name, false));
         // Colunas cujo valor é buscado sob demanda: busca para todos, uma vez.
-        let keys: HashMap<u32, (u64, String)> = if col != Col::Name && number(col, None, m).is_none() {
+        let keys: HashMap<u32, Key> = if col != Col::Name && number(col, None, m).is_none() {
             rows.iter().map(|r| (r.pid, self.sort_key(col, &m.procs[&r.pid], m))).collect()
         } else {
             HashMap::new()
@@ -1788,12 +1789,13 @@ impl Window {
     }
 
     /// Chave de ordenação das colunas buscadas sob demanda.
-    fn sort_key(&mut self, col: Col, p: &Proc, m: &Metrics) -> (u64, String) {
+    fn sort_key(&mut self, col: Col, p: &Proc, m: &Metrics) -> Key {
+        let count = |value: u64| Key::number(value as f64);
         match col {
-            Col::Gdi => (self.live_of(p, m.tick).1.map_or(0, |g| g.0 as u64), String::new()),
-            Col::UserObjects => (self.live_of(p, m.tick).1.map_or(0, |g| g.1 as u64), String::new()),
-            Col::Affinity => (self.live_of(p, m.tick).0.unwrap_or(0) as u64, String::new()),
-            Col::IdealCpus => (self.ideal_of(p, m.tick), String::new()),
+            Col::Gdi => count(self.live_of(p, m.tick).1.map_or(0, |g| g.0 as u64)),
+            Col::UserObjects => count(self.live_of(p, m.tick).1.map_or(0, |g| g.1 as u64)),
+            Col::Affinity => count(self.live_of(p, m.tick).0.unwrap_or(0) as u64),
+            Col::IdealCpus => count(self.ideal_of(p, m.tick)),
             // Quem está rodando agora vem antes de quem só rodou por último.
             Col::CpuNow => {
                 let usage = self.cpus_of(p, m.tick);
@@ -1802,22 +1804,27 @@ impl Window {
                     (0, None) => 0,
                     (mask, _) => 1000 + mask.trailing_zeros() as u64,
                 };
-                (key, String::new())
+                count(key)
             }
-            Col::CpusRecent => (self.cpus_of(p, m.tick).recent.count_ones() as u64, String::new()),
-            Col::IoPriority => (self.modes_of(p, m.tick).io.map_or(0, |v| v as u64 + 1), String::new()),
-            Col::MemoryPriority => (self.modes_of(p, m.tick).memory.map_or(0, |v| v as u64 + 1), String::new()),
+            Col::CpusRecent => count(self.cpus_of(p, m.tick).recent.count_ones() as u64),
+            Col::IoPriority => count(self.modes_of(p, m.tick).io.map_or(0, |v| v as u64 + 1)),
+            Col::MemoryPriority => count(self.modes_of(p, m.tick).memory.map_or(0, |v| v as u64 + 1)),
             // Pela data, não pelo texto dela.
-            Col::Discovered => (crate::discovered::seen(&self.extra_mut(p).path) as u64, String::new()),
+            Col::Discovered => count(crate::discovered::seen(&self.extra_mut(p).path) as u64),
             Col::Fact(datum) => {
                 let path = self.extra_mut(p).path.clone();
                 match procinfo::number(datum, p, &path, m.tick) {
-                    Some(value) => (ordered(value), String::new()),
-                    None => (0, shown_text(col, &self.text(col, p, m)).to_lowercase()),
+                    Some(value) => Key::number(value),
+                    None => self.text_key(col, p, m),
                 }
             }
-            _ => (0, shown_text(col, &self.text(col, p, m)).to_lowercase()),
+            _ => self.text_key(col, p, m),
         }
+    }
+
+    fn text_key(&mut self, col: Col, p: &Proc, m: &Metrics) -> Key {
+        let cell = self.text(col, p, m);
+        Key::of(&cell, &shown_text(col, &cell), false, crate::order::today())
     }
 
     /// O texto de uma célula.
@@ -3280,6 +3287,7 @@ fn number(col: Col, p: Option<&Proc>, m: &Metrics) -> Option<f64> {
         (_, Col::User | Col::Company | Col::Description | Col::Path | Col::Arguments | Col::Elevated | Col::Discovered) => return None,
         (_, Col::IdealCpus | Col::IoPriority | Col::MemoryPriority | Col::Eco | Col::Boost | Col::Bits | Col::Protection | Col::InJob) => return None,
         (_, Col::ParentName | Col::Title | Col::Responding | Col::CpuNow | Col::CpusRecent) => return None,
+        (_, Col::Services | Col::Starter | Col::Fact(_)) => return None,
         (Some(p), _) => p,
         (None, _) => return Some(0.0),
     };
@@ -3343,12 +3351,6 @@ fn number(col: Col, p: Option<&Proc>, m: &Metrics) -> Option<f64> {
         Col::BasePriority => p.priority as f64,
         _ => return None,
     })
-}
-
-/// Os bits de um número, arrumados para que a ordem deles seja a dos valores.
-fn ordered(value: f64) -> u64 {
-    let bits = value.to_bits();
-    if bits >> 63 != 0 { !bits } else { bits | 1 << 63 }
 }
 
 /// A linha de comando sem o nome do programa.
@@ -3688,5 +3690,22 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             LRESULT(0)
         }
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A lista pergunta uma vez, sem processo, se a coluna tem número pronto ou se é preciso
+    /// buscar o valor. Uma resposta que mudasse com o processo deixaria a coluna sem ordem.
+    #[test]
+    fn toda_coluna_ordena() {
+        let mut m = Metrics::new();
+        m.sample_detail();
+        let p = m.procs.values().next().expect("nenhum processo");
+        for def in COLUMNS.iter().filter(|def| def.col != Col::Name) {
+            assert_eq!(number(def.col, None, &m).is_some(), number(def.col, Some(p), &m).is_some(), "{}", def.title);
+        }
     }
 }

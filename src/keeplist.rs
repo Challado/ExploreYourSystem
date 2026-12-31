@@ -144,7 +144,7 @@ fn rows() -> Vec<Shown> {
     .unwrap_or_default();
     if let Some((column, descending)) = ui::load_sort(KEY, COLUMNS.len()) {
         rows.sort_by(|a, b| {
-            let order = if column == 3 { a.open.cmp(&b.open) } else { crate::lang::tr(&a.cells[column]).to_lowercase().cmp(&crate::lang::tr(&b.cells[column]).to_lowercase()) };
+            let order = if column == 3 { a.open.cmp(&b.open) } else { crate::order::texts(&crate::lang::tr(&a.cells[column]), &crate::lang::tr(&b.cells[column])) };
             if descending { order.reverse() } else { order }
         });
     }

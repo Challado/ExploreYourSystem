@@ -517,6 +517,7 @@ fn arrange(loaded: &[Row], filter: &str, sort: (i32, bool), tree: bool) -> (Vec<
                 _ => 2,
             })
             .collect();
+        let values: Vec<crate::order::Key> = loaded.iter().map(|row| crate::order::Key::of(&row.cells[column])).collect();
         order.sort_by(|&a, &b| {
             if ranks[a] != ranks[b] {
                 return ranks[a].cmp(&ranks[b]);
@@ -524,11 +525,7 @@ fn arrange(loaded: &[Row], filter: &str, sort: (i32, bool), tree: bool) -> (Vec<
             if ranks[a] == 0 {
                 return a.cmp(&b);
             }
-            let (a, b) = (&loaded[a].cells[column], &loaded[b].cells[column]);
-            let by = match (a.number, b.number) {
-                (Some(x), Some(y)) => x.cmp(&y),
-                _ => a.text.to_lowercase().cmp(&b.text.to_lowercase()),
-            };
+            let by = values[a].compare(&values[b]);
             if sort.1 { by.reverse() } else { by }
         });
     }
