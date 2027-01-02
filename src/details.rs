@@ -414,7 +414,8 @@ struct State {
     /// o último texto de cada uma, para só repintar o que mudou.
     fields: HWND,
     choice: u32,
-    lines: Vec<Line<usize>>,
+    /// O campo de cada linha, e se é a primeira dele.
+    lines: Vec<(Line<usize>, bool)>,
     shown: Vec<String>,
     fixed: Fixed,
     graphs: HWND,
@@ -738,7 +739,7 @@ fn update(hwnd: HWND) {
     remember_widths(hwnd);
 
     // Guarda o que mudou e sai do empréstimo antes de falar com os controles.
-    let (rebuild, changed, fields, graphs) = {
+    let (rebuild, changed, lines, fields, graphs) = {
         let Ok(mut s) = state.try_borrow_mut() else { return };
         let s = &mut *s;
         let context = Context { p: &live.p, parent: &live.parent, fixed: &s.fixed, objects, affinity, average_cpu: live.average_cpu, uptime: live.uptime.clone(), path: &s.path, services: &live.services, starter: &live.starter, tick: live.tick };
@@ -746,14 +747,29 @@ fn update(hwnd: HWND) {
             Line::Head { .. } => String::new(),
             Line::Item { item, .. } => (FIELDS[*item].value)(&context),
         };
-        let texts: Vec<String> = lines.iter().map(value).collect();
-        // A escolha de campos mudou: a lista é refeita do zero.
-        let rebuild = s.choice != choice;
+        // Um campo com vários valores tem um por linha, com um tracinho.
+        let (mut texts, mut rows) = (Vec::new(), Vec::new());
+        for line in lines {
+            let text = value(&line);
+            let items = match &line {
+                Line::Item { item, .. } => crate::several::field(FIELDS[*item].key, &text),
+                Line::Head { .. } => Vec::new(),
+            };
+            rows.push((line.clone(), true));
+            texts.push(if items.is_empty() { text } else { format!("{} itens", items.len()) });
+            for item in items {
+                rows.push((line.clone(), false));
+                texts.push(format!("– {item}"));
+            }
+        }
+        // Mudou a escolha de campos ou quantos valores um deles tem: a lista é refeita do zero.
+        let rebuild = s.choice != choice || s.lines != rows;
         if rebuild {
             s.choice = choice;
             s.shown = vec![String::new(); texts.len()];
-            s.lines = lines.clone();
+            s.lines = rows.clone();
         }
+        let lines = rows;
         let mut changed = Vec::new();
         for (row, (slot, text)) in s.shown.iter_mut().zip(texts).enumerate() {
             if *slot != text {
@@ -764,13 +780,14 @@ fn update(hwnd: HWND) {
         if let Ok(mut children) = s.children.lock() {
             procsheets::follow(&mut children, live.children);
         }
-        (rebuild, changed, s.fields, s.graphs)
+        (rebuild, changed, lines, s.fields, s.graphs)
     };
     unsafe {
         if rebuild {
             send(fields, LVM_DELETEALLITEMS, 0, 0);
-            for (row, line) in lines.iter().enumerate() {
+            for (row, (line, first)) in lines.iter().enumerate() {
                 let mut label = match line {
+                    _ if !first => vec![0],
                     Line::Head { id, count, .. } => wide(&branch::title(id, *count)),
                     Line::Item { item, inside } => wide(&format!("{}{}", if *inside { branch::INDENT } else { "" }, crate::lang::tr(FIELDS[*item].label))),
                 };
@@ -829,7 +846,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             } else if header.idFrom == ID_FIELDS {
                 let head = |row: usize| {
                     let state = state(hwnd)?.try_borrow().ok()?;
-                    let (id, count, open) = state.lines.get(row)?.head()?;
+                    let (id, count, open) = state.lines.get(row)?.0.head()?;
                     Some((id.to_string(), count, open))
                 };
                 if header.code == NM_CUSTOMDRAW {

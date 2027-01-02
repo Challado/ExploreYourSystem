@@ -332,6 +332,7 @@ impl Window {
                 self.table.facets = views;
                 chips = Some(self.table.facets.clone());
             }
+            self.table.visible.clone_from(&self.table_cols);
             self.table.rebuild(section.columns, &keep);
         }
         // Na Rede, antes dos filtros da lista vêm os seletores dos gráficos.
@@ -412,7 +413,7 @@ impl Window {
     /// A célula vazia de "Seu limite" ou de "No popup" de um sensor que está
     /// medindo: mostra o que um clique nela faz.
     fn invitation(&self, index: usize, column: usize) -> Option<&'static str> {
-        let command = self.cell_command(index, column)?;
+        let command = self.cell_command(index, column).filter(|_| !self.table.is_part(index))?;
         let empty = self.table.row(index)?.cells.get(*self.table_cols.get(column)?)?.is_empty();
         empty.then_some(if command == T_SENSOR_LIMITS { "definir…" } else { "mostrar" })
     }
@@ -452,7 +453,12 @@ impl Window {
                     // A coluna da tela pode não ser a mesma dos dados (há colunas escondidas).
                     let data_column = self.table_cols.get(column).copied().unwrap_or(column);
                     let cell = self.invitation(index, column).unwrap_or_else(|| self.table.data.rows[i].cells.get(data_column).map_or("", String::as_str));
-                    let text = SECTIONS[self.table.section].columns.get(data_column).map_or(cell.into(), |c| c.show(cell));
+                    // Abertos embaixo, os itens não se repetem aqui: fica a conta deles.
+                    let summary = self.table.summary(i, data_column);
+                    let text = match &summary {
+                        Some(summary) => tr(summary),
+                        None => SECTIONS[self.table.section].columns.get(data_column).map_or(cell.into(), |c| c.show(cell)),
+                    };
                     // Em lista corrida o grupo vai junto do nome, que sozinho
                     // ("Núcleo 1") não diz de quem é.
                     if column == 0 && self.table.grouped() && !self.table.in_tree() {
@@ -491,6 +497,23 @@ impl Window {
                             icon
                         }
                     };
+                }
+            }
+            // Um dos itens de uma célula com vários, com um tracinho.
+            Some(Entry::Part(i, part)) => {
+                if item.mask.0 & LVIF_TEXT.0 != 0 {
+                    let data_column = self.table_cols.get(column).copied().unwrap_or(column);
+                    copy_text(item, &self.table.part_text(i, part, data_column));
+                }
+                if item.mask.0 & LVIF_STATE.0 != 0 {
+                    item.state = LIST_VIEW_ITEM_STATE_FLAGS(0);
+                    item.stateMask = LVIS_STATEIMAGEMASK;
+                }
+                if column == 0 && item.mask.0 & LVIF_INDENT.0 != 0 {
+                    item.iIndent = self.table.indent(i) as i32 + 1;
+                }
+                if item.mask.0 & LVIF_IMAGE.0 != 0 {
+                    item.iImage = I_IMAGENONE;
                 }
             }
             None => {}
@@ -1278,7 +1301,10 @@ fn arrow_side(list: HWND) -> i32 {
 /// a posição e o lado.
 fn row_arrow(list: HWND, index: usize) -> (i32, i32) {
     let side = arrow_side(list);
-    let mut rect = RECT { left: windows::Win32::UI::Controls::LVIR_LABEL as i32, ..Default::default() };
+    // Com ícone, a seta vai antes dele.
+    let iconic = with_app(|app| app.window.as_ref().and_then(|w| w.table.row(index).map(|row| !row.icon.is_empty()))).flatten().unwrap_or(false);
+    let part = if iconic { windows::Win32::UI::Controls::LVIR_ICON } else { windows::Win32::UI::Controls::LVIR_LABEL };
+    let mut rect = RECT { left: part as i32, ..Default::default() };
     unsafe { send(list, LVM_GETITEMRECT, index, &mut rect as *mut _ as isize) };
     (rect.left - side, side)
 }

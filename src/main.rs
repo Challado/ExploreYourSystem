@@ -88,6 +88,7 @@ mod kernel;
 mod lang;
 mod sensors;
 mod services;
+mod several;
 mod sensortree;
 mod sound;
 mod superio;

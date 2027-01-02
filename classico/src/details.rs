@@ -12,6 +12,7 @@ use crate::cell::{Global, Shared};
 use crate::config::name_of;
 use crate::network::Job;
 use crate::pages::{self, *};
+use crate::several;
 use crate::sys::{self, Sys, Thread, u32_at, windows};
 use crate::text::*;
 use crate::ui::*;
@@ -193,6 +194,18 @@ impl Sheet {
     fn title(&mut self, name: String) {
         self.0.push((name, None));
     }
+    /// Uma célula da linha: se ela tem vários itens, um embaixo do outro.
+    fn cell(&mut self, page: usize, row: &Row, at: usize) {
+        let name = tr(PAGES[page].columns[at].name);
+        let items = several::of(page, row, at);
+        if items.is_empty() {
+            return self.add(name, row.cells.get(at).map_or("", |cell| cell.text.as_str()));
+        }
+        self.add(name, several::count(&items));
+        for item in &items {
+            self.add("", several::dashed(item));
+        }
+    }
     fn add(&mut self, name: impl ToString, value: impl ToString) {
         let value = value.to_string();
         if !value.trim().is_empty() && value != "-" {
@@ -204,13 +217,11 @@ impl Sheet {
 fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
     let mut sheet = Sheet::default();
     let columns = PAGES[page].columns;
-    let cell = |at: usize| (tr(columns[at].name), row.cells.get(at).map_or("", |cell| cell.text.as_str()));
     if page == PROCESSES {
         for (subject, inside) in SUBJECTS {
             sheet.title(tr(subject));
             for &at in inside {
-                let (name, value) = cell(at);
-                sheet.add(name, value);
+                sheet.cell(page, row, at);
             }
             if subject == "Arquivo" {
                 file(&mut sheet, &row.path);
@@ -226,8 +237,7 @@ fn lines(page: usize, row: &Row, sys: &Sys) -> Vec<Line> {
         process(&mut sheet, row.pid, sys);
     } else {
         for at in 0..columns.len() {
-            let (name, value) = cell(at);
-            sheet.add(name, value);
+            sheet.cell(page, row, at);
         }
         if !row.path.is_empty() {
             sheet.title(tr("Arquivo"));

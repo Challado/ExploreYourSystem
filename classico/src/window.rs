@@ -576,6 +576,7 @@ pub fn show_rows() {
         // Sem os períodos, as linhas do uso não diriam de quando são.
         let tree = app.config.on("lists.tree", true) || app.page == pages::USAGE;
         let (rows, depths) = arrange(&app.loaded, &app.filter, app.sort, tree);
+        let (rows, depths) = crate::several::unfold(app.page, &app.columns, rows, depths);
         let key = app.rows.get(selected as usize).map(|row| row.key.clone());
         let changed: Vec<usize> = (0..rows.len()).filter(|&i| app.rows.get(i) != Some(&rows[i]) || app.depths.get(i) != depths.get(i)).collect();
         let (before, after) = (app.rows.len(), rows.len());
@@ -682,7 +683,7 @@ unsafe fn answer(item: *mut usize) {
             z(&text).copy_to(field);
         }
         if mask & 2 != 0 {
-            let path = with(|app| app.rows.get(at).filter(|row| row.node == Node::No && !(app.page == pages::DRIVERS && crate::drivers::fileless(row))).map(|row| row.path.clone())).flatten();
+            let path = with(|app| app.rows.get(at).filter(|row| row.node == Node::No && !crate::several::is_part(row) && !(app.page == pages::DRIVERS && crate::drivers::fileless(row))).map(|row| row.path.clone())).flatten();
             // Um nó não é um arquivo, nem o que não é driver: fica sem ícone (o -2 da lista).
             item[7] = path.map_or(-2, |path| icon_of(&path)) as usize;
         }
@@ -777,7 +778,14 @@ fn limit_clicked(main: H, list: H) {
 pub fn selected() -> Option<Row> {
     let list = with(|app| app.controls.list)?;
     let at = send(list, 0x100C, usize::MAX, 2);
-    with(|app| app.rows.get(usize::try_from(at).ok()?).cloned()).flatten()
+    with(|app| {
+        let row = app.rows.get(usize::try_from(at).ok()?)?;
+        // A de um item é a linha a que ele pertence, e com o texto inteiro, não com a conta.
+        let key = crate::several::owner(&row.key);
+        let part = crate::several::is_part(row);
+        app.loaded.iter().find(|whole| whole.key == key && !key.is_empty() && (part || whole.node == row.node && whole.cells.first() == row.cells.first())).or(Some(row)).cloned()
+    })
+    .flatten()
 }
 
 /// Escolhe a linha de `key` e a traz para a parte visível.
@@ -856,7 +864,7 @@ const PAUSED: &str = "Atualização pausada (F5 lê de novo)";
 pub fn update_status() {
     let held = held();
     let Some((bar, text)) = with(|app| {
-        let list = if app.page == CHARTS { String::new() } else { format!("{}: {}   ", tr(PAGES[app.page].name), app.rows.iter().filter(|row| row.node == Node::No).count()) };
+        let list = if app.page == CHARTS { String::new() } else { format!("{}: {}   ", tr(PAGES[app.page].name), app.rows.iter().filter(|row| row.node == Node::No && !crate::several::is_part(row)).count()) };
         let parts: Vec<String> = (0..STATUS_PARTS.len()).filter(|which| app.config.on(STATUS_PARTS[*which].0, STATUS_PARTS[*which].2)).filter_map(|which| status_part(app, which)).collect();
         // Números parados se passam por números de agora: a barra avisa.
         let still = if paused(app) { tr(PAUSED) + "   " } else if held { tr(HELD) + "   " } else { String::new() };

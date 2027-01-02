@@ -3,6 +3,21 @@
 O que mudou em cada versão, da mais nova para a mais antiga. A seção de uma versão
 é o texto do release dela.
 
+## 0.18.2
+
+**Novo**
+- Uma linha com vários itens não os mostra mais espremidos entre vírgulas: a linha diz quantos são ("4 itens") e cada um vem embaixo,
+  na sua própria linha, com um tracinho
+  - em Sensores, Rede, Processador e placa-mãe, GPU, Discos, Informações e Segurança, as listas de até 8 itens já aparecem abertas; a
+    seta recolhe, e a escolha fica guardada
+  - nas listas de muitas colunas (Serviços, Drivers, Conexões, Módulos e as outras) elas começam recolhidas, com o texto inteiro na
+    célula; a seta da linha as abre
+  - nos Detalhes de um processo, os campos com vários itens também vêm um embaixo do outro
+  - filtrar, ordenar e copiar continuam usando o texto inteiro
+- Sensores, "Já foi contido por": ao lado de cada motivo, quantas vezes o programa o viu começar desde que foi aberto
+- Sensores, placa de vídeo: ganhou o mesmo "Já foi contido por", com a conta
+- Windows clássicos: os mesmos itens um embaixo do outro nas páginas de item e valor e, das outras listas, nos Detalhes da linha
+
 ## 0.18.1
 
 **Corrigido**

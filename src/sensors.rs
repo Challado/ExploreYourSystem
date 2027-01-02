@@ -371,6 +371,46 @@ impl Reading {
     }
 }
 
+/// O que segurou cada chip na leitura anterior, e quantas vezes cada motivo começou.
+#[derive(Default)]
+struct Restraint {
+    now: Vec<&'static str>,
+    seen: Vec<(&'static str, u32)>,
+}
+
+static RESTRAINTS: Mutex<std::collections::BTreeMap<String, Restraint>> = Mutex::new(std::collections::BTreeMap::new());
+const COUNTED: &str = "o número é de quantas vezes o programa viu começar";
+
+impl Restraint {
+    /// Um motivo conta quando aparece; enquanto continua, é a mesma vez.
+    fn note(&mut self, now: &[&'static str]) {
+        for reason in now.iter().filter(|reason| !self.now.contains(reason)) {
+            match self.seen.iter_mut().find(|(known, _)| known == reason) {
+                Some((_, count)) => *count += 1,
+                None => self.seen.push((reason, 1)),
+            }
+        }
+        self.now = now.to_vec();
+    }
+}
+
+/// Anota o que segura `chip` agora e devolve quantas vezes cada motivo já começou.
+fn restrained(chip: &str, now: &[&'static str]) -> Vec<(&'static str, u32)> {
+    let mut all = lock(&RESTRAINTS);
+    let one = all.entry(chip.to_string()).or_default();
+    one.note(now);
+    one.seen.clone()
+}
+
+/// Os motivos já acontecidos, com a conta dos que o programa viu. `before`: os que o próprio
+/// processador guarda desde que ligou.
+fn with_counts(before: &[&'static str], seen: &[(&'static str, u32)]) -> String {
+    let count = |reason: &str| seen.iter().find(|(known, _)| *known == reason).map(|(_, count)| *count);
+    let later = seen.iter().map(|(reason, _)| *reason).filter(|reason| !before.contains(reason));
+    let all: Vec<String> = before.iter().copied().chain(later).map(|reason| count(reason).map_or(reason.to_string(), |count| format!("{reason} (×{count})"))).collect();
+    if all.is_empty() { "nada".to_string() } else { all.join(", ") }
+}
+
 pub(crate) fn number(name: impl Into<String>, kind: Kind, value: f32, detail: impl Into<String>) -> Reading {
     Reading { name: name.into(), kind, value: Value::Number(value), detail: detail.into(), limit: None, alarm: Alarm::Quiet }
 }
@@ -726,7 +766,8 @@ impl Reader {
         }
         let listed = |held: &Vec<&'static str>| if held.is_empty() { "nada".to_string() } else { held.join(", ") };
         if let Some(held) = &direct.held_before {
-            readings.push(words("Já foi contido por", Kind::Health, listed(held), "desde que o computador ligou"));
+            let seen = restrained("cpu", direct.held.as_deref().unwrap_or_default());
+            readings.push(words("Já foi contido por", Kind::Health, with_counts(held, &seen), ["desde que o computador ligou", COUNTED].join("; ")));
         }
         if let Some(held) = &direct.ring_held {
             readings.push(words("Anel dos núcleos contido por", Kind::Health, listed(held), "o que segura a ligação entre os núcleos e o cache L3"));
@@ -3079,6 +3120,8 @@ fn gpu_readings(adapter: &GpuLive) -> Vec<Reading> {
         }
         let held = if vendor.limits.is_empty() { "nada".to_string() } else { vendor.limits.join(", ") };
         out.push(words("Contido agora por", Kind::Health, held, "o que segura o clock da placa neste instante"));
+        let seen = restrained(&format!("{:?}|{:?}|{}", adapter.bus, adapter.place(), adapter.name), &vendor.limits);
+        out.push(words("Já foi contido por", Kind::Health, with_counts(&[], &seen), ["desde que o programa abriu", COUNTED].join("; ")));
     }
     if adapter.power > 0.0 {
         // 100 % é o limite de energia da placa.
@@ -3379,6 +3422,7 @@ impl Board {
     pub fn reset_ranges(&mut self) {
         self.ranges.clear();
         self.energy.clear();
+        lock(&RESTRAINTS).values_mut().for_each(|one| *one = Restraint::default());
         // O retrato atual conta de novo, para as colunas não ficarem vazias.
         self.generation = 0;
     }
@@ -4668,5 +4712,16 @@ mod tests {
         assert_eq!(zone_name("\\_TZ.THM0"), "Zona THM0");
         assert_eq!(zone_name("\\_SB.PCI0.TZ00"), "Zona TZ00");
         assert_eq!(zone_name("CPUZ"), "Zona CPUZ");
+    }
+
+    #[test]
+    fn quantas_vezes_foi_contido() {
+        let mut one = Restraint::default();
+        for now in [&["temperatura"][..], &["temperatura", "limite elétrico"], &[], &["temperatura"]] {
+            one.note(now);
+        }
+        assert_eq!(one.seen, [("temperatura", 2), ("limite elétrico", 1)]);
+        assert_eq!(with_counts(&["limite de consumo", "temperatura"], &one.seen), "limite de consumo, temperatura (×2), limite elétrico (×1)");
+        assert_eq!(with_counts(&[], &[]), "nada");
     }
 }

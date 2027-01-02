@@ -1116,6 +1116,11 @@ pub struct GpuLive {
 }
 
 impl GpuLive {
+    /// O lugar dela no PCI, que não muda enquanto o computador está ligado.
+    pub fn place(&self) -> Option<[u32; 3]> {
+        self.place
+    }
+
     /// O que identifica a placa de uma partida para outra: o nome e o barramento.
     pub fn key(&self) -> String {
         match self.bus {

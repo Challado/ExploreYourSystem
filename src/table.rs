@@ -16,6 +16,8 @@ pub enum Entry {
     Node(usize),
     /// Uma linha de dados (índice em `Data::rows`).
     Item(usize),
+    /// Um dos itens de uma célula com vários (linha de dados e qual deles), logo embaixo dela.
+    Part(usize, usize),
 }
 
 /// Um nó da árvore: um nível do caminho das linhas (a categoria, o dispositivo,
@@ -39,6 +41,8 @@ pub struct Node {
 const STEP: &str = " ▸ ";
 /// Marca, em `Table::selected`, que a seleção é um nó e não uma linha.
 const NODE_MARK: char = '\u{1}';
+/// Entre os recolhidos, o que costuma começar fechado e alguém abriu.
+const OPENED: char = '+';
 
 #[derive(Default)]
 pub struct Table {
@@ -54,6 +58,12 @@ pub struct Table {
     /// As linhas de dados que têm outras embaixo (o processador, com os núcleos
     /// dele) e se estão abertas.
     folds: HashMap<usize, bool>,
+    /// As células com vários itens das linhas mostradas, e se começam abertas.
+    several: HashMap<usize, (Vec<crate::several::Part>, bool)>,
+    /// Alguma coluna à mostra pode ter vários itens: todas as linhas deixam o lugar da seta.
+    roomy: bool,
+    /// As colunas à mostra (vazio = todas).
+    pub visible: Vec<usize>,
     /// Quantas linhas de dados passaram pelos filtros (recolhidas ou não).
     passed: Vec<usize>,
     /// Os nós recolhidos de cada seção, pelo caminho.
@@ -139,6 +149,8 @@ impl Table {
         self.nodes.clear();
         self.levels.clear();
         self.folds.clear();
+        self.several.clear();
+        self.visible.clear();
         self.passed.clear();
         self.icons.clear();
         self.filter.clear();
@@ -314,6 +326,56 @@ impl Table {
             self.nodes.clear();
             self.folds.clear();
         }
+        self.unfold();
+    }
+
+    /// Põe embaixo de cada linha os itens das células que têm vários.
+    fn unfold(&mut self) {
+        let section = self.section;
+        let all = crate::sections::SECTIONS[section].columns.len();
+        self.roomy = if self.visible.is_empty() { (0..all).any(|column| crate::several::may(section, column)) } else { self.visible.iter().any(|column| crate::several::may(section, *column)) };
+        self.several.clear();
+        if !self.roomy {
+            return;
+        }
+        let closed = if self.filter.is_empty() { self.collapsed.get(&section) } else { Some(&self.found.1) };
+        let asked = |key: &str| closed.is_some_and(|keys| keys.contains(key));
+        let mut order = Vec::with_capacity(self.order.len());
+        for entry in std::mem::take(&mut self.order) {
+            order.push(entry);
+            let Entry::Item(i) = entry else { continue };
+            let row = &self.data.rows[i];
+            let parts = crate::several::parts(section, &row.cells, &self.visible);
+            // Uma linha com outras embaixo já tem o que abrir.
+            if parts.is_empty() || self.folds.contains_key(&i) {
+                continue;
+            }
+            let usual = crate::several::starts_open(section, &parts);
+            let open = if usual { !asked(&row.key) } else { asked(&format!("{OPENED}{}", row.key)) };
+            self.folds.insert(i, open);
+            if open {
+                let most = parts.iter().map(|part| part.items.len()).max().unwrap_or(0);
+                order.extend((0..most).map(|index| Entry::Part(i, index)));
+            }
+            self.several.insert(i, (parts, usual));
+        }
+        self.order = order;
+    }
+
+    /// A célula da tela numa linha com vários itens: a conta deles, se estão abertos embaixo.
+    pub fn summary(&self, i: usize, column: usize) -> Option<String> {
+        let (parts, _) = self.several.get(&i).filter(|_| self.folds.get(&i) == Some(&true))?;
+        crate::several::summary(parts.iter().find(|part| part.column == column)?)
+    }
+
+    /// O que a linha de um item mostra numa coluna.
+    pub fn part_text(&self, i: usize, index: usize, column: usize) -> String {
+        self.several.get(&i).map_or(String::new(), |(parts, _)| crate::several::cell(crate::sections::SECTIONS[self.section].columns, parts, index, column))
+    }
+
+    /// A linha da tela é de um item de outra?
+    pub fn is_part(&self, index: usize) -> bool {
+        matches!(self.order.get(index), Some(Entry::Part(..)))
     }
 
     /// O caminho de cada linha na árvore, só com os níveis que separam alguma
@@ -461,6 +523,8 @@ impl Table {
                         pending.extend(parts.iter().rev().map(|&part| (Entry::Item(part), level + 1, open && own)));
                     }
                 }
+                // Os itens entram depois da árvore pronta.
+                Entry::Part(..) => {}
             }
         }
         // A raiz sai da lista, e os índices andam um para trás.
@@ -491,7 +555,7 @@ impl Table {
     /// O recuo da linha de dados `i`: numa árvore, um a mais que o nível dela,
     /// que é onde fica a seta dos nós.
     pub fn indent(&self, i: usize) -> usize {
-        if self.nodes.is_empty() { self.level(i) } else { self.level(i) + 1 }
+        if self.nodes.is_empty() && !self.roomy { self.level(i) } else { self.level(i) + 1 }
     }
 
     /// Quantos níveis há acima da linha de dados `i`.
@@ -503,7 +567,7 @@ impl Table {
     pub fn node(&self, index: usize) -> Option<&Node> {
         match self.order.get(index)? {
             Entry::Node(node) => self.nodes.get(*node),
-            Entry::Item(_) => None,
+            Entry::Item(_) | Entry::Part(..) => None,
         }
     }
 
@@ -513,6 +577,7 @@ impl Table {
         match self.order.get(index)? {
             Entry::Node(node) => self.nodes.get(*node).map(|node| node.expanded),
             Entry::Item(i) => self.folds.get(i).copied(),
+            Entry::Part(..) => None,
         }
     }
 
@@ -521,6 +586,7 @@ impl Table {
         match entry {
             Entry::Node(node) => self.nodes[*node].depth,
             Entry::Item(i) => self.level(*i),
+            Entry::Part(i, _) => self.level(*i) + 1,
         }
     }
 
@@ -537,17 +603,26 @@ impl Table {
     /// Expande ou recolhe uma linha da tela (`None`: alterna). O que estava
     /// selecionado dentro dela dá lugar à própria linha. Devolve se mudou.
     pub fn toggle(&mut self, index: usize, want: Option<bool>) -> bool {
+        // Num dos itens, o que se recolhe é a linha de que eles são.
+        let index = match self.order.get(index) {
+            Some(Entry::Part(_, part)) if want != Some(true) => index - part - 1,
+            _ => index,
+        };
         let Some(open) = self.open(index).filter(|open| want != Some(*open)) else { return false };
+        let usual = !matches!(self.order.get(index), Some(Entry::Item(i)) if self.several.get(i).is_some_and(|(_, usual)| !usual));
         let Some(key) = self.node(index).map(|node| node.key.clone()).or_else(|| self.row(index).map(|row| row.key.clone())) else { return false };
         if open {
-            self.closed().insert(key);
+            if usual { self.closed().insert(key) } else { self.closed().remove(&format!("{OPENED}{key}")) };
             let depth = self.depth(&self.order[index]);
             let inside = self.order[index + 1..].iter().take_while(|entry| self.depth(entry) > depth).count();
             if self.index_of_selected().is_some_and(|at| at > index && at <= index + inside) {
                 self.selected = self.key_at(index);
+                self.selected_index = None;
             }
-        } else {
+        } else if usual {
             self.closed().remove(&key);
+        } else {
+            self.closed().insert(format!("{OPENED}{key}"));
         }
         self.dirty = true;
         true
@@ -568,7 +643,7 @@ impl Table {
 
     pub fn row(&self, index: usize) -> Option<&Row> {
         match self.order.get(index)? {
-            Entry::Item(i) => self.data.rows.get(*i),
+            Entry::Item(i) | Entry::Part(i, _) => self.data.rows.get(*i),
             Entry::Node(_) => None,
         }
     }
@@ -578,6 +653,10 @@ impl Table {
         let key = self.selected.as_ref()?;
         if let Some(path) = key.strip_prefix(NODE_MARK) {
             return self.order.iter().position(|entry| matches!(entry, Entry::Node(n) if self.nodes[*n].key == path));
+        }
+        // Num dos itens de uma linha, a escolha continua nele enquanto ele for dela.
+        if let Some(at) = self.selected_index.filter(|&at| self.is_part(at) && self.row(at).is_some_and(|row| row.key == *key)) {
+            return Some(at);
         }
         self.order.iter().position(|entry| matches!(entry, Entry::Item(i) if self.data.rows[*i].key == *key))
     }
@@ -615,7 +694,9 @@ impl Table {
     /// passo (as instâncias do WMI, a comparação de imagens) não há o que lembrar.
     pub fn save_tree(&self, store: &mut crate::settings::Store) {
         if crate::sections::steady(self.section) {
-            let mut keys: Vec<&str> = self.collapsed.get(&self.section).into_iter().flatten().map(String::as_str).collect();
+            // Nas listas de processos, janelas e conexões, o que se abriu vale enquanto a linha existe.
+            let lasting = crate::several::sheet(self.section);
+            let mut keys: Vec<&str> = self.collapsed.get(&self.section).into_iter().flatten().map(String::as_str).filter(|key| lasting || !key.starts_with(OPENED)).collect();
             keys.sort_unstable();
             store.set(&collapsed_key(self.section), keys.join("\t"));
         }
@@ -709,6 +790,7 @@ mod tests {
                 let arrow = table.open(index).map_or("", |open| if open { "- " } else { "+ " });
                 format!("{}{arrow}{}", ".".repeat(table.level(i)), table.data.rows[i].cells[0])
             }
+            Entry::Part(i, part) => format!("{}{} {}", ".".repeat(table.level(i) + 1), table.part_text(i, part, 0), table.part_text(i, part, 1)),
         };
         (0..table.order.len()).map(line).collect()
     }
@@ -843,6 +925,31 @@ mod tests {
         table.save_tree(&mut store);
         let (collapsed, flat) = load_tree(&store);
         assert_eq!((collapsed[&crate::sections::SENSORS].len(), flat.len()), (2, 0));
+    }
+
+    #[test]
+    fn itens_embaixo_da_linha() {
+        let mut table = grouped(crate::sections::SENSORS, &["Processador"], &[(0, "Já foi contido por", "Saúde"), (0, "Medidor", "Saúde")]);
+        table.data.rows[0].cells[1] = "temperatura (×2), limite elétrico".to_string();
+        let lines = |table: &mut Table| screen(table).into_iter().skip_while(|line| !line.contains("Já foi")).collect::<Vec<_>>();
+        let all = lines(&mut table);
+        assert_eq!(all.len(), 4, "{all:?}");
+        assert!(all[1].ends_with("– temperatura ×2") && all[2].ends_with("– limite elétrico "), "{all:?}");
+        let first = table.order.iter().position(|entry| matches!(entry, Entry::Part(..))).unwrap();
+        assert_eq!(table.summary(0, 1).as_deref(), Some("2 itens"));
+        // A escolha fica no item, e não volta para a linha dele.
+        table.selected = table.key_at(first + 1);
+        table.selected_index = Some(first + 1);
+        assert_eq!(table.index_of_selected(), Some(first + 1));
+        // Recolher num item recolhe a linha, que fica escolhida.
+        assert!(table.toggle(first + 1, Some(false)));
+        assert_eq!(lines(&mut table).len(), 2);
+        assert_eq!((table.index_of_selected(), table.summary(0, 1)), (Some(first - 1), None));
+        assert!(table.toggle(first - 1, Some(true)));
+        assert_eq!(lines(&mut table).len(), 4);
+        // Com a coluna escondida não há o que abrir.
+        table.visible = vec![0, 2];
+        assert_eq!(lines(&mut table).len(), 2);
     }
 
     #[test]
